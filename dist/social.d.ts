@@ -527,6 +527,8 @@ export declare interface CallLogEntry {
     startedAt: string;
     /** Already formatted ("4m 12s"). */
     duration: string;
+    /** The call is running now (2.552.0): the row takes the live tone and the outcome reads as live. */
+    live?: boolean;
 }
 
 export declare function CallLogList({ rows, onCallBack, callBackLabel, callBackDisabled, formatWhen, defaultFilter, className, 'data-testid': testId, }: CallLogListProps): JSX.Element;
@@ -2304,7 +2306,7 @@ export declare interface ConversationStartReceipt {
     onAction?: () => void;
 }
 
-export declare function ConversationSurface({ name, headingLevel, description, online, avatarUrl, features, children, canvas, members, memberCount, files, thumbnailSrc, documents, onOpenDocument, onRename, onCreateDocument, onCreateWhiteboard, pins, onUnpin, mentions, onOpenMention, recordings, onOpenRecording, onJumpToMessage, onStartCall, callModeFixed, onWatch, watchLabel, watchHint, watchViewerCount, callInProgress, headerActions, headerClassName, view: controlledView, onViewChange, className, 'data-testid': testId, }: ConversationSurfaceProps): JSX.Element;
+export declare function ConversationSurface({ name, headingLevel, description, online, avatarUrl, features, children, canvas, members, memberCount, files, thumbnailSrc, documents, onOpenDocument, onRename, onCreateDocument, onCreateWhiteboard, pins, onUnpin, mentions, onOpenMention, recordings, onOpenRecording, onJumpToMessage, onStartCall, callModeFixed, onWatch, watchLabel, watchHint, watchViewerCount, callInProgress, headerActions, headerClassName, belowHeader, view: controlledView, onViewChange, className, 'data-testid': testId, }: ConversationSurfaceProps): JSX.Element;
 
 export declare interface ConversationSurfaceProps {
     /** Channel name, or the people in a DM. */
@@ -2427,6 +2429,12 @@ export declare interface ConversationSurfaceProps {
     headerActions?: ReactNode;
     /** Optional host gutter adjustment; identity, tabs and actions remain native. */
     headerClassName?: string;
+    /**
+     * A strip under the conversation header, above every view (2.552.0): a
+     * running call's `ActiveCallBanner`, say, so live state sits with the
+     * conversation instead of above its header. Nothing renders when omitted.
+     */
+    belowHeader?: ReactNode;
     /** Controlled view. Omit to let the surface keep its own. */
     view?: ConversationFeature;
     onViewChange?: (view: ConversationFeature) => void;

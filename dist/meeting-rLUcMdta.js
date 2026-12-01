@@ -26,7 +26,7 @@ import { t as P } from "./PresenceAvatars-g_VszLJh.js";
 import { t as ee } from "./FileUploadDrop-z-_9NxAY.js";
 import { t as F } from "./ActivityFeed-Dy1LIwGE.js";
 import { t as te } from "./ReactionsOverlay-D5BOC4gc.js";
-import { d as I, n as ne, t as L, u as re } from "./ConversationSurface-CcYKwsco.js";
+import { d as I, n as ne, t as L, u as re } from "./ConversationSurface-Wq7LFOtc.js";
 import { D as ie, N as R, O as ae, _ as oe, et as se, i as z, it as B, k as ce, n as le, nt as ue, q as de, s as fe, t as pe, x as V, y as H } from "./BreakoutRoomsPanel-WDQh11Nx.js";
 import { t as me } from "./useActiveSpeaker-BGKJU3Lb.js";
 import { c as he, o as ge, s as _e } from "./useDocumentImageUpload-BBSqY4cL.js";

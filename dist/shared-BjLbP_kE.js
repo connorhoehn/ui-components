@@ -31,7 +31,7 @@ import { t as We } from "./FilterPopover-D_DE8ZnC.js";
 import { t as Ge } from "./FormField-BwYLyidS.js";
 import { t as Ke } from "./SearchInput-CPnuBA94.js";
 import { n as qe } from "./Toolbar-CAQic0jU.js";
-import { n as Je, r as Ye, t as Xe } from "./DataTable-CXMYnjKP.js";
+import { n as Je, r as Ye, t as Xe } from "./DataTable-CMS9OYAW.js";
 import { t as Ze } from "./KeyValue-BnfGD3-K.js";
 import { t as Qe } from "./DropdownMenu-BhfFj91k.js";
 import { t as $e } from "./EmptyState-BUeW7XOr.js";
@@ -15147,22 +15147,26 @@ function jf({ participants: e, count: t, onClick: n, label: r, maxVisible: i = 3
 }
 //#endregion
 //#region src/components/hangout/ActiveCallBanner.tsx
-function Mf(e) {
+function Mf(e, t = e.length) {
+	let n = e.filter(Boolean).slice(0, 2), r = Math.max(0, t - n.length);
+	return n.length === 0 ? "" : r === 0 ? n.length === 1 ? n[0] : `${n[0]} and ${n[1]}` : r === 1 && e.length >= 3 && e[2] ? `${n.join(", ")} and ${e[2]}` : `${n.join(", ")} and ${r} ${r === 1 ? "other" : "others"}`;
+}
+function Nf(e) {
 	let t = Math.max(0, Math.floor(e / 1e3)), n = Math.floor(t / 3600), r = Math.floor(t % 3600 / 60), i = t % 60, a = String(r).padStart(2, "0"), o = String(i).padStart(2, "0");
 	return n > 0 ? `${n}:${a}:${o}` : `${a}:${o}`;
 }
-function Nf({ open: e, onJoin: t, onDismiss: n, lobbyLabel: r, elapsedMs: i = 0, participants: a, participantCount: o, loading: c = !1 }) {
-	let [l, u] = Y(null), [d, f] = Y(() => Date.now());
+function Pf({ open: e, onJoin: t, onDismiss: n, lobbyLabel: r, elapsedMs: i = 0, participants: a, participantCount: o, loading: c = !1, participantsLabel: l, joinDisabledReason: u }) {
+	let d = K(), [f, p] = Y(null), [m, h] = Y(() => Date.now());
 	if (G(() => {
 		if (!e) {
-			u(null);
+			p(null);
 			return;
 		}
-		u(Date.now()), f(Date.now());
-		let t = setInterval(() => f(Date.now()), 1e3);
+		p(Date.now()), h(Date.now());
+		let t = setInterval(() => h(Date.now()), 1e3);
 		return () => clearInterval(t);
 	}, [e]), !e) return null;
-	let p = l === null ? i : i + (d - l), m = o ?? a.length;
+	let g = f === null ? i : i + (m - f), _ = o ?? a.length, v = l ?? Mf(a.map((e) => e.name), _), y = !!u;
 	return /* @__PURE__ */ Q("div", {
 		role: "status",
 		"aria-live": "polite",
@@ -15177,31 +15181,33 @@ function Nf({ open: e, onJoin: t, onDismiss: n, lobbyLabel: r, elapsedMs: i = 0,
 			}),
 			/* @__PURE__ */ Q("div", {
 				className: "flex min-w-0 flex-1 flex-col gap-0.5",
-				children: [/* @__PURE__ */ Q("span", {
-					className: "text-[13px] font-semibold text-text-primary",
-					children: ["Call in progress", r ? /* @__PURE__ */ Q(X, { children: [
-						" ",
-						"in",
-						" ",
-						/* @__PURE__ */ Z("span", {
-							className: "font-mono text-[12px]",
-							children: r
-						})
-					] }) : null]
-				}), /* @__PURE__ */ Q("span", {
-					className: "flex items-center gap-2 text-[12px] text-text-secondary",
-					children: [/* @__PURE__ */ Q("span", {
+				children: [/* @__PURE__ */ Q(C, {
+					size: "sm",
+					weight: "semibold",
+					tone: "primary",
+					truncate: !0,
+					"data-testid": "active-call-title",
+					children: ["Call in progress", r ? /* @__PURE__ */ Q(X, { children: [" in ", /* @__PURE__ */ Z(C, {
+						weight: "semibold",
+						"data-testid": "active-call-lobby",
+						children: r
+					})] }) : null]
+				}), /* @__PURE__ */ Q(C, {
+					size: "xs",
+					tone: "secondary",
+					className: "flex items-center gap-2",
+					children: [/* @__PURE__ */ Q(C, {
 						"data-testid": "active-call-count",
 						children: [
-							m,
+							_,
 							" ",
-							m === 1 ? "person" : "people",
+							_ === 1 ? "person" : "people",
 							" in call"
 						]
-					}), i > 0 && /* @__PURE__ */ Z("span", {
-						className: "font-mono text-[12px]",
+					}), i > 0 && /* @__PURE__ */ Z(C, {
+						tabular: !0,
 						"data-testid": "active-call-elapsed",
-						children: Mf(p)
+						children: Nf(g)
 					})]
 				})]
 			}),
@@ -15225,36 +15231,54 @@ function Nf({ open: e, onJoin: t, onDismiss: n, lobbyLabel: r, elapsedMs: i = 0,
 					})
 				}, e.userId))
 			}),
+			v ? /* @__PURE__ */ Z(C, {
+				size: "xs",
+				tone: "secondary",
+				truncate: !0,
+				className: "max-w-[16rem]",
+				"data-testid": "active-call-names",
+				children: v
+			}) : null,
 			/* @__PURE__ */ Q("div", {
-				className: "flex shrink-0 items-center gap-2",
-				children: [/* @__PURE__ */ Z(s, {
-					variant: "ghost",
-					size: "sm",
-					onClick: n,
-					disabled: c,
-					"data-testid": "active-call-dismiss",
-					children: "Not now"
-				}), /* @__PURE__ */ Z(s, {
-					variant: "primary",
-					size: "sm",
-					onClick: () => {
-						t();
-					},
-					disabled: c,
-					"data-testid": "active-call-join",
-					children: c ? "Joining…" : "Join call"
-				})]
+				className: "flex shrink-0 flex-col items-end gap-1",
+				children: [/* @__PURE__ */ Q("div", {
+					className: "flex items-center gap-2",
+					children: [/* @__PURE__ */ Z(s, {
+						variant: "ghost",
+						size: "sm",
+						onClick: n,
+						disabled: c,
+						"data-testid": "active-call-dismiss",
+						children: "Not now"
+					}), /* @__PURE__ */ Z(s, {
+						variant: "primary",
+						size: "sm",
+						onClick: () => {
+							t();
+						},
+						disabled: c || y,
+						"data-testid": "active-call-join",
+						...y ? { "aria-describedby": d } : {},
+						children: c ? "Joining…" : "Join call"
+					})]
+				}), y ? /* @__PURE__ */ Z(C, {
+					size: "xs",
+					tone: "secondary",
+					id: d,
+					"data-testid": "active-call-join-reason",
+					children: u
+				}) : null]
 			})
 		]
 	});
 }
 //#endregion
 //#region src/components/hangout/ResumeCallDialog.tsx
-function Pf(e) {
+function Ff(e) {
 	let t = Math.max(0, Math.floor(e / 1e3)), n = Math.floor(t / 3600), r = Math.floor(t % 3600 / 60), i = t % 60, a = String(r).padStart(2, "0"), o = String(i).padStart(2, "0");
 	return n > 0 ? `${n}:${a}:${o}` : `${a}:${o}`;
 }
-function Ff({ open: e, onClose: t, onReconnect: n, callerName: r, lobbyName: i, elapsedMs: a, participants: o, loading: c = !1 }) {
+function If({ open: e, onClose: t, onReconnect: n, callerName: r, lobbyName: i, elapsedMs: a, participants: o, loading: c = !1 }) {
 	let [l, u] = Y(null), [d, f] = Y(() => Date.now());
 	G(() => {
 		if (!e) {
@@ -15325,7 +15349,7 @@ function Ff({ open: e, onClose: t, onReconnect: n, callerName: r, lobbyName: i, 
 						className: "font-mono text-[13px] text-text-primary",
 						"data-testid": "resume-call-elapsed",
 						"aria-live": "polite",
-						children: Pf(p)
+						children: Ff(p)
 					})]
 				}),
 				o.length > 0 && /* @__PURE__ */ Z("div", {
@@ -15358,7 +15382,7 @@ function Ff({ open: e, onClose: t, onReconnect: n, callerName: r, lobbyName: i, 
 }
 //#endregion
 //#region src/components/misc/errorCodes.ts
-var If = {
+var Lf = {
 	AUTH_TOKEN_MISSING: "No authentication token provided.",
 	AUTH_TOKEN_EXPIRED: "Your session token has expired. Please refresh your credentials.",
 	AUTH_TOKEN_INVALID: "The provided token is invalid or malformed.",
@@ -15382,9 +15406,9 @@ var If = {
 };
 //#endregion
 //#region src/components/misc/ErrorDisplay.tsx
-function Lf({ error: e }) {
+function Rf({ error: e }) {
 	if (!e) return null;
-	let t = If[e.code] ?? e.message;
+	let t = Lf[e.code] ?? e.message;
 	return /* @__PURE__ */ Q("div", {
 		className: "bg-danger-bg border border-danger-border rounded px-4 py-3 font-mono mt-2",
 		children: [
@@ -15410,7 +15434,7 @@ function Lf({ error: e }) {
 }
 //#endregion
 //#region src/components/misc/ErrorPanel.tsx
-function Rf({ errors: e }) {
+function zf({ errors: e }) {
 	return /* @__PURE__ */ Q("div", {
 		className: "border-t border-border pt-4 mt-4",
 		children: [/* @__PURE__ */ Q("h3", {
@@ -15446,7 +15470,7 @@ function Rf({ errors: e }) {
 					" ",
 					/* @__PURE__ */ Z("span", {
 						className: "text-text-primary",
-						children: If[e.code] ?? e.message
+						children: Lf[e.code] ?? e.message
 					}),
 					/* @__PURE__ */ Z("div", {
 						className: "text-text-tertiary text-[0.7rem]",
@@ -15459,7 +15483,7 @@ function Rf({ errors: e }) {
 }
 //#endregion
 //#region src/components/misc/EventLog.tsx
-function zf({ entries: e }) {
+function Bf({ entries: e }) {
 	let t = J(null);
 	return G(() => {
 		t.current?.scrollIntoView({ behavior: "smooth" });
@@ -15508,14 +15532,14 @@ function zf({ entries: e }) {
 }
 //#endregion
 //#region src/components/misc/TabbedEventLog.tsx
-var Bf = [
+var Vf = [
 	"Chat",
 	"Presence",
 	"Cursors",
 	"Reactions",
 	"System"
 ];
-function Vf(e, t) {
+function Hf(e, t) {
 	return e.filter((e) => {
 		let n = e.message.type;
 		if (!n) return t === "System";
@@ -15529,14 +15553,14 @@ function Vf(e, t) {
 		}
 	});
 }
-function Hf({ entries: e }) {
+function Uf({ entries: e }) {
 	let [t, n] = Y("Chat"), r = J(null);
 	G(() => {
 		r.current?.scrollIntoView({ behavior: "smooth" });
 	}, [e, t]);
 	let a = q(() => {
 		let t = {};
-		for (let n of Bf) t[n] = Vf(e, n);
+		for (let n of Vf) t[n] = Hf(e, n);
 		return t;
 	}, [e]), o = a[t];
 	return /* @__PURE__ */ Q("div", {
@@ -15559,7 +15583,7 @@ function Hf({ entries: e }) {
 			}),
 			/* @__PURE__ */ Z("div", {
 				className: "flex gap-2 mb-4 border-b border-border pb-4 flex-wrap",
-				children: Bf.map((e) => {
+				children: Vf.map((e) => {
 					let r = a[e].length;
 					return /* @__PURE__ */ Q("button", {
 						"data-ui-part": "",
@@ -15604,7 +15628,7 @@ function Hf({ entries: e }) {
 }
 //#endregion
 //#region src/components/misc/BigBrotherPanel.tsx
-function Uf(e) {
+function Wf(e) {
 	let t = e.detail;
 	switch (e.eventType) {
 		case "social.room.join": return {
@@ -15684,11 +15708,11 @@ function Uf(e) {
 		};
 	}
 }
-function Wf(e) {
+function Gf(e) {
 	let t = Date.now() - new Date(e).getTime(), n = Math.floor(t / 1e3);
 	return n < 60 ? "just now" : n < 3600 ? `${Math.floor(n / 60)}m ago` : e.slice(0, 10);
 }
-function Gf({ rooms: e, presenceUsers: t, activityEvents: n, activityIsLive: r }) {
+function Kf({ rooms: e, presenceUsers: t, activityEvents: n, activityIsLive: r }) {
 	return /* @__PURE__ */ Q("div", {
 		className: "flex flex-col gap-4",
 		children: [/* @__PURE__ */ Q("div", {
@@ -15771,7 +15795,7 @@ function Gf({ rooms: e, presenceUsers: t, activityEvents: n, activityIsLive: r }
 				}) : /* @__PURE__ */ Z("div", {
 					className: "max-h-[400px] overflow-y-auto",
 					children: n.map((e, t) => {
-						let { icon: r, text: i } = Uf(e);
+						let { icon: r, text: i } = Wf(e);
 						return /* @__PURE__ */ Q("div", {
 							className: `flex items-center gap-2 py-2 ${t < n.length - 1 ? "border-b border-surface-hover" : ""}`,
 							children: [
@@ -15789,7 +15813,7 @@ function Gf({ rooms: e, presenceUsers: t, activityEvents: n, activityIsLive: r }
 								}),
 								/* @__PURE__ */ Z("span", {
 									className: "text-xs text-text-tertiary shrink-0",
-									children: Wf(e.timestamp)
+									children: Gf(e.timestamp)
 								})
 							]
 						}, e.id);
@@ -15801,7 +15825,7 @@ function Gf({ rooms: e, presenceUsers: t, activityEvents: n, activityIsLive: r }
 }
 //#endregion
 //#region src/components/collaboration/CursorModeSelector.tsx
-var Kf = [
+var qf = [
 	{
 		mode: "freeform",
 		label: "Freeform"
@@ -15819,10 +15843,10 @@ var Kf = [
 		label: "Canvas"
 	}
 ];
-function qf({ activeMode: e, onModeChange: t }) {
+function Jf({ activeMode: e, onModeChange: t }) {
 	return /* @__PURE__ */ Z("div", {
 		className: "flex gap-2 mb-4",
-		children: Kf.map(({ mode: n, label: r }) => /* @__PURE__ */ Z("button", {
+		children: qf.map(({ mode: n, label: r }) => /* @__PURE__ */ Z("button", {
 			"data-ui-part": "",
 			onClick: () => t(n),
 			className: i("px-4 py-2 border-2 rounded-md cursor-pointer text-sm font-mono", n === e ? "bg-info text-white border-info" : "bg-surface text-text-primary border-border-emphasis"),
@@ -15832,7 +15856,7 @@ function qf({ activeMode: e, onModeChange: t }) {
 }
 //#endregion
 //#region src/components/collaboration/CursorCanvas.tsx
-function Jf({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height: i = 300 }) {
+function Yf({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height: i = 300 }) {
 	function a(e) {
 		let t = e.currentTarget.getBoundingClientRect();
 		n(e.clientX - t.left, e.clientY - t.top);
@@ -15877,15 +15901,15 @@ function Jf({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height
 }
 //#endregion
 //#region src/components/collaboration/TableCursorGrid.tsx
-var Yf = [
+var Xf = [
 	"A",
 	"B",
 	"C",
 	"D",
 	"E",
 	"F"
-], Xf = 10;
-function Zf({ cursors: e, localCursor: t, onCellClick: n }) {
+], Zf = 10;
+function Qf({ cursors: e, localCursor: t, onCellClick: n }) {
 	let r = null;
 	if (t && t.metadata.mode === "table") {
 		let e = t.position;
@@ -15903,13 +15927,13 @@ function Zf({ cursors: e, localCursor: t, onCellClick: n }) {
 		children: /* @__PURE__ */ Q("table", {
 			"data-ui-part": "",
 			className: "border-collapse w-full",
-			children: [/* @__PURE__ */ Z("thead", { children: /* @__PURE__ */ Q("tr", { children: [/* @__PURE__ */ Z("th", { className: "font-bold bg-surface-panel p-1.5 min-w-[40px] text-center border border-border" }), Yf.map((e) => /* @__PURE__ */ Z("th", {
+			children: [/* @__PURE__ */ Z("thead", { children: /* @__PURE__ */ Q("tr", { children: [/* @__PURE__ */ Z("th", { className: "font-bold bg-surface-panel p-1.5 min-w-[40px] text-center border border-border" }), Xf.map((e) => /* @__PURE__ */ Z("th", {
 				className: "font-bold bg-surface-panel p-1.5 min-w-[80px] text-center border border-border",
 				children: e
-			}, e))] }) }), /* @__PURE__ */ Z("tbody", { children: Array.from({ length: Xf }, (e, t) => /* @__PURE__ */ Q("tr", { children: [/* @__PURE__ */ Z("th", {
+			}, e))] }) }), /* @__PURE__ */ Z("tbody", { children: Array.from({ length: Zf }, (e, t) => /* @__PURE__ */ Q("tr", { children: [/* @__PURE__ */ Z("th", {
 				className: "font-bold bg-surface-panel p-1.5 min-w-[40px] text-center border border-border",
 				children: t + 1
-			}), Yf.map((e, a) => {
+			}), Xf.map((e, a) => {
 				let o = `${t},${a}`, s = i.get(o) ?? [];
 				return /* @__PURE__ */ Q("td", {
 					onClick: () => n(t, a),
@@ -15944,7 +15968,7 @@ function Zf({ cursors: e, localCursor: t, onCellClick: n }) {
 }
 //#endregion
 //#region src/components/collaboration/TextCursorEditor.tsx
-function Qf(e) {
+function $f(e) {
 	let t = window.getSelection();
 	if (!t || t.rangeCount === 0) return 0;
 	try {
@@ -15954,7 +15978,7 @@ function Qf(e) {
 		return 0;
 	}
 }
-function $f(e) {
+function ep(e) {
 	let t = window.getSelection();
 	if (!t || t.isCollapsed || t.rangeCount === 0) return null;
 	try {
@@ -15970,7 +15994,7 @@ function $f(e) {
 		return null;
 	}
 }
-function ep(e, t) {
+function tp(e, t) {
 	let n = {
 		top: 0,
 		left: 0,
@@ -15997,15 +16021,15 @@ function ep(e, t) {
 		return n;
 	}
 }
-var tp = "This is a shared document. Click here to set your cursor position. Select text to broadcast a selection range.";
-function np({ cursors: e, localCursor: t, onPositionChange: n }) {
+var np = "This is a shared document. Click here to set your cursor position. Select text to broadcast a selection range.";
+function rp({ cursors: e, localCursor: t, onPositionChange: n }) {
 	let r = J(null), [i, a] = Y(null), o = W((e) => {
 		a(e);
 	}, []);
 	function s() {
 		let e = i;
 		if (!e) return;
-		let t = Qf(e), r = $f(e);
+		let t = $f(e), r = ep(e);
 		n(t, r, !!r);
 	}
 	let c = [], l = [];
@@ -16038,10 +16062,10 @@ function np({ cursors: e, localCursor: t, onPositionChange: n }) {
 				onClick: s,
 				onKeyUp: s,
 				className: "outline-none min-h-[80px] whitespace-pre-wrap break-words text-text-primary",
-				children: tp
+				children: np
 			}),
 			u && c.map(({ cursor: e, position: t, color: n, initials: r }) => {
-				let i = ep(u, t);
+				let i = tp(u, t);
 				return /* @__PURE__ */ Q("div", {
 					className: "pointer-events-none",
 					children: [/* @__PURE__ */ Z("div", {
@@ -16066,7 +16090,7 @@ function np({ cursors: e, localCursor: t, onPositionChange: n }) {
 			u && t && t.metadata.mode === "text" && (() => {
 				let e = t.position;
 				if (e.position == null) return null;
-				let n = ep(u, e.position);
+				let n = tp(u, e.position);
 				return /* @__PURE__ */ Q("div", {
 					className: "pointer-events-none",
 					children: [/* @__PURE__ */ Z("div", {
@@ -16088,7 +16112,7 @@ function np({ cursors: e, localCursor: t, onPositionChange: n }) {
 				});
 			})(),
 			u && l.map(({ cursor: e, start: t, end: n, color: r }) => {
-				let i = ep(u, t), a = ep(u, n), o = Math.min(i.top, a.top) + 12, s = i.left + 12, c = a.left + 12, l = Math.max(c - s, 4), d = Math.max(i.height, a.height);
+				let i = tp(u, t), a = tp(u, n), o = Math.min(i.top, a.top) + 12, s = i.left + 12, c = a.left + 12, l = Math.max(c - s, 4), d = Math.max(i.height, a.height);
 				return /* @__PURE__ */ Z("div", {
 					className: "absolute z-[5] pointer-events-none",
 					style: {
@@ -16105,7 +16129,7 @@ function np({ cursors: e, localCursor: t, onPositionChange: n }) {
 }
 //#endregion
 //#region src/components/forms/ColorInput.tsx
-var rp = un(function({ value: e, onChange: t, disabled: n = !1, "aria-label": r, className: a, "data-testid": o }, s) {
+var ip = un(function({ value: e, onChange: t, disabled: n = !1, "aria-label": r, className: a, "data-testid": o }, s) {
 	return /* @__PURE__ */ Z("input", {
 		"data-ui-part": "",
 		ref: s,
@@ -16121,7 +16145,7 @@ var rp = un(function({ value: e, onChange: t, disabled: n = !1, "aria-label": r,
 });
 //#endregion
 //#region src/components/collaboration/CanvasCursorBoard.tsx
-function ip(e, t, n, r, i, a, o) {
+function ap(e, t, n, r, i, a, o) {
 	let s = e.current;
 	if (!s) return;
 	let c = document.createElement("div");
@@ -16144,20 +16168,20 @@ function ip(e, t, n, r, i, a, o) {
 	}, 1e3);
 	o?.add(u);
 }
-function ap(e) {
+function op(e) {
 	e.forEach((e) => clearTimeout(e)), e.clear();
 }
-function op({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height: a = 300 }) {
+function sp({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height: a = 300 }) {
 	let [o, s] = Y("brush"), [c, l] = Y("#007bff"), [u, d] = Y(5), f = J(null), p = J(null), m = J(/* @__PURE__ */ new Set());
 	G(() => {
 		let e = m.current;
 		return () => {
-			ap(e), p.current !== null && (clearTimeout(p.current), p.current = null);
+			op(e), p.current !== null && (clearTimeout(p.current), p.current = null);
 		};
 	}, []);
 	let h = W((e) => {
 		let t = e.currentTarget.getBoundingClientRect(), r = e.clientX - t.left, i = e.clientY - t.top;
-		ip(f, r, i, o, c, u, m.current), p.current === null && (n(r, i, o, c, u), p.current = setTimeout(() => {
+		ap(f, r, i, o, c, u, m.current), p.current === null && (n(r, i, o, c, u), p.current = setTimeout(() => {
 			p.current = null;
 		}, 50));
 	}, [
@@ -16196,7 +16220,7 @@ function op({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height
 				children: [/* @__PURE__ */ Z("span", {
 					className: "text-[11px] text-neutral",
 					children: "Color:"
-				}), /* @__PURE__ */ Z(rp, {
+				}), /* @__PURE__ */ Z(ip, {
 					value: c,
 					onChange: l,
 					"aria-label": "Cursor color"
@@ -16254,7 +16278,7 @@ function op({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height
 			})(),
 			v.map((e) => {
 				let t = e.position.x, n = e.position.y, r = Rt(e.metadata.displayName ?? e.clientId), i = Lt(e.metadata.displayName ?? e.clientId.slice(0, 2)), a = e.metadata.tool ?? "brush", o = e.metadata.size ?? 5;
-				return /* @__PURE__ */ Z(sp, {
+				return /* @__PURE__ */ Z(cp, {
 					x: t,
 					y: n,
 					color: r,
@@ -16267,13 +16291,13 @@ function op({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height
 		]
 	})] });
 }
-function sp({ x: e, y: t, color: n, initials: r, tool: i, size: a, boardRef: o }) {
+function cp({ x: e, y: t, color: n, initials: r, tool: i, size: a, boardRef: o }) {
 	let s = J(/* @__PURE__ */ new Set());
 	return G(() => {
-		ip(o, e, t, i, n, a, s.current);
+		ap(o, e, t, i, n, a, s.current);
 	}, [e, t]), G(() => {
 		let e = s.current;
-		return () => ap(e);
+		return () => op(e);
 	}, []), /* @__PURE__ */ Q("div", {
 		className: "absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10 pointer-events-none select-none",
 		style: {
@@ -16298,7 +16322,7 @@ function sp({ x: e, y: t, color: n, initials: r, tool: i, size: a, boardRef: o }
 }
 //#endregion
 //#region src/components/collaboration/SharedTextEditor.tsx
-var cp = [
+var lp = [
 	{
 		cmd: "bold",
 		label: "B",
@@ -16345,7 +16369,7 @@ var cp = [
 		title: "Align right"
 	}
 ];
-function lp({ content: e, applyLocalEdit: t, disabled: n = !1, hasConflict: r = !1, onDismissConflict: a }) {
+function up({ content: e, applyLocalEdit: t, disabled: n = !1, hasConflict: r = !1, onDismissConflict: a }) {
 	let o = J(null), s = J(!1);
 	G(() => {
 		!o.current || s.current || o.current.textContent !== e && (o.current.textContent = e);
@@ -16361,7 +16385,7 @@ function lp({ content: e, applyLocalEdit: t, disabled: n = !1, hasConflict: r = 
 		/* @__PURE__ */ Q("div", {
 			className: "flex gap-1 flex-wrap mb-2 items-center",
 			children: [
-				cp.map(({ cmd: e, label: t, title: r }) => /* @__PURE__ */ Z("button", {
+				lp.map(({ cmd: e, label: t, title: r }) => /* @__PURE__ */ Z("button", {
 					"data-ui-part": "",
 					onMouseDown: (t) => {
 						t.preventDefault(), c(e);
@@ -16430,7 +16454,7 @@ function lp({ content: e, applyLocalEdit: t, disabled: n = !1, hasConflict: r = 
 }
 //#endregion
 //#region src/components/collaboration/ReactionButtons.tsx
-var up = [
+var dp = [
 	"❤️",
 	"😂",
 	"👍",
@@ -16444,10 +16468,10 @@ var up = [
 	"💯",
 	"🚀"
 ];
-function dp({ onReact: e, disabled: t = !1 }) {
+function fp({ onReact: e, disabled: t = !1 }) {
 	return /* @__PURE__ */ Z("div", {
 		className: "flex gap-1 flex-wrap",
-		children: up.map((n) => /* @__PURE__ */ Z("button", {
+		children: dp.map((n) => /* @__PURE__ */ Z("button", {
 			"data-ui-part": "",
 			onClick: () => e(n),
 			disabled: t,
@@ -16459,7 +16483,7 @@ function dp({ onReact: e, disabled: t = !1 }) {
 }
 //#endregion
 //#region src/components/misc/PanelsView.tsx
-function fp({ connectionState: e, onReact: t, chatMessages: n, onChatSend: r, cursors: i, localCursor: a, activeMode: o, onModeChange: s, onFreeformMove: c, onTableClick: l, onTextChange: u, onCanvasMove: d, crdtContent: f, applyLocalEdit: p, hasConflict: m, onDismissConflict: h, onTyping: g, typingUsers: _, idToken: v, sendMessage: y, onMessage: b }) {
+function pp({ connectionState: e, onReact: t, chatMessages: n, onChatSend: r, cursors: i, localCursor: a, activeMode: o, onModeChange: s, onFreeformMove: c, onTableClick: l, onTextChange: u, onCanvasMove: d, crdtContent: f, applyLocalEdit: p, hasConflict: m, onDismissConflict: h, onTyping: g, typingUsers: _, idToken: v, sendMessage: y, onMessage: b }) {
 	return /* @__PURE__ */ Q(X, { children: [
 		/* @__PURE__ */ Q("div", {
 			className: "bg-surface border border-border rounded-lg p-5",
@@ -16481,26 +16505,26 @@ function fp({ connectionState: e, onReact: t, chatMessages: n, onChatSend: r, cu
 					className: "text-xs font-semibold uppercase tracking-wide text-text-secondary m-0 mb-3",
 					children: "Cursors"
 				}),
-				/* @__PURE__ */ Z(qf, {
+				/* @__PURE__ */ Z(Jf, {
 					activeMode: o,
 					onModeChange: s
 				}),
-				o === "freeform" && /* @__PURE__ */ Z(Jf, {
+				o === "freeform" && /* @__PURE__ */ Z(Yf, {
 					cursors: i,
 					localCursor: a,
 					onMouseMove: c
 				}),
-				o === "table" && /* @__PURE__ */ Z(Zf, {
+				o === "table" && /* @__PURE__ */ Z(Qf, {
 					cursors: i,
 					localCursor: a,
 					onCellClick: l
 				}),
-				o === "text" && /* @__PURE__ */ Z(np, {
+				o === "text" && /* @__PURE__ */ Z(rp, {
 					cursors: i,
 					localCursor: a,
 					onPositionChange: u
 				}),
-				o === "canvas" && /* @__PURE__ */ Z(op, {
+				o === "canvas" && /* @__PURE__ */ Z(sp, {
 					cursors: i,
 					localCursor: a,
 					onMouseMove: d
@@ -16512,7 +16536,7 @@ function fp({ connectionState: e, onReact: t, chatMessages: n, onChatSend: r, cu
 			children: [/* @__PURE__ */ Z("p", {
 				className: "text-xs font-semibold uppercase tracking-wide text-text-secondary m-0 mb-3",
 				children: "Reactions"
-			}), /* @__PURE__ */ Z(dp, {
+			}), /* @__PURE__ */ Z(fp, {
 				onReact: t,
 				disabled: e !== "connected"
 			})]
@@ -16522,7 +16546,7 @@ function fp({ connectionState: e, onReact: t, chatMessages: n, onChatSend: r, cu
 			children: [/* @__PURE__ */ Z("p", {
 				className: "text-xs font-semibold uppercase tracking-wide text-text-secondary m-0 mb-3",
 				children: "Shared Document"
-			}), /* @__PURE__ */ Z(lp, {
+			}), /* @__PURE__ */ Z(up, {
 				content: f,
 				applyLocalEdit: p,
 				disabled: e !== "connected",
@@ -16543,7 +16567,7 @@ function fp({ connectionState: e, onReact: t, chatMessages: n, onChatSend: r, cu
 }
 //#endregion
 //#region src/components/misc/DisconnectReconnect.tsx
-function pp({ connectionState: e, onDisconnect: t, onReconnect: n }) {
+function mp({ connectionState: e, onDisconnect: t, onReconnect: n }) {
 	let r = e === "disconnected", a = e === "connected" || e === "connecting" || e === "reconnecting";
 	return /* @__PURE__ */ Q("div", {
 		className: "flex items-center gap-3 flex-wrap",
@@ -16571,16 +16595,16 @@ function pp({ connectionState: e, onDisconnect: t, onReconnect: n }) {
 }
 //#endregion
 //#region src/components/shared/AppBrand.tsx
-var mp = {
+var hp = {
 	md: "h-7 w-7 [&_img]:h-7 [&_img]:w-7 [&_svg]:h-5 [&_svg]:w-5",
 	sm: "h-6 w-6 [&_img]:h-6 [&_img]:w-6 [&_svg]:h-4 [&_svg]:w-4"
 };
-function hp({ mark: e, name: t, secondary: n, href: r, onClick: a, size: o = "md", "aria-label": s, className: c, "data-testid": l = "app-brand" }) {
+function gp({ mark: e, name: t, secondary: n, href: r, onClick: a, size: o = "md", "aria-label": s, className: c, "data-testid": l = "app-brand" }) {
 	let u = /* @__PURE__ */ Q(X, { children: [
 		e != null && /* @__PURE__ */ Z("span", {
 			"aria-hidden": "true",
 			"data-ui-part": "app-brand-mark",
-			className: i("grid flex-none place-items-center overflow-hidden rounded-md bg-primary/10 text-primary [&_img]:object-contain", mp[o]),
+			className: i("grid flex-none place-items-center overflow-hidden rounded-md bg-primary/10 text-primary [&_img]:object-contain", hp[o]),
 			children: e
 		}),
 		/* @__PURE__ */ Z(S, {
@@ -16620,7 +16644,7 @@ function hp({ mark: e, name: t, secondary: n, href: r, onClick: a, size: o = "md
 }
 //#endregion
 //#region src/components/shared/ThemeModeToggle.tsx
-function gp({ mode: e, onModeChange: t, size: n = "sm", disabled: r, className: i, "data-testid": a = "theme-mode-toggle" }) {
+function _p({ mode: e, onModeChange: t, size: n = "sm", disabled: r, className: i, "data-testid": a = "theme-mode-toggle" }) {
 	let o = e === "dark", s = o ? "Switch to light mode" : "Switch to dark mode";
 	return /* @__PURE__ */ Z(B, {
 		"aria-label": s,
@@ -16637,4 +16661,4 @@ function gp({ mode: e, onModeChange: t, size: n = "sm", disabled: r, className: 
 	});
 }
 //#endregion
-export { Ju as $, Ma as $n, Wr as $r, Nc as $t, Bd as A, Mo as An, ki as Ar, kl as At, bd as B, bo as Bn, pi as Br, il as Bt, mf as C, Wn as Ci, cs as Cn, Ji as Cr, Ql as Ct, $d as D, xn as Di, zo as Dn, Pi as Dr, Vl as Dt, qd as E, Mn as Ei, qo as En, Ii as Er, Ul as Et, Dd as F, Oo as Fn, vi as Fr, Dl as Ft, ud as G, Da as Gn, li as Gr, Uc as Gt, pd as H, Ya as Hn, Gr as Hr, Qc as Ht, Td as I, To as In, _i as Ir, Ol as It, td as J, Ia as Jn, qr as Jr, Bc as Jt, Qu as K, Oa as Kn, Yr as Kr, Hc as Kt, hd as L, wo as Ln, gi as Lr, hl as Lt, zd as M, jo as Mn, Ti as Mr, wl as Mt, Ld as N, Po as Nn, Ci as Nr, Tl as Nt, Kd as O, Lo as On, ji as Or, Bl as Ot, Id as P, ko as Pn, yi as Pr, El as Pt, Zu as Q, ja as Qn, ai as Qr, Pc as Qt, Cd as R, So as Rn, fi as Rr, ol as Rt, tf as S, Bn as Si, us as Sn, $i as Sr, tu as St, Jd as T, Hn as Ti, Jo as Tn, Ri as Tr, Wl as Tt, dd as U, so as Un, di as Ur, Kc as Ut, md as V, eo as Vn, ui as Vr, $c as Vt, cd as W, qa as Wn, ri as Wr, Wc as Wt, Wu as X, Aa as Xn, Jr as Xr, Ic as Xt, Gu as Y, Wa as Yn, Kr as Yr, Lc as Yt, Ku as Z, ka as Zn, si as Zr, Fc as Zt, kf as _, Qn as _i, ks as _n, ia as _r, iu as _t, rp as a, Or as ai, $s as an, Ea as ar, ju as at, Tf as b, Yn as bi, Ss as bn, ta as br, nu as bt, zf as c, jr as ci, Bs as cn, ba as cr, wu as ct, If as d, Er as di, Ls as dn, va as dr, pu as dt, Hr as ei, Ac as en, za as er, qu as et, Ff as f, cr as fi, Fs as fn, ga as fr, mu as ft, Of as g, nr as gi, As as gn, la as gr, au as gt, Af as h, $n as hi, js as hn, fa as hr, ou as ht, fp as i, yr as ii, ec as in, Ha as ir, Mu as it, Hd as j, Ao as jn, Oi as jr, Al as jt, Wd as k, Ro as kn, Ai as kr, zl as kt, Rf as l, mr as li, Rs as ln, ya as lr, Su as lt, jf as m, ir as mi, Ms as mn, ma as mr, su as mt, hp as n, lr as ni, jc as nn, La as nr, Iu as nt, Gf as o, Ar as oi, Ys as on, Sa as or, Eu as ot, Nf as p, or as pi, Ps as pn, ha as pr, cu as pt, nd as q, Ra as qn, ei as qr, Vc as qt, pp as r, zr as ri, Dc as rn, Ga as rr, Nu as rt, Hf as s, Fr as si, Us as sn, xa as sr, Tu as st, gp as t, ur as ti, kc as tn, Va as tr, Vu as tt, Lf as u, xr as ui, zs as un, _a as ur, hu as ut, Ef as v, Xn as vi, Os as vn, ca as vr, uu as vt, ef as w, zn as wi, $o as wn, Wi as wr, Zl as wt, yf as x, Vn as xi, ps as xn, ea as xr, $l as xt, bf as y, Jn as yi, Ds as yn, ra as yr, ru as yt, wd as z, vo as zn, mi as zr, pl as zt };
+export { Zu as $, ja as $n, ai as $r, Pc as $t, Wd as A, Ro as An, Ai as Ar, zl as At, wd as B, vo as Bn, mi as Br, pl as Bt, tf as C, Bn as Ci, us as Cn, $i as Cr, tu as Ct, qd as D, Mn as Di, qo as Dn, Ii as Dr, Ul as Dt, Jd as E, Hn as Ei, Jo as En, Ri as Er, Wl as Et, Id as F, ko as Fn, yi as Fr, El as Ft, cd as G, qa as Gn, ri as Gr, Wc as Gt, md as H, eo as Hn, ui as Hr, $c as Ht, Dd as I, Oo as In, vi as Ir, Dl as It, nd as J, Ra as Jn, ei as Jr, Vc as Jt, ud as K, Da as Kn, li as Kr, Uc as Kt, Td as L, To as Ln, _i as Lr, Ol as Lt, Hd as M, Ao as Mn, Oi as Mr, Al as Mt, zd as N, jo as Nn, Ti as Nr, wl as Nt, $d as O, xn as Oi, zo as On, Pi as Or, Vl as Ot, Ld as P, Po as Pn, Ci as Pr, Tl as Pt, Ku as Q, ka as Qn, si as Qr, Fc as Qt, hd as R, wo as Rn, gi as Rr, hl as Rt, yf as S, Vn as Si, ps as Sn, ea as Sr, $l as St, ef as T, zn as Ti, $o as Tn, Wi as Tr, Zl as Tt, pd as U, Ya as Un, Gr as Ur, Qc as Ut, bd as V, bo as Vn, pi as Vr, il as Vt, dd as W, so as Wn, di as Wr, Kc as Wt, Gu as X, Wa as Xn, Kr as Xr, Lc as Xt, td as Y, Ia as Yn, qr as Yr, Bc as Yt, Wu as Z, Aa as Zn, Jr as Zr, Ic as Zt, Of as _, nr as _i, As as _n, la as _r, au as _t, ip as a, yr as ai, ec as an, Ha as ar, Mu as at, bf as b, Jn as bi, Ds as bn, ra as br, ru as bt, Bf as c, Fr as ci, Us as cn, xa as cr, Tu as ct, Lf as d, xr as di, zs as dn, _a as dr, hu as dt, Wr as ei, Nc as en, Ma as er, Ju as et, If as f, Er as fi, Ls as fn, va as fr, pu as ft, Af as g, $n as gi, js as gn, fa as gr, ou as gt, jf as h, ir as hi, Ms as hn, ma as hr, su as ht, pp as i, zr as ii, Dc as in, Ga as ir, Nu as it, Bd as j, Mo as jn, ki as jr, kl as jt, Kd as k, Lo as kn, ji as kr, Bl as kt, zf as l, jr as li, Bs as ln, ba as lr, wu as lt, Mf as m, or as mi, Ps as mn, ha as mr, cu as mt, gp as n, ur as ni, kc as nn, Va as nr, Vu as nt, Kf as o, Or as oi, $s as on, Ea as or, ju as ot, Pf as p, cr as pi, Fs as pn, ga as pr, mu as pt, Qu as q, Oa as qn, Yr as qr, Hc as qt, mp as r, lr as ri, jc as rn, La as rr, Iu as rt, Uf as s, Ar as si, Ys as sn, Sa as sr, Eu as st, _p as t, Hr as ti, Ac as tn, za as tr, qu as tt, Rf as u, mr as ui, Rs as un, ya as ur, Su as ut, kf as v, Qn as vi, ks as vn, ia as vr, iu as vt, mf as w, Wn as wi, cs as wn, Ji as wr, Ql as wt, Tf as x, Yn as xi, Ss as xn, ta as xr, nu as xt, Ef as y, Xn as yi, Os as yn, ca as yr, uu as yt, Cd as z, So as zn, fi as zr, ol as zt };

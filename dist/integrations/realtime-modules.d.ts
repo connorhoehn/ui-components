@@ -2048,6 +2048,12 @@ declare interface ConversationSurfaceProps {
     headerActions?: ReactNode;
     /** Optional host gutter adjustment; identity, tabs and actions remain native. */
     headerClassName?: string;
+    /**
+     * A strip under the conversation header, above every view (2.552.0): a
+     * running call's `ActiveCallBanner`, say, so live state sits with the
+     * conversation instead of above its header. Nothing renders when omitted.
+     */
+    belowHeader?: ReactNode;
     /** Controlled view. Omit to let the surface keep its own. */
     view?: ConversationFeature;
     onViewChange?: (view: ConversationFeature) => void;

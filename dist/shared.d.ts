@@ -192,7 +192,7 @@ export declare interface ActionRowsLeaf extends Omit<ActionRowListProps, 'classN
 /** Row tint. `neutral` (and absent) draws none. */
 export declare type ActionRowTone = Exclude<Tone, 'neutral'> | 'neutral';
 
-export declare function ActiveCallBanner({ open, onJoin, onDismiss, lobbyLabel, elapsedMs, participants, participantCount, loading, }: ActiveCallBannerProps): JSX.Element | null;
+export declare function ActiveCallBanner({ open, onJoin, onDismiss, lobbyLabel, elapsedMs, participants, participantCount, loading, participantsLabel, joinDisabledReason, }: ActiveCallBannerProps): JSX.Element | null;
 
 /** Thin participant shape — same contract as ResumeCallParticipant:
  *  caller MUST pass safeDisplayName output, never a raw UUID. */
@@ -225,7 +225,21 @@ export declare interface ActiveCallBannerProps {
     participantCount?: number;
     /** True while the join attempt is in flight. */
     loading?: boolean;
+    /**
+     * Who is in the call, as text beside the faces (2.552.0). Default: the
+     * participants' names ("Ana Ruiz, Bea Long and 2 others"); pass '' to
+     * show none.
+     */
+    participantsLabel?: string;
+    /**
+     * Why Join is off (2.552.0): the button is disabled and this reason shows
+     * under it, e.g. "Calls are off in this environment".
+     */
+    joinDisabledReason?: string | null;
 }
+
+/** "Ana", "Ana and Bea", "Ana, Bea and Cy", "Ana, Bea and 3 others". */
+export declare function activeCallParticipantsLabel(names: readonly string[], total?: number): string;
 
 export declare const activeNavItemClassName = "block px-[14px] py-2 border-l-[3px] border-primary bg-primary/8 text-text-primary no-underline cursor-pointer";
 
@@ -2983,7 +2997,7 @@ export declare function dataAccentProps(accent: DataAccent | undefined): {
 
 export declare type DataAccentSlot = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
-export declare function DataTable<T>({ rowHeight, columnGroups, stickyFirstColumn, data: dataProp, columns: columnsProp, keyField, onRowClick, rowActions, rowActionsHeader, rowActionsHeaderHidden, searchable, searchPlaceholder, pageSize, emptyMessage, loading, loadingRows, frameless, size, striped, narrow, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, selectedKey, revealSelection, isRowSelected, headerCase, responsiveColumns, hiddenColumnsControl, className, 'data-testid': testId, staticRows, rowChildren, expandedKeys, onExpandedChange, defaultExpanded, childColumns, }: DataTableProps<T>): JSX.Element;
+export declare function DataTable<T>({ rowHeight, columnGroups, stickyFirstColumn, data: dataProp, columns: columnsProp, keyField, onRowClick, rowTestId, rowClassName, rowActions, rowActionsHeader, rowActionsHeaderHidden, searchable, searchPlaceholder, pageSize, emptyMessage, loading, loadingRows, frameless, size, striped, narrow, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, selectedKey, revealSelection, isRowSelected, headerCase, responsiveColumns, hiddenColumnsControl, className, 'data-testid': testId, staticRows, rowChildren, expandedKeys, onExpandedChange, defaultExpanded, childColumns, }: DataTableProps<T>): JSX.Element;
 
 /** A column's form in a child row of an expandable `DataTable` (`childColumns`). */
 export declare interface DataTableChildColumn<T> {
@@ -3126,6 +3140,10 @@ export declare interface DataTableProps<T> {
     /** Stable id for each row. Used as React key. */
     keyField: (row: T) => string;
     onRowClick?: (row: T) => void;
+    /** A `data-testid` for each body row (2.552.0), e.g. `(r) => \`call-log-row-${r.id}\``. */
+    rowTestId?: (row: T) => string | undefined;
+    /** Extra classes for one body row (2.552.0): a tone for a row's state. Wins over the stripe. */
+    rowClassName?: (row: T) => string | undefined;
     /** Per-row trailing action cell (buttons, menu, etc.). */
     rowActions?: (row: T) => ReactNode;
     /**

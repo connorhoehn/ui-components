@@ -18,6 +18,9 @@ import { useEditor } from '@tiptap/react';
 import { XmlFragment } from 'yjs';
 import * as Y from 'yjs';
 
+/** The title an accepted ring's call shows: the host's `ringTitle`, else the ring's `title`, else the caller's name (2.552.0). */
+export declare function acceptedRingTitle(ring: CallBlockRing, ringTitle?: (ring: CallBlockRing) => string | null | undefined): string;
+
 export declare function acceptsDocumentImage(file: File): boolean;
 
 /** How many lines `mode="history"` shows when `lines` is omitted. */
@@ -471,11 +474,13 @@ export declare interface CallBlockCall extends RMConversationCallSource {
         reason: string | null;
         sessionId: string;
     } | null;
+    /** `title` (realtime-modules 0.157.0) travels on the ring: a page call passes the page's name. */
     start(targets: {
         userId: string;
         displayName?: string;
     }[], opts?: {
         audioOnly?: boolean;
+        title?: string;
     }): Promise<void>;
     accept(ring?: never): Promise<void>;
     rejoin(opts?: {
@@ -595,6 +600,8 @@ export declare interface CallBlockProps {
 export declare interface CallBlockRing extends RMIncomingConversationCall {
     lobbyName: string;
     channel: string | null;
+    /** What the caller says the call is about (a page call: the page's name). realtime-modules 0.157.0; absent on older pins. */
+    title?: string;
 }
 
 export declare interface CallBlockView {
@@ -806,6 +813,12 @@ export declare interface CallHostProviderProps {
     connectionState: string;
     /** Accept was pressed on a ring: open the page the call is about. */
     onAccept?: (ring: CallBlockRing) => void;
+    /**
+     * The title an accepted ring's call shows (2.552.0). Default: the ring's
+     * `title` when the caller sent one (a page call carries the page's name),
+     * else the caller's name. Return null or '' to fall back to that default.
+     */
+    ringTitle?: (ring: CallBlockRing) => string | null | undefined;
     onCallEvent?: OnCallHostEvent;
     /**
      * The app's directory: a call participant's name and picture when the call
@@ -848,6 +861,24 @@ export declare interface CallHostProviderProps {
     children: ReactNode;
 }
 
+/** Why no call can start here at all, in the bar's words; null when one can. */
+export declare function callHostUnavailable(input: {
+    gatewayConfigured: boolean;
+    platformApiUrl: string | null;
+    signedIn: boolean;
+    connectionState: string;
+}): string | null;
+
+/**
+ * Why calls are off, in an operator's words (which setting is missing), or
+ * null when nothing is misconfigured. For the host's log, never the screen
+ * (2.552.0).
+ */
+export declare function callHostUnavailableDetail(input: {
+    gatewayConfigured: boolean;
+    platformApiUrl: string | null;
+}): string | null;
+
 export declare interface CallHostValue<C extends CallBlockCall> {
     call: C;
     /**
@@ -885,6 +916,8 @@ export declare interface CallHostValue<C extends CallBlockCall> {
     platformApiUrl: string | null;
     /** Why no call can start here at all (no gateway, no platform-api, signed out, connecting), or null. */
     unavailableReason: string | null;
+    /** The configuration behind `unavailableReason` (which setting is missing), for the host's log; null when none (2.552.0). */
+    unavailableDetail: string | null;
     /** Opens the device check on request (clears the remembered skip). */
     checkDevices(): void;
     /**
@@ -2385,6 +2418,12 @@ declare interface ConversationSurfaceProps {
     headerActions?: ReactNode;
     /** Optional host gutter adjustment; identity, tabs and actions remain native. */
     headerClassName?: string;
+    /**
+     * A strip under the conversation header, above every view (2.552.0): a
+     * running call's `ActiveCallBanner`, say, so live state sits with the
+     * conversation instead of above its header. Nothing renders when omitted.
+     */
+    belowHeader?: ReactNode;
     /** Controlled view. Omit to let the surface keep its own. */
     view?: ConversationFeature;
     onViewChange?: (view: ConversationFeature) => void;

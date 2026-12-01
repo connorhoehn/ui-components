@@ -8,18 +8,18 @@ import { t as s } from "../Switch-DolksIFk.js";
 import { C as c, E as l, w as u } from "../BreakoutRoomsPanel-WDQh11Nx.js";
 import { n as d, r as f } from "../RecordingConsentNotice-GWXfDSOg.js";
 import { i as p, n as m, r as h, t as g } from "../useDocumentImageUpload-BBSqY4cL.js";
-import { $ as _, A as v, B as y, C as b, Ct as x, D as S, E as C, F as w, G as T, H as E, I as D, J as O, K as k, L as A, M as j, N as M, O as N, P, Q as F, R as ee, S as te, St as ne, T as re, U as I, V as L, W as R, X as ie, Y as ae, Z as oe, _ as z, _t as se, a as ce, at as le, b as B, bt as ue, c as V, ct as de, d as fe, dt as pe, et as me, f as he, ft as H, g as ge, gt as _e, h as ve, ht as U, i as ye, it as be, j as W, k as xe, l as Se, lt as Ce, m as we, mt as Te, n as Ee, nt as De, o as Oe, ot as ke, p as Ae, pt as je, q as Me, r as Ne, rt as Pe, s as Fe, st as Ie, t as Le, tt as Re, u as ze, ut as Be, v as Ve, vt as He, w as Ue, wt as We, x as Ge, xt as Ke, y as qe, yt as Je, z as Ye } from "../meeting-pIWEX_BL.js";
-import { createContext as Xe, useCallback as G, useContext as K, useEffect as q, useLayoutEffect as Ze, useMemo as J, useRef as Y, useState as X, useSyncExternalStore as Qe } from "react";
-import { Fragment as $e, jsx as Z, jsxs as Q } from "react/jsx-runtime";
-import { createPortal as et } from "react-dom";
+import { $ as _, A as v, B as y, C as b, Ct as x, D as S, E as C, F as w, G as T, H as E, I as D, J as O, K as k, L as A, M as j, N as M, O as N, P, Q as F, R as I, S as ee, St as te, T as ne, U as re, V as L, W as R, X as z, Y as ie, Z as ae, _ as oe, _t as B, a as se, at as ce, b as le, bt as V, c as ue, ct as de, d as fe, dt as pe, et as me, f as he, ft as ge, g as _e, gt as H, h as ve, ht as ye, i as be, it as xe, j as U, k as Se, l as Ce, lt as W, m as we, mt as Te, n as Ee, nt as De, o as Oe, ot as ke, p as G, pt as Ae, q as je, r as Me, rt as Ne, s as Pe, st as Fe, t as Ie, tt as Le, u as Re, ut as ze, v as Be, vt as Ve, w as He, wt as Ue, x as We, xt as Ge, y as Ke, yt as qe, z as Je } from "../meeting-rLUcMdta.js";
+import { createContext as Ye, useCallback as K, useContext as q, useEffect as J, useLayoutEffect as Xe, useMemo as Y, useRef as X, useState as Z, useSyncExternalStore as Ze } from "react";
+import { Fragment as Qe, jsx as Q, jsxs as $ } from "react/jsx-runtime";
+import { createPortal as $e } from "react-dom";
 //#region src/integrations/realtime/callBlockModel.ts
-var tt = [], nt = [
+var et = [], tt = [
 	"stage",
 	"composer",
 	"page",
 	"block",
 	"pane"
-], rt = class {
+], nt = class {
 	claims = [];
 	listeners = /* @__PURE__ */ new Set();
 	claim(e, t = "page", n = {}) {
@@ -29,7 +29,7 @@ var tt = [], nt = [
 			target: e,
 			placement: t,
 			compact: !!n.compact,
-			documents: n.documents ?? tt,
+			documents: n.documents ?? et,
 			fit: n.fit ?? "width"
 		}], this.emit(), () => {
 			let e = this.claims.length;
@@ -37,14 +37,14 @@ var tt = [], nt = [
 		};
 	}
 	top() {
-		for (let e of nt) for (let t = this.claims.length - 1; t >= 0; --t) if (this.claims[t].placement === e) return this.claims[t];
+		for (let e of tt) for (let t = this.claims.length - 1; t >= 0; --t) if (this.claims[t].placement === e) return this.claims[t];
 		return null;
 	}
 	current = () => this.top()?.target ?? null;
 	placement = () => this.top()?.placement ?? "footer";
 	compact = () => this.top()?.compact ?? !1;
 	fit = () => this.top()?.fit ?? "width";
-	documents = () => this.top()?.documents ?? tt;
+	documents = () => this.top()?.documents ?? et;
 	pageClaimed = () => this.claims.some((e) => e.placement !== "pane");
 	subscribe = (e) => (this.listeners.add(e), () => {
 		this.listeners.delete(e);
@@ -53,20 +53,20 @@ var tt = [], nt = [
 		for (let e of this.listeners) e();
 	}
 };
-function it(e, t = !1) {
+function rt(e, t = !1) {
 	return e === "stage" ? "stage" : e === "composer" || e === "block" ? "compact" : e === "pane" ? "grid" : "shelf";
 }
-function at(e) {
+function it(e) {
 	return e > 0 && e < 640;
 }
-function $(e, t) {
+function at(e, t) {
 	return t && e !== "idle" && e !== "ringing";
 }
 function ot(e, t) {
-	return $(e, t) && e !== "ended" && e !== "failed";
+	return at(e, t) && e !== "ended" && e !== "failed";
 }
 function st(e, t, n) {
-	return !e || !$(t, !0) ? !1 : n.some((t) => !!t && (t === e.lobbyName || t === e.channel));
+	return !e || !at(t, !0) ? !1 : n.some((t) => !!t && (t === e.lobbyName || t === e.channel));
 }
 function ct(e) {
 	if (!e) return {
@@ -128,12 +128,24 @@ function vt(e) {
 //#endregion
 //#region src/integrations/realtime/CallBlockHost.tsx
 var yt = (e, t) => e === "start" ? `Start a ${t}` : e === "check" ? "Check your devices" : `Join the ${t}`, bt = (e) => e.charAt(0).toUpperCase() + e.slice(1), xt = "__unbound__", St = () => "", Ct = () => () => {}, wt = () => null, Tt = () => "footer", Et = () => !1, Dt = [], Ot = () => Dt, kt = () => "width", At = "ui.call-prejoin.v1";
-function jt(e) {
-	return e.gatewayConfigured ? e.platformApiUrl ? e.signedIn ? e.connectionState === "connected" ? null : "Connecting to the realtime gateway…" : "Sign in to start a call" : "Calls need platform-api — the middleware returned no platformApiUrl (REALTIME_PLATFORM_PUBLIC_URL) and VITE_PLATFORM_API_URL is not set" : "Calls need the realtime gateway — the middleware returned no gatewayUrl and VITE_GATEWAY_URL is not set";
+function jt(e, t) {
+	let n;
+	try {
+		n = t?.(e);
+	} catch {
+		n = null;
+	}
+	return typeof n == "string" && n.trim() ? n.trim() : typeof e.title == "string" && e.title.trim() ? e.title.trim() : e.callerName;
 }
 function Mt(e) {
-	let [t, n] = X(0);
-	return Ze(() => {
+	return !e.gatewayConfigured || !e.platformApiUrl ? "Calls are off in this environment" : e.signedIn ? e.connectionState === "connected" ? null : "Connecting to the realtime gateway…" : "Sign in to start a call";
+}
+function Nt(e) {
+	return e.gatewayConfigured ? e.platformApiUrl ? null : "Calls need platform-api: the middleware returned no platformApiUrl (REALTIME_PLATFORM_PUBLIC_URL) and VITE_PLATFORM_API_URL is not set" : "Calls need the realtime gateway: the middleware returned no gatewayUrl and VITE_GATEWAY_URL is not set";
+}
+function Pt(e) {
+	let [t, n] = Z(0);
+	return Xe(() => {
 		if (!e) {
 			n(0);
 			return;
@@ -144,27 +156,27 @@ function Mt(e) {
 		return r.observe(e), () => r.disconnect();
 	}, [e]), t;
 }
-function Nt(e) {
+function Ft(e) {
 	try {
 		return ft(window.localStorage.getItem(e));
 	} catch {
 		return ft(null);
 	}
 }
-function Pt(e, t) {
+function It(e, t) {
 	try {
 		window.localStorage.setItem(e, JSON.stringify(_t(t)));
 	} catch {}
 }
-function Ft(p) {
-	let m = Xe(null), h = Xe(null), g = Xe(null), _ = O(p), { LVSProvider: v } = p, y = p.useCallMediaEffects ?? (() => null);
+function Lt(p) {
+	let m = Ye(null), h = Ye(null), g = Ye(null), _ = O(p), { LVSProvider: v } = p, y = p.useCallMediaEffects ?? (() => null);
 	function b({ kind: u, title: d, selfName: f, selfAvatarUrl: m, initial: h, onJoin: g, onCancel: _, callNoun: v }) {
-		let b = l(v), [x, S] = X(h), C = p.useMediaDevices({ requestOnMount: !1 }), w = p.useAudioVideoSettings({
+		let b = l(v), [x, S] = Z(h), C = p.useMediaDevices({ requestOnMount: !1 }), w = p.useAudioVideoSettings({
 			preview: x.micOn || x.cameraOn,
 			previewAudio: x.micOn,
 			previewVideo: x.cameraOn
-		}), T = y(), [E, D] = X(null), O = T?.processStream, k = T?.detach;
-		q(() => {
+		}), T = y(), [E, D] = Z(null), O = T?.processStream, k = T?.detach;
+		J(() => {
 			if (!w.previewStream) {
 				k?.(), D(null);
 				return;
@@ -176,7 +188,7 @@ function Ft(p) {
 			k,
 			T?.outputTrack
 		]);
-		let A = gt(u), [j, M] = X(A), N = Y(!1), P = Y({
+		let A = gt(u), [j, M] = Z(A), N = X(!1), P = X({
 			choice: x,
 			settings: w.settings
 		});
@@ -191,16 +203,16 @@ function Ft(p) {
 				...t.cameraId ? { cameraId: t.cameraId } : {},
 				...t.speakerId ? { speakerId: t.speakerId } : {}
 			});
-		}, ee = Y(F);
-		ee.current = F;
-		let te = Y(!0);
-		return q(() => {
-			if (te.current) {
-				te.current = !1;
+		}, I = X(F);
+		I.current = F;
+		let ee = X(!0);
+		return J(() => {
+			if (ee.current) {
+				ee.current = !1;
 				return;
 			}
 			N.current = !0, M(null);
-		}, [x, w.settings]), q(() => {
+		}, [x, w.settings]), J(() => {
 			if (A === null) return;
 			let e = Date.now(), t = window.setInterval(() => {
 				if (N.current) {
@@ -209,13 +221,13 @@ function Ft(p) {
 				}
 				let n = A - (Date.now() - e);
 				if (n <= 0) {
-					window.clearInterval(t), ee.current();
+					window.clearInterval(t), I.current();
 					return;
 				}
 				M(n);
 			}, 250);
 			return () => window.clearInterval(t);
-		}, [A]), /* @__PURE__ */ Q(a, {
+		}, [A]), /* @__PURE__ */ $(a, {
 			open: !0,
 			onClose: _,
 			ariaLabel: yt(u, b),
@@ -224,17 +236,17 @@ function Ft(p) {
 			cardClassName: "flex max-h-[90dvh] flex-col gap-5 overflow-hidden border border-border p-5 sm:p-6",
 			backdropTestId: "prejoin-backdrop",
 			children: [
-				/* @__PURE__ */ Q(n, {
+				/* @__PURE__ */ $(n, {
 					justify: "between",
 					align: "baseline",
 					gap: "md",
 					wrap: !1,
 					className: "min-w-0 shrink-0 border-b border-border pb-4",
 					"data-testid": "prejoin-header",
-					children: [/* @__PURE__ */ Z("h2", {
+					children: [/* @__PURE__ */ Q("h2", {
 						className: "m-0 shrink-0 text-lg font-semibold text-text-primary",
 						children: yt(u, b)
-					}), /* @__PURE__ */ Z(r, {
+					}), /* @__PURE__ */ Q(r, {
 						size: "sm",
 						weight: "medium",
 						className: "min-w-0 truncate text-right",
@@ -243,7 +255,7 @@ function Ft(p) {
 						children: d
 					})]
 				}),
-				/* @__PURE__ */ Q(t, {
+				/* @__PURE__ */ $(t, {
 					gap: "md",
 					className: "min-h-0 overflow-y-auto",
 					"data-testid": "prejoin-dialog",
@@ -253,11 +265,11 @@ function Ft(p) {
 					onKeyDownCapture: () => {
 						N.current = !0, M(null);
 					},
-					children: [/* @__PURE__ */ Q(r, {
+					children: [/* @__PURE__ */ $(r, {
 						size: "xs",
 						tone: "secondary",
 						children: ["Joining as ", f]
-					}), /* @__PURE__ */ Z(Ae, {
+					}), /* @__PURE__ */ Q(G, {
 						devices: C,
 						settings: {
 							...w,
@@ -269,8 +281,8 @@ function Ft(p) {
 						layout: "prejoin",
 						callNoun: b,
 						"data-testid": "prejoin-devices",
-						previewControls: /* @__PURE__ */ Q($e, { children: [
-							/* @__PURE__ */ Z(c, {
+						previewControls: /* @__PURE__ */ $(Qe, { children: [
+							/* @__PURE__ */ Q(c, {
 								kind: "microphone",
 								on: x.micOn,
 								onToggle: () => S((e) => ({
@@ -285,7 +297,7 @@ function Ft(p) {
 								showLabel: !0,
 								"data-testid": "prejoin-mic"
 							}),
-							/* @__PURE__ */ Z(c, {
+							/* @__PURE__ */ Q(c, {
 								kind: "camera",
 								on: x.cameraOn,
 								onToggle: () => S((e) => ({
@@ -299,14 +311,14 @@ function Ft(p) {
 								showLabel: !0,
 								"data-testid": "prejoin-camera"
 							}),
-							T && /* @__PURE__ */ Q($e, { children: [/* @__PURE__ */ Q(e, {
+							T && /* @__PURE__ */ $(Qe, { children: [/* @__PURE__ */ $(e, {
 								size: "sm",
 								variant: "secondary",
 								"aria-pressed": T.backgroundMode === "blur",
 								onClick: () => T.setBackgroundMode(T.backgroundMode === "blur" ? "none" : "blur"),
 								"data-testid": "prejoin-blur",
-								children: [/* @__PURE__ */ Z(i, { size: 16 }), "Blur"]
-							}), /* @__PURE__ */ Z(o, {
+								children: [/* @__PURE__ */ Q(i, { size: 16 }), "Blur"]
+							}), /* @__PURE__ */ Q(o, {
 								trigger: "Effects",
 								triggerLabel: "Camera effects",
 								triggerVariant: "secondary",
@@ -344,18 +356,18 @@ function Ft(p) {
 						] })
 					})]
 				}),
-				/* @__PURE__ */ Q(n, {
+				/* @__PURE__ */ $(n, {
 					justify: "between",
 					align: "center",
 					gap: "md",
 					wrap: !0,
 					className: "shrink-0 border-t border-border pt-4",
 					"data-testid": "prejoin-footer",
-					children: [/* @__PURE__ */ Q(n, {
+					children: [/* @__PURE__ */ $(n, {
 						gap: "sm",
 						align: "center",
 						wrap: !1,
-						children: [/* @__PURE__ */ Z(s, {
+						children: [/* @__PURE__ */ Q(s, {
 							checked: x.remember,
 							onChange: (e) => S((t) => ({
 								...t,
@@ -363,21 +375,21 @@ function Ft(p) {
 							})),
 							"aria-label": "Remember and skip this check next time",
 							"data-testid": "prejoin-remember"
-						}), /* @__PURE__ */ Z(r, {
+						}), /* @__PURE__ */ Q(r, {
 							size: "xs",
 							tone: "secondary",
 							children: "Skip device setup next time"
 						})]
-					}), /* @__PURE__ */ Q(n, {
+					}), /* @__PURE__ */ $(n, {
 						gap: "sm",
 						justify: "end",
 						className: "ml-auto",
-						children: [/* @__PURE__ */ Z(e, {
+						children: [/* @__PURE__ */ Q(e, {
 							variant: "secondary",
 							onClick: _,
 							"data-testid": "prejoin-cancel",
 							children: u === "accept" ? "Decline" : "Cancel"
-						}), /* @__PURE__ */ Z(e, {
+						}), /* @__PURE__ */ Q(e, {
 							onClick: F,
 							"data-testid": "prejoin-join",
 							children: j === null ? u === "check" ? "Save" : "Join now" : `Join as last time (${vt(j)})`
@@ -387,26 +399,26 @@ function Ft(p) {
 			]
 		});
 	}
-	function x({ self: e, tenant: t, platformApiUrl: n, getIdToken: r, gateway: i, gatewayConfigured: a, connectionState: o, onAccept: s, onCallEvent: c, nameFor: h, recordingConsent: g, callNoun: _, meeting: v, preJoinStorageKey: y = At, children: x }) {
-		let S = l(_), [C, w] = X(null), T = Y(null), E = Y(null), D = Y(c);
-		D.current = c;
-		let O = (t, n) => {
-			D.current?.(t, n, {
-				host: E.current,
+	function x({ self: e, tenant: t, platformApiUrl: n, getIdToken: r, gateway: i, gatewayConfigured: a, connectionState: o, onAccept: s, ringTitle: c, onCallEvent: h, nameFor: g, recordingConsent: _, callNoun: v, meeting: y, preJoinStorageKey: x = At, children: S }) {
+		let C = l(v), [w, T] = Z(null), E = X(null), D = X(null), O = X(h);
+		O.current = h;
+		let A = (t, n) => {
+			O.current?.(t, n, {
+				host: D.current,
 				selfId: e?.userId ?? ""
 			});
-		}, [A, j] = X(() => Nt(y)), [M, N] = X(null), P = v && p.useMeeting && M && (!v.enabledFor || v.enabledFor(M.lobbyName)) ? M.lobbyName : null, F = i, ee = J(() => F?.onMessage ? {
-			send: (e) => (F.send ?? F.sendMessage)?.call(F, e),
-			onMessage: (e) => F.onMessage(e)
-		} : void 0, [F]), te = P && v && v.chatChannelFor ? v.chatChannelFor(P, M?.callId ?? null) ?? void 0 : void 0, ne = p.useMeeting ? p.useMeeting(P, {
-			enabled: !!P,
+		}, [j, M] = Z(() => Ft(x)), [N, P] = Z(null), F = y && p.useMeeting && N && (!y.enabledFor || y.enabledFor(N.lobbyName)) ? N.lobbyName : null, I = i, ee = Y(() => I?.onMessage ? {
+			send: (e) => (I.send ?? I.sendMessage)?.call(I, e),
+			onMessage: (e) => I.onMessage(e)
+		} : void 0, [I]), te = F && y && y.chatChannelFor ? y.chatChannelFor(F, N?.callId ?? null) ?? void 0 : void 0, ne = p.useMeeting ? p.useMeeting(F, {
+			enabled: !!F,
 			socket: ee,
-			roleKey: M ? `${M.callId ?? ""}:${M.phase}` : null,
+			roleKey: N ? `${N.callId ?? ""}:${N.phase}` : null,
 			...te ? { chatChannel: te } : {}
-		}) : null, re = P && ne ? ne : null, I = p.useConversationCall({
-			lobbyName: C?.lobbyName ?? xt,
+		}) : null, re = F && ne ? ne : null, L = p.useConversationCall({
+			lobbyName: w?.lobbyName ?? xt,
 			...re?.activeLobby ? { mediaLobby: re.activeLobby } : {},
-			channel: C?.channel ?? null,
+			channel: w?.channel ?? null,
 			self: e ?? {
 				userId: "",
 				displayName: ""
@@ -416,23 +428,23 @@ function Ft(p) {
 				getIdToken: r
 			},
 			gateway: i,
-			discover: !!C && a,
+			discover: !!w && a,
 			initialMedia: {
-				micOn: A.micOn,
-				cameraOn: A.cameraOn
+				micOn: j.micOn,
+				cameraOn: j.cameraOn
 			},
-			...h ? { nameFor: h } : {},
-			...c ? {
-				onCallStarted: (e) => O("started", e),
-				onCallEnded: (e) => O("ended", e),
-				onCallMissed: (e) => O("missed", e)
+			...g ? { nameFor: g } : {},
+			...h ? {
+				onCallStarted: (e) => A("started", e),
+				onCallEnded: (e) => A("ended", e),
+				onCallMissed: (e) => A("missed", e)
 			} : {}
-		}), L = Y(I);
-		L.current = I;
-		let [R, ie] = X(null), [ae, oe] = X(null), z = G((e, t, n) => {
-			let r = Nt(y);
+		}), R = X(L);
+		R.current = L;
+		let [z, ie] = Z(null), [ae, oe] = Z(null), B = K((e, t, n) => {
+			let r = Ft(x);
 			if (!mt(r, e)) {
-				j(r), oe({ run: t });
+				M(r), oe({ run: t });
 				return;
 			}
 			ie((i) => i ?? {
@@ -441,45 +453,47 @@ function Ft(p) {
 				...n ? { cancel: n } : {},
 				initial: r
 			});
-		}, [y]), se = G((e, t) => pt("start", L.current.phase, !!L.current.call) ? (z("start", (n) => {
+		}, [x]), se = K((e, t) => pt("start", R.current.phase, !!R.current.call) ? (B("start", (n) => {
 			n.start(e, t);
-		}), Promise.resolve()) : L.current.start(e, t), [z]), ce = G((e) => {
-			let t = L.current;
-			return pt("rejoin", t.phase, !!t.call) ? (z("join", (t) => {
+		}), Promise.resolve()) : R.current.start(e, t), [B]), ce = K((e) => {
+			let t = R.current;
+			return pt("rejoin", t.phase, !!t.call) ? (B("join", (t) => {
 				t.rejoin(e);
 			}), Promise.resolve()) : t.rejoin(e);
-		}, [z]), le = G(() => {
+		}, [B]), le = K(() => {
 			ie((e) => e ?? {
 				kind: "check",
 				run: () => {},
-				initial: ht(Nt(y))
+				initial: ht(Ft(x))
 			});
-		}, [y]), B = J(() => ({
-			...I,
+		}, [x]), V = Y(() => ({
+			...L,
 			start: se,
 			rejoin: ce
 		}), [
-			I,
+			L,
 			se,
 			ce
 		]);
-		q(() => {
-			ae && (ae.run(L.current), oe(null));
-		}, [ae]), E.current = B.call?.host ?? E.current, B.phase === "idle" && (E.current = null);
-		let ue = Y(B.phase);
-		ue.current = B.phase;
-		let V = Y(null), de = Y(null), fe = G((e, t) => {
-			if (T.current) return;
+		J(() => {
+			ae && (ae.run(R.current), oe(null));
+		}, [ae]), D.current = V.call?.host ?? D.current, V.phase === "idle" && (D.current = null);
+		let ue = X(V.phase);
+		ue.current = V.phase;
+		let de = X(null), fe = X(null), pe = K((e, t) => {
+			if (E.current) return;
 			let n = ue.current;
-			(n === "idle" || n === "ringing") && (V.current = t ?? null, de.current = e.lobbyName, w((t) => t && t.lobbyName === e.lobbyName && t.title === e.title && t.channel === e.channel && t.startBlockedReason === e.startBlockedReason ? t : e));
-		}, []), pe = G((e) => {
-			if (T.current) return;
+			(n === "idle" || n === "ringing") && (de.current = t ?? null, fe.current = e.lobbyName, T((t) => t && t.lobbyName === e.lobbyName && t.title === e.title && t.channel === e.channel && t.startBlockedReason === e.startBlockedReason ? t : e));
+		}, []), me = K((e) => {
+			if (E.current) return;
 			let t = ue.current;
-			(t === "idle" || t === "ringing") && de.current === e && (de.current = null, V.current = null, w((t) => t && t.lobbyName === e ? null : t));
-		}, []), me = G(() => {
-			V.current?.start();
-		}, []), he = Y(s);
-		he.current = s;
+			(t === "idle" || t === "ringing") && fe.current === e && (fe.current = null, de.current = null, T((t) => t && t.lobbyName === e ? null : t));
+		}, []), he = K(() => {
+			de.current?.start();
+		}, []), ge = X(s);
+		ge.current = s;
+		let _e = X(c);
+		_e.current = c;
 		let H = p.useIncomingConversationCalls({
 			gateway: i,
 			self: {
@@ -487,180 +501,185 @@ function Ft(p) {
 				...e ? { displayName: e.displayName } : {}
 			},
 			onAccept: ((e) => {
-				T.current = e, de.current = e.lobbyName, V.current = null, w({
+				E.current = e, fe.current = e.lobbyName, de.current = null, T({
 					lobbyName: e.lobbyName,
-					title: e.callerName,
+					title: jt(e, _e.current),
 					channel: e.channel
-				}), he.current?.(e);
+				}), ge.current?.(e);
 			})
-		}), ge = Y(null);
-		q(() => {
-			let e = T.current;
-			!e || C?.lobbyName !== e.lobbyName || ge.current !== e.callId && (ge.current = e.callId, z("accept", (t) => {
-				T.current = null, t.accept(e);
+		}), ve = X(null);
+		J(() => {
+			let e = E.current;
+			!e || w?.lobbyName !== e.lobbyName || ve.current !== e.callId && (ve.current = e.callId, B("accept", (t) => {
+				E.current = null, t.accept(e);
 			}, () => {
-				T.current = null, H.decline(e), pe(e.lobbyName);
+				E.current = null, H.decline(e), me(e.lobbyName);
 			}));
 		}, [
-			C,
-			z,
+			w,
+			B,
 			H,
-			pe
+			me
 		]);
-		let _e = jt({
+		let ye = Mt({
 			gatewayConfigured: a,
 			platformApiUrl: n,
 			signedIn: !!e,
 			connectionState: o
-		}), ve = J(() => e ? {
+		}), be = Nt({
+			gatewayConfigured: a,
+			platformApiUrl: n
+		}), xe = Y(() => e ? {
 			userId: e.userId,
 			displayName: e.displayName
-		} : null, [e?.userId, e?.displayName]), U = C && ot(I.phase, !0) && I.call ? C.lobbyName : null, ye = I.call?.callId ?? null, be = U ? String(I.phase) : "";
-		q(() => {
-			N((e) => U ? e && e.lobbyName === U && e.callId === ye && e.phase === be ? e : {
+		} : null, [e?.userId, e?.displayName]), U = w && ot(L.phase, !0) && L.call ? w.lobbyName : null, Se = L.call?.callId ?? null, Ce = U ? String(L.phase) : "";
+		J(() => {
+			P((e) => U ? e && e.lobbyName === U && e.callId === Se && e.phase === Ce ? e : {
 				lobbyName: U,
-				callId: ye,
-				phase: be
+				callId: Se,
+				phase: Ce
 			} : null);
 		}, [
 			U,
-			ye,
-			be
+			Se,
+			Ce
 		]);
-		let W = g !== !1 && $(B.phase, !0) ? B.recording ?? null : null, xe = f(W?.enabled ? `call-recording:${W.sessionId}` : null), Se = g ? g.privacyHref : void 0, Ce = g ? g.privacyLabel : void 0, we = J(() => W?.enabled && !xe.dismissed ? /* @__PURE__ */ Z(d, {
+		let W = _ !== !1 && at(V.phase, !0) ? V.recording ?? null : null, we = f(W?.enabled ? `call-recording:${W.sessionId}` : null), Te = _ ? _.privacyHref : void 0, Ee = _ ? _.privacyLabel : void 0, De = Y(() => W?.enabled && !we.dismissed ? /* @__PURE__ */ Q(d, {
 			open: !0,
 			kind: "recording",
 			placement: "line",
-			onDismiss: xe.dismiss,
-			...Se ? { privacyHref: Se } : {},
-			...Ce ? { privacyLabel: Ce } : {}
+			onDismiss: we.dismiss,
+			...Te ? { privacyHref: Te } : {},
+			...Ee ? { privacyLabel: Ee } : {}
 		}) : null, [
 			W?.enabled,
-			xe.dismissed,
-			xe.dismiss,
-			Se,
-			Ce
-		]), Te = J(() => W?.enabled ? /* @__PURE__ */ Z(d, {
+			we.dismissed,
+			we.dismiss,
+			Te,
+			Ee
+		]), Oe = Y(() => W?.enabled ? /* @__PURE__ */ Q(d, {
 			open: !0,
 			kind: "recording",
 			placement: "indicator",
 			"data-testid": "call-recording-indicator"
-		}) : null, [W?.enabled]), Ee = J(() => ({
-			call: B,
-			recordingNote: we,
-			recordingIndicator: Te,
-			callNoun: S,
-			lobby: C,
-			bind: fe,
-			unbind: pe,
-			startBound: C && V.current ? me : null,
-			self: ve,
+		}) : null, [W?.enabled]), ke = Y(() => ({
+			call: V,
+			recordingNote: De,
+			recordingIndicator: Oe,
+			callNoun: C,
+			lobby: w,
+			bind: pe,
+			unbind: me,
+			startBound: w && de.current ? he : null,
+			self: xe,
 			tenant: t,
 			gatewayConfigured: a,
 			connectionState: o,
 			platformApiUrl: n,
-			unavailableReason: _e,
+			unavailableReason: ye,
+			unavailableDetail: be,
 			checkDevices: le,
 			meeting: re
 		}), [
-			B,
-			we,
-			Te,
-			S,
+			V,
+			De,
+			Oe,
 			C,
-			fe,
+			w,
 			pe,
 			me,
-			ve,
+			he,
+			xe,
 			t,
 			a,
 			o,
 			n,
-			_e,
+			ye,
+			be,
 			le,
 			re
-		]), De = H.rings[0] ?? null;
-		return /* @__PURE__ */ Q(m.Provider, {
-			value: Ee,
+		]), G = H.rings[0] ?? null;
+		return /* @__PURE__ */ $(m.Provider, {
+			value: ke,
 			children: [
-				/* @__PURE__ */ Z(u, {
-					noun: S,
-					children: x
+				/* @__PURE__ */ Q(u, {
+					noun: C,
+					children: S
 				}),
-				R && /* @__PURE__ */ Z(b, {
-					kind: R.kind,
-					title: C?.title ?? `this ${S}`,
-					callNoun: S,
+				z && /* @__PURE__ */ Q(b, {
+					kind: z.kind,
+					title: w?.title ?? `this ${C}`,
+					callNoun: C,
 					selfName: e?.displayName ?? "",
 					selfAvatarUrl: e?.avatarUrl,
-					initial: R.initial,
+					initial: z.initial,
 					onCancel: () => {
-						let e = R;
+						let e = z;
 						ie(null), e.cancel?.();
 					},
 					onJoin: (e, t) => {
-						let n = R;
-						Pt(y, e), L.current.devices.set({
-							...L.current.devices.prefs,
+						let n = z;
+						It(x, e), R.current.devices.set({
+							...R.current.devices.prefs,
 							...t
-						}), ie(null), n.kind !== "check" && (j(e), oe({ run: n.run }));
+						}), ie(null), n.kind !== "check" && (M(e), oe({ run: n.run }));
 					}
 				}),
-				De && /* @__PURE__ */ Z(k, {
-					ring: De,
-					onAccept: () => H.accept(De),
-					onDecline: () => H.decline(De)
+				G && /* @__PURE__ */ Q(k, {
+					ring: G,
+					onAccept: () => H.accept(G),
+					onDecline: () => H.decline(G)
 				})
 			]
 		});
 	}
 	function S({ children: e }) {
-		let t = K(m), [n, r] = X(!1), i = !!t?.lobby && ot(t.call.phase, !0);
-		q(() => {
+		let t = q(m), [n, r] = Z(!1), i = !!t?.lobby && ot(t.call.phase, !0);
+		J(() => {
 			r(i);
 		}, [i]);
-		let a = J(() => ({
+		let a = Y(() => ({
 			open: i && n,
 			setOpen: r,
 			toggle: () => r((e) => !e)
 		}), [i, n]);
-		return /* @__PURE__ */ Z(g.Provider, {
+		return /* @__PURE__ */ Q(g.Provider, {
 			value: a,
 			children: e
 		});
 	}
 	function C({ scopeKey: e, videoUrl: t, children: n, ...r }) {
-		return /* @__PURE__ */ Z(w, {
+		return /* @__PURE__ */ Q(w, {
 			videoUrl: t,
 			...r,
 			children: n
 		}, e);
 	}
 	function w({ videoUrl: e, children: t, ...n }) {
-		let r = Y(null);
+		let r = X(null);
 		e && !r.current && (r.current = e);
-		let [i] = X(() => new rt());
-		return /* @__PURE__ */ Z(v, {
+		let [i] = Z(() => new nt());
+		return /* @__PURE__ */ Q(v, {
 			baseUrl: r.current ?? "",
 			getAuthToken: St,
-			children: /* @__PURE__ */ Z(x, {
+			children: /* @__PURE__ */ Q(x, {
 				...n,
-				children: /* @__PURE__ */ Z(h.Provider, {
+				children: /* @__PURE__ */ Q(h.Provider, {
 					value: i,
-					children: /* @__PURE__ */ Z(S, { children: t })
+					children: /* @__PURE__ */ Q(S, { children: t })
 				})
 			})
 		});
 	}
 	function T() {
-		return K(m);
+		return q(m);
 	}
 	function E() {
-		return K(g);
+		return q(g);
 	}
 	function D(e, t) {
-		let n = K(h), r = n ? e(n) : t;
-		return Qe(n?.subscribe ?? Ct, r, r);
+		let n = q(h), r = n ? e(n) : t;
+		return Ze(n?.subscribe ?? Ct, r, r);
 	}
 	function A() {
 		return D((e) => e.placement, Tt);
@@ -669,8 +688,8 @@ function Ft(p) {
 		return D((e) => e.pageClaimed, Et);
 	}
 	function M(e, t, n = !0, r = {}) {
-		let i = K(h), a = !!r.compact, o = r.fit ?? "width", s = JSON.stringify(r.documents ?? []), c = J(() => JSON.parse(s), [s]);
-		Ze(() => i && e && n ? i.claim(e, t, {
+		let i = q(h), a = !!r.compact, o = r.fit ?? "width", s = JSON.stringify(r.documents ?? []), c = Y(() => JSON.parse(s), [s]);
+		Xe(() => i && e && n ? i.claim(e, t, {
 			compact: a,
 			documents: c,
 			fit: o
@@ -687,12 +706,12 @@ function Ft(p) {
 		return !!e && l === e;
 	}
 	function N({ placement: e, compact: n = !1, documents: r, fit: i, className: a }) {
-		let o = K(m), s = K(g), [c, l] = X(null), u = Mt(c), d = !!o?.lobby && $(o.call.phase, !0), f = e === "stage" ? d && u > 0 : e === "composer" ? u > 0 : e === "pane" || d && !!s?.open && u > 0, p = e === "composer" || e === "stage", h = p && (n || at(u)), _ = M(c, e, f, {
+		let o = q(m), s = q(g), [c, l] = Z(null), u = Pt(c), d = !!o?.lobby && at(o.call.phase, !0), f = e === "stage" ? d && u > 0 : e === "composer" ? u > 0 : e === "pane" || d && !!s?.open && u > 0, p = e === "composer" || e === "stage", h = p && (n || it(u)), _ = M(c, e, f, {
 			compact: h,
 			...r ? { documents: r } : {},
 			...i ? { fit: i } : {}
 		}), v = e === "stage" ? "call-stage" : e === "composer" ? "composer-call-dock" : e === "page" ? "page-call-block" : e === "block" ? "shell-call-block" : "call-block-pane";
-		return /* @__PURE__ */ Z(t, {
+		return /* @__PURE__ */ Q(t, {
 			ref: l,
 			gap: "none",
 			className: a ?? (e === "composer" ? "min-w-0" : "shrink-0 min-w-0"),
@@ -703,10 +722,10 @@ function Ft(p) {
 		});
 	}
 	function P(e, t) {
-		let n = K(m), r = n?.bind, i = n?.unbind, a = Y(() => {});
+		let n = q(m), r = n?.bind, i = n?.unbind, a = X(() => {});
 		a.current = t ?? (() => {});
-		let o = J(() => ({ start: () => a.current() }), []), s = e?.lobbyName ?? null, c = e?.title ?? "", l = e?.channel ?? null, u = e?.startBlockedReason;
-		q(() => {
+		let o = Y(() => ({ start: () => a.current() }), []), s = e?.lobbyName ?? null, c = e?.title ?? "", l = e?.channel ?? null, u = e?.startBlockedReason;
+		J(() => {
 			r && s && r({
 				lobbyName: s,
 				title: c,
@@ -720,7 +739,7 @@ function Ft(p) {
 			l,
 			u,
 			o
-		]), q(() => {
+		]), J(() => {
 			if (!(!i || !s)) return () => i(s);
 		}, [i, s]);
 		let d = !!n && !!s && n.lobby?.lobbyName === s;
@@ -730,7 +749,7 @@ function Ft(p) {
 		};
 	}
 	function F(e, t = {}) {
-		let n = K(m), r = typeof e == "string" || e === null ? [e] : e, i = r.find((e) => !!e) ?? null, a = t.bind ?? null, o = a ? a.lobbyName === void 0 ? i : a.lobbyName : null, s = a ? a.blockedReason ?? n?.unavailableReason ?? void 0 : void 0, c = P(a && o ? {
+		let n = q(m), r = typeof e == "string" || e === null ? [e] : e, i = r.find((e) => !!e) ?? null, a = t.bind ?? null, o = a ? a.lobbyName === void 0 ? i : a.lobbyName : null, s = a ? a.blockedReason ?? n?.unavailableReason ?? void 0 : void 0, c = P(a && o ? {
 			lobbyName: o,
 			title: a.title,
 			channel: a.channel === void 0 ? o : a.channel,
@@ -745,7 +764,7 @@ function Ft(p) {
 			}
 		}), l = t.enabled !== !1 && st(n?.lobby ?? null, n?.call.phase ?? "idle", r);
 		return {
-			block: l ? /* @__PURE__ */ Z(N, {
+			block: l ? /* @__PURE__ */ Q(N, {
 				placement: "composer",
 				compact: !!t.compact,
 				...t.documents ? { documents: t.documents } : {}
@@ -754,15 +773,15 @@ function Ft(p) {
 			...c
 		};
 	}
-	function ee({ id: e, onOpenPeople: n, onOpenDocument: r, overlay: i, header: a, extras: o, notice: s, recordingConsent: c, dockTestId: l, highlightFor: u }) {
-		let d = K(m), f = D((e) => e.current, wt), p = D((e) => e.placement, Tt), h = D((e) => e.compact, Et), g = D((e) => e.documents, Ot), v = D((e) => e.fit, kt), y = !!d?.lobby && $(d.call.phase, !0), b = !!f && p === "composer", x = !!f && p !== "pane", S = it(f ? p : "footer", h), C = !!f && S === "grid" && v === "contain", w = d?.lobby ?? null, T = d?.meeting?.hands, E = J(() => {
+	function I({ id: e, onOpenPeople: n, onOpenDocument: r, overlay: i, header: a, extras: o, notice: s, recordingConsent: c, dockTestId: l, highlightFor: u }) {
+		let d = q(m), f = D((e) => e.current, wt), p = D((e) => e.placement, Tt), h = D((e) => e.compact, Et), g = D((e) => e.documents, Ot), v = D((e) => e.fit, kt), y = !!d?.lobby && at(d.call.phase, !0), b = !!f && p === "composer", x = !!f && p !== "pane", S = rt(f ? p : "footer", h), C = !!f && S === "grid" && v === "contain", w = d?.lobby ?? null, T = d?.meeting?.hands, E = Y(() => {
 			if (!T || T.length === 0) return;
 			let e = new Map(T.map((e, t) => [e.userId, t + 1]));
 			return (t) => e.get(t);
-		}, [T]), O = !!f && a != null && !!d?.meeting, k = S !== "grid" && S !== "stage", A = c === !1 || O || k ? null : d?.recordingNote ?? null, j = c === !1 || !k ? null : d?.recordingIndicator ?? null, M = A && s !== void 0 ? /* @__PURE__ */ Q(t, {
+		}, [T]), O = !!f && a != null && !!d?.meeting, k = S !== "grid" && S !== "stage", A = c === !1 || O || k ? null : d?.recordingNote ?? null, j = c === !1 || !k ? null : d?.recordingIndicator ?? null, M = A && s !== void 0 ? /* @__PURE__ */ $(t, {
 			gap: "xs",
 			children: [A, s]
-		}) : A ?? s, N = y && w && d ? /* @__PURE__ */ Z(_, {
+		}) : A ?? s, N = y && w && d ? /* @__PURE__ */ Q(_, {
 			call: d.call,
 			title: w.title,
 			onOpenPeople: () => n?.(w, d.tenant),
@@ -788,7 +807,7 @@ function Ft(p) {
 			...j ? { metaAside: j } : {},
 			"data-testid": l ? l(w, d.tenant) : "conversation-call-dock"
 		}) : null;
-		return N ? f ? et(/* @__PURE__ */ Q(t, {
+		return N ? f ? $e(/* @__PURE__ */ $(t, {
 			gap: "none",
 			className: p === "stage" ? "relative h-full min-h-0" : C ? "relative min-h-0 flex-1" : "relative",
 			"data-testid": "shell-call-media",
@@ -800,7 +819,7 @@ function Ft(p) {
 				N,
 				i
 			]
-		}), f) : /* @__PURE__ */ Z(t, {
+		}), f) : /* @__PURE__ */ Q(t, {
 			id: e,
 			gap: "none",
 			className: "hidden",
@@ -813,7 +832,7 @@ function Ft(p) {
 	}
 	return {
 		CallHostProvider: C,
-		CallMediaOutlet: ee,
+		CallMediaOutlet: I,
 		CallBlock: N,
 		PreJoinDialog: b,
 		ConversationCallDock: _,
@@ -827,4 +846,4 @@ function Ft(p) {
 	};
 }
 //#endregion
-export { C as ACTIVITY_HISTORY_LINES, H as ALL_REALTIME_CAPABILITIES, de as CONVERSATION_CAPABILITY_NAMES, Ve as CapabilityBoundary, je as CapabilityGate, Te as DEFAULT_REALTIME_CAPABILITIES, k as IncomingCallToast, g as MAX_ATTACHMENT_BYTES, m as MAX_IMAGE_BYTES, Le as MeetingChatContext, Ee as MeetingChatTargetSwitch, ue as NetworkErrorBoundary, ne as NewHangoutRoomDialog, Pe as RealtimeIntegrationsProvider, Je as ReconnectingShim, S as WrappedActivityPanel, Ae as WrappedAudioVideoSettingsForm, Ne as WrappedBreakoutRoomBanner, ye as WrappedBreakoutRoomsPanel, we as WrappedCanvasDocument, xe as WrappedChatPanel, qe as WrappedConnectionPill, Ce as WrappedConversationSurface, re as WrappedCursorOverlay, b as WrappedFileUploadDrop, te as WrappedHangoutLayout, ve as WrappedMediaEffectsPreviewPanel, z as WrappedMediaEffectsTray, B as WrappedNotificationBell, Ge as WrappedNotificationCenter, N as WrappedPresencePanel, Ue as WrappedReactionsOverlay, h as acceptsDocumentImage, v as adaptActivityEvent, W as adaptActivityEvents, ce as adaptBreakoutRooms, j as adaptChatMessage, M as adaptChatMessages, P as adaptFileUploadState, w as adaptFileUploads, D as adaptHangoutParticipant, A as adaptHangoutParticipants, ee as adaptMessageReactions, Ye as adaptNotification, y as adaptNotifications, L as adaptPresenceEntry, E as adaptPresenceRoster, I as adaptReaction, R as adaptReactions, He as applyNetworkShim, ae as buildCanvasDocumentExtensions, ct as callCounts, $ as callDrawn, oe as canEditCanvasGrant, F as canvasDocumentSaveState, me as canvasRecoveryKey, Be as capabilityNamesFor, Ft as createCallBlockHost, ie as createCanvasDocumentPane, O as createConversationCallDock, pe as createConversationFeaturesFor, We as createHangoutRoomRow, Ke as createHangoutRoomsSection, U as createRealtimeCapabilityProvider, be as createRealtimeIntegrations, se as createWrappedHangoutRoomsList, ke as createWrappedLVSHangoutLayout, Ie as createWrappedStreamStage, Re as decodeCanvasRecovery, Oe as defaultRoomDrafts, De as encodeCanvasRecovery, Me as incomingCallTitle, ge as mediaEffectsChangeCount, Fe as meetingChatTitle, V as meetingHandPositions, Se as meetingRosterProps, ze as meetingToolbarItems, T as newestActivityFirst, lt as pageHuddleStart, x as slugifyRoomName, _ as useCanvasRecovery, p as useDocumentImageUpload, fe as useMeetingChat, _e as useRealtimeCapabilities, le as useRealtimeIntegrations, he as withMeetingHands };
+export { C as ACTIVITY_HISTORY_LINES, ge as ALL_REALTIME_CAPABILITIES, de as CONVERSATION_CAPABILITY_NAMES, Be as CapabilityBoundary, Ae as CapabilityGate, Te as DEFAULT_REALTIME_CAPABILITIES, k as IncomingCallToast, g as MAX_ATTACHMENT_BYTES, m as MAX_IMAGE_BYTES, Ie as MeetingChatContext, Ee as MeetingChatTargetSwitch, V as NetworkErrorBoundary, te as NewHangoutRoomDialog, Ne as RealtimeIntegrationsProvider, qe as ReconnectingShim, S as WrappedActivityPanel, G as WrappedAudioVideoSettingsForm, Me as WrappedBreakoutRoomBanner, be as WrappedBreakoutRoomsPanel, we as WrappedCanvasDocument, Se as WrappedChatPanel, Ke as WrappedConnectionPill, W as WrappedConversationSurface, ne as WrappedCursorOverlay, b as WrappedFileUploadDrop, ee as WrappedHangoutLayout, ve as WrappedMediaEffectsPreviewPanel, oe as WrappedMediaEffectsTray, le as WrappedNotificationBell, We as WrappedNotificationCenter, N as WrappedPresencePanel, He as WrappedReactionsOverlay, jt as acceptedRingTitle, h as acceptsDocumentImage, v as adaptActivityEvent, U as adaptActivityEvents, se as adaptBreakoutRooms, j as adaptChatMessage, M as adaptChatMessages, P as adaptFileUploadState, w as adaptFileUploads, D as adaptHangoutParticipant, A as adaptHangoutParticipants, I as adaptMessageReactions, Je as adaptNotification, y as adaptNotifications, L as adaptPresenceEntry, E as adaptPresenceRoster, re as adaptReaction, R as adaptReactions, Ve as applyNetworkShim, ie as buildCanvasDocumentExtensions, ct as callCounts, at as callDrawn, Mt as callHostUnavailable, Nt as callHostUnavailableDetail, ae as canEditCanvasGrant, F as canvasDocumentSaveState, me as canvasRecoveryKey, ze as capabilityNamesFor, Lt as createCallBlockHost, z as createCanvasDocumentPane, O as createConversationCallDock, pe as createConversationFeaturesFor, Ue as createHangoutRoomRow, Ge as createHangoutRoomsSection, ye as createRealtimeCapabilityProvider, xe as createRealtimeIntegrations, B as createWrappedHangoutRoomsList, ke as createWrappedLVSHangoutLayout, Fe as createWrappedStreamStage, Le as decodeCanvasRecovery, Oe as defaultRoomDrafts, De as encodeCanvasRecovery, je as incomingCallTitle, _e as mediaEffectsChangeCount, Pe as meetingChatTitle, ue as meetingHandPositions, Ce as meetingRosterProps, Re as meetingToolbarItems, T as newestActivityFirst, lt as pageHuddleStart, x as slugifyRoomName, _ as useCanvasRecovery, p as useDocumentImageUpload, fe as useMeetingChat, H as useRealtimeCapabilities, ce as useRealtimeIntegrations, he as withMeetingHands };

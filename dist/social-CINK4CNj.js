@@ -12,7 +12,7 @@ import { t as A } from "./Input-B5h9UXBs.js";
 import { t as j } from "./Select-nxx_K9gv.js";
 import { t as M } from "./InlinePopover-C-Dtxban.js";
 import { t as N } from "./SearchInput-CPnuBA94.js";
-import { t as P } from "./DataTable-CXMYnjKP.js";
+import { t as P } from "./DataTable-CMS9OYAW.js";
 import { t as ee } from "./DropdownMenu-BhfFj91k.js";
 import { t as F } from "./EmptyState-BUeW7XOr.js";
 import { l as I } from "./railType-DDG1ak8-.js";
@@ -36,7 +36,7 @@ import { n as Ce, t as we } from "./ReactionPickerPopover-DnsNc9Cx.js";
 import { n as Te } from "./useComputeProjects-ZSazDRet.js";
 import "./QuoteBlock-nEnmOQxg.js";
 import { t as Ee } from "./rovingFocus-Bj5Y6kwY.js";
-import { d as De } from "./ConversationSurface-CcYKwsco.js";
+import { d as De } from "./ConversationSurface-Wq7LFOtc.js";
 import { i as Oe, r as ke } from "./composerSendError-BajHkkpC.js";
 import { r as Ae } from "./PaneStatusLine-DflL_tzt.js";
 import { Suspense as je, createContext as Me, lazy as Ne, useCallback as K, useContext as Pe, useEffect as q, useId as Fe, useMemo as J, useRef as Y, useState as X } from "react";
@@ -5434,8 +5434,9 @@ function gr({ rows: e, onCallBack: t, callBackLabel: n = () => "Call back", call
 					header: "Outcome",
 					width: "130px",
 					render: (e) => /* @__PURE__ */ Q(l, {
-						tone: e.missed ? "danger" : "neutral",
+						tone: e.live ? "success" : e.missed ? "danger" : "neutral",
 						size: "xs",
+						...e.live ? { "data-testid": `${c}-live-${e.id}` } : {},
 						children: e.outcome
 					})
 				},
@@ -5454,6 +5455,8 @@ function gr({ rows: e, onCallBack: t, callBackLabel: n = () => "Call back", call
 				}
 			],
 			keyField: (e) => e.id,
+			rowTestId: (e) => `${c}-row-${e.id}`,
+			rowClassName: (e) => e.live ? "bg-success-bg" : void 0,
 			emptyMessage: u === "missed" ? "No missed calls." : "No calls yet.",
 			...t ? { rowActions: (e) => /* @__PURE__ */ Q(s, {
 				variant: "ghost",

@@ -11,7 +11,7 @@ import { t as h } from "./ConfirmDialog-fETObVHH.js";
 import { t as g } from "./Input-B5h9UXBs.js";
 import { t as _ } from "./Select-nxx_K9gv.js";
 import { t as v } from "./FormField-BwYLyidS.js";
-import { t as y } from "./DataTable-CXMYnjKP.js";
+import { t as y } from "./DataTable-CMS9OYAW.js";
 import { t as b } from "./EmptyState-BUeW7XOr.js";
 import { t as x } from "./Textarea-MJCZpfkl.js";
 import { t as S } from "./Checkbox-tmvdkINV.js";
