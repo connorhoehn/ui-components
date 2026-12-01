@@ -167,6 +167,10 @@ export interface DataTableProps<T> {
   /** Stable id for each row. Used as React key. */
   keyField: (row: T) => string;
   onRowClick?: (row: T) => void;
+  /** A `data-testid` for each body row (2.552.0), e.g. `(r) => \`call-log-row-${r.id}\``. */
+  rowTestId?: (row: T) => string | undefined;
+  /** Extra classes for one body row (2.552.0): a tone for a row's state. Wins over the stripe. */
+  rowClassName?: (row: T) => string | undefined;
   /** Per-row trailing action cell (buttons, menu, etc.). */
   rowActions?: (row: T) => ReactNode;
   /**
@@ -767,6 +771,8 @@ export function DataTable<T>({
   columns: columnsProp,
   keyField,
   onRowClick,
+  rowTestId,
+  rowClassName,
   rowActions,
   rowActionsHeader = 'Actions',
   rowActionsHeaderHidden = false,
@@ -1087,6 +1093,7 @@ export function DataTable<T>({
                     {...(kids ? { 'aria-expanded': open } : {})}
                     {...(selection ? { 'aria-selected': selected } : {})}
                     {...(selected ? { 'data-selected': '' } : {})}
+                    {...(rowTestId?.(row) ? { 'data-testid': rowTestId(row) } : {})}
                     // Striping the ODD rows keeps the first row on the plain
                     // surface, so the table starts flush with the page rather
                     // than opening on a band.
@@ -1095,7 +1102,7 @@ export function DataTable<T>({
                       stacked && STACK_ROW,
                       // The selection tint wins over the stripe (one background).
                       // A sticky first column inherits the row's fill, so every row needs one.
-                      selected ? 'bg-primary-bg hover:bg-primary-bg' : striped && stripe % 2 === 1 ? 'bg-surface-inset' : sticky ? 'bg-surface' : undefined,
+                      selected ? 'bg-primary-bg hover:bg-primary-bg' : rowClassName?.(row) || (striped && stripe % 2 === 1 ? 'bg-surface-inset' : sticky ? 'bg-surface' : undefined),
                       // Only a clickable row joins the tab order — a plain
                       // display table has nothing to activate, and adding a
                       // stop with no effect would be a worse keyboard

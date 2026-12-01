@@ -349,7 +349,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `Avatar` | `@connorhoehn/ui-components/shared` | — | `shared-avatar` |  |
 | `AvatarGroup` | `@connorhoehn/ui-components/shared` | — |  |  |
 | `CallActivityCard` | `@connorhoehn/ui-components/social` | A call, as it appears inside a conversation. | `social-callactivitycard` |  |
-| `CallLogList` | `@connorhoehn/ui-components/social` | A person's call history: who, direction, outcome, when, length and a call-back action, with an All / Missed filter. |  |  |
+| `CallLogList` | `@connorhoehn/ui-components/social` | A person's call history: who, direction, outcome, when, length and a call-back action, with an All / Missed filter; a running call's row takes the live tone. | `social-callloglist` |  |
 | `CaptionedAvatar` | `@connorhoehn/ui-components/shared` | One person or character as the Storymaker concepts' Cast cards draw them: the avatar (picture or initials), the name under it, and a quieter role caption under that ("Mina · Lead", "Toby · Candidate"). | `shared-captionedavatar` |  |
 | `ChannelBindingStrip` | `@connorhoehn/ui-components/social` | One compact row binding a context to a chat channel: "Discussion · #channel · latest line · Open in Social", plus Bind / Unbind for a manager. |  |  |
 | `ChannelDocumentsPanel` | `@connorhoehn/ui-components/social` | — |  |  |
@@ -449,7 +449,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 
 | Component | Import | Description | Story | Deprecated |
 |---|---|---|---|---|
-| `ActiveCallBanner` | `@connorhoehn/ui-components/shared` | "there's a live call in this lobby, want to join?" |  |  |
+| `ActiveCallBanner` | `@connorhoehn/ui-components/shared` | "there's a live call in this lobby, want to join?" Faces with the names beside them, and a Join that can be off with a visible reason. | `hangout-activecallbanner` |  |
 | `AssistantBar` | `@connorhoehn/ui-components/video` | A call assistant's control row in a call's bar (since 2.542.0). |  |  |
 | `AudioLevelMeter` | `@connorhoehn/ui-components/video` | A microphone's live input level as a row of bar segments — the "Input level ▮▮▮▮▮▮▯▯▯▯" in call settings. |  |  |
 | `AudioPlayer` | `@connorhoehn/ui-components/video` | A voice message with the library's controls, not the browser's. |  |  |

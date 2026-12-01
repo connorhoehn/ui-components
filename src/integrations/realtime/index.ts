@@ -246,7 +246,7 @@ export type {
 // The call block (2.439.0): one conversation call and one media sink for the
 // whole shell, the pre-join check, rings, and `useCallBlock(channel)` for the
 // composer's `callBlock` slot — bound once to the installed call hooks.
-export { createCallBlockHost } from './CallBlockHost';
+export { createCallBlockHost, callHostUnavailable, callHostUnavailableDetail, acceptedRingTitle } from './CallBlockHost';
 export type {
   CallBlockHost,
   CallBlockModules,

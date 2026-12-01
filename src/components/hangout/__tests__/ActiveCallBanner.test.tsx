@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import { ActiveCallBanner } from '../ActiveCallBanner';
+import { ActiveCallBanner, activeCallParticipantsLabel } from '../ActiveCallBanner';
 
 describe('ActiveCallBanner', () => {
   const onJoin = vi.fn();
@@ -62,5 +62,36 @@ describe('ActiveCallBanner', () => {
     expect(join).toBeDisabled();
     expect(join).toHaveTextContent('Joining…');
     expect(screen.getByTestId('active-call-dismiss')).toBeDisabled();
+  });
+});
+
+describe('ActiveCallBanner names and a blocked Join (2.552.0)', () => {
+  const base = { open: true, onJoin: vi.fn(), onDismiss: vi.fn(), lobbyLabel: 'Auth Migration', participants: [
+    { userId: 'u-ana', name: 'Ana Ruiz' }, { userId: 'u-bea', name: 'Bea Long' }, { userId: 'u-cy', name: 'Cy Moss' },
+  ] };
+  it('shows the names beside the faces, and the lobby label in body text', () => {
+    render(<ActiveCallBanner {...base} />);
+    expect(screen.getByTestId('active-call-names')).toHaveTextContent('Ana Ruiz, Bea Long and Cy Moss');
+    expect(screen.getByTestId('active-call-lobby').className).not.toMatch(/font-mono/);
+  });
+  it('takes a participantsLabel, or none', () => {
+    const { rerender } = render(<ActiveCallBanner {...base} participantsLabel="Ana and two colleagues" />);
+    expect(screen.getByTestId('active-call-names')).toHaveTextContent('Ana and two colleagues');
+    rerender(<ActiveCallBanner {...base} participantsLabel="" />);
+    expect(screen.queryByTestId('active-call-names')).toBeNull();
+  });
+  it('a disabled Join shows its reason', () => {
+    render(<ActiveCallBanner {...base} joinDisabledReason="Calls are off in this environment" />);
+    const join = screen.getByTestId('active-call-join');
+    expect(join).toBeDisabled();
+    const reason = screen.getByTestId('active-call-join-reason');
+    expect(reason).toHaveTextContent('Calls are off in this environment');
+    expect(join.getAttribute('aria-describedby')).toBe(reason.id);
+  });
+  it('activeCallParticipantsLabel counts the rest', () => {
+    expect(activeCallParticipantsLabel(['Ana'])).toBe('Ana');
+    expect(activeCallParticipantsLabel(['Ana', 'Bea'])).toBe('Ana and Bea');
+    expect(activeCallParticipantsLabel(['Ana', 'Bea'], 5)).toBe('Ana, Bea and 3 others');
+    expect(activeCallParticipantsLabel([])).toBe('');
   });
 });

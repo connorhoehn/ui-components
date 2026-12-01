@@ -5,7 +5,7 @@ import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import * as video from '@connorhoehn/realtime-modules/client/video';
-import { callHostUnavailable, createCallBlockHost, type CallBlockCall, type CallBlockModules, type CallBlockRing } from '../CallBlockHost';
+import { acceptedRingTitle, callHostUnavailable, callHostUnavailableDetail, createCallBlockHost, type CallBlockCall, type CallBlockModules, type CallBlockRing } from '../CallBlockHost';
 import * as barrel from '../index';
 import { useCallNoun } from '../../../components/video/callNoun';
 
@@ -119,8 +119,8 @@ describe('CallBlockHost', () => {
   });
 
   it('no call can start without a gateway, platform-api, a sign-in or a connection — said in the bar\'s words', () => {
-    expect(callHostUnavailable({ gatewayConfigured: false, platformApiUrl: 'x', signedIn: true, connectionState: 'connected' })).toMatch(/realtime gateway/);
-    expect(callHostUnavailable({ gatewayConfigured: true, platformApiUrl: null, signedIn: true, connectionState: 'connected' })).toMatch(/platform-api/);
+    expect(callHostUnavailable({ gatewayConfigured: false, platformApiUrl: 'x', signedIn: true, connectionState: 'connected' })).toBe('Calls are off in this environment');
+    expect(callHostUnavailable({ gatewayConfigured: true, platformApiUrl: null, signedIn: true, connectionState: 'connected' })).toBe('Calls are off in this environment');
     expect(callHostUnavailable({ gatewayConfigured: true, platformApiUrl: 'x', signedIn: false, connectionState: 'connected' })).toBe('Sign in to start a call');
     expect(callHostUnavailable({ gatewayConfigured: true, platformApiUrl: 'x', signedIn: true, connectionState: 'connecting' })).toBe('Connecting to the realtime gateway…');
     expect(callHostUnavailable({ gatewayConfigured: true, platformApiUrl: 'x', signedIn: true, connectionState: 'connected' })).toBeNull();
@@ -481,5 +481,32 @@ describe('CallBlockHost nameFor (2.480.0)', () => {
     </host.CallHostProvider>);
     expect(latestCallOptions.nameFor).toBe(nameFor);
   });
+  it('an accepted ring is titled by its title, or the host ringTitle, not the caller (2.552.0)', async () => {
+    phase = 'idle'; window.localStorage.setItem('ui.call-prejoin.v1', JSON.stringify({ micOn: false, cameraOn: false, remember: false }));
+    function Title() { const host = calls.useCallHost(); return <span data-testid="title">{host?.lobby?.title ?? ''}</span>; }
+    const ring = { callId: 'incoming-titled', lobbyName: 'initiative:titled', channel: 'initiative:titled', callerId: 'u-eli', callerName: 'Eli', title: 'Auth Migration', audioOnly: false, kind: 'invite', targeted: true, receivedAt: 1 } as CallBlockRing;
+    const first = render(<Shell><Page channel="initiative:old" /><Title /></Shell>);
+    await act(async () => { incomingAccept!(ring as never); });
+    expect(screen.getByTestId('title')).toHaveTextContent('Auth Migration');
+    first.unmount();
+    render(<calls.CallHostProvider self={{ userId: 'u-vera', displayName: 'Vera Green' }} tenant="orgiq" scopeKey="orgiq|u-vera" platformApiUrl="http://platform"
+      getIdToken={() => 'token'} videoUrl="http://sfu" gateway={null} gatewayConfigured connectionState="connected" ringTitle={(r) => `Page ${r.lobbyName}`}>
+      <Title />
+    </calls.CallHostProvider>);
+    await act(async () => { incomingAccept!({ ...ring, callId: 'incoming-titled-2' } as never); });
+    expect(screen.getByTestId('title')).toHaveTextContent('Page initiative:titled');
+  });
+  it('acceptedRingTitle falls back to the caller; the unavailable reason is plain with a separate detail', () => {
+    const ring = { callId: 'c', lobbyName: 'l', channel: null, callerId: 'u', callerName: 'Eli', audioOnly: false, kind: 'invite', targeted: true, receivedAt: 1 } as CallBlockRing;
+    expect(acceptedRingTitle(ring)).toBe('Eli');
+    expect(acceptedRingTitle({ ...ring, title: '  ' })).toBe('Eli');
+    expect(acceptedRingTitle({ ...ring, title: 'Q3 plan' }, () => null)).toBe('Q3 plan');
+    const off = { gatewayConfigured: false, platformApiUrl: null, signedIn: true, connectionState: 'connected' };
+    expect(callHostUnavailable(off)).toBe('Calls are off in this environment');
+    expect(callHostUnavailable({ ...off, gatewayConfigured: true })).toBe('Calls are off in this environment');
+    expect(callHostUnavailable(off)).not.toMatch(/VITE_|gatewayUrl|platform-api/);
+    expect(callHostUnavailableDetail(off)).toMatch(/VITE_GATEWAY_URL/);
+    expect(callHostUnavailableDetail({ gatewayConfigured: true, platformApiUrl: null })).toMatch(/VITE_PLATFORM_API_URL/);
+    expect(callHostUnavailableDetail({ gatewayConfigured: true, platformApiUrl: 'http://p' })).toBeNull();
+  });
 });
-

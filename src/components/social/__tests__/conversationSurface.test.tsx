@@ -334,3 +334,16 @@ describe('starting a whiteboard from the Documents view', () => {
     expect(screen.queryByTestId('channel-documents-create-whiteboard')).toBeNull();
   });
 });
+
+describe('ConversationSurface belowHeader (2.552.0)', () => {
+  it('renders the strip after the header and before the view, and nothing when omitted', () => {
+    const { container, rerender } = render(<ConversationSurface name="Hank" features={['chat']} belowHeader={<p>Call in progress</p>}><p>transcript</p></ConversationSurface>);
+    const strip = screen.getByTestId('conversation-surface-below-header');
+    expect(strip).toHaveTextContent('Call in progress');
+    const header = screen.getByTestId('conversation-surface-header');
+    expect(header.compareDocumentPosition(strip) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(strip.compareDocumentPosition(screen.getByText('transcript')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    rerender(<ConversationSurface name="Hank" features={['chat']}><p>transcript</p></ConversationSurface>);
+    expect(container.querySelector('[data-testid="conversation-surface-below-header"]')).toBeNull();
+  });
+});

@@ -1,4 +1,4 @@
-// ActiveCallBanner — "there's a live call in this lobby, want to join?"
+// ActiveCallBanner — "there's a live call in this lobby, want to join?" Faces with the names beside them, and a Join that can be off with a visible reason.
 //
 // The non-participant sibling of ResumeCallDialog: shown when the
 // gateway's call `status` query (F3, realtime-modules 2026-08-21)
@@ -14,10 +14,11 @@
 // re-derived from a per-second tick, Button pair. Tailwind v4 design
 // tokens only — no inline styles.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 
 import { Avatar } from '../shared/Avatar';
 import { Button } from '../ui/Button';
+import { T } from '../shared/Text';
 
 /** Thin participant shape — same contract as ResumeCallParticipant:
  *  caller MUST pass safeDisplayName output, never a raw UUID. */
@@ -50,6 +51,27 @@ export interface ActiveCallBannerProps {
     participantCount?: number;
     /** True while the join attempt is in flight. */
     loading?: boolean;
+    /**
+     * Who is in the call, as text beside the faces (2.552.0). Default: the
+     * participants' names ("Ana Ruiz, Bea Long and 2 others"); pass '' to
+     * show none.
+     */
+    participantsLabel?: string;
+    /**
+     * Why Join is off (2.552.0): the button is disabled and this reason shows
+     * under it, e.g. "Calls are off in this environment".
+     */
+    joinDisabledReason?: string | null;
+}
+
+/** "Ana", "Ana and Bea", "Ana, Bea and Cy", "Ana, Bea and 3 others". */
+export function activeCallParticipantsLabel(names: readonly string[], total = names.length): string {
+    const shown = names.filter(Boolean).slice(0, 2);
+    const rest = Math.max(0, total - shown.length);
+    if (shown.length === 0) return '';
+    if (rest === 0) return shown.length === 1 ? shown[0] : `${shown[0]} and ${shown[1]}`;
+    if (rest === 1 && names.length >= 3 && names[2]) return `${shown.join(', ')} and ${names[2]}`;
+    return `${shown.join(', ')} and ${rest} ${rest === 1 ? 'other' : 'others'}`;
 }
 
 function formatElapsed(ms: number): string {
@@ -71,7 +93,10 @@ export function ActiveCallBanner({
     participants,
     participantCount,
     loading = false,
+    participantsLabel,
+    joinDisabledReason,
 }: ActiveCallBannerProps) {
+    const reasonId = useId();
     const [openedAt, setOpenedAt] = useState<number | null>(null);
     const [now, setNow] = useState<number>(() => Date.now());
 
@@ -90,6 +115,8 @@ export function ActiveCallBanner({
 
     const liveElapsed = openedAt !== null ? elapsedMs + (now - openedAt) : elapsedMs;
     const count = participantCount ?? participants.length;
+    const namesLabel = participantsLabel ?? activeCallParticipantsLabel(participants.map((p) => p.name), count);
+    const joinBlocked = !!joinDisabledReason;
 
     return (
         <div
@@ -106,28 +133,19 @@ export function ActiveCallBanner({
             </span>
 
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="text-[13px] font-semibold text-text-primary">
-                    Call in progress
-                    {lobbyLabel ? (
-                        <>
-                            {' '}in{' '}
-                            <span className="font-mono text-[12px]">{lobbyLabel}</span>
-                        </>
-                    ) : null}
-                </span>
-                <span className="flex items-center gap-2 text-[12px] text-text-secondary">
-                    <span data-testid="active-call-count">
+                <T size="sm" weight="semibold" tone="primary" truncate data-testid="active-call-title">
+                    Call in progress{lobbyLabel ? <> in <T weight="semibold" data-testid="active-call-lobby">{lobbyLabel}</T></> : null}
+                </T>
+                <T size="xs" tone="secondary" className="flex items-center gap-2">
+                    <T data-testid="active-call-count">
                         {count} {count === 1 ? 'person' : 'people'} in call
-                    </span>
+                    </T>
                     {elapsedMs > 0 && (
-                        <span
-                            className="font-mono text-[12px]"
-                            data-testid="active-call-elapsed"
-                        >
+                        <T tabular data-testid="active-call-elapsed">
                             {formatElapsed(liveElapsed)}
-                        </span>
+                        </T>
                     )}
-                </span>
+                </T>
             </div>
 
             {participants.length > 0 && (
@@ -158,8 +176,14 @@ export function ActiveCallBanner({
                     ))}
                 </div>
             )}
+            {namesLabel ? (
+                <T size="xs" tone="secondary" truncate className="max-w-[16rem]" data-testid="active-call-names">
+                    {namesLabel}
+                </T>
+            ) : null}
 
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 flex-col items-end gap-1">
+            <div className="flex items-center gap-2">
                 <Button
                     variant="ghost"
                     size="sm"
@@ -173,11 +197,18 @@ export function ActiveCallBanner({
                     variant="primary"
                     size="sm"
                     onClick={() => { void onJoin(); }}
-                    disabled={loading}
+                    disabled={loading || joinBlocked}
                     data-testid="active-call-join"
+                    {...(joinBlocked ? { 'aria-describedby': reasonId } : {})}
                 >
                     {loading ? 'Joining…' : 'Join call'}
                 </Button>
+            </div>
+            {joinBlocked ? (
+                <T size="xs" tone="secondary" id={reasonId} data-testid="active-call-join-reason">
+                    {joinDisabledReason}
+                </T>
+            ) : null}
             </div>
         </div>
     );

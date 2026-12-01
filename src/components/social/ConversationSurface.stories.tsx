@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ConversationSurface, type ConversationFeature } from './ConversationSurface';
 import { ChatPanel } from './ChatPanel';
 import { CallDock } from '../video/CallDock';
+import { ActiveCallBanner } from '../hangout/ActiveCallBanner';
 import { CAST, DEVICES, noop } from '../video/documentCallStoryKit';
 
 // A conversation and everything that belongs to it. The stories below are the
@@ -284,5 +285,19 @@ export const NothingYet: Story = {
         <ChatPanel fill showHeader={false} messages={[]} onSend={() => {}} />
       </ConversationSurface>
     );
+  },
+};
+
+/** A live strip under the header (2.552.0): a running call sits with its conversation, not above its header. */
+export const LiveCallUnderHeader: Story = {
+  args: {
+    name: '#auth-migration',
+    memberCount: 8,
+    features: ['chat', 'files'],
+    className: 'flex-1',
+    belowHeader: (
+      <ActiveCallBanner open onJoin={noop} onDismiss={noop} lobbyLabel="Auth Migration" elapsedMs={95_000}
+        participants={[{ userId: 'u-vera', name: 'Vera Green' }, { userId: 'u-hank', name: 'Hank Anderson' }]} />
+    ),
   },
 };

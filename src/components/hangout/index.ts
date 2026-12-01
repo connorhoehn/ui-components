@@ -16,7 +16,7 @@ export type {
 export { CallPresenceIndicator } from './CallPresenceIndicator';
 export type { CallPresenceIndicatorProps } from './CallPresenceIndicator';
 
-export { ActiveCallBanner } from './ActiveCallBanner';
+export { ActiveCallBanner, activeCallParticipantsLabel } from './ActiveCallBanner';
 export type {
     ActiveCallBannerProps,
     ActiveCallBannerParticipant,

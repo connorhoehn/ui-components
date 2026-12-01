@@ -95,7 +95,8 @@ export interface CallBlockCall extends RMConversationCallSource {
   call: (NonNullable<RMConversationCallSource['call']> & { callId: string; host?: string | null; startedAt?: number | null }) | null;
   /** realtime-modules 0.137.0: whether this client's media session records (older pins: absent). */
   recording?: { enabled: boolean; reason: string | null; sessionId: string } | null;
-  start(targets: { userId: string; displayName?: string }[], opts?: { audioOnly?: boolean }): Promise<void>;
+  /** `title` (realtime-modules 0.157.0) travels on the ring: a page call passes the page's name. */
+  start(targets: { userId: string; displayName?: string }[], opts?: { audioOnly?: boolean; title?: string }): Promise<void>;
   accept(ring?: never): Promise<void>;
   rejoin(opts?: { audioOnly?: boolean }): Promise<void>;
   leave(): Promise<void>;
@@ -105,6 +106,8 @@ export interface CallBlockCall extends RMConversationCallSource {
 export interface CallBlockRing extends RMIncomingConversationCall {
   lobbyName: string;
   channel: string | null;
+  /** What the caller says the call is about (a page call: the page's name). realtime-modules 0.157.0; absent on older pins. */
+  title?: string;
 }
 
 /** A call event, for an app that keeps a call log. */
@@ -212,6 +215,8 @@ export interface CallHostValue<C extends CallBlockCall> {
   platformApiUrl: string | null;
   /** Why no call can start here at all (no gateway, no platform-api, signed out, connecting), or null. */
   unavailableReason: string | null;
+  /** The configuration behind `unavailableReason` (which setting is missing), for the host's log; null when none (2.552.0). */
+  unavailableDetail: string | null;
   /** Opens the device check on request (clears the remembered skip). */
   checkDevices(): void;
   /**
@@ -242,6 +247,12 @@ export interface CallHostProviderProps {
   connectionState: string;
   /** Accept was pressed on a ring: open the page the call is about. */
   onAccept?: (ring: CallBlockRing) => void;
+  /**
+   * The title an accepted ring's call shows (2.552.0). Default: the ring's
+   * `title` when the caller sent one (a page call carries the page's name),
+   * else the caller's name. Return null or '' to fall back to that default.
+   */
+  ringTitle?: (ring: CallBlockRing) => string | null | undefined;
   onCallEvent?: OnCallHostEvent;
   /**
    * The app's directory: a call participant's name and picture when the call
@@ -368,12 +379,33 @@ const noDocuments = () => NO_DOCUMENTS;
 const noFit = (): CallBlockFit => 'width';
 const DEFAULT_PRE_JOIN_KEY = 'ui.call-prejoin.v1';
 
+/** The title an accepted ring's call shows: the host's `ringTitle`, else the ring's `title`, else the caller's name (2.552.0). */
+export function acceptedRingTitle(ring: CallBlockRing, ringTitle?: (ring: CallBlockRing) => string | null | undefined): string {
+  let custom: string | null | undefined;
+  try { custom = ringTitle?.(ring); } catch { custom = null; }
+  if (typeof custom === 'string' && custom.trim()) return custom.trim();
+  if (typeof ring.title === 'string' && ring.title.trim()) return ring.title.trim();
+  return ring.callerName;
+}
+
 /** Why no call can start here at all, in the bar's words; null when one can. */
 export function callHostUnavailable(input: { gatewayConfigured: boolean; platformApiUrl: string | null; signedIn: boolean; connectionState: string }): string | null {
-  if (!input.gatewayConfigured) return 'Calls need the realtime gateway — the middleware returned no gatewayUrl and VITE_GATEWAY_URL is not set';
-  if (!input.platformApiUrl) return 'Calls need platform-api — the middleware returned no platformApiUrl (REALTIME_PLATFORM_PUBLIC_URL) and VITE_PLATFORM_API_URL is not set';
+  // Plain words for people (2.552.0); the configuration detail is
+  // `callHostUnavailableDetail`, for the host's log.
+  if (!input.gatewayConfigured || !input.platformApiUrl) return 'Calls are off in this environment';
   if (!input.signedIn) return 'Sign in to start a call';
   if (input.connectionState !== 'connected') return 'Connecting to the realtime gateway…';
+  return null;
+}
+
+/**
+ * Why calls are off, in an operator's words (which setting is missing), or
+ * null when nothing is misconfigured. For the host's log, never the screen
+ * (2.552.0).
+ */
+export function callHostUnavailableDetail(input: { gatewayConfigured: boolean; platformApiUrl: string | null }): string | null {
+  if (!input.gatewayConfigured) return 'Calls need the realtime gateway: the middleware returned no gatewayUrl and VITE_GATEWAY_URL is not set';
+  if (!input.platformApiUrl) return 'Calls need platform-api: the middleware returned no platformApiUrl (REALTIME_PLATFORM_PUBLIC_URL) and VITE_PLATFORM_API_URL is not set';
   return null;
 }
 
@@ -511,7 +543,7 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
 
   interface PreJoinRequest { kind: PreJoinKind; run(call: Call): void; cancel?(): void; initial: PreJoinChoice }
 
-  function Host({ self, tenant, platformApiUrl, getIdToken, gateway, gatewayConfigured, connectionState, onAccept, onCallEvent, nameFor, recordingConsent: consentOption, callNoun: callNounProp, meeting: meetingOption, preJoinStorageKey = DEFAULT_PRE_JOIN_KEY, children }: Omit<CallHostProviderProps, 'scopeKey' | 'videoUrl'>) {
+  function Host({ self, tenant, platformApiUrl, getIdToken, gateway, gatewayConfigured, connectionState, onAccept, ringTitle, onCallEvent, nameFor, recordingConsent: consentOption, callNoun: callNounProp, meeting: meetingOption, preJoinStorageKey = DEFAULT_PRE_JOIN_KEY, children }: Omit<CallHostProviderProps, 'scopeKey' | 'videoUrl'>) {
     // The host's word, else an enclosing CallNounProvider's, else "huddle"; provided to everything under the host.
     const callNoun = useCallNoun(callNounProp);
     const [lobby, setLobby] = useState<CallLobby | null>(null);
@@ -623,6 +655,8 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
 
     const acceptRef = useRef(onAccept);
     acceptRef.current = onAccept;
+    const ringTitleRef = useRef(ringTitle);
+    ringTitleRef.current = ringTitle;
     const rings = rm.useIncomingConversationCalls({
       gateway: gateway as never,
       self: { userId: self?.userId ?? null, ...(self ? { displayName: self.displayName } : {}) },
@@ -630,7 +664,9 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
         pendingRing.current = ring;
         boundRef.current = ring.lobbyName;
         starterRef.current = null;
-        setLobby({ lobbyName: ring.lobbyName, title: ring.callerName, channel: ring.channel });
+        // Bind refuses while answering, so the page's own title never lands:
+        // title the call from the ring (2.552.0), not the caller's name alone.
+        setLobby({ lobbyName: ring.lobbyName, title: acceptedRingTitle(ring, ringTitleRef.current), channel: ring.channel });
         acceptRef.current?.(ring);
       }) as never,
     });
@@ -649,6 +685,7 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
     }, [lobby, request, rings, unbind]);
 
     const unavailableReason = callHostUnavailable({ gatewayConfigured, platformApiUrl, signedIn: !!self, connectionState });
+    const unavailableDetail = callHostUnavailableDetail({ gatewayConfigured, platformApiUrl });
     const selfValue = useMemo(() => (self ? { userId: self.userId, displayName: self.displayName } : null), [self?.userId, self?.displayName]); // eslint-disable-line react-hooks/exhaustive-deps
     // Track the live call for the meeting (see `liveCall` above).
     const liveLobby = lobby && callOn(rawCall.phase, true) && rawCall.call ? lobby.lobbyName : null;
@@ -674,8 +711,8 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
       : null), [recording?.enabled]);
     const value = useMemo<CallHostValue<Call>>(() => ({
       call, recordingNote, recordingIndicator, callNoun, lobby, bind, unbind, startBound: lobby && starterRef.current ? startBound : null, self: selfValue, tenant,
-      gatewayConfigured, connectionState, platformApiUrl, unavailableReason, checkDevices, meeting,
-    }), [call, recordingNote, recordingIndicator, callNoun, lobby, bind, unbind, startBound, selfValue, tenant, gatewayConfigured, connectionState, platformApiUrl, unavailableReason, checkDevices, meeting]);
+      gatewayConfigured, connectionState, platformApiUrl, unavailableReason, unavailableDetail, checkDevices, meeting,
+    }), [call, recordingNote, recordingIndicator, callNoun, lobby, bind, unbind, startBound, selfValue, tenant, gatewayConfigured, connectionState, platformApiUrl, unavailableReason, unavailableDetail, checkDevices, meeting]);
 
     const head = rings.rings[0] ?? null;
     return (

@@ -1,5 +1,5 @@
 // CallLogList — a person's call history: who, direction, outcome, when, length
-// and a call-back action, with an All / Missed filter. `CallActivityCard` is a
+// and a call-back action, with an All / Missed filter; a running call's row takes the live tone. `CallActivityCard` is a
 // chat card for one call; this is the list view. Presentational: rows arrive
 // already resolved to display strings.
 
@@ -20,6 +20,8 @@ export interface CallLogEntry {
   startedAt: string;
   /** Already formatted ("4m 12s"). */
   duration: string;
+  /** The call is running now (2.552.0): the row takes the live tone and the outcome reads as live. */
+  live?: boolean;
 }
 
 export interface CallLogListProps {
@@ -49,7 +51,9 @@ export function CallLogList({
   const columns: DataTableColumn<CallLogEntry>[] = [
     { key: 'who', header: 'Who', sortable: true },
     { key: 'direction', header: 'Direction', width: '120px' },
-    { key: 'outcome', header: 'Outcome', width: '130px', render: (r) => <Chip tone={r.missed ? 'danger' : 'neutral'} size="xs">{r.outcome}</Chip> },
+    { key: 'outcome', header: 'Outcome', width: '130px', render: (r) => (
+      <Chip tone={r.live ? 'success' : r.missed ? 'danger' : 'neutral'} size="xs" {...(r.live ? { 'data-testid': `${testId}-live-${r.id}` } : {})}>{r.outcome}</Chip>
+    ) },
     { key: 'startedAt', header: 'When', width: '170px', sortable: true, render: (r) => formatWhen(r.startedAt) },
     { key: 'duration', header: 'Length', width: '100px', align: 'right' },
   ];
@@ -67,6 +71,8 @@ export function CallLogList({
         data={shown as CallLogEntry[]}
         columns={columns}
         keyField={(r) => r.id}
+        rowTestId={(r) => `${testId}-row-${r.id}`}
+        rowClassName={(r) => (r.live ? 'bg-success-bg' : undefined)}
         emptyMessage={filter === 'missed' ? 'No missed calls.' : 'No calls yet.'}
         {...(onCallBack ? {
           rowActions: (r: CallLogEntry) => (

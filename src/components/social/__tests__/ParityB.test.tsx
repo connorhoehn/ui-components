@@ -77,3 +77,16 @@ describe('AddPeoplePicker', () => {
     expect(screen.getByText('Everyone is here.')).toBeInTheDocument();
   });
 });
+
+describe('CallLogList live rows (2.552.0)', () => {
+  it('a running call takes the live tone; every row has its own test id', () => {
+    const live: CallLogEntry = { id: '3', who: 'Team sync', direction: 'Room', outcome: 'Live now', missed: false, startedAt: '2026-10-01T12:00:00Z', duration: '—', live: true };
+    render(<CallLogList rows={[...rows, live]} />);
+    expect(screen.getByTestId('call-log-row-1')).toHaveTextContent('Mira');
+    expect(screen.getByTestId('call-log-row-2')).toHaveTextContent('Lena');
+    const row = screen.getByTestId('call-log-row-3');
+    expect(row.className).toMatch(/bg-success-bg/);
+    expect(screen.getByTestId('call-log-row-1').className).not.toMatch(/bg-success-bg/);
+    expect(screen.getByTestId('call-log-live-3')).toHaveTextContent('Live now');
+  });
+});
