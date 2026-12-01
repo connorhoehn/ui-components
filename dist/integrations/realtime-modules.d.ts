@@ -1988,6 +1988,14 @@ declare interface ConversationSurfaceProps {
     /** Scrolls the transcript to a message. Used by pins, files and mentions. */
     onJumpToMessage?: (messageId: string) => void;
     /**
+     * A file row's Open action in the Files and Documents views: the file is
+     * handed over as it is listed, and the view does not change (a row's own
+     * click still jumps to its message). Omit and file rows only jump. Since 2.553.0.
+     */
+    onOpenFile?: (file: ChannelFileItem) => void;
+    /** A file row's Download action in the Files and Documents views. Since 2.553.0. */
+    onDownloadFile?: (file: ChannelFileItem) => void;
+    /**
      * Start (or join) a call with the people in this conversation. Omit and no
      * call controls render — which is how a chat-only deployment looks.
      */
@@ -2584,6 +2592,8 @@ declare interface KeyValueItem {
     value: ReactNode;
     /** Monospace value — ids, shas, model ids. */
     mono?: boolean;
+    /** This value wraps instead of truncating (or, `false`, truncates in a wrapping list). Since 2.553.0. */
+    wrap?: boolean;
     /**
      * Native tooltip on the value — the full text of a value the layout
      * truncates (a long id, a path).

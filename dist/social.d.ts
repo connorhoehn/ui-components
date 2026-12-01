@@ -611,7 +611,8 @@ export declare interface ChannelDocumentItem {
     activeEditors?: number;
 }
 
-export declare function ChannelDocumentsPanel({ documents, onOpen, onCreate, onCreateWhiteboard, files, thumbnailSrc, onJumpToFile, className, 'data-testid': testId, }: ChannelDocumentsPanelProps): JSX.Element;
+/** The documents and whiteboards started in a conversation, with its shared files merged in; a file row can carry Open and Download of its own. */
+export declare function ChannelDocumentsPanel({ documents, onOpen, onCreate, onCreateWhiteboard, files, thumbnailSrc, onJumpToFile, onOpenFile, onDownloadFile, className, 'data-testid': testId, }: ChannelDocumentsPanelProps): JSX.Element;
 
 export declare interface ChannelDocumentsPanelProps {
     documents: readonly ChannelDocumentItem[];
@@ -645,8 +646,23 @@ export declare interface ChannelDocumentsPanelProps {
     thumbnailSrc?: (a: ChatAttachment) => string | null | undefined;
     /** Where a file row goes: the message it arrived on. */
     onJumpToFile?: (messageId: string) => void;
+    /** A file row's Open action (see `ChannelFileActions`). Since 2.553.0. */
+    onOpenFile?: ChannelFileActions['onOpenFile'];
+    /** A file row's Download action (see `ChannelFileActions`). Since 2.553.0. */
+    onDownloadFile?: ChannelFileActions['onDownloadFile'];
     className?: string;
     'data-testid'?: string;
+}
+
+/**
+ * A file row's own actions, beside the row's jump to its message: Open (view
+ * it where the reader is) and Download. Each is a trailing icon button named
+ * after the file ("Open brief.pdf"); omitted, the row only jumps, as before.
+ * Since 2.553.0.
+ */
+export declare interface ChannelFileActions {
+    onOpenFile?: (file: ChannelFileItem) => void;
+    onDownloadFile?: (file: ChannelFileItem) => void;
 }
 
 export declare interface ChannelFileItem {
@@ -658,9 +674,10 @@ export declare interface ChannelFileItem {
     sentAt?: string;
 }
 
-export declare function ChannelFilesPanel({ files, thumbnailSrc, onJump, className, 'data-testid': testId, }: ChannelFilesPanelProps): JSX.Element;
+/** The files shared in a conversation, newest first: each row jumps to its message, with Open and Download of its own when the host passes them. */
+export declare function ChannelFilesPanel({ files, thumbnailSrc, onJump, onOpenFile, onDownloadFile, className, 'data-testid': testId, }: ChannelFilesPanelProps): JSX.Element;
 
-export declare interface ChannelFilesPanelProps {
+export declare interface ChannelFilesPanelProps extends ChannelFileActions {
     files: readonly ChannelFileItem[];
     /**
      * Resolves a displayable image source. The download route is authenticated,
@@ -2306,7 +2323,7 @@ export declare interface ConversationStartReceipt {
     onAction?: () => void;
 }
 
-export declare function ConversationSurface({ name, headingLevel, description, online, avatarUrl, features, children, canvas, members, memberCount, files, thumbnailSrc, documents, onOpenDocument, onRename, onCreateDocument, onCreateWhiteboard, pins, onUnpin, mentions, onOpenMention, recordings, onOpenRecording, onJumpToMessage, onStartCall, callModeFixed, onWatch, watchLabel, watchHint, watchViewerCount, callInProgress, headerActions, headerClassName, belowHeader, view: controlledView, onViewChange, className, 'data-testid': testId, }: ConversationSurfaceProps): JSX.Element;
+export declare function ConversationSurface({ name, headingLevel, description, online, avatarUrl, features, children, canvas, members, memberCount, files, thumbnailSrc, documents, onOpenDocument, onRename, onCreateDocument, onCreateWhiteboard, pins, onUnpin, mentions, onOpenMention, recordings, onOpenRecording, onJumpToMessage, onOpenFile, onDownloadFile, onStartCall, callModeFixed, onWatch, watchLabel, watchHint, watchViewerCount, callInProgress, headerActions, headerClassName, belowHeader, view: controlledView, onViewChange, className, 'data-testid': testId, }: ConversationSurfaceProps): JSX.Element;
 
 export declare interface ConversationSurfaceProps {
     /** Channel name, or the people in a DM. */
@@ -2368,6 +2385,14 @@ export declare interface ConversationSurfaceProps {
     onOpenRecording?: (recordingId: string) => void;
     /** Scrolls the transcript to a message. Used by pins, files and mentions. */
     onJumpToMessage?: (messageId: string) => void;
+    /**
+     * A file row's Open action in the Files and Documents views: the file is
+     * handed over as it is listed, and the view does not change (a row's own
+     * click still jumps to its message). Omit and file rows only jump. Since 2.553.0.
+     */
+    onOpenFile?: (file: ChannelFileItem) => void;
+    /** A file row's Download action in the Files and Documents views. Since 2.553.0. */
+    onDownloadFile?: (file: ChannelFileItem) => void;
     /**
      * Start (or join) a call with the people in this conversation. Omit and no
      * call controls render — which is how a chat-only deployment looks.

@@ -3301,6 +3301,7 @@ const exportSurfaceSnapshot: Record<string, string[]> = {
   "./integrations/realtime": [
     "ACTIVITY_HISTORY_LINES",
     "ALL_REALTIME_CAPABILITIES",
+    "CALL_UNAVAILABLE_GUEST_REASON",
     "CONVERSATION_CAPABILITY_NAMES",
     "CapabilityBoundary",
     "CapabilityGate",

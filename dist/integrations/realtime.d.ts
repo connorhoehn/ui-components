@@ -455,6 +455,9 @@ declare interface BreakoutRoomView {
  */
 export declare function buildCanvasDocumentExtensions(createCanvasExtensions: CreateCanvasExtensions, parts: CanvasDocumentExtensionParts): AnyExtension[];
 
+/** The guest-safe reason calls are off: names no setting and no environment (2.553.0). */
+export declare const CALL_UNAVAILABLE_GUEST_REASON = "The video call cannot open right now";
+
 declare interface CallActivityParticipant {
     userId: string;
     displayName?: string;
@@ -867,6 +870,8 @@ export declare function callHostUnavailable(input: {
     platformApiUrl: string | null;
     signedIn: boolean;
     connectionState: string;
+}, options?: {
+    audience?: 'staff' | 'guest';
 }): string | null;
 
 /**
@@ -918,6 +923,14 @@ export declare interface CallHostValue<C extends CallBlockCall> {
     unavailableReason: string | null;
     /** The configuration behind `unavailableReason` (which setting is missing), for the host's log; null when none (2.552.0). */
     unavailableDetail: string | null;
+    /**
+     * True when calls are off here altogether (the gateway or platform-api is
+     * not configured), as opposed to signed out or still connecting: a host
+     * shows `HuddleBar callsOff` and offers its no-call path (2.553.0).
+     */
+    callsOff: boolean;
+    /** `unavailableReason` in words safe to show a guest: never names the environment or a setting; null when calls can start (2.553.0). */
+    guestUnavailableReason: string | null;
     /** Opens the device check on request (clears the remembered skip). */
     checkDevices(): void;
     /**
@@ -2357,6 +2370,14 @@ declare interface ConversationSurfaceProps {
     onOpenRecording?: (recordingId: string) => void;
     /** Scrolls the transcript to a message. Used by pins, files and mentions. */
     onJumpToMessage?: (messageId: string) => void;
+    /**
+     * A file row's Open action in the Files and Documents views: the file is
+     * handed over as it is listed, and the view does not change (a row's own
+     * click still jumps to its message). Omit and file rows only jump. Since 2.553.0.
+     */
+    onOpenFile?: (file: ChannelFileItem) => void;
+    /** A file row's Download action in the Files and Documents views. Since 2.553.0. */
+    onDownloadFile?: (file: ChannelFileItem) => void;
     /**
      * Start (or join) a call with the people in this conversation. Omit and no
      * call controls render — which is how a chat-only deployment looks.
@@ -4752,6 +4773,13 @@ export declare interface UseCallBlockOptions {
         blockedReason?: string | null;
         start?: () => void;
     } | null;
+    /**
+     * Who reads the bar's disabled reason. `guest`: the host's
+     * `guestUnavailableReason` (never "this environment"); default `staff`,
+     * the host's `unavailableReason` as before. A `bind.blockedReason` still
+     * wins. Since 2.553.0.
+     */
+    audience?: 'staff' | 'guest';
 }
 
 /**

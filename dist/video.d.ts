@@ -2119,7 +2119,7 @@ export declare const HUDDLE_BAR_PRIORITY: {
     readonly meeting: 30;
 };
 
-export declare function HuddleBar({ name, showContext, phase, statusLabel, startedAt, participantCount, ringingCount, mic, camera, shareSlot, onToggleChat, chatOpen, chatUnread, onToggleMedia, mediaOpen, mediaToggleLabel, onStart, startLabel, callNoun: callNounProp, startDisabledReason, liveParticipants, onJoin, joinLabel, joinDisabledReason, chatLabel, chatDisabledReason, onLeave, leaveLabel, meetingItems, shareMenu, actions, moreLabel, extras, compact, className, 'data-testid': testId, }: HuddleBarProps): JSX.Element;
+export declare function HuddleBar({ name, showContext, phase, statusLabel, startedAt, participantCount, ringingCount, mic, camera, shareSlot, onToggleChat, chatOpen, chatUnread, onToggleMedia, mediaOpen, mediaToggleLabel, onStart, startLabel, callNoun: callNounProp, startDisabledReason: startDisabledReasonProp, callsOff, liveParticipants, onJoin, joinLabel, joinDisabledReason: joinDisabledReasonProp, chatLabel, chatDisabledReason, onLeave, leaveLabel, meetingItems, shareMenu, actions, moreLabel, extras, compact, className, 'data-testid': testId, }: HuddleBarProps): JSX.Element;
 
 /**
  * One of the host's controls on the bar (since 2.543.0). While there is room
@@ -2227,6 +2227,16 @@ export declare interface HuddleBarProps {
     callNoun?: string;
     /** Idle only: disables the start button and is its tooltip. */
     startDisabledReason?: string;
+    /**
+     * Calls are off here altogether (the host's `CallHostValue.callsOff`): the
+     * bar says so in a short notice on its row (`<testId>-calls-off`, folded
+     * into More as a fact when the row is full), and Start and Join are
+     * disabled with that notice as their reason unless `startDisabledReason` /
+     * `joinDisabledReason` say otherwise. `true` says "Calls are off here"; a
+     * string is the host's own words (a guest-safe one for a candidate).
+     * Default off. Since 2.553.0.
+     */
+    callsOff?: boolean | string;
     /** Joinable only: who is in the huddle, for the avatar stack. Since 2.480.0. */
     liveParticipants?: HuddleBarLiveParticipant[];
     /** Joinable only: join the running huddle. Absent: no Join button. Since 2.480.0. */

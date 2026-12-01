@@ -992,6 +992,14 @@ export declare interface ComposerStatus {
     };
     /** Wired, the line has a × that calls it. */
     onDismiss?: () => void;
+    /**
+     * The whole text on as many lines as it needs, at the input's legible size
+     * (`text-xs`), instead of one 11px line cut with an ellipsis; a `danger`
+     * line is also set in the danger colour. For a refusal or an error the
+     * reader must be able to read in full, notably in `presentation="prompt"`.
+     * Default false (one truncated line). Since 2.553.0.
+     */
+    wrap?: boolean;
     'data-testid'?: string;
 }
 
@@ -1167,6 +1175,16 @@ export declare interface ContextComposerProps {
     submitLead?: ReactNode;
     /** At the end of the card's mode row — a scope switch ("This slide · Whole deck"). Hidden on the idle row. Since 2.407.11. */
     modeRowEnd?: ReactNode;
+    /** Draw `modeRowEnd` on the idle row too (a help button kept in reach at rest). Forwarded to `RichChatComposer`. Since 2.553.0. */
+    modeRowEndOnIdle?: RichChatComposerProps['modeRowEndOnIdle'];
+    /** Names for the modes (`{ agent: 'Commands' }`), wherever the composer names one. Forwarded to `RichChatComposer`. Since 2.553.0. */
+    modeLabels?: RichChatComposerProps['modeLabels'];
+    /** Which files may be attached (`"image/*,.pdf"`), applied at pick and at drop. Forwarded to `RichChatComposer`. Since 2.553.0. */
+    acceptFiles?: RichChatComposerProps['acceptFiles'];
+    /** Per-file byte cap, applied at pick and at drop. Forwarded to `RichChatComposer`. Since 2.553.0. */
+    maxFileSize?: RichChatComposerProps['maxFileSize'];
+    /** One sentence when picked or dropped files are refused. Forwarded to `RichChatComposer`. Since 2.553.0. */
+    onFileError?: RichChatComposerProps['onFileError'];
     /** At the START of the card's mode row, and on the idle row — a "Chat" label or the host's own mode select. Forwarded to `RichChatComposer`. Since 2.413.0. */
     modeRowStart?: ReactNode;
     /**
@@ -2218,6 +2236,35 @@ export declare interface RichChatComposerProps {
     suggestionsVisible?: 'focused' | 'empty';
     /** At the end of the compact mode row — a scope switch, a count. */
     modeRowEnd?: ReactNode;
+    /**
+     * With `collapseWhenIdle`: draw `modeRowEnd` on the folded one-line idle
+     * row too (before Send, `<testId>-idle-row-end`), so a help or scope
+     * control stays in reach while the composer is at rest. Default false: the
+     * idle row shows no `modeRowEnd`, as before. Since 2.553.0.
+     */
+    modeRowEndOnIdle?: boolean;
+    /**
+     * The names the composer gives its modes, wherever it names one (the mode
+     * pill, menu, chip, tabs, the unavailable notice): `{ agent: 'Commands' }`
+     * for an input that drives a page rather than an assistant. A mode left out
+     * keeps its name (Chat, Agent, Terminal). Since 2.553.0.
+     */
+    modeLabels?: Partial<Record<ComposerMode, string>>;
+    /**
+     * Which files may be attached, as `ChatPanel acceptFiles`: comma-separated
+     * MIME patterns and extensions (`"image/*,.pdf"`). Applied when files are
+     * picked with Attach and when they are dropped on the card; the picker
+     * offers only these. Omit to accept all. Since 2.553.0.
+     */
+    acceptFiles?: string;
+    /** Per-file byte cap, applied at pick and at drop, as `ChatPanel maxFileSize`. Since 2.553.0. */
+    maxFileSize?: number;
+    /**
+     * Called with one sentence when picked or dropped files are refused by
+     * `acceptFiles` or `maxFileSize` (the rest are still staged), so the host
+     * can say it in a toast or the composer's `status`. Since 2.553.0.
+     */
+    onFileError?: (message: string) => void;
     /**
      * The docked card (`modeControl="menu"` + `toolbar="editor"`) with no mode
      * switch: the header row is the references alone, left-aligned, then

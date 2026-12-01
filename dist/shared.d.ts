@@ -6462,13 +6462,15 @@ export declare type JobToastState = 'queued' | 'running' | 'done' | 'failed';
 /** A keyboard: shortcuts. Since 2.411.0. */
 export declare function KeyboardIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
-export declare function KeyValue({ items, layout, labelWidth, divided, responsive, className, 'aria-label': ariaLabel, 'data-testid': testId, }: KeyValueProps): JSX.Element | null;
+export declare function KeyValue({ items, layout, labelWidth, divided, responsive, wrap, className, 'aria-label': ariaLabel, 'data-testid': testId, }: KeyValueProps): JSX.Element | null;
 
 export declare interface KeyValueItem {
     label: string;
     value: ReactNode;
     /** Monospace value — ids, shas, model ids. */
     mono?: boolean;
+    /** This value wraps instead of truncating (or, `false`, truncates in a wrapping list). Since 2.553.0. */
+    wrap?: boolean;
     /**
      * Native tooltip on the value — the full text of a value the layout
      * truncates (a long id, a path).
@@ -6512,6 +6514,12 @@ export declare interface KeyValueProps {
     divided?: boolean;
     /** Let ruled rows put labels above their values when the column is narrow. */
     responsive?: boolean;
+    /**
+     * Values wrap onto as many lines as they need (breaking a long word or URL)
+     * instead of one line cut with an ellipsis. Every layout. Default `false`.
+     * An item's own `wrap` wins. Since 2.553.0.
+     */
+    wrap?: boolean;
     className?: string;
     'aria-label'?: string;
     'data-testid'?: string;

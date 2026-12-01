@@ -4340,7 +4340,8 @@ export declare interface ChannelDocumentItem {
     activeEditors?: number;
 }
 
-export declare function ChannelDocumentsPanel({ documents, onOpen, onCreate, onCreateWhiteboard, files, thumbnailSrc, onJumpToFile, className, 'data-testid': testId, }: ChannelDocumentsPanelProps): JSX.Element;
+/** The documents and whiteboards started in a conversation, with its shared files merged in; a file row can carry Open and Download of its own. */
+export declare function ChannelDocumentsPanel({ documents, onOpen, onCreate, onCreateWhiteboard, files, thumbnailSrc, onJumpToFile, onOpenFile, onDownloadFile, className, 'data-testid': testId, }: ChannelDocumentsPanelProps): JSX.Element;
 
 export declare interface ChannelDocumentsPanelProps {
     documents: readonly ChannelDocumentItem[];
@@ -4374,8 +4375,23 @@ export declare interface ChannelDocumentsPanelProps {
     thumbnailSrc?: (a: ChatAttachment) => string | null | undefined;
     /** Where a file row goes: the message it arrived on. */
     onJumpToFile?: (messageId: string) => void;
+    /** A file row's Open action (see `ChannelFileActions`). Since 2.553.0. */
+    onOpenFile?: ChannelFileActions['onOpenFile'];
+    /** A file row's Download action (see `ChannelFileActions`). Since 2.553.0. */
+    onDownloadFile?: ChannelFileActions['onDownloadFile'];
     className?: string;
     'data-testid'?: string;
+}
+
+/**
+ * A file row's own actions, beside the row's jump to its message: Open (view
+ * it where the reader is) and Download. Each is a trailing icon button named
+ * after the file ("Open brief.pdf"); omitted, the row only jumps, as before.
+ * Since 2.553.0.
+ */
+export declare interface ChannelFileActions {
+    onOpenFile?: (file: ChannelFileItem) => void;
+    onDownloadFile?: (file: ChannelFileItem) => void;
 }
 
 export declare interface ChannelFileItem {
@@ -4387,9 +4403,10 @@ export declare interface ChannelFileItem {
     sentAt?: string;
 }
 
-export declare function ChannelFilesPanel({ files, thumbnailSrc, onJump, className, 'data-testid': testId, }: ChannelFilesPanelProps): JSX.Element;
+/** The files shared in a conversation, newest first: each row jumps to its message, with Open and Download of its own when the host passes them. */
+export declare function ChannelFilesPanel({ files, thumbnailSrc, onJump, onOpenFile, onDownloadFile, className, 'data-testid': testId, }: ChannelFilesPanelProps): JSX.Element;
 
-export declare interface ChannelFilesPanelProps {
+export declare interface ChannelFilesPanelProps extends ChannelFileActions {
     files: readonly ChannelFileItem[];
     /**
      * Resolves a displayable image source. The download route is authenticated,
@@ -6879,6 +6896,14 @@ declare interface ComposerStatus {
     };
     /** Wired, the line has a × that calls it. */
     onDismiss?: () => void;
+    /**
+     * The whole text on as many lines as it needs, at the input's legible size
+     * (`text-xs`), instead of one 11px line cut with an ellipsis; a `danger`
+     * line is also set in the danger colour. For a refusal or an error the
+     * reader must be able to read in full, notably in `presentation="prompt"`.
+     * Default false (one truncated line). Since 2.553.0.
+     */
+    wrap?: boolean;
     'data-testid'?: string;
 }
 
@@ -7446,6 +7471,16 @@ export declare interface ContextComposerProps {
     submitLead?: ReactNode;
     /** At the end of the card's mode row — a scope switch ("This slide · Whole deck"). Hidden on the idle row. Since 2.407.11. */
     modeRowEnd?: ReactNode;
+    /** Draw `modeRowEnd` on the idle row too (a help button kept in reach at rest). Forwarded to `RichChatComposer`. Since 2.553.0. */
+    modeRowEndOnIdle?: RichChatComposerProps['modeRowEndOnIdle'];
+    /** Names for the modes (`{ agent: 'Commands' }`), wherever the composer names one. Forwarded to `RichChatComposer`. Since 2.553.0. */
+    modeLabels?: RichChatComposerProps['modeLabels'];
+    /** Which files may be attached (`"image/*,.pdf"`), applied at pick and at drop. Forwarded to `RichChatComposer`. Since 2.553.0. */
+    acceptFiles?: RichChatComposerProps['acceptFiles'];
+    /** Per-file byte cap, applied at pick and at drop. Forwarded to `RichChatComposer`. Since 2.553.0. */
+    maxFileSize?: RichChatComposerProps['maxFileSize'];
+    /** One sentence when picked or dropped files are refused. Forwarded to `RichChatComposer`. Since 2.553.0. */
+    onFileError?: RichChatComposerProps['onFileError'];
     /** At the START of the card's mode row, and on the idle row — a "Chat" label or the host's own mode select. Forwarded to `RichChatComposer`. Since 2.413.0. */
     modeRowStart?: ReactNode;
     /**
@@ -8057,7 +8092,7 @@ export declare interface ConversationStartReceipt {
     onAction?: () => void;
 }
 
-export declare function ConversationSurface({ name, headingLevel, description, online, avatarUrl, features, children, canvas, members, memberCount, files, thumbnailSrc, documents, onOpenDocument, onRename, onCreateDocument, onCreateWhiteboard, pins, onUnpin, mentions, onOpenMention, recordings, onOpenRecording, onJumpToMessage, onStartCall, callModeFixed, onWatch, watchLabel, watchHint, watchViewerCount, callInProgress, headerActions, headerClassName, belowHeader, view: controlledView, onViewChange, className, 'data-testid': testId, }: ConversationSurfaceProps): JSX.Element;
+export declare function ConversationSurface({ name, headingLevel, description, online, avatarUrl, features, children, canvas, members, memberCount, files, thumbnailSrc, documents, onOpenDocument, onRename, onCreateDocument, onCreateWhiteboard, pins, onUnpin, mentions, onOpenMention, recordings, onOpenRecording, onJumpToMessage, onOpenFile, onDownloadFile, onStartCall, callModeFixed, onWatch, watchLabel, watchHint, watchViewerCount, callInProgress, headerActions, headerClassName, belowHeader, view: controlledView, onViewChange, className, 'data-testid': testId, }: ConversationSurfaceProps): JSX.Element;
 
 export declare interface ConversationSurfaceProps {
     /** Channel name, or the people in a DM. */
@@ -8119,6 +8154,14 @@ export declare interface ConversationSurfaceProps {
     onOpenRecording?: (recordingId: string) => void;
     /** Scrolls the transcript to a message. Used by pins, files and mentions. */
     onJumpToMessage?: (messageId: string) => void;
+    /**
+     * A file row's Open action in the Files and Documents views: the file is
+     * handed over as it is listed, and the view does not change (a row's own
+     * click still jumps to its message). Omit and file rows only jump. Since 2.553.0.
+     */
+    onOpenFile?: (file: ChannelFileItem) => void;
+    /** A file row's Download action in the Files and Documents views. Since 2.553.0. */
+    onDownloadFile?: (file: ChannelFileItem) => void;
     /**
      * Start (or join) a call with the people in this conversation. Omit and no
      * call controls render — which is how a chat-only deployment looks.
@@ -13693,7 +13736,7 @@ export declare const HUDDLE_BAR_PRIORITY: {
     readonly meeting: 30;
 };
 
-export declare function HuddleBar({ name, showContext, phase, statusLabel, startedAt, participantCount, ringingCount, mic, camera, shareSlot, onToggleChat, chatOpen, chatUnread, onToggleMedia, mediaOpen, mediaToggleLabel, onStart, startLabel, callNoun: callNounProp, startDisabledReason, liveParticipants, onJoin, joinLabel, joinDisabledReason, chatLabel, chatDisabledReason, onLeave, leaveLabel, meetingItems, shareMenu, actions, moreLabel, extras, compact, className, 'data-testid': testId, }: HuddleBarProps): JSX.Element;
+export declare function HuddleBar({ name, showContext, phase, statusLabel, startedAt, participantCount, ringingCount, mic, camera, shareSlot, onToggleChat, chatOpen, chatUnread, onToggleMedia, mediaOpen, mediaToggleLabel, onStart, startLabel, callNoun: callNounProp, startDisabledReason: startDisabledReasonProp, callsOff, liveParticipants, onJoin, joinLabel, joinDisabledReason: joinDisabledReasonProp, chatLabel, chatDisabledReason, onLeave, leaveLabel, meetingItems, shareMenu, actions, moreLabel, extras, compact, className, 'data-testid': testId, }: HuddleBarProps): JSX.Element;
 
 /**
  * One of the host's controls on the bar (since 2.543.0). While there is room
@@ -13801,6 +13844,16 @@ export declare interface HuddleBarProps {
     callNoun?: string;
     /** Idle only: disables the start button and is its tooltip. */
     startDisabledReason?: string;
+    /**
+     * Calls are off here altogether (the host's `CallHostValue.callsOff`): the
+     * bar says so in a short notice on its row (`<testId>-calls-off`, folded
+     * into More as a fact when the row is full), and Start and Join are
+     * disabled with that notice as their reason unless `startDisabledReason` /
+     * `joinDisabledReason` say otherwise. `true` says "Calls are off here"; a
+     * string is the host's own words (a guest-safe one for a candidate).
+     * Default off. Since 2.553.0.
+     */
+    callsOff?: boolean | string;
     /** Joinable only: who is in the huddle, for the avatar stack. Since 2.480.0. */
     liveParticipants?: HuddleBarLiveParticipant[];
     /** Joinable only: join the running huddle. Absent: no Join button. Since 2.480.0. */
@@ -14613,7 +14666,7 @@ export declare interface InlineAlertProps {
 
 export declare type InlineAlertTone = 'error' | 'success' | 'info' | 'warning';
 
-export declare function InlineEditableText({ value, onCommit, label, placeholder, maxLength, required, disabled, size, tone, fitContent, className, 'data-testid': testId, }: InlineEditableTextProps): JSX.Element;
+export declare function InlineEditableText({ value, onCommit, label, placeholder, maxLength, required, disabled, size, tone, fitContent, multiline, rows, className, 'data-testid': testId, }: InlineEditableTextProps): JSX.Element;
 
 export declare interface InlineEditableTextProps {
     value: string;
@@ -14637,6 +14690,15 @@ export declare interface InlineEditableTextProps {
      * row's end. The display state already sizes to its text.
      */
     fitContent?: boolean;
+    /**
+     * Edit in a growing multi-line box (a note, a description). Enter adds a
+     * line; Cmd/Ctrl+Enter or blur saves; Escape puts the old value back. The
+     * display keeps the line breaks and wraps instead of truncating. Default
+     * false: one line, Enter saves. Since 2.553.0.
+     */
+    multiline?: boolean;
+    /** Multi-line only: the box's starting height in rows. Default 3. */
+    rows?: number;
     className?: string;
     'data-testid'?: string;
 }
@@ -15155,13 +15217,15 @@ declare interface KeyboardShortcut {
     preventDefault?: boolean;
 }
 
-export declare function KeyValue({ items, layout, labelWidth, divided, responsive, className, 'aria-label': ariaLabel, 'data-testid': testId, }: KeyValueProps): JSX.Element | null;
+export declare function KeyValue({ items, layout, labelWidth, divided, responsive, wrap, className, 'aria-label': ariaLabel, 'data-testid': testId, }: KeyValueProps): JSX.Element | null;
 
 export declare interface KeyValueItem {
     label: string;
     value: ReactNode;
     /** Monospace value — ids, shas, model ids. */
     mono?: boolean;
+    /** This value wraps instead of truncating (or, `false`, truncates in a wrapping list). Since 2.553.0. */
+    wrap?: boolean;
     /**
      * Native tooltip on the value — the full text of a value the layout
      * truncates (a long id, a path).
@@ -15205,6 +15269,12 @@ export declare interface KeyValueProps {
     divided?: boolean;
     /** Let ruled rows put labels above their values when the column is narrow. */
     responsive?: boolean;
+    /**
+     * Values wrap onto as many lines as they need (breaking a long word or URL)
+     * instead of one line cut with an ellipsis. Every layout. Default `false`.
+     * An item's own `wrap` wins. Since 2.553.0.
+     */
+    wrap?: boolean;
     className?: string;
     'aria-label'?: string;
     'data-testid'?: string;
@@ -22112,7 +22182,7 @@ export declare interface RecordResultListProps {
     'data-testid'?: string;
 }
 
-export declare type RecordResultType = 'person' | 'initiative' | 'work' | 'decision' | 'knowledge' | 'recording' | 'asset' | 'run' | 'proposal';
+export declare type RecordResultType = 'person' | 'initiative' | 'work' | 'decision' | 'knowledge' | 'recording' | 'asset' | 'run' | 'proposal' | 'bot';
 
 /** Status dot + label, toned by `recordStatusTone`. */
 export declare function RecordStatus({ status, className }: {
@@ -22869,6 +22939,35 @@ declare interface RichChatComposerProps {
     suggestionsVisible?: 'focused' | 'empty';
     /** At the end of the compact mode row — a scope switch, a count. */
     modeRowEnd?: ReactNode;
+    /**
+     * With `collapseWhenIdle`: draw `modeRowEnd` on the folded one-line idle
+     * row too (before Send, `<testId>-idle-row-end`), so a help or scope
+     * control stays in reach while the composer is at rest. Default false: the
+     * idle row shows no `modeRowEnd`, as before. Since 2.553.0.
+     */
+    modeRowEndOnIdle?: boolean;
+    /**
+     * The names the composer gives its modes, wherever it names one (the mode
+     * pill, menu, chip, tabs, the unavailable notice): `{ agent: 'Commands' }`
+     * for an input that drives a page rather than an assistant. A mode left out
+     * keeps its name (Chat, Agent, Terminal). Since 2.553.0.
+     */
+    modeLabels?: Partial<Record<ComposerMode, string>>;
+    /**
+     * Which files may be attached, as `ChatPanel acceptFiles`: comma-separated
+     * MIME patterns and extensions (`"image/*,.pdf"`). Applied when files are
+     * picked with Attach and when they are dropped on the card; the picker
+     * offers only these. Omit to accept all. Since 2.553.0.
+     */
+    acceptFiles?: string;
+    /** Per-file byte cap, applied at pick and at drop, as `ChatPanel maxFileSize`. Since 2.553.0. */
+    maxFileSize?: number;
+    /**
+     * Called with one sentence when picked or dropped files are refused by
+     * `acceptFiles` or `maxFileSize` (the rest are still staged), so the host
+     * can say it in a toast or the composer's `status`. Since 2.553.0.
+     */
+    onFileError?: (message: string) => void;
     /**
      * The docked card (`modeControl="menu"` + `toolbar="editor"`) with no mode
      * switch: the header row is the references alone, left-aligned, then
