@@ -217,6 +217,14 @@ export interface CallHostValue<C extends CallBlockCall> {
   unavailableReason: string | null;
   /** The configuration behind `unavailableReason` (which setting is missing), for the host's log; null when none (2.552.0). */
   unavailableDetail: string | null;
+  /**
+   * True when calls are off here altogether (the gateway or platform-api is
+   * not configured), as opposed to signed out or still connecting: a host
+   * shows `HuddleBar callsOff` and offers its no-call path (2.553.0).
+   */
+  callsOff: boolean;
+  /** `unavailableReason` in words safe to show a guest: never names the environment or a setting; null when calls can start (2.553.0). */
+  guestUnavailableReason: string | null;
   /** Opens the device check on request (clears the remembered skip). */
   checkDevices(): void;
   /**
@@ -318,6 +326,13 @@ export interface UseCallBlockOptions {
    * else open one with nobody rung".
    */
   bind?: { title: string; lobbyName?: string | null; channel?: string | null; blockedReason?: string | null; start?: () => void } | null;
+  /**
+   * Who reads the bar's disabled reason. `guest`: the host's
+   * `guestUnavailableReason` (never "this environment"); default `staff`,
+   * the host's `unavailableReason` as before. A `bind.blockedReason` still
+   * wins. Since 2.553.0.
+   */
+  audience?: 'staff' | 'guest';
 }
 
 export interface CallBlockView {
@@ -389,14 +404,21 @@ export function acceptedRingTitle(ring: CallBlockRing, ringTitle?: (ring: CallBl
 }
 
 /** Why no call can start here at all, in the bar's words; null when one can. */
-export function callHostUnavailable(input: { gatewayConfigured: boolean; platformApiUrl: string | null; signedIn: boolean; connectionState: string }): string | null {
+export function callHostUnavailable(
+  input: { gatewayConfigured: boolean; platformApiUrl: string | null; signedIn: boolean; connectionState: string },
+  options: { audience?: 'staff' | 'guest' } = {},
+): string | null {
   // Plain words for people (2.552.0); the configuration detail is
-  // `callHostUnavailableDetail`, for the host's log.
-  if (!input.gatewayConfigured || !input.platformApiUrl) return 'Calls are off in this environment';
+  // `callHostUnavailableDetail`, for the host's log. A guest (a candidate, a
+  // visitor) is never told about "this environment" (2.553.0).
+  if (!input.gatewayConfigured || !input.platformApiUrl) return options.audience === 'guest' ? CALL_UNAVAILABLE_GUEST_REASON : 'Calls are off in this environment';
   if (!input.signedIn) return 'Sign in to start a call';
-  if (input.connectionState !== 'connected') return 'Connecting to the realtime gateway…';
+  if (input.connectionState !== 'connected') return options.audience === 'guest' ? 'The call is still opening…' : 'Connecting to the realtime gateway…';
   return null;
 }
+
+/** The guest-safe reason calls are off: names no setting and no environment (2.553.0). */
+export const CALL_UNAVAILABLE_GUEST_REASON = 'The video call cannot open right now';
 
 /**
  * Why calls are off, in an operator's words (which setting is missing), or
@@ -686,6 +708,8 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
 
     const unavailableReason = callHostUnavailable({ gatewayConfigured, platformApiUrl, signedIn: !!self, connectionState });
     const unavailableDetail = callHostUnavailableDetail({ gatewayConfigured, platformApiUrl });
+    const callsOff = unavailableDetail !== null;
+    const guestUnavailableReason = callHostUnavailable({ gatewayConfigured, platformApiUrl, signedIn: !!self, connectionState }, { audience: 'guest' });
     const selfValue = useMemo(() => (self ? { userId: self.userId, displayName: self.displayName } : null), [self?.userId, self?.displayName]); // eslint-disable-line react-hooks/exhaustive-deps
     // Track the live call for the meeting (see `liveCall` above).
     const liveLobby = lobby && callOn(rawCall.phase, true) && rawCall.call ? lobby.lobbyName : null;
@@ -711,8 +735,8 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
       : null), [recording?.enabled]);
     const value = useMemo<CallHostValue<Call>>(() => ({
       call, recordingNote, recordingIndicator, callNoun, lobby, bind, unbind, startBound: lobby && starterRef.current ? startBound : null, self: selfValue, tenant,
-      gatewayConfigured, connectionState, platformApiUrl, unavailableReason, unavailableDetail, checkDevices, meeting,
-    }), [call, recordingNote, recordingIndicator, callNoun, lobby, bind, unbind, startBound, selfValue, tenant, gatewayConfigured, connectionState, platformApiUrl, unavailableReason, unavailableDetail, checkDevices, meeting]);
+      gatewayConfigured, connectionState, platformApiUrl, unavailableReason, unavailableDetail, callsOff, guestUnavailableReason, checkDevices, meeting,
+    }), [call, recordingNote, recordingIndicator, callNoun, lobby, bind, unbind, startBound, selfValue, tenant, gatewayConfigured, connectionState, platformApiUrl, unavailableReason, unavailableDetail, callsOff, guestUnavailableReason, checkDevices, meeting]);
 
     const head = rings.rings[0] ?? null;
     return (
@@ -869,7 +893,8 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
     const first = list.find((c): c is string => !!c) ?? null;
     const bindTo = options.bind ?? null;
     const lobbyName = bindTo ? (bindTo.lobbyName === undefined ? first : bindTo.lobbyName) : null;
-    const blocked = bindTo ? (bindTo.blockedReason ?? host?.unavailableReason ?? undefined) : undefined;
+    const hostReason = options.audience === 'guest' ? host?.guestUnavailableReason : host?.unavailableReason;
+    const blocked = bindTo ? (bindTo.blockedReason ?? hostReason ?? undefined) : undefined;
     const lobby = bindTo && lobbyName ? { lobbyName, title: bindTo.title, channel: bindTo.channel === undefined ? lobbyName : bindTo.channel, ...(blocked ? { startBlockedReason: blocked } : {}) } : null;
     const view = useCallLobby(lobby, () => {
       if (blocked || !host) return;

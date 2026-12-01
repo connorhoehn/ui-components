@@ -5,7 +5,7 @@
 
 Every component-shaped (PascalCase, runtime) export of `@connorhoehn/ui-components`, grouped by job. Before writing any page or hand-rolling markup, find the component here. Import paths are the ones to use: each names a subpath where one exports the component, because a root import pulls the whole library into a consumer bundle. `AppShell` and `ThemeProvider` are on `/shared`; other layout components (`AppLayout`, `CollapsibleSidebar`) are root-only; there is no `/layout` subpath.
 
-1038 components across 23 entry points; 890 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
+1038 components across 23 entry points; 892 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
 
 Also read: [`docs/consumer-adoption.md`](consumer-adoption.md) (decision tree and refactors), [`patterns/`](../patterns/README.md), [`skills/ui-page-build/SKILL.md`](../skills/ui-page-build/SKILL.md) (building a page) and [`skills/ui-dom-audit/SKILL.md`](../skills/ui-dom-audit/SKILL.md) (auditing one).
 
@@ -158,7 +158,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `Inline` | `@connorhoehn/ui-components/shared` | Horizontal flex row with a scale gap. |  |  |
 | `InlinePanel` | `@connorhoehn/ui-components` | A sidebar-filling counterpart to Panel's outer chrome: fills its parent's box in normal flow (no portal, no fixed width, no `position: fixed` / drop-shadow floating chrome), for hosts that already reserve a sidebar sl… | `ui-inlinepanel` |  |
 | `InlinePopover` | `@connorhoehn/ui-components/shared` | Lightweight anchored popover. | `shared-inlinepopover` |  |
-| `KeyValue` | `@connorhoehn/ui-components/shared` | A short list of labelled facts: "Input 13 run notes / Output 4 patterns / Duration 2 min / Cost $0.0039" in a run inspector, "Model nova-pro" on an agent page. | `shared-keyvalue` |  |
+| `KeyValue` | `@connorhoehn/ui-components/shared` | A short list of labelled facts: "Input 13 run notes / Output 4 patterns / Duration 2 min / Cost $0.0039" in a run inspector, "Model nova-pro" on an agent page; values truncate to one line, or wrap with `wrap`. | `shared-keyvalue` |  |
 | `LayerStack` | `@connorhoehn/ui-components/shared` | Alias kept for diagrams better described as a stack of horizontal layers. |  |  |
 | `LinkedItemsSection` | `@connorhoehn/ui-components/shared` | A work item's "Dependencies & decisions": the other documents it depends on or was decided by, each with that document's own current status. | `work-linkeditemssection` |  |
 | `MetaLine` | `@connorhoehn/ui-components/shared` | The dot-separated secondary line that sits under almost every title in this design language: "Observability Platform · 18 Aug → 1 Sept · 3 days left". |  |  |
@@ -220,7 +220,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `MeterRow` | `@connorhoehn/ui-components/shared` | A dense, clickable list row that lays a label against a trailing meter: "this name, this strong". | `shared-meterrow` |  |
 | `QuickPromptGrid` | `@connorhoehn/ui-components/shared` | Empty-state grid of prompt suggestion cards. | `shared-quickpromptgrid` |  |
 | `RailNavList` | `@connorhoehn/ui-components/shared` | A short list of scopes at the top of a rail: "All initiatives / My initiatives / Sprints". |  |  |
-| `RecordResultList` | `@connorhoehn/ui-components` | A search workspace's Results tab: typed org records (people, initiatives, work, decisions, knowledge, agent-library assets, run reports, runbook proposals) grouped by type, each group headed "People 3" with a trailing… | `search-recordresultlist` |  |
+| `RecordResultList` | `@connorhoehn/ui-components` | A search workspace's Results tab: typed org records (people, initiatives, work, decisions, knowledge, agent-library assets, run reports, runbook proposals, bots) grouped by type, each group headed "People 3" with a tr… | `search-recordresultlist` |  |
 | `RovingToolbar` | `@connorhoehn/ui-components/shared` | A group of related controls that costs ONE tab stop. |  |  |
 | `RowActions` | `@connorhoehn/ui-components/shared` | A table row's end: icon buttons for the usual actions, then a "…" menu. | `shared-rowactions` |  |
 | `SourceList` | `@connorhoehn/ui-components/shared` | — |  |  |
@@ -251,7 +251,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `FormField` | `@connorhoehn/ui-components/shared` | Labeled wrapper around an input control, stacked, `inline` (control at the row's end) or `inline-start` (control first, label beside it, for a checkbox; since 2.549.0). | `shared-formfield` |  |
 | `FormWizard` | `@connorhoehn/ui-components/shared` | The one multi-field form frame (2.445.0). | `shared-formwizard` |  |
 | `IconPicker` | `@connorhoehn/ui-components/shared` | Small emoji picker used for choosing an icon on pipelines (and usable by other callers that want a lightweight curated-emoji chooser). | `shared-iconpicker` |  |
-| `InlineEditableText` | `@connorhoehn/ui-components` | Text that reads as text until it is clicked, then edits in place. |  |  |
+| `InlineEditableText` | `@connorhoehn/ui-components` | Text that reads as text until it is clicked, then edits in place, on one line or (multiline) several. |  |  |
 | `Input` | `@connorhoehn/ui-components/shared` | Generic text input primitive. | `forms-input` |  |
 | `JsonPathInput` | `@connorhoehn/ui-components` | Composes <Input mono> with a horizontal strip of quick-fill sample chips. | `forms-jsonpathinput` |  |
 | `MappingRuleEditor` | `@connorhoehn/ui-components/ingest` | Reusable editor for mapping rules within a source. | `ingest-mappingruleeditor` |  |
@@ -352,8 +352,8 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `CallLogList` | `@connorhoehn/ui-components/social` | A person's call history: who, direction, outcome, when, length and a call-back action, with an All / Missed filter; a running call's row takes the live tone. | `social-callloglist` |  |
 | `CaptionedAvatar` | `@connorhoehn/ui-components/shared` | One person or character as the Storymaker concepts' Cast cards draw them: the avatar (picture or initials), the name under it, and a quieter role caption under that ("Mina · Lead", "Toby · Candidate"). | `shared-captionedavatar` |  |
 | `ChannelBindingStrip` | `@connorhoehn/ui-components/social` | One compact row binding a context to a chat channel: "Discussion · #channel · latest line · Open in Social", plus Bind / Unbind for a manager. |  |  |
-| `ChannelDocumentsPanel` | `@connorhoehn/ui-components/social` | — |  |  |
-| `ChannelFilesPanel` | `@connorhoehn/ui-components/social` | — |  |  |
+| `ChannelDocumentsPanel` | `@connorhoehn/ui-components/social` | The documents and whiteboards started in a conversation, with its shared files merged in; a file row can carry Open and Download of its own. |  |  |
+| `ChannelFilesPanel` | `@connorhoehn/ui-components/social` | The files shared in a conversation, newest first: each row jumps to its message, with Open and Download of its own when the host passes them. |  |  |
 | `ChannelMentionsPanel` | `@connorhoehn/ui-components/social` | — |  |  |
 | `ChannelRecordingsPanel` | `@connorhoehn/ui-components/social` | — |  |  |
 | `ChatBubbleStack` | `@connorhoehn/ui-components/social` | New messages, as bubbles in the corner — for a surface where the conversation is closed but still yours. |  |  |
@@ -427,7 +427,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `ReactionsBar` | `@connorhoehn/ui-components/social` | Horizontal chip list of existing reactions on a message (or any reactable surface) plus an "add reaction" trigger that opens <ReactionPickerPopover>. | `social-reactionsbar` |  |
 | `RecordingActivityCard` | `@connorhoehn/ui-components/social` | A call's recording, as a card in the thread. |  |  |
 | `ReviewThread` | `@connorhoehn/ui-components/shared` | A threaded review discussion between agents and people. | `shared-reviewthread` |  |
-| `RichChatComposer` | `@connorhoehn/ui-components/social/rich-composer` | The Teams/Slack message box: formatting, @mentions, emoji, and attachments staged in the composer rather than fired on drop. | `social-richchatcomposer` |  |
+| `RichChatComposer` | `@connorhoehn/ui-components/social/rich-composer` | The Teams/Slack message box: formatting, @mentions, emoji, and attachments staged in the composer rather than fired on drop (with the host's type and size rules applied at pick and at drop). | `social-richchatcomposer` |  |
 | `RoomList` | `@connorhoehn/ui-components/social` | Room list section card — all sub-components co-located as unexported internals. |  |  |
 | `RunPanelBody` | `@connorhoehn/ui-components/social` | — |  |  |
 | `RunSummaryPanel` | `@connorhoehn/ui-components/social` | The condensed run, given its data. |  |  |
@@ -493,7 +493,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `HangoutRoomsSection` | `@connorhoehn/ui-components/integrations/realtime-modules` | HangoutRoomsSection bound to the canonical `@connorhoehn/realtime-modules` install. | `integrations-hangoutroomssection` |  |
 | `HangoutSpotlight` | `@connorhoehn/ui-components/video` | Spotlight + filmstrip layout for a hangout call. | `video-hangoutspotlight` |  |
 | `HoldToTalkButton` | `@connorhoehn/ui-components/video` | A round, pulsing record button for push-to-talk. | `video-holdtotalkbutton` |  |
-| `HuddleBar` | `@connorhoehn/ui-components/video` | The whole call in one horizontal row, for a shell's footer. | `video-huddlebar` |  |
+| `HuddleBar` | `@connorhoehn/ui-components/video` | The whole call in one horizontal row, for a shell's footer, saying so on the row when calls are off. | `video-huddlebar` |  |
 | `IncomingCallPopover` | `@connorhoehn/ui-components/video` | A document-review call ringing you, anchored under the toolbar's Call button (not a toast, not a modal): who is calling, the call's title, the documents it is about, who is already in it, the mic/camera you will join… | `video-document-calls-incomingcallpopover` |  |
 | `IncomingCallToast` | `@connorhoehn/ui-components/integrations/realtime-modules` | "<caller> is calling" with Decline / Accept, pinned to a viewport corner on every page of an app shell — the ring from realtime-modules' `useIncomingConversationCalls()`: |  |  |
 | `InviteCandidateList` | `@connorhoehn/ui-components/shared` | The candidate picker + confirm button extracted from InviteToCallDialog so "add people to this call" can render inside other surfaces (CallSettingsDialog's People tab, side panels) without dragging the modal shell along. | `hangout-invitecandidatelist` |  |

@@ -32,6 +32,18 @@ export const Stack: Story = { args: { layout: 'stack' } };
 
 export const Grid: Story = { args: { layout: 'grid' } };
 
+/** Values wrap instead of truncating (2.553.0): a long answer or address reads in full. */
+export const Wrapping: Story = {
+  args: {
+    layout: 'stack',
+    wrap: true,
+    items: [
+      { label: 'Role', value: 'Senior platform engineer, identity and access management' },
+      { label: 'Where', value: 'Video call — the link arrives by email an hour before the interview starts' },
+    ],
+  },
+};
+
 export const MonoWithTooltip: Story = {
   args: {
     items: [

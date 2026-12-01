@@ -68,3 +68,13 @@ export const CollapsedGroup: Story = {
   },
 };
 export const Dark: Story = { decorators: [(Story) => <div data-theme="dark" className="bg-surface p-4"><Story /></div>] };
+
+/** A bot is its own record type (2.553.0), and a type this version does not know draws the generic mark instead of throwing. */
+export const BotsAndUnknownTypes: Story = {
+  args: {
+    groups: [
+      { id: 'bot', label: 'Bots', count: 1, records: [{ id: 'b-1', type: 'bot', title: 'Weekly digest bot', subtitle: 'Runs Mondays · Ben Okafor', status: 'active', href: '#b1' }] },
+      { id: 'other', label: 'Other', count: 1, records: [{ id: 'x-1', type: 'meeting' as RecordResultItem['type'], title: 'Planning sync', href: '#x1' }] },
+    ],
+  },
+};

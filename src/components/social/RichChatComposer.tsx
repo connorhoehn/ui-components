@@ -1,5 +1,6 @@
 // RichChatComposer — the Teams/Slack message box: formatting, @mentions,
-// emoji, and attachments staged in the composer rather than fired on drop.
+// emoji, and attachments staged in the composer rather than fired on drop
+// (with the host's type and size rules applied at pick and at drop).
 //
 // ## Why not extend ChatComposer
 //
@@ -112,7 +113,7 @@ import { RovingToolbar } from '../shared/RovingToolbar';
 import { Text } from '../shared/Text';
 import { Tabs } from '../shared/Tabs';
 import { IconButton } from '../ui/IconButton';
-import { ChatDropZone } from './ChatDropZone';
+import { ChatDropZone, screenDroppedFiles } from './ChatDropZone';
 import { ReactionPickerPopover } from './ReactionPickerPopover';
 import { ComposerAttachments, type StagedFile } from './ComposerAttachments';
 import { ComposerReferences, type ComposerReference } from './ComposerReferences';
@@ -207,6 +208,14 @@ export interface ComposerStatus {
   action?: { label: string; onSelect: () => void; 'data-testid'?: string };
   /** Wired, the line has a × that calls it. */
   onDismiss?: () => void;
+  /**
+   * The whole text on as many lines as it needs, at the input's legible size
+   * (`text-xs`), instead of one 11px line cut with an ellipsis; a `danger`
+   * line is also set in the danger colour. For a refusal or an error the
+   * reader must be able to read in full, notably in `presentation="prompt"`.
+   * Default false (one truncated line). Since 2.553.0.
+   */
+  wrap?: boolean;
   'data-testid'?: string;
 }
 
@@ -664,6 +673,35 @@ export interface RichChatComposerProps {
   suggestionsVisible?: 'focused' | 'empty';
   /** At the end of the compact mode row — a scope switch, a count. */
   modeRowEnd?: ReactNode;
+  /**
+   * With `collapseWhenIdle`: draw `modeRowEnd` on the folded one-line idle
+   * row too (before Send, `<testId>-idle-row-end`), so a help or scope
+   * control stays in reach while the composer is at rest. Default false: the
+   * idle row shows no `modeRowEnd`, as before. Since 2.553.0.
+   */
+  modeRowEndOnIdle?: boolean;
+  /**
+   * The names the composer gives its modes, wherever it names one (the mode
+   * pill, menu, chip, tabs, the unavailable notice): `{ agent: 'Commands' }`
+   * for an input that drives a page rather than an assistant. A mode left out
+   * keeps its name (Chat, Agent, Terminal). Since 2.553.0.
+   */
+  modeLabels?: Partial<Record<ComposerMode, string>>;
+  /**
+   * Which files may be attached, as `ChatPanel acceptFiles`: comma-separated
+   * MIME patterns and extensions (`"image/*,.pdf"`). Applied when files are
+   * picked with Attach and when they are dropped on the card; the picker
+   * offers only these. Omit to accept all. Since 2.553.0.
+   */
+  acceptFiles?: string;
+  /** Per-file byte cap, applied at pick and at drop, as `ChatPanel maxFileSize`. Since 2.553.0. */
+  maxFileSize?: number;
+  /**
+   * Called with one sentence when picked or dropped files are refused by
+   * `acceptFiles` or `maxFileSize` (the rest are still staged), so the host
+   * can say it in a toast or the composer's `status`. Since 2.553.0.
+   */
+  onFileError?: (message: string) => void;
   /**
    * The docked card (`modeControl="menu"` + `toolbar="editor"`) with no mode
    * switch: the header row is the references alone, left-aligned, then
@@ -1210,6 +1248,11 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
   onSuggestion,
   suggestionsVisible = 'focused',
   modeRowEnd,
+  modeRowEndOnIdle = false,
+  modeLabels,
+  acceptFiles,
+  maxFileSize,
+  onFileError,
   hideModeMenu = false,
   singleModeLabel = false,
   referencesAction,
@@ -1229,6 +1272,7 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
   className,
   'data-testid': testId = 'rich-chat-composer',
 }, ref) {
+  const modeNames: Record<ComposerMode, string> = modeLabels ? { ...MODE_NAMES, ...modeLabels } : MODE_NAMES;
   // The Enter keymap is built once, but `send` is recreated every render.
   // Reading it through a ref is what lets the extension stay stable without
   // capturing a stale closure over the staged files.
@@ -1331,7 +1375,7 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
   const requestMode = (next: ComposerMode): boolean => {
     if (!switchable || !offeredModes.includes(next)) return false;
     if (isModeDisabled(next)) {
-      setModeNotice(modeUnavailableReasons?.[next] ?? `${MODE_NAMES[next]} is not available here`);
+      setModeNotice(modeUnavailableReasons?.[next] ?? `${modeNames[next]} is not available here`);
       return false;
     }
     setModeNotice(null);
@@ -2312,6 +2356,16 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
     },
     [attachmentsEnabled, editor],
   );
+  // Attach's picker applies `acceptFiles` / `maxFileSize` as the drop zone
+  // does, so a refused file is refused when it is picked, in the same words.
+  const stagePicked = useCallback(
+    (files: File[]) => {
+      const { accepted, message } = screenDroppedFiles(files, acceptFiles, maxFileSize);
+      if (message) onFileError?.(message);
+      stage(accepted);
+    },
+    [acceptFiles, maxFileSize, onFileError, stage],
+  );
 
   /**
    * How much room the toolbar row actually has.
@@ -2527,6 +2581,7 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
   const collapsed = collapseWhenIdle && !forceExpanded && !engaged && empty && !status && !processes?.length
     && !staged.length && !activeCommand && !sendError && !modeNotice && !terminalMode
     && !linkState.open && !(onPrivacyChange && privacy === 'hidden');
+  const idleRowEnd = collapsed && modeRowEndOnIdle && modeRowEnd != null;
   const idleFoldListener = useRef(onIdleFoldChange);
   idleFoldListener.current = onIdleFoldChange;
   useEffect(() => { idleFoldListener.current?.(collapsed); }, [collapsed]);
@@ -2690,6 +2745,9 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
   return (
     <ChatDropZone
       onFiles={stage}
+      {...(acceptFiles ? { accept: acceptFiles } : {})}
+      {...(maxFileSize ? { maxSize: maxFileSize } : {})}
+      {...(onFileError ? { onError: onFileError } : {})}
       // `disabled` rather than an absent handler: the zone suppresses its own
       // overlay, so a build without file capability shows no "drop here" promise.
       disabled={!attachmentsEnabled}
@@ -2935,10 +2993,16 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
             role="status"
             data-testid={status['data-testid'] ?? `${testId}-status`}
             data-tone={status.tone ?? 'info'}
-            className={cn('flex min-w-0 items-center gap-1.5 px-2 pt-1 text-[11px] text-text-secondary', reveal)}
+            data-wrap={status.wrap || undefined}
+            className={cn(
+              'flex min-w-0 gap-1.5 px-2 pt-1',
+              status.wrap ? 'items-start text-xs' : 'items-center text-[11px]',
+              status.wrap && status.tone === 'danger' ? 'text-danger-fg' : 'text-text-secondary',
+              reveal,
+            )}
           >
-            <span aria-hidden="true" className={cn('inline-block h-1.5 w-1.5 shrink-0 rounded-full', STATUS_DOT[status.tone ?? 'info'])} />
-            <span className="min-w-0 flex-1 truncate" title={status.text}>{status.text}</span>
+            <span aria-hidden="true" className={cn('inline-block h-1.5 w-1.5 shrink-0 rounded-full', status.wrap && 'mt-1.5', STATUS_DOT[status.tone ?? 'info'])} />
+            <span className={cn('min-w-0 flex-1', status.wrap ? 'whitespace-normal break-words' : 'truncate')} {...(status.wrap ? {} : { title: status.text })}>{status.text}</span>
             {status.action && (
               <button
                 data-ui-part=""
@@ -2984,7 +3048,7 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
                 data-single-mode="true"
               >
                 {!basicBox && <span aria-hidden="true" className={cn('flex justify-center text-primary', docked ? 'w-5' : 'w-4')}>{docked && activeMode === 'agent' ? <SparkleIcon size={18} /> : MODE_ICON[activeMode]}</span>}
-                <span data-testid={`${testId}-mode-label`}>{MODE_NAMES[activeMode]}</span>
+                <span data-testid={`${testId}-mode-label`}>{modeNames[activeMode]}</span>
               </span>
             ) : menuModeRow ? (hideModeMenu && docked ? null : (
               // One control: the mode's glyph and name, a ▾, the other modes
@@ -2997,13 +3061,13 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
                 trigger={(
                   <span className={cn('flex items-center gap-1.5 text-text-primary', basicBox ? 'gap-2 font-medium' : 'font-semibold', docked ? 'text-xs' : 'text-sm')} data-testid={`${testId}-mode-label`}>
                     {!basicBox && <span aria-hidden="true" className={cn('flex justify-center text-primary', docked ? 'w-5' : 'w-4')}>{docked && activeMode === 'agent' ? <SparkleIcon size={18} /> : MODE_ICON[activeMode]}</span>}
-                    {MODE_NAMES[activeMode]}
+                    {modeNames[activeMode]}
                     {docked
                       ? <ChevronIcon size={14} aria-hidden="true" className="text-text-secondary" />
                       : <span aria-hidden="true" className="text-[11px] leading-none text-text-tertiary">▾</span>}
                   </span>
                 )}
-                triggerLabel={`Composer mode: ${MODE_NAMES[activeMode]}`}
+                triggerLabel={`Composer mode: ${modeNames[activeMode]}`}
                 triggerTitle="Composer mode"
                 triggerTestId={`${testId}-mode-menu`}
                 disabled={modeMenuOff}
@@ -3016,7 +3080,7 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
                     const unavailable = isModeDisabled(m);
                     const reason = unavailable ? modeUnavailableReasons?.[m] : undefined;
                     return {
-                      label: MODE_NAMES[m],
+                      label: modeNames[m],
                       icon: docked && m === 'agent' ? <SparkleIcon size={13} /> : MODE_ICON[m],
                       active: m === activeMode,
                       ...(reason ? { description: reason } : {}),
@@ -3039,7 +3103,7 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
             )) : (
             <span className="flex items-center gap-1 font-semibold text-text-primary" data-testid={`${testId}-mode-label`}>
               <span aria-hidden="true" className="flex w-4 justify-center text-text-secondary">{MODE_ICON[activeMode]}</span>
-              {MODE_NAMES[activeMode]}
+              {modeNames[activeMode]}
             </span>
             )}
             {!menuModeRow && !singleMode && !quiet && (
@@ -3051,10 +3115,10 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
                   <IconButton
                     key={m}
                     size="sm"
-                    aria-label={MODE_NAMES[m]}
+                    aria-label={modeNames[m]}
                     aria-pressed={m === activeMode}
                     aria-keyshortcuts={modeShortcuts ? `Alt+${i + 1}` : undefined}
-                    title={`${MODE_NAMES[m]}${modeShortcuts ? ` (⌥${i + 1})` : ''}${reason ? ` — ${reason}` : ''}`}
+                    title={`${modeNames[m]}${modeShortcuts ? ` (⌥${i + 1})` : ''}${reason ? ` — ${reason}` : ''}`}
                     disabled={unavailable || blocked}
                     onClick={() => requestMode(m)}
                     data-testid={`${testId}-mode-${m}`}
@@ -3133,9 +3197,9 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
             <div className={cn('rounded-md transition-shadow duration-300 motion-reduce:transition-none', consoleSurface && 'ring-1 ring-primary/60')}>
             <Tabs
               items={[
-                { id: 'chat' as const, label: 'Chat', icon: <ChatIcon size={13} /> },
-                { id: 'agent' as const, label: 'Agent', icon: <PuzzleIcon size={13} /> },
-                { id: 'terminal' as const, label: 'Terminal', icon: <span aria-hidden="true" className="font-mono text-[11px]">{'>_'}</span> },
+                { id: 'chat' as const, label: modeNames.chat, icon: <ChatIcon size={13} /> },
+                { id: 'agent' as const, label: modeNames.agent, icon: <PuzzleIcon size={13} /> },
+                { id: 'terminal' as const, label: modeNames.terminal, icon: <span aria-hidden="true" className="font-mono text-[11px]">{'>_'}</span> },
               ].filter((item) => offeredModes.includes(item.id))}
               value={activeMode}
               onValueChange={(id) => onModeChange?.(id as ComposerMode)}
@@ -3212,13 +3276,13 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
         {collapsed && !chipRow && singleMode && !quiet && (
           // One mode: the same pill, as a label — nothing to switch to.
           <span
-            title={MODE_NAMES[activeMode]}
+            title={modeNames[activeMode]}
             data-testid={`${testId}-mode-pill`}
             data-single-mode="true"
             className="ml-1.5 flex shrink-0 items-center gap-1 rounded-full bg-surface-inset px-2 py-0.5 text-xs font-semibold text-text-secondary"
           >
             <span aria-hidden="true" className="flex w-4 justify-center">{MODE_ICON[activeMode]}</span>
-            {MODE_NAMES[activeMode]}
+            {modeNames[activeMode]}
           </span>
         )}
         {collapsed && !chipRow && modesEnabled && !fixedMode && !singleMode && !quiet && (
@@ -3229,12 +3293,12 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
             data-ui-part=""
             type="button"
             onClick={() => editor?.commands.focus()}
-            title={`${MODE_NAMES[activeMode]} — click to write`}
+            title={`${modeNames[activeMode]} — click to write`}
             data-testid={`${testId}-mode-pill`}
             className="ml-1.5 flex shrink-0 items-center gap-1 rounded-full bg-surface-inset px-2 py-0.5 text-xs font-semibold text-text-secondary hover:text-text-primary"
           >
             <span aria-hidden="true" className="flex w-4 justify-center">{MODE_ICON[activeMode]}</span>
-            {MODE_NAMES[activeMode]}
+            {modeNames[activeMode]}
           </button>
         )}
         {chipRow && (chipModes || !!references?.length) && (
@@ -3246,13 +3310,13 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
           <span
             data-testid={`${testId}-context-chip`}
             data-folded={foldedChip || undefined}
-            title={[chipModes ? MODE_NAMES[activeMode] : null, ...(references ?? []).map((r) => r.title ?? r.label)].filter(Boolean).join(' · ')}
+            title={[chipModes ? modeNames[activeMode] : null, ...(references ?? []).map((r) => r.title ?? r.label)].filter(Boolean).join(' · ')}
             className="group/chip ml-1.5 flex min-w-0 max-w-[min(45%,calc(100%-14rem))] shrink items-center gap-1 self-center whitespace-nowrap rounded-full bg-surface-inset px-2 py-0.5 text-xs text-text-secondary"
           >
             {chipModes && (switchable && offeredModes.length > 1 ? (
               <DropdownMenu
-                trigger={<span className="flex items-center gap-1 font-semibold text-text-primary" data-testid={`${testId}-mode-label`}><span aria-hidden="true" className="flex w-3.5 justify-center">{MODE_ICON[activeMode]}</span>{MODE_NAMES[activeMode]}</span>}
-                triggerLabel={`Composer mode: ${MODE_NAMES[activeMode]}`}
+                trigger={<span className="flex items-center gap-1 font-semibold text-text-primary" data-testid={`${testId}-mode-label`}><span aria-hidden="true" className="flex w-3.5 justify-center">{MODE_ICON[activeMode]}</span>{modeNames[activeMode]}</span>}
+                triggerLabel={`Composer mode: ${modeNames[activeMode]}`}
                 triggerTitle="Composer mode"
                 triggerTestId={`${testId}-mode-menu`}
                 disabled={modeMenuOff}
@@ -3263,7 +3327,7 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
                 sections={[{
                   items: offeredModes.map((m) => {
                     const reason = isModeDisabled(m) ? modeUnavailableReasons?.[m] : undefined;
-                    return { label: MODE_NAMES[m], icon: MODE_ICON[m], active: m === activeMode, ...(reason ? { description: reason } : {}), onSelect: () => { requestMode(m); } };
+                    return { label: modeNames[m], icon: MODE_ICON[m], active: m === activeMode, ...(reason ? { description: reason } : {}), onSelect: () => { requestMode(m); } };
                   }),
                 }, ...(foldedChip && references?.length ? [{
                   // Folded: what the draft is about, and the way to drop it.
@@ -3276,7 +3340,7 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
               />
             ) : (
               <span className="flex shrink-0 items-center gap-1 font-semibold text-text-primary" data-testid={`${testId}-mode-label`}>
-                <span aria-hidden="true" className="flex w-3.5 justify-center">{MODE_ICON[activeMode]}</span>{MODE_NAMES[activeMode]}
+                <span aria-hidden="true" className="flex w-3.5 justify-center">{MODE_ICON[activeMode]}</span>{modeNames[activeMode]}
               </span>
             ))}
             {!!references?.length && !(foldedChip && chipModes) && (() => {
@@ -3629,7 +3693,8 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
                 ref={fileInput}
                 multiple
                 data-testid={`${testId}-file-input`}
-                onFiles={stage}
+                {...(acceptFiles ? { accept: acceptFiles } : {})}
+                onFiles={stagePicked}
               />
             </>
           )}
@@ -3723,6 +3788,9 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
           {pane && paneTools && modeRowEnd != null && (
             <span className="flex shrink-0 items-center" data-testid={`${testId}-mode-row-end`}>{modeRowEnd}</span>
           )}
+          {idleRowEnd && (
+            <span className="ml-auto flex shrink-0 items-center pr-1" data-testid={`${testId}-idle-row-end`}>{modeRowEnd}</span>
+          )}
           {showMoreActions && !collapsed && (!pane || paneTools) && (
             <span className="ml-auto flex shrink-0 items-center pr-1" data-testid={`${testId}-more-actions`}>
               <DropdownMenu
@@ -3814,7 +3882,7 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
               {...(pane ? { title: sendShortcut === 'mod-enter' ? `${sendLabel} (⌘ Return)` : sendLabel, 'data-icon-only': 'true' } : {})}
               {...submitReasonProps}
               className={cn(
-                (submitLead == null || collapsed) && !(showMoreActions && !collapsed && (!pane || paneTools)) && 'ml-auto',
+                (submitLead == null || collapsed) && !(showMoreActions && !collapsed && (!pane || paneTools)) && !idleRowEnd && 'ml-auto',
                 `shrink-0 rounded bg-primary ${BUTTON_WEIGHT} text-on-primary disabled:opacity-40`,
                 (docked || menuModeRow) && 'rounded-md',
                 pane ? 'grid h-7 w-7 place-items-center rounded-md p-0' : sendSize,

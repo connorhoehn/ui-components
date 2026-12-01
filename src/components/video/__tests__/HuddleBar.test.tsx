@@ -264,4 +264,19 @@ describe('HuddleBar callNoun', () => {
     render(<HuddleBar name="Standup" onToggleChat={() => {}} chatLabel="Message" chatUnread={3} onLeave={() => {}} />);
     expect(screen.getByRole('button', { name: 'Message, 3 unread' })).toBeInTheDocument();
   });
+
+  it('callsOff: a notice on the row, and Start and Join disabled with it (2.553.0)', () => {
+    const { rerender } = render(<HuddleBar name="Interview" phase="idle" onStart={() => {}} callsOff />);
+    expect(screen.getByTestId('huddle-bar-calls-off')).toHaveTextContent('Calls are off here');
+    expect(screen.getByTestId('huddle-bar-start')).toBeDisabled();
+    expect(screen.getByTestId('huddle-bar-start')).toHaveAttribute('title', 'Calls are off here');
+    rerender(<HuddleBar name="Interview" phase="idle" onStart={() => {}} callsOff="The video call cannot open right now" startDisabledReason="Your interviewer starts the call" />);
+    expect(screen.getByTestId('huddle-bar-calls-off')).toHaveTextContent('The video call cannot open right now');
+    expect(screen.getByTestId('huddle-bar-start')).toHaveAttribute('title', 'Your interviewer starts the call');
+    rerender(<HuddleBar name="Interview" phase="joinable" onJoin={() => {}} callsOff />);
+    expect(screen.getByTestId('huddle-bar-join')).toBeDisabled();
+    rerender(<HuddleBar name="Interview" phase="idle" onStart={() => {}} />);
+    expect(screen.queryByTestId('huddle-bar-calls-off')).toBeNull();
+    expect(screen.getByTestId('huddle-bar-start')).not.toBeDisabled();
+  });
 });

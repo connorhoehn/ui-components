@@ -287,6 +287,16 @@ export interface ContextComposerProps {
   submitLead?: ReactNode;
   /** At the end of the card's mode row — a scope switch ("This slide · Whole deck"). Hidden on the idle row. Since 2.407.11. */
   modeRowEnd?: ReactNode;
+  /** Draw `modeRowEnd` on the idle row too (a help button kept in reach at rest). Forwarded to `RichChatComposer`. Since 2.553.0. */
+  modeRowEndOnIdle?: RichChatComposerProps['modeRowEndOnIdle'];
+  /** Names for the modes (`{ agent: 'Commands' }`), wherever the composer names one. Forwarded to `RichChatComposer`. Since 2.553.0. */
+  modeLabels?: RichChatComposerProps['modeLabels'];
+  /** Which files may be attached (`"image/*,.pdf"`), applied at pick and at drop. Forwarded to `RichChatComposer`. Since 2.553.0. */
+  acceptFiles?: RichChatComposerProps['acceptFiles'];
+  /** Per-file byte cap, applied at pick and at drop. Forwarded to `RichChatComposer`. Since 2.553.0. */
+  maxFileSize?: RichChatComposerProps['maxFileSize'];
+  /** One sentence when picked or dropped files are refused. Forwarded to `RichChatComposer`. Since 2.553.0. */
+  onFileError?: RichChatComposerProps['onFileError'];
   /** At the START of the card's mode row, and on the idle row — a "Chat" label or the host's own mode select. Forwarded to `RichChatComposer`. Since 2.413.0. */
   modeRowStart?: ReactNode;
   /**
@@ -486,6 +496,11 @@ export function ContextComposerBase({
   toolbarExtras,
   submitLead,
   modeRowEnd,
+  modeRowEndOnIdle,
+  modeLabels,
+  acceptFiles,
+  maxFileSize,
+  onFileError,
   modeRowStart,
   sendWithReferencesOnly,
   referencesAction,
@@ -810,7 +825,7 @@ export function ContextComposerBase({
                 aria-label="Expand composer" aria-expanded={false} aria-controls={disclosureId}
                 className="w-full justify-start gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm"
                 data-composer-surface="collapsed" data-composer-fold="explicit" data-testid={`${testId}-expand`}>
-                <span className="shrink-0 font-semibold">{mode === 'agent' ? 'Agent' : mode === 'chat' ? 'Chat' : mode === 'terminal' ? 'Terminal' : 'Search'}</span>
+                <span className="shrink-0 font-semibold">{mode === 'agent' ? modeLabels?.agent ?? 'Agent' : mode === 'chat' ? modeLabels?.chat ?? 'Chat' : mode === 'terminal' ? modeLabels?.terminal ?? 'Terminal' : 'Search'}</span>
                 <span className="min-w-0 flex-1 truncate text-left font-normal text-text-secondary">{collapsedLabel || context.title || 'Write a message…'}</span>
                 {(draftText || draft?.files.length) ? <span className="shrink-0 text-xs text-text-secondary">Draft kept{draft?.files.length ? ` · ${draft.files.length} attached` : ''}</span> : null}
                 <ChevronIcon dir="up" size={16} />
@@ -839,6 +854,11 @@ export function ContextComposerBase({
                 backdropTone={consoleOn ? 'auto' : 'none'}
                 working={working}
                 allowAttachments={allowAttachments && !chatOnlyAttachments}
+                {...(modeLabels ? { modeLabels } : {})}
+                {...(modeRowEndOnIdle ? { modeRowEndOnIdle } : {})}
+                {...(acceptFiles ? { acceptFiles } : {})}
+                {...(maxFileSize ? { maxFileSize } : {})}
+                {...(onFileError ? { onFileError } : {})}
                 allowEmoji={f.emoji && allowEmoji}
                 onRequestLink={onRequestLink}
                 privacy={privacy}

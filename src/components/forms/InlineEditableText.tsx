@@ -1,6 +1,6 @@
 // src/components/forms/InlineEditableText.tsx
 //
-// Text that reads as text until it is clicked, then edits in place.
+// Text that reads as text until it is clicked, then edits in place, on one line or (multiline) several.
 //
 // For a value that belongs in a header line rather than a form — a deck's
 // title, a board's name. A labelled `<Input>` in a header turns the header
@@ -14,6 +14,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn';
 import { Input, type InputSize } from './Input';
+import { Textarea } from './Textarea';
 
 export interface InlineEditableTextProps {
   value: string;
@@ -37,6 +38,15 @@ export interface InlineEditableTextProps {
    * row's end. The display state already sizes to its text.
    */
   fitContent?: boolean;
+  /**
+   * Edit in a growing multi-line box (a note, a description). Enter adds a
+   * line; Cmd/Ctrl+Enter or blur saves; Escape puts the old value back. The
+   * display keeps the line breaks and wraps instead of truncating. Default
+   * false: one line, Enter saves. Since 2.553.0.
+   */
+  multiline?: boolean;
+  /** Multi-line only: the box's starting height in rows. Default 3. */
+  rows?: number;
   className?: string;
   'data-testid'?: string;
 }
@@ -57,12 +67,15 @@ export function InlineEditableText({
   size = 'sm',
   tone = 'title',
   fitContent = false,
+  multiline = false,
+  rows = 3,
   className,
   'data-testid': testId = 'inline-editable-text',
 }: InlineEditableTextProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value);
   const inputRef = useRef<HTMLInputElement>(null);
+  const areaRef = useRef<HTMLTextAreaElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   // Enter and Escape end the edit from the keyboard: the input unmounts and
   // focus would fall to <body>, dropping a keyboard user out of the page.
@@ -75,7 +88,7 @@ export function InlineEditableText({
   }, [value, editing]);
 
   useEffect(() => {
-    if (editing) inputRef.current?.select();
+    if (editing) (multiline ? areaRef.current : inputRef.current)?.select();
     else if (refocusRef.current) {
       refocusRef.current = false;
       buttonRef.current?.focus();
@@ -88,6 +101,30 @@ export function InlineEditableText({
     if (required && !next) { setDraft(value); return; }
     if (next !== value) onCommit(next);
   };
+
+  if (editing && multiline) {
+    return (
+      <Textarea
+        ref={areaRef}
+        rows={rows}
+        autoResize
+        value={draft}
+        aria-label={label}
+        placeholder={placeholder}
+        maxLength={maxLength}
+        autoFocus
+        onChange={(event) => setDraft(event.target.value)}
+        onBlur={commit}
+        onKeyDown={(event: KeyboardEvent<HTMLTextAreaElement>) => {
+          if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) { event.preventDefault(); refocusRef.current = true; commit(); }
+          if (event.key === 'Escape') { event.preventDefault(); refocusRef.current = true; setDraft(value); setEditing(false); }
+        }}
+        className={cn('min-w-0', className)}
+        data-testid={`${testId}-input`}
+        data-multiline=""
+      />
+    );
+  }
 
   if (editing) {
     return (
@@ -122,8 +159,9 @@ export function InlineEditableText({
       title="Click to edit"
       data-testid={testId}
       className={cn(
-        'min-w-0 truncate rounded border border-transparent bg-transparent px-1 py-0.5 text-left font-[inherit]',
+        'min-w-0 rounded border border-transparent bg-transparent px-1 py-0.5 text-left font-[inherit]',
         'hover:border-border hover:bg-surface-hover focus-visible:border-primary focus-visible:outline-none disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent',
+        multiline ? 'whitespace-pre-wrap break-words' : 'truncate',
         TONE[tone],
         !value && 'italic text-text-tertiary',
         className,

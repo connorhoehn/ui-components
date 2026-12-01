@@ -52,5 +52,40 @@ describe('InlineEditableText', () => {
     fireEvent.blur(screen.getByTestId('t-input'));
     expect(document.activeElement).toBe(elsewhere);
   });
-});
 
+  it('multiline: Enter adds a line, Cmd/Ctrl+Enter saves, blur saves, Escape restores', () => {
+    const onCommit = vi.fn();
+    render(<InlineEditableText value="first" label="Notes" onCommit={onCommit} multiline />);
+    fireEvent.click(screen.getByRole('button'));
+    const area = screen.getByLabelText('Notes') as HTMLTextAreaElement;
+    expect(area.tagName).toBe('TEXTAREA');
+    fireEvent.change(area, { target: { value: 'first\nsecond' } });
+    fireEvent.keyDown(area, { key: 'Enter' });
+    expect(onCommit).not.toHaveBeenCalled();
+    expect(screen.getByLabelText('Notes')).toBeInTheDocument();
+    fireEvent.keyDown(area, { key: 'Enter', metaKey: true });
+    expect(onCommit).toHaveBeenCalledWith('first\nsecond');
+    expect(screen.getByRole('button').className).toContain('whitespace-pre-wrap');
+
+    fireEvent.click(screen.getByRole('button'));
+    fireEvent.change(screen.getByLabelText('Notes'), { target: { value: 'by blur' } });
+    fireEvent.blur(screen.getByLabelText('Notes'));
+    expect(onCommit).toHaveBeenLastCalledWith('by blur');
+
+    fireEvent.click(screen.getByRole('button'));
+    fireEvent.change(screen.getByLabelText('Notes'), { target: { value: 'dropped' } });
+    fireEvent.keyDown(screen.getByLabelText('Notes'), { key: 'Enter', ctrlKey: true });
+    expect(onCommit).toHaveBeenLastCalledWith('dropped');
+  });
+
+  it('single-line stays an input that saves on Enter', () => {
+    const onCommit = vi.fn();
+    render(<InlineEditableText value="a" label="Name" onCommit={onCommit} />);
+    fireEvent.click(screen.getByRole('button'));
+    const input = screen.getByLabelText('Name');
+    expect(input.tagName).toBe('INPUT');
+    fireEvent.change(input, { target: { value: 'b' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(onCommit).toHaveBeenCalledWith('b');
+  });
+});

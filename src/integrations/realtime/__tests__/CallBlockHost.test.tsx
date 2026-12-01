@@ -5,7 +5,7 @@ import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import * as video from '@connorhoehn/realtime-modules/client/video';
-import { acceptedRingTitle, callHostUnavailable, callHostUnavailableDetail, createCallBlockHost, type CallBlockCall, type CallBlockModules, type CallBlockRing } from '../CallBlockHost';
+import { acceptedRingTitle, CALL_UNAVAILABLE_GUEST_REASON, callHostUnavailable, callHostUnavailableDetail, createCallBlockHost, type CallBlockCall, type CallBlockModules, type CallBlockRing } from '../CallBlockHost';
 import * as barrel from '../index';
 import { useCallNoun } from '../../../components/video/callNoun';
 
@@ -124,6 +124,14 @@ describe('CallBlockHost', () => {
     expect(callHostUnavailable({ gatewayConfigured: true, platformApiUrl: 'x', signedIn: false, connectionState: 'connected' })).toBe('Sign in to start a call');
     expect(callHostUnavailable({ gatewayConfigured: true, platformApiUrl: 'x', signedIn: true, connectionState: 'connecting' })).toBe('Connecting to the realtime gateway…');
     expect(callHostUnavailable({ gatewayConfigured: true, platformApiUrl: 'x', signedIn: true, connectionState: 'connected' })).toBeNull();
+  });
+
+  it('a guest is never told about the environment or the gateway (2.553.0)', () => {
+    const guest = { audience: 'guest' } as const;
+    expect(callHostUnavailable({ gatewayConfigured: false, platformApiUrl: 'x', signedIn: true, connectionState: 'connected' }, guest)).toBe(CALL_UNAVAILABLE_GUEST_REASON);
+    expect(CALL_UNAVAILABLE_GUEST_REASON).not.toMatch(/environment|gateway|platform/i);
+    expect(callHostUnavailable({ gatewayConfigured: true, platformApiUrl: 'x', signedIn: true, connectionState: 'connecting' }, guest)).toBe('The call is still opening…');
+    expect(callHostUnavailable({ gatewayConfigured: true, platformApiUrl: 'x', signedIn: true, connectionState: 'connected' }, guest)).toBeNull();
   });
 
   it('the installed /client/video module satisfies CallBlockModules, and the entry exports the factory', () => {

@@ -301,3 +301,18 @@ export const LiveCallUnderHeader: Story = {
     ),
   },
 };
+
+/** A file row's own Open and Download (2.553.0), beside the row's jump to its message. */
+export const FileRowActions: Story = {
+  args: {
+    name: '#auth-migration',
+    memberCount: 8,
+    features: ['chat', 'files', 'documents'],
+    view: 'documents',
+    files: FILES,
+    onOpenFile: noop,
+    onDownloadFile: noop,
+    onJumpToMessage: noop,
+    className: 'flex-1',
+  },
+};

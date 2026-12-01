@@ -117,3 +117,8 @@ export const Overflow: Story = {
     </Inline>
   ),
 };
+
+/** Calls are off here (2.553.0): a notice on the row, Start disabled with it as its reason. A string is the host's own (guest-safe) words. */
+export const CallsOff: Story = {
+  args: { name: 'Interview', phase: 'idle', onStart: () => {}, startLabel: 'Join the call', callsOff: 'The video call cannot open right now', className: 'min-w-0 flex-1 border-l border-border' },
+};

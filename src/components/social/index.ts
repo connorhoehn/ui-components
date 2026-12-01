@@ -107,6 +107,7 @@ export type {
     PinnedMessageItem,
     PinnedMessagesPanelProps,
     ChannelFileItem,
+    ChannelFileActions,
     ChannelFilesPanelProps,
     ChannelMentionItem,
     ChannelMentionsPanelProps,

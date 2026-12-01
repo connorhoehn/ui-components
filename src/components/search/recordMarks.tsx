@@ -7,9 +7,9 @@ import type { ReactNode } from 'react';
 import { Avatar } from '../shared/Avatar';
 import { StatusDot } from '../shared/StatusDot';
 import { toneVar, type Tone } from '../shared/tones';
-import { ActivityIcon, BranchIcon, ChecklistIcon, DocumentIcon, EditIcon, FolderIcon, PlayCircleIcon, SparkleIcon, WarningIcon } from '../ui/Icons';
+import { ActivityIcon, BotIcon, BranchIcon, ChecklistIcon, DocumentIcon, EditIcon, FolderIcon, PlayCircleIcon, SparkleIcon, WarningIcon } from '../ui/Icons';
 
-export type RecordResultType = 'person' | 'initiative' | 'work' | 'decision' | 'knowledge' | 'recording' | 'asset' | 'run' | 'proposal';
+export type RecordResultType = 'person' | 'initiative' | 'work' | 'decision' | 'knowledge' | 'recording' | 'asset' | 'run' | 'proposal' | 'bot';
 
 /** One typed org record, as a search read model returns it. */
 export interface RecordResultItem {
@@ -43,6 +43,7 @@ export const RECORD_TYPE_LABELS: Record<RecordResultType, string> = {
   asset: 'Agent library',
   run: 'Runs',
   proposal: 'Runbook proposals',
+  bot: 'Bots',
 };
 
 const DANGER = new Set(['blocked', 'failed', 'at_risk', 'error', 'cancelled', 'canceled']);
@@ -71,7 +72,16 @@ const KIND: Record<Exclude<RecordResultType, 'person'>, { tone: Tone; icon: (siz
   asset: { tone: 'success', icon: (s) => <SparkleIcon size={s} /> },
   run: { tone: 'success', icon: (s) => <ActivityIcon size={s} /> },
   proposal: { tone: 'caution', icon: (s) => <EditIcon size={s} /> },
+  bot: { tone: 'accent', icon: (s) => <BotIcon size={s} /> },
 };
+
+/** The mark for a type this version does not know (a newer read model's type): a neutral document glyph, never a throw. */
+const UNKNOWN_KIND: { tone: Tone; icon: (size: number) => ReactNode } = { tone: 'neutral', icon: (s) => <DocumentIcon size={s} /> };
+
+/** The tone and glyph for a record type; an unknown type gets the generic mark. */
+export function recordKind(type: string): { tone: Tone; icon: (size: number) => ReactNode } {
+  return (Object.prototype.hasOwnProperty.call(KIND, type) ? KIND[type as keyof typeof KIND] : undefined) ?? UNKNOWN_KIND;
+}
 
 /** The row's leading mark. Decorative: the title beside it is the accessible name. */
 export function RecordMark({ record, size = 32 }: { record: RecordResultItem; size?: number }) {
@@ -82,7 +92,7 @@ export function RecordMark({ record, size = 32 }: { record: RecordResultItem; si
       </span>
     );
   }
-  const kind = KIND[record.type];
+  const kind = recordKind(record.type);
   const blocked = record.type === 'work' && recordStatusTone(record.status) === 'danger';
   const glyph = Math.round(size / 2);
   return (

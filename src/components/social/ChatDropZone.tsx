@@ -59,6 +59,29 @@ function matchesAccept(file: File, accept: string): boolean {
   });
 }
 
+/**
+ * Splits `files` by `accept` and `maxSize` into the ones that may be attached
+ * and one sentence about the rest (null when none is refused). The drop zone
+ * and the composer's Attach picker share it so they say the same thing.
+ */
+export function screenDroppedFiles(
+  files: readonly File[],
+  accept: string | undefined,
+  maxSize: number | undefined,
+): { accepted: File[]; message: string | null } {
+  const rejected = files.filter(
+    (f) => (accept && !matchesAccept(f, accept)) || (!!maxSize && f.size > maxSize),
+  );
+  const accepted = files.filter((f) => !rejected.includes(f));
+  if (rejected.length === 0) return { accepted, message: null };
+  return {
+    accepted,
+    message: rejected.length === files.length
+      ? `Can't attach ${rejected.map((f) => f.name).join(', ')} — unsupported type or too large.`
+      : `Skipped ${rejected.length} file(s) — unsupported type or too large.`,
+  };
+}
+
 function dragCarriesFiles(e: DragEvent<HTMLElement>): boolean {
   const types = e.dataTransfer?.types;
   if (!types) return false;
@@ -118,17 +141,8 @@ export function ChatDropZone({
       const files = Array.from(e.dataTransfer?.files ?? []);
       if (files.length === 0) return;
 
-      const rejected = files.filter(
-        (f) => (accept && !matchesAccept(f, accept)) || (!!maxSize && f.size > maxSize),
-      );
-      if (rejected.length > 0) {
-        onError?.(
-          rejected.length === files.length
-            ? `Can't attach ${rejected.map((f) => f.name).join(', ')} — unsupported type or too large.`
-            : `Skipped ${rejected.length} file(s) — unsupported type or too large.`,
-        );
-      }
-      const accepted = files.filter((f) => !rejected.includes(f));
+      const { accepted, message } = screenDroppedFiles(files, accept, maxSize);
+      if (message) onError?.(message);
       if (accepted.length > 0) onFiles(accepted);
     },
     [accept, disabled, maxSize, onError, onFiles, reset],

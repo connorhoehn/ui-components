@@ -56,6 +56,20 @@ describe('RecordResultList', () => {
     expect(document.querySelector('[data-record-mark="proposal"]')).toBeInTheDocument();
   });
 
+  it('draws a bot as its own typed group, and an unknown type with the generic mark instead of throwing', () => {
+    const bot: RecordResultItem = { id: 'b-1', type: 'bot', title: 'Weekly digest bot', href: '/bots/b-1' };
+    const future = { id: 'x-1', type: 'meeting', title: 'Planning sync', href: '/x/x-1' } as unknown as RecordResultItem;
+    setup({ groups: [
+      { id: 'bot', label: RECORD_TYPE_LABELS.bot, count: 1, records: [bot] },
+      { id: 'other', label: 'Other', count: 1, records: [future] },
+    ] });
+    expect(RECORD_TYPE_LABELS.bot).toBe('Bots');
+    expect(screen.getByRole('region', { name: 'Bots' })).toBeInTheDocument();
+    expect(document.querySelector('[data-record-mark="bot"]')).toBeInTheDocument();
+    expect(document.querySelector('[data-record-mark="meeting"]')).toBeInTheDocument();
+    expect(screen.getByText('Planning sync')).toBeInTheDocument();
+  });
+
   it('draws group headings with counts and a See all when the host holds more', () => {
     const props = setup();
     const work = screen.getByRole('region', { name: 'Work' });

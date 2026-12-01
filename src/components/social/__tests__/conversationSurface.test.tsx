@@ -347,3 +347,30 @@ describe('ConversationSurface belowHeader (2.552.0)', () => {
     expect(container.querySelector('[data-testid="conversation-surface-below-header"]')).toBeNull();
   });
 });
+
+describe('a file row has its own Open and Download (2.553.0)', () => {
+  it('Open and Download hand over the file and leave the view; the row still jumps', () => {
+    const onOpenFile = vi.fn();
+    const onDownloadFile = vi.fn();
+    const onJumpToMessage = vi.fn();
+    const onViewChange = vi.fn();
+    render(<ConversationSurface name="Hank" view="documents" onViewChange={onViewChange} files={[file]} documents={[doc]}
+      onOpenFile={onOpenFile} onDownloadFile={onDownloadFile} onJumpToMessage={onJumpToMessage} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Open shape.png' }));
+    expect(onOpenFile).toHaveBeenCalledWith(file);
+    fireEvent.click(screen.getByRole('button', { name: 'Download shape.png' }));
+    expect(onDownloadFile).toHaveBeenCalledWith(file);
+    expect(onJumpToMessage).not.toHaveBeenCalled();
+    expect(onViewChange).not.toHaveBeenCalled();
+  });
+
+  it('the Files view carries them too, and without them a row has no actions', () => {
+    const onOpenFile = vi.fn();
+    const { rerender } = render(<ConversationSurface name="Hank" features={['chat', 'files']} view="files" files={[file]} onOpenFile={onOpenFile} />);
+    fireEvent.click(screen.getByTestId('channel-file-open'));
+    expect(onOpenFile).toHaveBeenCalledWith(file);
+    expect(screen.queryByTestId('channel-file-download')).toBeNull();
+    rerender(<ConversationSurface name="Hank" features={['chat', 'files']} view="files" files={[file]} />);
+    expect(screen.queryByTestId('channel-file-open')).toBeNull();
+  });
+});

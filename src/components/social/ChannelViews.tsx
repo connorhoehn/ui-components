@@ -24,7 +24,8 @@ import { Avatar } from '../shared/Avatar';
 import { FeedRow } from './FeedRow';
 import EmptyState from '../shared/EmptyState';
 import { formatBytes, isImageAttachment, type ChatAttachment } from './ChatAttachment';
-import { AtIcon, DocumentIcon, PaperclipIcon, PinIcon, VideoCallIcon, WhiteboardIcon } from '../ui/Icons';
+import { IconButton } from '../ui/IconButton';
+import { AtIcon, DocumentIcon, DownloadIcon, ExternalLinkIcon, PaperclipIcon, PinIcon, VideoCallIcon, WhiteboardIcon } from '../ui/Icons';
 import { fullTimestampLabel } from './dayBoundary';
 import { cn } from '../../lib/cn';
 
@@ -173,7 +174,18 @@ export interface ChannelFileItem {
   sentAt?: string;
 }
 
-export interface ChannelFilesPanelProps {
+/**
+ * A file row's own actions, beside the row's jump to its message: Open (view
+ * it where the reader is) and Download. Each is a trailing icon button named
+ * after the file ("Open brief.pdf"); omitted, the row only jumps, as before.
+ * Since 2.553.0.
+ */
+export interface ChannelFileActions {
+  onOpenFile?: (file: ChannelFileItem) => void;
+  onDownloadFile?: (file: ChannelFileItem) => void;
+}
+
+export interface ChannelFilesPanelProps extends ChannelFileActions {
   files: readonly ChannelFileItem[];
   /**
    * Resolves a displayable image source. The download route is authenticated,
@@ -200,11 +212,26 @@ function ChannelFileRow({
   file,
   thumbnailSrc,
   onJump,
+  onOpenFile,
+  onDownloadFile,
 }: {
   file: ChannelFileItem;
   thumbnailSrc?: (a: ChatAttachment) => string | null | undefined;
   onJump?: (messageId: string) => void;
-}) {
+} & ChannelFileActions) {
+  const name = file.attachment.name;
+  const actions = onOpenFile || onDownloadFile ? (
+    <>
+      {onOpenFile && (
+        <IconButton size="sm" aria-label={`Open ${name}`} title={`Open ${name}`} data-testid="channel-file-open"
+          icon={<ExternalLinkIcon size={14} />} onClick={() => onOpenFile(file)} />
+      )}
+      {onDownloadFile && (
+        <IconButton size="sm" aria-label={`Download ${name}`} title={`Download ${name}`} data-testid="channel-file-download"
+          icon={<DownloadIcon size={14} />} onClick={() => onDownloadFile(file)} />
+      )}
+    </>
+  ) : undefined;
   const src = thumbnailSrc?.(file.attachment) ?? file.attachment.preview;
   const isImage = isImageAttachment(file.attachment);
   return (
@@ -229,14 +256,18 @@ function ChannelFileRow({
       timestampTitle={file.sentAt ? fullTimestampLabel(file.sentAt) : undefined}
       onJump={onJump ? () => onJump(file.messageId) : undefined}
       jumpLabel={`Go to the message with ${file.attachment.name}`}
+      {...(actions ? { actions } : {})}
     />
   );
 }
 
+/** The files shared in a conversation, newest first: each row jumps to its message, with Open and Download of its own when the host passes them. */
 export function ChannelFilesPanel({
   files,
   thumbnailSrc,
   onJump,
+  onOpenFile,
+  onDownloadFile,
   className,
   'data-testid': testId = 'channel-files-panel',
 }: ChannelFilesPanelProps) {
@@ -250,7 +281,7 @@ export function ChannelFilesPanel({
         />
       ) : (
         files.map((file) => (
-          <ChannelFileRow key={`${file.messageId}:${file.attachment.id}`} file={file} thumbnailSrc={thumbnailSrc} onJump={onJump} />
+          <ChannelFileRow key={`${file.messageId}:${file.attachment.id}`} file={file} thumbnailSrc={thumbnailSrc} onJump={onJump} onOpenFile={onOpenFile} onDownloadFile={onDownloadFile} />
         ))
       )}
     </PanelShell>
@@ -481,6 +512,10 @@ export interface ChannelDocumentsPanelProps {
   thumbnailSrc?: (a: ChatAttachment) => string | null | undefined;
   /** Where a file row goes: the message it arrived on. */
   onJumpToFile?: (messageId: string) => void;
+  /** A file row's Open action (see `ChannelFileActions`). Since 2.553.0. */
+  onOpenFile?: ChannelFileActions['onOpenFile'];
+  /** A file row's Download action (see `ChannelFileActions`). Since 2.553.0. */
+  onDownloadFile?: ChannelFileActions['onDownloadFile'];
   className?: string;
   'data-testid'?: string;
 }
@@ -495,6 +530,7 @@ function byLastChange(a: string | undefined, b: string | undefined): number {
   return tb - ta;
 }
 
+/** The documents and whiteboards started in a conversation, with its shared files merged in; a file row can carry Open and Download of its own. */
 export function ChannelDocumentsPanel({
   documents,
   onOpen,
@@ -503,6 +539,8 @@ export function ChannelDocumentsPanel({
   files,
   thumbnailSrc,
   onJumpToFile,
+  onOpenFile,
+  onDownloadFile,
   className,
   'data-testid': testId = 'channel-documents-panel',
 }: ChannelDocumentsPanelProps) {
@@ -590,6 +628,8 @@ export function ChannelDocumentsPanel({
               file={entry.file}
               thumbnailSrc={thumbnailSrc}
               onJump={onJumpToFile}
+              onOpenFile={onOpenFile}
+              onDownloadFile={onDownloadFile}
             />
           ) : (
             <FeedRow

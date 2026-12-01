@@ -1,6 +1,6 @@
 // KeyValue — a short list of labelled facts: "Input 13 run notes / Output 4
 // patterns / Duration 2 min / Cost $0.0039" in a run inspector, "Model
-// nova-pro" on an agent page.
+// nova-pro" on an agent page; values truncate to one line, or wrap with `wrap`.
 //
 // Pages had grown their own copy of this (a `Kv`, a `MetaRow`, a `Field`),
 // each with its own label size, case and column width, so the same fact read
@@ -25,6 +25,8 @@ export interface KeyValueItem {
   value: ReactNode;
   /** Monospace value — ids, shas, model ids. */
   mono?: boolean;
+  /** This value wraps instead of truncating (or, `false`, truncates in a wrapping list). Since 2.553.0. */
+  wrap?: boolean;
   /**
    * Native tooltip on the value — the full text of a value the layout
    * truncates (a long id, a path).
@@ -68,6 +70,12 @@ export interface KeyValueProps {
   divided?: boolean;
   /** Let ruled rows put labels above their values when the column is narrow. */
   responsive?: boolean;
+  /**
+   * Values wrap onto as many lines as they need (breaking a long word or URL)
+   * instead of one line cut with an ellipsis. Every layout. Default `false`.
+   * An item's own `wrap` wins. Since 2.553.0.
+   */
+  wrap?: boolean;
   className?: string;
   'aria-label'?: string;
   'data-testid'?: string;
@@ -79,6 +87,7 @@ export function KeyValue({
   labelWidth = 'w-28',
   divided = false,
   responsive = false,
+  wrap = false,
   className,
   'aria-label': ariaLabel,
   'data-testid': testId = 'key-value',
@@ -121,13 +130,15 @@ export function KeyValue({
           </dt>
           <dd
             className={cn(
-              'm-0 min-w-0 truncate',
+              'm-0 min-w-0',
+              (item.wrap ?? wrap) ? 'whitespace-normal break-words' : 'truncate',
               'text-sm',
               item.muted ? 'text-text-tertiary' : 'text-text-primary',
               row && 'flex-1',
               item.mono && 'font-mono text-[12px]',
             )}
             {...(item.title ? { title: item.title } : {})}
+            {...((item.wrap ?? wrap) ? { 'data-wrap': '' } : {})}
           >
             {item.value}
           </dd>

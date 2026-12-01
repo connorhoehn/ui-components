@@ -46,4 +46,15 @@ describe('KeyValue', () => {
     const { container } = render(<KeyValue items={[]} />);
     expect(container.firstChild).toBeNull();
   });
+
+  it('wrap: values wrap instead of truncating; an item can opt out; default truncates', () => {
+    const long = 'A value long enough that one line would have cut it with an ellipsis';
+    const { rerender } = render(<KeyValue layout="stack" wrap items={[{ label: 'Note', value: long }, { label: 'Id', value: 'abc', wrap: false }]} />);
+    const dd = screen.getByText(long);
+    expect(dd.className).toContain('whitespace-normal');
+    expect(dd.className).not.toContain('truncate');
+    expect(screen.getByText('abc').className).toContain('truncate');
+    rerender(<KeyValue layout="stack" items={[{ label: 'Note', value: long }]} />);
+    expect(screen.getByText(long).className).toContain('truncate');
+  });
 });

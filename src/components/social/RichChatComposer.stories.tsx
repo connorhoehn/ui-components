@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { RichChatComposer, type ComposedMessage } from './RichChatComposer';
 import { Checkbox } from '../forms/Checkbox';
+import { IconButton } from '../ui/IconButton';
+import { InfoIcon } from '../ui/Icons';
 
 // Type "@" to open the people menu — arrow keys move, Enter or Tab commits.
 // Enter alone sends the message; Shift+Enter is a newline.
@@ -281,5 +283,40 @@ export const ContentSizedContainer: Story = {
         />
       </div>
     </div>
+  ),
+};
+
+/**
+ * Host rules (2.553.0): only images up to 1 MB may be attached (picked or
+ * dropped; a refusal is said in the status line), Agent is named "Commands",
+ * the status line wraps, and the help button stays on the idle row.
+ */
+export const HostRules: Story = {
+  name: 'File rules, mode labels, wrapping status',
+  render: () => {
+    const [notice, setNotice] = useState<string | null>(null);
+    return (
+      <RichChatComposer
+        onSend={() => {}}
+        allowAttachments
+        acceptFiles="image/*"
+        maxFileSize={1024 * 1024}
+        onFileError={setNotice}
+        mode="agent"
+        onModeChange={() => {}}
+        modeControl="compact"
+        modeLabels={{ agent: 'Commands' }}
+        presentation="prompt"
+        status={notice ? { text: notice, tone: 'danger', wrap: true, onDismiss: () => setNotice(null) } : null}
+      />
+    );
+  },
+};
+
+/** `modeRowEndOnIdle` (2.553.0): the host's help button on the folded idle row. */
+export const HelpOnIdleRow: Story = {
+  render: () => (
+    <RichChatComposer onSend={() => {}} mode="agent" onModeChange={() => {}} modeControl="compact" collapseWhenIdle
+      modeRowEnd={<IconButton size="sm" aria-label="Available commands" icon={<InfoIcon size={14} />} />} modeRowEndOnIdle />
   ),
 };

@@ -1,4 +1,4 @@
-// HuddleBar — the whole call in one horizontal row, for a shell's footer.
+// HuddleBar — the whole call in one horizontal row, for a shell's footer, saying so on the row when calls are off.
 //
 //   ● Standup  12:04   3 joined · 1 ringing   [mic ▾] [cam ▾]  [Share page]  [Chat]  [Leave]
 //
@@ -190,6 +190,16 @@ export interface HuddleBarProps {
   callNoun?: string;
   /** Idle only: disables the start button and is its tooltip. */
   startDisabledReason?: string;
+  /**
+   * Calls are off here altogether (the host's `CallHostValue.callsOff`): the
+   * bar says so in a short notice on its row (`<testId>-calls-off`, folded
+   * into More as a fact when the row is full), and Start and Join are
+   * disabled with that notice as their reason unless `startDisabledReason` /
+   * `joinDisabledReason` say otherwise. `true` says "Calls are off here"; a
+   * string is the host's own words (a guest-safe one for a candidate).
+   * Default off. Since 2.553.0.
+   */
+  callsOff?: boolean | string;
   /** Joinable only: who is in the huddle, for the avatar stack. Since 2.480.0. */
   liveParticipants?: HuddleBarLiveParticipant[];
   /** Joinable only: join the running huddle. Absent: no Join button. Since 2.480.0. */
@@ -273,11 +283,12 @@ export function HuddleBar({
   onStart,
   startLabel = 'Huddle',
   callNoun: callNounProp,
-  startDisabledReason,
+  startDisabledReason: startDisabledReasonProp,
+  callsOff,
   liveParticipants = [],
   onJoin,
   joinLabel = 'Join',
-  joinDisabledReason,
+  joinDisabledReason: joinDisabledReasonProp,
   chatLabel = 'Chat',
   chatDisabledReason,
   onLeave,
@@ -292,6 +303,9 @@ export function HuddleBar({
   'data-testid': testId = 'huddle-bar',
 }: HuddleBarProps) {
   const callNoun = useCallNoun(callNounProp);
+  const callsOffNotice = callsOff ? (typeof callsOff === 'string' && callsOff.trim() ? callsOff : 'Calls are off here') : null;
+  const startDisabledReason = startDisabledReasonProp ?? callsOffNotice ?? undefined;
+  const joinDisabledReason = joinDisabledReasonProp ?? callsOffNotice ?? undefined;
   const elapsed = useElapsed(startedAt, phase === 'live');
   const statusText = statusLabel === undefined ? PHASE_TEXT[phase] : statusLabel;
   const joinable = phase === 'joinable';
@@ -404,6 +418,10 @@ export function HuddleBar({
       </Button>
     ),
     menu: menuRow('media', { label: mediaToggleLabel, icon: <PeopleIcon size={14} />, onSelect: onToggleMedia }),
+  });
+  if (callsOffNotice && outside) entries.push({
+    id: 'calls-off', priority: HUDDLE_BAR_PRIORITY.chat + 5, fact: callsOffNotice,
+    node: <T size="xs" tone="secondary" className="whitespace-nowrap" data-testid={`${testId}-calls-off`}>{callsOffNotice}</T>,
   });
   if (phase === 'idle' && onStart) entries.push({
     id: 'start', priority: null,

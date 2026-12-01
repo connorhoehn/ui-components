@@ -145,6 +145,14 @@ export interface ConversationSurfaceProps {
 
   /** Scrolls the transcript to a message. Used by pins, files and mentions. */
   onJumpToMessage?: (messageId: string) => void;
+  /**
+   * A file row's Open action in the Files and Documents views: the file is
+   * handed over as it is listed, and the view does not change (a row's own
+   * click still jumps to its message). Omit and file rows only jump. Since 2.553.0.
+   */
+  onOpenFile?: (file: ChannelFileItem) => void;
+  /** A file row's Download action in the Files and Documents views. Since 2.553.0. */
+  onDownloadFile?: (file: ChannelFileItem) => void;
 
   /**
    * Start (or join) a call with the people in this conversation. Omit and no
@@ -258,6 +266,8 @@ export function ConversationSurface({
   recordings = [],
   onOpenRecording,
   onJumpToMessage,
+  onOpenFile,
+  onDownloadFile,
   onStartCall,
   callModeFixed = false,
   onWatch,
@@ -411,6 +421,8 @@ export function ConversationSurface({
           files={files}
           thumbnailSrc={thumbnailSrc}
           onJump={onJumpToMessage ? jumpFromAnotherView : undefined}
+          onOpenFile={onOpenFile}
+          onDownloadFile={onDownloadFile}
         />
       )}
       {enabled.has('documents') && view === 'documents' && (
@@ -420,7 +432,7 @@ export function ConversationSurface({
           onOpen={onOpenDocument}
           onCreate={onCreateDocument}
           onCreateWhiteboard={onCreateWhiteboard}
-          {...(merged ? { files, thumbnailSrc, onJumpToFile: onJumpToMessage ? jumpFromAnotherView : undefined } : {})}
+          {...(merged ? { files, thumbnailSrc, onJumpToFile: onJumpToMessage ? jumpFromAnotherView : undefined, onOpenFile, onDownloadFile } : {})}
         />
       )}
       {enabled.has('pins') && view === 'pins' && (
