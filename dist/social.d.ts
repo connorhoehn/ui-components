@@ -3955,6 +3955,14 @@ export declare function recordingRefFromMetadata(metadata: Record<string, unknow
 /** `gone`: the recording no longer exists — expired or removed — so the card is the record of a thing that was. */
 export declare type RecordingStage = 'saving' | 'transcribing' | 'summarizing' | 'ready' | 'failed' | 'gone';
 
+/** True when the scroller sits at (or within the threshold of) the bottom. */
+/**
+ * The default line on a moderator-removed message: "Removed by Ana Ruiz,
+ * 3 December 2026 at 14:05" (the name from `names`, else "a moderator"; the
+ * time left off when the stamp is missing or unreadable).
+ */
+export declare function removedByLabel(moderation: MessageModeration, names?: Readonly<Record<string, string>>): string;
+
 declare interface RoomItem {
     roomId: string;
     /** `room:<slug>` — a room's chat channel is its call lobby. */

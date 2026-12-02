@@ -22354,6 +22354,14 @@ export declare interface RemoteTileSlotProps {
     avatarSize?: number;
 }
 
+/** True when the scroller sits at (or within the threshold of) the bottom. */
+/**
+ * The default line on a moderator-removed message: "Removed by Ana Ruiz,
+ * 3 December 2026 at 14:05" (the name from `names`, else "a moderator"; the
+ * time left off when the stamp is missing or unreadable).
+ */
+export declare function removedByLabel(moderation: MessageModeration, names?: Readonly<Record<string, string>>): string;
+
 /** Drop a slide. The last slide cannot be removed — a deck of none is not a deck. */
 export declare function removeSlide(spec: DeckSpec, id: string): DeckSpec;
 
