@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { PageHeader } from './PageHeader';
 import { Button } from '../ui/Button';
 
@@ -15,6 +16,15 @@ type Story = StoryObj<typeof meta>;
 export const Basic: Story = {
   args: {
     title: 'Projects',
+  },
+};
+
+/** The title edits in place: click it, Enter saves, Escape cancels (since 2.554.0). */
+export const EditableTitle: Story = {
+  args: { title: 'Billing revamp' },
+  render: (args) => {
+    const [title, setTitle] = useState(args.title);
+    return <PageHeader {...args} title={title} onTitleChange={setTitle} badge={<span className="text-xs text-text-secondary">Active</span>} />;
   },
 };
 

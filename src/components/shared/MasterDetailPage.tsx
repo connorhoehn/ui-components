@@ -81,7 +81,7 @@ export interface MasterDetailPageProps extends PageTemplateHeaderProps {
  * </MasterDetailPage>
  */
 export function MasterDetailPage({
-  title, description, breadcrumbs, actions, badge, back, density, titleAs,
+  title, description, breadcrumbs, actions, badge, back, density, titleAs, onTitleChange, titleEditable,
   list, children, emptyDetail, aside, footer, body = 'scroll', dockedBody = 'scroll', fold, railWidth, narrow, gutter = 'page', className, 'data-testid': testId, 'data-page-spec': spec,
 }: MasterDetailPageProps) {
   const selected = children != null && children !== false;
@@ -92,7 +92,7 @@ export function MasterDetailPage({
     <div className={cn('flex h-full min-h-0 min-w-0 flex-col', className)} data-page-template="master-detail" data-page-spec={spec} data-testid={testId}>
       <ListRailLayout
         list={list}
-        header={<TemplateHeader {...{ title, description, breadcrumbs, actions, badge, back, density, titleAs, gutter }} />}
+        header={<TemplateHeader {...{ title, description, breadcrumbs, actions, badge, back, density, titleAs, onTitleChange, titleEditable, gutter }} />}
         {...(aside != null ? { aside } : {})}
         {...(footer != null && !docked ? { footer } : {})}
         {...(fold ? { fold } : {})}

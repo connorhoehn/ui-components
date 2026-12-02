@@ -45,6 +45,14 @@ export interface PageTemplateHeaderProps {
    * action ("New presentati…" at 390px). A title that fits is unchanged.
    */
   titleOverflow?: 'truncate' | 'wrap';
+  /**
+   * Edit the title in place (since 2.554.0; `PageHeader onTitleChange`):
+   * click the title, Enter saves, Escape cancels. Called with the trimmed
+   * new title when it changed.
+   */
+  onTitleChange?: (title: string) => void;
+  /** With `onTitleChange`: false shows the plain title. Default true. */
+  titleEditable?: boolean;
 }
 
 /**
@@ -70,7 +78,7 @@ export function hasTrailRow(p: PageTemplateTrailProps): boolean {
 
 /** The template header. Rendered as the template root's direct child (no wrapper) so host selectors keep matching. */
 export function TemplateHeader({
-  title, description, breadcrumbs, actions, badge, back, density = 'compact', titleAs, titleOverflow, gutter, frameClassName,
+  title, description, breadcrumbs, actions, badge, back, density = 'compact', titleAs, titleOverflow, onTitleChange, titleEditable, gutter, frameClassName,
 }: PageTemplateHeaderProps & { gutter: PageGutter; frameClassName?: string }) {
   const trail = !!breadcrumbs && breadcrumbs.length > 0;
   return (
@@ -84,6 +92,8 @@ export function TemplateHeader({
       density={density}
       {...(titleAs ? { as: titleAs } : {})}
       {...(titleOverflow ? { titleOverflow } : {})}
+      {...(onTitleChange ? { onTitleChange } : {})}
+      {...(titleEditable != null ? { titleEditable } : {})}
       className={cn('shrink-0', gutter === 'page' && PAGE_GUTTER_X, gutter === 'page' && !trail && 'pt-3', frameClassName)}
     />
   );
@@ -97,7 +107,7 @@ export function TemplateHeader({
  * Rendered as two direct children of the template root.
  */
 export function TrailHeader({
-  title, description, breadcrumbs, actions, badge, back, density = 'compact', titleAs, titleOverflow,
+  title, description, breadcrumbs, actions, badge, back, density = 'compact', titleAs, titleOverflow, onTitleChange, titleEditable,
   trailControls, trailLink, collapsed = false, onToggleCollapsed, gutter, frameClassName,
 }: PageTemplateHeaderProps & PageTemplateTrailProps & { gutter: PageGutter; frameClassName?: string }) {
   const hangs = trailControls != null || !!trailLink;
@@ -124,6 +134,8 @@ export function TrailHeader({
             density={density}
             {...(titleAs ? { as: titleAs } : {})}
             {...(titleOverflow ? { titleOverflow } : {})}
+            {...(onTitleChange ? { onTitleChange } : {})}
+            {...(titleEditable != null ? { titleEditable } : {})}
             {...(description ? { description } : {})}
             {...(actions != null ? { actions } : {})}
             {...(badge != null ? { badge } : {})}

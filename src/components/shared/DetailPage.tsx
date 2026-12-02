@@ -9,6 +9,7 @@ import { useId, useState, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { Breadcrumbs, type BreadcrumbItem } from './Breadcrumbs';
 import { DetailHeader } from './DetailHeader';
+import { InlineEditableText } from '../forms/InlineEditableText';
 import { TabPanel, Tabs } from './Tabs';
 import { PAGE_GUTTER_B, PAGE_GUTTER_X, type PageGutter } from './pageTemplate';
 
@@ -47,6 +48,15 @@ export interface DetailPageProps {
    * host that already draws the page's `h1`. The visual size is unchanged.
    */
   titleAs?: 'h1' | 'h2' | 'h3';
+  /**
+   * Edit a string title in place (since 2.554.0): the title becomes an
+   * `InlineEditableText` in the heading's size; click it, Enter saves,
+   * Escape cancels. Called with the trimmed new title when it changed.
+   * Ignored when `title` is not a string.
+   */
+  onTitleChange?: (title: string) => void;
+  /** With `onTitleChange`: false shows the plain title. Default true. */
+  titleEditable?: boolean;
   /** The record's sections. With none, `children` is the one body. */
   tabs?: DetailPageTab[];
   /**
@@ -98,7 +108,7 @@ export interface DetailPageProps {
  *   aside={<ContextColumn … />} />
  */
 export function DetailPage({
-  title, badge, description, meta, actions, breadcrumbs, titleAs = 'h1', tabs, tabsLabel = 'Sections', tabsOverflow = 'scroll', tabsSize = 'md', activeTab, onTabChange, children, aside,
+  title, badge, description, meta, actions, breadcrumbs, titleAs = 'h1', onTitleChange, titleEditable = true, tabs, tabsLabel = 'Sections', tabsOverflow = 'scroll', tabsSize = 'md', activeTab, onTabChange, children, aside,
   gutter = 'page', className, 'data-testid': testId, 'data-page-spec': spec,
 }: DetailPageProps) {
   const idPrefix = useId();
@@ -126,7 +136,12 @@ export function DetailPage({
               header's 8rem basis and the actions do not fit, the actions take
               their own row under it instead of squeezing the title away. */}
           <div className="flex min-w-0 flex-wrap items-start gap-x-3 gap-y-2" data-detail-page-row="">
-            <DetailHeader title={title} as={titleAs} titleSize="page" className="min-w-0 flex-1 basis-48"
+            <DetailHeader
+              title={onTitleChange && titleEditable && typeof title === 'string' ? (
+                <InlineEditableText value={title} onCommit={onTitleChange} label="Title" required fitContent
+                  className="-mx-1 max-w-full text-[length:inherit] leading-[inherit]" data-testid="detail-page-title-edit" />
+              ) : title}
+              as={titleAs} titleSize="page" className="min-w-0 flex-1 basis-48"
               {...(badge != null ? { badge } : {})} {...(description != null ? { description } : {})} {...(meta != null ? { meta } : {})} />
             {actions != null && <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2" data-detail-page-actions="">{actions}</div>}
           </div>

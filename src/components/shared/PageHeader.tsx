@@ -7,6 +7,7 @@
 import React from 'react';
 import { cn } from '../../lib/cn';
 import { ChevronIcon } from '../ui/Icons';
+import { InlineEditableText } from '../forms/InlineEditableText';
 import { Tooltip } from './Tooltip';
 import { Breadcrumbs, type BreadcrumbItem } from './Breadcrumbs';
 import { Tabs } from './Tabs';
@@ -113,6 +114,18 @@ export interface PageHeaderProps {
   tabsOverflowBelow?: number;
   activeTab?: string;
   onTabChange?: (id: string) => void;
+  /**
+   * Edit the title in place (since 2.554.0): given, the title is an
+   * `InlineEditableText` set in the heading's own size and weight. Click it
+   * (or focus it and press Enter) to edit; Enter saves, Escape cancels, blur
+   * saves. Called with the trimmed new title, only when it changed; an empty
+   * title is refused. The heading element and level are unchanged.
+   */
+  onTitleChange?: (title: string) => void;
+  /** With `onTitleChange`: false shows the plain title (no edit rights). Default true. */
+  titleEditable?: boolean;
+  /** The edit control's accessible name. Default "Title". */
+  titleEditLabel?: string;
   className?: string;
   'data-testid'?: string;
 }
@@ -137,10 +150,26 @@ function PageHeader({
   tabsOverflowBelow,
   activeTab,
   onTabChange,
+  onTitleChange,
+  titleEditable = true,
+  titleEditLabel = 'Title',
   className,
   'data-testid': testId = 'page-header',
 }: PageHeaderProps) {
   const density = useDensityForm(densityProp);
+  // The title in place: the editor inherits the heading's size, weight and
+  // line height, so the row does not jump when it turns into a field.
+  const titleNode = onTitleChange && titleEditable ? (
+    <InlineEditableText
+      value={title}
+      onCommit={onTitleChange}
+      label={titleEditLabel}
+      required
+      fitContent
+      className="-mx-1 max-w-full text-[length:inherit] leading-[inherit]"
+      data-testid={`${testId}-title-edit`}
+    />
+  ) : title;
   const groups = visibleHeaderPeople(people);
   const hasTrail = !!breadcrumbs && breadcrumbs.length > 0;
   const hasTabs = !!tabs && tabs.length > 0;
@@ -202,7 +231,7 @@ function PageHeader({
           {compactBack}
           <div className="flex min-w-0 flex-1 basis-48 items-center gap-2" data-page-header-title-cell="">
             <Heading className={cn('m-0 min-w-0 font-semibold text-[var(--color-text-primary)]', titleOverflow === 'wrap' ? 'whitespace-normal break-words' : 'truncate', size === 'sm' ? 'text-sm leading-5' : 'text-xl leading-7')} title={title} data-title-size={size} data-page-header-title="">
-              {title}
+              {titleNode}
             </Heading>
             {badge}
             {info ?? (description || meta ? <HeaderDescriptionInfo title={title} width={meta ? 'xl' : 'lg'} description={<>{description}{meta && <div className="mt-2 whitespace-normal">{meta}</div>}</>} data-testid={`${testId}-description`} /> : null)}
@@ -257,7 +286,7 @@ function PageHeader({
               size === 'lg' ? 'text-[28px] font-bold tracking-[-0.01em]' : size === 'sm' ? 'text-sm' : 'text-xl',
             )}
           >
-            {title}
+            {titleNode}
           </Heading>
           {badge}
           {info}
