@@ -94,6 +94,21 @@ export interface VoicePending {
    * nothing, and only a focused Confirm button confirms. Since 2.519.0.
    */
   submitOnEnter?: boolean;
+  /**
+   * Operations that will not run, one line each ("Cannot close the
+   * initiative: you are not its owner"). Shown under the detail as a
+   * warning-toned list headed "Not possible" (`<testId>-refusals`), in any
+   * state. Since 2.554.0.
+   */
+  refusals?: string[];
+  /**
+   * Nothing in the proposal can run (every operation was refused): the card
+   * shows the title, detail and refusals with no Confirm button, no note and
+   * no toggle; the secondary button reads "Dismiss" unless `cancelLabel`
+   * says otherwise and calls `onCancel`. Carries `data-nothing-to-confirm`.
+   * Since 2.554.0.
+   */
+  nothingToConfirm?: boolean;
   /** Called with `{ decision, note }` when the note field shows (`fields` or `noteDefault` set), and with no argument otherwise. */
   onConfirm: (result?: VoiceConfirmResult) => void;
   onCancel: () => void;

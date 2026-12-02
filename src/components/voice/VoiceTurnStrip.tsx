@@ -91,7 +91,7 @@ function VoiceConfirmCardBody({
   noteLabel = pending.noteLabel,
   noteMaxLength = pending.noteMaxLength,
   confirmLabel: confirmLabelProp = pending.confirmLabel,
-  cancelLabel = pending.cancelLabel ?? 'Cancel',
+  cancelLabel = pending.cancelLabel ?? (pending.nothingToConfirm ? 'Dismiss' : 'Cancel'),
   hideDecisionToggle = pending.hideDecisionToggle ?? false,
   clickOnly = pending.clickOnly ?? false,
   submitOnEnter = pending.submitOnEnter ?? false,
@@ -108,16 +108,18 @@ function VoiceConfirmCardBody({
   // mounts already holding its text is often read by nobody.
   const [announcement, setAnnouncement] = useState('');
   useEffect(() => {
-    setAnnouncement(`Confirmation needed: ${pending.title}`);
-  }, [pending.title]);
+    setAnnouncement(pending.nothingToConfirm ? `Nothing to confirm: ${pending.title}` : `Confirmation needed: ${pending.title}`);
+  }, [pending.title, pending.nothingToConfirm]);
 
   const { fields } = pending;
-  const showNote = Boolean(fields) || noteDefault !== undefined;
+  const nothingToConfirm = pending.nothingToConfirm === true;
+  const refusals = (pending.refusals ?? []).filter(Boolean);
+  const showNote = !nothingToConfirm && (Boolean(fields) || noteDefault !== undefined);
   const showToggle = Boolean(fields) && !hideDecisionToggle;
   const maxLength = noteMaxLength && noteMaxLength > 0 ? Math.floor(noteMaxLength) : VOICE_NOTE_MAX;
   const [decision, setDecision] = useState<VoiceDecision>(fields?.decision ?? 'approve');
   const confirmLabel = resolveConfirmLabel(confirmLabelProp, decision);
-  const hint = hintProp ?? pending.hint ?? (clickOnly ? `Check it, then click ${confirmLabel}; say cancel to drop it.` : undefined);
+  const hint = hintProp ?? pending.hint ?? (clickOnly && !nothingToConfirm ? `Check it, then click ${confirmLabel}; say cancel to drop it.` : undefined);
   // The card remounts per request, so a new request starts from its own default.
   const [note, setNote] = useState(() => (noteDefault ?? '').slice(0, maxLength));
 
@@ -148,10 +150,11 @@ function VoiceConfirmCardBody({
       gap="sm"
       tabIndex={0}
       role="group"
-      aria-label={`Confirm: ${pending.title}`}
+      aria-label={nothingToConfirm ? `Nothing to confirm: ${pending.title}` : `Confirm: ${pending.title}`}
       onKeyDown={onKeyDown}
       data-testid={testId}
       data-click-only={clickOnly ? '' : undefined}
+      data-nothing-to-confirm={nothingToConfirm ? '' : undefined}
       className={cn('rounded-md border border-solid border-warning/40 bg-surface p-3 outline-none focus-visible:ring-2 focus-visible:ring-primary', className)}
     >
       {/* Two lines, then an ellipsis: never a hard cut, never a wall of text. */}
@@ -162,6 +165,16 @@ function VoiceConfirmCardBody({
           {lines.map((line, i) => (
             <T key={i} size="xs" tone="secondary" as="li">{line}</T>
           ))}
+        </Stack>
+      ) : null}
+      {refusals.length > 0 ? (
+        <Stack gap="xs" data-testid={`${testId}-refusals`}>
+          <T size="xs" weight="semibold" tone="warning" as="p">Not possible</T>
+          <Stack as="ul" gap="xs" className="m-0 list-none p-0">
+            {refusals.map((line, i) => (
+              <T key={i} size="xs" tone="secondary" as="li">{line}</T>
+            ))}
+          </Stack>
         </Stack>
       ) : null}
       {showNote ? (
@@ -201,7 +214,7 @@ function VoiceConfirmCardBody({
       ) : null}
       <Inline gap="sm" justify="end">
         <Button variant="secondary" size="sm" onClick={pending.onCancel} data-testid={`${testId}-cancel`}>{cancelLabel}</Button>
-        <Button variant="primary" size="sm" onClick={confirm} aria-describedby={hint ? hintId : undefined} data-testid={`${testId}-confirm`}>{confirmLabel}</Button>
+        {nothingToConfirm ? null : <Button variant="primary" size="sm" onClick={confirm} aria-describedby={hint ? hintId : undefined} data-testid={`${testId}-confirm`}>{confirmLabel}</Button>}
       </Inline>
       {hint ? <T size="xs" tone="secondary" as="p" id={hintId} clamp={2} data-testid={`${testId}-hint`}>{hint}</T> : null}
       <T className="sr-only" role="status" aria-live="polite" data-testid={`${testId}-announce`}>{announcement}</T>

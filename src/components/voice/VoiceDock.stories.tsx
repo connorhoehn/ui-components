@@ -111,6 +111,21 @@ export const Decide: StoryObj = {
   ),
 };
 
+/** A proposal whose every operation was refused: the refusals, Dismiss, no Confirm (since 2.554.0). */
+export const NothingToConfirm: StoryObj = {
+  render: () => (
+    <VoiceConfirmCard
+      pending={{
+        title: 'None of these changes can be made',
+        refusals: ['Close the initiative: only its owner can close it.', 'Reassign "Billing export": that person is not on the initiative.'],
+        nothingToConfirm: true,
+        onConfirm: noop,
+        onCancel: noop,
+      }}
+    />
+  ),
+};
+
 const alphas: VoiceChoiceCandidate[] = [
   { title: 'Alpha', subtitle: 'Initiative, owned by Dana Reyes', kind: 'initiative', href: '/iq/projects/alpha' },
   { title: 'Alpha Centauri', subtitle: 'Initiative, owned by Sam Ortiz', kind: 'initiative', href: '/iq/projects/alpha-centauri' },
