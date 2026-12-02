@@ -11,6 +11,7 @@ export {
   recordingRefFromMetadata,
   membershipRefFromMetadata,
   truncationFromMetadata,
+  removedByLabel,
 } from './ChatPanel';
 export type { ChatPanelProps, LocalChatMessage } from './ChatPanel';
 export { MessageRow, formatChatTime } from './MessageRow';

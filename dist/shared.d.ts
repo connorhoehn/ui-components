@@ -1449,7 +1449,7 @@ export declare interface ChangeLocationProps {
     'data-testid'?: string;
 }
 
-export declare function ChangeReviewCard({ category, author, path, locationHint, pairs, beforeLabel, afterLabel, utterance, rationale, verdict, verdictStatus, verdictError, revision, status, draftError, badges, onAccept, onReject, onRereview, actions, className, 'data-testid': testId, }: ChangeReviewCardProps): JSX.Element;
+export declare function ChangeReviewCard({ category, author, path, locationHint, pairs, beforeLabel, afterLabel, utterance, rationale, verdict, verdictStatus, verdictError, revision, status, draftError, badges, onAccept, onReject, rejectReasonRequired, rejectReasonLabel, onRereview, actions, className, 'data-testid': testId, }: ChangeReviewCardProps): JSX.Element;
 
 export declare interface ChangeReviewCardProps {
     /**
@@ -1501,6 +1501,14 @@ export declare interface ChangeReviewCardProps {
      */
     onAccept?: () => Promise<ChangeApplyOutcome> | ChangeApplyOutcome;
     onReject?: (reason: string) => void;
+    /**
+     * The reject reason is required (since 2.554.0): its label drops
+     * "(optional …)", the field is marked required, and Reject change stays
+     * off until a reason is typed. Default false.
+     */
+    rejectReasonRequired?: boolean;
+    /** The reason field's label. Default "Why? (optional — helps the next draft)", or "Why?" when required. Since 2.554.0. */
+    rejectReasonLabel?: string;
     /** Ask for a fresh review of the current revision. Offered on stale/failed. */
     onRereview?: () => void;
     /** Extra actions, rendered after the built-in ones. */
@@ -1509,7 +1517,8 @@ export declare interface ChangeReviewCardProps {
     'data-testid'?: string;
 }
 
-export declare type ChangeReviewCardStatus = 'pending' | 'applied' | 'rejected';
+/** `withdrawn` (since 2.554.0): its author took it back; it reads "Withdrawn", not "Rejected". */
+export declare type ChangeReviewCardStatus = 'pending' | 'applied' | 'rejected' | 'withdrawn';
 
 export declare function ChangeReviewList({ documentTitle, changeCount, documentMeta, headerActions, pageSize, emptyState, notices, footer, children, className, 'data-testid': testId, }: ChangeReviewListProps): JSX.Element;
 
@@ -2936,7 +2945,7 @@ export declare type DashboardColumns = 2 | 3 | 4;
  *     { id: 'errors', title: 'Recent errors', content: <EventList … /> },
  *   ]} />
  */
-export declare function DashboardPage({ title, description, breadcrumbs, actions, badge, back, density, titleAs, stats, kpis, panels, columns, children, gutter, className, 'data-testid': testId, 'data-page-spec': spec, }: DashboardPageProps): JSX.Element;
+export declare function DashboardPage({ title, description, breadcrumbs, actions, badge, back, density, titleAs, onTitleChange, titleEditable, stats, kpis, panels, columns, children, gutter, className, 'data-testid': testId, 'data-page-spec': spec, }: DashboardPageProps): JSX.Element;
 
 export declare interface DashboardPageProps extends PageTemplateHeaderProps {
     /** The stat row as data — drawn as a `StatStrip`. */
@@ -3407,7 +3416,7 @@ export declare interface DetailHeaderProps {
  *   ]}
  *   aside={<ContextColumn … />} />
  */
-export declare function DetailPage({ title, badge, description, meta, actions, breadcrumbs, titleAs, tabs, tabsLabel, tabsOverflow, tabsSize, activeTab, onTabChange, children, aside, gutter, className, 'data-testid': testId, 'data-page-spec': spec, }: DetailPageProps): JSX.Element;
+export declare function DetailPage({ title, badge, description, meta, actions, breadcrumbs, titleAs, onTitleChange, titleEditable, tabs, tabsLabel, tabsOverflow, tabsSize, activeTab, onTabChange, children, aside, gutter, className, 'data-testid': testId, 'data-page-spec': spec, }: DetailPageProps): JSX.Element;
 
 export declare interface DetailPageProps {
     /** What the record is. */
@@ -3428,6 +3437,15 @@ export declare interface DetailPageProps {
      * host that already draws the page's `h1`. The visual size is unchanged.
      */
     titleAs?: 'h1' | 'h2' | 'h3';
+    /**
+     * Edit a string title in place (since 2.554.0): the title becomes an
+     * `InlineEditableText` in the heading's size; click it, Enter saves,
+     * Escape cancels. Called with the trimmed new title when it changed.
+     * Ignored when `title` is not a string.
+     */
+    onTitleChange?: (title: string) => void;
+    /** With `onTitleChange`: false shows the plain title. Default true. */
+    titleEditable?: boolean;
     /** The record's sections. With none, `children` is the one body. */
     tabs?: DetailPageTab[];
     /**
@@ -6911,7 +6929,7 @@ export declare function MasterDetail<T>({ items, keyOf, selectedKey, onSelect, r
  *   {selected && <DesignRecord design={selected} />}
  * </MasterDetailPage>
  */
-export declare function MasterDetailPage({ title, description, breadcrumbs, actions, badge, back, density, titleAs, list, children, emptyDetail, aside, footer, body, dockedBody, fold, railWidth, narrow, gutter, className, 'data-testid': testId, 'data-page-spec': spec, }: MasterDetailPageProps): JSX.Element;
+export declare function MasterDetailPage({ title, description, breadcrumbs, actions, badge, back, density, titleAs, onTitleChange, titleEditable, list, children, emptyDetail, aside, footer, body, dockedBody, fold, railWidth, narrow, gutter, className, 'data-testid': testId, 'data-page-spec': spec, }: MasterDetailPageProps): JSX.Element;
 
 export declare interface MasterDetailPageProps extends PageTemplateHeaderProps {
     /** The rail, as data (`ListRail`): title, count, search header, rows body, footer, label. */
@@ -7846,7 +7864,7 @@ export declare interface OutcomeSectionProps {
  *   <PageSection title="Channels">…</PageSection>
  * </PageFrame>
  */
-export declare function PageFrame({ title, description, breadcrumbs, actions, badge, back, density, titleAs, titleOverflow, trailControls, trailLink, collapsed, onToggleCollapsed, children, body, dockedBody, footer, gutter, bodyGutter, bodyClassName, column, columnWidth, className, ...rest }: PageFrameProps): JSX.Element;
+export declare function PageFrame({ title, description, breadcrumbs, actions, badge, back, density, titleAs, titleOverflow, onTitleChange, titleEditable, trailControls, trailLink, collapsed, onToggleCollapsed, children, body, dockedBody, footer, gutter, bodyGutter, bodyClassName, column, columnWidth, className, ...rest }: PageFrameProps): JSX.Element;
 
 /** `PageFrame column` (since 2.537.0). */
 export declare type PageFrameColumn = 'full' | 'centered';
@@ -7910,7 +7928,7 @@ export declare interface PageFromSpecProps {
 /** `page`: the template draws the `--ui-page-gutter` inset. `none`: the host already did. */
 export declare type PageGutter = 'page' | 'none';
 
-export declare function PageHeader({ title, as: Heading, titleOverflow, description, actions, back, badge, size, breadcrumbs, density: densityProp, collapsed, onToggleCollapsed, people, info, meta, tabs, tabsOverflowBelow, activeTab, onTabChange, className, 'data-testid': testId, }: PageHeaderProps): default_2.JSX.Element;
+export declare function PageHeader({ title, as: Heading, titleOverflow, description, actions, back, badge, size, breadcrumbs, density: densityProp, collapsed, onToggleCollapsed, people, info, meta, tabs, tabsOverflowBelow, activeTab, onTabChange, onTitleChange, titleEditable, titleEditLabel, className, 'data-testid': testId, }: PageHeaderProps): default_2.JSX.Element;
 
 export declare interface PageHeaderBack {
     label: string;
@@ -7999,6 +8017,18 @@ export declare interface PageHeaderProps {
     tabsOverflowBelow?: number;
     activeTab?: string;
     onTabChange?: (id: string) => void;
+    /**
+     * Edit the title in place (since 2.554.0): given, the title is an
+     * `InlineEditableText` set in the heading's own size and weight. Click it
+     * (or focus it and press Enter) to edit; Enter saves, Escape cancels, blur
+     * saves. Called with the trimmed new title, only when it changed; an empty
+     * title is refused. The heading element and level are unchanged.
+     */
+    onTitleChange?: (title: string) => void;
+    /** With `onTitleChange`: false shows the plain title (no edit rights). Default true. */
+    titleEditable?: boolean;
+    /** The edit control's accessible name. Default "Title". */
+    titleEditLabel?: string;
     className?: string;
     'data-testid'?: string;
 }
@@ -8140,6 +8170,14 @@ export declare interface PageTemplateHeaderProps {
      * action ("New presentati…" at 390px). A title that fits is unchanged.
      */
     titleOverflow?: 'truncate' | 'wrap';
+    /**
+     * Edit the title in place (since 2.554.0; `PageHeader onTitleChange`):
+     * click the title, Enter saves, Escape cancels. Called with the trimmed
+     * new title when it changed.
+     */
+    onTitleChange?: (title: string) => void;
+    /** With `onTitleChange`: false shows the plain title. Default true. */
+    titleEditable?: boolean;
 }
 
 /**
@@ -13180,6 +13218,16 @@ export declare interface UserChipProps {
  * (or define the command outside the component) to avoid churn.
  */
 export declare function useRegisterCommand(command: Command): void;
+
+/**
+ * Register a list of commands in one call, for the lifetime of the calling
+ * component (since 2.554.0): `useRegisterCommand` for many, so a page with
+ * several actions needs no component per action. Each is registered on mount
+ * and unregistered on unmount; a command dropped from the list is
+ * unregistered. Re-registers whenever the `commands` reference changes, so
+ * memoize the list.
+ */
+export declare function useRegisterCommands(commands: readonly Command[]): void;
 
 /**
  * `resolveBackdropTone`, kept current. Re-resolves when any `data-theme` /

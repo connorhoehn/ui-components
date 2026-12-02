@@ -4171,7 +4171,7 @@ export declare interface ChangeLocationProps {
     'data-testid'?: string;
 }
 
-export declare function ChangeReviewCard({ category, author, path, locationHint, pairs, beforeLabel, afterLabel, utterance, rationale, verdict, verdictStatus, verdictError, revision, status, draftError, badges, onAccept, onReject, onRereview, actions, className, 'data-testid': testId, }: ChangeReviewCardProps): JSX.Element;
+export declare function ChangeReviewCard({ category, author, path, locationHint, pairs, beforeLabel, afterLabel, utterance, rationale, verdict, verdictStatus, verdictError, revision, status, draftError, badges, onAccept, onReject, rejectReasonRequired, rejectReasonLabel, onRereview, actions, className, 'data-testid': testId, }: ChangeReviewCardProps): JSX.Element;
 
 export declare interface ChangeReviewCardProps {
     /**
@@ -4223,6 +4223,14 @@ export declare interface ChangeReviewCardProps {
      */
     onAccept?: () => Promise<ChangeApplyOutcome> | ChangeApplyOutcome;
     onReject?: (reason: string) => void;
+    /**
+     * The reject reason is required (since 2.554.0): its label drops
+     * "(optional …)", the field is marked required, and Reject change stays
+     * off until a reason is typed. Default false.
+     */
+    rejectReasonRequired?: boolean;
+    /** The reason field's label. Default "Why? (optional — helps the next draft)", or "Why?" when required. Since 2.554.0. */
+    rejectReasonLabel?: string;
     /** Ask for a fresh review of the current revision. Offered on stale/failed. */
     onRereview?: () => void;
     /** Extra actions, rendered after the built-in ones. */
@@ -4231,7 +4239,8 @@ export declare interface ChangeReviewCardProps {
     'data-testid'?: string;
 }
 
-export declare type ChangeReviewCardStatus = 'pending' | 'applied' | 'rejected';
+/** `withdrawn` (since 2.554.0): its author took it back; it reads "Withdrawn", not "Rejected". */
+export declare type ChangeReviewCardStatus = 'pending' | 'applied' | 'rejected' | 'withdrawn';
 
 export declare function ChangeReviewList({ documentTitle, changeCount, documentMeta, headerActions, pageSize, emptyState, notices, footer, children, className, 'data-testid': testId, }: ChangeReviewListProps): JSX.Element;
 
@@ -4941,7 +4950,7 @@ export declare interface ChatMessage {
     deletedAt?: string;
 }
 
-export declare function ChatPanel({ messages, localMessages, onSend, disabled, onTyping, typingUsers, emptyState, composer, dock: dockSlot, currentUserId, reactionsFor, onToggleReaction, onReply, reply, onCancelReply, onForwardMessage, onCopyLink, onTogglePin, onEditMessage, onDeleteMessage, canEditMessage, canDeleteMessage, pinnedMessageIds, onJumpToMessage, highlightedMessageId, threaded, postRhythm, alignOwnMessages, documentEditors, documentUnavailable, callParticipants, agentRunStatus, onOpenRun, agentLoopStatus, onOpenLab, onOpenResult, onDecideRun, onReviewRun, onRetryRun, onJoinCall, onOpenRecording, onCopyRecordingLink, onShareRecording, onDownloadRecording, onOpenRecordingTranscript, onManageRecordingExpiry, recordingStatus, onOpenDocument, renderMessageReferences, renderSystemMessage, renderMessageBody, isAssistantMessage, assistantMark, tone, showHeader, fill, flushComposer, contentAlign, onLoadMore, hasMore, loadingMore, onSendFiles, transfers, currentActor, onCancelTransfer, attachmentSrc, onOpenAttachment, acceptFiles, maxFileSize, onFileError, readReceipts: readReceiptsProp, readReceiptsEnabled, unreadFrom, emojis, }: ChatPanelProps): JSX.Element;
+export declare function ChatPanel({ messages, localMessages, onSend, disabled, onTyping, typingUsers, emptyState, composer, dock: dockSlot, currentUserId, reactionsFor, onToggleReaction, onReply, reply, onCancelReply, onForwardMessage, onCopyLink, onTogglePin, onEditMessage, onDeleteMessage, canEditMessage, canDeleteMessage, canRemoveMessage, onRemoveMessage, removeReasonRequired, moderationLabel, moderatorNames, moderationReason, pinnedMessageIds, onJumpToMessage, highlightedMessageId, threaded, postRhythm, alignOwnMessages, documentEditors, documentUnavailable, callParticipants, agentRunStatus, onOpenRun, agentLoopStatus, onOpenLab, onOpenResult, onDecideRun, onReviewRun, onRetryRun, onJoinCall, onOpenRecording, onCopyRecordingLink, onShareRecording, onDownloadRecording, onOpenRecordingTranscript, onManageRecordingExpiry, recordingStatus, onOpenDocument, renderMessageReferences, renderSystemMessage, renderMessageBody, isAssistantMessage, assistantMark, tone, showHeader, fill, flushComposer, contentAlign, onLoadMore, hasMore, loadingMore, onSendFiles, transfers, currentActor, onCancelTransfer, attachmentSrc, onOpenAttachment, acceptFiles, maxFileSize, onFileError, readReceipts: readReceiptsProp, readReceiptsEnabled, unreadFrom, emojis, }: ChatPanelProps): JSX.Element;
 
 export declare interface ChatPanelProps {
     messages: ChatMessage[];
@@ -5080,6 +5089,38 @@ export declare interface ChatPanelProps {
     canEditMessage?: (message: ChatMessage) => boolean;
     /** Who may delete. Default own messages; a moderator-grant host widens it. */
     canDeleteMessage?: (message: ChatMessage) => boolean;
+    /**
+     * May the viewer remove this message as a moderator? Asked of every
+     * undeleted message with an id (anyone's, cards included). True, and with
+     * `onRemoveMessage` set, the message's menu offers "Remove message". The
+     * server decides; this only decides whether the control is shown.
+     */
+    canRemoveMessage?: (message: ChatMessage) => boolean;
+    /**
+     * A moderator removes someone else's message. The confirmation opens in the
+     * message's row: a reason field, then Remove (no modal). `reason` is the
+     * trimmed text, '' when none was given; the host keeps it off the message.
+     * Resolves once the server has it; a rejection shows under the field.
+     */
+    onRemoveMessage?: (message: ChatMessage, reason: string) => Promise<void> | void;
+    /** The in-row confirmation refuses an empty reason. Default false. */
+    removeReasonRequired?: boolean;
+    /**
+     * The line a moderator-removed message shows (one with
+     * `metadata.moderation = { removedBy, removedAt }`). Wins over
+     * `moderatorNames`; return null to use the default.
+     */
+    moderationLabel?: (message: ChatMessage) => ReactNode | null;
+    /**
+     * Resolved names for `metadata.moderation.removedBy` ids. The default line
+     * is "Removed by <name>, <when>" ("a moderator" for an unknown id).
+     */
+    moderatorNames?: Readonly<Record<string, string>>;
+    /**
+     * The reason for a removal, shown under the removed line only when this
+     * returns a node: the host decides who sees a reason.
+     */
+    moderationReason?: (message: ChatMessage) => ReactNode | null;
     /** Message ids currently pinned in this channel. */
     pinnedMessageIds?: ReadonlySet<string>;
     /**
@@ -8485,7 +8526,7 @@ export declare type DashboardColumns = 2 | 3 | 4;
  *     { id: 'errors', title: 'Recent errors', content: <EventList … /> },
  *   ]} />
  */
-export declare function DashboardPage({ title, description, breadcrumbs, actions, badge, back, density, titleAs, stats, kpis, panels, columns, children, gutter, className, 'data-testid': testId, 'data-page-spec': spec, }: DashboardPageProps): JSX.Element;
+export declare function DashboardPage({ title, description, breadcrumbs, actions, badge, back, density, titleAs, onTitleChange, titleEditable, stats, kpis, panels, columns, children, gutter, className, 'data-testid': testId, 'data-page-spec': spec, }: DashboardPageProps): JSX.Element;
 
 export declare interface DashboardPageProps extends PageTemplateHeaderProps {
     /** The stat row as data — drawn as a `StatStrip`. */
@@ -9479,7 +9520,7 @@ export declare interface DetailHeaderProps {
  *   ]}
  *   aside={<ContextColumn … />} />
  */
-export declare function DetailPage({ title, badge, description, meta, actions, breadcrumbs, titleAs, tabs, tabsLabel, tabsOverflow, tabsSize, activeTab, onTabChange, children, aside, gutter, className, 'data-testid': testId, 'data-page-spec': spec, }: DetailPageProps): JSX.Element;
+export declare function DetailPage({ title, badge, description, meta, actions, breadcrumbs, titleAs, onTitleChange, titleEditable, tabs, tabsLabel, tabsOverflow, tabsSize, activeTab, onTabChange, children, aside, gutter, className, 'data-testid': testId, 'data-page-spec': spec, }: DetailPageProps): JSX.Element;
 
 export declare interface DetailPageProps {
     /** What the record is. */
@@ -9500,6 +9541,15 @@ export declare interface DetailPageProps {
      * host that already draws the page's `h1`. The visual size is unchanged.
      */
     titleAs?: 'h1' | 'h2' | 'h3';
+    /**
+     * Edit a string title in place (since 2.554.0): the title becomes an
+     * `InlineEditableText` in the heading's size; click it, Enter saves,
+     * Escape cancels. Called with the trimmed new title when it changed.
+     * Ignored when `title` is not a string.
+     */
+    onTitleChange?: (title: string) => void;
+    /** With `onTitleChange`: false shows the plain title. Default true. */
+    titleEditable?: boolean;
     /** The record's sections. With none, `children` is the one body. */
     tabs?: DetailPageTab[];
     /**
@@ -15993,7 +16043,7 @@ export declare function MasterDetail<T>({ items, keyOf, selectedKey, onSelect, r
  *   {selected && <DesignRecord design={selected} />}
  * </MasterDetailPage>
  */
-export declare function MasterDetailPage({ title, description, breadcrumbs, actions, badge, back, density, titleAs, list, children, emptyDetail, aside, footer, body, dockedBody, fold, railWidth, narrow, gutter, className, 'data-testid': testId, 'data-page-spec': spec, }: MasterDetailPageProps): JSX.Element;
+export declare function MasterDetailPage({ title, description, breadcrumbs, actions, badge, back, density, titleAs, onTitleChange, titleEditable, list, children, emptyDetail, aside, footer, body, dockedBody, fold, railWidth, narrow, gutter, className, 'data-testid': testId, 'data-page-spec': spec, }: MasterDetailPageProps): JSX.Element;
 
 export declare interface MasterDetailPageProps extends PageTemplateHeaderProps {
     /** The rail, as data (`ListRail`): title, count, search header, rows body, footer, label. */
@@ -16678,7 +16728,7 @@ export declare interface MessageAction {
     disabled?: boolean;
 }
 
-export declare function MessageActionBar({ actions: customActions, label, quickReactions, onReact, onOpenReactionPicker, onReply, onForward, onTogglePin, pinned, onCopyLink, onEdit, onDelete, className, 'data-testid': testId, }: MessageActionBarProps): JSX.Element | null;
+export declare function MessageActionBar({ actions: customActions, label, quickReactions, onReact, onOpenReactionPicker, onReply, onForward, onTogglePin, pinned, onCopyLink, onEdit, onDelete, onRemove, className, 'data-testid': testId, }: MessageActionBarProps): JSX.Element | null;
 
 export declare interface MessageActionBarProps {
     /** Domain actions reuse the chat toolbar keyboard and hover hierarchy. */
@@ -16723,6 +16773,11 @@ export declare interface MessageActionBarProps {
     /** Own-message actions. Absent for other people's messages. */
     onEdit?: () => void;
     onDelete?: () => void;
+    /**
+     * A moderator's "Remove message" on someone else's message. Present, the
+     * menu offers it after Delete; the host decides who sees it.
+     */
+    onRemove?: () => void;
     className?: string;
     'data-testid'?: string;
 }
@@ -16786,11 +16841,29 @@ export declare interface MessageGroupProps {
     className?: string;
 }
 
+/** Who removed a message and when, as a chat server stamps it on `metadata.moderation`. */
+export declare interface MessageModeration {
+    removedBy: string;
+    removedAt: string;
+}
+
 export declare interface MessageReaction {
     emoji: string;
     /** Who reacted. Drives the count, the "you" state, and the tooltip. */
     userId: string;
     displayName?: string;
+}
+
+/** The in-row confirmation `ChatPanel` opens for "Remove message". */
+export declare function MessageRemoveConfirm({ onConfirm, onCancel, requireReason, 'data-testid': testId, }: MessageRemoveConfirmProps): JSX.Element;
+
+export declare interface MessageRemoveConfirmProps {
+    /** Resolves once the server has removed it; rejects with a reason to show. */
+    onConfirm: (reason: string) => Promise<void> | void;
+    onCancel: () => void;
+    /** Must a reason be given before Remove is enabled? Default false. */
+    requireReason?: boolean;
+    'data-testid'?: string;
 }
 
 export declare function MessageRow({ author, content, timestamp, avatarUrl, hideAvatar, hideAuthor, mine, footer, actions, actionsLayout, tone, editedAt, contentLayout, assistant, avatar, className, }: MessageRowProps): JSX.Element;
@@ -17381,6 +17454,13 @@ export declare interface ModelViewerProps {
     className?: string;
     'data-testid'?: string;
 }
+
+/**
+ * Reads `metadata.moderation = { removedBy, removedAt }` off a message.
+ * Null when the message was not removed by a moderator (an author's own
+ * delete carries no moderation record).
+ */
+export declare function moderationFromMetadata(metadata: Record<string, unknown> | undefined): MessageModeration | null;
 
 /** A monitor: "present this document" / someone is presenting. */
 export declare function MonitorIcon({ size, ...rest }: IconProps): JSX.Element;
@@ -18190,7 +18270,7 @@ export declare interface OutcomeSectionProps {
  *   <PageSection title="Channels">…</PageSection>
  * </PageFrame>
  */
-export declare function PageFrame({ title, description, breadcrumbs, actions, badge, back, density, titleAs, titleOverflow, trailControls, trailLink, collapsed, onToggleCollapsed, children, body, dockedBody, footer, gutter, bodyGutter, bodyClassName, column, columnWidth, className, ...rest }: PageFrameProps): JSX.Element;
+export declare function PageFrame({ title, description, breadcrumbs, actions, badge, back, density, titleAs, titleOverflow, onTitleChange, titleEditable, trailControls, trailLink, collapsed, onToggleCollapsed, children, body, dockedBody, footer, gutter, bodyGutter, bodyClassName, column, columnWidth, className, ...rest }: PageFrameProps): JSX.Element;
 
 /** `PageFrame column` (since 2.537.0). */
 export declare type PageFrameColumn = 'full' | 'centered';
@@ -18254,7 +18334,7 @@ export declare interface PageFromSpecProps {
 /** `page`: the template draws the `--ui-page-gutter` inset. `none`: the host already did. */
 export declare type PageGutter = 'page' | 'none';
 
-export declare function PageHeader({ title, as: Heading, titleOverflow, description, actions, back, badge, size, breadcrumbs, density: densityProp, collapsed, onToggleCollapsed, people, info, meta, tabs, tabsOverflowBelow, activeTab, onTabChange, className, 'data-testid': testId, }: PageHeaderProps): default_2.JSX.Element;
+export declare function PageHeader({ title, as: Heading, titleOverflow, description, actions, back, badge, size, breadcrumbs, density: densityProp, collapsed, onToggleCollapsed, people, info, meta, tabs, tabsOverflowBelow, activeTab, onTabChange, onTitleChange, titleEditable, titleEditLabel, className, 'data-testid': testId, }: PageHeaderProps): default_2.JSX.Element;
 
 export declare interface PageHeaderBack {
     label: string;
@@ -18343,6 +18423,18 @@ export declare interface PageHeaderProps {
     tabsOverflowBelow?: number;
     activeTab?: string;
     onTabChange?: (id: string) => void;
+    /**
+     * Edit the title in place (since 2.554.0): given, the title is an
+     * `InlineEditableText` set in the heading's own size and weight. Click it
+     * (or focus it and press Enter) to edit; Enter saves, Escape cancels, blur
+     * saves. Called with the trimmed new title, only when it changed; an empty
+     * title is refused. The heading element and level are unchanged.
+     */
+    onTitleChange?: (title: string) => void;
+    /** With `onTitleChange`: false shows the plain title (no edit rights). Default true. */
+    titleEditable?: boolean;
+    /** The edit control's accessible name. Default "Title". */
+    titleEditLabel?: string;
     className?: string;
     'data-testid'?: string;
 }
@@ -18484,6 +18576,14 @@ export declare interface PageTemplateHeaderProps {
      * action ("New presentati…" at 390px). A title that fits is unchanged.
      */
     titleOverflow?: 'truncate' | 'wrap';
+    /**
+     * Edit the title in place (since 2.554.0; `PageHeader onTitleChange`):
+     * click the title, Enter saves, Escape cancels. Called with the trimmed
+     * new title when it changed.
+     */
+    onTitleChange?: (title: string) => void;
+    /** With `onTitleChange`: false shows the plain title. Default true. */
+    titleEditable?: boolean;
 }
 
 /**
@@ -29992,6 +30092,16 @@ declare interface UseActivityBusReturn {
  export declare function useRegisterCommand(command: Command): void;
 
  /**
+  * Register a list of commands in one call, for the lifetime of the calling
+  * component (since 2.554.0): `useRegisterCommand` for many, so a page with
+  * several actions needs no component per action. Each is registered on mount
+  * and unregistered on unmount; a command dropped from the list is
+  * unregistered. Re-registers whenever the `commands` reference changes, so
+  * memoize the list.
+  */
+ export declare function useRegisterCommands(commands: readonly Command[]): void;
+
+ /**
   * `resolveBackdropTone`, kept current. Re-resolves when any `data-theme` /
   * `data-backdrop-tone` in the document changes and when the OS scheme flips.
   * Listens only while `enabled` — an idle composer (Chat mode) subscribes to
@@ -30480,6 +30590,9 @@ declare interface UseActivityBusReturn {
       disconnect: () => void;
       reconnect: () => void;
   }
+
+  /** The host's label overrides in scope (undefined outside a `WorkGraph` that sets them). */
+  export declare function useWorkKindLabels(): WorkKindLabels | undefined;
 
   export declare function useYjsDoc(options: UseYjsDocOptions): UseYjsDocReturn;
 
@@ -31948,6 +32061,12 @@ declare interface UseActivityBusReturn {
        * the control working by passing nothing at all.
        */
       onMaxEffortsChange?: (maxEfforts: number) => void;
+      /**
+       * The host's own noun for a kind of work, wherever the graph names one
+       * (cards, the legend, the earlier list): `{ project: 'Assessment' }`.
+       * Unset kinds keep the library's word. Since 2.554.0.
+       */
+      kindLabels?: Partial<Record<WorkGraphNodeKind, string>>;
       onSelectionChange: (selection: WorkGraphSelection) => void;
       onViewportChange: (viewport: WorkGraphViewport) => void;
       onRetry?: () => void;
@@ -32057,6 +32176,12 @@ declare interface UseActivityBusReturn {
       className?: string;
   }
 
+  /** A host's own nouns for kinds of work (`{ project: 'Assessment' }`). Since 2.554.0. */
+  export declare type WorkKindLabels = Partial<Record<WorkGraphNodeKind, string>>;
+
+  /** Carries `WorkGraph kindLabels` to every card, legend and list inside it. */
+  export declare const WorkKindLabelsContext: Context<Partial<Record<WorkGraphNodeKind, string>> | undefined>;
+
   /**
    * What the cards' colours and glyphs mean, and how much is on the canvas:
    * every kind of work present (its card chip, its name, how many) and the
@@ -32066,11 +32191,13 @@ declare interface UseActivityBusReturn {
    * such as the activity header) — the chips keep their counts, and each item
    * keeps its full name as its accessible label and tooltip.
    */
-  export declare function WorkKindLegend({ nodes, edges, className, 'data-testid': testId }: WorkKindLegendProps): JSX.Element;
+  export declare function WorkKindLegend({ nodes, edges, kindLabels, className, 'data-testid': testId }: WorkKindLegendProps): JSX.Element;
 
   export declare interface WorkKindLegendProps {
       nodes: readonly Pick<WorkGraphNodeData, 'kind'>[];
       edges: readonly unknown[] | readonly WorkGraphEdgeData[];
+      /** The host's nouns for kinds; wins over a surrounding `WorkGraph kindLabels`. Since 2.554.0. */
+      kindLabels?: WorkKindLabels;
       className?: string;
       'data-testid'?: string;
   }

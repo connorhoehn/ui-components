@@ -1391,6 +1391,38 @@ declare interface ChatPanelProps {
     canEditMessage?: (message: ChatMessage) => boolean;
     /** Who may delete. Default own messages; a moderator-grant host widens it. */
     canDeleteMessage?: (message: ChatMessage) => boolean;
+    /**
+     * May the viewer remove this message as a moderator? Asked of every
+     * undeleted message with an id (anyone's, cards included). True, and with
+     * `onRemoveMessage` set, the message's menu offers "Remove message". The
+     * server decides; this only decides whether the control is shown.
+     */
+    canRemoveMessage?: (message: ChatMessage) => boolean;
+    /**
+     * A moderator removes someone else's message. The confirmation opens in the
+     * message's row: a reason field, then Remove (no modal). `reason` is the
+     * trimmed text, '' when none was given; the host keeps it off the message.
+     * Resolves once the server has it; a rejection shows under the field.
+     */
+    onRemoveMessage?: (message: ChatMessage, reason: string) => Promise<void> | void;
+    /** The in-row confirmation refuses an empty reason. Default false. */
+    removeReasonRequired?: boolean;
+    /**
+     * The line a moderator-removed message shows (one with
+     * `metadata.moderation = { removedBy, removedAt }`). Wins over
+     * `moderatorNames`; return null to use the default.
+     */
+    moderationLabel?: (message: ChatMessage) => ReactNode | null;
+    /**
+     * Resolved names for `metadata.moderation.removedBy` ids. The default line
+     * is "Removed by <name>, <when>" ("a moderator" for an unknown id).
+     */
+    moderatorNames?: Readonly<Record<string, string>>;
+    /**
+     * The reason for a removal, shown under the removed line only when this
+     * returns a node: the host decides who sees a reason.
+     */
+    moderationReason?: (message: ChatMessage) => ReactNode | null;
     /** Message ids currently pinned in this channel. */
     pinnedMessageIds?: ReadonlySet<string>;
     /**
@@ -4975,6 +5007,12 @@ declare interface WorkGraphProps {
      * the control working by passing nothing at all.
      */
     onMaxEffortsChange?: (maxEfforts: number) => void;
+    /**
+     * The host's own noun for a kind of work, wherever the graph names one
+     * (cards, the legend, the earlier list): `{ project: 'Assessment' }`.
+     * Unset kinds keep the library's word. Since 2.554.0.
+     */
+    kindLabels?: Partial<Record<WorkGraphNodeKind, string>>;
     onSelectionChange: (selection: WorkGraphSelection) => void;
     onViewportChange: (viewport: WorkGraphViewport) => void;
     onRetry?: () => void;
@@ -5086,7 +5124,7 @@ export declare interface WrappedCanvasDocumentProps extends Omit<CanvasDocumentV
     beforeConvert?: () => void | Promise<void>;
 }
 
-export declare function WrappedChatPanel({ chat, localMessages, presence, upload, reactions, pins, currentActor, currentUserId, displayName, avatarUrl, sendMetadata, publishTyping, attachmentSrc, onOpenAttachment, acceptFiles, maxFileSize, onFileError, disabled, typingUsers: typingUsersOverride, tone, fill, flushComposer, contentAlign, showHeader, loadMoreHistory, joinHistoryLimit, historyPageSize, onLoadMore, hasMore, loadingMore, composer, renderMessageReferences, renderSystemMessage, renderMessageBody, isAssistantMessage, assistantMark, transformMessages, dock, emojis, onReply, reply, onCancelReply, readReceipts, readReceiptsEnabled, unreadFrom, threaded, postRhythm, onJumpToMessage, highlightedMessageId, documentEditors, callParticipants, onJoinCall, onOpenDocument, wrapWithNetworkShim, editable, canEdit, canDelete, onForwardMessage, }: WrappedChatPanelProps): JSX.Element;
+export declare function WrappedChatPanel({ chat, localMessages, presence, upload, reactions, pins, currentActor, currentUserId, displayName, avatarUrl, sendMetadata, publishTyping, attachmentSrc, onOpenAttachment, acceptFiles, maxFileSize, onFileError, disabled, typingUsers: typingUsersOverride, tone, fill, flushComposer, contentAlign, showHeader, loadMoreHistory, joinHistoryLimit, historyPageSize, onLoadMore, hasMore, loadingMore, composer, renderMessageReferences, renderSystemMessage, renderMessageBody, isAssistantMessage, assistantMark, transformMessages, dock, emojis, onReply, reply, onCancelReply, readReceipts, readReceiptsEnabled, unreadFrom, threaded, postRhythm, onJumpToMessage, highlightedMessageId, documentEditors, callParticipants, onJoinCall, onOpenDocument, wrapWithNetworkShim, editable, canEdit, canDelete, onForwardMessage, canRemoveMessage, onRemoveMessage, removeReasonRequired, moderationLabel, moderatorNames, moderationReason, }: WrappedChatPanelProps): JSX.Element;
 
 export declare interface WrappedChatPanelProps {
     /** Return value of useChat(channel) from realtime-modules */
@@ -5272,6 +5310,18 @@ export declare interface WrappedChatPanelProps {
     canDelete?: (message: ChatMessage) => boolean;
     /** Forwarded to ChatPanel: the hover bar's Forward, with the trigger for a picker. */
     onForwardMessage?: ChatPanelProps['onForwardMessage'];
+    /**
+     * Moderation, forwarded to ChatPanel: who sees "Remove message" and what
+     * removing does (the host calls the chat library's moderator remove with
+     * the message id and keeps the reason itself). Not gated by `editable`.
+     */
+    canRemoveMessage?: ChatPanelProps['canRemoveMessage'];
+    onRemoveMessage?: ChatPanelProps['onRemoveMessage'];
+    removeReasonRequired?: ChatPanelProps['removeReasonRequired'];
+    /** Forwarded: the removed line, resolved moderator names, and the host-gated reason. */
+    moderationLabel?: ChatPanelProps['moderationLabel'];
+    moderatorNames?: ChatPanelProps['moderatorNames'];
+    moderationReason?: ChatPanelProps['moderationReason'];
 }
 
 export declare function WrappedConnectionPill({ socket, ...rest }: WrappedConnectionPillProps): JSX.Element;

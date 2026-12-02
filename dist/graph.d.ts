@@ -1,3 +1,4 @@
+import { Context } from 'react';
 import { JSX } from 'react';
 import { MouseEvent as MouseEvent_2 } from 'react';
 import { ReactNode } from 'react';
@@ -1231,6 +1232,9 @@ export declare interface UseForceLayoutReturn {
     isSettled: boolean;
 }
 
+/** The host's label overrides in scope (undefined outside a `WorkGraph` that sets them). */
+export declare function useWorkKindLabels(): WorkKindLabels | undefined;
+
 /** The SVG group's pan and zoom: screen = world × scale + (x, y). */
 export declare interface ViewTransform {
     x: number;
@@ -1928,6 +1932,12 @@ export declare interface WorkGraphProps {
      * the control working by passing nothing at all.
      */
     onMaxEffortsChange?: (maxEfforts: number) => void;
+    /**
+     * The host's own noun for a kind of work, wherever the graph names one
+     * (cards, the legend, the earlier list): `{ project: 'Assessment' }`.
+     * Unset kinds keep the library's word. Since 2.554.0.
+     */
+    kindLabels?: Partial<Record<WorkGraphNodeKind, string>>;
     onSelectionChange: (selection: WorkGraphSelection) => void;
     onViewportChange: (viewport: WorkGraphViewport) => void;
     onRetry?: () => void;
@@ -1975,6 +1985,12 @@ export declare interface WorkInspectorProps {
     onRequestCollaboration?: (selection: Exclude<WorkGraphSelection, null>, capability: WorkGraphCapability) => void;
 }
 
+/** A host's own nouns for kinds of work (`{ project: 'Assessment' }`). Since 2.554.0. */
+export declare type WorkKindLabels = Partial<Record<WorkGraphNodeKind, string>>;
+
+/** Carries `WorkGraph kindLabels` to every card, legend and list inside it. */
+export declare const WorkKindLabelsContext: Context<Partial<Record<WorkGraphNodeKind, string>> | undefined>;
+
 /**
  * What the cards' colours and glyphs mean, and how much is on the canvas:
  * every kind of work present (its card chip, its name, how many) and the
@@ -1984,11 +2000,13 @@ export declare interface WorkInspectorProps {
  * such as the activity header) — the chips keep their counts, and each item
  * keeps its full name as its accessible label and tooltip.
  */
-export declare function WorkKindLegend({ nodes, edges, className, 'data-testid': testId }: WorkKindLegendProps): JSX.Element;
+export declare function WorkKindLegend({ nodes, edges, kindLabels, className, 'data-testid': testId }: WorkKindLegendProps): JSX.Element;
 
 export declare interface WorkKindLegendProps {
     nodes: readonly Pick<WorkGraphNodeData, 'kind'>[];
     edges: readonly unknown[] | readonly WorkGraphEdgeData[];
+    /** The host's nouns for kinds; wins over a surrounding `WorkGraph kindLabels`. Since 2.554.0. */
+    kindLabels?: WorkKindLabels;
     className?: string;
     'data-testid'?: string;
 }

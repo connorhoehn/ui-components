@@ -1090,7 +1090,7 @@ declare interface ChatMessage {
     deletedAt?: string;
 }
 
-export declare function ChatPanel({ messages, localMessages, onSend, disabled, onTyping, typingUsers, emptyState, composer, dock: dockSlot, currentUserId, reactionsFor, onToggleReaction, onReply, reply, onCancelReply, onForwardMessage, onCopyLink, onTogglePin, onEditMessage, onDeleteMessage, canEditMessage, canDeleteMessage, pinnedMessageIds, onJumpToMessage, highlightedMessageId, threaded, postRhythm, alignOwnMessages, documentEditors, documentUnavailable, callParticipants, agentRunStatus, onOpenRun, agentLoopStatus, onOpenLab, onOpenResult, onDecideRun, onReviewRun, onRetryRun, onJoinCall, onOpenRecording, onCopyRecordingLink, onShareRecording, onDownloadRecording, onOpenRecordingTranscript, onManageRecordingExpiry, recordingStatus, onOpenDocument, renderMessageReferences, renderSystemMessage, renderMessageBody, isAssistantMessage, assistantMark, tone, showHeader, fill, flushComposer, contentAlign, onLoadMore, hasMore, loadingMore, onSendFiles, transfers, currentActor, onCancelTransfer, attachmentSrc, onOpenAttachment, acceptFiles, maxFileSize, onFileError, readReceipts: readReceiptsProp, readReceiptsEnabled, unreadFrom, emojis, }: ChatPanelProps): JSX.Element;
+export declare function ChatPanel({ messages, localMessages, onSend, disabled, onTyping, typingUsers, emptyState, composer, dock: dockSlot, currentUserId, reactionsFor, onToggleReaction, onReply, reply, onCancelReply, onForwardMessage, onCopyLink, onTogglePin, onEditMessage, onDeleteMessage, canEditMessage, canDeleteMessage, canRemoveMessage, onRemoveMessage, removeReasonRequired, moderationLabel, moderatorNames, moderationReason, pinnedMessageIds, onJumpToMessage, highlightedMessageId, threaded, postRhythm, alignOwnMessages, documentEditors, documentUnavailable, callParticipants, agentRunStatus, onOpenRun, agentLoopStatus, onOpenLab, onOpenResult, onDecideRun, onReviewRun, onRetryRun, onJoinCall, onOpenRecording, onCopyRecordingLink, onShareRecording, onDownloadRecording, onOpenRecordingTranscript, onManageRecordingExpiry, recordingStatus, onOpenDocument, renderMessageReferences, renderSystemMessage, renderMessageBody, isAssistantMessage, assistantMark, tone, showHeader, fill, flushComposer, contentAlign, onLoadMore, hasMore, loadingMore, onSendFiles, transfers, currentActor, onCancelTransfer, attachmentSrc, onOpenAttachment, acceptFiles, maxFileSize, onFileError, readReceipts: readReceiptsProp, readReceiptsEnabled, unreadFrom, emojis, }: ChatPanelProps): JSX.Element;
 
 export declare interface ChatPanelProps {
     messages: ChatMessage[];
@@ -1229,6 +1229,38 @@ export declare interface ChatPanelProps {
     canEditMessage?: (message: ChatMessage) => boolean;
     /** Who may delete. Default own messages; a moderator-grant host widens it. */
     canDeleteMessage?: (message: ChatMessage) => boolean;
+    /**
+     * May the viewer remove this message as a moderator? Asked of every
+     * undeleted message with an id (anyone's, cards included). True, and with
+     * `onRemoveMessage` set, the message's menu offers "Remove message". The
+     * server decides; this only decides whether the control is shown.
+     */
+    canRemoveMessage?: (message: ChatMessage) => boolean;
+    /**
+     * A moderator removes someone else's message. The confirmation opens in the
+     * message's row: a reason field, then Remove (no modal). `reason` is the
+     * trimmed text, '' when none was given; the host keeps it off the message.
+     * Resolves once the server has it; a rejection shows under the field.
+     */
+    onRemoveMessage?: (message: ChatMessage, reason: string) => Promise<void> | void;
+    /** The in-row confirmation refuses an empty reason. Default false. */
+    removeReasonRequired?: boolean;
+    /**
+     * The line a moderator-removed message shows (one with
+     * `metadata.moderation = { removedBy, removedAt }`). Wins over
+     * `moderatorNames`; return null to use the default.
+     */
+    moderationLabel?: (message: ChatMessage) => ReactNode | null;
+    /**
+     * Resolved names for `metadata.moderation.removedBy` ids. The default line
+     * is "Removed by <name>, <when>" ("a moderator" for an unknown id).
+     */
+    moderatorNames?: Readonly<Record<string, string>>;
+    /**
+     * The reason for a removal, shown under the removed line only when this
+     * returns a node: the host decides who sees a reason.
+     */
+    moderationReason?: (message: ChatMessage) => ReactNode | null;
     /** Message ids currently pinned in this channel. */
     pinnedMessageIds?: ReadonlySet<string>;
     /**
@@ -3247,7 +3279,7 @@ export declare interface MessageAction {
     disabled?: boolean;
 }
 
-export declare function MessageActionBar({ actions: customActions, label, quickReactions, onReact, onOpenReactionPicker, onReply, onForward, onTogglePin, pinned, onCopyLink, onEdit, onDelete, className, 'data-testid': testId, }: MessageActionBarProps): JSX.Element | null;
+export declare function MessageActionBar({ actions: customActions, label, quickReactions, onReact, onOpenReactionPicker, onReply, onForward, onTogglePin, pinned, onCopyLink, onEdit, onDelete, onRemove, className, 'data-testid': testId, }: MessageActionBarProps): JSX.Element | null;
 
 export declare interface MessageActionBarProps {
     /** Domain actions reuse the chat toolbar keyboard and hover hierarchy. */
@@ -3292,6 +3324,11 @@ export declare interface MessageActionBarProps {
     /** Own-message actions. Absent for other people's messages. */
     onEdit?: () => void;
     onDelete?: () => void;
+    /**
+     * A moderator's "Remove message" on someone else's message. Present, the
+     * menu offers it after Delete; the host decides who sees it.
+     */
+    onRemove?: () => void;
     className?: string;
     'data-testid'?: string;
 }
@@ -3331,11 +3368,29 @@ export declare interface MessageGroupProps {
     className?: string;
 }
 
+/** Who removed a message and when, as a chat server stamps it on `metadata.moderation`. */
+export declare interface MessageModeration {
+    removedBy: string;
+    removedAt: string;
+}
+
 export declare interface MessageReaction {
     emoji: string;
     /** Who reacted. Drives the count, the "you" state, and the tooltip. */
     userId: string;
     displayName?: string;
+}
+
+/** The in-row confirmation `ChatPanel` opens for "Remove message". */
+export declare function MessageRemoveConfirm({ onConfirm, onCancel, requireReason, 'data-testid': testId, }: MessageRemoveConfirmProps): JSX.Element;
+
+export declare interface MessageRemoveConfirmProps {
+    /** Resolves once the server has removed it; rejects with a reason to show. */
+    onConfirm: (reason: string) => Promise<void> | void;
+    onCancel: () => void;
+    /** Must a reason be given before Remove is enabled? Default false. */
+    requireReason?: boolean;
+    'data-testid'?: string;
 }
 
 export declare function MessageRow({ author, content, timestamp, avatarUrl, hideAvatar, hideAuthor, mine, footer, actions, actionsLayout, tone, editedAt, contentLayout, assistant, avatar, className, }: MessageRowProps): JSX.Element;
@@ -3418,6 +3473,13 @@ export declare interface MessageRowProps {
     avatar?: ReactNode;
     className?: string;
 }
+
+/**
+ * Reads `metadata.moderation = { removedBy, removedAt }` off a message.
+ * Null when the message was not removed by a moderator (an author's own
+ * delete carries no moderation record).
+ */
+export declare function moderationFromMetadata(metadata: Record<string, unknown> | undefined): MessageModeration | null;
 
 export declare function NewChatDialog({ open, candidates, anchor, placement, busy, error, onStart, onClose, 'data-testid': testId, }: NewChatDialogProps): JSX.Element | null;
 
