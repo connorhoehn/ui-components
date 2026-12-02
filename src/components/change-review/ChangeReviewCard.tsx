@@ -47,7 +47,8 @@ export interface ChangeApplyOutcome {
   stale?: { expected: unknown; actual: unknown };
 }
 
-export type ChangeReviewCardStatus = 'pending' | 'applied' | 'rejected';
+/** `withdrawn` (since 2.554.0): its author took it back; it reads "Withdrawn", not "Rejected". */
+export type ChangeReviewCardStatus = 'pending' | 'applied' | 'rejected' | 'withdrawn';
 
 export interface ChangeReviewCardProps {
   /**
@@ -102,6 +103,14 @@ export interface ChangeReviewCardProps {
    */
   onAccept?: () => Promise<ChangeApplyOutcome> | ChangeApplyOutcome;
   onReject?: (reason: string) => void;
+  /**
+   * The reject reason is required (since 2.554.0): its label drops
+   * "(optional …)", the field is marked required, and Reject change stays
+   * off until a reason is typed. Default false.
+   */
+  rejectReasonRequired?: boolean;
+  /** The reason field's label. Default "Why? (optional — helps the next draft)", or "Why?" when required. Since 2.554.0. */
+  rejectReasonLabel?: string;
   /** Ask for a fresh review of the current revision. Offered on stale/failed. */
   onRereview?: () => void;
   /** Extra actions, rendered after the built-in ones. */
@@ -130,6 +139,8 @@ export function ChangeReviewCard({
   badges,
   onAccept,
   onReject,
+  rejectReasonRequired = false,
+  rejectReasonLabel,
   onRereview,
   actions,
   className,
@@ -141,7 +152,8 @@ export function ChangeReviewCard({
   const [reason, setReason] = useState('');
 
   const applied = status === 'applied';
-  const rejected = status === 'rejected';
+  const withdrawn = status === 'withdrawn';
+  const rejected = status === 'rejected' || withdrawn;
   const decided = applied || rejected;
 
   async function handleAccept() {
@@ -206,7 +218,7 @@ export function ChangeReviewCard({
             Applied
           </Chip>
         )}
-        {rejected && <Chip tone="neutral" size="sm">Rejected</Chip>}
+        {rejected && <Chip tone="neutral" size="sm" data-testid={`${testId}-${withdrawn ? 'withdrawn' : 'rejected'}`}>{withdrawn ? 'Withdrawn' : 'Rejected'}</Chip>}
       </div>
 
       {utterance && (
@@ -310,11 +322,13 @@ export function ChangeReviewCard({
       {rejecting && !decided && onReject && (
         <div className="flex flex-col gap-1.5">
           <label className="text-[11px] text-text-tertiary" htmlFor={`${testId}-reason`}>
-            Why? (optional — helps the next draft)
+            {rejectReasonLabel ?? (rejectReasonRequired ? 'Why?' : 'Why? (optional — helps the next draft)')}
           </label>
           <Input
             id={`${testId}-reason`}
             size="sm"
+            required={rejectReasonRequired}
+            aria-required={rejectReasonRequired || undefined}
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             data-testid={`${testId}-reason`}
@@ -323,6 +337,7 @@ export function ChangeReviewCard({
             <Button
               size="sm"
               variant="danger"
+              disabled={rejectReasonRequired && reason.trim().length === 0}
               onClick={() => {
                 onReject(reason);
                 setRejecting(false);

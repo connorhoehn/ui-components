@@ -214,6 +214,16 @@ export const StaleVerdict: Story = {
   ),
 };
 
+/** A withdrawn proposal reads "Withdrawn"; a required reject reason is not labelled optional (since 2.554.0). */
+export const WithdrawnAndRequiredReason: Story = {
+  render: () => (
+    <ChangeReviewList documentTitle="Acme MSA" changeCount={2}>
+      <TitleCard status="withdrawn" />
+      <TitleCard onReject={() => {}} rejectReasonRequired />
+    </ChangeReviewList>
+  ),
+};
+
 export const Unattributed: Story = {
   name: 'Unattributed change',
   render: () => (

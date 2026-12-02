@@ -438,3 +438,24 @@ describe('ChangeReviewList', () => {
       .toHaveAttribute('data-verdict-state', 'ready');
   });
 });
+
+describe('ChangeReviewCard withdrawn and a required reason (2.554.0)', () => {
+  it('a withdrawn proposal says Withdrawn, not Rejected, and offers no actions', () => {
+    card({ status: 'withdrawn', onAccept: vi.fn(), onReject: vi.fn() });
+    expect(screen.getByTestId('change-review-card-withdrawn')).toHaveTextContent('Withdrawn');
+    expect(screen.queryByText('Rejected')).toBeNull();
+    expect(screen.queryByTestId('change-review-card-accept')).toBeNull();
+  });
+  it('a required reason is not labelled optional and holds Reject back until given', () => {
+    const onReject = vi.fn();
+    card({ onReject, rejectReasonRequired: true });
+    fireEvent.click(screen.getByTestId('change-review-card-reject'));
+    const field = screen.getByLabelText('Why?');
+    expect(field).toBeRequired();
+    expect(screen.queryByText(/optional/)).toBeNull();
+    expect(screen.getByTestId('change-review-card-reject-confirm')).toBeDisabled();
+    fireEvent.change(field, { target: { value: 'Wrong clause' } });
+    fireEvent.click(screen.getByTestId('change-review-card-reject-confirm'));
+    expect(onReject).toHaveBeenCalledWith('Wrong clause');
+  });
+});
