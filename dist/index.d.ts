@@ -14716,7 +14716,7 @@ export declare interface InlineAlertProps {
 
 export declare type InlineAlertTone = 'error' | 'success' | 'info' | 'warning';
 
-export declare function InlineEditableText({ value, onCommit, label, placeholder, maxLength, required, disabled, size, tone, fitContent, multiline, rows, className, 'data-testid': testId, }: InlineEditableTextProps): JSX.Element;
+export declare function InlineEditableText({ value, onCommit, label, placeholder, maxLength, required, disabled, size, tone, fitContent, bare, multiline, rows, className, 'data-testid': testId, }: InlineEditableTextProps): JSX.Element;
 
 export declare interface InlineEditableTextProps {
     value: string;
@@ -14740,6 +14740,16 @@ export declare interface InlineEditableTextProps {
      * row's end. The display state already sizes to its text.
      */
     fitContent?: boolean;
+    /**
+     * Measure exactly like the text it stands in for (a page title inside its
+     * heading): no padding, border or control height on the display or the
+     * input, so the editable title takes the read-only title's width, shows in
+     * full when there is room, truncates only when there is not, and does not
+     * make its row taller. A hover tint and an underline mark it editable; the
+     * input sizes to its value (`field-sizing: content`), capped at its
+     * container. Default false keeps the padded look. Since 2.554.1.
+     */
+    bare?: boolean;
     /**
      * Edit in a growing multi-line box (a note, a description). Enter adds a
      * line; Cmd/Ctrl+Enter or blur saves; Escape puts the old value back. The
@@ -22354,13 +22364,15 @@ export declare interface RemoteTileSlotProps {
     avatarSize?: number;
 }
 
-/** True when the scroller sits at (or within the threshold of) the bottom. */
 /**
  * The default line on a moderator-removed message: "Removed by Ana Ruiz,
- * 3 December 2026 at 14:05" (the name from `names`, else "a moderator"; the
- * time left off when the stamp is missing or unreadable).
+ * Dec 3, 2:05 PM" (the name from `names`, else "a moderator"; the time left
+ * off when the stamp is missing or unreadable). Since 2.554.1 the time is
+ * short; `{ when: 'long' }` gives the long weekday form 2.554.0 used.
  */
-export declare function removedByLabel(moderation: MessageModeration, names?: Readonly<Record<string, string>>): string;
+export declare function removedByLabel(moderation: MessageModeration, names?: Readonly<Record<string, string>>, options?: {
+    when?: 'short' | 'long';
+}): string;
 
 /** Drop a slide. The last slide cannot be removed — a deck of none is not a deck. */
 export declare function removeSlide(spec: DeckSpec, id: string): DeckSpec;

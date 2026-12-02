@@ -8,64 +8,66 @@ var l = {
 	title: "text-[14px] font-semibold text-text-primary",
 	muted: "text-[12px] text-text-secondary"
 };
-function u({ value: r, onCommit: i, label: u, placeholder: d, maxLength: f, required: p = !1, disabled: m = !1, size: h = "sm", tone: g = "title", fitContent: _ = !1, multiline: v = !1, rows: y = 3, className: b, "data-testid": x = "inline-editable-text" }) {
-	let [S, C] = s(!1), [w, T] = s(r), E = o(null), D = o(null), O = o(null), k = o(!1);
+function u({ value: r, onCommit: i, label: u, placeholder: d, maxLength: f, required: p = !1, disabled: m = !1, size: h = "sm", tone: g = "title", fitContent: _ = !1, bare: v = !1, multiline: y = !1, rows: b = 3, className: x, "data-testid": S = "inline-editable-text" }) {
+	let [C, w] = s(!1), [T, E] = s(r), D = o(null), O = o(null), k = o(null), A = o(!1);
 	a(() => {
-		S || T(r);
-	}, [r, S]), a(() => {
-		S ? (v ? D.current : E.current)?.select() : k.current && (k.current = !1, O.current?.focus());
-	}, [S]);
-	let A = () => {
-		C(!1);
-		let e = w.trim();
+		C || E(r);
+	}, [r, C]), a(() => {
+		C ? (y ? O.current : D.current)?.select() : A.current && (A.current = !1, k.current?.focus());
+	}, [C]);
+	let j = () => {
+		w(!1);
+		let e = T.trim();
 		if (p && !e) {
-			T(r);
+			E(r);
 			return;
 		}
 		e !== r && i(e);
 	};
-	return S && v ? /* @__PURE__ */ c(n, {
-		ref: D,
-		rows: y,
+	return C && y ? /* @__PURE__ */ c(n, {
+		ref: O,
+		rows: b,
 		autoResize: !0,
-		value: w,
+		value: T,
 		"aria-label": u,
 		placeholder: d,
 		maxLength: f,
 		autoFocus: !0,
-		onChange: (e) => T(e.target.value),
-		onBlur: A,
+		onChange: (e) => E(e.target.value),
+		onBlur: j,
 		onKeyDown: (e) => {
-			e.key === "Enter" && (e.metaKey || e.ctrlKey) && (e.preventDefault(), k.current = !0, A()), e.key === "Escape" && (e.preventDefault(), k.current = !0, T(r), C(!1));
+			e.key === "Enter" && (e.metaKey || e.ctrlKey) && (e.preventDefault(), A.current = !0, j()), e.key === "Escape" && (e.preventDefault(), A.current = !0, E(r), w(!1));
 		},
-		className: e("min-w-0", b),
-		"data-testid": `${x}-input`,
+		className: e("min-w-0", x),
+		"data-testid": `${S}-input`,
 		"data-multiline": ""
-	}) : S ? /* @__PURE__ */ c(t, {
-		ref: E,
+	}) : C ? /* @__PURE__ */ c(t, {
+		ref: D,
 		size: h,
-		value: w,
+		value: T,
 		"aria-label": u,
 		placeholder: d,
 		maxLength: f,
 		autoFocus: !0,
-		onChange: (e) => T(e.target.value),
-		onBlur: A,
+		onChange: (e) => E(e.target.value),
+		onBlur: j,
 		onKeyDown: (e) => {
-			e.key === "Enter" && (e.preventDefault(), k.current = !0, A()), e.key === "Escape" && (e.preventDefault(), k.current = !0, T(r), C(!1));
+			e.key === "Enter" && (e.preventDefault(), A.current = !0, j()), e.key === "Escape" && (e.preventDefault(), A.current = !0, E(r), w(!1));
 		},
-		className: e("min-w-0", _ && "w-auto min-w-[8ch] [field-sizing:content]", b),
-		"data-testid": `${x}-input`
+		className: e("min-w-0", (_ || v) && "w-auto min-w-[8ch] [field-sizing:content]", v && "h-auto max-w-full rounded-sm border-0 bg-surface-hover p-0 font-[inherit] focus:ring-0 shadow-[inset_0_-2px_0_var(--color-info)]", x),
+		"data-testid": `${S}-input`,
+		...v ? { "data-bare": "" } : {}
 	}) : /* @__PURE__ */ c("button", {
 		"data-ui-part": "",
-		ref: O,
+		ref: k,
 		type: "button",
 		disabled: m,
-		onClick: () => C(!0),
+		onClick: () => w(!0),
 		"aria-label": `${u}: ${r || d || "empty"}. Click to edit.`,
 		title: "Click to edit",
-		"data-testid": x,
-		className: e("min-w-0 rounded border border-transparent bg-transparent px-1 py-0.5 text-left font-[inherit]", "hover:border-border hover:bg-surface-hover focus-visible:border-primary focus-visible:outline-none disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent", v ? "whitespace-pre-wrap break-words" : "truncate", l[g], !r && "italic text-text-tertiary", b),
+		"data-testid": S,
+		...v ? { "data-bare": "" } : {},
+		className: e("min-w-0 rounded border border-transparent bg-transparent px-1 py-0.5 text-left font-[inherit]", "hover:border-border hover:bg-surface-hover focus-visible:border-primary focus-visible:outline-none disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent", y ? "whitespace-pre-wrap break-words" : "truncate", l[g], v && "max-w-full rounded-sm border-0 p-0 align-bottom text-[length:inherit] font-[inherit] leading-[inherit] text-inherit focus-visible:underline focus-visible:decoration-primary focus-visible:decoration-2 focus-visible:underline-offset-4", !r && "italic text-text-tertiary", x),
 		children: r || d
 	});
 }

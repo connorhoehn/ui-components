@@ -27,12 +27,12 @@ import { t as A } from "./DotMeter-B7TMlYNN.js";
 import { t as j } from "./StatusDot-BE5sqjcB.js";
 import { n as M, t as N } from "./RovingToolbar-CaWm5s1M.js";
 import { t as oe } from "./InlineAlert-DoLPfet9.js";
-import { n as se } from "./NumberInput-BmyUTkaJ.js";
+import { n as se } from "./NumberInput-7u2frtr-.js";
 import { t as ce } from "./ThinkingDots-CL7iPQV1.js";
 import { t as le } from "./PresenceAvatars-g_VszLJh.js";
 import { t as ue } from "./useMeasuredWidth-Ba1Q33KU.js";
 import { t as P } from "./SectionLabel-BVXGq_WP.js";
-import { G as de, U as fe } from "./renderers-Dxur102V.js";
+import { G as de, U as fe } from "./renderers-Ca3oGLmJ.js";
 import { a as pe } from "./composerSendError-BajHkkpC.js";
 import { i as me, t as he } from "./FloatingComposerDock-DWGsFjIv.js";
 import { Suspense as ge, forwardRef as _e, lazy as ve, useCallback as F, useEffect as I, useId as ye, useImperativeHandle as be, useMemo as L, useRef as R, useState as z } from "react";
@@ -2434,7 +2434,7 @@ function Mr({ items: e, selectedId: t, readOnly: n = !1, onSelect: i, onMove: a,
 }
 //#endregion
 //#region src/components/doc-editor/presentation/Filmstrip.tsx
-var Nr = ve(() => import("./SortableSlideList-CiluQyKw.js"));
+var Nr = ve(() => import("./SortableSlideList-5uROwXUU.js"));
 function Pr(e, t) {
 	if (e) return Array.from(e.querySelectorAll("[data-slide-id]")).find((e) => e.dataset.slideId === t);
 }

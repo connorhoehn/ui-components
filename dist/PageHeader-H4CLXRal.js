@@ -6,7 +6,7 @@ import { I as a, m as o } from "./Icons-DX0dqgD-.js";
 import { t as s } from "./Tooltip-BaCci7O5.js";
 import { i as c, n as l, r as u } from "./Tabs-ChyOmBFc.js";
 import { n as d } from "./Avatar-BWzSZ73h.js";
-import { n as f } from "./NumberInput-BmyUTkaJ.js";
+import { n as f } from "./NumberInput-7u2frtr-.js";
 import { t as p } from "./Breadcrumbs-BALh6O9m.js";
 import { useCallback as m, useEffect as h, useId as g, useLayoutEffect as _, useRef as v, useState as y } from "react";
 import { Fragment as b, jsx as x, jsxs as S } from "react/jsx-runtime";
@@ -300,15 +300,15 @@ function B({ groups: t, density: r, "data-testid": i = "header-people" }) {
 //#endregion
 //#region src/components/shared/PageHeader.tsx
 function V({ title: n, as: i = "h1", titleOverflow: a = "truncate", description: c, actions: u, back: d, badge: m, size: h = "md", breadcrumbs: g, density: _, collapsed: v = !1, onToggleCollapsed: y, people: C, info: w, meta: T, tabs: E, tabsOverflowBelow: D, activeTab: O, onTabChange: k, onTitleChange: A, titleEditable: j = !0, titleEditLabel: M = "Title", className: N, "data-testid": P = "page-header" }) {
-	let F = t(_), V = A && j ? /* @__PURE__ */ x(f, {
+	let F = t(_), V = (t) => /* @__PURE__ */ x(f, {
 		value: n,
 		onCommit: A,
 		label: M,
 		required: !0,
-		fitContent: !0,
-		className: "-mx-1 max-w-full text-[length:inherit] leading-[inherit]",
+		bare: !0,
+		className: e("text-[length:inherit] leading-[inherit]", t && "whitespace-normal break-words text-clip overflow-visible"),
 		"data-testid": `${P}-title-edit`
-	}) : n, H = z(C), U = !!g && g.length > 0, W = E && E.length > 0 ? /* @__PURE__ */ x(l, {
+	}), H = !!A && j, U = H ? V(a === "wrap") : n, W = H ? V(!0) : n, G = z(C), K = !!g && g.length > 0, q = E && E.length > 0 ? /* @__PURE__ */ x(l, {
 		items: E.map((e) => ({
 			id: e.id,
 			label: e.label,
@@ -327,17 +327,17 @@ function V({ title: n, as: i = "h1", titleOverflow: a = "truncate", description:
 		className: e("gap-0", v || F === "compact" ? "mt-0" : "mt-3"),
 		...D ? { overflowBelow: D } : {},
 		"data-testid": `${P}-tabs`
-	}) : null, G = U ? /* @__PURE__ */ x(p, {
+	}) : null, J = K ? /* @__PURE__ */ x(p, {
 		items: g,
 		separator: "›",
 		maxItems: 5,
 		className: "min-w-0",
 		"data-testid": `${P}-crumbs`
-	}) : null, K = y ? /* @__PURE__ */ x(I, {
+	}) : null, Y = y ? /* @__PURE__ */ x(I, {
 		collapsed: v,
 		onToggle: y,
 		"data-testid": `${P}-collapse-toggle`
-	}) : null, q = d ? /* @__PURE__ */ x(s, {
+	}) : null, X = d ? /* @__PURE__ */ x(s, {
 		content: d.label,
 		children: /* @__PURE__ */ x("a", {
 			href: r(d.to) ?? void 0,
@@ -351,14 +351,14 @@ function V({ title: n, as: i = "h1", titleOverflow: a = "truncate", description:
 		})
 	}) : null;
 	return v ? /* @__PURE__ */ S("div", {
-		className: e("flex min-w-0 flex-col gap-1", U && "pt-2", N),
+		className: e("flex min-w-0 flex-col gap-1", K && "pt-2", N),
 		"data-testid": P,
 		"data-page-header": "",
 		"data-density": F,
 		"data-collapsed": "true",
 		children: [/* @__PURE__ */ S("div", {
 			className: "flex min-w-0 items-center gap-2",
-			children: [q, /* @__PURE__ */ x("div", {
+			children: [X, /* @__PURE__ */ x("div", {
 				className: "min-w-0 flex-1",
 				children: /* @__PURE__ */ x(L, {
 					breadcrumbs: g,
@@ -369,21 +369,21 @@ function V({ title: n, as: i = "h1", titleOverflow: a = "truncate", description:
 					...y ? { onExpand: y } : {}
 				})
 			})]
-		}), W]
+		}), q]
 	}) : F === "compact" ? /* @__PURE__ */ S("div", {
-		className: e("flex min-w-0 flex-col gap-1", U && "pt-2", N),
+		className: e("flex min-w-0 flex-col gap-1", K && "pt-2", N),
 		"data-testid": P,
 		"data-page-header": "",
 		"data-density": "compact",
 		"data-collapsed": "false",
 		children: [
-			G,
+			J,
 			/* @__PURE__ */ S("div", {
 				className: "flex min-h-7 min-w-0 flex-wrap items-center gap-x-3 gap-y-1",
 				"data-testid": `${P}-row`,
 				"data-page-header-row": "",
 				children: [
-					q,
+					X,
 					/* @__PURE__ */ S("div", {
 						className: "flex min-w-0 flex-1 basis-48 items-center gap-2",
 						"data-page-header-title-cell": "",
@@ -393,7 +393,7 @@ function V({ title: n, as: i = "h1", titleOverflow: a = "truncate", description:
 								title: n,
 								"data-title-size": h,
 								"data-page-header-title": "",
-								children: V
+								children: U
 							}),
 							m,
 							w ?? (c || T ? /* @__PURE__ */ x(R, {
@@ -405,15 +405,15 @@ function V({ title: n, as: i = "h1", titleOverflow: a = "truncate", description:
 								})] }),
 								"data-testid": `${P}-description`
 							}) : null),
-							H.length > 0 && /* @__PURE__ */ x("div", {
+							G.length > 0 && /* @__PURE__ */ x("div", {
 								className: "flex min-w-0 shrink-[8] overflow-hidden",
 								children: /* @__PURE__ */ x(B, {
-									groups: H,
+									groups: G,
 									density: "compact",
 									"data-testid": `${P}-people`
 								})
 							}),
-							K
+							Y
 						]
 					}),
 					u && /* @__PURE__ */ x("div", {
@@ -423,18 +423,18 @@ function V({ title: n, as: i = "h1", titleOverflow: a = "truncate", description:
 					})
 				]
 			}),
-			W
+			q
 		]
 	}) : /* @__PURE__ */ S("div", {
-		className: e("flex flex-col gap-1.5", U && "pt-3", N),
+		className: e("flex flex-col gap-1.5", K && "pt-3", N),
 		"data-testid": P,
 		"data-page-header": "",
 		"data-density": "comfortable",
 		"data-collapsed": "false",
 		children: [
-			G && /* @__PURE__ */ x("div", {
+			J && /* @__PURE__ */ x("div", {
 				className: "mb-2.5",
-				children: G
+				children: J
 			}),
 			d && /* @__PURE__ */ S("a", {
 				href: r(d.to) ?? void 0,
@@ -462,11 +462,11 @@ function V({ title: n, as: i = "h1", titleOverflow: a = "truncate", description:
 					children: [
 						/* @__PURE__ */ x(i, {
 							className: e("font-semibold text-[var(--color-text-primary)] leading-tight", h === "lg" ? "text-[28px] font-bold tracking-[-0.01em]" : h === "sm" ? "text-sm" : "text-xl"),
-							children: V
+							children: W
 						}),
 						m,
 						w,
-						K
+						Y
 					]
 				}), u && /* @__PURE__ */ x("div", {
 					className: "flex max-w-full min-w-0 flex-shrink-0 flex-wrap items-center gap-2",
@@ -477,10 +477,10 @@ function V({ title: n, as: i = "h1", titleOverflow: a = "truncate", description:
 				className: "text-sm text-[var(--color-text-secondary)]",
 				children: c
 			}),
-			H.length > 0 && /* @__PURE__ */ x("div", {
+			G.length > 0 && /* @__PURE__ */ x("div", {
 				className: "mt-1",
 				children: /* @__PURE__ */ x(B, {
-					groups: H,
+					groups: G,
 					density: "comfortable",
 					"data-testid": `${P}-people`
 				})
@@ -490,7 +490,7 @@ function V({ title: n, as: i = "h1", titleOverflow: a = "truncate", description:
 				"data-testid": `${P}-meta`,
 				children: T
 			}),
-			W
+			q
 		]
 	});
 }

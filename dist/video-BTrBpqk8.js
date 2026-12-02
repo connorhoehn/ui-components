@@ -36,8 +36,8 @@ import { n as Ae } from "./RovingToolbar-CaWm5s1M.js";
 import { t as je } from "./PresenceAvatars-g_VszLJh.js";
 import { t as Me } from "./Checkbox-tmvdkINV.js";
 import { t as Ne } from "./activationKey-CjbL3LUv.js";
-import { A as Pe, C as Fe, E as Ie, H as Le, K as Re, S as ze, U as Be, X as Ve, Z as He, ct as Ue, k as We, lt as Ge, ot as Ke } from "./BreakoutRoomsPanel-Cv3xeYo6.js";
-import "./RecordingConsentNotice-CuVFRlj1.js";
+import { A as Pe, C as Fe, E as Ie, H as Le, K as Re, S as ze, U as Be, X as Ve, Z as He, ct as Ue, k as We, lt as Ge, ot as Ke } from "./BreakoutRoomsPanel-D7650279.js";
+import "./RecordingConsentNotice-Cm6BO5Y8.js";
 import { useCallback as K, useEffect as q, useId as qe, useImperativeHandle as Je, useLayoutEffect as Ye, useMemo as Xe, useRef as J, useState as Y } from "react";
 import { Fragment as X, jsx as Z, jsxs as Q } from "react/jsx-runtime";
 //#region src/components/video/VideoPlayer.tsx

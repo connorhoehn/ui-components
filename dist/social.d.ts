@@ -3955,13 +3955,15 @@ export declare function recordingRefFromMetadata(metadata: Record<string, unknow
 /** `gone`: the recording no longer exists — expired or removed — so the card is the record of a thing that was. */
 export declare type RecordingStage = 'saving' | 'transcribing' | 'summarizing' | 'ready' | 'failed' | 'gone';
 
-/** True when the scroller sits at (or within the threshold of) the bottom. */
 /**
  * The default line on a moderator-removed message: "Removed by Ana Ruiz,
- * 3 December 2026 at 14:05" (the name from `names`, else "a moderator"; the
- * time left off when the stamp is missing or unreadable).
+ * Dec 3, 2:05 PM" (the name from `names`, else "a moderator"; the time left
+ * off when the stamp is missing or unreadable). Since 2.554.1 the time is
+ * short; `{ when: 'long' }` gives the long weekday form 2.554.0 used.
  */
-export declare function removedByLabel(moderation: MessageModeration, names?: Readonly<Record<string, string>>): string;
+export declare function removedByLabel(moderation: MessageModeration, names?: Readonly<Record<string, string>>, options?: {
+    when?: 'short' | 'long';
+}): string;
 
 declare interface RoomItem {
     roomId: string;

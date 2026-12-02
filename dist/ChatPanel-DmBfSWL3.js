@@ -1779,7 +1779,7 @@ function pt({ onConfirm: e, onCancel: n, requireReason: r = !1, "data-testid": i
 		}
 	};
 	return /* @__PURE__ */ W("div", {
-		className: "mt-1.5 flex flex-col gap-1.5 rounded-md border border-danger-border bg-danger-bg p-2",
+		className: "mt-1.5 box-border flex w-full min-w-0 max-w-full flex-col gap-1.5 rounded-md border border-danger-border bg-danger-bg p-2",
 		"data-testid": i,
 		children: [
 			/* @__PURE__ */ U("span", {
@@ -1803,7 +1803,7 @@ function pt({ onConfirm: e, onCancel: n, requireReason: r = !1, "data-testid": i
 				"data-testid": `${i}-reason`
 			}),
 			/* @__PURE__ */ W("div", {
-				className: "flex items-center justify-end gap-1.5",
+				className: "flex flex-wrap items-center justify-end gap-1.5",
 				children: [/* @__PURE__ */ U(t, {
 					variant: "ghost",
 					size: "sm",
@@ -2007,18 +2007,27 @@ function vt({ timestamp: t, now: n, tone: r = "light", className: i }) {
 		]
 	});
 }
-function yt(e, t) {
-	let n = t?.[e.removedBy] ?? "a moderator", r = e.removedAt ? fe(e.removedAt) : "";
-	return r ? `Removed by ${n}, ${r}` : `Removed by ${n}`;
+function yt(e) {
+	let t = new Date(e);
+	return Number.isNaN(t.getTime()) ? "" : t.toLocaleString(void 0, {
+		month: "short",
+		day: "numeric",
+		hour: "numeric",
+		minute: "2-digit"
+	});
 }
-function bt(e, t = 64) {
+function bt(e, t, n = {}) {
+	let r = t?.[e.removedBy] ?? "a moderator", i = e.removedAt ? n.when === "long" ? fe(e.removedAt) : yt(e.removedAt) : "";
+	return i ? `Removed by ${r}, ${i}` : `Removed by ${r}`;
+}
+function xt(e, t = 64) {
 	return e.scrollHeight - e.scrollTop - e.clientHeight <= t;
 }
-function xt(e, t, n = 120) {
+function St(e, t, n = 120) {
 	let r = t.replace(/\s+/g, " ").trim();
 	return r ? `${e}: ${r.length > n ? `${r.slice(0, n)}…` : r}` : `${e} sent a message`;
 }
-function St(e) {
+function Ct(e) {
 	if (!e) return null;
 	if (e.kind === "document" && typeof e.documentId == "string" && e.documentId) return {
 		documentId: e.documentId,
@@ -2034,7 +2043,7 @@ function St(e) {
 		createdBy: typeof t.createdBy == "string" ? t.createdBy : void 0
 	} : null;
 }
-function Ct(e) {
+function wt(e) {
 	if (!e || !Array.isArray(e.documents)) return [];
 	let t = /* @__PURE__ */ new Set(), n = [];
 	for (let r of e.documents) {
@@ -2048,27 +2057,27 @@ function Ct(e) {
 	}
 	return n;
 }
-var wt = {
+var Tt = {
 	attachments: "files",
 	html: "formatting",
 	mentions: "mentions",
 	replyTo: "the quoted reply"
 };
-function Tt(e) {
+function Et(e) {
 	if (!e || e._truncated !== !0) return null;
 	let t = (Array.isArray(e._droppedKeys) ? e._droppedKeys : []).filter((e) => typeof e == "string");
 	return {
 		droppedKeys: t,
-		labels: t.map((e) => wt[e] ?? e)
+		labels: t.map((e) => Tt[e] ?? e)
 	};
 }
-function Et(e) {
+function Dt(e) {
 	return `Forwarded from ${e.channelLabel?.trim() || e.channel || "another conversation"} — ${e.author}`;
 }
-function Dt(e) {
-	return `${Et(e)}:`;
+function Ot(e) {
+	return `${Dt(e)}:`;
 }
-function Ot(e, t) {
+function kt(e, t) {
 	let n, r;
 	try {
 		n = new DOMParser().parseFromString(e, "text/html"), r = n.createTreeWalker(n.body, NodeFilter.SHOW_TEXT).nextNode();
@@ -2086,15 +2095,15 @@ function Ot(e, t) {
 	} else return null;
 	return (n.body.textContent ?? "").trim() ? n.body.innerHTML : null;
 }
-function kt(e, t, n) {
+function At(e, t, n) {
 	if (!t) return {
 		body: e,
 		html: n,
 		stripped: !1
 	};
-	let r = Dt(t);
+	let r = Ot(t);
 	if (n) {
-		let t = Ot(n, r);
+		let t = kt(n, r);
 		if (t === null) return {
 			body: e,
 			html: n,
@@ -2121,7 +2130,7 @@ function kt(e, t, n) {
 		stripped: !1
 	};
 }
-function At(e) {
+function jt(e) {
 	let t = e?.forwardedFrom;
 	return !t || typeof t.messageId != "string" || !t.messageId || typeof t.author != "string" || !t.author ? null : {
 		messageId: t.messageId,
@@ -2132,7 +2141,7 @@ function At(e) {
 		...typeof t.timestamp == "string" ? { timestamp: t.timestamp } : {}
 	};
 }
-function jt(e) {
+function Mt(e) {
 	if (!e || e.kind !== "call") return null;
 	let t = typeof e.callId == "string" ? e.callId : "";
 	if (!t) return null;
@@ -2157,7 +2166,7 @@ function jt(e) {
 		participants: n
 	};
 }
-function Mt(e) {
+function Nt(e) {
 	if (!e || e.kind !== "recording") return null;
 	let t = typeof e.recordingId == "string" ? e.recordingId : "";
 	if (!t) return null;
@@ -2183,7 +2192,7 @@ function Mt(e) {
 		expiresAt: typeof e.expiresAt == "string" ? e.expiresAt : void 0
 	};
 }
-function Nt(e) {
+function Pt(e) {
 	if (!e || e.kind !== "membership") return null;
 	let t = e.event === "removed" ? "removed" : e.event === "added" ? "added" : null;
 	if (!t) return null;
@@ -2203,10 +2212,10 @@ function Nt(e) {
 		...s ? { history: s } : {}
 	};
 }
-function Pt(e) {
+function Ft(e) {
 	if (e) return e.kind === "message" ? e.message.timestamp : e.local.timestamp;
 }
-function Ft(e, t) {
+function It(e, t) {
 	let n = e.map((e) => ({
 		kind: "message",
 		message: e
@@ -2215,7 +2224,7 @@ function Ft(e, t) {
 	let r = [...t].sort((e, t) => (Date.parse(e.timestamp) || 0) - (Date.parse(t.timestamp) || 0));
 	for (let e of r) {
 		let t = Date.parse(e.timestamp), r = n.length;
-		for (; r > 0 && !Number.isNaN(t) && Date.parse(Pt(n[r - 1]) ?? "") > t;) --r;
+		for (; r > 0 && !Number.isNaN(t) && Date.parse(Ft(n[r - 1]) ?? "") > t;) --r;
 		n.splice(r, 0, {
 			kind: "local",
 			local: e
@@ -2223,22 +2232,22 @@ function Ft(e, t) {
 	}
 	return n;
 }
-function It(e) {
+function Lt(e) {
 	return (e.kind === "message" ? e.message.id : e.local.id) || void 0;
 }
-function Lt(e) {
+function Rt(e) {
 	let t = (e.kind === "message" ? e.message.metadata : e.local.metadata)?.replyTo;
 	return typeof t?.messageId == "string" && t.messageId ? t.messageId : void 0;
 }
-function Rt(e) {
+function zt(e) {
 	let t = /* @__PURE__ */ new Set();
 	for (let n of e) {
-		let e = It(n);
+		let e = Lt(n);
 		e && t.add(e);
 	}
 	let n = /* @__PURE__ */ new Map();
 	for (let r of e) {
-		let e = It(r), i = Lt(r);
+		let e = Lt(r), i = Rt(r);
 		e && i && i !== e && t.has(i) && n.set(e, i);
 	}
 	let r = (e) => {
@@ -2251,7 +2260,7 @@ function Rt(e) {
 		return t;
 	}, i = [], a = /* @__PURE__ */ new Map();
 	for (let t of e) {
-		let e = It(t);
+		let e = Lt(t);
 		if (e && r(e) !== e) continue;
 		let n = {
 			root: t,
@@ -2260,29 +2269,29 @@ function Rt(e) {
 		i.push(n), e && a.set(e, n);
 	}
 	for (let t of e) {
-		let e = It(t);
+		let e = Lt(t);
 		if (!e) continue;
 		let n = r(e);
 		n !== e && a.get(n)?.replies.push(t);
 	}
 	return i;
 }
-var zt = 3, Bt = 2, Vt = 3e5;
-function Ht(e) {
+var Bt = 3, Vt = 2, Ht = 3e5;
+function $(e) {
 	let t = e.userId;
 	return t ? `id:${t}` : e.displayName ? `name:${e.displayName}` : void 0;
 }
-function $(e) {
-	return e.metadata?.system === !0 || e.deletedAt || e.metadata?.deleted === !0 ? !1 : !(ot(e.metadata) || Mt(e.metadata) || jt(e.metadata) || St(e.metadata) || Nt(e.metadata));
-}
-function Ut(e, t) {
-	if (!e || e.kind !== "message" || t.kind !== "message") return !1;
-	let n = e.message, r = t.message, i = Ht(r);
-	if (!i || i !== Ht(n) || !$(n) || !$(r) || r.editedAt || le(r.timestamp, n.timestamp)) return !1;
-	let a = Date.parse(n.timestamp), o = Date.parse(r.timestamp);
-	return !Number.isFinite(a) || !Number.isFinite(o) ? !1 : o >= a && o - a <= Vt;
+function Ut(e) {
+	return e.metadata?.system === !0 || e.deletedAt || e.metadata?.deleted === !0 ? !1 : !(ot(e.metadata) || Nt(e.metadata) || Mt(e.metadata) || Ct(e.metadata) || Pt(e.metadata));
 }
 function Wt(e, t) {
+	if (!e || e.kind !== "message" || t.kind !== "message") return !1;
+	let n = e.message, r = t.message, i = $(r);
+	if (!i || i !== $(n) || !Ut(n) || !Ut(r) || r.editedAt || le(r.timestamp, n.timestamp)) return !1;
+	let a = Date.parse(n.timestamp), o = Date.parse(r.timestamp);
+	return !Number.isFinite(a) || !Number.isFinite(o) ? !1 : o >= a && o - a <= Ht;
+}
+function Gt(e, t) {
 	if (!t) return -1;
 	let n = Date.parse(t);
 	if (!Number.isFinite(n)) return -1;
@@ -2292,7 +2301,7 @@ function Wt(e, t) {
 	}
 	return -1;
 }
-function Gt({ tone: t = "light" }) {
+function Kt({ tone: t = "light" }) {
 	let n = t === "dark";
 	return /* @__PURE__ */ W("div", {
 		role: "separator",
@@ -2309,7 +2318,7 @@ function Gt({ tone: t = "light" }) {
 		})]
 	});
 }
-function Kt(e, t, n) {
+function qt(e, t, n) {
 	let r = Date.parse(n);
 	return Number.isFinite(r) ? e.filter((e) => {
 		if (e.userId === t) return !1;
@@ -2317,28 +2326,28 @@ function Kt(e, t, n) {
 		return Number.isFinite(n) && n >= r;
 	}) : [];
 }
-function qt(e) {
+function Jt(e) {
 	return e.displayName || e.userId;
 }
-function Jt(e, t, n) {
+function Yt(e, t, n) {
 	let r = /* @__PURE__ */ new Set();
 	for (let t of e) {
 		if (t.userId === n || t.metadata?.system === !0) continue;
-		let e = Ht(t);
+		let e = $(t);
 		e && r.add(e);
 	}
 	for (let e of t) e.userId !== n && r.add(`id:${e.userId}`);
 	return r.size;
 }
-function Yt(e, t, n) {
+function Xt(e, t, n) {
 	let r = t?.(e.runId);
 	return {
 		...r ? { loop: r } : {},
 		...n && (r || e.lab) ? { onOpenLab: n } : {}
 	};
 }
-function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, onTyping: o, typingUsers: s = [], emptyState: c, composer: l, dock: u, currentUserId: p, reactionsFor: m, onToggleReaction: h, onReply: v, reply: y, onCancelReply: b, onForwardMessage: T, onCopyLink: E, onTogglePin: D, onEditMessage: O, onDeleteMessage: k, canEditMessage: ee, canDeleteMessage: P, canRemoveMessage: I, onRemoveMessage: z, removeReasonRequired: te = !1, moderationLabel: re, moderatorNames: ie, moderationReason: ae, pinnedMessageIds: K, onJumpToMessage: oe, highlightedMessageId: se, threaded: ce = !1, postRhythm: ue = "channel", alignOwnMessages: de = !0, documentEditors: pe, documentUnavailable: me, callParticipants: ge, agentRunStatus: _e, onOpenRun: ve, agentLoopStatus: ye, onOpenLab: xe, onOpenResult: Ce, onDecideRun: Te, onReviewRun: Ee, onRetryRun: De, onJoinCall: Oe, onOpenRecording: ke, onCopyRecordingLink: Ae, onShareRecording: je, onDownloadRecording: Ne, onOpenRecordingTranscript: Pe, onManageRecordingExpiry: Fe, recordingStatus: Ie, onOpenDocument: Le, renderMessageReferences: ze, renderSystemMessage: Be, renderMessageBody: Ve, isAssistantMessage: Ue, assistantMark: We, tone: q = "light", showHeader: Ge, fill: J, flushComposer: Ke = !1, contentAlign: qe = "end", onLoadMore: Je, hasMore: Ye, loadingMore: Xe = !1, onSendFiles: Y, transfers: X = [], currentActor: Ze, onCancelTransfer: Z, attachmentSrc: Qe, onOpenAttachment: $e, acceptFiles: et, maxFileSize: tt, onFileError: nt, readReceipts: rt, readReceiptsEnabled: it = !0, unreadFrom: st, emojis: ct = N }) {
-	let [lt, mt] = V(null), [Q, wt] = V(null), Dt = B(null), [Ot, Lt] = V(null), [Vt, Ht] = V(null), $ = q === "dark", Xt = C(), Qt = Ge ?? !(Xt?.hasHeader ?? !1), $t = J ?? Xt?.fillsHeight ?? !1, [en, tn] = V(""), nn = B(null), rn = B(null), an = !!Je && Ye !== !1, on = B(null), sn = B(null), [cn, ln] = V(!1), un = !!Y && !a, dn = Ft(n, r), fn = ce ? Rt(dn) : null, [pn, mn] = V(() => /* @__PURE__ */ new Set());
+function Zt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, onTyping: o, typingUsers: s = [], emptyState: c, composer: l, dock: u, currentUserId: p, reactionsFor: m, onToggleReaction: h, onReply: v, reply: y, onCancelReply: b, onForwardMessage: T, onCopyLink: E, onTogglePin: D, onEditMessage: O, onDeleteMessage: k, canEditMessage: ee, canDeleteMessage: P, canRemoveMessage: I, onRemoveMessage: z, removeReasonRequired: te = !1, moderationLabel: re, moderatorNames: ie, moderationReason: ae, pinnedMessageIds: K, onJumpToMessage: oe, highlightedMessageId: se, threaded: ce = !1, postRhythm: ue = "channel", alignOwnMessages: de = !0, documentEditors: pe, documentUnavailable: me, callParticipants: ge, agentRunStatus: _e, onOpenRun: ve, agentLoopStatus: ye, onOpenLab: xe, onOpenResult: Ce, onDecideRun: Te, onReviewRun: Ee, onRetryRun: De, onJoinCall: Oe, onOpenRecording: ke, onCopyRecordingLink: Ae, onShareRecording: je, onDownloadRecording: Ne, onOpenRecordingTranscript: Pe, onManageRecordingExpiry: Fe, recordingStatus: Ie, onOpenDocument: Le, renderMessageReferences: ze, renderSystemMessage: Be, renderMessageBody: Ve, isAssistantMessage: Ue, assistantMark: We, tone: q = "light", showHeader: Ge, fill: J, flushComposer: Ke = !1, contentAlign: qe = "end", onLoadMore: Je, hasMore: Ye, loadingMore: Xe = !1, onSendFiles: Y, transfers: X = [], currentActor: Ze, onCancelTransfer: Z, attachmentSrc: Qe, onOpenAttachment: $e, acceptFiles: et, maxFileSize: tt, onFileError: nt, readReceipts: rt, readReceiptsEnabled: it = !0, unreadFrom: st, emojis: ct = N }) {
+	let [lt, mt] = V(null), [Q, yt] = V(null), Tt = B(null), [Ot, kt] = V(null), [Rt, Ht] = V(null), $ = q === "dark", Ut = C(), Zt = Ge ?? !(Ut?.hasHeader ?? !1), $t = J ?? Ut?.fillsHeight ?? !1, [en, tn] = V(""), nn = B(null), rn = B(null), an = !!Je && Ye !== !1, on = B(null), sn = B(null), [cn, ln] = V(!1), un = !!Y && !a, dn = It(n, r), fn = ce ? zt(dn) : null, [pn, mn] = V(() => /* @__PURE__ */ new Set());
 	function hn(e) {
 		mn((t) => {
 			let n = new Set(t);
@@ -2354,7 +2363,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 			Number.isFinite(t) && Number.isFinite(n) && t < n && (gn.current = st);
 		}
 	}
-	let _n = gn.current, vn = _n === void 0 ? -1 : Wt(fn ? fn.map((e) => Pt(e.root)) : dn.map((e) => Pt(e)), _n), yn = rt !== void 0, bn = rt ?? [], xn = it && p ? p : void 0, Sn = (() => {
+	let _n = gn.current, vn = _n === void 0 ? -1 : Gt(fn ? fn.map((e) => Ft(e.root)) : dn.map((e) => Ft(e)), _n), yn = rt !== void 0, bn = rt ?? [], xn = it && p ? p : void 0, Sn = (() => {
 		if (xn) for (let e = dn.length - 1; e >= 0; --e) {
 			let t = dn[e];
 			if (t.kind !== "message") continue;
@@ -2364,7 +2373,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 				timestamp: n.timestamp
 			};
 		}
-	})(), Cn = Sn && xn ? Kt(bn, xn, Sn.timestamp) : [], wn = Cn.length === 1 && !!xn && Jt(n, bn, xn) === 1;
+	})(), Cn = Sn && xn ? qt(bn, xn, Sn.timestamp) : [], wn = Cn.length === 1 && !!xn && Yt(n, bn, xn) === 1;
 	function Tn() {
 		if (!Sn) return null;
 		if (Cn.length === 0) return yn ? /* @__PURE__ */ U("div", {
@@ -2375,7 +2384,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 				children: "Sent"
 			})
 		}) : null;
-		let t = Cn.map(qt), n = Cn.slice(0, 3);
+		let t = Cn.map(Jt), n = Cn.slice(0, 3);
 		return /* @__PURE__ */ W("div", {
 			"data-testid": "chat-read-receipts",
 			title: t.join(", "),
@@ -2385,7 +2394,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 					className: "flex items-center gap-0.5",
 					"aria-hidden": "true",
 					children: n.map((e) => /* @__PURE__ */ U(x, {
-						name: qt(e),
+						name: Jt(e),
 						size: 14
 					}, e.userId))
 				}),
@@ -2400,28 +2409,33 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 			]
 		});
 	}
-	let [En, Dn] = V(0), [On, kn] = V(!1), An = B(!0), jn = B(n.length), Mn = n.length + r.length + X.length, Nn = B(null), [Pn, Fn] = V(""), In = B(null), Ln = B(!1), Rn = B(0);
+	let [En, Dn] = V(0), [On, kn] = V(!1), An = B(!0), jn = B(n.length), Mn = n.length + r.length + X.length, Nn = B(null), [Pn, Fn] = V(""), In = B(null), Ln = B(!1), Rn = B(0), zn = B(null);
 	R(() => {
-		let e = n[n.length - 1];
-		if (!e) return;
-		let t = e.id ?? `${e.timestamp}:${e.clientId}:${e.content}`;
+		let e = zn.current;
+		if (e !== null) {
+			let t = n.find((t) => (t.id ?? `${t.timestamp}:${t.clientId}:${t.content}`) === e);
+			(!t || t.deletedAt || t.metadata?.deleted === !0 || ft(t.metadata) !== null) && (zn.current = null, Fn("A message was removed"));
+		}
+		let t = n[n.length - 1];
+		if (!t) return;
+		let r = t.id ?? `${t.timestamp}:${t.clientId}:${t.content}`;
 		if (!Ln.current) {
-			Ln.current = !0, In.current = t;
+			Ln.current = !0, In.current = r;
 			return;
 		}
-		if (t === In.current || (In.current = t, p && e.userId === p)) return;
+		if (r === In.current || (In.current = r, p && t.userId === p)) return;
 		Rn.current += 1;
-		let r = Rn.current % 2 == 0 ? "​" : "";
-		Fn(xt(e.displayName ?? e.clientId.slice(0, 8), e.content) + r);
+		let i = Rn.current % 2 == 0 ? "​" : "";
+		t.deletedAt || t.metadata?.deleted === !0 || (zn.current = r, Fn(St(t.displayName ?? t.clientId.slice(0, 8), t.content) + i));
 	}, [n, p]);
-	function zn() {
+	function Bn() {
 		let e = nn.current;
 		e && (e.scrollTop = e.scrollHeight, An.current = !0, Dn(0));
 	}
-	function Bn() {
+	function Vn() {
 		let e = nn.current;
 		if (!e) return;
-		let t = bt(e);
+		let t = xt(e);
 		An.current = t, t && Dn(0), kn(e.scrollTop > 8);
 	}
 	R(() => {
@@ -2434,7 +2448,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 		}
 		An.current ? (e.scrollTop = e.scrollHeight, Dn(0), kn(e.scrollTop > 8)) : n > 0 && Dn((e) => e + n);
 	}, [Mn]);
-	function Vn() {
+	function Hn() {
 		let e = nn.current;
 		e && (Nn.current = {
 			scrollHeight: e.scrollHeight,
@@ -2444,29 +2458,29 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 	R(() => () => {
 		rn.current && clearTimeout(rn.current);
 	}, []);
-	function Hn() {
+	function Un() {
 		let e = en.trim();
 		!e || a || (rn.current && clearTimeout(rn.current), rn.current = null, o?.(!1), An.current = !0, i(e), tn(""));
 	}
-	function Un(e) {
+	function Wn(e) {
 		!un || e.length === 0 || (An.current = !0, Y?.(e));
 	}
-	function Wn(e) {
+	function Gn(e) {
 		if (!un) return;
 		let t = Array.from(e.clipboardData?.items ?? []).filter((e) => e.kind === "file").map((e) => e.getAsFile()).filter((e) => e !== null);
-		t.length !== 0 && (e.preventDefault(), Un(t));
+		t.length !== 0 && (e.preventDefault(), Wn(t));
 	}
-	function Gn(e) {
+	function Kn(e) {
 		tn((t) => t + e), ln(!1);
 	}
-	function Kn() {
+	function qn() {
 		a || (o?.(!0), rn.current && clearTimeout(rn.current), rn.current = setTimeout(() => o?.(!1), 2e3));
 	}
-	function qn(e) {
-		Kn(), e.key === "Enter" && !a && en.trim() && Hn();
+	function Jn(e) {
+		qn(), e.key === "Enter" && !a && en.trim() && Un();
 	}
-	function Jn(n, r, i, a, o) {
-		let s = n.kind === "message" ? n.message.timestamp : n.local.timestamp, c = !o && r === vn ? /* @__PURE__ */ U(Gt, { tone: q }) : null, l = !!Be && a?.kind === "message" && !a.message.deletedAt && a.message.metadata?.deleted !== !0 && Be(a.message) != null, u = !c && !l && Ut(a, n), f = !o && le(s, i) ? /* @__PURE__ */ U(vt, {
+	function Yn(n, r, i, a, o) {
+		let s = n.kind === "message" ? n.message.timestamp : n.local.timestamp, c = !o && r === vn ? /* @__PURE__ */ U(Kt, { tone: q }) : null, l = !!Be && a?.kind === "message" && !a.message.deletedAt && a.message.metadata?.deleted !== !0 && Be(a.message) != null, u = !c && !l && Wt(a, n), f = !o && le(s, i) ? /* @__PURE__ */ U(vt, {
 			timestamp: s,
 			tone: q,
 			className: r === 0 ? "pt-0" : void 0
@@ -2506,7 +2520,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 								} : void 0,
 								onReview: Ee,
 								onRetry: De,
-								...Yt(i, ye, xe)
+								...Xt(i, ye, xe)
 							}) : r.body == null ? /* @__PURE__ */ U(be, { text: r.content }) : /* @__PURE__ */ U("div", {
 								"data-testid": "chat-local-message-body",
 								className: "min-w-0",
@@ -2533,10 +2547,10 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 				})
 			] }, `local:${r.id}`);
 		}
-		let { message: g } = n, _ = g.displayName ?? g.clientId.slice(0, 8), y = g.attachments ?? [], b = g.metadata?.html, x = typeof b == "string" ? b : void 0, S = At(g.metadata), C = kt(g.content, S, x), A = /* @__PURE__ */ U(be, {
+		let { message: g } = n, _ = g.displayName ?? g.clientId.slice(0, 8), y = g.attachments ?? [], b = g.metadata?.html, x = typeof b == "string" ? b : void 0, S = jt(g.metadata), C = At(g.content, S, x), A = /* @__PURE__ */ U(be, {
 			html: C.html,
 			text: C.body
-		}), j = St(g.metadata), M = ot(g.metadata), N = jt(g.metadata), R = Mt(g.metadata), B = Nt(g.metadata), V = Tt(g.metadata), ne = Ct(g.metadata), ce = M ? /* @__PURE__ */ U(at, {
+		}), j = Ct(g.metadata), M = ot(g.metadata), N = Mt(g.metadata), R = Nt(g.metadata), B = Pt(g.metadata), V = Et(g.metadata), ne = wt(g.metadata), ce = M ? /* @__PURE__ */ U(at, {
 			runId: M.runId,
 			instruction: M.instruction || g.content.replace(/^\/doc\s*/i, ""),
 			command: M.command,
@@ -2555,7 +2569,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 			} : void 0,
 			onReview: Ee,
 			onRetry: De,
-			...Yt(M, ye, xe)
+			...Xt(M, ye, xe)
 		}) : R ? (() => {
 			let e = Ie?.(R.recordingId), t = {
 				...R,
@@ -2610,7 +2624,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 			attachment: e,
 			src: Qe?.(e),
 			onOpen: $e
-		}, e.id))] }), ue = g.deletedAt || g.metadata?.deleted === !0 ? null : Ve?.(g) ?? null, Ge = ue ?? ce, J = g.id ?? "", Ke = J && m ? m(J) : [], qe = g.metadata?.replyTo, Je = !!o && !!qe && qe.messageId === o.rootId, Ye = !!qe && !Je, Xe = !!J && !!K?.has(J), Y = !!p && g.userId === p, X = g.metadata?.system === !0, Ze = ft(g.metadata), Z = !!g.deletedAt || g.metadata?.deleted === !0 || Ze !== null, et = !!(M || R || N || j || B), tt = ue != null || !!(M || R || N || j || y.length > 0), nt = !Z && !X && !et && !!J, rt = nt && (ee ? ee(g) : Y), it = nt && (P ? P(g) : Y), st = rt || it, ct = !Z && !!J && !!z && !!I?.(g), gt = ct && Vt === J, _t = !!J && !Z && !X && !et && y.length === 0 && !!g.content.trim(), Q = Z ? null : Be?.(g) ?? null, bt = !Z && Ue?.(g) === !0, xt = We ?? /* @__PURE__ */ U(w, {}), Ot = rt && !!O && lt === J, Pt = /* @__PURE__ */ W(H, { children: [
+		}, e.id))] }), ue = g.deletedAt || g.metadata?.deleted === !0 ? null : Ve?.(g) ?? null, Ge = ue ?? ce, J = g.id ?? "", Ke = J && m ? m(J) : [], qe = g.metadata?.replyTo, Je = !!o && !!qe && qe.messageId === o.rootId, Ye = !!qe && !Je, Xe = !!J && !!K?.has(J), Y = !!p && g.userId === p, X = g.metadata?.system === !0, Ze = ft(g.metadata), Z = !!g.deletedAt || g.metadata?.deleted === !0 || Ze !== null, et = !!(M || R || N || j || B), tt = ue != null || !!(M || R || N || j || y.length > 0), nt = !Z && !X && !et && !!J, rt = nt && (ee ? ee(g) : Y), it = nt && (P ? P(g) : Y), st = rt || it, ct = !Z && !!J && !!z && !!I?.(g), gt = ct && Rt === J, _t = !!J && !Z && !X && !et && y.length === 0 && !!g.content.trim(), Q = Z ? null : Be?.(g) ?? null, xt = !Z && Ue?.(g) === !0, St = We ?? /* @__PURE__ */ U(w, {}), Ot = rt && !!O && lt === J, Ft = /* @__PURE__ */ W(H, { children: [
 			Ye && qe && /* @__PURE__ */ U(F, {
 				quote: qe,
 				onJump: oe,
@@ -2619,14 +2633,14 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 			S && /* @__PURE__ */ W("span", {
 				className: "mb-0.5 block text-[11px] text-text-tertiary",
 				"data-testid": "forwarded-marker",
-				title: [Et(S), S.timestamp ? fe(S.timestamp) : ""].filter(Boolean).join(" · "),
+				title: [Dt(S), S.timestamp ? fe(S.timestamp) : ""].filter(Boolean).join(" · "),
 				children: [
 					/* @__PURE__ */ U("span", {
 						"aria-hidden": !0,
 						children: "↪"
 					}),
 					" ",
-					C.stripped ? Et(S) : "Forwarded"
+					C.stripped ? Dt(S) : "Forwarded"
 				]
 			}),
 			Xe && /* @__PURE__ */ W("span", {
@@ -2643,7 +2657,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 				children: [/* @__PURE__ */ U("span", {
 					className: "italic text-text-tertiary",
 					"data-testid": "message-removed-label",
-					children: re?.(g) ?? yt(Ze, ie)
+					children: re?.(g) ?? bt(Ze, ie)
 				}), (() => {
 					let e = ae?.(g);
 					return e != null && e !== "" ? /* @__PURE__ */ U("span", {
@@ -2697,7 +2711,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 				onToggle: (e) => h(J, e)
 			})
 		] });
-		return Q != null && bt ? /* @__PURE__ */ W(L, { children: [
+		return Q != null && xt ? /* @__PURE__ */ W(L, { children: [
 			f,
 			c,
 			/* @__PURE__ */ W("div", {
@@ -2708,7 +2722,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 				className: "flex items-start gap-2 px-2 py-1 text-xs",
 				children: [/* @__PURE__ */ U("span", {
 					className: "mt-0.5 flex w-5 shrink-0 justify-center",
-					children: xt
+					children: St
 				}), /* @__PURE__ */ U("div", {
 					"data-testid": "chat-assistant-notice",
 					className: e("min-w-0 max-w-[30rem] break-words rounded-xl border px-2.5 py-1", q === "dark" ? "border-accent/40 bg-accent/20 text-white/80" : "border-accent/25 bg-accent/8 text-text-secondary"),
@@ -2730,7 +2744,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 			/* @__PURE__ */ U("div", {
 				"data-testid": "chat-message",
 				"data-message-id": J || void 0,
-				"data-voice": bt ? "assistant" : void 0,
+				"data-voice": xt ? "assistant" : void 0,
 				"data-continues": u ? "true" : void 0,
 				title: u ? fe(g.timestamp) : void 0,
 				className: e("group relative rounded-md px-2 transition-colors hover:bg-surface-hover", J && J === se && "bg-surface-inset ring-1 ring-inset ring-primary transition-colors"),
@@ -2738,22 +2752,22 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 					actionsLayout: "menu",
 					className: u ? "py-0.5" : void 0,
 					author: _,
-					content: Pt,
+					content: Ft,
 					timestamp: u ? "" : g.timestamp,
 					editedAt: Z ? void 0 : g.editedAt,
 					avatarUrl: g.avatarUrl,
-					assistant: bt,
-					avatar: bt ? xt : void 0,
+					assistant: xt,
+					avatar: xt ? St : void 0,
 					hideAvatar: u,
 					hideAuthor: u,
 					tone: q,
 					mine: Y && de,
-					contentLayout: tt ? "block" : "inline",
-					actions: J && !Z && !Ot && (h || st || ct || _t && T || !X && (v || D || E)) ? /* @__PURE__ */ U(G, {
+					contentLayout: tt || gt ? "block" : "inline",
+					actions: J && !Z && !Ot && !gt && (h || st || ct || _t && T || !X && (v || D || E)) ? /* @__PURE__ */ U(G, {
 						className: "max-w-full flex-wrap",
 						onReact: h ? (e) => h(J, e) : void 0,
 						onOpenReactionPicker: h ? (e) => {
-							Dt.current = e, wt(J);
+							Tt.current = e, yt(J);
 						} : void 0,
 						onReply: v && !X ? () => v(o?.rootMessage ?? g) : void 0,
 						onForward: T && _t ? (e) => T(g, e) : void 0,
@@ -2761,7 +2775,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 						onTogglePin: D && !X ? () => D(g) : void 0,
 						pinned: !!g.id && !!K?.has(g.id),
 						onEdit: rt && O ? () => mt(J) : void 0,
-						onDelete: it && k ? () => Lt(J) : void 0,
+						onDelete: it && k ? () => kt(J) : void 0,
 						onRemove: ct ? () => Ht(J) : void 0
 					}) : void 0
 				})
@@ -2779,22 +2793,22 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 			})
 		] }, g.id ?? r);
 	}
-	function Yn(e) {
+	function Xn(e) {
 		return e.kind === "message" ? e.message.displayName ?? e.message.clientId.slice(0, 8) : e.local.displayName;
 	}
-	function Xn(e) {
+	function Zn(e) {
 		if (!v || e.kind !== "message") return;
 		let t = e.message;
-		if (t.id && !(t.deletedAt || t.metadata?.deleted === !0) && t.metadata?.system !== !0 && !Nt(t.metadata)) return t;
+		if (t.id && !(t.deletedAt || t.metadata?.deleted === !0) && t.metadata?.system !== !0 && !Pt(t.metadata)) return t;
 	}
-	function Zn(t, n, r) {
-		let i = Pt(r?.root), a = ue === "chat", o = r && r.replies.length === 0 && (a || !Xn(r.root)) ? r.root : void 0, s = Jn(t.root, n, i, o), c = Pt(t.root) ?? "", l = !a && n > 0 && n !== vn && !le(c, i) ? /* @__PURE__ */ U("div", {
+	function Qn(t, n, r) {
+		let i = Ft(r?.root), a = ue === "chat", o = r && r.replies.length === 0 && (a || !Zn(r.root)) ? r.root : void 0, s = Yn(t.root, n, i, o), c = Ft(t.root) ?? "", l = !a && n > 0 && n !== vn && !le(c, i) ? /* @__PURE__ */ U("div", {
 			"aria-hidden": "true",
 			"data-testid": "chat-post-boundary",
 			className: e("mt-3 border-t pt-3", $ ? "border-white/10" : "border-border-subtle")
-		}) : null, u = t.replies.length > 0 ? Xn(t.root) : null;
-		if (t.replies.length === 0 && !u) return l ? /* @__PURE__ */ W(L, { children: [l, s] }, `post:${It(t.root) ?? n}`) : s;
-		let d = It(t.root) ?? "", f = t.root.kind === "message" ? t.root.message : void 0, p = !!d && t.replies.length > zt, m = !p || pn.has(d), h = m ? t.replies : t.replies.slice(0, Bt), g = t.replies.length - h.length, _ = [...new Set(t.replies.slice(h.length).map(Yn))].slice(0, 3);
+		}) : null, u = t.replies.length > 0 ? Zn(t.root) : null;
+		if (t.replies.length === 0 && !u) return l ? /* @__PURE__ */ W(L, { children: [l, s] }, `post:${Lt(t.root) ?? n}`) : s;
+		let d = Lt(t.root) ?? "", f = t.root.kind === "message" ? t.root.message : void 0, p = !!d && t.replies.length > Bt, m = !p || pn.has(d), h = m ? t.replies : t.replies.slice(0, Vt), g = t.replies.length - h.length, _ = [...new Set(t.replies.slice(h.length).map(Xn))].slice(0, 3);
 		return /* @__PURE__ */ W(L, { children: [l, /* @__PURE__ */ W("div", {
 			"data-testid": "chat-thread",
 			"data-thread-root": d || void 0,
@@ -2804,7 +2818,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 				t.replies.length > 0 && /* @__PURE__ */ W("div", {
 					"data-testid": "chat-thread-replies",
 					className: e("ml-7 border-l pl-2", $ ? "border-white/20" : "border-border"),
-					children: [h.map((e, t) => Jn(e, t, void 0, h[t - 1], {
+					children: [h.map((e, t) => Yn(e, t, void 0, h[t - 1], {
 						rootId: d,
 						...f ? { rootMessage: f } : {}
 					})), p && /* @__PURE__ */ W("button", {
@@ -2829,7 +2843,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 						"data-ui-part": "",
 						type: "button",
 						"data-testid": "chat-thread-reply",
-						"aria-label": `Reply to ${Yn(t.root)}`,
+						"aria-label": `Reply to ${Xn(t.root)}`,
 						onClick: () => v?.(u),
 						className: e("mt-0.5 rounded px-1 py-0.5 text-xs", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary", $ ? "text-white/50 hover:bg-white/10 hover:text-white/80 focus-visible:text-white/80" : "text-text-tertiary hover:bg-surface-hover hover:text-text-secondary focus-visible:text-text-secondary"),
 						children: "Reply"
@@ -2838,11 +2852,11 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 			]
 		})] }, `post:${d || n}`);
 	}
-	let Qn = /* @__PURE__ */ W("div", {
+	let $n = /* @__PURE__ */ W("div", {
 		"data-testid": "chat-panel",
 		className: e($t ? e("flex h-full min-h-0 flex-col", Ke && l ? "px-0 pb-0" : "px-[var(--ui-content-gutter,1rem)] pb-3") : e("border rounded mt-4", Ke && l ? "px-0 pt-3 pb-0" : "p-3", $ ? "border-white/10 bg-white/5" : "border-border")),
 		children: [
-			Qt && /* @__PURE__ */ W("div", {
+			Zt && /* @__PURE__ */ W("div", {
 				className: e("text-sm font-semibold mb-2 shrink-0", Ke && l && "mx-[var(--ui-content-gutter,1rem)]", $ ? "text-white/90" : "text-text-primary"),
 				children: [
 					"Chat (",
@@ -2861,7 +2875,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 				className: e("relative flex flex-col mb-2", $t ? "min-h-0 flex-1" : "", Ke && l && "mx-[var(--ui-content-gutter,1rem)]"),
 				children: [/* @__PURE__ */ U("div", {
 					ref: nn,
-					onScroll: Bn,
+					onScroll: Vn,
 					"data-testid": "chat-panel-messages",
 					role: "log",
 					"aria-live": "off",
@@ -2878,7 +2892,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 									"data-ui-part": "",
 									type: "button",
 									"data-testid": "chat-panel-load-more",
-									onClick: Vn,
+									onClick: Hn,
 									disabled: Xe,
 									className: e("rounded px-2 py-1 text-xs disabled:opacity-60", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary", $ ? "text-white/70 hover:bg-white/10" : "text-text-secondary hover:bg-surface-hover"),
 									children: Xe ? "Loading…" : "Load earlier messages"
@@ -2887,15 +2901,15 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 							dn.length === 0 ? c ?? /* @__PURE__ */ U("div", {
 								className: e("text-sm", $ ? "text-white/40" : "text-text-secondary"),
 								children: "No messages yet"
-							}) : fn ? fn.map((e, t) => Zn(e, t, fn[t - 1])) : dn.map((e, t) => Jn(e, t, Pt(dn[t - 1]), dn[t - 1])),
+							}) : fn ? fn.map((e, t) => Qn(e, t, fn[t - 1])) : dn.map((e, t) => Yn(e, t, Ft(dn[t - 1]), dn[t - 1])),
 							h && /* @__PURE__ */ U(j, {
 								open: Q !== null,
-								triggerRef: Dt,
+								triggerRef: Tt,
 								emojis: ct,
 								onSelect: (e) => {
-									Q && h(Q, e), wt(null);
+									Q && h(Q, e), yt(null);
 								},
-								onClose: () => wt(null)
+								onClose: () => yt(null)
 							}),
 							k && /* @__PURE__ */ U(g, {
 								open: Ot !== null,
@@ -2903,10 +2917,10 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 								title: "Delete this message?",
 								body: "It will be removed for everyone in this conversation.",
 								confirmLabel: "Delete",
-								onCancel: () => Lt(null),
+								onCancel: () => kt(null),
 								onConfirm: () => {
 									let e = n.find((e) => e.id === Ot);
-									Lt(null), e && k(e);
+									kt(null), e && k(e);
 								}
 							}),
 							X.map((e) => /* @__PURE__ */ U(he, {
@@ -2925,7 +2939,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 					"data-ui-part": "",
 					type: "button",
 					"data-testid": "chat-panel-new-messages",
-					onClick: zn,
+					onClick: Bn,
 					className: e("absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs shadow-md", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary", $ ? "bg-white/20 text-white" : "bg-primary text-on-primary"),
 					children: [
 						En,
@@ -2947,7 +2961,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 			l ? /* @__PURE__ */ U("div", {
 				className: "shrink-0",
 				"data-testid": "chat-panel-composer-slot",
-				onKeyDownCapture: o ? Kn : void 0,
+				onKeyDownCapture: o ? qn : void 0,
 				children: l
 			}) : /* @__PURE__ */ W("div", {
 				className: "flex shrink-0 flex-col gap-1",
@@ -2967,14 +2981,14 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 							disabled: !un,
 							onClick: () => on.current?.click(),
 							className: e("shrink-0 rounded p-1.5 disabled:opacity-40", $ ? "text-white/60 hover:bg-white/10" : "text-[var(--color-text-tertiary)] hover:bg-[var(--color-surface-hover)]", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"),
-							children: /* @__PURE__ */ U(Zt, {})
+							children: /* @__PURE__ */ U(Qt, {})
 						}), /* @__PURE__ */ U(A, {
 							ref: on,
 							multiple: !0,
 							accept: et,
 							onFiles: (e) => {
 								let t = tt ? e.filter((e) => e.size > tt) : [];
-								t.length > 0 && nt?.(`Skipped ${t.length} file(s) over the size limit.`), Un(e.filter((e) => !t.includes(e)));
+								t.length > 0 && nt?.(`Skipped ${t.length} file(s) over the size limit.`), Wn(e.filter((e) => !t.includes(e)));
 							}
 						})] }),
 						/* @__PURE__ */ U("button", {
@@ -2995,7 +3009,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 						}),
 						/* @__PURE__ */ U(j, {
 							open: cn,
-							onSelect: Gn,
+							onSelect: Kn,
 							onClose: () => ln(!1),
 							triggerRef: sn,
 							emojis: ct
@@ -3004,8 +3018,8 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 							size: "sm",
 							value: en,
 							onChange: (e) => tn(e.target.value),
-							onKeyDown: qn,
-							onPaste: Wn,
+							onKeyDown: Jn,
+							onPaste: Gn,
 							disabled: a,
 							placeholder: a ? "Not connected" : "Type a message...",
 							className: e("flex-1 text-sm", $ && "border-white/20 bg-white/10 text-white placeholder:text-white/35 focus:border-white/40 focus:bg-white/10 focus:ring-white/20")
@@ -3013,7 +3027,7 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 						/* @__PURE__ */ U(t, {
 							variant: "primary",
 							size: "sm",
-							onClick: Hn,
+							onClick: Un,
 							disabled: a || !en.trim(),
 							className: "text-sm px-3 shrink-0",
 							children: "Send"
@@ -3024,16 +3038,16 @@ function Xt({ messages: n, localMessages: r = [], onSend: i, disabled: a = !1, o
 		]
 	});
 	return Y ? /* @__PURE__ */ U(M, {
-		onFiles: Un,
+		onFiles: Wn,
 		accept: et,
 		maxSize: tt,
 		onError: nt,
 		disabled: a,
 		className: $t ? "flex h-full min-h-0 flex-col" : void 0,
-		children: Qn
-	}) : Qn;
+		children: $n
+	}) : $n;
 }
-function Zt() {
+function Qt() {
 	return /* @__PURE__ */ U("svg", {
 		width: "18",
 		height: "18",
@@ -3050,4 +3064,4 @@ function Zt() {
 	});
 }
 //#endregion
-export { fe as $, $e as A, Te as B, rt as C, nt as D, st as E, Re as F, xe as G, Ae as H, Ie as I, me as J, be as K, Me as L, He as M, Ve as N, Ge as O, Be as P, de as Q, je as R, ct as S, ot as T, we as U, Oe as V, Se as W, ce as X, pe as Y, ue as Z, pt as _, Dt as a, ne as at, ut as b, Nt as c, Tt as d, le as et, kt as f, mt as g, _t as h, Ct as i, re as it, q as j, Y as k, Mt as l, ht as m, jt as n, se as nt, Et as o, te as ot, vt as p, he as q, St as r, G as rt, At as s, Xt as t, oe as tt, yt as u, ft as v, at as w, lt as x, dt as y, Ee as z };
+export { fe as $, $e as A, Te as B, rt as C, nt as D, st as E, Re as F, xe as G, Ae as H, Ie as I, me as J, be as K, Me as L, He as M, Ve as N, Ge as O, Be as P, de as Q, je as R, ct as S, ot as T, we as U, Oe as V, Se as W, ce as X, pe as Y, ue as Z, pt as _, Ot as a, ne as at, ut as b, Pt as c, Et as d, le as et, At as f, mt as g, _t as h, wt as i, re as it, q as j, Y as k, Nt as l, ht as m, Mt as n, se as nt, Dt as o, te as ot, vt as p, he as q, Ct as r, G as rt, jt as s, Zt as t, oe as tt, bt as u, ft as v, at as w, lt as x, dt as y, Ee as z };

@@ -62,11 +62,11 @@ import { i as Et } from "./ChoiceList-CUqpUbVG.js";
 import "./RovingToolbar-CaWm5s1M.js";
 import { t as Dt } from "./InlineAlert-DoLPfet9.js";
 import "./CardHeader--V2WcTQ0.js";
-import { n as Ot, t as kt } from "./NumberInput-BmyUTkaJ.js";
+import { n as Ot, t as kt } from "./NumberInput-7u2frtr-.js";
 import { t as At } from "./Breadcrumbs-BALh6O9m.js";
-import { a as jt, d as Mt, f as Nt, o as Pt, p as Ft, t as It, u as Lt } from "./PageHeader-DUAG1HpW.js";
+import { a as jt, d as Mt, f as Nt, o as Pt, p as Ft, t as It, u as Lt } from "./PageHeader-H4CLXRal.js";
 import { t as Rt } from "./ThinkingDots-CL7iPQV1.js";
-import { nt as zt, rt as Bt, t as Vt, tt as Ht } from "./ChatPanel-Dm0fJx6a.js";
+import { nt as zt, rt as Bt, t as Vt, tt as Ht } from "./ChatPanel-DmBfSWL3.js";
 import { c as Ut } from "./SidebarRow-DQ13axlX.js";
 import "./LogStream-2dWQBBcx.js";
 import "./RisingParticles-ONO2_uMj.js";
@@ -9418,8 +9418,8 @@ function zc({ title: e, badge: t, description: n, meta: r, actions: a, breadcrum
 							onCommit: c,
 							label: "Title",
 							required: !0,
-							fitContent: !0,
-							className: "-mx-1 max-w-full text-[length:inherit] leading-[inherit]",
+							bare: !0,
+							className: "text-[length:inherit] leading-[inherit]",
 							"data-testid": "detail-page-title-edit"
 						}) : e,
 						as: s,

@@ -5,7 +5,7 @@ import { n as a, t as o } from "./safeHref-dF2rw8EK.js";
 import { t as s } from "./useEventCallback-Cwx9QVSi.js";
 import { t as c } from "./Input-B5h9UXBs.js";
 import { t as l } from "./Select-nxx_K9gv.js";
-import { t as u } from "./NumberInput-BmyUTkaJ.js";
+import { t as u } from "./NumberInput-7u2frtr-.js";
 import { t as d } from "./Checkbox-tmvdkINV.js";
 import { t as f } from "./TiptapEditor-YQv6sB-9.js";
 import { useCallback as p, useEffect as m, useRef as h, useState as g } from "react";
