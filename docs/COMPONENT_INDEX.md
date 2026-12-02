@@ -5,7 +5,7 @@
 
 Every component-shaped (PascalCase, runtime) export of `@connorhoehn/ui-components`, grouped by job. Before writing any page or hand-rolling markup, find the component here. Import paths are the ones to use: each names a subpath where one exports the component, because a root import pulls the whole library into a consumer bundle. `AppShell` and `ThemeProvider` are on `/shared`; other layout components (`AppLayout`, `CollapsibleSidebar`) are root-only; there is no `/layout` subpath.
 
-1038 components across 23 entry points; 892 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
+1040 components across 23 entry points; 894 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
 
 Also read: [`docs/consumer-adoption.md`](consumer-adoption.md) (decision tree and refactors), [`patterns/`](../patterns/README.md), [`skills/ui-page-build/SKILL.md`](../skills/ui-page-build/SKILL.md) (building a page) and [`skills/ui-dom-audit/SKILL.md`](../skills/ui-dom-audit/SKILL.md) (auditing one).
 
@@ -57,10 +57,10 @@ One component per common job. Reach for these first; the "don't use for" column 
 - [Forms](#forms) (33)
 - [Buttons & actions](#buttons--actions) (19)
 - [Feedback & states](#feedback--states) (27)
-- [Chat & social](#chat--social) (110)
+- [Chat & social](#chat--social) (111)
 - [Video](#video) (115)
 - [Docs & editor](#docs--editor) (161)
-- [Diagram, graph & pipelines](#diagram-graph--pipelines) (141)
+- [Diagram, graph & pipelines](#diagram-graph--pipelines) (142)
 - [Agents & compute](#agents--compute) (36)
 - [Identity](#identity) (28)
 - [Observability](#observability) (12)
@@ -408,6 +408,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `MessageBody` | `@connorhoehn/ui-components/social` | Renders a message's rich text, safely. |  |  |
 | `MessageBubble` | `@connorhoehn/ui-components/shared` | A chat message bubble for user/assistant messages. | `shared-messagebubble` |  |
 | `MessageGroup` | `@connorhoehn/ui-components/social` | Vertically stacks consecutive messages from the same author. |  |  |
+| `MessageRemoveConfirm` | `@connorhoehn/ui-components/social` | The in-row confirmation `ChatPanel` opens for "Remove message". |  |  |
 | `MessageRow` | `@connorhoehn/ui-components/social` | Single chat message render. |  |  |
 | `NewChatDialog` | `@connorhoehn/ui-components/social` | "New chat", as a popover at the + that asked for it. |  |  |
 | `NewConversationPanel` | `@connorhoehn/ui-components/social` | One way to start a conversation. |  |  |
@@ -865,6 +866,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `WorkEntityList` | `@connorhoehn/ui-components/graph` | — |  |  |
 | `WorkGraph` | `@connorhoehn/ui-components/graph` | — |  |  |
 | `WorkInspector` | `@connorhoehn/ui-components/graph` | — |  |  |
+| `WorkKindLabelsContext` | `@connorhoehn/ui-components/graph` | Carries `WorkGraph kindLabels` to every card, legend and list inside it. |  |  |
 | `WorkKindLegend` | `@connorhoehn/ui-components/graph` | What the cards' colours and glyphs mean, and how much is on the canvas: every kind of work present (its card chip, its name, how many) and the "N items · M links" count. |  |  |
 | `WorkNode` | `@connorhoehn/ui-components/graph` | — |  |  |
 | `WorkNodePane` | `@connorhoehn/ui-components/graph` | The detail pane for one selected node: chrome, a state banner, whichever bodies the host supplied data for, and one way to carry the thing back into the conversation. |  |  |

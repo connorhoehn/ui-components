@@ -55,7 +55,7 @@ describe('ChatPanel moderation (through WrappedChatPanel)', () => {
     render(
       <WrappedChatPanel chat={chatOf([msg('m1', 'other', 'x')])} currentUserId="me" canRemoveMessage={() => true} onRemoveMessage={onRemove} removeReasonRequired />,
     );
-    const row = document.querySelector('[data-message-id="m1"]')!;
+    const row = document.querySelector<HTMLElement>('[data-message-id="m1"]')!;
     openMessageActions(row);
     fireEvent.click(screen.getByRole('button', { name: 'Remove message' }));
     fireEvent.keyDown(screen.getByTestId('message-remove-reason'), { key: 'Escape' });
