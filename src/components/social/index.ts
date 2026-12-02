@@ -242,6 +242,8 @@ export type { ConversationStartProps, ConversationStartDestination, Conversation
 export { AddToChatDialog, HISTORY_DAYS_DEFAULT, HISTORY_DAYS_MIN, HISTORY_DAYS_MAX } from './AddToChatDialog';
 export type { AddToChatDialogProps, AddToChatPerson } from './AddToChatDialog';
 export { InlineMessageEditor } from './InlineMessageEditor';
+export { MessageRemoveConfirm, moderationFromMetadata } from './MessageRemoveConfirm';
+export type { MessageRemoveConfirmProps, MessageModeration } from './MessageRemoveConfirm';
 export type { InlineMessageEditorProps } from './InlineMessageEditor';
 export { MembershipNotice, describeMembership, describeMembershipHistory } from './MembershipNotice';
 export type { MembershipNoticeProps, MembershipRef, MembershipHistory, MembershipHistoryMode } from './MembershipNotice';

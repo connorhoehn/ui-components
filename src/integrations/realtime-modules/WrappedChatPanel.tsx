@@ -260,6 +260,18 @@ export interface WrappedChatPanelProps {
   canDelete?: (message: ChatMessage) => boolean;
   /** Forwarded to ChatPanel: the hover bar's Forward, with the trigger for a picker. */
   onForwardMessage?: ChatPanelProps['onForwardMessage'];
+  /**
+   * Moderation, forwarded to ChatPanel: who sees "Remove message" and what
+   * removing does (the host calls the chat library's moderator remove with
+   * the message id and keeps the reason itself). Not gated by `editable`.
+   */
+  canRemoveMessage?: ChatPanelProps['canRemoveMessage'];
+  onRemoveMessage?: ChatPanelProps['onRemoveMessage'];
+  removeReasonRequired?: ChatPanelProps['removeReasonRequired'];
+  /** Forwarded: the removed line, resolved moderator names, and the host-gated reason. */
+  moderationLabel?: ChatPanelProps['moderationLabel'];
+  moderatorNames?: ChatPanelProps['moderatorNames'];
+  moderationReason?: ChatPanelProps['moderationReason'];
 }
 
 export function WrappedChatPanel({
@@ -321,6 +333,12 @@ export function WrappedChatPanel({
   canEdit,
   canDelete,
   onForwardMessage,
+  canRemoveMessage,
+  onRemoveMessage,
+  removeReasonRequired,
+  moderationLabel,
+  moderatorNames,
+  moderationReason,
 }: WrappedChatPanelProps) {
   const adaptedMessages = useMemo(() => adaptChatMessages(chat.messages), [chat.messages]);
   // Local messages with a `body` are private cards; ChatPanel orders them.
@@ -545,6 +563,12 @@ export function WrappedChatPanel({
       {...(editable && editMessage ? { onEditMessage, ...(canEdit ? { canEditMessage: canEdit } : {}) } : {})}
       {...(editable && deleteMessage ? { onDeleteMessage, ...(canDelete ? { canDeleteMessage: canDelete } : {}) } : {})}
       onForwardMessage={onForwardMessage}
+      canRemoveMessage={canRemoveMessage}
+      onRemoveMessage={onRemoveMessage}
+      removeReasonRequired={removeReasonRequired}
+      moderationLabel={moderationLabel}
+      moderatorNames={moderatorNames}
+      moderationReason={moderationReason}
       onReply={onReply}
       reply={reply}
       onCancelReply={onCancelReply}

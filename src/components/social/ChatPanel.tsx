@@ -23,6 +23,7 @@ import { AgentRunCard, agentRunRefFromMetadata, type AgentRunLoop, type AgentRun
 import { ReactionChips } from './ReactionChips';
 import { MessageActionBar } from './MessageActionBar';
 import { InlineMessageEditor } from './InlineMessageEditor';
+import { MessageRemoveConfirm, moderationFromMetadata, type MessageModeration } from './MessageRemoveConfirm';
 import ConfirmDialog from '../shared/ConfirmDialog';
 import { QuoteBlock, type QuotedMessage } from './QuoteBlock';
 import {
@@ -207,6 +208,38 @@ export interface ChatPanelProps {
   canEditMessage?: (message: ChatMessage) => boolean;
   /** Who may delete. Default own messages; a moderator-grant host widens it. */
   canDeleteMessage?: (message: ChatMessage) => boolean;
+  /**
+   * May the viewer remove this message as a moderator? Asked of every
+   * undeleted message with an id (anyone's, cards included). True, and with
+   * `onRemoveMessage` set, the message's menu offers "Remove message". The
+   * server decides; this only decides whether the control is shown.
+   */
+  canRemoveMessage?: (message: ChatMessage) => boolean;
+  /**
+   * A moderator removes someone else's message. The confirmation opens in the
+   * message's row: a reason field, then Remove (no modal). `reason` is the
+   * trimmed text, '' when none was given; the host keeps it off the message.
+   * Resolves once the server has it; a rejection shows under the field.
+   */
+  onRemoveMessage?: (message: ChatMessage, reason: string) => Promise<void> | void;
+  /** The in-row confirmation refuses an empty reason. Default false. */
+  removeReasonRequired?: boolean;
+  /**
+   * The line a moderator-removed message shows (one with
+   * `metadata.moderation = { removedBy, removedAt }`). Wins over
+   * `moderatorNames`; return null to use the default.
+   */
+  moderationLabel?: (message: ChatMessage) => ReactNode | null;
+  /**
+   * Resolved names for `metadata.moderation.removedBy` ids. The default line
+   * is "Removed by <name>, <when>" ("a moderator" for an unknown id).
+   */
+  moderatorNames?: Readonly<Record<string, string>>;
+  /**
+   * The reason for a removal, shown under the removed line only when this
+   * returns a node: the host decides who sees a reason.
+   */
+  moderationReason?: (message: ChatMessage) => ReactNode | null;
   /** Message ids currently pinned in this channel. */
   pinnedMessageIds?: ReadonlySet<string>;
   /**
@@ -521,6 +554,17 @@ export interface ChatPanelProps {
 export const CHAT_AUTOSCROLL_THRESHOLD_PX = 64;
 
 /** True when the scroller sits at (or within the threshold of) the bottom. */
+/**
+ * The default line on a moderator-removed message: "Removed by Ana Ruiz,
+ * 3 December 2026 at 14:05" (the name from `names`, else "a moderator"; the
+ * time left off when the stamp is missing or unreadable).
+ */
+export function removedByLabel(moderation: MessageModeration, names?: Readonly<Record<string, string>>): string {
+  const who = names?.[moderation.removedBy] ?? 'a moderator';
+  const when = moderation.removedAt ? fullTimestampLabel(moderation.removedAt) : '';
+  return when ? `Removed by ${who}, ${when}` : `Removed by ${who}`;
+}
+
 export function isPinnedToBottom(
   el: { scrollHeight: number; scrollTop: number; clientHeight: number },
   threshold = CHAT_AUTOSCROLL_THRESHOLD_PX,
@@ -1461,6 +1505,12 @@ export function ChatPanel({
   onDeleteMessage,
   canEditMessage,
   canDeleteMessage,
+  canRemoveMessage,
+  onRemoveMessage,
+  removeReasonRequired = false,
+  moderationLabel,
+  moderatorNames,
+  moderationReason,
   pinnedMessageIds,
   onJumpToMessage,
   highlightedMessageId,
@@ -1526,6 +1576,8 @@ export function ChatPanel({
   const [reactionPickerFor, setReactionPickerFor] = useState<string | null>(null);
   const reactionPickerAnchor = useRef<HTMLElement | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  // Which message's moderator-remove question is open in its row.
+  const [removingId, setRemovingId] = useState<string | null>(null);
   const dark = tone === 'dark';
   // A surrounding dock already draws the header and hands down a definite
   // height; explicit props still win. See DockedPanelContext.
@@ -2305,7 +2357,8 @@ export function ChatPanel({
   // Reactions stay. Reacting to "the call started" reads as a
   // response to the EVENT, which is what it is.
   const isActivityNotice = message.metadata?.system === true;
-  const isDeleted = !!message.deletedAt || message.metadata?.deleted === true;
+  const moderation = moderationFromMetadata(message.metadata);
+  const isDeleted = !!message.deletedAt || message.metadata?.deleted === true || moderation !== null;
   const isCard = !!(agentRef || recordingRef || callRef || docRef || membershipRef);
   // Same "does the body replace the bubble with a card" question as `isCard`,
   // but for MessageRow's `contentLayout` — which also needs to know about a
@@ -2321,6 +2374,9 @@ export function ChatPanel({
   const canEditOnly = editableShape && (canEditMessage ? canEditMessage(message) : isMine);
   const canDeleteOnly = editableShape && (canDeleteMessage ? canDeleteMessage(message) : isMine);
   const canEditDelete = canEditOnly || canDeleteOnly;
+  // A moderator's remove: anyone's message (cards too), never a deleted one.
+  const canRemove = !isDeleted && !!messageId && !!onRemoveMessage && !!canRemoveMessage?.(message);
+  const removing = canRemove && removingId === messageId;
   // Anyone's, but only WORDS. See the `onForwardMessage` prop for why the
   // exclusion set is wider than Reply's: a card's buttons and an attachment's
   // download URL are both scoped to the conversation they were posted in, so
@@ -2380,7 +2436,19 @@ export function ChatPanel({
           <PinIcon size={11} className="shrink-0" /> Pinned
         </span>
       )}
-      {isDeleted ? (
+      {isDeleted && moderation ? (
+        <span className="flex flex-col gap-0.5" data-testid="message-removed">
+          <span className="italic text-text-tertiary" data-testid="message-removed-label">
+            {moderationLabel?.(message) ?? removedByLabel(moderation, moderatorNames)}
+          </span>
+          {(() => {
+            const reason = moderationReason?.(message);
+            return reason != null && reason !== '' ? (
+              <span className="text-xs text-text-tertiary" data-testid="message-removed-reason">{reason}</span>
+            ) : null;
+          })()}
+        </span>
+      ) : isDeleted ? (
         <span className="italic text-text-tertiary" data-testid="message-deleted">This message was deleted.</span>
       ) : editing ? (
         <InlineMessageEditor
@@ -2389,6 +2457,13 @@ export function ChatPanel({
           onCancel={() => setEditingId(null)}
         />
       ) : body}
+      {removing && (
+        <MessageRemoveConfirm
+          requireReason={removeReasonRequired}
+          onCancel={() => setRemovingId(null)}
+          onConfirm={async (reason) => { await onRemoveMessage!(message, reason); setRemovingId(null); }}
+        />
+      )}
       {!isDeleted && renderMessageReferences?.(message)}
       {!isDeleted && docRefs.length > 0 && (
         <div className="mt-1 flex flex-wrap gap-1" data-testid="chat-message-docrefs">
@@ -2542,7 +2617,7 @@ export function ChatPanel({
         // doc comment: a card/attachment body sizes itself to its container
         // and collapses inside the default shrink-to-fit bubble.
         contentLayout={hasCardBody ? 'block' : 'inline'}
-        actions={messageId && !isDeleted && !editing && (onToggleReaction || canEditDelete || (canForward && onForwardMessage) || (!isActivityNotice && (onReply || onTogglePin || onCopyLink))) ? (
+        actions={messageId && !isDeleted && !editing && (onToggleReaction || canEditDelete || canRemove || (canForward && onForwardMessage) || (!isActivityNotice && (onReply || onTogglePin || onCopyLink))) ? (
         <MessageActionBar
           // The anchored menu keeps long action lists out of the transcript's
           // layout, including narrow panes where an inline bar would wrap.
@@ -2589,6 +2664,7 @@ export function ChatPanel({
           pinned={!!message.id && !!pinnedMessageIds?.has(message.id)}
           onEdit={canEditOnly && onEditMessage ? () => setEditingId(messageId) : undefined}
           onDelete={canDeleteOnly && onDeleteMessage ? () => setDeletingId(messageId) : undefined}
+          onRemove={canRemove ? () => setRemovingId(messageId) : undefined}
         />
         ) : undefined}
       />

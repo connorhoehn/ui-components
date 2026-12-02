@@ -83,6 +83,11 @@ export interface MessageActionBarProps {
   /** Own-message actions. Absent for other people's messages. */
   onEdit?: () => void;
   onDelete?: () => void;
+  /**
+   * A moderator's "Remove message" on someone else's message. Present, the
+   * menu offers it after Delete; the host decides who sees it.
+   */
+  onRemove?: () => void;
   className?: string;
   'data-testid'?: string;
 }
@@ -105,6 +110,7 @@ export function MessageActionBar({
   onCopyLink,
   onEdit,
   onDelete,
+  onRemove,
   className,
   'data-testid': testId = 'message-actions',
 }: MessageActionBarProps) {
@@ -145,6 +151,7 @@ export function MessageActionBar({
   if (onCopyLink) add('copy-link', 'Copy link to message', <LinkIcon size={14} />, onCopyLink);
   if (onEdit) add('edit', 'Edit message', <EditIcon size={13} />, onEdit);
   if (onDelete) add('delete', 'Delete message', <TrashIcon size={13} />, onDelete);
+  if (onRemove) add('remove', 'Remove message', <TrashIcon size={13} />, onRemove);
 
   for (const action of customActions) actions.push({ key: action.id, label: action.label, glyph: action.icon, disabled: action.disabled, onClick: (event) => action.onClick(event.currentTarget) });
 

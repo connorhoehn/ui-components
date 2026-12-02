@@ -130,6 +130,27 @@ export const EditAndDelete: Story = {
   },
 };
 
+/**
+ * A moderator's view: "Remove message" on other people's messages opens a
+ * reason field in the row, and a removed message says who removed it and when.
+ */
+export const Moderation: Story = {
+  args: {
+    currentUserId: 'me',
+    canRemoveMessage: (m) => m.userId !== 'me',
+    onRemoveMessage: noop,
+    moderatorNames: { me: 'You' },
+    moderationReason: () => 'Reason: off topic',
+    chat: {
+      ...baseChat,
+      messages: [
+        { id: 'r1', clientId: 'c2', userId: 'alice', channel: 'general', message: 'Open the menu on this one for Remove message', metadata: { displayName: 'Alice' }, timestamp: past(6) },
+        { id: 'r2', clientId: 'c3', userId: 'bea', channel: 'general', message: '', metadata: { displayName: 'Bea', deleted: true, moderation: { removedBy: 'me', removedAt: past(2) } }, timestamp: past(4), deletedAt: past(2) },
+      ],
+    },
+  },
+};
+
 export const WithTypingFromPresence: Story = {
   name: 'With typing indicator (presence-derived)',
   args: {
