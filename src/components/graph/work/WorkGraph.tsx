@@ -21,6 +21,7 @@ import { WorkEdge } from './WorkEdge';
 import { WorkEntityList } from './WorkEntityList';
 import { WorkInspector } from './WorkInspector';
 import { WorkNode } from './WorkNode';
+import { WorkKindLabelsContext } from './workKinds';
 import { WorkActivityTimeline } from './WorkActivityTimeline';
 import { WorkActivityGraph } from './WorkActivityGraph';
 import type {
@@ -424,8 +425,10 @@ function LegacyWorkGraph({
 }
 
 export function WorkGraph(props: WorkGraphProps) {
-  if (props.activity && props.nodes.length > 0 && props.state !== 'loading' && props.state !== 'error' && props.state !== 'empty') return <WorkActivityGraph {...props} activity={props.activity} />;
-  return <LegacyWorkGraph {...props} />;
+  const graph = props.activity && props.nodes.length > 0 && props.state !== 'loading' && props.state !== 'error' && props.state !== 'empty'
+    ? <WorkActivityGraph {...props} activity={props.activity} />
+    : <LegacyWorkGraph {...props} />;
+  return props.kindLabels ? <WorkKindLabelsContext.Provider value={props.kindLabels}>{graph}</WorkKindLabelsContext.Provider> : graph;
 }
 
 export default WorkGraph;

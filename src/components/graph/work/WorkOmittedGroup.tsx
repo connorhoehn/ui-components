@@ -2,6 +2,7 @@ import { cn } from '../../../lib/cn';
 import { Button } from '../../ui/Button';
 import InlineAlert from '../../shared/InlineAlert';
 import { WorkStatus } from './WorkStatus';
+import { useWorkKindLabels } from './workKinds';
 import type { WorkActivityOmitted, WorkGraphNodeData } from './types';
 
 const KIND_LABEL: Partial<Record<WorkGraphNodeData['kind'], string>> = {
@@ -35,6 +36,7 @@ export interface WorkOmittedGroupProps {
 export function WorkOmittedGroup({ omitted, timezone, className }: WorkOmittedGroupProps) {
   const { count, expanded, items, loading, error, hasMore, onExpand, onCollapse, onLoadMore } = omitted;
   const countLabel = count.toLocaleString();
+  const overrides = useWorkKindLabels();
   if (!expanded) {
     return <div className={cn('flex items-center gap-2 rounded-xl border border-dashed border-border bg-surface/90 px-3 py-1.5 shadow-sm', className)} data-testid="work-omitted-group" data-expanded="false">
       <span className="text-[12px] font-semibold text-text-secondary">{countLabel} more earlier</span>
@@ -51,7 +53,7 @@ export function WorkOmittedGroup({ omitted, timezone, className }: WorkOmittedGr
       {items.map((item) => <li key={item.id} className="flex items-center gap-2 px-3 py-1.5" data-work-omitted-item={item.id}>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-xs font-medium text-text-primary" title={item.title}>{item.locked ? 'Restricted work item' : item.title.trim() || 'Untitled work item'}</span>
-          <span className="block text-[12px] text-text-tertiary">{KIND_LABEL[item.kind] ?? item.kind} · {clock(item.updatedAt, timezone)}</span>
+          <span className="block text-[12px] text-text-tertiary">{overrides?.[item.kind] ?? KIND_LABEL[item.kind] ?? item.kind} · {clock(item.updatedAt, timezone)}</span>
         </span>
         <WorkStatus status={item.status} className="shrink-0 text-[12px]" />
       </li>)}

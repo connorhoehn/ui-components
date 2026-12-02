@@ -139,6 +139,12 @@ export interface WorkGraphProps {
    * the control working by passing nothing at all.
    */
   onMaxEffortsChange?: (maxEfforts: number) => void;
+  /**
+   * The host's own noun for a kind of work, wherever the graph names one
+   * (cards, the legend, the earlier list): `{ project: 'Assessment' }`.
+   * Unset kinds keep the library's word. Since 2.554.0.
+   */
+  kindLabels?: Partial<Record<WorkGraphNodeKind, string>>;
   onSelectionChange: (selection: WorkGraphSelection) => void;
   onViewportChange: (viewport: WorkGraphViewport) => void;
   onRetry?: () => void;

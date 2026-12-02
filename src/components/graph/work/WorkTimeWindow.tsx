@@ -144,8 +144,8 @@ export function WorkTimeWindow({ activity, timezone = 'UTC' }: { activity: WorkA
               data-ui-part=""
               key={event.at}
               type="button"
-              aria-label={`${event.count} events at ${format(event.at)}`}
-              title={`${event.count} events at ${format(event.at)}`}
+              aria-label={`${event.count} ${event.count === 1 ? 'event' : 'events'} at ${format(event.at)}`}
+              title={`${event.count} ${event.count === 1 ? 'event' : 'events'} at ${format(event.at)}`}
               className={cn('absolute bottom-0.5 h-2 w-2 -translate-x-1/2 rounded-full focus-visible:outline-2 focus-visible:outline-primary', inWindow ? 'bg-primary ring-2 ring-primary/20' : 'bg-primary/40')}
               style={{ left: `${at(event.at)}%`, opacity: Math.min(1, 0.45 + Math.log2(event.count + 1) / 5) }}
               onClick={() => move(event.at, false)}

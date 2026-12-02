@@ -1,4 +1,16 @@
+import { createContext, useContext } from 'react';
 import type { WorkGraphNodeData, WorkGraphNodeKind } from './types';
+
+/** A host's own nouns for kinds of work (`{ project: 'Assessment' }`). Since 2.554.0. */
+export type WorkKindLabels = Partial<Record<WorkGraphNodeKind, string>>;
+
+/** Carries `WorkGraph kindLabels` to every card, legend and list inside it. */
+export const WorkKindLabelsContext = createContext<WorkKindLabels | undefined>(undefined);
+
+/** The host's label overrides in scope (undefined outside a `WorkGraph` that sets them). */
+export function useWorkKindLabels(): WorkKindLabels | undefined {
+  return useContext(WorkKindLabelsContext);
+}
 
 /** The glyph each kind of work carries on its card and in the legend. */
 export const WORK_NODE_KIND_ICONS: Record<WorkGraphNodeKind, string> = { project: '▱', terminal: '⌘', agent: '✦', run: '▶', document: '▤', change: '⌥', conversation: '◌', meeting: '◉', transcript: '▤', task: '☑' };

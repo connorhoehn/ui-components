@@ -2,6 +2,7 @@ import { Avatar } from '../../shared/Avatar';
 import { Button } from '../../ui/Button';
 import { cn } from '../../../lib/cn';
 import { WorkStatus } from './WorkStatus';
+import { useWorkKindLabels } from './workKinds';
 import type {
   WorkGraphCapability,
   WorkGraphNodeData,
@@ -48,14 +49,15 @@ function formatTimestamp(value: string | undefined): string | null {
   return date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 }
 
-function safeTitle(node: WorkGraphNodeData): string {
+function safeTitle(node: WorkGraphNodeData, kindLabel: string): string {
   // Locked nodes are already sanitized by the server. Never echo their title
   // (or description) as a tooltip: a UI blur is not an access-control check.
-  return node.locked ? 'Restricted work item' : node.title.trim() || `${KIND_LABEL[node.kind]} (untitled)`;
+  return node.locked ? 'Restricted work item' : node.title.trim() || `${kindLabel} (untitled)`;
 }
 
 export function WorkNode({ node, selected = false, sharingFresh = false, onSelect, onOpen }: WorkNodeProps) {
-  const title = safeTitle(node);
+  const kindLabel = useWorkKindLabels()?.[node.kind] ?? KIND_LABEL[node.kind];
+  const title = safeTitle(node, kindLabel);
   const capability = OPEN_CAPABILITY[node.kind];
   const canOpen = capability !== undefined && node.capabilities.includes(capability);
   const openLabel = OPEN_LABEL[node.kind] ?? 'Open';
@@ -69,7 +71,7 @@ export function WorkNode({ node, selected = false, sharingFresh = false, onSelec
     <article
       role="group"
       tabIndex={0}
-      aria-label={`${KIND_LABEL[node.kind]}: ${title}`}
+      aria-label={`${kindLabel}: ${title}`}
       aria-current={selected ? 'true' : undefined}
       data-testid={`work-node-${node.id}`}
       data-kind={node.kind}
@@ -95,7 +97,7 @@ export function WorkNode({ node, selected = false, sharingFresh = false, onSelec
         />
         <div className="min-w-0 flex-1">
           <div className="mb-1 text-[11px] font-medium uppercase tracking-wide text-text-tertiary">
-            {KIND_LABEL[node.kind]}
+            {kindLabel}
           </div>
           <h3 className="break-words line-clamp-2 text-sm font-semibold text-text-primary" data-testid="work-node-title">
             {title}
@@ -124,7 +126,7 @@ export function WorkNode({ node, selected = false, sharingFresh = false, onSelec
           variant="secondary"
           disabled={!canOpen || !onOpen}
           data-capability={capability}
-          aria-label={`${openLabel} ${KIND_LABEL[node.kind].toLowerCase()}`}
+          aria-label={`${openLabel} ${kindLabel.toLowerCase()}`}
           onClick={(event) => {
             event.stopPropagation();
             if (canOpen) onOpen?.(node.id);
