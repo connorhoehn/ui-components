@@ -1,3 +1,13 @@
+## 2.554.1
+
+Three defects the first host use of 2.554.0 turned up in a browser. A host changes nothing to pick them up.
+
+- **The editable page title lays out like the read-only one.** With `onTitleChange` the title's button carried its own padding and border, pulled back with `-mx-1` but capped at `max-w-full`, so it always measured 8px wider than its heading allowed: an ellipsis even when there was room, and a taller box that pushed the actions down. `InlineEditableText` gains **`bare?`** (default false, so other callers keep the padded look): no padding, border or control height on the display or the input, a hover tint and a focus underline instead, and the input sized to its value (`field-sizing: content`) and capped at its container. `PageHeader` and `DetailPage` use it, so the editable title takes the read-only title's width, shows in full when there is room and truncates only when there is not, with the actions on the same row (story `Shared/PageHeader` `EditableTitleWide`, 1440px and 1280px).
+- **Removing a message: the toolbar closes and the reason fits.** While `MessageRemoveConfirm` is open in a row, that row's action toolbar is not drawn (it comes back on Cancel), the row lays out as a block, and the confirmation takes the row's width (`w-full min-w-0 max-w-full`) with its Cancel and Remove buttons wrapping, so it fits a 320px panel without overflow (story `Integrations/WrappedChatPanel` `ModerationNarrow`).
+- **A removed message's words leave the announcer.** When the message the screen-reader announcer (`chat-panel-announcer`) last spoke for is removed or deleted, the announcer says "A message was removed" instead of keeping its text; a message that arrives already deleted is not announced.
+- `removedByLabel` writes a short time by default ("Removed by Mira Okafor, Dec 2, 2:20 PM"); **`removedByLabel(moderation, names, { when: 'long' })`** gives the long weekday form 2.554.0 used, for a host's `moderationLabel`.
+- Tests: `PageHeaderTitleEdit.test.tsx` (bare title, both densities and editing; `DetailPage`), `ChatPanelRemovePatch.test.tsx`.
+
 ## 2.554.0
 
 What a host was waiting on: moderation in the chat panel, a page title edited where it is shown, a confirmation card with nothing to confirm, palette commands in one call, and four small ones. Everything is additive: a host that passes none of the new props sees 2.553.0, except that the work graph's timeline now says "1 event at" (it said "1 events at").

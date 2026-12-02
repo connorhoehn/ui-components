@@ -28,6 +28,35 @@ export const EditableTitle: Story = {
   },
 };
 
+/**
+ * A long editable title beside three actions at 1440px and 1280px (since
+ * 2.554.1): it lays out exactly like the read-only title above it, in full,
+ * with the actions on the same row.
+ */
+export const EditableTitleWide: Story = {
+  args: { title: 'Design System API Reference and Migration Notes' },
+  render: (args) => {
+    const [title, setTitle] = useState(args.title);
+    const actions = (
+      <>
+        <Button variant="secondary" size="sm">Share</Button>
+        <Button variant="secondary" size="sm">Export</Button>
+        <Button variant="primary" size="sm">New version</Button>
+      </>
+    );
+    return (
+      <div className="flex flex-col gap-8">
+        {(['w-[1440px]', 'w-[1280px]'] as const).map((w) => (
+          <div key={w} className={`${w} flex flex-col gap-4`}>
+            <PageHeader {...args} density="compact" title={title} actions={actions} data-testid={`ro-${w}`} />
+            <PageHeader {...args} density="compact" title={title} onTitleChange={setTitle} actions={actions} data-testid={`edit-${w}`} />
+          </div>
+        ))}
+      </div>
+    );
+  },
+};
+
 export const WithDescription: Story = {
   args: {
     title: 'Projects',

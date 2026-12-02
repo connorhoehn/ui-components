@@ -159,17 +159,23 @@ function PageHeader({
   const density = useDensityForm(densityProp);
   // The title in place: the editor inherits the heading's size, weight and
   // line height, so the row does not jump when it turns into a field.
-  const titleNode = onTitleChange && titleEditable ? (
+  // Bare (since 2.554.1): it measures like the read-only text, so it takes
+  // that text's width, and it wraps wherever the read-only title wraps (the
+  // comfortable row, or `titleOverflow="wrap"`) instead of running past it.
+  const editableTitle = (wrap: boolean) => (
     <InlineEditableText
       value={title}
-      onCommit={onTitleChange}
+      onCommit={onTitleChange!}
       label={titleEditLabel}
       required
-      fitContent
-      className="-mx-1 max-w-full text-[length:inherit] leading-[inherit]"
+      bare
+      className={cn('text-[length:inherit] leading-[inherit]', wrap && 'whitespace-normal break-words text-clip overflow-visible')}
       data-testid={`${testId}-title-edit`}
     />
-  ) : title;
+  );
+  const editable = !!onTitleChange && titleEditable;
+  const titleNode = editable ? editableTitle(titleOverflow === 'wrap') : title;
+  const comfortableTitleNode = editable ? editableTitle(true) : title;
   const groups = visibleHeaderPeople(people);
   const hasTrail = !!breadcrumbs && breadcrumbs.length > 0;
   const hasTabs = !!tabs && tabs.length > 0;
@@ -286,7 +292,7 @@ function PageHeader({
               size === 'lg' ? 'text-[28px] font-bold tracking-[-0.01em]' : size === 'sm' ? 'text-sm' : 'text-xl',
             )}
           >
-            {titleNode}
+            {comfortableTitleNode}
           </Heading>
           {badge}
           {info}

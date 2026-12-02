@@ -72,7 +72,7 @@ export function MessageRemoveConfirm({
   };
 
   return (
-    <div className="mt-1.5 flex flex-col gap-1.5 rounded-md border border-danger-border bg-danger-bg p-2" data-testid={testId}>
+    <div className="mt-1.5 box-border flex w-full min-w-0 max-w-full flex-col gap-1.5 rounded-md border border-danger-border bg-danger-bg p-2" data-testid={testId}>
       <span className="text-xs font-medium text-text-primary">
         Remove this message for everyone?
       </span>
@@ -86,7 +86,7 @@ export function MessageRemoveConfirm({
         aria-label={requireReason ? 'Reason for removing' : 'Reason for removing (optional)'}
         data-testid={`${testId}-reason`}
       />
-      <div className="flex items-center justify-end gap-1.5">
+      <div className="flex flex-wrap items-center justify-end gap-1.5">
         <Button variant="ghost" size="sm" onClick={onCancel} disabled={busy} data-testid={`${testId}-cancel`}>Cancel</Button>
         <Button variant="danger-solid" size="sm" onClick={() => void confirm()} disabled={!canConfirm} data-testid={`${testId}-confirm`}>
           {busy ? 'Removing…' : 'Remove'}

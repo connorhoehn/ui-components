@@ -39,6 +39,16 @@ export interface InlineEditableTextProps {
    */
   fitContent?: boolean;
   /**
+   * Measure exactly like the text it stands in for (a page title inside its
+   * heading): no padding, border or control height on the display or the
+   * input, so the editable title takes the read-only title's width, shows in
+   * full when there is room, truncates only when there is not, and does not
+   * make its row taller. A hover tint and an underline mark it editable; the
+   * input sizes to its value (`field-sizing: content`), capped at its
+   * container. Default false keeps the padded look. Since 2.554.1.
+   */
+  bare?: boolean;
+  /**
    * Edit in a growing multi-line box (a note, a description). Enter adds a
    * line; Cmd/Ctrl+Enter or blur saves; Escape puts the old value back. The
    * display keeps the line breaks and wraps instead of truncating. Default
@@ -67,6 +77,7 @@ export function InlineEditableText({
   size = 'sm',
   tone = 'title',
   fitContent = false,
+  bare = false,
   multiline = false,
   rows = 3,
   className,
@@ -142,8 +153,14 @@ export function InlineEditableText({
           if (event.key === 'Enter') { event.preventDefault(); refocusRef.current = true; commit(); }
           if (event.key === 'Escape') { event.preventDefault(); refocusRef.current = true; setDraft(value); setEditing(false); }
         }}
-        className={cn('min-w-0', fitContent && 'w-auto min-w-[8ch] [field-sizing:content]', className)}
+        className={cn(
+          'min-w-0',
+          (fitContent || bare) && 'w-auto min-w-[8ch] [field-sizing:content]',
+          bare && 'h-auto max-w-full rounded-sm border-0 bg-surface-hover p-0 font-[inherit] focus:ring-0 shadow-[inset_0_-2px_0_var(--color-info)]',
+          className,
+        )}
         data-testid={`${testId}-input`}
+        {...(bare ? { 'data-bare': '' } : {})}
       />
     );
   }
@@ -158,11 +175,14 @@ export function InlineEditableText({
       aria-label={`${label}: ${value || placeholder || 'empty'}. Click to edit.`}
       title="Click to edit"
       data-testid={testId}
+      {...(bare ? { 'data-bare': '' } : {})}
       className={cn(
         'min-w-0 rounded border border-transparent bg-transparent px-1 py-0.5 text-left font-[inherit]',
         'hover:border-border hover:bg-surface-hover focus-visible:border-primary focus-visible:outline-none disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent',
         multiline ? 'whitespace-pre-wrap break-words' : 'truncate',
         TONE[tone],
+        // After the tone, so the heading's own size, weight and colour win.
+        bare && 'max-w-full rounded-sm border-0 p-0 align-bottom text-[length:inherit] font-[inherit] leading-[inherit] text-inherit focus-visible:underline focus-visible:decoration-primary focus-visible:decoration-2 focus-visible:underline-offset-4',
         !value && 'italic text-text-tertiary',
         className,
       )}

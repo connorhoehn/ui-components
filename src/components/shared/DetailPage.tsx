@@ -138,8 +138,8 @@ export function DetailPage({
           <div className="flex min-w-0 flex-wrap items-start gap-x-3 gap-y-2" data-detail-page-row="">
             <DetailHeader
               title={onTitleChange && titleEditable && typeof title === 'string' ? (
-                <InlineEditableText value={title} onCommit={onTitleChange} label="Title" required fitContent
-                  className="-mx-1 max-w-full text-[length:inherit] leading-[inherit]" data-testid="detail-page-title-edit" />
+                <InlineEditableText value={title} onCommit={onTitleChange} label="Title" required bare
+                  className="text-[length:inherit] leading-[inherit]" data-testid="detail-page-title-edit" />
               ) : title}
               as={titleAs} titleSize="page" className="min-w-0 flex-1 basis-48"
               {...(badge != null ? { badge } : {})} {...(description != null ? { description } : {})} {...(meta != null ? { meta } : {})} />

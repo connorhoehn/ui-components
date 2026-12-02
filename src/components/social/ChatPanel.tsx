@@ -554,14 +554,28 @@ export interface ChatPanelProps {
 export const CHAT_AUTOSCROLL_THRESHOLD_PX = 64;
 
 /** True when the scroller sits at (or within the threshold of) the bottom. */
+/** "Dec 2, 2:20 PM" in the reader's locale; '' when the stamp is unreadable. */
+function shortRemovedAt(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+}
+
 /**
  * The default line on a moderator-removed message: "Removed by Ana Ruiz,
- * 3 December 2026 at 14:05" (the name from `names`, else "a moderator"; the
- * time left off when the stamp is missing or unreadable).
+ * Dec 3, 2:05 PM" (the name from `names`, else "a moderator"; the time left
+ * off when the stamp is missing or unreadable). Since 2.554.1 the time is
+ * short; `{ when: 'long' }` gives the long weekday form 2.554.0 used.
  */
-export function removedByLabel(moderation: MessageModeration, names?: Readonly<Record<string, string>>): string {
+export function removedByLabel(
+  moderation: MessageModeration,
+  names?: Readonly<Record<string, string>>,
+  options: { when?: 'short' | 'long' } = {},
+): string {
   const who = names?.[moderation.removedBy] ?? 'a moderator';
-  const when = moderation.removedAt ? fullTimestampLabel(moderation.removedAt) : '';
+  const when = moderation.removedAt
+    ? (options.when === 'long' ? fullTimestampLabel(moderation.removedAt) : shortRemovedAt(moderation.removedAt))
+    : '';
   return when ? `Removed by ${who}, ${when}` : `Removed by ${who}`;
 }
 
@@ -1859,7 +1873,19 @@ export function ChatPanel({
   const lastAnnouncedRef = useRef<string | null>(null);
   const announcedOnceRef = useRef(false);
   const announceSeqRef = useRef(0);
+  // The message the region currently speaks for (since 2.554.1). When it is
+  // removed or deleted, its words leave the region too: a removed message's
+  // text must not stay anywhere in the panel's DOM.
+  const announcedMessageRef = useRef<string | null>(null);
   useEffect(() => {
+    const spoken = announcedMessageRef.current;
+    if (spoken !== null) {
+      const still = messages.find((m) => (m.id ?? `${m.timestamp}:${m.clientId}:${m.content}`) === spoken);
+      if (!still || still.deletedAt || still.metadata?.deleted === true || moderationFromMetadata(still.metadata) !== null) {
+        announcedMessageRef.current = null;
+        setAnnouncement('A message was removed');
+      }
+    }
     const latest = messages[messages.length - 1];
     if (!latest) return;
     const key = latest.id ?? `${latest.timestamp}:${latest.clientId}:${latest.content}`;
@@ -1882,6 +1908,8 @@ export function ChatPanel({
     // so an alternating zero-width space keeps the content genuinely
     // different without changing a single spoken word.
     const pad = announceSeqRef.current % 2 === 0 ? '​' : '';
+    if (latest.deletedAt || latest.metadata?.deleted === true) return;
+    announcedMessageRef.current = key;
     setAnnouncement(
       announcementFor(latest.displayName ?? latest.clientId.slice(0, 8), latest.content) + pad,
     );
@@ -2616,8 +2644,8 @@ export function ChatPanel({
         // See `hasCardBody`'s comment above and MessageRow's `contentLayout`
         // doc comment: a card/attachment body sizes itself to its container
         // and collapses inside the default shrink-to-fit bubble.
-        contentLayout={hasCardBody ? 'block' : 'inline'}
-        actions={messageId && !isDeleted && !editing && (onToggleReaction || canEditDelete || canRemove || (canForward && onForwardMessage) || (!isActivityNotice && (onReply || onTogglePin || onCopyLink))) ? (
+        contentLayout={hasCardBody || removing ? 'block' : 'inline'}
+        actions={messageId && !isDeleted && !editing && !removing && (onToggleReaction || canEditDelete || canRemove || (canForward && onForwardMessage) || (!isActivityNotice && (onReply || onTogglePin || onCopyLink))) ? (
         <MessageActionBar
           // The anchored menu keeps long action lists out of the transcript's
           // layout, including narrow panes where an inline bar would wrap.

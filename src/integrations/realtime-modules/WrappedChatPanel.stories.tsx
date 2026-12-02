@@ -151,6 +151,16 @@ export const Moderation: Story = {
   },
 };
 
+/**
+ * The panel at its narrow width (320px), since 2.554.1: open the menu on
+ * Alice's message and choose Remove message. The toolbar closes and the
+ * reason field with Remove and Cancel fits inside the row.
+ */
+export const ModerationNarrow: Story = {
+  ...Moderation,
+  decorators: [(Story) => <div className="h-[480px] w-[320px]"><Story /></div>],
+};
+
 export const WithTypingFromPresence: Story = {
   name: 'With typing indicator (presence-derived)',
   args: {
