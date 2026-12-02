@@ -383,6 +383,24 @@ export function useRegisterCommand(command: Command): void {
   }, [command, registerCommand, unregisterCommand]);
 }
 
+/**
+ * Register a list of commands in one call, for the lifetime of the calling
+ * component (since 2.554.0): `useRegisterCommand` for many, so a page with
+ * several actions needs no component per action. Each is registered on mount
+ * and unregistered on unmount; a command dropped from the list is
+ * unregistered. Re-registers whenever the `commands` reference changes, so
+ * memoize the list.
+ */
+export function useRegisterCommands(commands: readonly Command[]): void {
+  const { registerCommand, unregisterCommand } = useInternal();
+  useEffect(() => {
+    for (const command of commands) registerCommand(command);
+    return () => {
+      for (const command of commands) unregisterCommand(command.id);
+    };
+  }, [commands, registerCommand, unregisterCommand]);
+}
+
 // ── <CommandPalette /> — the dialog itself ───────────────────────────────
 
 interface GroupedCommands {
