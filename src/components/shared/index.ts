@@ -351,7 +351,7 @@ export type { BadgeProps, BadgeVariant, BadgeColor } from './Badge';
 export { default as InlinePlaceholder } from './InlinePlaceholder';
 export type { InlinePlaceholderProps, InlinePlaceholderTone } from './InlinePlaceholder';
 export { PopoverForm, PopoverField } from './PopoverForm';
-export type { PopoverFormProps, PopoverFormWidth } from './PopoverForm';
+export type { PopoverFormProps, PopoverFormWidth, PopoverFormVariant } from './PopoverForm';
 export { InlinePopover, popoverFloor, popoverBounds, POPOVER_KEEPOUT_ATTR, POPOVER_BOUNDARY_ATTR } from './InlinePopover';
 export type { InlinePopoverProps, InlinePopoverPlacement } from './InlinePopover';
 export { InlineMenu } from './InlineMenu';

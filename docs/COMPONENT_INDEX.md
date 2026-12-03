@@ -91,7 +91,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `ApiDegradedBanner` | `@connorhoehn/ui-components/shared` | Top-of-content banner shown when the social-api /health rollup reports a degraded state. |  |  |
 | `AppBrand` | `@connorhoehn/ui-components/shared` | The product mark and name at the left of the app header; a link home when `href` is given. | `shared-appbrand` |  |
 | `AppLayout` | `@connorhoehn/ui-components` | The room-shaped app layout: rooms sidebar, presence and nested content, wired to the pipelines run providers. |  | deprecated |
-| `AppShell` | `@connorhoehn/ui-components/shared` | The app chrome: sidebar, header, optional subheader and the content region, with a toast region by default. | `layout-appshell-folding-rail` |  |
+| `AppShell` | `@connorhoehn/ui-components/shared` | The app chrome: sidebar, header, optional subheader, the content region and an optional right-hand pane (`rightPane`, resizable) for an app-wide panel beside the page, with a toast region by default. | `layout-appshell-folding-rail` |  |
 | `CanvasPaneInsetContext` | `@connorhoehn/ui-components/shared` | — |  |  |
 | `CanvasPaneLayout` | `@connorhoehn/ui-components/shared` | A canvas (a graph, a map, a board) with a details pane on its right, that keeps the canvas usable at every width. |  |  |
 | `CollapsedIconStrip` | `@connorhoehn/ui-components/shared` | The narrow icon-only sidebar shown while the main sidebar is collapsed: - the expand button (a menu glyph), in the header row when the strip runs the full window height (`headerHeight`, AppShell `sidebarFullHeight`) -… |  |  |
@@ -339,7 +339,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `ActivityPanel` | `@connorhoehn/ui-components/social` | Activity feed section card -- shows the user's recent social events. |  |  |
 | `ActivityResumeChip` | `@connorhoehn/ui-components/shared` | "Create artwork · Completed · 2m ago" as one compact button, for a page the user returns to after a workflow ran there. | `shared-activityresumechip` |  |
 | `ActivityTicker` | `@connorhoehn/ui-components/shared` | Data and authority belong to the host; this component only presents supplied items. | `shared-activityticker` |  |
-| `AddPeoplePicker` | `@connorhoehn/ui-components/social` | Modal people picker for a membership list: search, toggle people into a selection, see them as removable chips, confirm once. |  |  |
+| `AddPeoplePicker` | `@connorhoehn/ui-components/social` | People picker for a membership list, as a modal or in the page (variant="section"): search, toggle people into a selection, see them as removable chips, confirm once. |  |  |
 | `AddToChatDialog` | `@connorhoehn/ui-components/social` | Teams' "Add people", as a popover at the button that asked for it. |  |  |
 | `AgentComposerDock` | `@connorhoehn/ui-components` | — |  |  |
 | `AgentComposerDock` | `@connorhoehn/ui-components/social/rich-composer` | The agent composer a page docks under its content: the Initiative Work page's composer, as one composite. | `social-agentcomposerdock` | deprecated |

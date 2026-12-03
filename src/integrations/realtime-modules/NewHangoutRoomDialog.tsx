@@ -17,6 +17,7 @@
 
 import { useEffect, useId, useMemo, useState } from 'react';
 import Modal from '../../components/shared/Modal';
+import { PopoverForm } from '../../components/shared/PopoverForm';
 import { Button } from '../../components/ui/Button';
 import Switch from '../../components/shared/Switch';
 import FormField from '../../components/shared/FormField';
@@ -41,6 +42,11 @@ export interface NewHangoutRoomDialogProps {
   /** Name the parent resource in a host that calls these hangouts. */
   title?: string;
   submitLabel?: string;
+  /**
+   * 'modal' (default) as before. 'section' renders the same fields in the page
+   * (above the room list, in a side pane) with Cancel, and no overlay.
+   */
+  variant?: 'modal' | 'section';
 }
 
 const NAME_MIN = 3;
@@ -76,6 +82,7 @@ export function NewHangoutRoomDialog({
   defaultVisibility,
   title = 'New room',
   submitLabel = 'Create room',
+  variant = 'modal',
 }: NewHangoutRoomDialogProps) {
   const formId = useId();
   const [name, setName] = useState('');
@@ -101,8 +108,8 @@ export function NewHangoutRoomDialog({
   const slugPreview = useMemo(() => slugifyRoomName(name), [name]);
   const canSubmit = !nameError && !submitting;
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  async function handleSubmit(e?: React.FormEvent) {
+    e?.preventDefault();
     if (!canSubmit) return;
     setSubmitting(true);
     setSubmitError(null);
@@ -124,6 +131,49 @@ export function NewHangoutRoomDialog({
     }
   }
 
+  const fields = (
+    <>
+      <FormField label="Name" required error={name.length > 0 ? nameError ?? undefined : undefined}
+        hint={slugPreview ? `Room address: #${slugPreview}` : 'Choose a clear name people will recognize.'}
+        hintTestId={name.length > 0 && nameError ? 'new-hangout-room-name-error' : 'new-hangout-room-slug-preview'}>
+        {wiring => <Input {...wiring} data-autofocus data-testid="new-hangout-room-name" value={name}
+          onChange={e => setName(e.target.value)} placeholder="Team standup" maxLength={NAME_MAX + 10} disabled={submitting} size="sm" />}
+      </FormField>
+      <FormField label="Description" hint="Optional. Explain what people will use this space for.">
+        {wiring => <Textarea {...wiring} data-testid="new-hangout-room-description" value={description}
+          onChange={e => setDescription(e.target.value)} placeholder="Purpose of this space" rows={2} disabled={submitting} />}
+      </FormField>
+      <FormField label="Start with audio only" layout="inline" hint="People join with their cameras off.">
+        {wiring => <Switch aria-labelledby={wiring.labelId} checked={audioOnly} onChange={setAudioOnly}
+          disabled={submitting} size="sm" data-testid="new-hangout-room-audio-only" />}
+      </FormField>
+      <FormField label="Record calls" layout="inline" hint="Record new calls in this hangout. People see a recording notice when they join.">
+        {wiring => <Switch aria-labelledby={wiring.labelId} checked={recordingEnabled} onChange={setRecordingEnabled}
+          disabled={submitting} size="sm" data-testid="new-hangout-room-recording" />}
+      </FormField>
+      {submitError && <InlineAlert tone="error" data-testid="new-hangout-room-error">{submitError}</InlineAlert>}
+    </>
+  );
+
+  if (variant === 'section') {
+    return (
+      <PopoverForm
+        open={open}
+        variant="section"
+        title={title}
+        submitLabel={submitLabel}
+        submitTestId="new-hangout-room-submit"
+        submitDisabled={!canSubmit}
+        busy={submitting}
+        onSubmit={() => void handleSubmit()}
+        onClose={onClose}
+        data-testid="new-hangout-room-form"
+      >
+        {fields}
+      </PopoverForm>
+    );
+  }
+
   return (
     <Modal open={open} onClose={submitting ? () => {} : onClose} title={title}
       maxWidth={440} backdropTestId="new-hangout-room-dialog" dialogKind="form"
@@ -134,25 +184,7 @@ export function NewHangoutRoomDialog({
         </Button>
       </div>}>
       <form id={formId} onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <FormField label="Name" required error={name.length > 0 ? nameError ?? undefined : undefined}
-          hint={slugPreview ? `Room address: #${slugPreview}` : 'Choose a clear name people will recognize.'}
-          hintTestId={name.length > 0 && nameError ? 'new-hangout-room-name-error' : 'new-hangout-room-slug-preview'}>
-          {wiring => <Input {...wiring} data-autofocus data-testid="new-hangout-room-name" value={name}
-            onChange={e => setName(e.target.value)} placeholder="Team standup" maxLength={NAME_MAX + 10} disabled={submitting} size="sm" />}
-        </FormField>
-        <FormField label="Description" hint="Optional. Explain what people will use this space for.">
-          {wiring => <Textarea {...wiring} data-testid="new-hangout-room-description" value={description}
-            onChange={e => setDescription(e.target.value)} placeholder="Purpose of this space" rows={2} disabled={submitting} />}
-        </FormField>
-        <FormField label="Start with audio only" layout="inline" hint="People join with their cameras off.">
-          {wiring => <Switch aria-labelledby={wiring.labelId} checked={audioOnly} onChange={setAudioOnly}
-            disabled={submitting} size="sm" data-testid="new-hangout-room-audio-only" />}
-        </FormField>
-        <FormField label="Record calls" layout="inline" hint="Record new calls in this hangout. People see a recording notice when they join.">
-          {wiring => <Switch aria-labelledby={wiring.labelId} checked={recordingEnabled} onChange={setRecordingEnabled}
-            disabled={submitting} size="sm" data-testid="new-hangout-room-recording" />}
-        </FormField>
-        {submitError && <InlineAlert tone="error" data-testid="new-hangout-room-error">{submitError}</InlineAlert>}
+        {fields}
       </form>
     </Modal>
   );

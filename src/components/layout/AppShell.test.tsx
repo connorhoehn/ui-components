@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { vi } from 'vitest';
 import { AppShell } from './AppShell';
 
 describe('AppShell', () => {
@@ -87,5 +88,60 @@ describe('AppShell', () => {
     const main = container.querySelector('main');
     expect(main?.className).toContain('min-w-0');
     expect(main?.className).toContain('flex-1');
+  });
+
+  describe('rightPane', () => {
+    it('is absent without the slot, and the content is the only column', () => {
+      render(<AppShell header={<div>H</div>}><div>Content</div></AppShell>);
+      expect(screen.queryByTestId('app-shell-right-pane')).not.toBeInTheDocument();
+    });
+
+    it('renders beside the content as a labelled landmark, not a dialog', () => {
+      render(
+        <AppShell header={<div>H</div>} rightPane={<div>Messages</div>} rightPaneLabel="Messages pane" rightPaneWidth={400}>
+          <div>Content</div>
+        </AppShell>,
+      );
+      const pane = screen.getByRole('complementary', { name: 'Messages pane' });
+      expect(pane).toHaveTextContent('Messages');
+      expect(pane.style.width).toBe('400px');
+      expect(screen.getByTestId('app-shell-body')).toContainElement(pane);
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(screen.queryByRole('separator')).not.toBeInTheDocument();
+    });
+
+    it('collapses when the slot goes back to null', () => {
+      const { rerender } = render(<AppShell header={<div>H</div>} rightPane={<div>Pane</div>}><div>C</div></AppShell>);
+      expect(screen.getByTestId('app-shell-right-pane')).toBeInTheDocument();
+      rerender(<AppShell header={<div>H</div>} rightPane={null}><div>C</div></AppShell>);
+      expect(screen.queryByTestId('app-shell-right-pane')).not.toBeInTheDocument();
+    });
+
+    it('resizes from the keyboard within its clamp and reports the width', () => {
+      const onWidth = vi.fn();
+      render(
+        <AppShell header={<div>H</div>} rightPane={<div>Pane</div>} rightPaneResizable rightPaneWidth={300}
+          rightPaneMinWidth={280} rightPaneMaxWidth={340} onRightPaneWidthChange={onWidth}>
+          <div>C</div>
+        </AppShell>,
+      );
+      const handle = screen.getByRole('separator');
+      fireEvent.keyDown(handle, { key: 'ArrowLeft' });
+      expect(onWidth).toHaveBeenLastCalledWith(324);
+      fireEvent.keyDown(handle, { key: 'ArrowLeft' });
+      expect(onWidth).toHaveBeenLastCalledWith(340);
+      fireEvent.keyDown(handle, { key: 'Home' });
+      expect(onWidth).toHaveBeenLastCalledWith(280);
+      expect(screen.getByTestId('app-shell-right-pane').style.width).toBe('280px');
+    });
+
+    it('keeps a fixed sidebar offset without forcing the content to full width', () => {
+      const { container } = render(
+        <AppShell header={<div>H</div>} sidebar={<div>S</div>} rightPane={<div>Pane</div>}><div>C</div></AppShell>,
+      );
+      const main = container.querySelector('main') as HTMLElement;
+      expect(main.style.marginLeft).toBe('260px');
+      expect(main.style.width).toBe('');
+    });
   });
 });

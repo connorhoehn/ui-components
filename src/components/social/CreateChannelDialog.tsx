@@ -8,7 +8,7 @@
 // footer buttons out from under the cursor.
 
 import { useEffect, useState, type RefObject } from 'react';
-import { PopoverForm, PopoverField } from '../shared/PopoverForm';
+import { PopoverForm, PopoverField, type PopoverFormVariant } from '../shared/PopoverForm';
 import SegmentedControl from '../shared/SegmentedControl';
 import type { InlinePopoverPlacement } from '../shared/InlinePopover';
 import { Input } from '../forms/Input';
@@ -34,6 +34,8 @@ export interface CreateChannelDialogProps {
   /** Reject with a reason (e.g. a duplicate name) and it shows inline. */
   onCreate: (input: CreateChannelDialogInput) => Promise<void> | void;
   onClose: () => void;
+  /** 'section' renders the form in the page (above a list, in a side pane) instead of a popover. */
+  variant?: PopoverFormVariant;
   'data-testid'?: string;
 }
 
@@ -52,6 +54,7 @@ export function CreateChannelDialog({
   placement = 'right',
   onCreate,
   onClose,
+  variant = 'popover',
   'data-testid': testId = 'create-channel-dialog',
 }: CreateChannelDialogProps) {
   const [name, setName] = useState('');
@@ -95,6 +98,7 @@ export function CreateChannelDialog({
   return (
     <PopoverForm
       open={open}
+      variant={variant}
       anchor={anchor}
       placement={placement}
       icon={<span className="text-[13px] font-semibold leading-none">#</span>}

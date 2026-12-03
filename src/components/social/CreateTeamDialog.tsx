@@ -4,7 +4,7 @@
 // and the reason shows in place without moving the footer.
 
 import { useEffect, useState, type RefObject } from 'react';
-import { PopoverForm, PopoverField } from '../shared/PopoverForm';
+import { PopoverForm, PopoverField, type PopoverFormVariant } from '../shared/PopoverForm';
 import SegmentedControl from '../shared/SegmentedControl';
 import type { InlinePopoverPlacement } from '../shared/InlinePopover';
 import { Input } from '../forms/Input';
@@ -29,6 +29,8 @@ export interface CreateTeamDialogProps {
   /** Reject with a reason (e.g. a name already taken) and it shows inline. */
   onCreate: (input: CreateTeamDialogInput) => Promise<void> | void;
   onClose: () => void;
+  /** 'section' renders the form in the page (above a list, in a side pane) instead of a popover. */
+  variant?: PopoverFormVariant;
   'data-testid'?: string;
 }
 
@@ -46,6 +48,7 @@ export function CreateTeamDialog({
   placement = 'bottom-end',
   onCreate,
   onClose,
+  variant = 'popover',
   'data-testid': testId = 'create-team-dialog',
 }: CreateTeamDialogProps) {
   const [name, setName] = useState('');
@@ -87,6 +90,7 @@ export function CreateTeamDialog({
   return (
     <PopoverForm
       open={open}
+      variant={variant}
       anchor={anchor}
       placement={placement}
       title="Create a team"

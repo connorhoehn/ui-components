@@ -483,7 +483,7 @@ function entryRank(key, i) {
 /** First-sentence overrides where the source doc comment is a note, not a summary. */
 const DESCRIPTION_OVERRIDE = {
   ConfirmDialog: 'A modal yes/no for a decision that needs a body or a preview; a row\'s or panel\'s own decision uses `ConfirmButton` (in place) instead.',
-  AppShell: 'The app chrome: sidebar, header, optional subheader and the content region, with a toast region by default.',
+  AppShell: 'The app chrome: sidebar, header, optional subheader, the content region and an optional right-hand pane (`rightPane`, resizable) for an app-wide panel beside the page, with a toast region by default.',
   AppLayout: 'The room-shaped app layout: rooms sidebar, presence and nested content, wired to the pipelines run providers.',
   CollectionPage: 'A list/collection page: PageHeader, an optional CollectionToolbar, then the collection content.',
 };

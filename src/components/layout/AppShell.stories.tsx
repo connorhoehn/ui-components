@@ -95,3 +95,20 @@ export const Fill: Story = {
     children: <SplitPane primary={<LongPane label="Primary" />} secondary={<LongPane label="Secondary" />} />,
   },
 };
+
+/** An app-wide pane beside the content (S-7): opened from the footer or header instead of an overlay; drag its left edge. */
+export const WithRightPane: Story = {
+  args: {
+    sidebar: <Sidebar />,
+    header: <Header />,
+    children: <Content />,
+    rightPaneResizable: true,
+    rightPaneLabel: 'Messages',
+    rightPane: (
+      <div className="flex flex-col gap-2 p-4 text-sm text-text-secondary">
+        <span className="font-semibold text-text-primary">Messages</span>
+        <span>Recent conversations live here, beside the page.</span>
+      </div>
+    ),
+  },
+};

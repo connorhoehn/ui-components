@@ -17,6 +17,14 @@ import { cn } from '../../lib/cn';
 
 export type PopoverFormWidth = 'sm' | 'md' | 'lg';
 
+/**
+ * 'popover' (default) floats at its anchor. 'section' renders the same form in
+ * the page flow — a bordered block the host places above a list or in a side
+ * pane — with no overlay, no backdrop and no dialog role. Cancel and Escape
+ * call onClose; the host decides where it sits and when it is shown.
+ */
+export type PopoverFormVariant = 'popover' | 'section';
+
 const WIDTH_CLASS: Record<PopoverFormWidth, string> = {
   sm: 'w-[264px]',
   md: 'w-[320px]',
@@ -62,6 +70,8 @@ export interface PopoverFormProps {
   onClose: () => void;
   /** How wide the panel sits. 'md' (320px) by default — a name fits, a paragraph does not. */
   width?: PopoverFormWidth;
+  /** 'section' renders in the page instead of floating. See PopoverFormVariant. */
+  variant?: PopoverFormVariant;
   children: ReactNode;
   'data-testid'?: string;
 }
@@ -82,6 +92,7 @@ export function PopoverForm({
   onSubmit,
   onClose,
   width = 'md',
+  variant = 'popover',
   children,
   'data-testid': testId = 'popover-form',
 }: PopoverFormProps) {
@@ -102,7 +113,7 @@ export function PopoverForm({
 
   const body = (
     <form
-      className={cn('flex flex-col', WIDTH_CLASS[width])}
+      className={cn('flex flex-col', variant === 'section' ? 'w-full' : WIDTH_CLASS[width])}
       data-testid={testId}
       onSubmit={(e: FormEvent) => { e.preventDefault(); if (!submitDisabled && !busy) onSubmit(); }}
     >
@@ -138,6 +149,20 @@ export function PopoverForm({
 
   // Anchored is the point. Centred is what happens when a caller has no
   // element to point at — still narrow, still the same chrome.
+  if (variant === 'section') {
+    return (
+      <section
+        aria-label={title}
+        className="w-full rounded-lg border border-border bg-surface"
+        onKeyDown={(e) => { if (e.key === 'Escape' && !busy) { e.stopPropagation(); onClose(); } }}
+        data-testid={`${testId}-section`}
+        data-variant="section"
+      >
+        {body}
+      </section>
+    );
+  }
+
   if (!anchor) {
     return (
       <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/20 pt-24" onMouseDown={onClose} data-testid={`${testId}-backdrop`}>

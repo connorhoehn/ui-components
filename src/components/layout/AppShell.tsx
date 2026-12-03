@@ -1,10 +1,10 @@
 // AppShell — top-level application shell compositor.
 //
-// Slots: sidebar?, header, children, toastRegion?, loading?, apiDegraded?
+// Slots: sidebar?, header, children, rightPane?, toastRegion?, loading?, apiDegraded?
 // Composes ToastProvider + optional slots into a structured chrome layout.
 // Presentational — all logic lives in the caller's props.
 
-import type { CSSProperties, ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { ToastProvider } from '../shared/ToastProvider';
 import { ShellRailFoldProvider, type ShellRailFold } from '../shared/railFold';
 import { cn } from '../../lib/cn';
@@ -93,6 +93,93 @@ export interface AppShellProps {
    * fixed sidebar, unchanged.
    */
   sidebarFold?: ShellRailFold;
+  /**
+   * Slot: an app-wide pane on the right of the content, below the chrome — a
+   * panel opened from the footer or header (messages, a conversation, a
+   * detail) that lives beside the page instead of over it. Pass null or
+   * leave it out to collapse it; the content takes the full width again.
+   */
+  rightPane?: ReactNode;
+  /** The pane's width in px. 380 by default. With rightPaneResizable it is the starting width. */
+  rightPaneWidth?: number;
+  /** Draw a drag handle on the pane's left edge (also ArrowLeft/ArrowRight, Home/End). */
+  rightPaneResizable?: boolean;
+  /** Clamp for a resizable pane. 280 and 720 by default. */
+  rightPaneMinWidth?: number;
+  rightPaneMaxWidth?: number;
+  /** Fires with the new width after a drag or key step, so a host can remember it. */
+  onRightPaneWidthChange?: (width: number) => void;
+  /** Accessible name of the pane's landmark. */
+  rightPaneLabel?: string;
+  rightPaneTestId?: string;
+}
+
+const RIGHT_PANE_STEP = 24;
+
+function RightPane({
+  children, width, resizable, min, max, onWidthChange, label, testId, fill,
+}: {
+  children: ReactNode; width: number; resizable: boolean; min: number; max: number;
+  onWidthChange?: (w: number) => void; label: string; testId: string; fill: boolean;
+}) {
+  const clamp = (w: number) => Math.min(max, Math.max(min, Math.round(w)));
+  const [current, setCurrent] = useState(() => clamp(width));
+  useEffect(() => { setCurrent(clamp(width)); }, [width, min, max]); // eslint-disable-line react-hooks/exhaustive-deps
+  const drag = useRef<{ x: number; w: number } | null>(null);
+  const commit = (w: number) => { const next = clamp(w); setCurrent(next); onWidthChange?.(next); };
+
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    drag.current = { x: e.clientX, w: current };
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!drag.current) return;
+    setCurrent(clamp(drag.current.w + (drag.current.x - e.clientX)));
+  };
+  const endDrag = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    onWidthChange?.(current);
+  };
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); commit(current + RIGHT_PANE_STEP); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); commit(current - RIGHT_PANE_STEP); }
+    else if (e.key === 'Home') { e.preventDefault(); commit(min); }
+    else if (e.key === 'End') { e.preventDefault(); commit(max); }
+  };
+
+  return (
+    <aside
+      aria-label={label}
+      data-testid={testId}
+      data-resizable={resizable ? 'true' : 'false'}
+      className={cn(
+        'relative box-border flex shrink-0 flex-col border-l border-[var(--color-border)] bg-[var(--color-surface)]',
+        fill ? 'min-h-0 self-stretch overflow-hidden' : 'sticky top-[var(--app-shell-chrome-h)] h-[calc(100vh-var(--app-shell-chrome-h))] self-start',
+      )}
+      style={{ width: current, maxWidth: '100vw' }}
+    >
+      {resizable && (
+        <div
+          role="separator"
+          aria-orientation="vertical"
+          aria-label={`Resize ${label.toLowerCase()}`}
+          aria-valuemin={min}
+          aria-valuemax={max}
+          aria-valuenow={current}
+          tabIndex={0}
+          data-testid={`${testId}-resize`}
+          className="absolute inset-y-0 -left-1 z-[2] w-2 cursor-col-resize touch-none outline-none hover:bg-[var(--color-primary)]/20 focus-visible:bg-[var(--color-primary)]/30"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onKeyDown={onKeyDown}
+        />
+      )}
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">{children}</div>
+    </aside>
+  );
 }
 
 /** The folded primary rail's width: the 44px strip every folding rail draws. */
@@ -141,8 +228,17 @@ export function AppShell({
   sidebarFullHeight = false,
   layout = 'document',
   sidebarFold,
+  rightPane,
+  rightPaneWidth = 380,
+  rightPaneResizable = false,
+  rightPaneMinWidth = 280,
+  rightPaneMaxWidth = 720,
+  onRightPaneWidthChange,
+  rightPaneLabel = 'Side panel',
+  rightPaneTestId = 'app-shell-right-pane',
 }: AppShellProps) {
   const fill = layout === 'fill';
+  const hasRightPane = rightPane != null && rightPane !== false;
   // In flow when the rail folds: the sidebar is the body row's first column.
   const inFlow = !!sidebar && !!sidebarFold;
   const folded = inFlow && sidebarFold!.folded;
@@ -244,7 +340,7 @@ export function AppShell({
             not fit wraps, folds or scrolls inside its own pane. */}
         <main
           className={cn('relative z-[1] flex min-h-0 min-w-0 flex-1 flex-col bg-[var(--color-surface-panel)]', fill && 'overflow-hidden')}
-          style={sidebar && !inFlow ? { marginLeft: sidebarWidth, width: `calc(100% - ${sidebarWidth}px)` } : undefined}
+          style={sidebar && !inFlow ? (hasRightPane ? { marginLeft: sidebarWidth } : { marginLeft: sidebarWidth, width: `calc(100% - ${sidebarWidth}px)` }) : undefined}
         >
           <div
             // The gutter reads `--ui-page-gutter`, the same token WorkArea,
@@ -261,6 +357,20 @@ export function AppShell({
             {children}
           </div>
         </main>
+        {hasRightPane && (
+          <RightPane
+            width={rightPaneWidth}
+            resizable={rightPaneResizable}
+            min={rightPaneMinWidth}
+            max={rightPaneMaxWidth}
+            onWidthChange={onRightPaneWidthChange}
+            label={rightPaneLabel}
+            testId={rightPaneTestId}
+            fill={fill}
+          >
+            {rightPane}
+          </RightPane>
+        )}
       </div>
 
       {/* Loading overlay */}
