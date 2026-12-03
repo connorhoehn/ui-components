@@ -3498,7 +3498,7 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
                 if (event.key === 'ArrowUp') { event.preventDefault(); recallHistory(1); return; }
                 if (event.key === 'ArrowDown') { event.preventDefault(); recallHistory(-1); }
               }}
-              className="min-w-0 flex-1 border-none bg-transparent font-mono text-xs text-text-primary outline-none placeholder:text-text-tertiary disabled:cursor-not-allowed disabled:text-text-tertiary"
+              className="min-w-0 flex-1 border-none bg-transparent font-mono text-xs text-text-primary outline-none placeholder:text-text-placeholder disabled:cursor-not-allowed disabled:text-text-tertiary"
             />
           </div>
         )}

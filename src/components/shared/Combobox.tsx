@@ -222,7 +222,7 @@ export function Combobox(props: ComboboxProps) {
           onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(-1); }}
           onKeyDown={onKeyDown}
           onClick={() => { if (!open) openAll(); }}
-          className="min-w-[4rem] flex-1 border-0 bg-transparent p-0 font-inherit text-text-primary outline-none placeholder:text-text-tertiary"
+          className="min-w-[4rem] flex-1 border-0 bg-transparent p-0 font-inherit text-text-primary outline-none placeholder:text-text-placeholder"
         />
         {showToggle && (
           <button

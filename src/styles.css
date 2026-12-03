@@ -22,6 +22,9 @@
    * wants 4.5:1. #64748b measures 4.6:1 on the same surface. The dark block
    * below keeps #94a3b8, which is already 7.1:1 there. */
   --color-text-tertiary: #64748b;
+  /* A field's placeholder (2.555.0, U-4): tertiary measured 4.2:1 on a panel
+   * surface; this is 5.0:1 on #e2e8f0 and above on every lighter surface. */
+  --color-text-placeholder: #556274;
   --color-text-disabled: #cbd5e1;
 
   --color-surface: #ffffff;
@@ -335,6 +338,7 @@
   --color-text-primary: #f1f5f9;
   --color-text-secondary: #cbd5e1;
   --color-text-tertiary: #94a3b8;
+  --color-text-placeholder: #94a3b8;
   --color-text-disabled: #475569;
 
   --color-surface: #1e293b;
@@ -2137,6 +2141,7 @@
   --color-text-primary: #cdd6f4;
   --color-text-secondary: #a6adc8;
   --color-text-tertiary: #9399b2;
+  --color-text-placeholder: #9399b2;
   --color-text-disabled: #6c7086;
 
   --color-neutral-bg: rgba(205, 214, 244, 0.12);
@@ -2176,6 +2181,7 @@
      graphite stop under the inset glass they were 4.2:1 and 2.8:1
      (consoleContrast.test.ts holds them at 4.5 and 3). */
   --color-text-tertiary: #c4c6cb;
+  --color-text-placeholder: #c4c6cb;
   --color-text-disabled: #9ea0a7;
 
   --color-neutral-bg: rgba(255, 255, 255, 0.1);

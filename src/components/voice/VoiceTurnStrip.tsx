@@ -42,7 +42,7 @@ const TOOL_TONE: Record<VoiceToolStatus, StatusPillTone> = {
 /** The card options a host may set on the card itself as well as on `pending`; the card prop wins. */
 export type VoiceConfirmCardOptions = Pick<
   VoicePending,
-  'noteDefault' | 'noteLabel' | 'noteMaxLength' | 'confirmLabel' | 'cancelLabel' | 'hideDecisionToggle' | 'clickOnly' | 'submitOnEnter'
+  'noteDefault' | 'noteLabel' | 'noteMaxLength' | 'confirmLabel' | 'cancelLabel' | 'hideDecisionToggle' | 'clickOnly' | 'submitOnEnter' | 'confirmDisabled'
 >;
 
 /** The Confirm button's text for the toggle's current choice. */
@@ -94,6 +94,7 @@ function VoiceConfirmCardBody({
   cancelLabel = pending.cancelLabel ?? (pending.nothingToConfirm ? 'Dismiss' : 'Cancel'),
   hideDecisionToggle = pending.hideDecisionToggle ?? false,
   clickOnly = pending.clickOnly ?? false,
+  confirmDisabled = pending.confirmDisabled ?? false,
   submitOnEnter = pending.submitOnEnter ?? false,
   className,
   'data-testid': testId = 'voice-confirm-card',
@@ -124,6 +125,7 @@ function VoiceConfirmCardBody({
   const [note, setNote] = useState(() => (noteDefault ?? '').slice(0, maxLength));
 
   const confirm = () => {
+    if (confirmDisabled) return;
     if (showNote) pending.onConfirm({ decision, note: note.trim().slice(0, maxLength).trim() });
     else pending.onConfirm();
   };
@@ -155,6 +157,7 @@ function VoiceConfirmCardBody({
       data-testid={testId}
       data-click-only={clickOnly ? '' : undefined}
       data-nothing-to-confirm={nothingToConfirm ? '' : undefined}
+      data-confirm-disabled={confirmDisabled && !nothingToConfirm ? '' : undefined}
       className={cn('rounded-md border border-solid border-warning/40 bg-surface p-3 outline-none focus-visible:ring-2 focus-visible:ring-primary', className)}
     >
       {/* Two lines, then an ellipsis: never a hard cut, never a wall of text. */}
@@ -214,7 +217,7 @@ function VoiceConfirmCardBody({
       ) : null}
       <Inline gap="sm" justify="end">
         <Button variant="secondary" size="sm" onClick={pending.onCancel} data-testid={`${testId}-cancel`}>{cancelLabel}</Button>
-        {nothingToConfirm ? null : <Button variant="primary" size="sm" onClick={confirm} aria-describedby={hint ? hintId : undefined} data-testid={`${testId}-confirm`}>{confirmLabel}</Button>}
+        {nothingToConfirm ? null : <Button variant="primary" size="sm" onClick={confirm} disabled={confirmDisabled} aria-describedby={hint ? hintId : undefined} data-testid={`${testId}-confirm`}>{confirmLabel}</Button>}
       </Inline>
       {hint ? <T size="xs" tone="secondary" as="p" id={hintId} clamp={2} data-testid={`${testId}-hint`}>{hint}</T> : null}
       <T className="sr-only" role="status" aria-live="polite" data-testid={`${testId}-announce`}>{announcement}</T>

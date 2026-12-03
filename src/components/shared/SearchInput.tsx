@@ -83,7 +83,7 @@ const TONE = {
   surface: {
     icon: 'text-[var(--color-text-tertiary)]',
     field:
-      'border-[var(--color-border-field,#d1d5db)] bg-surface text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)]',
+      'border-[var(--color-border-field,#d1d5db)] bg-surface text-[var(--color-text-primary)] placeholder:text-[var(--color-text-placeholder,#556274)] focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)]',
     clear:
       'text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-hover)]',
   },

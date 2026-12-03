@@ -634,7 +634,7 @@ export function CommandPalette({
           data-autofocus
           className={cn(
             'w-full px-3 py-2.5 text-sm border-0 border-b border-border',
-            'outline-none bg-transparent text-text-primary placeholder:text-text-tertiary',
+            'outline-none bg-transparent text-text-primary placeholder:text-text-placeholder',
           )}
           data-testid="command-palette-input"
         />

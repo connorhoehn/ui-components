@@ -76,7 +76,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         className={cn(
           'w-full rounded-md border bg-surface-panel font-inherit text-text-primary',
           'outline-none transition-colors duration-150',
-          'placeholder:text-text-tertiary',
+          'placeholder:text-text-placeholder',
           'focus:bg-surface focus:border-info focus:ring-1 focus:ring-info/40',
           'disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-surface-hover',
           invalid
@@ -127,7 +127,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         aria-invalid={ariaInvalid}
         className={cn(
           'flex-1 min-w-0 bg-transparent font-inherit text-text-primary outline-none',
-          'placeholder:text-text-tertiary',
+          'placeholder:text-text-placeholder',
           'disabled:cursor-not-allowed',
           hasPrefix ? 'pl-0' : size === 'sm' ? 'pl-2' : 'pl-2.5',
           hasSuffix ? 'pr-0' : size === 'sm' ? 'pr-2' : 'pr-2.5',

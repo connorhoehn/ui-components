@@ -65,7 +65,8 @@ describe('SectionLayout narrow', () => {
   it('an empty narrow is the section strip alone; omitted, neither', () => {
     const strip = render(<SectionLayout title="Budgets" items={items} fill="parent" list={list} header={{ title: 'x' }} narrow={{}}><p>t</p></SectionLayout>);
     expect(strip.container.querySelector('[data-subnav-strip]')).toBeTruthy();
-    expect(strip.container.querySelector('[data-narrow]')).toBeNull();
+    // Since 2.555.0 (S-8) the list rail without `narrow.list` takes the automatic form.
+    expect(strip.container.querySelector('[data-narrow-auto]')).toBeTruthy();
     strip.unmount();
     const none = render(<SectionLayout title="Budgets" items={items} fill="parent" header={{ title: 'x' }}><p>t</p></SectionLayout>);
     expect(none.container.querySelector('[data-subnav-strip]')).toBeNull();

@@ -37,8 +37,17 @@
 // not a measurement: the first paint is already right, and a phone, a split
 // window and a narrow side-pane layout all read the same width. Not with
 // `railResize` (a split pane keeps its divider).
+//
+// ## The automatic narrow form (since 2.555.0, S-8)
+//
+// With `narrow` omitted the frame still collapses under 40rem: it reads its
+// own rail for a current row (`aria-current`, or `aria-selected="true"`, the
+// way `GroupedList` marks the open record). None: the list at the full width.
+// One: the record at the full width under a back control ("All <railLabel>"),
+// which shows the list until a row is chosen again. `narrow={false}` keeps the
+// rail beside the record at every width, as before 2.555.0.
 
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { WorkspaceRail, WORKSPACE_RAIL_BACK_CLASS, type WorkspaceRailBack } from './WorkspaceRail';
 import { ChevronIcon } from '../ui/Icons';
@@ -143,8 +152,10 @@ export interface ExplorerLayoutProps {
    * The narrow form (since 2.515.1): under 40rem of the frame's own width one
    * of rail and pane fills it. See `ExplorerNarrow`. Omitted, the rail and the
    * pane sit side by side at every width (unchanged). Ignored with `railResize`.
+   * Since 2.555.0 an omitted `narrow` is the automatic form (see the header
+   * note): the frame reads its rail's current row. `false` turns it off.
    */
-  narrow?: ExplorerNarrow;
+  narrow?: ExplorerNarrow | false;
   className?: string;
   'data-testid'?: string;
 }
@@ -194,10 +205,45 @@ export function ExplorerLayout({
   className,
   'data-testid': testId = 'explorer-layout',
 }: ExplorerLayoutProps) {
-  const narrow = railResize ? undefined : narrowProp;
+  const frameRef = useRef<HTMLDivElement>(null);
+  // The automatic narrow form: the rail's current row decides the side.
+  const auto = !railResize && narrowProp === undefined;
+  const [railKey, setRailKey] = useState<string | null>(null);
+  const [showList, setShowList] = useState(false);
+  const readRail = () => {
+    const rail = frameRef.current?.querySelector(`[data-testid="${testId}-rail"]`);
+    const current = rail?.querySelector('[aria-current]:not([aria-current="false"]), [aria-selected="true"]');
+    return current ? (current.getAttribute('data-row-id') ?? current.getAttribute('href') ?? current.textContent ?? '') : null;
+  };
+  const railKeyRef = useRef<string | null>(null);
+  const syncRail = () => {
+    const next = readRail();
+    if (next === railKeyRef.current) return;
+    railKeyRef.current = next;
+    setRailKey(next);
+    // A different row chosen (a route change, a click): the record again.
+    if (next != null) setShowList(false);
+  };
+  useLayoutEffect(() => { if (auto) syncRail(); });
+  // A rail whose rows render on their own (a list hook inside the rail) changes without this frame rendering.
+  useLayoutEffect(() => {
+    const rail = auto ? frameRef.current?.querySelector(`[data-testid="${testId}-rail"]`) : null;
+    if (!rail || typeof MutationObserver === 'undefined') return;
+    const observer = new MutationObserver(syncRail);
+    observer.observe(rail, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-current', 'aria-selected'] });
+    return () => observer.disconnect();
+  }, [auto, testId]);
+  const onRailClick = auto ? (event: MouseEvent<HTMLDivElement>) => {
+    const rail = frameRef.current?.querySelector(`[data-testid="${testId}-rail"]`);
+    const target = event.target as Element;
+    if (rail?.contains(target) && target.closest('[aria-current]:not([aria-current="false"]), [aria-selected="true"]')) setShowList(false);
+  } : undefined;
+  const narrow: ExplorerNarrow | undefined = railResize || narrowProp === false ? undefined : auto
+    ? { showing: railKey != null && !showList ? 'record' : 'list', onBack: () => setShowList(true),
+        backLabel: railLabel === 'the list' ? 'Back to the list' : `All ${railLabel}` }
+    : narrowProp;
   const list = narrow?.showing === 'list';
   const record = narrow?.showing === 'record';
-  const frameRef = useRef<HTMLDivElement>(null);
   const [frameWidth, setFrameWidth] = useState(0);
   const baseWidth = { xs: 220, sm: 240, ms: 264, md: 300, ml: 320, lg: 368 }[railWidth];
   const minWidth = railResize?.minPx ?? 260;
@@ -210,13 +256,17 @@ export function ExplorerLayout({
   });
   useLayoutEffect(() => {
     const frame = frameRef.current;
-    if (!frame || !railResize) return;
+    // Measured for a resizable rail, and for the narrow form: a folded rail opens at phone width (below).
+    if (!frame || (!railResize && !narrow)) return;
     const update = () => setFrameWidth(frame.getBoundingClientRect().width);
     update();
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
     observer?.observe(frame);
     return () => observer?.disconnect();
-  }, [!!railResize]);
+  }, [!!railResize, !!narrow]);
+  // Under 40rem with the narrow form the list is the page (or hidden behind the record), so a reader's
+  // fold does not apply there: the rail draws open and offers no fold control (S-8, 2.555.0).
+  const phone = !!narrow && frameWidth > 0 && frameWidth < 640;
   const limit = frameWidth > 0 ? Math.min(maxWidth, Math.max(minWidth, frameWidth - 480)) : maxWidth;
   const drawnWidth = railCollapsed ? 36 : Math.min(limit, Math.max(minWidth, preferredWidth));
   const resize = (width: number) => {
@@ -288,13 +338,14 @@ export function ExplorerLayout({
   const railNode = <WorkspaceRail title={railTitle} label="Explorer" actions={railResize ? <>{railActions}{resizeAction}</> : railActions} header={railHeader} footer={railFooter}
         width={railWidth} {...(typeof railCount === 'number' ? { count: railCount } : {})} heading={railHeading}
         className={railResize ? 'w-full' : list ? '@max-[40rem]:h-auto @max-[40rem]:w-full @max-[40rem]:flex-1 @max-[40rem]:border-r-0' : record ? '@max-[40rem]:hidden' : undefined}
-        {...(railCountStyle ? { countStyle: railCountStyle } : {})} {...(railBack ? { back: railBack } : {})} collapsed={railCollapsed} onToggle={onToggleRail}
+        {...(railCountStyle ? { countStyle: railCountStyle } : {})} {...(railBack ? { back: railBack } : {})} collapsed={railCollapsed && !phone} onToggle={phone ? undefined : onToggleRail}
         toggleLabel={`${railCollapsed ? 'Show' : 'Hide'} ${railLabel}`} data-testid={`${testId}-rail`}>
         {rail}
       </WorkspaceRail>;
   const frame = (
     <div ref={frameRef} data-testid={testId} className={cn('flex h-full min-h-0', header ? 'min-w-0 flex-1' : className, narrow && '@max-[40rem]:flex-col')}
-      {...(narrow ? { 'data-narrow': narrow.showing } : {})}>
+      {...(narrow ? { 'data-narrow': narrow.showing } : {})} {...(auto ? { 'data-narrow-auto': '' } : {})}
+      {...(onRailClick ? { onClickCapture: onRailClick } : {})}>
       {railResize ? <SplitPane primary={railNode} secondary={columns} className="min-w-0 flex-1"
         ratio={frameWidth > 0 ? drawnWidth / frameWidth : 0.25} onRatioChange={ratio => resize(ratio * frameWidth)}
         minPrimaryPx={minWidth} minSecondaryPx={480} resizable={!railCollapsed}

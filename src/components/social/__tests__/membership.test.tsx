@@ -136,11 +136,46 @@ describe('MembersPanel', () => {
     fireEvent.click(screen.getByTestId('members-panel-add'));
     expect(onAdd).toHaveBeenCalled();
     fireEvent.click(screen.getByTestId('members-panel-remove-carol'));
-    expect(onRemove).toHaveBeenCalledWith('carol');
+    expect(onRemove).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTestId('members-panel-confirm-remove-carol'));
+    expect(onRemove).toHaveBeenCalledWith('carol', '');
     cleanup();
     render(<MembersPanel members={MEMBERS} currentUserId="carol" onRemove={onRemove} />);
     expect(screen.queryByTestId('members-panel-remove-eve')).toBeNull();
     expect(screen.getByTestId('members-panel-remove-carol').getAttribute('aria-label')).toBe('Leave');
+  });
+  it('asks in the row before removing (2.555.0): an optional reason, Remove or Keep', async () => {
+    const onRemove = vi.fn(() => Promise.resolve());
+    render(<MembersPanel members={MEMBERS} canManage currentUserId="eve" onRemove={onRemove} removeReason removeFrom="Platform" />);
+    fireEvent.click(screen.getByTestId('members-panel-remove-carol'));
+    const ask = screen.getByRole('group', { name: 'Remove Carol Johnson from Platform?' });
+    expect(ask.getAttribute('data-action-kind')).toBe('delete');
+    // The question has focus at once, so a keyboard reader lands in it.
+    expect(document.activeElement).toBe(screen.getByTestId('members-panel-reason-carol'));
+    fireEvent.click(screen.getByTestId('members-panel-keep-carol'));
+    expect(screen.queryByTestId('members-panel-confirm-carol')).toBeNull();
+    expect(onRemove).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTestId('members-panel-remove-carol'));
+    fireEvent.change(screen.getByTestId('members-panel-reason-carol'), { target: { value: '  Moved team  ' } });
+    await act(async () => { fireEvent.click(screen.getByTestId('members-panel-confirm-remove-carol')); });
+    expect(onRemove).toHaveBeenCalledWith('carol', 'Moved team');
+    expect(screen.queryByTestId('members-panel-confirm-carol')).toBeNull();
+  });
+  it('Escape keeps the member; Leave asks "Leave …?"; canRemove hides a row\'s Remove; confirmRemove={false} removes at once', () => {
+    const onRemove = vi.fn();
+    render(<MembersPanel members={MEMBERS} canManage currentUserId="carol" onRemove={onRemove} removeFrom="Platform"
+      canRemove={(m) => m.role !== 'owner'} />);
+    expect(screen.queryByTestId('members-panel-remove-eve')).toBeNull();
+    fireEvent.click(screen.getByTestId('members-panel-remove-carol'));
+    expect(screen.getByRole('group', { name: 'Leave Platform?' })).toBeTruthy();
+    expect(screen.queryByTestId('members-panel-reason-carol')).toBeNull();
+    fireEvent.keyDown(screen.getByTestId('members-panel-confirm-carol'), { key: 'Escape' });
+    expect(screen.queryByTestId('members-panel-confirm-carol')).toBeNull();
+    expect(onRemove).not.toHaveBeenCalled();
+    cleanup();
+    render(<MembersPanel members={MEMBERS} canManage currentUserId="eve" onRemove={onRemove} confirmRemove={false} />);
+    fireEvent.click(screen.getByTestId('members-panel-remove-carol'));
+    expect(onRemove).toHaveBeenCalledWith('carol', '');
   });
   it('explains an open channel', () => {
     render(<MembersPanel members={[]} open onAdd={vi.fn()} />);

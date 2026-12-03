@@ -1509,7 +1509,7 @@ export function ChatPanel({
   currentUserId,
   reactionsFor,
   onToggleReaction,
-  onReply,
+  onReply: onReplyProp,
   reply,
   onCancelReply,
   onForwardMessage,
@@ -1600,6 +1600,21 @@ export function ChatPanel({
   const fills = fill ?? (dock?.fillsHeight ?? false);
   const [inputValue, setInputValue] = useState('');
   const listRef = useRef<HTMLDivElement>(null);
+  // Reply moves focus to the composer (2.555.0, U-4, audit CM-30): left on the
+  // action bar, the bar stayed open and the next keystrokes were lost. A frame
+  // later, so a host's reply banner has rendered; the slot composer or the
+  // built-in field, whichever this panel draws.
+  const panelRef = useRef<HTMLDivElement>(null);
+  const onReply = onReplyProp ? (message: ChatMessage) => {
+    onReplyProp(message);
+    const focusComposer = () => {
+      const root = panelRef.current;
+      const zone = root?.querySelector<HTMLElement>('[data-testid="chat-panel-composer-slot"]') ?? root?.querySelector<HTMLElement>('[data-chat-panel-composer]');
+      const field = zone?.querySelector<HTMLElement>('textarea:not([disabled]), [contenteditable="true"], input[type="text"]:not([disabled]), input:not([type]):not([disabled])');
+      field?.focus();
+    };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(focusComposer); else setTimeout(focusComposer, 0);
+  } : undefined;
   const typingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const canLoadMore = !!onLoadMore && hasMore !== false;
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -2998,6 +3013,7 @@ export function ChatPanel({
 
   const panel = (
     <div
+      ref={panelRef}
       data-testid="chat-panel"
       className={cn(
         // Deliberately NOT font-mono: a conversation is prose, not a
@@ -3250,7 +3266,7 @@ export function ChatPanel({
           {composer}
         </div>
       ) : (
-      <div className="flex shrink-0 flex-col gap-1">
+      <div className="flex shrink-0 flex-col gap-1" data-chat-panel-composer="">
       {reply && (
         <QuoteBlock
           quote={reply}

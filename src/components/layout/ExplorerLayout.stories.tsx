@@ -935,3 +935,28 @@ export const RailWidthXs: Story = {
     </div>
   ),
 };
+
+// S-8 (2.555.0): at phone width with `narrow` omitted the frame reads its
+// rail's current row. No row open: the list fills the width. Choose one: the
+// record fills it under "All guides", which shows the list again.
+function PhoneAutoNarrowDemo() {
+  const [current, setCurrent] = useState<string | null>(null);
+  const rows = [
+    { id: 'idle', groupId: 'recent', title: 'Propose an idle-capacity teardown', subline: 'Procedure · Published · 16h' },
+    { id: 'sso', groupId: 'recent', title: 'Bring SSO up on a new origin', subline: 'Procedure · Published · 18h' },
+    { id: 'ci', groupId: 'recent', title: 'Rerun-and-diff triage for a flaky CI test', subline: 'Runbook · Published · 19h' },
+  ];
+  return (
+    <div className="h-[844px] w-[390px] border border-border">
+      <ExplorerLayout railLabel="guides" railTitle="Guides" railHeading="caption" panePadding="md"
+        rail={<GroupedList groupHeading="label" currentStyle="bar" {...(current ? { currentId: current } : {})} onOpenRow={(row) => setCurrent(row.id)}
+          groups={[{ id: 'recent', title: 'Recently updated', count: rows.length }]} rows={rows} />}>
+        <DetailSection title={rows.find((r) => r.id === current)?.title ?? 'Pick a guide'} first>
+          <ProcedureSteps steps={[{ id: '1', title: 'Read the guide', body: 'Each step runs as you.' }]} />
+        </DetailSection>
+      </ExplorerLayout>
+    </div>
+  );
+}
+
+export const PhoneAutoNarrow: Story = { render: () => <PhoneAutoNarrowDemo /> };

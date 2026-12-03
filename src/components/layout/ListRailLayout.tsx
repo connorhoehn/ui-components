@@ -66,9 +66,11 @@ export interface ListRailLayoutProps {
    * list rail and the record stop sitting side by side. `showing: 'list'`: the
    * header (trail, title), then the rail as the page's list at the full width.
    * `showing: 'record'`: the record at the full width under a back control
-   * that calls `onBack`. Omitted: side by side at every width (unchanged).
+   * that calls `onBack`. Omitted (since 2.555.0, S-8): the automatic form,
+   * read from the rail's current row (`ExplorerLayout`). `false`: side by
+   * side at every width.
    */
-  narrow?: ExplorerNarrow;
+  narrow?: ExplorerNarrow | false;
   className?: string;
   'data-testid'?: string;
 }
@@ -93,7 +95,7 @@ export function ListRailLayout({
       railLabel={list.label}
       rail={list.body}
       {...(fold ? { railCollapsed: fold.folded, onToggleRail: fold.onToggle } : {})}
-      {...(narrow ? { narrow } : {})}
+      {...(narrow !== undefined ? { narrow } : {})}
       panePadding="none"
       asidePlacement="beside"
       aside={aside}

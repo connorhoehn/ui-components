@@ -641,3 +641,17 @@ describe('ConversationComposer — read-only keeps a visible, disabled editor (2
   });
 });
 
+
+describe('ComposerRecipientSelect width (2.555.0, U-4)', () => {
+  it('is not capped at 12rem, so "Design review · Huddle" is not cut off; it may shrink in a narrow row', async () => {
+    const { ComposerRecipientSelect } = await import('../ConversationComposer');
+    render(<ComposerRecipientSelect id="to" value="h" onChange={() => undefined}
+      recipients={[{ id: 'h', label: 'Design review · Huddle' }]} data-testid="to" />);
+    const select = screen.getByTestId('to');
+    expect(select.className).not.toContain('max-w-[12rem]');
+    expect(select.className).toContain('max-w-[20rem]');
+    const box = select.closest('[data-composer-to]')!;
+    expect(box.className).toContain('min-w-0');
+    expect(box.className).not.toContain('shrink-0');
+  });
+});

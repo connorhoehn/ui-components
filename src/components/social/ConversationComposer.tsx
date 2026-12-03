@@ -300,10 +300,12 @@ export function ComposerRecipientSelect({ id, value, recipients, onChange, readO
     options: recipients.filter((r) => r.group === label).map((r) => ({ value: r.id, label: r.label, ...(r.disabled ? { disabled: true } : {}) })),
   }));
   return (
-    <Inline gap="xs" align="center" wrap={false} className="ml-1 min-w-0 shrink-0 self-start rounded-md border border-border bg-surface pl-2">
+    // 20rem, not 12rem (2.555.0, U-4: "Design review · Huddle" was cut off);
+    // the box may shrink in a narrow row and the select truncates inside it.
+    <Inline gap="xs" align="center" wrap={false} data-composer-to="" className="ml-1 min-w-0 max-w-full self-start rounded-md border border-border bg-surface pl-2">
       <Text size="xs" tone="secondary" className="shrink-0">To:</Text>
       <Select id={id} aria-label="Chat recipient" value={value ?? ''} size="sm" placeholder="Choose a destination"
-        wrapperClassName="max-w-[12rem]" className="max-w-[12rem] truncate border-0 bg-transparent pr-7 text-xs font-medium"
+        wrapperClassName="min-w-0 max-w-[20rem]" className="max-w-[20rem] truncate border-0 bg-transparent pr-7 text-xs font-medium"
         options={flat} groups={groups} chevron="custom" {...(testId ? { 'data-testid': testId } : {})}
         {...(readOnlyWayOut ? { 'data-composer-readonly-allow': readOnlyWayOut } : {})}
         {...(disabled ? { disabled: true } : {})}

@@ -1,3 +1,15 @@
+## 2.555.0
+
+Phone width first, and four small ones from the portal's ledger (U-4, S-8). One behaviour changes without a host asking: a list-rail frame with no `narrow` now collapses at phone width; `narrow={false}` keeps the old layout.
+
+- **A list-rail frame collapses at phone width by itself (S-8).** `ExplorerLayout`, and so `ListRailLayout`, `MasterDetailPage` and `SectionLayout`'s list, used to keep a 220-300px rail beside the record at any width unless the host passed `narrow`, which squeezed the record to a sliver at 390px. With `narrow` omitted the frame is now its own size container and, under 40rem of its width, reads its rail for a current row (`aria-current`, or `aria-selected="true"`, as `GroupedList` marks the open record). No current row: the list at the full width. A current row: the record at the full width under a back control ("All <railLabel>"), which shows the list until a row is chosen again. The frame carries `data-narrow-auto`. A host's own `narrow` still wins; `narrow={false}` opts out; a resizable rail (`railResize`) is unchanged. Under 40rem with either narrow form a folded rail (`fold`, `railCollapsed`) draws open and offers no fold control, since the list is the page there.
+- **`MembersPanel` asks before removing.** Remove (and Leave on your own row) opens a question in the row, "Remove Carol from Platform?", with Remove or Keep (Escape keeps; focus goes to the question and back to Remove). New props: `removeReason` (an optional reason field, passed as `onRemove(userId, reason)`), `removeFrom` (the place named in the question), `canRemove(member)` (a row the host will not let go, such as the only owner), `confirmRemove={false}` (remove at once). `onRemove` may return a promise; the row's buttons stay disabled until it settles.
+- **Reply moves focus to the composer (audit CM-30).** Choosing Reply on a message's action bar left focus on the bar, which stayed open and swallowed the next keystrokes. `ChatPanel` now focuses the composer a frame later: the host's slot composer or the built-in field.
+- **`VoiceConfirmCard` `confirmDisabled`.** Confirm shows but cannot be pressed yet (a reason still to give), described by the hint; the card carries `data-confirm-disabled`. On `pending` or on the card.
+- **The composer's "To:" picker is wider.** Capped at 20rem instead of 12rem, so "Design review · Huddle" is not cut off; its box may shrink in a narrow row and the select truncates inside it (`data-composer-to`).
+- **Field placeholders clear 4.5:1.** A new `--color-text-placeholder` token (#556274 in light, 5.0:1 on #e2e8f0) for `Input`, `Textarea`, `Combobox`, `SearchInput`, `CommandPalette`, `ChatComposer` and the rich composer's command field; tertiary measured 4.2:1 on a panel surface. Dark themes keep their tertiary value.
+- Tests: `ListRailLayout.auto.test.tsx`, `membership.test.tsx`, `ChatPanel.replyFocus.test.tsx`, `voiceConfirmDisabled.test.tsx`, `placeholderContrast.test.tsx`, `ConversationComposer.test.tsx`. Story: `Layout/ExplorerLayout` › `PhoneAutoNarrow`.
+
 ## 2.554.1
 
 Three defects the first host use of 2.554.0 turned up in a browser. A host changes nothing to pick them up.

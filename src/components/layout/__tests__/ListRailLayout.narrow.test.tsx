@@ -9,8 +9,8 @@ afterEach(cleanup);
 
 describe('ListRailLayout narrow form (2.515.1)', () => {
   const list = { title: 'Sessions', count: 2, label: 'sessions', body: <ul><li>row</li></ul> };
-  it('omitted: no size container, no narrow classes, no back control', () => {
-    render(<ListRailLayout list={list} header={<h1>Logging</h1>}><p>record</p></ListRailLayout>);
+  it('false: no size container, no narrow classes, no back control', () => {
+    render(<ListRailLayout list={list} header={<h1>Logging</h1>} narrow={false}><p>record</p></ListRailLayout>);
     expect(screen.queryByTestId('explorer-layout-container')).toBeNull();
     expect(screen.getByTestId('explorer-layout').className).not.toContain('@max-[40rem]');
     expect(screen.getByTestId('explorer-layout-rail').className).not.toContain('@max-[40rem]');
