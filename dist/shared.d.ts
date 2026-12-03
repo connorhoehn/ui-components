@@ -508,7 +508,7 @@ export declare function applyModelChannel(el: ModelViewerElementLike | null | un
  * AppShell wraps its children in a ToastProvider by default.
  * Pass `toastRegion={null}` to opt out (e.g. parent already has one).
  */
-export declare function AppShell({ sidebar, header, subheader, children, toastRegion, loading, apiDegraded, commandPalette, className, sidebarWidth, headerHeight, subheaderHeight, subheaderInset, contentPadding, sidebarClassName, sidebarLabel, sidebarTestId, subheaderTestId, sidebarFullHeight, layout, sidebarFold, }: AppShellProps): JSX.Element;
+export declare function AppShell({ sidebar, header, subheader, children, toastRegion, loading, apiDegraded, commandPalette, className, sidebarWidth, headerHeight, subheaderHeight, subheaderInset, contentPadding, sidebarClassName, sidebarLabel, sidebarTestId, subheaderTestId, sidebarFullHeight, layout, sidebarFold, rightPane, rightPaneWidth, rightPaneResizable, rightPaneMinWidth, rightPaneMaxWidth, onRightPaneWidthChange, rightPaneLabel, rightPaneTestId, }: AppShellProps): JSX.Element;
 
 export declare interface AppShellProps {
     /** Slot: full-height left sidebar (CollapsibleSidebar etc.) */
@@ -594,6 +594,25 @@ export declare interface AppShellProps {
      * fixed sidebar, unchanged.
      */
     sidebarFold?: ShellRailFold;
+    /**
+     * Slot: an app-wide pane on the right of the content, below the chrome — a
+     * panel opened from the footer or header (messages, a conversation, a
+     * detail) that lives beside the page instead of over it. Pass null or
+     * leave it out to collapse it; the content takes the full width again.
+     */
+    rightPane?: ReactNode;
+    /** The pane's width in px. 380 by default. With rightPaneResizable it is the starting width. */
+    rightPaneWidth?: number;
+    /** Draw a drag handle on the pane's left edge (also ArrowLeft/ArrowRight, Home/End). */
+    rightPaneResizable?: boolean;
+    /** Clamp for a resizable pane. 280 and 720 by default. */
+    rightPaneMinWidth?: number;
+    rightPaneMaxWidth?: number;
+    /** Fires with the new width after a drag or key step, so a host can remember it. */
+    onRightPaneWidthChange?: (width: number) => void;
+    /** Accessible name of the pane's landmark. */
+    rightPaneLabel?: string;
+    rightPaneTestId?: string;
 }
 
 /** An arrow pointing right: "go on" — a link action, "Prepare run →". Since 2.385.0. */
@@ -8635,7 +8654,7 @@ export declare function PopoverField({ label, hint, children, 'data-testid': tes
 /** The lowest y a popover anchored at `anchor` may reach: the viewport, or a keep-out surface below the anchor. */
 export declare function popoverFloor(anchor: DOMRect | null, viewportHeight: number, doc?: Document): number;
 
-export declare function PopoverForm({ open, anchor, placement, title, subtitle, icon, submitLabel, submitSlot, submitTestId, submitDisabled, busy, error, onSubmit, onClose, width, children, 'data-testid': testId, }: PopoverFormProps): JSX.Element | null;
+export declare function PopoverForm({ open, anchor, placement, title, subtitle, icon, submitLabel, submitSlot, submitTestId, submitDisabled, busy, error, onSubmit, onClose, width, variant, children, 'data-testid': testId, }: PopoverFormProps): JSX.Element | null;
 
 export declare interface PopoverFormProps {
     open: boolean;
@@ -8676,9 +8695,19 @@ export declare interface PopoverFormProps {
     onClose: () => void;
     /** How wide the panel sits. 'md' (320px) by default — a name fits, a paragraph does not. */
     width?: PopoverFormWidth;
+    /** 'section' renders in the page instead of floating. See PopoverFormVariant. */
+    variant?: PopoverFormVariant;
     children: ReactNode;
     'data-testid'?: string;
 }
+
+/**
+ * 'popover' (default) floats at its anchor. 'section' renders the same form in
+ * the page flow — a bordered block the host places above a list or in a side
+ * pane — with no overlay, no backdrop and no dialog role. Cancel and Escape
+ * call onClose; the host decides where it sits and when it is shown.
+ */
+export declare type PopoverFormVariant = 'popover' | 'section';
 
 export declare type PopoverFormWidth = 'sm' | 'md' | 'lg';
 

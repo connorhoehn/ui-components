@@ -6,7 +6,7 @@ import { t as h } from "./EmptyState-BUeW7XOr.js";
 import { a as g, d as _, i as v } from "./railType-DDG1ak8-.js";
 import { n as ee } from "./Tabs-ChyOmBFc.js";
 import { n as y } from "./Avatar-BWzSZ73h.js";
-import { $ as b, g as x, it as te, nt as S, tt as C } from "./ChatPanel-qgr6WcZN.js";
+import { $ as b, g as x, nt as S, ot as te, tt as C } from "./ChatPanel-Ds_4b_n9.js";
 import { t as w } from "./formatBytes-05ivRSJY.js";
 import { useState as ne } from "react";
 import { Fragment as T, jsx as E, jsxs as D } from "react/jsx-runtime";

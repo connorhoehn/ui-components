@@ -3034,7 +3034,7 @@ export declare interface NetworkShimOptions {
  */
 export declare function newestActivityFirst(events: RMActivityEvent[]): RMActivityEvent[];
 
-export declare function NewHangoutRoomDialog({ open, onClose, onCreate, onCreated, defaultVisibility, title, submitLabel, }: NewHangoutRoomDialogProps): JSX.Element;
+export declare function NewHangoutRoomDialog({ open, onClose, onCreate, onCreated, defaultVisibility, title, submitLabel, variant, }: NewHangoutRoomDialogProps): JSX.Element;
 
 export declare interface NewHangoutRoomDialogProps {
     open: boolean;
@@ -3048,6 +3048,11 @@ export declare interface NewHangoutRoomDialogProps {
     /** Name the parent resource in a host that calls these hangouts. */
     title?: string;
     submitLabel?: string;
+    /**
+     * 'modal' (default) as before. 'section' renders the same fields in the page
+     * (above the room list, in a side pane) with Cancel, and no overlay.
+     */
+    variant?: 'modal' | 'section';
 }
 
 declare interface NotificationBellProps {

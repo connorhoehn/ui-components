@@ -103,7 +103,7 @@ export declare interface ActivityResponse {
     nextKey: string | null;
 }
 
-export declare function AddPeoplePicker({ open, onClose, candidates, onAdd, title, searchPlaceholder, emptyMessage, confirmLabel, busy, error, 'data-testid': testId, }: AddPeoplePickerProps): JSX.Element;
+export declare function AddPeoplePicker({ open, onClose, candidates, onAdd, title, searchPlaceholder, emptyMessage, confirmLabel, busy, error, variant, 'data-testid': testId, }: AddPeoplePickerProps): JSX.Element;
 
 export declare interface AddPeoplePickerCandidate {
     userId: string;
@@ -125,6 +125,11 @@ export declare interface AddPeoplePickerProps {
     busy?: boolean;
     /** A refusal from the server, shown in place. */
     error?: string | null;
+    /**
+     * 'modal' (default) as before. 'section' renders the picker in the page — a
+     * bordered block with Cancel and the confirm — with no overlay.
+     */
+    variant?: 'modal' | Extract<PopoverFormVariant, 'section'>;
     'data-testid'?: string;
 }
 
@@ -2499,7 +2504,7 @@ export declare interface ConversationSurfaceProps {
     'data-testid'?: string;
 }
 
-export declare function CreateChannelDialog({ open, teamName, busy, anchor, placement, onCreate, onClose, 'data-testid': testId, }: CreateChannelDialogProps): JSX.Element;
+export declare function CreateChannelDialog({ open, teamName, busy, anchor, placement, onCreate, onClose, variant, 'data-testid': testId, }: CreateChannelDialogProps): JSX.Element;
 
 export declare interface CreateChannelDialogInput {
     name: string;
@@ -2517,6 +2522,8 @@ export declare interface CreateChannelDialogProps {
     /** Reject with a reason (e.g. a duplicate name) and it shows inline. */
     onCreate: (input: CreateChannelDialogInput) => Promise<void> | void;
     onClose: () => void;
+    /** 'section' renders the form in the page (above a list, in a side pane) instead of a popover. */
+    variant?: PopoverFormVariant;
     'data-testid'?: string;
 }
 
@@ -2539,7 +2546,7 @@ export declare interface CreateRunPanelRendererOptions {
     'data-testid'?: string;
 }
 
-export declare function CreateTeamDialog({ open, busy, anchor, placement, onCreate, onClose, 'data-testid': testId, }: CreateTeamDialogProps): JSX.Element;
+export declare function CreateTeamDialog({ open, busy, anchor, placement, onCreate, onClose, variant, 'data-testid': testId, }: CreateTeamDialogProps): JSX.Element;
 
 export declare interface CreateTeamDialogInput {
     name: string;
@@ -2556,6 +2563,8 @@ export declare interface CreateTeamDialogProps {
     /** Reject with a reason (e.g. a name already taken) and it shows inline. */
     onCreate: (input: CreateTeamDialogInput) => Promise<void> | void;
     onClose: () => void;
+    /** 'section' renders the form in the page (above a list, in a side pane) instead of a popover. */
+    variant?: PopoverFormVariant;
     'data-testid'?: string;
 }
 
@@ -3608,6 +3617,14 @@ export declare interface PinnedMessagesPanelProps {
     className?: string;
     'data-testid'?: string;
 }
+
+/**
+ * 'popover' (default) floats at its anchor. 'section' renders the same form in
+ * the page flow — a bordered block the host places above a list or in a side
+ * pane — with no overlay, no backdrop and no dialog role. Cancel and Escape
+ * call onClose; the host decides where it sits and when it is shown.
+ */
+declare type PopoverFormVariant = 'popover' | 'section';
 
 export declare function PostFeed({ idToken, roomId, onMessage }: PostFeedProps): JSX.Element;
 

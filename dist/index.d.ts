@@ -536,7 +536,7 @@ export declare interface AddDocumentCommentOptions {
     anchor?: DocumentCommentAnchor;
 }
 
-export declare function AddPeoplePicker({ open, onClose, candidates, onAdd, title, searchPlaceholder, emptyMessage, confirmLabel, busy, error, 'data-testid': testId, }: AddPeoplePickerProps): JSX.Element;
+export declare function AddPeoplePicker({ open, onClose, candidates, onAdd, title, searchPlaceholder, emptyMessage, confirmLabel, busy, error, variant, 'data-testid': testId, }: AddPeoplePickerProps): JSX.Element;
 
 export declare interface AddPeoplePickerCandidate {
     userId: string;
@@ -558,6 +558,11 @@ export declare interface AddPeoplePickerProps {
     busy?: boolean;
     /** A refusal from the server, shown in place. */
     error?: string | null;
+    /**
+     * 'modal' (default) as before. 'section' renders the picker in the page — a
+     * bordered block with Cancel and the confirm — with no overlay.
+     */
+    variant?: 'modal' | Extract<PopoverFormVariant, 'section'>;
     'data-testid'?: string;
 }
 
@@ -1563,7 +1568,7 @@ export declare interface Approver {
  * AppShell wraps its children in a ToastProvider by default.
  * Pass `toastRegion={null}` to opt out (e.g. parent already has one).
  */
-export declare function AppShell({ sidebar, header, subheader, children, toastRegion, loading, apiDegraded, commandPalette, className, sidebarWidth, headerHeight, subheaderHeight, subheaderInset, contentPadding, sidebarClassName, sidebarLabel, sidebarTestId, subheaderTestId, sidebarFullHeight, layout, sidebarFold, }: AppShellProps): JSX.Element;
+export declare function AppShell({ sidebar, header, subheader, children, toastRegion, loading, apiDegraded, commandPalette, className, sidebarWidth, headerHeight, subheaderHeight, subheaderInset, contentPadding, sidebarClassName, sidebarLabel, sidebarTestId, subheaderTestId, sidebarFullHeight, layout, sidebarFold, rightPane, rightPaneWidth, rightPaneResizable, rightPaneMinWidth, rightPaneMaxWidth, onRightPaneWidthChange, rightPaneLabel, rightPaneTestId, }: AppShellProps): JSX.Element;
 
 export declare interface AppShellProps {
     /** Slot: full-height left sidebar (CollapsibleSidebar etc.) */
@@ -1649,6 +1654,25 @@ export declare interface AppShellProps {
      * fixed sidebar, unchanged.
      */
     sidebarFold?: ShellRailFold;
+    /**
+     * Slot: an app-wide pane on the right of the content, below the chrome — a
+     * panel opened from the footer or header (messages, a conversation, a
+     * detail) that lives beside the page instead of over it. Pass null or
+     * leave it out to collapse it; the content takes the full width again.
+     */
+    rightPane?: ReactNode;
+    /** The pane's width in px. 380 by default. With rightPaneResizable it is the starting width. */
+    rightPaneWidth?: number;
+    /** Draw a drag handle on the pane's left edge (also ArrowLeft/ArrowRight, Home/End). */
+    rightPaneResizable?: boolean;
+    /** Clamp for a resizable pane. 280 and 720 by default. */
+    rightPaneMinWidth?: number;
+    rightPaneMaxWidth?: number;
+    /** Fires with the new width after a drag or key step, so a host can remember it. */
+    onRightPaneWidthChange?: (width: number) => void;
+    /** Accessible name of the pane's landmark. */
+    rightPaneLabel?: string;
+    rightPaneTestId?: string;
 }
 
 /**
@@ -8298,7 +8322,7 @@ export declare interface CopyIdButtonProps {
 /** A static-draw Float32 array buffer, the only buffer shape these backdrops use. */
 export declare function createArrayBuffer(gl: WebGLContextLike, data: Float32Array): WebGLBuffer | null;
 
-export declare function CreateChannelDialog({ open, teamName, busy, anchor, placement, onCreate, onClose, 'data-testid': testId, }: CreateChannelDialogProps): JSX.Element;
+export declare function CreateChannelDialog({ open, teamName, busy, anchor, placement, onCreate, onClose, variant, 'data-testid': testId, }: CreateChannelDialogProps): JSX.Element;
 
 export declare interface CreateChannelDialogInput {
     name: string;
@@ -8316,6 +8340,8 @@ export declare interface CreateChannelDialogProps {
     /** Reject with a reason (e.g. a duplicate name) and it shows inline. */
     onCreate: (input: CreateChannelDialogInput) => Promise<void> | void;
     onClose: () => void;
+    /** 'section' renders the form in the page (above a list, in a side pane) instead of a popover. */
+    variant?: PopoverFormVariant;
     'data-testid'?: string;
 }
 
@@ -8399,7 +8425,7 @@ export declare interface CreateRunPanelRendererOptions {
     'data-testid'?: string;
 }
 
-export declare function CreateTeamDialog({ open, busy, anchor, placement, onCreate, onClose, 'data-testid': testId, }: CreateTeamDialogProps): JSX.Element;
+export declare function CreateTeamDialog({ open, busy, anchor, placement, onCreate, onClose, variant, 'data-testid': testId, }: CreateTeamDialogProps): JSX.Element;
 
 export declare interface CreateTeamDialogInput {
     name: string;
@@ -8416,6 +8442,8 @@ export declare interface CreateTeamDialogProps {
     /** Reject with a reason (e.g. a name already taken) and it shows inline. */
     onCreate: (input: CreateTeamDialogInput) => Promise<void> | void;
     onClose: () => void;
+    /** 'section' renders the form in the page (above a list, in a side pane) instead of a popover. */
+    variant?: PopoverFormVariant;
     'data-testid'?: string;
 }
 
@@ -20095,7 +20123,7 @@ export declare function PopoverField({ label, hint, children, 'data-testid': tes
 /** The lowest y a popover anchored at `anchor` may reach: the viewport, or a keep-out surface below the anchor. */
 export declare function popoverFloor(anchor: DOMRect | null, viewportHeight: number, doc?: Document): number;
 
-export declare function PopoverForm({ open, anchor, placement, title, subtitle, icon, submitLabel, submitSlot, submitTestId, submitDisabled, busy, error, onSubmit, onClose, width, children, 'data-testid': testId, }: PopoverFormProps): JSX.Element | null;
+export declare function PopoverForm({ open, anchor, placement, title, subtitle, icon, submitLabel, submitSlot, submitTestId, submitDisabled, busy, error, onSubmit, onClose, width, variant, children, 'data-testid': testId, }: PopoverFormProps): JSX.Element | null;
 
 export declare interface PopoverFormProps {
     open: boolean;
@@ -20136,9 +20164,19 @@ export declare interface PopoverFormProps {
     onClose: () => void;
     /** How wide the panel sits. 'md' (320px) by default — a name fits, a paragraph does not. */
     width?: PopoverFormWidth;
+    /** 'section' renders in the page instead of floating. See PopoverFormVariant. */
+    variant?: PopoverFormVariant;
     children: ReactNode;
     'data-testid'?: string;
 }
+
+/**
+ * 'popover' (default) floats at its anchor. 'section' renders the same form in
+ * the page flow — a bordered block the host places above a list or in a side
+ * pane — with no overlay, no backdrop and no dialog role. Cancel and Escape
+ * call onClose; the host decides where it sits and when it is shown.
+ */
+export declare type PopoverFormVariant = 'popover' | 'section';
 
 export declare type PopoverFormWidth = 'sm' | 'md' | 'lg';
 

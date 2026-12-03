@@ -26,17 +26,17 @@ import { t as V } from "./Textarea-BFOSFiBI.js";
 import { t as ne } from "./DotMeter-B7TMlYNN.js";
 import { i as re, n as ie, r as ae, t as oe } from "./ChoiceList-CUqpUbVG.js";
 import { t as H } from "./InlineAlert-DoLPfet9.js";
-import { $ as se, A as U, C as ce, D as le, Y as ue, q as de, rt as fe } from "./ChatPanel-qgr6WcZN.js";
+import { $ as se, A as U, C as ce, D as le, Y as ue, at as de, it as W, q as fe, rt as G } from "./ChatPanel-Ds_4b_n9.js";
 import { t as pe } from "./LogStream-2dWQBBcx.js";
-import { a as W, n as me, o as he, s as ge, t as _e } from "./backdropTone-DH2di_Hr.js";
-import { a as G, i as ve, n as ye, o as be } from "./ActivityPanel-vPGx0iA0.js";
+import { a as me, n as he, o as ge, s as _e, t as ve } from "./backdropTone-DH2di_Hr.js";
+import { i as ye, n as be } from "./ActivityPanel-rA5QRE8K.js";
 import { t as xe } from "./InlinePlaceholder-Dh6msLl6.js";
 import { t as Se } from "./MetaLine-BF1SNpW3.js";
 import { n as Ce, t as we } from "./ReactionPickerPopover-BauFJ7NP.js";
 import { n as Te } from "./useComputeProjects-ZSazDRet.js";
 import "./QuoteBlock-nEnmOQxg.js";
 import { t as Ee } from "./rovingFocus-Bj5Y6kwY.js";
-import { d as De } from "./ConversationSurface-Bz2qWCPm.js";
+import { d as De } from "./ConversationSurface-BYY5fQ6Y.js";
 import { i as Oe, r as ke } from "./composerSendError-WC1eMDXA.js";
 import { r as Ae } from "./PaneStatusLine-DflL_tzt.js";
 import { Suspense as je, createContext as Me, lazy as Ne, useCallback as K, useContext as Pe, useEffect as q, useId as Fe, useMemo as J, useRef as Y, useState as X } from "react";
@@ -603,33 +603,33 @@ function Ke({ items: e, grouped: t = !1, sectionOrder: n = "channels-first", sec
 	}), oe = (e) => ie((t) => {
 		let n = new Set(t);
 		return n.has(e) ? n.delete(e) : n.add(e), n;
-	}), H = ae.flatMap((e) => e.collapsed ? [] : e.shown), U = Y(null), [ce, le] = X(null), de = (ce && H.some((e) => e.channel === ce) ? ce : null) ?? (u && H.some((e) => e.channel === u) ? u : null) ?? H[0]?.channel ?? null, fe = Y(null);
+	}), H = ae.flatMap((e) => e.collapsed ? [] : e.shown), U = Y(null), [ce, le] = X(null), de = (ce && H.some((e) => e.channel === ce) ? ce : null) ?? (u && H.some((e) => e.channel === u) ? u : null) ?? H[0]?.channel ?? null, W = Y(null);
 	q(() => {
-		let e = fe.current;
+		let e = W.current;
 		if (!e) return;
-		fe.current = null;
+		W.current = null;
 		let t = U.current?.querySelector(`[data-testid="conversation-row"][data-channel="${CSS.escape(e)}"]`);
 		t?.focus(), t?.scrollIntoView({ block: "nearest" });
 	});
-	function pe(e) {
+	function fe(e) {
 		let t = Math.max(0, Math.min(H.length - 1, e)), n = H[t];
-		!n || n.channel === de || (fe.current = n.channel, le(n.channel));
+		!n || n.channel === de || (W.current = n.channel, le(n.channel));
 	}
-	function W(e) {
+	function G(e) {
 		if (H.length === 0) return;
 		let t = H.findIndex((e) => e.channel === de), n = t < 0 ? 0 : t;
 		switch (e.key) {
 			case "ArrowDown":
-				pe(n + 1);
+				fe(n + 1);
 				break;
 			case "ArrowUp":
-				pe(n - 1);
+				fe(n - 1);
 				break;
 			case "Home":
-				pe(0);
+				fe(0);
 				break;
 			case "End":
-				pe(H.length - 1);
+				fe(H.length - 1);
 				break;
 			default: return;
 		}
@@ -655,7 +655,7 @@ function Ke({ items: e, grouped: t = !1, sectionOrder: n = "channels-first", sec
 			children: p
 		}) : /* @__PURE__ */ Q("div", {
 			ref: U,
-			onKeyDown: W,
+			onKeyDown: G,
 			className: "m-0 flex min-h-0 flex-col overflow-y-auto p-0",
 			children: ae.map((e) => {
 				let t = N(e.label, "content"), n = N(e.label, "toggle"), i = e.collapsed ? null : /* @__PURE__ */ $(Z, { children: [/* @__PURE__ */ Q("ul", {
@@ -1234,7 +1234,7 @@ function tt({ author: e, avatarUrl: t, mine: n = !1, messages: r, className: i }
 		"data-author": e,
 		"data-row-count": r.length,
 		className: o("flex flex-col", i),
-		children: r.map((r, i) => /* @__PURE__ */ Q(de, {
+		children: r.map((r, i) => /* @__PURE__ */ Q(fe, {
 			author: e,
 			content: r.content,
 			timestamp: r.timestamp,
@@ -2849,12 +2849,12 @@ function Lt({ shelf: e = [], conversations: t, selected: n = null, onSelect: r, 
 		id: Ft,
 		label: "Channels",
 		node: null
-	}] : [], fe = I ? [...I, ...s === "dms-first" ? de : [...de].reverse()] : [], pe = fe.map((e) => e.id), W = I && z ? new Set(z) : null, me = I ? It(pe, L).filter((e) => !W || W.has(e)) : [], he = new Map(fe.map((e) => [e.id, e])), ge = (e, t) => {
-		let n = [...me], r = n.indexOf(e), i = r + t;
+	}] : [], W = I ? [...I, ...s === "dms-first" ? de : [...de].reverse()] : [], fe = W.map((e) => e.id), G = I && z ? new Set(z) : null, pe = I ? It(fe, L).filter((e) => !G || G.has(e)) : [], me = new Map(W.map((e) => [e.id, e])), he = (e, t) => {
+		let n = [...pe], r = n.indexOf(e), i = r + t;
 		r < 0 || i < 0 || i >= n.length || ([n[r], n[i]] = [n[i], n[r]], R?.(n));
-	}, _e = t.filter((e) => !ue(e)), G = t.filter(ue), ye = !W || W.has("dms") || W.has("channels"), be = W ? (W.has("dms") ? _e.length : 0) + (W.has("channels") ? G.length : 0) : t.length, xe = (e) => {
+	}, ge = t.filter((e) => !ue(e)), _e = t.filter(ue), ve = !G || G.has("dms") || G.has("channels"), be = G ? (G.has("dms") ? ge.length : 0) + (G.has("channels") ? _e.length : 0) : t.length, xe = (e) => {
 		if (e === "dms" || e === "channels") {
-			let t = e === "dms" ? _e : G;
+			let t = e === "dms" ? ge : _e;
 			return t.length === 0 ? null : /* @__PURE__ */ Q(Ke, {
 				items: t,
 				grouped: !0,
@@ -2865,7 +2865,7 @@ function Lt({ shelf: e = [], conversations: t, selected: n = null, onSelect: r, 
 				"data-testid": `${B}-list-${e}`
 			}, e);
 		}
-		let t = he.get(e);
+		let t = me.get(e);
 		if (!t) return null;
 		let n = t["data-testid"], r = !!l?.[t.label], a = (t.rows || t.heading) && /* @__PURE__ */ Q(De, {
 			label: t.label,
@@ -2900,7 +2900,7 @@ function Lt({ shelf: e = [], conversations: t, selected: n = null, onSelect: r, 
 			...n && a ? { "data-testid": `${n}-section` } : {},
 			children: [a, a && u && r ? null : c]
 		}, e);
-	}, Se = F || R && !W || y != null ? /* @__PURE__ */ $(Z, { children: [
+	}, Se = F || R && !G || y != null ? /* @__PURE__ */ $(Z, { children: [
 		F && /* @__PURE__ */ Q(p, {
 			ref: ae,
 			size: "sm",
@@ -2914,7 +2914,7 @@ function Lt({ shelf: e = [], conversations: t, selected: n = null, onSelect: r, 
 			"data-testid": `${B}-search-toggle`
 		}),
 		y,
-		R && I && !W && /* @__PURE__ */ Q(ee, {
+		R && I && !G && /* @__PURE__ */ Q(ee, {
 			trigger: /* @__PURE__ */ Q(_, { size: 14 }),
 			triggerLabel: "Rail options",
 			triggerTitle: "Rail options",
@@ -2946,7 +2946,7 @@ function Lt({ shelf: e = [], conversations: t, selected: n = null, onSelect: r, 
 		},
 		"data-testid": F["data-testid"] ?? `${B}-search`
 	}) : null;
-	return /* @__PURE__ */ $(ve, {
+	return /* @__PURE__ */ $(ye, {
 		title: v,
 		label: "Chat",
 		actions: Se,
@@ -2992,44 +2992,44 @@ function Lt({ shelf: e = [], conversations: t, selected: n = null, onSelect: r, 
 				children: /* @__PURE__ */ Q("ul", {
 					"aria-label": "Arrange sections",
 					className: "m-0 flex list-none flex-col gap-0.5 p-0",
-					children: me.map((e, t) => /* @__PURE__ */ $("li", {
+					children: pe.map((e, t) => /* @__PURE__ */ $("li", {
 						className: "flex items-center gap-1 px-2 py-1",
 						"data-testid": `${B}-arrange-${e}`,
 						children: [
 							/* @__PURE__ */ Q("span", {
 								className: o("min-w-0 flex-1 truncate", "text-[12px] font-semibold uppercase leading-4 tracking-wide", "text-text-secondary"),
-								children: he.get(e)?.label ?? e
+								children: me.get(e)?.label ?? e
 							}),
 							/* @__PURE__ */ Q(p, {
 								size: "sm",
 								variant: "ghost",
-								"aria-label": `Move ${he.get(e)?.label ?? e} up`,
+								"aria-label": `Move ${me.get(e)?.label ?? e} up`,
 								disabled: t === 0,
 								icon: /* @__PURE__ */ Q(b, {
 									dir: "up",
 									size: 14
 								}),
-								onClick: () => ge(e, -1),
+								onClick: () => he(e, -1),
 								"data-testid": `${B}-arrange-${e}-up`
 							}),
 							/* @__PURE__ */ Q(p, {
 								size: "sm",
 								variant: "ghost",
-								"aria-label": `Move ${he.get(e)?.label ?? e} down`,
-								disabled: t === me.length - 1,
+								"aria-label": `Move ${me.get(e)?.label ?? e} down`,
+								disabled: t === pe.length - 1,
 								icon: /* @__PURE__ */ Q(b, {
 									dir: "down",
 									size: 14
 								}),
-								onClick: () => ge(e, 1),
+								onClick: () => he(e, 1),
 								"data-testid": `${B}-arrange-${e}-down`
 							})
 						]
 					}, e))
 				})
 			}),
-			!U && I && !re && me.map(xe),
-			!U && I && !re && ye && be === 0 && /* @__PURE__ */ Q(Ke, {
+			!U && I && !re && pe.map(xe),
+			!U && I && !re && ve && be === 0 && /* @__PURE__ */ Q(Ke, {
 				items: [],
 				...le,
 				emptyLabel: h,
@@ -3464,14 +3464,14 @@ function Qt({ title: e, status: t, model: n, contextBudgetTokens: r, contextToke
 					className: "border-b-0"
 				})
 			}),
-			/* @__PURE__ */ $(ge, {
+			/* @__PURE__ */ $(_e, {
 				active: M,
 				particleCount: 220,
 				speed: .14,
 				alphaParticles: !0,
 				moveParticlesOnHover: !0,
 				particleHoverFactor: .6,
-				particleColors: he,
+				particleColors: ge,
 				fallbackIntensity: "medium",
 				seed: Xt(_?.sessionId ?? e),
 				className: "flex min-h-0 flex-1 flex-col",
@@ -3585,7 +3585,7 @@ function $t({ status: e, contextTokens: t, contextBudgetTokens: n, onOpen: r, cl
 //#region src/components/social/ChatColumnBackdrop.tsx
 var en = 300;
 function tn({ mode: e = "chat", working: t = !1, tone: n = "auto", className: r, children: i, "data-testid": a = "chat-column-backdrop" }) {
-	let s = Y(null), c = W(s, n, e !== "chat"), l = e !== "chat" && c !== "none", [u, d] = X(l);
+	let s = Y(null), c = me(s, n, e !== "chat"), l = e !== "chat" && c !== "none", [u, d] = X(l);
 	q(() => {
 		if (l) {
 			d(!0);
@@ -3609,7 +3609,7 @@ function tn({ mode: e = "chat", working: t = !1, tone: n = "auto", className: r,
 			"data-backdrop-tone": c === "graphite" ? "graphite" : "night"
 		} : {},
 		className: o("relative flex min-h-0 min-w-0 flex-1 flex-col transition-colors duration-300 motion-reduce:transition-none", u && "uic-chat-console", r),
-		children: /* @__PURE__ */ Q(ge, {
+		children: /* @__PURE__ */ Q(_e, {
 			active: l,
 			tone: c === "graphite" ? "graphite" : "night",
 			particleCount: t ? 260 : 170,
@@ -3618,12 +3618,12 @@ function tn({ mode: e = "chat", working: t = !1, tone: n = "auto", className: r,
 			moveParticlesOnHover: t,
 			particleHoverFactor: .6,
 			alphaParticles: !0,
-			particleColors: c === "graphite" ? me : he,
+			particleColors: c === "graphite" ? he : ge,
 			particleBaseSize: t ? 110 : 90,
 			fallbackIntensity: t ? "medium" : "low",
 			className: "flex min-h-0 min-w-0 flex-1 flex-col",
 			"data-testid": `${a}-particles`,
-			children: /* @__PURE__ */ Q(_e.Provider, {
+			children: /* @__PURE__ */ Q(ve.Provider, {
 				value: f,
 				children: i
 			})
@@ -4320,7 +4320,7 @@ function Kn({ open: e, conversationName: t, people: n, preselectedIds: r = [], b
 			}
 		}
 	};
-	return /* @__PURE__ */ $(be, {
+	return /* @__PURE__ */ $(de, {
 		open: e,
 		anchor: a,
 		placement: s,
@@ -4425,7 +4425,7 @@ function Kn({ open: e, conversationName: t, people: n, preselectedIds: r = [], b
 					}, e.id);
 				})]
 			}),
-			f && /* @__PURE__ */ Q(G, {
+			f && /* @__PURE__ */ Q(W, {
 				label: "Chat history",
 				hint: _ === "days" ? void 0 : Gn[_],
 				"data-testid": `${d}-history-field`,
@@ -5060,27 +5060,28 @@ var or = 80, sr = [{
 	value: "private",
 	icon: /* @__PURE__ */ Q(g, { size: 12 })
 }];
-function cr({ open: e, teamName: t, busy: n = !1, anchor: r, placement: i = "right", onCreate: a, onClose: o, "data-testid": s = "create-channel-dialog" }) {
-	let [l, u] = X(""), [d, f] = X(""), [p, m] = X("standard"), [h, g] = X(!1), [_, v] = X(null);
+function cr({ open: e, teamName: t, busy: n = !1, anchor: r, placement: i = "right", onCreate: a, onClose: o, variant: s = "popover", "data-testid": l = "create-channel-dialog" }) {
+	let [u, d] = X(""), [f, p] = X(""), [m, h] = X("standard"), [g, _] = X(!1), [v, y] = X(null);
 	q(() => {
-		e && (u(""), f(""), m("standard"), g(!1), v(null));
+		e && (d(""), p(""), h("standard"), _(!1), y(null));
 	}, [e]);
-	let y = l.trim(), b = n || h, x = y.length > 0 && y.length <= or && !b, S = async () => {
-		if (x) {
-			g(!0), v(null);
+	let b = u.trim(), x = n || g, S = b.length > 0 && b.length <= or && !x, C = async () => {
+		if (S) {
+			_(!0), y(null);
 			try {
 				await a({
-					name: y,
-					description: d.trim() || void 0,
-					privacy: p
+					name: b,
+					description: f.trim() || void 0,
+					privacy: m
 				}), o();
 			} catch (e) {
-				v(e instanceof Error ? e.message : String(e)), g(!1);
+				y(e instanceof Error ? e.message : String(e)), _(!1);
 			}
 		}
 	};
-	return /* @__PURE__ */ $(be, {
+	return /* @__PURE__ */ $(de, {
 		open: e,
+		variant: s,
 		anchor: r,
 		placement: i,
 		icon: /* @__PURE__ */ Q("span", {
@@ -5090,53 +5091,53 @@ function cr({ open: e, teamName: t, busy: n = !1, anchor: r, placement: i = "rig
 		title: "Create a channel",
 		subtitle: t,
 		submitLabel: "Create",
-		submitTestId: `${s}-create`,
-		submitDisabled: !x,
-		busy: b,
-		error: _,
-		onSubmit: () => void S(),
+		submitTestId: `${l}-create`,
+		submitDisabled: !S,
+		busy: x,
+		error: v,
+		onSubmit: () => void C(),
 		onClose: o,
-		"data-testid": s,
+		"data-testid": l,
 		children: [
-			/* @__PURE__ */ Q(G, {
+			/* @__PURE__ */ Q(W, {
 				label: "Name",
-				"data-testid": `${s}-name-field`,
+				"data-testid": `${l}-name-field`,
 				children: /* @__PURE__ */ Q(A, {
 					size: "sm",
-					value: l,
+					value: u,
 					maxLength: or,
-					disabled: b,
+					disabled: x,
 					placeholder: "e.g. design-reviews",
-					onChange: (e) => u(e.target.value),
-					"data-testid": `${s}-name`
+					onChange: (e) => d(e.target.value),
+					"data-testid": `${l}-name`
 				})
 			}),
-			/* @__PURE__ */ Q(G, {
+			/* @__PURE__ */ Q(W, {
 				label: "Description",
-				"data-testid": `${s}-description-field`,
+				"data-testid": `${l}-description-field`,
 				children: /* @__PURE__ */ Q(V, {
-					value: d,
+					value: f,
 					rows: 2,
-					disabled: b,
+					disabled: x,
 					placeholder: "What is this channel for?",
-					onChange: (e) => f(e.target.value),
-					"data-testid": `${s}-description`
+					onChange: (e) => p(e.target.value),
+					"data-testid": `${l}-description`
 				})
 			}),
-			/* @__PURE__ */ Q(G, {
+			/* @__PURE__ */ Q(W, {
 				label: "Privacy",
-				hint: p === "private" ? "Only people you add can see it." : "Everyone on the team can see it.",
-				"data-testid": `${s}-privacy-field`,
+				hint: m === "private" ? "Only people you add can see it." : "Everyone on the team can see it.",
+				"data-testid": `${l}-privacy-field`,
 				children: /* @__PURE__ */ Q(c, {
 					density: "compact",
 					children: /* @__PURE__ */ Q(L, {
 						fullWidth: !0,
-						disabled: b,
+						disabled: x,
 						"aria-label": "Channel privacy",
 						options: sr,
-						value: p,
-						onChange: (e) => m(e),
-						"data-testid": `${s}-privacy`
+						value: m,
+						onChange: (e) => h(e),
+						"data-testid": `${l}-privacy`
 					})
 				})
 			})
@@ -5146,7 +5147,7 @@ function cr({ open: e, teamName: t, busy: n = !1, anchor: r, placement: i = "rig
 //#endregion
 //#region src/components/social/NewChatDialog.tsx
 function lr({ open: e, candidates: t, anchor: n, placement: r = "bottom-start", busy: i = !1, error: a = null, onStart: o, onClose: s, "data-testid": c = "new-chat" }) {
-	return e ? /* @__PURE__ */ Q(ye, {
+	return e ? /* @__PURE__ */ Q(be, {
 		candidates: t,
 		onInvite: (e) => {
 			o(e);
@@ -5159,7 +5160,7 @@ function lr({ open: e, candidates: t, anchor: n, placement: r = "bottom-start", 
 		confirmCountLabel: (e) => `Start chat with ${e}`,
 		confirmLoadingLabel: "Starting…",
 		"data-testid": `${c}-people`,
-		children: ({ list: t, confirm: o }) => /* @__PURE__ */ Q(be, {
+		children: ({ list: t, confirm: o }) => /* @__PURE__ */ Q(de, {
 			open: e,
 			anchor: n,
 			placement: r,
@@ -5189,79 +5190,80 @@ var ur = 80, dr = [{
 	value: "private",
 	icon: /* @__PURE__ */ Q(g, { size: 12 })
 }];
-function fr({ open: e, busy: t = !1, anchor: n, placement: r = "bottom-end", onCreate: i, onClose: a, "data-testid": o = "create-team-dialog" }) {
-	let [s, l] = X(""), [u, d] = X(""), [f, p] = X("org"), [m, h] = X(!1), [g, _] = X(null);
+function fr({ open: e, busy: t = !1, anchor: n, placement: r = "bottom-end", onCreate: i, onClose: a, variant: o = "popover", "data-testid": s = "create-team-dialog" }) {
+	let [l, u] = X(""), [d, f] = X(""), [p, m] = X("org"), [h, g] = X(!1), [_, v] = X(null);
 	q(() => {
-		e && (l(""), d(""), p("org"), h(!1), _(null));
+		e && (u(""), f(""), m("org"), g(!1), v(null));
 	}, [e]);
-	let v = s.trim(), y = t || m, b = v.length > 0 && v.length <= ur && !y, x = async () => {
-		if (b) {
-			h(!0), _(null);
+	let y = l.trim(), b = t || h, x = y.length > 0 && y.length <= ur && !b, S = async () => {
+		if (x) {
+			g(!0), v(null);
 			try {
 				await i({
-					name: v,
-					description: u.trim() || void 0,
-					visibility: f
+					name: y,
+					description: d.trim() || void 0,
+					visibility: p
 				}), a();
 			} catch (e) {
-				_(e instanceof Error ? e.message : String(e)), h(!1);
+				v(e instanceof Error ? e.message : String(e)), g(!1);
 			}
 		}
 	};
-	return /* @__PURE__ */ $(be, {
+	return /* @__PURE__ */ $(de, {
 		open: e,
+		variant: o,
 		anchor: n,
 		placement: r,
 		title: "Create a team",
 		subtitle: "A team gets a General channel to start",
 		submitLabel: "Create",
-		submitTestId: `${o}-create`,
-		submitDisabled: !b,
-		busy: y,
-		error: g,
-		onSubmit: () => void x(),
+		submitTestId: `${s}-create`,
+		submitDisabled: !x,
+		busy: b,
+		error: _,
+		onSubmit: () => void S(),
 		onClose: a,
-		"data-testid": o,
+		"data-testid": s,
 		children: [
-			/* @__PURE__ */ Q(G, {
+			/* @__PURE__ */ Q(W, {
 				label: "Name",
-				"data-testid": `${o}-name-field`,
+				"data-testid": `${s}-name-field`,
 				children: /* @__PURE__ */ Q(A, {
 					size: "sm",
-					value: s,
+					value: l,
 					maxLength: ur,
-					disabled: y,
+					disabled: b,
 					placeholder: "e.g. Design",
-					onChange: (e) => l(e.target.value),
-					"data-testid": `${o}-name`
+					onChange: (e) => u(e.target.value),
+					"data-testid": `${s}-name`
 				})
 			}),
-			/* @__PURE__ */ Q(G, {
+			/* @__PURE__ */ Q(W, {
 				label: "Description",
-				"data-testid": `${o}-description-field`,
+				"data-testid": `${s}-description-field`,
 				children: /* @__PURE__ */ Q(V, {
-					value: u,
+					value: d,
 					rows: 2,
-					disabled: y,
+					disabled: b,
 					placeholder: "What does this team work on?",
-					onChange: (e) => d(e.target.value),
-					"data-testid": `${o}-description`
+					onChange: (e) => f(e.target.value),
+					"data-testid": `${s}-description`
 				})
 			}),
-			/* @__PURE__ */ Q(G, {
+			/* @__PURE__ */ Q(W, {
 				label: "Who can join",
-				hint: f === "private" ? "People need an invitation." : "Anyone in the org can join.",
-				"data-testid": `${o}-visibility-field`,
+				hint: p === "private" ? "People need an invitation." : "Anyone in the org can join.",
+				"data-testid": `${s}-visibility-field`,
 				children: /* @__PURE__ */ Q(c, {
 					density: "compact",
 					children: /* @__PURE__ */ Q(L, {
 						fullWidth: !0,
-						disabled: y,
+						disabled: b,
 						"aria-label": "Team visibility",
 						options: dr,
-						value: f,
-						onChange: (e) => p(e),
-						"data-testid": `${o}-visibility`
+						value: p,
+						onChange: (e) => m(e),
+						"data-testid": `${s}-visibility`
 					})
 				})
 			})
@@ -5543,18 +5545,105 @@ function gr({ rows: e, onCallBack: t, callBackLabel: n = () => "Call back", call
 }
 //#endregion
 //#region src/components/social/AddPeoplePicker.tsx
-function _r({ open: e, onClose: t, candidates: n, onAdd: r, title: i = "Add people", searchPlaceholder: a = "Find a person", emptyMessage: c = "No one left to add.", confirmLabel: u = "Add", busy: d = !1, error: f = null, "data-testid": p = "add-people" }) {
-	let [m, h] = X(""), [g, _] = X([]);
+function _r({ open: e, onClose: t, candidates: n, onAdd: r, title: i = "Add people", searchPlaceholder: a = "Find a person", emptyMessage: c = "No one left to add.", confirmLabel: u = "Add", busy: d = !1, error: f = null, variant: p = "modal", "data-testid": m = "add-people" }) {
+	let [h, g] = X(""), [_, v] = X([]);
 	q(() => {
-		e || (h(""), _([]));
+		e || (g(""), v([]));
 	}, [e]), q(() => {
-		_((e) => {
+		v((e) => {
 			let t = e.filter((e) => n.some((t) => t.userId === e));
 			return t.length === e.length ? e : t;
 		});
 	}, [n]);
-	let v = m.trim().toLowerCase(), y = J(() => n.filter((e) => !v || e.displayName.toLowerCase().includes(v) || (e.subtitle ?? "").toLowerCase().includes(v)), [n, v]), b = (e) => n.find((t) => t.userId === e)?.displayName ?? e, x = (e) => _((t) => t.includes(e) ? t.filter((t) => t !== e) : [...t, e]);
-	return /* @__PURE__ */ Q(k, {
+	let y = h.trim().toLowerCase(), b = J(() => n.filter((e) => !y || e.displayName.toLowerCase().includes(y) || (e.subtitle ?? "").toLowerCase().includes(y)), [n, y]), x = (e) => n.find((t) => t.userId === e)?.displayName ?? e, S = (e) => v((t) => t.includes(e) ? t.filter((t) => t !== e) : [...t, e]), C = /* @__PURE__ */ Q(s, {
+		type: "button",
+		size: "sm",
+		disabled: _.length === 0 || d,
+		onClick: () => {
+			r(_);
+		},
+		"data-testid": `${m}-confirm`,
+		children: _.length ? `${u} ${_.length}` : u
+	}), w = /* @__PURE__ */ $("div", {
+		className: "flex flex-col gap-3",
+		"data-testid": m,
+		children: [
+			/* @__PURE__ */ Q(N, {
+				value: h,
+				onChange: g,
+				placeholder: a,
+				"data-testid": `${m}-search`
+			}),
+			_.length > 0 && /* @__PURE__ */ Q("div", {
+				className: "flex flex-wrap gap-1",
+				"data-testid": `${m}-selected`,
+				children: _.map((e) => /* @__PURE__ */ Q(l, {
+					size: "sm",
+					tone: "accent",
+					onRemove: () => S(e),
+					children: x(e)
+				}, e))
+			}),
+			b.length === 0 ? /* @__PURE__ */ Q("p", {
+				className: "m-0 py-4 text-center text-[13px] text-text-tertiary",
+				children: n.length === 0 ? c : "No one matches."
+			}) : /* @__PURE__ */ Q("ul", {
+				className: "m-0 flex max-h-72 list-none flex-col gap-0.5 overflow-y-auto p-0",
+				"aria-label": "People",
+				"data-testid": `${m}-list`,
+				children: b.map((e) => {
+					let t = _.includes(e.userId);
+					return /* @__PURE__ */ Q("li", { children: /* @__PURE__ */ $("button", {
+						"data-ui-part": "",
+						type: "button",
+						"aria-pressed": t,
+						onClick: () => S(e.userId),
+						"data-testid": `${m}-person`,
+						className: o("flex w-full items-center gap-2 rounded-md border-0 px-2 py-1.5 text-left", t ? "bg-primary-bg" : "bg-transparent hover:bg-surface-hover"),
+						children: [
+							/* @__PURE__ */ Q(z, {
+								name: e.displayName,
+								size: 28
+							}),
+							/* @__PURE__ */ $("span", {
+								className: "flex min-w-0 flex-1 flex-col",
+								children: [/* @__PURE__ */ Q("span", {
+									className: "truncate text-[13px] font-medium text-text-primary",
+									children: e.displayName
+								}), e.subtitle && /* @__PURE__ */ Q("span", {
+									className: "truncate text-[11px] text-text-tertiary",
+									children: e.subtitle
+								})]
+							}),
+							/* @__PURE__ */ Q("span", {
+								"aria-hidden": !0,
+								className: "text-[12px] text-primary-fg",
+								children: t ? "✓" : ""
+							})
+						]
+					}) }, e.userId);
+				})
+			}),
+			f && /* @__PURE__ */ Q("p", {
+				className: "m-0 text-[12px] text-danger",
+				role: "alert",
+				children: f
+			})
+		]
+	});
+	return p === "section" ? /* @__PURE__ */ Q(de, {
+		open: e,
+		variant: "section",
+		title: i,
+		submitSlot: C,
+		busy: d,
+		onSubmit: () => {
+			_.length && r(_);
+		},
+		onClose: t,
+		"data-testid": `${m}-form`,
+		children: w
+	}) : /* @__PURE__ */ Q(k, {
 		open: e,
 		onClose: t,
 		title: i,
@@ -5564,82 +5653,8 @@ function _r({ open: e, onClose: t, candidates: n, onAdd: r, title: i = "Add peop
 			size: "sm",
 			onClick: t,
 			children: "Cancel"
-		}), /* @__PURE__ */ Q(s, {
-			size: "sm",
-			disabled: g.length === 0 || d,
-			onClick: () => {
-				r(g);
-			},
-			"data-testid": `${p}-confirm`,
-			children: g.length ? `${u} ${g.length}` : u
-		})] }),
-		children: /* @__PURE__ */ $("div", {
-			className: "flex flex-col gap-3",
-			"data-testid": p,
-			children: [
-				/* @__PURE__ */ Q(N, {
-					value: m,
-					onChange: h,
-					placeholder: a,
-					"data-testid": `${p}-search`
-				}),
-				g.length > 0 && /* @__PURE__ */ Q("div", {
-					className: "flex flex-wrap gap-1",
-					"data-testid": `${p}-selected`,
-					children: g.map((e) => /* @__PURE__ */ Q(l, {
-						size: "sm",
-						tone: "accent",
-						onRemove: () => x(e),
-						children: b(e)
-					}, e))
-				}),
-				y.length === 0 ? /* @__PURE__ */ Q("p", {
-					className: "m-0 py-4 text-center text-[13px] text-text-tertiary",
-					children: n.length === 0 ? c : "No one matches."
-				}) : /* @__PURE__ */ Q("ul", {
-					className: "m-0 flex max-h-72 list-none flex-col gap-0.5 overflow-y-auto p-0",
-					"aria-label": "People",
-					"data-testid": `${p}-list`,
-					children: y.map((e) => {
-						let t = g.includes(e.userId);
-						return /* @__PURE__ */ Q("li", { children: /* @__PURE__ */ $("button", {
-							"data-ui-part": "",
-							type: "button",
-							"aria-pressed": t,
-							onClick: () => x(e.userId),
-							"data-testid": `${p}-person`,
-							className: o("flex w-full items-center gap-2 rounded-md border-0 px-2 py-1.5 text-left", t ? "bg-primary-bg" : "bg-transparent hover:bg-surface-hover"),
-							children: [
-								/* @__PURE__ */ Q(z, {
-									name: e.displayName,
-									size: 28
-								}),
-								/* @__PURE__ */ $("span", {
-									className: "flex min-w-0 flex-1 flex-col",
-									children: [/* @__PURE__ */ Q("span", {
-										className: "truncate text-[13px] font-medium text-text-primary",
-										children: e.displayName
-									}), e.subtitle && /* @__PURE__ */ Q("span", {
-										className: "truncate text-[11px] text-text-tertiary",
-										children: e.subtitle
-									})]
-								}),
-								/* @__PURE__ */ Q("span", {
-									"aria-hidden": !0,
-									className: "text-[12px] text-primary-fg",
-									children: t ? "✓" : ""
-								})
-							]
-						}) }, e.userId);
-					})
-				}),
-				f && /* @__PURE__ */ Q("p", {
-					className: "m-0 text-[12px] text-danger",
-					role: "alert",
-					children: f
-				})
-			]
-		})
+		}), C] }),
+		children: w
 	});
 }
 //#endregion
@@ -5684,7 +5699,7 @@ function vr({ author: e, avatarUrl: t, text: n, metadata: r, status: i, actions:
 					children: n
 				})]
 			}),
-			u && /* @__PURE__ */ Q(fe, {
+			u && /* @__PURE__ */ Q(G, {
 				label: `Actions for ${e}`,
 				actions: a,
 				className: "absolute right-2 top-0.5 rounded bg-surface-hover opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100"
