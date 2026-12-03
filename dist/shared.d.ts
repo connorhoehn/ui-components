@@ -4611,8 +4611,10 @@ export declare interface ExplorerLayoutProps {
      * The narrow form (since 2.515.1): under 40rem of the frame's own width one
      * of rail and pane fills it. See `ExplorerNarrow`. Omitted, the rail and the
      * pane sit side by side at every width (unchanged). Ignored with `railResize`.
+     * Since 2.555.0 an omitted `narrow` is the automatic form (see the header
+     * note): the frame reads its rail's current row. `false` turns it off.
      */
-    narrow?: ExplorerNarrow;
+    narrow?: ExplorerNarrow | false;
     className?: string;
     'data-testid'?: string;
 }
@@ -6747,9 +6749,11 @@ export declare interface ListRailLayoutProps {
      * list rail and the record stop sitting side by side. `showing: 'list'`: the
      * header (trail, title), then the rail as the page's list at the full width.
      * `showing: 'record'`: the record at the full width under a back control
-     * that calls `onBack`. Omitted: side by side at every width (unchanged).
+     * that calls `onBack`. Omitted (since 2.555.0, S-8): the automatic form,
+     * read from the rail's current row (`ExplorerLayout`). `false`: side by
+     * side at every width.
      */
-    narrow?: ExplorerNarrow;
+    narrow?: ExplorerNarrow | false;
     className?: string;
     'data-testid'?: string;
 }

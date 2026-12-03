@@ -74,7 +74,7 @@ export declare interface VoiceChoiceCardProps {
 export declare function VoiceConfirmCard(props: VoiceConfirmCardProps): JSX.Element;
 
 /** The card options a host may set on the card itself as well as on `pending`; the card prop wins. */
-export declare type VoiceConfirmCardOptions = Pick<VoicePending, 'noteDefault' | 'noteLabel' | 'noteMaxLength' | 'confirmLabel' | 'cancelLabel' | 'hideDecisionToggle' | 'clickOnly' | 'submitOnEnter'>;
+export declare type VoiceConfirmCardOptions = Pick<VoicePending, 'noteDefault' | 'noteLabel' | 'noteMaxLength' | 'confirmLabel' | 'cancelLabel' | 'hideDecisionToggle' | 'clickOnly' | 'submitOnEnter' | 'confirmDisabled'>;
 
 export declare interface VoiceConfirmCardProps extends VoiceConfirmCardOptions {
     pending: VoicePending;
@@ -282,6 +282,12 @@ export declare interface VoicePending {
      * Since 2.554.0.
      */
     nothingToConfirm?: boolean;
+    /**
+     * Confirm shows but cannot be pressed yet (a reason still to give): the
+     * button is disabled, described by the hint, and the card carries
+     * `data-confirm-disabled`. Say what is missing in `hint`. Since 2.555.0.
+     */
+    confirmDisabled?: boolean;
     /** Called with `{ decision, note }` when the note field shows (`fields` or `noteDefault` set), and with no argument otherwise. */
     onConfirm: (result?: VoiceConfirmResult) => void;
     onCancel: () => void;

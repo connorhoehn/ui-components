@@ -4,7 +4,7 @@ import { t as i } from "./Text-DyujO08i.js";
 import { t as a } from "./IconButton-BmDqeC-b.js";
 import { P as o, Y as s } from "./Icons-DX0dqgD-.js";
 import { a as c, i as l, t as u, u as d } from "./MediaIcons-_ai5Til2.js";
-import { t as f } from "./Input-B5h9UXBs.js";
+import { t as f } from "./Input-BQkB3poA.js";
 import { t as p } from "./InlinePopover-C-Dtxban.js";
 import { t as m } from "./DropdownMenu-BhfFj91k.js";
 import { t as h } from "./SegmentedControl-CKdSbD8t.js";
@@ -24,7 +24,7 @@ var E = [
 	"confirming",
 	"ended",
 	"unavailable"
-], ee = {
+], D = {
 	off: "Voice off",
 	connecting: "Connecting",
 	listening: "Listening",
@@ -34,16 +34,16 @@ var E = [
 	confirming: "Confirm",
 	ended: "Ended",
 	unavailable: "Unavailable"
-}, D = 200, O = 10;
-function k(e) {
+}, O = 200, k = 10;
+function A(e) {
 	return typeof e != "number" || Number.isNaN(e) ? 0 : Math.min(1, Math.max(0, e));
 }
 //#endregion
 //#region src/components/voice/VoiceActivityRing.tsx
-var A = {
+var j = {
 	sm: "size-4.5",
 	md: "size-9"
-}, j = {
+}, ee = {
 	off: "text-text-tertiary opacity-50",
 	connecting: "text-info",
 	listening: "text-success",
@@ -55,7 +55,7 @@ var A = {
 	unavailable: "text-text-tertiary opacity-50"
 };
 function M({ level: t = 0, outputLevel: n = 0, phase: r, size: i = "md", label: a, className: o, "data-testid": s }) {
-	let c = k(t), l = k(n), u = r === "thinking" || r === "executing" || r === "connecting", d = r === "listening" ? 1.5 + c * 3.5 : 2, f = r === "speaking" ? .25 + l * .6 : 0;
+	let c = A(t), l = A(n), u = r === "thinking" || r === "executing" || r === "connecting", d = r === "listening" ? 1.5 + c * 3.5 : 2, f = r === "speaking" ? .25 + l * .6 : 0;
 	return /* @__PURE__ */ T("svg", {
 		viewBox: "0 0 24 24",
 		fill: "none",
@@ -69,7 +69,7 @@ function M({ level: t = 0, outputLevel: n = 0, phase: r, size: i = "md", label: 
 		"data-level": c.toFixed(2),
 		"data-output-level": l.toFixed(2),
 		"data-label": a,
-		className: e("shrink-0", A[i], j[r], u && "motion-safe:animate-spin", o),
+		className: e("shrink-0", j[i], ee[r], u && "motion-safe:animate-spin", o),
 		children: [
 			r === "speaking" && /* @__PURE__ */ w("circle", {
 				cx: "12",
@@ -124,9 +124,9 @@ function P(e) {
 //#region src/components/voice/VoiceChoiceCard.tsx
 function F(e) {
 	let { choice: t } = e;
-	return /* @__PURE__ */ w(te, { ...e }, t.requestId ?? t.title);
+	return /* @__PURE__ */ w(I, { ...e }, t.requestId ?? t.title);
 }
-function te({ choice: a, handleEscape: o = !0, autoFocus: s = !0, compact: c = !1, className: l, "data-testid": u = "voice-choice-card" }) {
+function I({ choice: a, handleEscape: o = !0, autoFocus: s = !0, compact: c = !1, className: l, "data-testid": u = "voice-choice-card" }) {
 	let d = S(null), f = a.candidates.slice(0, 10), p = f.length, m = (e) => typeof e == "number" && Number.isInteger(e) && e >= 1 && e <= p, [h, _] = C(m(a.ordinal) ? a.ordinal - 1 : 0);
 	b(() => {
 		s && P(d.current) && d.current?.focus();
@@ -240,53 +240,54 @@ function te({ choice: a, handleEscape: o = !0, autoFocus: s = !0, compact: c = !
 }
 //#endregion
 //#region src/components/voice/VoiceTurnStrip.tsx
-var I = [{
+var L = [{
 	label: "Approve",
 	value: "approve"
 }, {
 	label: "Reject",
 	value: "reject"
-}], L = {
+}], R = {
 	running: "info",
 	done: "success",
 	refused: "warning",
 	failed: "danger"
 };
-function ne(e, t) {
+function te(e, t) {
 	return typeof e == "function" ? e(t) || "Confirm" : e ?? "Confirm";
 }
-function R(e) {
+function z(e) {
 	let { pending: t } = e;
-	return /* @__PURE__ */ w(z, { ...e }, t.requestId ?? t.title);
+	return /* @__PURE__ */ w(B, { ...e }, t.requestId ?? t.title);
 }
-function z({ pending: a, handleEscape: o = !0, autoFocus: s = !0, hint: c, noteDefault: l = a.noteDefault, noteLabel: u = a.noteLabel, noteMaxLength: d = a.noteMaxLength, confirmLabel: p = a.confirmLabel, cancelLabel: m = a.cancelLabel ?? (a.nothingToConfirm ? "Dismiss" : "Cancel"), hideDecisionToggle: g = a.hideDecisionToggle ?? !1, clickOnly: _ = a.clickOnly ?? !1, submitOnEnter: v = a.submitOnEnter ?? !1, className: y, "data-testid": E = "voice-confirm-card" }) {
-	let ee = x(), D = x(), O = S(null);
+function B({ pending: a, handleEscape: o = !0, autoFocus: s = !0, hint: c, noteDefault: l = a.noteDefault, noteLabel: u = a.noteLabel, noteMaxLength: d = a.noteMaxLength, confirmLabel: p = a.confirmLabel, cancelLabel: m = a.cancelLabel ?? (a.nothingToConfirm ? "Dismiss" : "Cancel"), hideDecisionToggle: g = a.hideDecisionToggle ?? !1, clickOnly: _ = a.clickOnly ?? !1, confirmDisabled: v = a.confirmDisabled ?? !1, submitOnEnter: y = a.submitOnEnter ?? !1, className: E, "data-testid": D = "voice-confirm-card" }) {
+	let O = x(), k = x(), A = S(null);
 	b(() => {
-		s && P(O.current) && O.current?.focus();
+		s && P(A.current) && A.current?.focus();
 	}, [s]);
-	let [k, A] = C("");
+	let [j, ee] = C("");
 	b(() => {
-		A(a.nothingToConfirm ? `Nothing to confirm: ${a.title}` : `Confirmation needed: ${a.title}`);
+		ee(a.nothingToConfirm ? `Nothing to confirm: ${a.title}` : `Confirmation needed: ${a.title}`);
 	}, [a.title, a.nothingToConfirm]);
-	let { fields: j } = a, M = a.nothingToConfirm === !0, N = (a.refusals ?? []).filter(Boolean), F = !M && (!!j || l !== void 0), te = !!j && !g, L = d && d > 0 ? Math.floor(d) : 200, [R, z] = C(j?.decision ?? "approve"), B = ne(p, R), V = c ?? a.hint ?? (_ && !M ? `Check it, then click ${B}; say cancel to drop it.` : void 0), [H, re] = C(() => (l ?? "").slice(0, L)), U = () => {
-		F ? a.onConfirm({
-			decision: R,
-			note: H.trim().slice(0, L).trim()
-		}) : a.onConfirm();
-	}, ie = (e) => {
-		e.key === "Escape" && o ? (e.stopPropagation(), a.onCancel()) : e.key === "Enter" && F && e.target instanceof HTMLInputElement && (e.preventDefault(), v && U());
-	}, W = Array.isArray(a.detail) ? a.detail.filter(Boolean) : a.detail ? [a.detail] : [];
+	let { fields: M } = a, N = a.nothingToConfirm === !0, F = (a.refusals ?? []).filter(Boolean), I = !N && (!!M || l !== void 0), R = !!M && !g, z = d && d > 0 ? Math.floor(d) : 200, [B, V] = C(M?.decision ?? "approve"), H = te(p, B), U = c ?? a.hint ?? (_ && !N ? `Check it, then click ${H}; say cancel to drop it.` : void 0), [W, ne] = C(() => (l ?? "").slice(0, z)), G = () => {
+		v || (I ? a.onConfirm({
+			decision: B,
+			note: W.trim().slice(0, z).trim()
+		}) : a.onConfirm());
+	}, re = (e) => {
+		e.key === "Escape" && o ? (e.stopPropagation(), a.onCancel()) : e.key === "Enter" && I && e.target instanceof HTMLInputElement && (e.preventDefault(), y && G());
+	}, K = Array.isArray(a.detail) ? a.detail.filter(Boolean) : a.detail ? [a.detail] : [];
 	return /* @__PURE__ */ T(n, {
-		ref: O,
+		ref: A,
 		gap: "sm",
 		tabIndex: 0,
 		role: "group",
-		"aria-label": M ? `Nothing to confirm: ${a.title}` : `Confirm: ${a.title}`,
-		onKeyDown: ie,
-		"data-testid": E,
+		"aria-label": N ? `Nothing to confirm: ${a.title}` : `Confirm: ${a.title}`,
+		onKeyDown: re,
+		"data-testid": D,
 		"data-click-only": _ ? "" : void 0,
-		"data-nothing-to-confirm": M ? "" : void 0,
-		className: e("rounded-md border border-solid border-warning/40 bg-surface p-3 outline-none focus-visible:ring-2 focus-visible:ring-primary", y),
+		"data-nothing-to-confirm": N ? "" : void 0,
+		"data-confirm-disabled": v && !N ? "" : void 0,
+		className: e("rounded-md border border-solid border-warning/40 bg-surface p-3 outline-none focus-visible:ring-2 focus-visible:ring-primary", E),
 		children: [
 			/* @__PURE__ */ w(i, {
 				size: "sm",
@@ -294,30 +295,30 @@ function z({ pending: a, handleEscape: o = !0, autoFocus: s = !0, hint: c, noteD
 				tone: "primary",
 				as: "p",
 				clamp: 2,
-				"data-testid": `${E}-title`,
+				"data-testid": `${D}-title`,
 				children: a.title
 			}),
-			W.length === 1 ? /* @__PURE__ */ w(i, {
+			K.length === 1 ? /* @__PURE__ */ w(i, {
 				size: "xs",
 				tone: "secondary",
 				as: "p",
-				children: W[0]
+				children: K[0]
 			}) : null,
-			W.length > 1 ? /* @__PURE__ */ w(n, {
+			K.length > 1 ? /* @__PURE__ */ w(n, {
 				as: "ul",
 				gap: "xs",
-				"data-testid": `${E}-detail`,
+				"data-testid": `${D}-detail`,
 				className: "m-0 list-none p-0",
-				children: W.map((e, t) => /* @__PURE__ */ w(i, {
+				children: K.map((e, t) => /* @__PURE__ */ w(i, {
 					size: "xs",
 					tone: "secondary",
 					as: "li",
 					children: e
 				}, t))
 			}) : null,
-			N.length > 0 ? /* @__PURE__ */ T(n, {
+			F.length > 0 ? /* @__PURE__ */ T(n, {
 				gap: "xs",
-				"data-testid": `${E}-refusals`,
+				"data-testid": `${D}-refusals`,
 				children: [/* @__PURE__ */ w(i, {
 					size: "xs",
 					weight: "semibold",
@@ -328,7 +329,7 @@ function z({ pending: a, handleEscape: o = !0, autoFocus: s = !0, hint: c, noteD
 					as: "ul",
 					gap: "xs",
 					className: "m-0 list-none p-0",
-					children: N.map((e, t) => /* @__PURE__ */ w(i, {
+					children: F.map((e, t) => /* @__PURE__ */ w(i, {
 						size: "xs",
 						tone: "secondary",
 						as: "li",
@@ -336,28 +337,28 @@ function z({ pending: a, handleEscape: o = !0, autoFocus: s = !0, hint: c, noteD
 					}, t))
 				})]
 			}) : null,
-			F ? /* @__PURE__ */ T(n, {
+			I ? /* @__PURE__ */ T(n, {
 				gap: "xs",
 				children: [
-					te ? /* @__PURE__ */ w(h, {
+					R ? /* @__PURE__ */ w(h, {
 						size: "sm",
 						tone: "accent",
 						"aria-label": "Decision",
-						options: I,
-						value: R,
-						onChange: (e) => z(e),
-						"data-testid": `${E}-decision`
+						options: L,
+						value: B,
+						onChange: (e) => V(e),
+						"data-testid": `${D}-decision`
 					}) : null,
 					u || d ? /* @__PURE__ */ T(r, {
 						gap: "sm",
 						justify: "between",
 						wrap: !1,
 						children: [u ? /* @__PURE__ */ w(i, {
-							id: D,
+							id: k,
 							size: "xs",
 							weight: "medium",
 							tone: "secondary",
-							"data-testid": `${E}-note-label`,
+							"data-testid": `${D}-note-label`,
 							children: u
 						}) : /* @__PURE__ */ w(i, {
 							"aria-hidden": "true",
@@ -367,19 +368,19 @@ function z({ pending: a, handleEscape: o = !0, autoFocus: s = !0, hint: c, noteD
 							tone: "tertiary",
 							tabular: !0,
 							className: "shrink-0",
-							"data-testid": `${E}-note-count`,
-							children: `${H.length}/${L}`
+							"data-testid": `${D}-note-count`,
+							children: `${W.length}/${z}`
 						}) : null]
 					}) : null,
 					/* @__PURE__ */ w(f, {
 						size: "sm",
-						value: H,
-						maxLength: L,
-						placeholder: j?.notePlaceholder ?? (j ? "Note (optional)" : void 0),
+						value: W,
+						maxLength: z,
+						placeholder: M?.notePlaceholder ?? (M ? "Note (optional)" : void 0),
 						"aria-label": u ? void 0 : "Note",
-						"aria-labelledby": u ? D : void 0,
-						onChange: (e) => re(e.target.value),
-						"data-testid": `${E}-note`
+						"aria-labelledby": u ? k : void 0,
+						onChange: (e) => ne(e.target.value),
+						"data-testid": `${D}-note`
 					})
 				]
 			}) : null,
@@ -390,37 +391,38 @@ function z({ pending: a, handleEscape: o = !0, autoFocus: s = !0, hint: c, noteD
 					variant: "secondary",
 					size: "sm",
 					onClick: a.onCancel,
-					"data-testid": `${E}-cancel`,
+					"data-testid": `${D}-cancel`,
 					children: m
-				}), M ? null : /* @__PURE__ */ w(t, {
+				}), N ? null : /* @__PURE__ */ w(t, {
 					variant: "primary",
 					size: "sm",
-					onClick: U,
-					"aria-describedby": V ? ee : void 0,
-					"data-testid": `${E}-confirm`,
-					children: B
+					onClick: G,
+					disabled: v,
+					"aria-describedby": U ? O : void 0,
+					"data-testid": `${D}-confirm`,
+					children: H
 				})]
 			}),
-			V ? /* @__PURE__ */ w(i, {
+			U ? /* @__PURE__ */ w(i, {
 				size: "xs",
 				tone: "secondary",
 				as: "p",
-				id: ee,
+				id: O,
 				clamp: 2,
-				"data-testid": `${E}-hint`,
-				children: V
+				"data-testid": `${D}-hint`,
+				children: U
 			}) : null,
 			/* @__PURE__ */ w(i, {
 				className: "sr-only",
 				role: "status",
 				"aria-live": "polite",
-				"data-testid": `${E}-announce`,
-				children: k
+				"data-testid": `${D}-announce`,
+				children: j
 			})
 		]
 	});
 }
-function B(e) {
+function V(e) {
 	if (typeof e == "string") return e;
 	let t = new Date(e);
 	return Number.isNaN(t.getTime()) ? "" : t.toLocaleTimeString([], {
@@ -428,7 +430,7 @@ function B(e) {
 		minute: "2-digit"
 	});
 }
-function V({ turns: a, maxVisible: s = 4, onClear: c, pending: l = null, pendingChoice: u = null, size: d = "panel", keepTranscript: f = !1, onKeepTranscriptChange: p, onOpenLog: m, className: h, "data-testid": v = "voice-turn-strip" }) {
+function H({ turns: a, maxVisible: s = 4, onClear: c, pending: l = null, pendingChoice: u = null, size: d = "panel", keepTranscript: f = !1, onKeepTranscriptChange: p, onOpenLog: m, className: h, "data-testid": v = "voice-turn-strip" }) {
 	let y = d === "footer", b = x(), S = !y && s > 0 ? a.slice(-s) : a, C = p || m ? /* @__PURE__ */ T(r, {
 		gap: "sm",
 		justify: "between",
@@ -502,7 +504,7 @@ function V({ turns: a, maxVisible: s = 4, onClear: c, pending: l = null, pending
 							"data-status": t.status,
 							children: [/* @__PURE__ */ w(g, {
 								size: "sm",
-								tone: L[t.status],
+								tone: R[t.status],
 								label: t.status
 							}), /* @__PURE__ */ w(i, {
 								size: "xs",
@@ -515,12 +517,12 @@ function V({ turns: a, maxVisible: s = 4, onClear: c, pending: l = null, pending
 							tone: "tertiary",
 							tabular: !0,
 							className: "shrink-0",
-							children: B(e.at)
+							children: V(e.at)
 						})
 					]
 				}, e.id))
 			}) : null,
-			l ? /* @__PURE__ */ w(R, { pending: l }) : null,
+			l ? /* @__PURE__ */ w(z, { pending: l }) : null,
 			u ? /* @__PURE__ */ w(F, {
 				choice: u,
 				compact: !0
@@ -564,7 +566,7 @@ function V({ turns: a, maxVisible: s = 4, onClear: c, pending: l = null, pending
 							size: "xs",
 							tone: "tertiary",
 							tabular: !0,
-							children: B(e.at)
+							children: V(e.at)
 						})]
 					}),
 					/* @__PURE__ */ w(i, {
@@ -581,7 +583,7 @@ function V({ turns: a, maxVisible: s = 4, onClear: c, pending: l = null, pending
 						children: [
 							/* @__PURE__ */ w(g, {
 								size: "sm",
-								tone: L[t.status],
+								tone: R[t.status],
 								label: t.status
 							}),
 							/* @__PURE__ */ w(i, {
@@ -599,7 +601,7 @@ function V({ turns: a, maxVisible: s = 4, onClear: c, pending: l = null, pending
 					}, `${t.name}-${n}`))
 				]
 			}, e.id)),
-			l ? /* @__PURE__ */ w(R, { pending: l }) : null,
+			l ? /* @__PURE__ */ w(z, { pending: l }) : null,
 			u ? /* @__PURE__ */ w(F, { choice: u }) : null,
 			C,
 			c && a.length > 0 ? /* @__PURE__ */ w(r, {
@@ -617,8 +619,8 @@ function V({ turns: a, maxVisible: s = 4, onClear: c, pending: l = null, pending
 }
 //#endregion
 //#region src/components/voice/VoiceDock.tsx
-var H = "(max-width: 39.99rem)";
-function re(e, t) {
+var U = "(max-width: 39.99rem)";
+function W(e, t) {
 	let [n, r] = C(() => t && typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia(e).matches);
 	return b(() => {
 		if (!t || typeof window > "u" || typeof window.matchMedia != "function") {
@@ -629,7 +631,7 @@ function re(e, t) {
 		return i(), n.addEventListener?.("change", i), () => n.removeEventListener?.("change", i);
 	}, [e, t]), n;
 }
-var U = "w-md max-w-[calc(100vw-1rem)]", ie = "w-auto p-2 shadow-xl", W = {
+var ne = "w-md max-w-[calc(100vw-1rem)]", G = "w-auto p-2 shadow-xl", re = {
 	off: "neutral",
 	connecting: "pending",
 	listening: "success",
@@ -640,64 +642,64 @@ var U = "w-md max-w-[calc(100vw-1rem)]", ie = "w-auto p-2 shadow-xl", W = {
 	ended: "neutral",
 	unavailable: "neutral"
 };
-function ae(e) {
+function K(e) {
 	let t = Math.max(0, Math.floor(e));
 	return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
 }
-var oe = 600, se = (e) => `$${e.toFixed(2)}`;
-function G({ phase: f, level: h, outputLevel: _, elapsedSeconds: x, budget: E = null, pending: D = null, pendingChoice: O = null, lastLine: k = null, onStart: A, onStop: j, onMute: N, muted: P = !1, unavailableReason: te, compact: I = !1, size: L = "panel", startLabel: ne = "Voice", transcriptOpen: z = !1, onToggleTranscript: B, onOpenLog: G, turns: ce = [], keepTranscript: le, onKeepTranscriptChange: ue, pulse: de = !1, cardPlacement: fe, cardPresentation: pe = "auto", density: me = "default", className: he, ref: K, "data-testid": q = "voice-dock" }) {
-	let [J, ge] = C(!1);
+var ie = 600, ae = (e) => `$${e.toFixed(2)}`;
+function q({ phase: f, level: h, outputLevel: _, elapsedSeconds: x, budget: E = null, pending: O = null, pendingChoice: k = null, lastLine: A = null, onStart: j, onStop: ee, onMute: N, muted: P = !1, unavailableReason: I, compact: L = !1, size: R = "panel", startLabel: te = "Voice", transcriptOpen: B = !1, onToggleTranscript: V, onOpenLog: q, turns: oe = [], keepTranscript: se, onKeepTranscriptChange: ce, pulse: le = !1, cardPlacement: ue, cardPresentation: de = "auto", density: fe = "default", className: pe, ref: J, "data-testid": Y = "voice-dock" }) {
+	let [X, me] = C(!1);
 	b(() => {
-		if (!de) return;
-		ge(!0);
-		let e = setTimeout(() => ge(!1), oe);
+		if (!le) return;
+		me(!0);
+		let e = setTimeout(() => me(!1), ie);
 		return () => clearTimeout(e);
-	}, [de]);
-	let Y = J ? "motion-safe:animate-[pulse_600ms_ease-out_1]" : void 0, X = S(null), [_e, ve] = C(!1);
+	}, [le]);
+	let he = X ? "motion-safe:animate-[pulse_600ms_ease-out_1]" : void 0, ge = S(null), [_e, ve] = C(!1);
 	b(() => ve(!0), []);
 	let ye = y((e) => {
-		typeof K == "function" ? K(e) : K && (K.current = e);
-	}, [K]), Z = f !== "off" && f !== "ended" && f !== "unavailable", be = _e && !!O, xe = _e && !!D && !O, Se = f === "unavailable" ? te : void 0, Ce = ee[f], Q = L === "footer", we = me === "compact", Te = we && !Z && !D && !O, Ee = re(H, pe === "auto"), $ = pe === "sheet" || pe === "auto" && Ee, De = $ ? "sheet" : fe ?? (Q ? "top-start" : "bottom-start"), Oe = S(null);
-	return Oe.current = $ ? X.current?.closest("footer, [data-uic-footer]") ?? X.current : X.current, /* @__PURE__ */ T(n, {
+		typeof J == "function" ? J(e) : J && (J.current = e);
+	}, [J]), Z = f !== "off" && f !== "ended" && f !== "unavailable", be = _e && !!k, xe = _e && !!O && !k, Se = f === "unavailable" ? I : void 0, Ce = D[f], Q = R === "footer", we = fe === "compact", Te = we && !Z && !O && !k, Ee = W(U, de === "auto"), $ = de === "sheet" || de === "auto" && Ee, De = $ ? "sheet" : ue ?? (Q ? "top-start" : "bottom-start"), Oe = S(null);
+	return Oe.current = $ ? ge.current?.closest("footer, [data-uic-footer]") ?? ge.current : ge.current, /* @__PURE__ */ T(n, {
 		ref: ye,
 		gap: "none",
-		className: e("min-w-0", he),
-		"data-testid": q,
+		className: e("min-w-0", pe),
+		"data-testid": Y,
 		"data-phase": f,
-		"data-size": L,
-		"data-density": me,
+		"data-size": R,
+		"data-density": fe,
 		"data-voice-dock": "",
-		children: [z ? /* @__PURE__ */ w("div", {
+		children: [B ? /* @__PURE__ */ w("div", {
 			className: e("min-w-0 border-0 border-b border-solid border-border", Q ? "px-1 py-1" : "px-2 py-1"),
-			"data-testid": `${q}-transcript`,
-			children: /* @__PURE__ */ w(V, {
-				turns: ce,
+			"data-testid": `${Y}-transcript`,
+			children: /* @__PURE__ */ w(H, {
+				turns: oe,
 				size: Q ? "footer" : "panel",
-				keepTranscript: le,
-				onKeepTranscriptChange: ue,
-				onOpenLog: G,
-				"data-testid": `${q}-strip`
+				keepTranscript: se,
+				onKeepTranscriptChange: ce,
+				onOpenLog: q,
+				"data-testid": `${Y}-strip`
 			})
 		}) : null, /* @__PURE__ */ T(r, {
-			ref: X,
+			ref: ge,
 			wrap: !1,
 			gap: "sm",
 			className: e("min-w-0", Q ? "px-1" : "px-2 py-1"),
-			"data-testid": `${q}-row`,
+			"data-testid": `${Y}-row`,
 			children: [
 				Te ? null : /* @__PURE__ */ w(M, {
 					level: h,
 					outputLevel: _,
 					phase: f,
-					size: I || Q ? "sm" : "md",
-					"data-testid": `${q}-ring`
+					size: L || Q ? "sm" : "md",
+					"data-testid": `${Y}-ring`
 				}),
 				/* @__PURE__ */ w(i, {
 					title: Se,
 					role: "status",
 					"aria-live": "polite",
 					className: Te ? "sr-only" : void 0,
-					"data-testid": `${q}-phase`,
+					"data-testid": `${Y}-phase`,
 					children: Q ? /* @__PURE__ */ w(i, {
 						size: "xs",
 						tone: "secondary",
@@ -705,37 +707,37 @@ function G({ phase: f, level: h, outputLevel: _, elapsedSeconds: x, budget: E = 
 						children: Ce
 					}) : /* @__PURE__ */ w(g, {
 						size: "sm",
-						tone: W[f],
+						tone: re[f],
 						label: Ce
 					})
 				}),
-				!I && k ? /* @__PURE__ */ w(i, {
+				!L && A ? /* @__PURE__ */ w(i, {
 					size: Q ? "xs" : "sm",
-					tone: k.role === "you" ? "secondary" : "primary",
+					tone: A.role === "you" ? "secondary" : "primary",
 					className: "min-w-0 flex-1 truncate",
-					title: k.text,
-					"data-testid": `${q}-last-line`,
-					"data-role": k.role,
-					children: k.text
+					title: A.text,
+					"data-testid": `${Y}-last-line`,
+					"data-role": A.role,
+					children: A.text
 				}) : /* @__PURE__ */ w(i, {
 					className: "min-w-0 flex-1",
 					"aria-hidden": "true",
 					children: ""
 				}),
-				!I && E && Z ? /* @__PURE__ */ w(v, {
+				!L && E && Z ? /* @__PURE__ */ w(v, {
 					value: E.holdUsd > 0 ? E.usedUsd / E.holdUsd : 0,
 					segments: 5,
 					showPercent: !1,
-					note: `${se(E.usedUsd)} of ${se(E.holdUsd)}`,
+					note: `${ae(E.usedUsd)} of ${ae(E.holdUsd)}`,
 					tone: "surface",
-					"data-testid": `${q}-budget`
+					"data-testid": `${Y}-budget`
 				}) : null,
 				Z && x !== void 0 ? /* @__PURE__ */ w(i, {
 					size: "xs",
 					tone: "tertiary",
 					tabular: !0,
-					"data-testid": `${q}-elapsed`,
-					children: ae(x)
+					"data-testid": `${Y}-elapsed`,
+					children: K(x)
 				}) : null,
 				Z && N ? /* @__PURE__ */ w(a, {
 					"aria-label": P ? "Unmute microphone" : "Mute microphone",
@@ -744,54 +746,54 @@ function G({ phase: f, level: h, outputLevel: _, elapsedSeconds: x, budget: E = 
 					variant: "ghost",
 					icon: w(P ? c : l, { size: 16 }),
 					onClick: N,
-					"data-testid": `${q}-mute`
+					"data-testid": `${Y}-mute`
 				}) : null,
-				we && (B || G) ? /* @__PURE__ */ w(m, {
+				we && (V || q) ? /* @__PURE__ */ w(m, {
 					trigger: /* @__PURE__ */ w(s, { size: 16 }),
 					triggerLabel: "More voice controls",
 					triggerTitle: "More voice controls",
 					triggerVariant: "link",
-					triggerTestId: `${q}-overflow`,
+					triggerTestId: `${Y}-overflow`,
 					align: "end",
-					"data-testid": `${q}-overflow-menu`,
-					sections: [{ items: [...B ? [{
-						label: z ? "Hide transcript" : "Show transcript",
+					"data-testid": `${Y}-overflow-menu`,
+					sections: [{ items: [...V ? [{
+						label: B ? "Hide transcript" : "Show transcript",
 						icon: /* @__PURE__ */ w(u, { size: 16 }),
-						checked: z,
-						onSelect: B,
-						"data-testid": `${q}-cc`
-					}] : [], ...G ? [{
+						checked: B,
+						onSelect: V,
+						"data-testid": `${Y}-cc`
+					}] : [], ...q ? [{
 						label: "Open voice history",
 						icon: /* @__PURE__ */ w(o, { size: 16 }),
-						onSelect: G,
-						"data-testid": `${q}-history`
+						onSelect: q,
+						"data-testid": `${Y}-history`
 					}] : []] }]
 				}) : null,
-				!we && B ? /* @__PURE__ */ w(a, {
-					"aria-label": z ? "Hide transcript" : "Show transcript",
-					"aria-pressed": z,
+				!we && V ? /* @__PURE__ */ w(a, {
+					"aria-label": B ? "Hide transcript" : "Show transcript",
+					"aria-pressed": B,
 					size: "sm",
 					variant: "ghost",
 					icon: /* @__PURE__ */ w(u, { size: 16 }),
-					onClick: B,
-					"data-testid": `${q}-cc`
+					onClick: V,
+					"data-testid": `${Y}-cc`
 				}) : null,
-				!we && G ? /* @__PURE__ */ w(a, {
+				!we && q ? /* @__PURE__ */ w(a, {
 					"aria-label": "Open voice history",
 					size: "sm",
 					variant: "ghost",
 					icon: /* @__PURE__ */ w(o, { size: 16 }),
-					onClick: G,
-					"data-testid": `${q}-history`
+					onClick: q,
+					"data-testid": `${Y}-history`
 				}) : null,
 				Q ? Z ? /* @__PURE__ */ T(t, {
 					variant: "ghost",
 					size: "sm",
 					"aria-label": "End voice session",
-					className: e("gap-1.5", Y),
-					"data-pulse": J ? "" : void 0,
-					onClick: j,
-					"data-testid": `${q}-stop`,
+					className: e("gap-1.5", he),
+					"data-pulse": X ? "" : void 0,
+					onClick: ee,
+					"data-testid": `${Y}-stop`,
 					children: [/* @__PURE__ */ w(d, {
 						size: 16,
 						className: "text-danger"
@@ -800,67 +802,67 @@ function G({ phase: f, level: h, outputLevel: _, elapsedSeconds: x, budget: E = 
 					variant: "ghost",
 					size: "sm",
 					"aria-label": "Start voice session",
-					className: e("gap-1.5", Y),
-					"data-pulse": J ? "" : void 0,
-					disabled: f === "unavailable" || !A,
+					className: e("gap-1.5", he),
+					"data-pulse": X ? "" : void 0,
+					disabled: f === "unavailable" || !j,
 					title: Se,
-					onClick: A,
-					"data-testid": `${q}-start`,
-					children: [/* @__PURE__ */ w(l, { size: 16 }), ne]
+					onClick: j,
+					"data-testid": `${Y}-start`,
+					children: [/* @__PURE__ */ w(l, { size: 16 }), te]
 				}) : Z ? /* @__PURE__ */ w(a, {
 					"aria-label": "End voice session",
 					size: "sm",
 					variant: "danger",
-					className: Y,
-					"data-pulse": J ? "" : void 0,
+					className: he,
+					"data-pulse": X ? "" : void 0,
 					icon: /* @__PURE__ */ w(d, { size: 16 }),
-					onClick: j,
-					"data-testid": `${q}-stop`
+					onClick: ee,
+					"data-testid": `${Y}-stop`
 				}) : /* @__PURE__ */ w(a, {
 					"aria-label": "Start voice session",
 					size: "sm",
 					variant: "primary",
-					className: Y,
-					"data-pulse": J ? "" : void 0,
+					className: he,
+					"data-pulse": X ? "" : void 0,
 					icon: /* @__PURE__ */ w(l, { size: 16 }),
-					disabled: f === "unavailable" || !A,
+					disabled: f === "unavailable" || !j,
 					title: Se,
-					onClick: A,
-					"data-testid": `${q}-start`
+					onClick: j,
+					"data-testid": `${Y}-start`
 				}),
-				D ? /* @__PURE__ */ w(p, {
+				O ? /* @__PURE__ */ w(p, {
 					trigger: Oe,
 					open: xe,
-					onClose: D.onCancel,
+					onClose: O.onCancel,
 					placement: De,
 					avoidKeepouts: !$,
-					className: $ ? ie : U,
-					"aria-label": `Confirm: ${D.title}`,
+					className: $ ? G : ne,
+					"aria-label": `Confirm: ${O.title}`,
 					kind: "voice-confirm",
 					focusOnOpen: "none",
 					escapeScope: "inside",
 					trapFocus: !1,
-					"data-testid": `${q}-pending`,
-					children: /* @__PURE__ */ w(R, {
-						pending: D,
+					"data-testid": `${Y}-pending`,
+					children: /* @__PURE__ */ w(z, {
+						pending: O,
 						handleEscape: !1
 					})
 				}) : null,
-				O ? /* @__PURE__ */ w(p, {
+				k ? /* @__PURE__ */ w(p, {
 					trigger: Oe,
 					open: be,
-					onClose: O.onCancel,
+					onClose: k.onCancel,
 					placement: De,
 					avoidKeepouts: !$,
-					className: $ ? ie : U,
-					"aria-label": `Choose: ${O.title}`,
+					className: $ ? G : ne,
+					"aria-label": `Choose: ${k.title}`,
 					kind: "voice-choice",
 					focusOnOpen: "none",
 					escapeScope: "inside",
 					trapFocus: !1,
-					"data-testid": `${q}-pending-choice`,
+					"data-testid": `${Y}-pending-choice`,
 					children: /* @__PURE__ */ w(F, {
-						choice: O,
+						choice: k,
 						handleEscape: !1,
 						compact: Q
 					})
@@ -870,4 +872,4 @@ function G({ phase: f, level: h, outputLevel: _, elapsedSeconds: x, budget: E = 
 	});
 }
 //#endregion
-export { O as VOICE_CHOICE_MAX, D as VOICE_NOTE_MAX, E as VOICE_PHASES, ee as VOICE_PHASE_LABEL, H as VOICE_SHEET_QUERY, M as VoiceActivityRing, F as VoiceChoiceCard, R as VoiceConfirmCard, G as VoiceDock, V as VoiceTurnStrip };
+export { k as VOICE_CHOICE_MAX, O as VOICE_NOTE_MAX, E as VOICE_PHASES, D as VOICE_PHASE_LABEL, U as VOICE_SHEET_QUERY, M as VoiceActivityRing, F as VoiceChoiceCard, z as VoiceConfirmCard, q as VoiceDock, H as VoiceTurnStrip };

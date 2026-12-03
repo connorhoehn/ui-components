@@ -4950,7 +4950,7 @@ export declare interface ChatMessage {
     deletedAt?: string;
 }
 
-export declare function ChatPanel({ messages, localMessages, onSend, disabled, onTyping, typingUsers, emptyState, composer, dock: dockSlot, currentUserId, reactionsFor, onToggleReaction, onReply, reply, onCancelReply, onForwardMessage, onCopyLink, onTogglePin, onEditMessage, onDeleteMessage, canEditMessage, canDeleteMessage, canRemoveMessage, onRemoveMessage, removeReasonRequired, moderationLabel, moderatorNames, moderationReason, pinnedMessageIds, onJumpToMessage, highlightedMessageId, threaded, postRhythm, alignOwnMessages, documentEditors, documentUnavailable, callParticipants, agentRunStatus, onOpenRun, agentLoopStatus, onOpenLab, onOpenResult, onDecideRun, onReviewRun, onRetryRun, onJoinCall, onOpenRecording, onCopyRecordingLink, onShareRecording, onDownloadRecording, onOpenRecordingTranscript, onManageRecordingExpiry, recordingStatus, onOpenDocument, renderMessageReferences, renderSystemMessage, renderMessageBody, isAssistantMessage, assistantMark, tone, showHeader, fill, flushComposer, contentAlign, onLoadMore, hasMore, loadingMore, onSendFiles, transfers, currentActor, onCancelTransfer, attachmentSrc, onOpenAttachment, acceptFiles, maxFileSize, onFileError, readReceipts: readReceiptsProp, readReceiptsEnabled, unreadFrom, emojis, }: ChatPanelProps): JSX.Element;
+export declare function ChatPanel({ messages, localMessages, onSend, disabled, onTyping, typingUsers, emptyState, composer, dock: dockSlot, currentUserId, reactionsFor, onToggleReaction, onReply: onReplyProp, reply, onCancelReply, onForwardMessage, onCopyLink, onTogglePin, onEditMessage, onDeleteMessage, canEditMessage, canDeleteMessage, canRemoveMessage, onRemoveMessage, removeReasonRequired, moderationLabel, moderatorNames, moderationReason, pinnedMessageIds, onJumpToMessage, highlightedMessageId, threaded, postRhythm, alignOwnMessages, documentEditors, documentUnavailable, callParticipants, agentRunStatus, onOpenRun, agentLoopStatus, onOpenLab, onOpenResult, onDecideRun, onReviewRun, onRetryRun, onJoinCall, onOpenRecording, onCopyRecordingLink, onShareRecording, onDownloadRecording, onOpenRecordingTranscript, onManageRecordingExpiry, recordingStatus, onOpenDocument, renderMessageReferences, renderSystemMessage, renderMessageBody, isAssistantMessage, assistantMark, tone, showHeader, fill, flushComposer, contentAlign, onLoadMore, hasMore, loadingMore, onSendFiles, transfers, currentActor, onCancelTransfer, attachmentSrc, onOpenAttachment, acceptFiles, maxFileSize, onFileError, readReceipts: readReceiptsProp, readReceiptsEnabled, unreadFrom, emojis, }: ChatPanelProps): JSX.Element;
 
 export declare interface ChatPanelProps {
     messages: ChatMessage[];
@@ -11431,8 +11431,10 @@ export declare interface ExplorerLayoutProps {
      * The narrow form (since 2.515.1): under 40rem of the frame's own width one
      * of rail and pane fills it. See `ExplorerNarrow`. Omitted, the rail and the
      * pane sit side by side at every width (unchanged). Ignored with `railResize`.
+     * Since 2.555.0 an omitted `narrow` is the automatic form (see the header
+     * note): the frame reads its rail's current row. `false` turns it off.
      */
-    narrow?: ExplorerNarrow;
+    narrow?: ExplorerNarrow | false;
     className?: string;
     'data-testid'?: string;
 }
@@ -15737,9 +15739,11 @@ export declare interface ListRailLayoutProps {
      * list rail and the record stop sitting side by side. `showing: 'list'`: the
      * header (trail, title), then the rail as the page's list at the full width.
      * `showing: 'record'`: the record at the full width under a back control
-     * that calls `onBack`. Omitted: side by side at every width (unchanged).
+     * that calls `onBack`. Omitted (since 2.555.0, S-8): the automatic form,
+     * read from the rail's current row (`ExplorerLayout`). `false`: side by
+     * side at every width.
      */
-    narrow?: ExplorerNarrow;
+    narrow?: ExplorerNarrow | false;
     className?: string;
     'data-testid'?: string;
 }
@@ -16648,7 +16652,7 @@ export declare interface MembershipRef {
  */
 export declare function membershipRefFromMetadata(metadata: Record<string, unknown> | undefined): MembershipRef | null;
 
-export declare function MembersPanel({ members, open, canManage, currentUserId, onAdd, onRemove, className, 'data-testid': testId, }: MembersPanelProps): JSX.Element;
+export declare function MembersPanel({ members, open, canManage, currentUserId, onAdd, onRemove, confirmRemove, removeReason, removeFrom, canRemove, className, 'data-testid': testId, }: MembersPanelProps): JSX.Element;
 
 export declare interface MembersPanelProps {
     members: readonly ChatMember[];
@@ -16662,7 +16666,21 @@ export declare interface MembersPanelProps {
      * an anchored form beside it rather than a centred modal.
      */
     onAdd?: (trigger?: HTMLElement) => void;
-    onRemove?: (userId: string) => void;
+    /**
+     * Remove (or, on the viewer's own row, Leave). Called once the row's
+     * question is answered (unless `confirmRemove` is false) with the reason
+     * given, `''` when none. A returned promise keeps the row's buttons
+     * disabled until it settles.
+     */
+    onRemove?: (userId: string, reason: string) => void | Promise<void>;
+    /** Ask in the row before `onRemove` (since 2.555.0). Default true. */
+    confirmRemove?: boolean;
+    /** The question offers an optional reason field (not on Leave). Since 2.555.0. */
+    removeReason?: boolean;
+    /** What the person is removed from, for the question: "Remove Carol from Platform?". Since 2.555.0. */
+    removeFrom?: string;
+    /** A row the host will not let go (the only owner): no Remove on it. Since 2.555.0. */
+    canRemove?: (member: ChatMember) => boolean;
     className?: string;
     'data-testid'?: string;
 }

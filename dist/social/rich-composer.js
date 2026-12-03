@@ -2,16 +2,16 @@ import { f as e, l as t, n } from "../Button-DwPf_9pb.js";
 import { i as r } from "../ToastProvider-DB7sO94Y.js";
 import { n as i, t as a } from "../Stack-BPtkNzDm.js";
 import { n as o } from "../Text-DyujO08i.js";
-import { t as s } from "../Select-nxx_K9gv.js";
+import { t as s } from "../Select-BR15hdPo.js";
 import { t as c } from "../FormField-BwYLyidS.js";
-import { t as l } from "../Textarea-MJCZpfkl.js";
+import { t as l } from "../Textarea-BFOSFiBI.js";
 import { t as u } from "../DecisionPath-DsXQtfJu.js";
-import { a as d, c as f, i as p, l as m, n as h, r as g, t as _ } from "../composerSendError-BajHkkpC.js";
+import { a as d, c as f, i as p, l as m, n as h, r as g, t as _ } from "../composerSendError-WC1eMDXA.js";
 import { a as ee, i as v, n as y, r as b, t as x } from "../composerContext-BLn1-Nao.js";
 import { a as S, i as C, n as te, o as ne, r as w, s as T, t as re } from "../ConversationInputs-U5UzvEKk.js";
-import { a as E, c as D, d as ie, i as O, l as k, n as ae, o as A, r as j, s as M, t as oe, u as se } from "../RichChatComposer-CAROm4wU.js";
-import { t as ce } from "../ContextComposer-UTRkuUEg.js";
-import { t as N } from "../AgentComposerDock-CBx4umuR.js";
+import { a as E, c as D, d as ie, i as O, l as k, n as ae, o as A, r as j, s as M, t as oe, u as se } from "../RichChatComposer-okfwlOXK.js";
+import { t as ce } from "../ContextComposer-DSE_lT3E.js";
+import { t as N } from "../AgentComposerDock-C1Z5dRl5.js";
 import { useCallback as P, useContext as le, useEffect as F, useId as ue, useMemo as I, useRef as L, useState as R } from "react";
 import { jsx as z, jsxs as B } from "react/jsx-runtime";
 //#region src/components/social/ComposerConfirmFlow.tsx
@@ -1313,7 +1313,8 @@ function nt({ id: e, value: t, recipients: n, onChange: r, readOnlyWayOut: i, di
 		gap: "xs",
 		align: "center",
 		wrap: !1,
-		className: "ml-1 min-w-0 shrink-0 self-start rounded-md border border-border bg-surface pl-2",
+		"data-composer-to": "",
+		className: "ml-1 min-w-0 max-w-full self-start rounded-md border border-border bg-surface pl-2",
 		children: [/* @__PURE__ */ z(o, {
 			size: "xs",
 			tone: "secondary",
@@ -1325,8 +1326,8 @@ function nt({ id: e, value: t, recipients: n, onChange: r, readOnlyWayOut: i, di
 			value: t ?? "",
 			size: "sm",
 			placeholder: "Choose a destination",
-			wrapperClassName: "max-w-[12rem]",
-			className: "max-w-[12rem] truncate border-0 bg-transparent pr-7 text-xs font-medium",
+			wrapperClassName: "min-w-0 max-w-[20rem]",
+			className: "max-w-[20rem] truncate border-0 bg-transparent pr-7 text-xs font-medium",
 			options: u,
 			groups: d,
 			chevron: "custom",

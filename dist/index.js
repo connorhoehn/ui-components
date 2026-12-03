@@ -24,8 +24,8 @@ import { n as H } from "./safeHref-dF2rw8EK.js";
 import { t as Mt } from "./useEventCallback-Cwx9QVSi.js";
 import { n as Nt, r as Pt, t as Ft } from "./useAudioRecorder-BhPxnLmg.js";
 import { a as It, c as Lt, i as Rt, n as zt, o as Bt, r as Vt, s as Ht, t as Ut } from "./usePromptContext-CUNhKC01.js";
-import { B as Wt, F as Gt, G as Kt, H as qt, I as Jt, L as Yt, M as Xt, N as Zt, P as Qt, U as $t, V as en, W as tn, f as nn, i as rn, j as an, n as on, r as sn, t as cn, u as ln, z as un } from "./GenerativeImagePreview-CclM5hzS.js";
-import { $ as dn, $n as fn, $r as pn, $t as mn, A as hn, An as gn, Ar as _n, At as vn, B as yn, Bn as bn, Br as xn, Bt as Sn, C as Cn, Ci as wn, Cn as Tn, Cr as En, Ct as Dn, D as On, Di as kn, Dn as An, Dr as jn, Dt as Mn, E as Nn, Ei as Pn, En as Fn, Er as In, Et as Ln, F as Rn, Fn as zn, Fr as Bn, Ft as Vn, G as Hn, Gn as Un, Gr as Wn, Gt as Gn, H as Kn, Hn as qn, Hr as Jn, Ht as Yn, I as Xn, In as Zn, Ir as Qn, It as $n, J as er, Jn as tr, Jr as nr, Jt as rr, K as ir, Kn as ar, Kr as or, Kt as sr, L as cr, Ln as lr, Lr as ur, Lt as dr, M as fr, Mn as pr, Mr as mr, Mt as hr, N as gr, Nn as _r, Nr as vr, Nt as yr, O as br, Oi as xr, On as Sr, Or as Cr, Ot as wr, P as Tr, Pn as Er, Pr as Dr, Pt as Or, Q as kr, Qn as Ar, Qr as jr, Qt as Mr, R as Nr, Rn as Pr, Rr as Fr, Rt as Ir, S as Lr, Si as Rr, Sn as zr, Sr as Br, St as Vr, T as Hr, Ti as Ur, Tn as Wr, Tr as Gr, Tt as Kr, U as qr, Un as Jr, Ur as Yr, Ut as Xr, V as Zr, Vn as Qr, Vr as $r, Vt as ei, W as ti, Wn as ni, Wr as ri, Wt as ii, X as ai, Xn as oi, Xr as si, Xt as ci, Y as li, Yn as ui, Yr as di, Yt as fi, Z as pi, Zn as mi, Zr as hi, Zt as gi, _ as _i, _i as vi, _n as yi, _r as bi, _t as xi, a as Si, ai as Ci, an as wi, ar as Ti, at as Ei, b as Di, bi as Oi, bn as ki, br as Ai, bt as ji, c as Mi, ci as Ni, cn as Pi, cr as Fi, ct as Ii, d as Li, di as Ri, dn as zi, dr as Bi, dt as Vi, ei as Hi, en as Ui, er as Wi, et as Gi, f as Ki, fi as qi, fn as Ji, fr as Yi, ft as Xi, g as Zi, gi as Qi, gn as $i, gr as ea, gt as ta, h as na, hi as ra, hn as ia, hr as aa, ht as U, i as oa, ii as sa, in as ca, ir as la, it as ua, j as da, jn as fa, jr as pa, jt as ma, k as ha, ki as ga, kn as _a, kr as va, kt as ya, l as ba, li as xa, ln as Sa, lr as Ca, lt as wa, m as Ta, mi as Ea, mn as Da, mr as Oa, mt as ka, n as Aa, ni as ja, nn as Ma, nr as Na, nt as Pa, o as Fa, oi as Ia, on as La, or as Ra, ot as za, p as Ba, pi as Va, pn as Ha, pr as Ua, pt as Wa, q as Ga, qn as Ka, qr as qa, qt as Ja, r as Ya, ri as Xa, rn as Za, rr as Qa, rt as $a, s as eo, si as to, sn as no, sr as ro, st as io, t as ao, ti as oo, tn as so, tr as co, tt as lo, u as uo, ui as fo, un as po, ur as mo, ut as ho, v as go, vi as _o, vn as vo, vr as yo, vt as bo, w as xo, wi as So, wn as Co, wr as wo, wt as To, x as Eo, xi as Do, xn as Oo, xr as ko, xt as Ao, y as jo, yi as Mo, yn as No, yr as Po, yt as Fo, z as Io, zn as Lo, zr as Ro, zt as zo } from "./shared-CWgkfd7I.js";
+import { B as Wt, F as Gt, G as Kt, H as qt, I as Jt, L as Yt, M as Xt, N as Zt, P as Qt, U as $t, V as en, W as tn, f as nn, i as rn, j as an, n as on, r as sn, t as cn, u as ln, z as un } from "./GenerativeImagePreview-Cok56mjb.js";
+import { $ as dn, $n as fn, $r as pn, $t as mn, A as hn, An as gn, Ar as _n, At as vn, B as yn, Bn as bn, Br as xn, Bt as Sn, C as Cn, Ci as wn, Cn as Tn, Cr as En, Ct as Dn, D as On, Di as kn, Dn as An, Dr as jn, Dt as Mn, E as Nn, Ei as Pn, En as Fn, Er as In, Et as Ln, F as Rn, Fn as zn, Fr as Bn, Ft as Vn, G as Hn, Gn as Un, Gr as Wn, Gt as Gn, H as Kn, Hn as qn, Hr as Jn, Ht as Yn, I as Xn, In as Zn, Ir as Qn, It as $n, J as er, Jn as tr, Jr as nr, Jt as rr, K as ir, Kn as ar, Kr as or, Kt as sr, L as cr, Ln as lr, Lr as ur, Lt as dr, M as fr, Mn as pr, Mr as mr, Mt as hr, N as gr, Nn as _r, Nr as vr, Nt as yr, O as br, Oi as xr, On as Sr, Or as Cr, Ot as wr, P as Tr, Pn as Er, Pr as Dr, Pt as Or, Q as kr, Qn as Ar, Qr as jr, Qt as Mr, R as Nr, Rn as Pr, Rr as Fr, Rt as Ir, S as Lr, Si as Rr, Sn as zr, Sr as Br, St as Vr, T as Hr, Ti as Ur, Tn as Wr, Tr as Gr, Tt as Kr, U as qr, Un as Jr, Ur as Yr, Ut as Xr, V as Zr, Vn as Qr, Vr as $r, Vt as ei, W as ti, Wn as ni, Wr as ri, Wt as ii, X as ai, Xn as oi, Xr as si, Xt as ci, Y as li, Yn as ui, Yr as di, Yt as fi, Z as pi, Zn as mi, Zr as hi, Zt as gi, _ as _i, _i as vi, _n as yi, _r as bi, _t as xi, a as Si, ai as Ci, an as wi, ar as Ti, at as Ei, b as Di, bi as Oi, bn as ki, br as Ai, bt as ji, c as Mi, ci as Ni, cn as Pi, cr as Fi, ct as Ii, d as Li, di as Ri, dn as zi, dr as Bi, dt as Vi, ei as Hi, en as Ui, er as Wi, et as Gi, f as Ki, fi as qi, fn as Ji, fr as Yi, ft as Xi, g as Zi, gi as Qi, gn as $i, gr as ea, gt as ta, h as na, hi as ra, hn as ia, hr as aa, ht as U, i as oa, ii as sa, in as ca, ir as la, it as ua, j as da, jn as fa, jr as pa, jt as ma, k as ha, ki as ga, kn as _a, kr as va, kt as ya, l as ba, li as xa, ln as Sa, lr as Ca, lt as wa, m as Ta, mi as Ea, mn as Da, mr as Oa, mt as ka, n as Aa, ni as ja, nn as Ma, nr as Na, nt as Pa, o as Fa, oi as Ia, on as La, or as Ra, ot as za, p as Ba, pi as Va, pn as Ha, pr as Ua, pt as Wa, q as Ga, qn as Ka, qr as qa, qt as Ja, r as Ya, ri as Xa, rn as Za, rr as Qa, rt as $a, s as eo, si as to, sn as no, sr as ro, st as io, t as ao, ti as oo, tn as so, tr as co, tt as lo, u as uo, ui as fo, un as po, ur as mo, ut as ho, v as go, vi as _o, vn as vo, vr as yo, vt as bo, w as xo, wi as So, wn as Co, wr as wo, wt as To, x as Eo, xi as Do, xn as Oo, xr as ko, xt as Ao, y as jo, yi as Mo, yn as No, yr as Po, yt as Fo, z as Io, zn as Lo, zr as Ro, zt as zo } from "./shared-D4YIMwSU.js";
 import { t as Bo } from "./Card-B4INuMUn.js";
 import { a as Vo, i as Ho, n as Uo, o as Wo, r as Go, t as Ko } from "./Table-9_YsTOuH.js";
 import { t as qo } from "./PageSection-Bi3Yc0fO.js";
@@ -39,15 +39,15 @@ import { n as $c, r as el, t as tl } from "./Chart-D9jNI7EC.js";
 import { t as nl } from "./Modal-CEcJQMxG.js";
 import { i as rl, n as il, r as al, t as ol } from "./WorkflowStepper-CwCcRACd.js";
 import { t as sl } from "./ConfirmDialog-fETObVHH.js";
-import { t as cl } from "./Input-B5h9UXBs.js";
-import { n as ll, t as ul } from "./Select-nxx_K9gv.js";
+import { t as cl } from "./Input-BQkB3poA.js";
+import { n as ll, t as ul } from "./Select-BR15hdPo.js";
 import { n as dl, t as fl } from "./Tooltip-BaCci7O5.js";
 import { a as pl, i as ml, n as hl, r as gl, t as _l } from "./InlinePopover-C-Dtxban.js";
 import { t as vl } from "./FilterPopover-D_DE8ZnC.js";
 import { t as yl } from "./FormField-BwYLyidS.js";
-import { t as bl } from "./SearchInput-CPnuBA94.js";
+import { t as bl } from "./SearchInput-DPhrkeaR.js";
 import { i as xl, n as Sl, r as Cl, t as wl } from "./Toolbar-CAQic0jU.js";
-import { n as Tl, r as El, t as Dl } from "./DataTable-pJbe4iGo.js";
+import { n as Tl, r as El, t as Dl } from "./DataTable-BWv8CJM1.js";
 import { t as Ol } from "./KeyValue-L-woPOCm.js";
 import { t as kl } from "./DropdownMenu-BhfFj91k.js";
 import { t as Al } from "./EmptyState-BUeW7XOr.js";
@@ -69,7 +69,7 @@ import { n as wu, t as Tu } from "./VisuallyHidden-CVFiyXyk.js";
 import { t as Eu } from "./LiveRegion-DOMNUSPR.js";
 import { t as Du } from "./Switch-DolksIFk.js";
 import { n as Ou, r as ku, t as Au } from "./AssistantMark-DRxqJHOw.js";
-import { t as ju } from "./Textarea-MJCZpfkl.js";
+import { t as ju } from "./Textarea-BFOSFiBI.js";
 import { t as Mu } from "./TitledFrame-o88sI_8n.js";
 import { t as Nu } from "./DotMeter-B7TMlYNN.js";
 import { t as Pu } from "./StatusDot-BE5sqjcB.js";
@@ -77,11 +77,11 @@ import { i as Fu, n as Iu, r as Lu, t as Ru } from "./ChoiceList-CUqpUbVG.js";
 import { n as zu, t as Bu } from "./RovingToolbar-CaWm5s1M.js";
 import { t as Vu } from "./InlineAlert-DoLPfet9.js";
 import { t as Hu } from "./CardHeader--V2WcTQ0.js";
-import { n as Uu, t as Wu } from "./NumberInput-7u2frtr-.js";
+import { n as Uu, t as Wu } from "./NumberInput-BmErwgSn.js";
 import { t as Gu } from "./Breadcrumbs-BALh6O9m.js";
-import { _ as Ku, a as qu, c as Ju, d as Yu, f as Xu, g as Zu, h as Qu, i as $u, l as ed, m as td, n as nd, o as rd, p as id, r as ad, s as od, t as sd, u as cd } from "./PageHeader-H4CLXRal.js";
+import { _ as Ku, a as qu, c as Ju, d as Yu, f as Xu, g as Zu, h as Qu, i as $u, l as ed, m as td, n as nd, o as rd, p as id, r as ad, s as od, t as sd, u as cd } from "./PageHeader-DEJWh-ml.js";
 import { t as ld } from "./ThinkingDots-CL7iPQV1.js";
-import { $ as ud, A as dd, B as fd, C as pd, D as md, E as hd, F as gd, G as _d, H as vd, I as yd, J as bd, K as xd, L as Sd, M as Cd, N as wd, O as Td, P as Ed, Q as Dd, R as Od, S as kd, T as Ad, U as jd, V as Md, W as Nd, X as Pd, Y as Fd, Z as Id, _ as Ld, a as Rd, at as zd, b as Bd, c as Vd, d as Hd, et as Ud, f as Wd, g as Gd, h as Kd, i as qd, it as Jd, j as Yd, k as Xd, l as Zd, m as Qd, n as $d, o as ef, ot as tf, p as nf, q as rf, r as af, rt as of, s as sf, t as cf, u as lf, v as uf, w as df, x as ff, y as pf, z as mf } from "./ChatPanel-DmBfSWL3.js";
+import { $ as ud, A as dd, B as fd, C as pd, D as md, E as hd, F as gd, G as _d, H as vd, I as yd, J as bd, K as xd, L as Sd, M as Cd, N as wd, O as Td, P as Ed, Q as Dd, R as Od, S as kd, T as Ad, U as jd, V as Md, W as Nd, X as Pd, Y as Fd, Z as Id, _ as Ld, a as Rd, at as zd, b as Bd, c as Vd, d as Hd, et as Ud, f as Wd, g as Gd, h as Kd, i as qd, it as Jd, j as Yd, k as Xd, l as Zd, m as Qd, n as $d, o as ef, ot as tf, p as nf, q as rf, r as af, rt as of, s as sf, t as cf, u as lf, v as uf, w as df, x as ff, y as pf, z as mf } from "./ChatPanel-qgr6WcZN.js";
 import { a as hf, c as gf, i as _f, n as vf, o as yf, r as bf, s as xf, t as Sf } from "./SidebarRow-DQ13axlX.js";
 import { n as Cf, t as wf } from "./LogStream-2dWQBBcx.js";
 import { t as Tf } from "./RisingParticles-ONO2_uMj.js";
@@ -91,7 +91,7 @@ import { t as Vf } from "./FollowUpChips-B8Noedqr.js";
 import { t as Hf } from "./PresenceAvatars-g_VszLJh.js";
 import { t as Uf } from "./FileUploadDrop-z-_9NxAY.js";
 import { t as Wf } from "./ActivityFeed-Dy1LIwGE.js";
-import { a as Gf, c as Kf, i as qf, l as Jf, n as Yf, o as Xf, s as Zf, t as Qf, u as $f } from "./ActivityPanel-DFkHotv8.js";
+import { a as Gf, c as Kf, i as qf, l as Jf, n as Yf, o as Xf, s as Zf, t as Qf, u as $f } from "./ActivityPanel-vPGx0iA0.js";
 import { t as ep } from "./useMeasuredWidth-Ba1Q33KU.js";
 import { t as tp } from "./SectionLabel-BVXGq_WP.js";
 import { n as np, r as rp, t as ip } from "./WorkArea-NowgSN3M.js";
@@ -103,25 +103,25 @@ import { t as _p } from "./MetaLine-BF1SNpW3.js";
 import { t as vp } from "./Checkbox-tmvdkINV.js";
 import { n as yp, t as bp } from "./FileKindMark-DEpu452t.js";
 import { a as xp, i as Sp, n as Cp, r as wp, t as Tp } from "./DecisionPath-DsXQtfJu.js";
-import { n as Ep, t as Dp } from "./ChangeReviewCard-XFYzlz8Y.js";
+import { n as Ep, t as Dp } from "./ChangeReviewCard-CVeDMm2j.js";
 import { a as Op, n as kp, r as Ap, t as jp } from "./ReactionPickerPopover-BauFJ7NP.js";
 import { n as Mp } from "./useComputeProjects-ZSazDRet.js";
 import { n as Np, t as Pp } from "./QuoteBlock-nEnmOQxg.js";
 import { t as Fp } from "./formatBytes-05ivRSJY.js";
 import { t as Ip } from "./ReactionsOverlay-D5BOC4gc.js";
-import { B as Lp, C as Rp, D as zp, E as Bp, F as Vp, I as Hp, L as Up, M as Wp, N as Gp, O as Kp, P as qp, R as Jp, S as Yp, T as Xp, V as Zp, _ as Qp, a as $p, b as em, c as tm, d as nm, f as rm, g as im, h as am, i as om, j as sm, l as cm, m as lm, n as um, o as dm, p as fm, r as pm, s as mm, t as hm, u as gm, v as _m, w as vm, x as ym, y as bm, z as xm } from "./renderers-Ca3oGLmJ.js";
-import { A as Sm, An as Cm, Cn as wm, Dn as Tm, En as Em, Fn as Dm, H as Om, Ht as km, In as Am, O as jm, On as Mm, Pn as Nm, Sn as Pm, U as Fm, V as Im, Vn as Lm, X as Rm, Z as zm, _n as Bm, a as Vm, at as Hm, b as Um, bn as Wm, cn as Gm, dn as Km, et as qm, f as Jm, gn as Ym, hn as Xm, i as Zm, it as Qm, jn as $m, kn as eh, l as th, ln as nh, m as rh, mn as ih, n as ah, p as oh, pn as sh, r as ch, t as lh, tt as uh, un as dh, vn as fh, wn as ph, xn as mh, y as hh } from "./ProposedEditStrip-lEhNowMo.js";
+import { B as Lp, C as Rp, D as zp, E as Bp, F as Vp, I as Hp, L as Up, M as Wp, N as Gp, O as Kp, P as qp, R as Jp, S as Yp, T as Xp, V as Zp, _ as Qp, a as $p, b as em, c as tm, d as nm, f as rm, g as im, h as am, i as om, j as sm, l as cm, m as lm, n as um, o as dm, p as fm, r as pm, s as mm, t as hm, u as gm, v as _m, w as vm, x as ym, y as bm, z as xm } from "./renderers-BAb33LuX.js";
+import { A as Sm, An as Cm, Cn as wm, Dn as Tm, En as Em, Fn as Dm, H as Om, Ht as km, In as Am, O as jm, On as Mm, Pn as Nm, Sn as Pm, U as Fm, V as Im, Vn as Lm, X as Rm, Z as zm, _n as Bm, a as Vm, at as Hm, b as Um, bn as Wm, cn as Gm, dn as Km, et as qm, f as Jm, gn as Ym, hn as Xm, i as Zm, it as Qm, jn as $m, kn as eh, l as th, ln as nh, m as rh, mn as ih, n as ah, p as oh, pn as sh, r as ch, t as lh, tt as uh, un as dh, vn as fh, wn as ph, xn as mh, y as hh } from "./ProposedEditStrip-Cyz4vFEy.js";
 import { n as gh, r as _h, t as vh } from "./EventStreamContext-CLzG8O5_.js";
-import { B as yh, G as bh, I as xh, K as Sh, L as Ch, O as wh, a as Th, b as Eh, c as Dh, d as Oh, i as kh, l as Ah, n as jh, o as Mh, p as Nh, r as Ph, s as Fh, t as Ih, v as Lh, z as Rh } from "./JsonPathInput-CVunn4wO.js";
+import { B as yh, G as bh, I as xh, K as Sh, L as Ch, O as wh, a as Th, b as Eh, c as Dh, d as Oh, i as kh, l as Ah, n as jh, o as Mh, p as Nh, r as Ph, s as Fh, t as Ih, v as Lh, z as Rh } from "./JsonPathInput-D05ev7fv.js";
 import { n as zh, t as Bh } from "./ObservabilityContext-DpoDrm3T.js";
-import { $ as Vh, A as Hh, B as Uh, C as Wh, D as Gh, E as Kh, F as qh, G as Jh, H as Yh, I as Xh, J as Zh, K as Qh, L as $h, M as eg, N as tg, O as ng, P as rg, Q as ig, R as ag, S as og, T as sg, U as cg, V as lg, W as ug, X as dg, Y as fg, Z as pg, _ as mg, a as hg, at as gg, b as _g, c as vg, d as yg, et as bg, f as xg, g as Sg, h as Cg, i as wg, it as Tg, j as Eg, k as Dg, l as Og, m as kg, n as Ag, nt as jg, o as Mg, ot as Ng, p as Pg, q as Fg, r as Ig, rt as Lg, s as Rg, t as zg, tt as Bg, u as Vg, v as Hg, w as Ug, x as Wg, y as Gg, z as Kg } from "./social-xRkboGY7.js";
-import { a as qg, c as Jg, d as Yg, i as Xg, l as Zg, n as Qg, o as $g, r as e_, s as t_, t as n_, u as r_ } from "./ConversationSurface-DWEnhr51.js";
-import { a as i_, c as a_, i as o_, l as s_, n as c_, o as l_, r as u_, s as d_, t as f_ } from "./composerSendError-BajHkkpC.js";
-import { $ as p_, A as m_, B as h_, C as g_, Ct as __, D as v_, Dt as y_, E as b_, Et as x_, F as S_, G as C_, H as w_, I as T_, J as E_, K as D_, L as O_, M as k_, N as A_, O as j_, Ot as M_, P as N_, Q as P_, R as F_, S as I_, St as L_, T as R_, Tt as z_, U as B_, V as V_, W as H_, X as U_, Y as W_, Z as G_, _ as K_, _t as q_, a as J_, at as Y_, b as X_, bt as Z_, c as Q_, ct as $_, d as ev, dt as tv, et as nv, f as rv, ft as iv, g as av, gt as ov, h as sv, ht as cv, i as lv, it as uv, j as dv, k as fv, kt as pv, l as mv, lt as hv, m as gv, mt as _v, n as vv, nt as yv, o as bv, ot as xv, p as Sv, pt as Cv, q as wv, r as Tv, rt as Ev, s as Dv, st as Ov, t as kv, tt as Av, u as jv, ut as Mv, v as Nv, vt as Pv, w as Fv, wt as Iv, x as Lv, xt as Rv, y as zv, yt as Bv, z as Vv } from "./video-BTrBpqk8.js";
-import { $ as Hv, B as Uv, C as Wv, D as Gv, E as Kv, F as qv, G as Jv, I as Yv, J as Xv, K as Zv, L as Qv, M as $v, N as ey, O as ty, P as ny, Q as ry, R as iy, S as ay, T as oy, W as sy, X as cy, Y as ly, Z as uy, _ as dy, a as fy, at as py, b as my, c as hy, ct as gy, d as _y, et as vy, f as yy, g as by, h as xy, i as Sy, it as Cy, j as wy, k as Ty, l as Ey, lt as Dy, m as Oy, n as ky, nt as Ay, o as jy, ot as My, p as Ny, q as Py, r as Fy, rt as Iy, s as Ly, st as Ry, t as zy, tt as By, u as Vy, v as Hy, w as Uy, x as Wy, y as Gy, z as Ky } from "./BreakoutRoomsPanel-D7650279.js";
-import { n as qy, r as Jy, t as Yy } from "./RecordingConsentNotice-Cm6BO5Y8.js";
-import { A as Xy, C as Zy, D as Qy, E as $y, O as eb, S as tb, T as nb, _ as rb, a as ib, b as ab, c as ob, d as sb, f as cb, g as lb, h as ub, i as db, k as fb, l as pb, m as mb, n as hb, o as gb, p as _b, r as vb, s as yb, t as bb, u as xb, v as Sb, w as Cb, x as wb, y as Tb } from "./identity-pyjwPei9.js";
-import { $ as Eb, A as Db, At as Ob, B as kb, Bt as Ab, C as jb, Ct as Mb, D as Nb, Dt as Pb, E as Fb, Et as Ib, F as Lb, Ft as Rb, G as zb, H as Bb, Ht as Vb, I as Hb, It as Ub, J as Wb, K as Gb, L as Kb, Lt as qb, M as Jb, Mt as Yb, N as Xb, Nt as Zb, O as Qb, Ot as $b, P as ex, Pt as tx, Q as nx, R as rx, Rt as ix, S as ax, St as ox, T as sx, Tt as cx, U as lx, V as ux, Vt as dx, W as fx, X as px, Y as mx, Z as hx, _ as gx, _t as _x, a as vx, at as yx, b as bx, bt as xx, c as Sx, ct as Cx, d as wx, dt as Tx, et as Ex, f as Dx, ft as Ox, g as kx, gt as Ax, h as jx, ht as Mx, i as Nx, it as Px, j as Fx, jt as Ix, k as Lx, kt as Rx, l as zx, lt as Bx, m as Vx, mt as Hx, n as Ux, nt as Wx, o as K, ot as Gx, p as Kx, pt as qx, q as Jx, r as Yx, rt as Xx, s as Zx, st as Qx, t as $x, tt as eS, u as tS, ut as nS, v as rS, vt as iS, w as aS, wt as oS, x as sS, xt as cS, y as lS, yt as uS, z as dS, zt as fS } from "./graph-CKDy7NZE.js";
+import { $ as Vh, A as Hh, B as Uh, C as Wh, D as Gh, E as Kh, F as qh, G as Jh, H as Yh, I as Xh, J as Zh, K as Qh, L as $h, M as eg, N as tg, O as ng, P as rg, Q as ig, R as ag, S as og, T as sg, U as cg, V as lg, W as ug, X as dg, Y as fg, Z as pg, _ as mg, a as hg, at as gg, b as _g, c as vg, d as yg, et as bg, f as xg, g as Sg, h as Cg, i as wg, it as Tg, j as Eg, k as Dg, l as Og, m as kg, n as Ag, nt as jg, o as Mg, ot as Ng, p as Pg, q as Fg, r as Ig, rt as Lg, s as Rg, t as zg, tt as Bg, u as Vg, v as Hg, w as Ug, x as Wg, y as Gg, z as Kg } from "./social-BHtLACm2.js";
+import { a as qg, c as Jg, d as Yg, i as Xg, l as Zg, n as Qg, o as $g, r as e_, s as t_, t as n_, u as r_ } from "./ConversationSurface-Bz2qWCPm.js";
+import { a as i_, c as a_, i as o_, l as s_, n as c_, o as l_, r as u_, s as d_, t as f_ } from "./composerSendError-WC1eMDXA.js";
+import { $ as p_, A as m_, B as h_, C as g_, Ct as __, D as v_, Dt as y_, E as b_, Et as x_, F as S_, G as C_, H as w_, I as T_, J as E_, K as D_, L as O_, M as k_, N as A_, O as j_, Ot as M_, P as N_, Q as P_, R as F_, S as I_, St as L_, T as R_, Tt as z_, U as B_, V as V_, W as H_, X as U_, Y as W_, Z as G_, _ as K_, _t as q_, a as J_, at as Y_, b as X_, bt as Z_, c as Q_, ct as $_, d as ev, dt as tv, et as nv, f as rv, ft as iv, g as av, gt as ov, h as sv, ht as cv, i as lv, it as uv, j as dv, k as fv, kt as pv, l as mv, lt as hv, m as gv, mt as _v, n as vv, nt as yv, o as bv, ot as xv, p as Sv, pt as Cv, q as wv, r as Tv, rt as Ev, s as Dv, st as Ov, t as kv, tt as Av, u as jv, ut as Mv, v as Nv, vt as Pv, w as Fv, wt as Iv, x as Lv, xt as Rv, y as zv, yt as Bv, z as Vv } from "./video-CoMdvQAP.js";
+import { $ as Hv, B as Uv, C as Wv, D as Gv, E as Kv, F as qv, G as Jv, I as Yv, J as Xv, K as Zv, L as Qv, M as $v, N as ey, O as ty, P as ny, Q as ry, R as iy, S as ay, T as oy, W as sy, X as cy, Y as ly, Z as uy, _ as dy, a as fy, at as py, b as my, c as hy, ct as gy, d as _y, et as vy, f as yy, g as by, h as xy, i as Sy, it as Cy, j as wy, k as Ty, l as Ey, lt as Dy, m as Oy, n as ky, nt as Ay, o as jy, ot as My, p as Ny, q as Py, r as Fy, rt as Iy, s as Ly, st as Ry, t as zy, tt as By, u as Vy, v as Hy, w as Uy, x as Wy, y as Gy, z as Ky } from "./BreakoutRoomsPanel-BPDVoijn.js";
+import { n as qy, r as Jy, t as Yy } from "./RecordingConsentNotice-Bg_G5wlY.js";
+import { A as Xy, C as Zy, D as Qy, E as $y, O as eb, S as tb, T as nb, _ as rb, a as ib, b as ab, c as ob, d as sb, f as cb, g as lb, h as ub, i as db, k as fb, l as pb, m as mb, n as hb, o as gb, p as _b, r as vb, s as yb, t as bb, u as xb, v as Sb, w as Cb, x as wb, y as Tb } from "./identity-BtFtqwEj.js";
+import { $ as Eb, A as Db, At as Ob, B as kb, Bt as Ab, C as jb, Ct as Mb, D as Nb, Dt as Pb, E as Fb, Et as Ib, F as Lb, Ft as Rb, G as zb, H as Bb, Ht as Vb, I as Hb, It as Ub, J as Wb, K as Gb, L as Kb, Lt as qb, M as Jb, Mt as Yb, N as Xb, Nt as Zb, O as Qb, Ot as $b, P as ex, Pt as tx, Q as nx, R as rx, Rt as ix, S as ax, St as ox, T as sx, Tt as cx, U as lx, V as ux, Vt as dx, W as fx, X as px, Y as mx, Z as hx, _ as gx, _t as _x, a as vx, at as yx, b as bx, bt as xx, c as Sx, ct as Cx, d as wx, dt as Tx, et as Ex, f as Dx, ft as Ox, g as kx, gt as Ax, h as jx, ht as Mx, i as Nx, it as Px, j as Fx, jt as Ix, k as Lx, kt as Rx, l as zx, lt as Bx, m as Vx, mt as Hx, n as Ux, nt as Wx, o as K, ot as Gx, p as Kx, pt as qx, q as Jx, r as Yx, rt as Xx, s as Zx, st as Qx, t as $x, tt as eS, u as tS, ut as nS, v as rS, vt as iS, w as aS, wt as oS, x as sS, xt as cS, y as lS, yt as uS, z as dS, zt as fS } from "./graph-HZm2PbhA.js";
 import { n as pS, t as mS } from "./WorkInspector-BsF4Bqrt.js";
 import { a as hS, i as gS, n as _S, r as vS, t as yS } from "./composerContext-BLn1-Nao.js";
 import { Suspense as bS, createContext as xS, lazy as SS, useCallback as q, useContext as CS, useEffect as J, useId as wS, useMemo as TS, useRef as Y, useState as X } from "react";
@@ -347,7 +347,7 @@ function KS() {
 }
 //#endregion
 //#region src/components/layout/AppLayout.tsx
-var qS = SS(() => import("./DocumentEditorPage-rZON0D5T.js").then((e) => e.n));
+var qS = SS(() => import("./DocumentEditorPage-DdxbBIXd.js").then((e) => e.n));
 function JS({ notifications: e, onDismiss: t, onClick: n }) {
 	if (e.length === 0) return null;
 	let r = (e) => (e.type === "mention" || e.type === "assignment") && !!e.sectionId;
@@ -1532,7 +1532,7 @@ async function yC(e, t) {
 }
 //#endregion
 //#region src/components/social/AgentComposerDockLazy.tsx
-var bC = SS(() => import("./AgentComposerDock-CBx4umuR.js").then((e) => e.n).then((e) => ({ default: e.AgentComposerDock })));
+var bC = SS(() => import("./AgentComposerDock-C1Z5dRl5.js").then((e) => e.n).then((e) => ({ default: e.AgentComposerDock })));
 function xC(e) {
 	return /* @__PURE__ */ Z(bS, {
 		fallback: null,
@@ -1541,7 +1541,7 @@ function xC(e) {
 }
 //#endregion
 //#region src/components/social/ContextComposerLazy.tsx
-var SC = SS(() => import("./ContextComposer-UTRkuUEg.js").then((e) => e.r).then((e) => ({ default: e.ContextComposer })));
+var SC = SS(() => import("./ContextComposer-DSE_lT3E.js").then((e) => e.r).then((e) => ({ default: e.ContextComposer })));
 function CC(e) {
 	return /* @__PURE__ */ Z(bS, {
 		fallback: null,
