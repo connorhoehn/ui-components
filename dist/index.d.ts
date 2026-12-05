@@ -8901,7 +8901,7 @@ export declare interface DataTableProps<T> {
      */
     hiddenColumnsControl?: DataTableHiddenColumnsControl;
     /**
-     * Expandable rows (since 2.544.0). A row for which this returns a non-empty
+     * Expandable rows (since 2.557.0). A row for which this returns a non-empty
      * array gets a chevron in a leading column; open, its children show as rows
      * of the SAME table under the SAME headers, indented one step in the first
      * column (`aria-level` 2, the parent carries `aria-expanded`). Children are
@@ -22403,6 +22403,13 @@ export declare const RELATIONSHIP_STYLES: Record<string, {
     dash?: string;
 }>;
 
+/**
+ * An arrow coming round to its start over a play mark: "relaunch" or "retry",
+ * run the same thing again from the beginning (RedoIcon steps forward in an
+ * edit history; RepeatIcon loops). Since 2.557.0.
+ */
+export declare function RelaunchIcon({ size, ...rest }: GlyphProps): JSX.Element;
+
 declare interface RemoteCursor {
     clientId: string;
     position: Record<string, unknown>;
@@ -26517,6 +26524,12 @@ export declare interface StepExecution {
 }
 
 export declare type StepStatus = 'pending' | 'running' | 'completed' | 'failed' | 'skipped' | 'cancelled' | 'awaiting';
+
+/**
+ * A square in a ring: "stop" (ends a run for good, where PauseCircleIcon
+ * holds it). Completes the PlayCircleIcon / PauseCircleIcon set. Since 2.557.0.
+ */
+export declare function StopCircleIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
 export declare function StreamAudioOnly({ name, avatarUrl, level, active, muted, hint, className, 'data-testid': testId, }: StreamAudioOnlyProps): JSX.Element;
 

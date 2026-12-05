@@ -5,21 +5,21 @@ import { n as o, t as s } from "./Stack-BPtkNzDm.js";
 import { n as c } from "./Text-DyujO08i.js";
 import { t as l } from "./Card-B4INuMUn.js";
 import { t as u } from "./IconButton-BmDqeC-b.js";
-import { m as d, pt as f, yt as p } from "./Icons-DX0dqgD-.js";
+import { bt as d, m as f, mt as p } from "./Icons-DmqMEcux.js";
 import { i as m } from "./MediaIcons-_ai5Til2.js";
 import { n as h, r as g } from "./ErrorBoundary-CMvKQGTs.js";
-import { t as _ } from "./Badge-DpARmDnp.js";
-import { t as v } from "./Banner-LAsVGMwB.js";
+import { t as _ } from "./Badge-CoS1XhYu.js";
+import { t as v } from "./Banner-Cm2vSbjx.js";
 import { t as y } from "./Modal-CEcJQMxG.js";
 import { t as b } from "./Input-BQkB3poA.js";
 import { t as x } from "./Select-BR15hdPo.js";
 import { t as S } from "./InlinePopover-C-Dtxban.js";
-import { t as C } from "./DropdownMenu-BhfFj91k.js";
+import { t as C } from "./DropdownMenu-Dgz0lLRW.js";
 import { t as w } from "./EmptyState-BUeW7XOr.js";
 import { t as T } from "./ErrorState-Cfh63LhO.js";
 import { t as ee } from "./LoadingState-D19sK4DN.js";
 import { t as te } from "./SegmentedControl-CKdSbD8t.js";
-import { n as ne } from "./Tabs-ChyOmBFc.js";
+import { n as ne } from "./Tabs-B66rLWOf.js";
 import { n as re } from "./Avatar-BWzSZ73h.js";
 import { t as ie } from "./Textarea-BFOSFiBI.js";
 import { t as E } from "./InlineAlert-DoLPfet9.js";
@@ -28,18 +28,18 @@ import { n as O } from "./NumberInput-BmErwgSn.js";
 import { t as k } from "./Breadcrumbs-BALh6O9m.js";
 import { t as A } from "./PresenceAvatars-g_VszLJh.js";
 import { o as ae, s as oe, t as se } from "./VerdictChip-BgZahejN.js";
-import { t as ce } from "./MetaLine-BF1SNpW3.js";
+import { t as ce } from "./MetaLine-B5U6Ewxz.js";
 import { t as le } from "./Checkbox-tmvdkINV.js";
-import { n as ue } from "./FileKindMark-DEpu452t.js";
+import { n as ue } from "./FileKindMark-DtRZ2Gh4.js";
 import { t as j } from "./activationKey-CjbL3LUv.js";
 import { A as M, k as N } from "./renderers-BAb33LuX.js";
-import { $ as P, $t as de, A as F, An as I, At as fe, B as L, Bn as R, Bt as z, C as B, Cn as pe, Ct as me, D as he, Dn as ge, Dt as _e, E as ve, En as ye, Et as be, F as xe, Fn as Se, Ft as Ce, G as we, Gt as Te, H as Ee, Ht as De, I as Oe, In as ke, It as Ae, J as je, Jt as Me, K as Ne, Kt as Pe, L as Fe, Ln as Ie, Lt as Le, M as Re, Mn as ze, Mt as Be, N as Ve, Nn as He, Nt as Ue, O as We, On as Ge, Ot as Ke, P as qe, Pn as Je, Pt as Ye, Q as Xe, Qt as Ze, R as Qe, Rn as $e, Rt as et, S as tt, Sn as nt, St as rt, T as it, Tn as at, Tt as ot, U as st, Ut as ct, V as lt, Vn as ut, Vt as dt, W as ft, Wt as pt, X as mt, Xt as ht, Y as gt, Yt as _t, Z as vt, Zt as yt, _ as bt, _n as xt, _t as St, a as Ct, an as wt, at as Tt, b as Et, bn as Dt, bt as Ot, c as kt, cn as At, ct as jt, d as Mt, dn as Nt, dt as Pt, en as Ft, et as It, f as Lt, fn as Rt, ft as zt, g as Bt, gn as Vt, gt as Ht, h as Ut, hn as Wt, ht as Gt, i as Kt, in as qt, it as Jt, j as Yt, jn as Xt, jt as Zt, k as Qt, kn as $t, kt as en, l as tn, ln as nn, lt as rn, m as an, mn as on, mt as sn, n as cn, nn as ln, nt as un, o as dn, on as fn, ot as pn, p as mn, pn as hn, pt as gn, q as _n, qt as vn, r as yn, rn as bn, rt as xn, s as Sn, sn as Cn, st as wn, t as Tn, tn as En, tt as Dn, u as On, un as kn, ut as An, v as jn, vn as Mn, vt as Nn, w as Pn, wn as Fn, wt as In, x as Ln, xn as Rn, xt as zn, y as Bn, yn as Vn, yt as Hn, z as Un, zn as Wn, zt as Gn } from "./ProposedEditStrip-Cyz4vFEy.js";
+import { $ as P, $t as de, A as F, An as I, At as fe, B as L, Bn as R, Bt as z, C as B, Cn as pe, Ct as me, D as he, Dn as ge, Dt as _e, E as ve, En as ye, Et as be, F as xe, Fn as Se, Ft as Ce, G as we, Gt as Te, H as Ee, Ht as De, I as Oe, In as ke, It as Ae, J as je, Jt as Me, K as Ne, Kt as Pe, L as Fe, Ln as Ie, Lt as Le, M as Re, Mn as ze, Mt as Be, N as Ve, Nn as He, Nt as Ue, O as We, On as Ge, Ot as Ke, P as qe, Pn as Je, Pt as Ye, Q as Xe, Qt as Ze, R as Qe, Rn as $e, Rt as et, S as tt, Sn as nt, St as rt, T as it, Tn as at, Tt as ot, U as st, Ut as ct, V as lt, Vn as ut, Vt as dt, W as ft, Wt as pt, X as mt, Xt as ht, Y as gt, Yt as _t, Z as vt, Zt as yt, _ as bt, _n as xt, _t as St, a as Ct, an as wt, at as Tt, b as Et, bn as Dt, bt as Ot, c as kt, cn as At, ct as jt, d as Mt, dn as Nt, dt as Pt, en as Ft, et as It, f as Lt, fn as Rt, ft as zt, g as Bt, gn as Vt, gt as Ht, h as Ut, hn as Wt, ht as Gt, i as Kt, in as qt, it as Jt, j as Yt, jn as Xt, jt as Zt, k as Qt, kn as $t, kt as en, l as tn, ln as nn, lt as rn, m as an, mn as on, mt as sn, n as cn, nn as ln, nt as un, o as dn, on as fn, ot as pn, p as mn, pn as hn, pt as gn, q as _n, qt as vn, r as yn, rn as bn, rt as xn, s as Sn, sn as Cn, st as wn, t as Tn, tn as En, tt as Dn, u as On, un as kn, ut as An, v as jn, vn as Mn, vt as Nn, w as Pn, wn as Fn, wt as In, x as Ln, xn as Rn, xt as zn, y as Bn, yn as Vn, yt as Hn, z as Un, zn as Wn, zt as Gn } from "./ProposedEditStrip-Cy4_Dw5M.js";
 import { a as Kn, c as qn, d as Jn, f as Yn, h as Xn, i as Zn, l as Qn, m as $n, n as er, o as tr, p as nr, r as rr, s as ir, t as ar, u as or } from "./TiptapEditor-YQv6sB-9.js";
 import { i as sr, n as cr, r as lr, t as ur } from "./FloatingComposerDock-DWGsFjIv.js";
-import { A as dr, B as fr, C as pr, D as mr, E as hr, F as gr, G as _r, H as vr, I as yr, J as br, K as xr, L as Sr, M as Cr, N as wr, O as Tr, P as Er, R as Dr, S as Or, T as kr, U as Ar, V as jr, W as Mr, _ as Nr, a as Pr, b as Fr, c as Ir, d as Lr, f as Rr, g as zr, h as Br, i as Vr, j as Hr, k as Ur, l as Wr, m as Gr, o as Kr, p as qr, q as Jr, r as Yr, s as Xr, t as Zr, u as Qr, v as $r, w as ei, x as ti, y as ni, z as ri } from "./DocumentEditorPage-DdxbBIXd.js";
-import { C as ii, S as ai, T as oi, _ as si, a as ci, b as li, c as ui, d as di, f as fi, g as pi, h as mi, i as hi, l as gi, m as _i, n as vi, o as yi, p as bi, r as xi, s as Si, t as Ci, u as wi, v as Ti, w as Ei, x as Di, y as Oi } from "./useDocumentImageUpload-LflhmO4N.js";
+import { A as dr, B as fr, C as pr, D as mr, E as hr, F as gr, G as _r, H as vr, I as yr, J as br, K as xr, L as Sr, M as Cr, N as wr, O as Tr, P as Er, R as Dr, S as Or, T as kr, U as Ar, V as jr, W as Mr, _ as Nr, a as Pr, b as Fr, c as Ir, d as Lr, f as Rr, g as zr, h as Br, i as Vr, j as Hr, k as Ur, l as Wr, m as Gr, o as Kr, p as qr, q as Jr, r as Yr, s as Xr, t as Zr, u as Qr, v as $r, w as ei, x as ti, y as ni, z as ri } from "./DocumentEditorPage-DjhAZy-v.js";
+import { C as ii, S as ai, T as oi, _ as si, a as ci, b as li, c as ui, d as di, f as fi, g as pi, h as mi, i as hi, l as gi, m as _i, n as vi, o as yi, p as bi, r as xi, s as Si, t as Ci, u as wi, v as Ti, w as Ei, x as Di, y as Oi } from "./useDocumentImageUpload-D2LMIzmR.js";
 import { i as ki } from "./ConversationInputs-U5UzvEKk.js";
-import { r as Ai } from "./RichChatComposer-okfwlOXK.js";
+import { r as Ai } from "./RichChatComposer-CnJ0N-lZ.js";
 import { forwardRef as ji, useCallback as V, useEffect as H, useId as Mi, useImperativeHandle as Ni, useMemo as U, useRef as W, useState as G } from "react";
 import { Fragment as K, jsx as q, jsxs as J } from "react/jsx-runtime";
 import * as Pi from "yjs";
@@ -2982,7 +2982,7 @@ function js({ filled: e }) {
 		children: /* @__PURE__ */ q("path", { d: "M8 1.9l1.8 3.7 4.1.6-3 2.9.7 4.1L8 11.3l-3.6 1.9.7-4.1-3-2.9 4.1-.6L8 1.9Z" })
 	});
 }
-function Ms({ breadcrumbs: e, title: t, onTitleChange: r, titleLabel: i = "File name", kind: o, starred: s = !1, onStarredChange: c, statusPill: l, path: f, crumbsTrailing: p, subtitle: m, metaBar: h, participants: g, onParticipantClick: v, onFollowParticipant: y, followingParticipantId: b, meta: x, saveState: S, headActions: C, tabs: w, activeTab: T, onTabChange: ee, toolbar: te, children: re, footer: ie, proposal: E, notices: D, surface: ae = "workspace", explorer: oe, workbench: se, label: ce = "Editor", variant: le = "document", itemType: j, itemKey: M, titleSize: N = "md", titleAs: P = "h1", titleOverflow: de = "truncate", tabsTrailing: F, headerInset: I = "editor", className: fe, "data-testid": L = "editor-shell" }) {
+function Ms({ breadcrumbs: e, title: t, onTitleChange: r, titleLabel: i = "File name", kind: o, starred: s = !1, onStarredChange: c, statusPill: l, path: d, crumbsTrailing: p, subtitle: m, metaBar: h, participants: g, onParticipantClick: v, onFollowParticipant: y, followingParticipantId: b, meta: x, saveState: S, headActions: C, tabs: w, activeTab: T, onTabChange: ee, toolbar: te, children: re, footer: ie, proposal: E, notices: D, surface: ae = "workspace", explorer: oe, workbench: se, label: ce = "Editor", variant: le = "document", itemType: j, itemKey: M, titleSize: N = "md", titleAs: P = "h1", titleOverflow: de = "truncate", tabsTrailing: F, headerInset: I = "editor", className: fe, "data-testid": L = "editor-shell" }) {
 	let R = le === "work-item", z = R && (j || M) ? /* @__PURE__ */ J(K, { children: [j && /* @__PURE__ */ q(a, {
 		size: "sm",
 		tone: "info",
@@ -3034,7 +3034,7 @@ function Ms({ breadcrumbs: e, title: t, onTitleChange: r, titleLabel: i = "File 
 						className: "flex h-7 min-w-0 items-center gap-2 text-[13px] text-text-secondary",
 						"data-testid": `${L}-crumbs-row`,
 						children: [
-							/* @__PURE__ */ q(d, {
+							/* @__PURE__ */ q(f, {
 								dir: "right",
 								size: 12,
 								"aria-hidden": "true",
@@ -3133,11 +3133,11 @@ function Ms({ breadcrumbs: e, title: t, onTitleChange: r, titleLabel: i = "File 
 												})]
 											}),
 											l,
-											f && f.length > 0 && /* @__PURE__ */ q("span", {
+											d && d.length > 0 && /* @__PURE__ */ q("span", {
 												className: "flex min-w-0 flex-1 items-center border-l border-border pl-3",
 												"data-testid": `${L}-path`,
 												children: /* @__PURE__ */ q(k, {
-													items: f,
+													items: d,
 													"aria-label": "Document location",
 													maxItems: 4,
 													lastIsCurrent: !1,
@@ -3937,11 +3937,11 @@ function Ws({ author: e, quote: t, variant: r = "agent", resolveOnApply: i = !1,
 		"data-variant": r,
 		className: n("flex min-w-0 items-center gap-3 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs text-text-secondary shadow-sm", s),
 		children: [
-			l ? /* @__PURE__ */ q(f, {
+			l ? /* @__PURE__ */ q(p, {
 				size: 14,
 				"aria-hidden": "true",
 				className: "shrink-0 text-primary"
-			}) : /* @__PURE__ */ q(p, {
+			}) : /* @__PURE__ */ q(d, {
 				size: 14,
 				"aria-hidden": "true",
 				className: "shrink-0 text-info-fg"
