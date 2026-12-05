@@ -62,19 +62,29 @@ interface ScaleClasses {
   h3: string;
   h4: string;
   inlineCode: string;
+  /** Table header cells: the DataTable header face (12px) over the 14px body. */
+  tableHead: string;
 }
 
 // `md` reproduces the pre-2.388 classes, except the h2 top margin, 20px →
 // 16px in 2.516.1 (G88-O4, onto the 4px scale); h4 had no override then and
 // keeps none at `md`.
+//
+// Every internal spacing is on the 4px scale since 2.557.0: table cells 8px
+// tall sides (were 6px), inline code no block padding (was 2px), list indent
+// 24px (was 20px), sm h2/h3 bottom 8px (were 6px). Table headers draw in the
+// DataTable header face (12px) at sm/md. Every raw element it renders carries
+// `data-ui-part` (library DOM), which marks ownership but hides nothing from
+// a spacing rule.
 const SCALES: Record<MarkdownViewScale, ScaleClasses> = {
   sm: {
     body: 'text-sm',
     h1: 'mb-2 mt-4 text-sm font-semibold',
-    h2: 'mb-1.5 mt-4 text-sm font-semibold',
-    h3: 'mb-1.5 mt-3 text-sm font-semibold',
+    h2: 'mb-2 mt-4 text-sm font-semibold',
+    h3: 'mb-2 mt-3 text-sm font-semibold',
     h4: 'mb-1 mt-3 text-sm font-semibold',
     inlineCode: 'text-[12px]',
+    tableHead: 'text-[12px]',
   },
   md: {
     body: 'text-sm',
@@ -83,6 +93,7 @@ const SCALES: Record<MarkdownViewScale, ScaleClasses> = {
     h3: 'mb-2 mt-4 text-sm font-semibold',
     h4: '',
     inlineCode: 'text-[12px]',
+    tableHead: 'text-[12px]',
   },
   // On the 11/12/14/16/20 type scale and 4px spacing (2.515.12).
   lg: {
@@ -92,6 +103,7 @@ const SCALES: Record<MarkdownViewScale, ScaleClasses> = {
     h3: 'mb-2 mt-4 text-base font-semibold',
     h4: 'mb-2 mt-4 text-sm font-semibold',
     inlineCode: 'text-[14px]',
+    tableHead: 'text-sm',
   },
 };
 
@@ -106,39 +118,43 @@ function buildComponents(scale: MarkdownViewScale, offset = 0): Components {
   const components: Components = {
   table({ children }) {
     return (
-      <div className="overflow-x-auto">
+      <div data-ui-part="" className="overflow-x-auto">
         <table data-ui-part="" className={cn('w-full border-collapse', t.body)}>{children}</table>
       </div>
     );
   },
   th({ children }) {
-    return <th className="border-b border-border px-3 py-1.5 text-left font-semibold text-text-primary">{children}</th>;
+    return <th data-ui-part="" className={cn('border-b border-border px-3 py-2 text-left font-semibold text-text-primary', t.tableHead)}>{children}</th>;
   },
   td({ children }) {
-    return <td className="border-b border-border px-3 py-1.5 text-text-secondary">{children}</td>;
+    return <td data-ui-part="" className="border-b border-border px-3 py-2 text-text-secondary">{children}</td>;
   },
   a({ href, children }) {
     return (
-      <a href={safeHref(href) ?? undefined} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-2 hover:text-primary-hover">
+      <a data-ui-part="" href={safeHref(href) ?? undefined} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-2 hover:text-primary-hover">
         {children}
       </a>
     );
   },
 
   p({ children }) {
-    return <p className={cn('mb-3 leading-relaxed text-text-secondary last:mb-0', t.body)}>{children}</p>;
+    return <p data-ui-part="" className={cn('mb-3 leading-relaxed text-text-secondary last:mb-0', t.body)}>{children}</p>;
   },
   ul({ children }) {
-    return <ul className={cn('mb-3 list-disc space-y-1 pl-5 text-text-secondary', t.body)}>{children}</ul>;
+    return <ul data-ui-part="" className={cn('mb-3 list-disc space-y-1 pl-6 text-text-secondary', t.body)}>{children}</ul>;
   },
   ol({ children }) {
-    return <ol className={cn('mb-3 list-decimal space-y-1 pl-5 text-text-secondary', t.body)}>{children}</ol>;
+    return <ol data-ui-part="" className={cn('mb-3 list-decimal space-y-1 pl-6 text-text-secondary', t.body)}>{children}</ol>;
+  },
+  li({ children, className }) {
+    // GFM task items arrive with `task-list-item`; keep it.
+    return <li data-ui-part="" className={className}>{children}</li>;
   },
   blockquote({ children }) {
-    return <blockquote className={cn('mb-3 border-l-2 border-border pl-3 italic text-text-tertiary', t.body)}>{children}</blockquote>;
+    return <blockquote data-ui-part="" className={cn('mb-3 border-l-2 border-border pl-3 italic text-text-tertiary', t.body)}>{children}</blockquote>;
   },
   hr() {
-    return <hr className="my-4 border-border" />;
+    return <hr data-ui-part="" className="my-4 border-border" />;
   },
   pre({ children, className }: ComponentPropsWithoutRef<'pre'> & { children?: ReactNode }) {
     // react-markdown nests a single <code> inside <pre> for fenced blocks —
@@ -149,7 +165,7 @@ function buildComponents(scale: MarkdownViewScale, offset = 0): Components {
   code({ className, children }) {
     if (!className) {
       return (
-        <code data-ui-inline-code="" className={cn('rounded bg-surface-inset px-1 py-0.5 text-text-primary', t.inlineCode)}>{children}</code>
+        <code data-ui-inline-code="" data-ui-part="" className={cn('rounded bg-surface-inset px-1 py-0 text-text-primary', t.inlineCode)}>{children}</code>
       );
     }
     // Handled by the parent <pre> override for fenced blocks; inline code
@@ -160,12 +176,11 @@ function buildComponents(scale: MarkdownViewScale, offset = 0): Components {
   const looks: Record<1 | 2 | 3 | 4, string> = { 1: t.h1, 2: t.h2, 3: t.h3, 4: t.h4 };
   ([1, 2, 3, 4, 5, 6] as const).forEach((level) => {
     const look = level <= 4 ? looks[level as 1 | 2 | 3 | 4] : '';
-    // Unstyled levels (h4 at md, h5, h6) keep react-markdown's plain element
-    // unless an offset has to move them.
-    if (!look && offset === 0) return;
+    // Unstyled levels (h4 at md, h5, h6) stay unstyled, but are still drawn
+    // here so they carry `data-ui-part` like every other element (2.557.0).
     const Tag = headingTag(level, offset);
     components[`h${level}` as HeadingTag] = ({ children }) => (
-      <Tag className={look ? cn(look, 'text-text-primary first:mt-0') : undefined} {...(offset ? { 'data-md-level': level } : {})}>{children}</Tag>
+      <Tag data-ui-part="" className={look ? cn(look, 'text-text-primary first:mt-0') : undefined} {...(offset ? { 'data-md-level': level } : {})}>{children}</Tag>
     );
   });
   return components;

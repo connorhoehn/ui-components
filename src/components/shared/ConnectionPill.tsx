@@ -94,6 +94,10 @@ export function ConnectionPill({
   // rather than throwing on an undefined lookup.
   const colorClass = tone === 'code' ? CODE_STATE_COLORS[state] : cfg?.colorClass;
 
+  // The label face is the library's status label (StatusPill's: 12px,
+  // medium, the body face) with a 4px dot gap since 2.557.0 (it was the
+  // monospace face with a 6px gap). Only the `code` tone, drawn on a
+  // terminal surface, keeps the code face.
   return (
     <span
       role="status"
@@ -101,11 +105,11 @@ export function ConnectionPill({
       aria-label={showLabel ? undefined : label}
       data-testid={testId}
       data-state={state}
-      className={cn('inline-flex items-center gap-1.5 font-mono', className)}
+      className={cn('inline-flex items-center gap-1 text-[12px]', tone === 'code' && 'font-mono', className)}
     >
       <span aria-hidden="true" className={colorClass}>⬤</span>
       {showLabel && (
-        <span className={cn(colorClass, 'font-semibold')}>{label}</span>
+        <span className={cn(colorClass, 'font-medium')}>{label}</span>
       )}
       {action && !compact && (
         <button

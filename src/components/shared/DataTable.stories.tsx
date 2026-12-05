@@ -236,7 +236,7 @@ const voiceColumns: DataTableColumn<Take>[] = [
 ];
 
 /**
- * Expandable rows (since 2.544.0): a character opens to its takes as rows of
+ * Expandable rows (since 2.557.0): a character opens to its takes as rows of
  * the same table, indented one step. `childColumns` lets a take's measurements
  * run across the Takes and Made columns; `RowActions` ends every row.
  */

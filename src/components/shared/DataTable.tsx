@@ -310,7 +310,7 @@ export interface DataTableProps<T> {
    */
   hiddenColumnsControl?: DataTableHiddenColumnsControl;
   /**
-   * Expandable rows (since 2.544.0). A row for which this returns a non-empty
+   * Expandable rows (since 2.557.0). A row for which this returns a non-empty
    * array gets a chevron in a leading column; open, its children show as rows
    * of the SAME table under the SAME headers, indented one step in the first
    * column (`aria-level` 2, the parent carries `aria-expanded`). Children are

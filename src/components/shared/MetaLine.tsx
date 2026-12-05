@@ -12,6 +12,9 @@
 // Passing the pieces as an array fixes the first: empty entries (null,
 // undefined, false, '') are dropped BEFORE the separators are woven in, so a
 // missing steward removes its own dot. `0` is kept — a zero is a value.
+//
+// Gaps are on the 4px scale since 2.557.0: 4px around each separator and
+// 4px between wrapped lines (were 6px and 2px).
 
 import { Children, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
@@ -66,7 +69,7 @@ export function MetaLine({
   if (kept.length === 0) return null;
   return (
     <div
-      className={cn('flex flex-wrap items-center gap-x-1.5 gap-y-0.5', SIZE[size], TONE[tone], className)}
+      className={cn('flex flex-wrap items-center gap-x-1 gap-y-1', SIZE[size], TONE[tone], className)}
       data-testid={testId}
     >
       {kept.map((item, i) => (
@@ -74,7 +77,7 @@ export function MetaLine({
         // within a render — there is no identity to preserve across reorders.
         // The separator trails the PREVIOUS item in the same nowrap unit, so a
         // wrapped line never starts with "·".
-        <span key={i} className="flex items-center gap-1.5">
+        <span key={i} className="flex items-center gap-1">
           {item}
           {i < kept.length - 1 ? <span aria-hidden="true">{separator}</span> : null}
         </span>

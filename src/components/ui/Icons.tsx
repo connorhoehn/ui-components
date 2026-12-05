@@ -800,6 +800,34 @@ export function PauseCircleIcon({ size = 16, ...rest }: GlyphProps) {
   );
 }
 
+/**
+ * A square in a ring: "stop" (ends a run for good, where PauseCircleIcon
+ * holds it). Completes the PlayCircleIcon / PauseCircleIcon set. Since 2.557.0.
+ */
+export function StopCircleIcon({ size = 16, ...rest }: GlyphProps) {
+  return (
+    <svg {...base(size, rest)}>
+      <circle cx="8" cy="8" r="5.75" />
+      <rect x="6" y="6" width="4" height="4" rx="0.6" />
+    </svg>
+  );
+}
+
+/**
+ * An arrow coming round to its start over a play mark: "relaunch" or "retry",
+ * run the same thing again from the beginning (RedoIcon steps forward in an
+ * edit history; RepeatIcon loops). Since 2.557.0.
+ */
+export function RelaunchIcon({ size = 16, ...rest }: GlyphProps) {
+  return (
+    <svg {...base(size, rest)}>
+      <path d="M8 2.5A5.5 5.5 0 1 0 11.9 4.1" />
+      <path d="M14.4 4.1h-2.5v2.5" />
+      <path d="M6.9 6.1v3.8l3-1.9z" />
+    </svg>
+  );
+}
+
 /** Two stacked pages: "make a copy". Since 2.390.3. */
 export function CopyIcon({ size = 16, ...rest }: GlyphProps) {
   return (

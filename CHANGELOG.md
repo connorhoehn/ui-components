@@ -1,3 +1,10 @@
+## 2.557.0
+
+- `MarkdownView`: every internal spacing is on the 4px scale, so a page that renders a report with it passes a spacing audit (the Storymaker Studio's Loops page counted 464 findings from inside it). Table cells pad 8px top and bottom (were 6px), inline code has no block padding (was 2px top and bottom; its 4px sides stay), list indents are 24px (were 20px), and the `sm` scale's h2/h3 bottom margins are 8px (were 6px). Table headers draw in the DataTable header face, 12px semibold, at `sm` and `md` (`lg` keeps 14px). Every raw element it renders (blocks, list items, cells, links, inline code, headings, including the unstyled h4 at `md`, h5 and h6) carries `data-ui-part`, the library's mark for its own DOM; it marks ownership and hides nothing from a spacing rule.
+- `MetaLine`: 4px around each separator and 4px between wrapped lines (were 6px and 2px).
+- `ConnectionPill` (and so `WrappedConnectionPill`): the label is the library's status label face, the body font at 12px medium, with a 4px dot gap (it was the monospace face, semibold, with a 6px gap). The `code` tone, drawn on a terminal surface, keeps the code face. No prop changes.
+- New icons `StopCircleIcon` (a square in a ring, completing `PlayCircleIcon` / `PauseCircleIcon`) and `RelaunchIcon` (an arrow coming round over a play mark: relaunch or retry), from the root and `/shared`.
+
 ## 2.556.0
 
 Two things for the portal's no-modals rule (ledger S-7, audit SW-10, CM-26, CA-12): the Social create and add forms can render in the page, and the app shell has a pane on the right for an app-wide panel. Everything is additive; a host that passes none of the new props sees 2.555.0.
