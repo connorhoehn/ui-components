@@ -2,14 +2,66 @@ name: Publish Package
 on:
   push:
     tags: ['v*']
+
+permissions:
+  contents: read
+
 jobs:
-  publish:
+  # Publish needs both jobs below, so a tag whose lint (link-sink check,
+  # typecheck of the library and the demo) or test suite fails is never published.
+  lint:
+    name: Lint and typecheck
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint and typecheck
+        run: npm run lint
+
+  test:
+    # ~1,170 test files take ~830 CPU-seconds (3.5 minutes on 4+ local cores),
+    # so the suite is split three ways to stay well inside the limit.
+    name: Test (shard ${{ matrix.shard }}/3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    env:
+      # vitest.config.ts defaults to 25% of the cores (one worker on a 4-core
+      # hosted runner); the runner has the memory for two.
+      VITEST_MAX_WORKERS: "2"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Test
+        run: npx vitest run --shard=${{ matrix.shard }}/3
+
+  publish:
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       packages: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
