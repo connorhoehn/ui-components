@@ -23,6 +23,9 @@ export type {
   ChangeReviewConfirmAccept,
 } from './ChangeReviewCard';
 
+export { AgentProposalCard } from './AgentProposalCard';
+export type { AgentProposalCardProps, AgentProposalOperation, AgentProposalState } from './AgentProposalCard';
+
 export { ChangeLocation } from './ChangeLocation';
 export type { ChangeLocationProps } from './ChangeLocation';
 

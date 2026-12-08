@@ -30,7 +30,15 @@ export interface GraphEdge {
   weight?: number;
 }
 
-export type GraphLayout = 'radial' | 'grid' | 'force';
+/**
+ * How a NodeGraph places its nodes. `'flow'` is a layered left-to-right or
+ * top-to-bottom drawing for directed graphs such as a conversation diagram;
+ * its direction comes from `GraphFlowDirection`.
+ */
+export type GraphLayout = 'radial' | 'grid' | 'force' | 'flow';
+
+/** Which way a `'flow'` layout's layers run: top to bottom, or left to right. */
+export type GraphFlowDirection = 'down' | 'right';
 
 export interface GraphPoint {
   x: number;

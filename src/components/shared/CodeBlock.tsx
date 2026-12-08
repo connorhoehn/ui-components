@@ -1,7 +1,11 @@
-import { useState, useCallback, useMemo, type CSSProperties } from 'react';
+import { useState, useCallback, useMemo, Fragment, type CSSProperties } from 'react';
 import { cn } from '../../lib/cn';
 
-export type CodeBlockLanguage = 'tsx' | 'ts' | 'jsx' | 'js' | 'json' | 'bash' | 'sh' | 'text';
+/**
+ * `template` (since 2.561.0): a prompt or message template, plain text with
+ * its `{{variables}}` picked out in the palette's variable colour.
+ */
+export type CodeBlockLanguage = 'tsx' | 'ts' | 'jsx' | 'js' | 'json' | 'bash' | 'sh' | 'text' | 'template';
 /**
  * `light` / `dark` follow the app theme (`dark` is the INVERSE surface, so it
  * flips to a light box in dark mode). `console` is the theme-invariant code
@@ -17,6 +21,13 @@ export interface CodeBlockProps {
   theme?: CodeBlockTheme;
   copyButton?: boolean;
   showLineNumbers?: boolean;
+  /**
+   * Wrap long lines instead of scrolling sideways (since 2.561.0): a prompt
+   * template reads as prose. Each line is highlighted on its own so a wrapped
+   * line keeps its number beside its first row; a token that spans lines (a
+   * block comment, a multi-line string) is coloured per line.
+   */
+  wrap?: boolean;
   className?: string;
   style?: CSSProperties;
   'data-testid'?: string;
@@ -101,6 +112,11 @@ function highlightBash(code: string): string {
   ]);
 }
 
+/** A template is text; only its `{{…}}` placeholders (on one line each) are coloured. */
+function highlightTemplate(code: string): string {
+  return tokenize(code, [['\\{\\{[^{}\\n]+\\}\\}', 'variable']]);
+}
+
 /**
  * Emits `<span class="tok-…">` only; the colours live in styles.css under
  * `[data-code-palette]`, so the markup carries no `style=` attribute and a
@@ -115,6 +131,8 @@ function highlight(code: string, language: CodeBlockLanguage): string {
       return highlightBash(code);
     case 'text':
       return escapeHtml(code);
+    case 'template':
+      return highlightTemplate(code);
     case 'tsx':
     case 'ts':
     case 'jsx':
@@ -130,6 +148,7 @@ export function CodeBlock({
   theme = 'dark',
   copyButton = true,
   showLineNumbers = false,
+  wrap = false,
   className,
   style,
   'data-testid': testId,
@@ -156,7 +175,8 @@ export function CodeBlock({
   // so it re-ran for the `copied` toggle above — which touches nothing the
   // highlighter reads — and on any parent re-render, over payloads that can
   // be tens of KB (pipeline step output, LLM responses, JSON blobs).
-  const html = useMemo(() => highlight(code, language), [code, language]);
+  const html = useMemo(() => (wrap ? '' : highlight(code, language)), [code, language, wrap]);
+  const lineHtml = useMemo(() => (wrap ? lines.map(line => highlight(line, language)) : []), [lines, language, wrap]);
 
   return (
     <div
@@ -201,8 +221,24 @@ export function CodeBlock({
           {copied ? 'Copied' : 'Copy'}
         </button>
       )}
-      <pre className="m-0 min-w-0 flex-1 px-4 py-3 overflow-x-auto font-mono text-xs leading-relaxed">
-        {showLineNumbers ? (
+      <pre className={cn('m-0 min-w-0 flex-1 px-4 py-3 font-mono text-xs leading-relaxed', wrap ? 'whitespace-pre-wrap break-words' : 'overflow-x-auto')}>
+        {wrap ? (
+          <code className={cn('grid gap-x-3', showLineNumbers ? 'grid-cols-[auto_minmax(0,1fr)]' : 'grid-cols-1')} data-wrap="true">
+            {lineHtml.map((line, i) => (
+              <Fragment key={i}>
+                {showLineNumbers && (
+                  <span
+                    className={cn('select-none text-right', isConsole ? 'text-code-comment' : isDark ? 'text-neutral' : 'text-text-tertiary')}
+                    aria-hidden="true"
+                  >
+                    {i + 1}
+                  </span>
+                )}
+                <span className="min-w-0" dangerouslySetInnerHTML={{ __html: line || ' ' }} />
+              </Fragment>
+            ))}
+          </code>
+        ) : showLineNumbers ? (
           <div className="flex">
             <div
               className={cn(

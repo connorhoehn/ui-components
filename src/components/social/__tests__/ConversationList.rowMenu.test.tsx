@@ -183,6 +183,22 @@ describe('ConversationList muted rows', () => {
     expect(screen.getByTestId('conversation-muted')).toHaveAttribute('title', 'Muted');
   });
 
+  it('says muted in the row name and does not embolden a muted row with unread', () => {
+    const muted: ConversationItem[] = [{ ...items[0], muted: true, unreadCount: 7 }];
+    render(<ConversationList items={muted} onSelect={onSelect} />);
+    const row = screen.getByTestId('conversation-row');
+    expect(row).toHaveAccessibleName(expect.stringMatching(/muted/i));
+    expect(row.querySelector('.font-semibold.truncate')).toBeNull();
+  });
+
+  it('an unmuted row with unread keeps the bold name and no muted word', () => {
+    const loud: ConversationItem[] = [{ ...items[0], unreadCount: 7 }];
+    render(<ConversationList items={loud} onSelect={onSelect} />);
+    const row = screen.getByTestId('conversation-row');
+    expect(row).not.toHaveAccessibleName(expect.stringMatching(/muted/i));
+    expect(row.querySelector('.font-semibold.truncate')).not.toBeNull();
+  });
+
   it('still marks a mention at full strength — a mute is not a gag', () => {
     const muted: ConversationItem[] = [{ ...items[0], muted: true, unreadCount: 7, mentioned: true }];
     render(<ConversationList items={muted} onSelect={onSelect} />);

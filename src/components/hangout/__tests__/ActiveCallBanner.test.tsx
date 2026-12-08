@@ -95,3 +95,22 @@ describe('ActiveCallBanner names and a blocked Join (2.552.0)', () => {
     expect(activeCallParticipantsLabel([])).toBe('');
   });
 });
+
+describe('ActiveCallBanner notice', () => {
+  const props = {
+    open: true, onJoin: vi.fn(), onDismiss: vi.fn(), lobbyLabel: 'Design review',
+    participants: [{ userId: 'u-1', name: 'Ana' }],
+  };
+  it('draws the notice as one quiet line inside the banner', () => {
+    render(<ActiveCallBanner {...props} notice="Milo is listening" />);
+    const line = screen.getByTestId('active-call-notice');
+    expect(line).toHaveTextContent('Milo is listening');
+    expect(line.className).toContain('text-xs');
+    expect(line.className).toContain('truncate');
+    expect(screen.getByTestId('active-call-banner')).toContainElement(line);
+  });
+  it('draws no line without a notice', () => {
+    render(<ActiveCallBanner {...props} />);
+    expect(screen.queryByTestId('active-call-notice')).toBeNull();
+  });
+});

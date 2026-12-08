@@ -64,8 +64,33 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
    */
   tone?: ButtonTone;
   fullWidth?: boolean;
+  /**
+   * A leading icon, drawn before the label in the button's own gap (since
+   * 2.561.0). Mark it decorative (the library's icons already are): the label
+   * is the button's name.
+   */
+  icon?: ReactNode;
+  /**
+   * Below this viewport width the label is visually hidden and only `icon`
+   * shows (since 2.561.0). The label stays in the button as screen-reader
+   * text, so the accessible name does not change. For a one-row bar that
+   * gives its words up on a phone ("Social" becomes the chat glyph). Needs
+   * `icon`; without one the label always shows, because a button with
+   * nothing visible is no button.
+   */
+  labelHiddenBelow?: ButtonLabelBreakpoint;
   children: ReactNode;
 }
+
+/** The viewport steps `Button.labelHiddenBelow` hides a label under (Tailwind's `sm`, `md`, `lg`). */
+export type ButtonLabelBreakpoint = 'sm' | 'md' | 'lg';
+
+// Written out whole so a consumer's Tailwind scan finds them in dist.
+const LABEL_HIDDEN_BELOW: Record<ButtonLabelBreakpoint, string> = {
+  sm: 'max-sm:sr-only',
+  md: 'max-md:sr-only',
+  lg: 'max-lg:sr-only',
+};
 
 // Token-mapped, not hex-literal: consumers rebrand by overriding the
 // --color-* variables, so a hex here would be the one button that never
@@ -165,6 +190,8 @@ export function Button({
   tone = 'surface',
   disabled = false,
   fullWidth = false,
+  icon,
+  labelHiddenBelow,
   children,
   type = 'button',
   className,
@@ -190,7 +217,10 @@ export function Button({
       className={buttonClasses({ variant, size, tone, disabled, fullWidth, explicitSize: !!requestedSize, className })}
       {...rest}
     >
-      {children}
+      {icon != null && icon !== false ? <>
+        <span aria-hidden="true" className="inline-flex shrink-0 items-center" data-testid="button-icon">{icon}</span>
+        {labelHiddenBelow ? <span className={LABEL_HIDDEN_BELOW[labelHiddenBelow]} data-testid="button-label">{children}</span> : children}
+      </> : children}
     </button>
   );
 }

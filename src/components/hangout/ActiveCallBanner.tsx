@@ -14,7 +14,7 @@
 // re-derived from a per-second tick, Button pair. Tailwind v4 design
 // tokens only — no inline styles.
 
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 
 import { Avatar } from '../shared/Avatar';
 import { Button } from '../ui/Button';
@@ -62,6 +62,12 @@ export interface ActiveCallBannerProps {
      * under it, e.g. "Calls are off in this environment".
      */
     joinDisabledReason?: string | null;
+    /**
+     * One quiet line under the count (2.561.0): something the people joining
+     * should know about the call, such as "Milo is listening". Plain text
+     * reads best; it truncates to one line. Omitted, no line is drawn.
+     */
+    notice?: ReactNode;
 }
 
 /** "Ana", "Ana and Bea", "Ana, Bea and Cy", "Ana, Bea and 3 others". */
@@ -95,6 +101,7 @@ export function ActiveCallBanner({
     loading = false,
     participantsLabel,
     joinDisabledReason,
+    notice,
 }: ActiveCallBannerProps) {
     const reasonId = useId();
     const [openedAt, setOpenedAt] = useState<number | null>(null);
@@ -146,6 +153,11 @@ export function ActiveCallBanner({
                         </T>
                     )}
                 </T>
+                {notice != null && notice !== false && notice !== '' && (
+                    <T size="xs" tone="tertiary" truncate data-testid="active-call-notice">
+                        {notice}
+                    </T>
+                )}
             </div>
 
             {participants.length > 0 && (

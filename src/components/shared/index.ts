@@ -152,6 +152,9 @@ export { default as TitledFrame } from './TitledFrame';
 export type { TitledFrameProps, TitledFrameTone } from './TitledFrame';
 export { default as DotMeter } from './DotMeter';
 export type { DotMeterProps, DotMeterTone } from './DotMeter';
+// Heatmap (lib-batch3) — bucketed row-by-column grid with a legend.
+export { Heatmap, heatmapBucket, HEATMAP_BUCKET_CLASSES } from './Heatmap';
+export type { HeatmapProps, HeatmapRow } from './Heatmap';
 export { default as StatusDot } from './StatusDot';
 export * from './StatusDot';
 export { default as PresenceDot } from './PresenceDot';

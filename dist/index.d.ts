@@ -235,7 +235,7 @@ export declare type ActionRowTone = Exclude<Tone, 'neutral'> | 'neutral';
 
 export declare type ActionType = 'update-document' | 'post-comment' | 'notify' | 'webhook' | 'mcp-tool' | 'sync-back';
 
-export declare function ActiveCallBanner({ open, onJoin, onDismiss, lobbyLabel, elapsedMs, participants, participantCount, loading, participantsLabel, joinDisabledReason, }: ActiveCallBannerProps): JSX.Element | null;
+export declare function ActiveCallBanner({ open, onJoin, onDismiss, lobbyLabel, elapsedMs, participants, participantCount, loading, participantsLabel, joinDisabledReason, notice, }: ActiveCallBannerProps): JSX.Element | null;
 
 /** Thin participant shape — same contract as ResumeCallParticipant:
  *  caller MUST pass safeDisplayName output, never a raw UUID. */
@@ -279,6 +279,12 @@ export declare interface ActiveCallBannerProps {
      * under it, e.g. "Calls are off in this environment".
      */
     joinDisabledReason?: string | null;
+    /**
+     * One quiet line under the count (2.561.0): something the people joining
+     * should know about the call, such as "Milo is listening". Plain text
+     * reads best; it truncates to one line. Omitted, no line is drawn.
+     */
+    notice?: ReactNode;
 }
 
 /** "Ana", "Ana and Bea", "Ana, Bea and Cy", "Ana, Bea and 3 others". */
@@ -824,6 +830,72 @@ export declare interface AgentNodeData {
     timeoutMs?: number;
     retryPolicy?: RetryPolicy;
 }
+
+/** An agent's proposal in the layout: its operations (held ones and asked-for reasons included), Apply and Discard, then the result. */
+export declare function AgentProposalCard({ title, summary, operations, state, onApply, onDiscard, reasons: reasonsProp, onReasonChange, applyLabel, discardLabel, applyDisabled, applyDisabledReason, hint, result, resultTone, tone, className, 'data-testid': testId, }: AgentProposalCardProps): JSX.Element;
+
+export declare interface AgentProposalCardProps {
+    /** What the proposal is ("Apply these 2 changes?"). */
+    title: string;
+    /** The agent's reply, one muted line above the operations. */
+    summary?: string;
+    operations: readonly AgentProposalOperation[];
+    /** Default `waiting`. */
+    state?: AgentProposalState;
+    /** Apply was pressed: called with the trimmed reasons by operation id. */
+    onApply: (reasons: Record<string, string>) => void;
+    onDiscard: () => void;
+    /**
+     * Reasons by operation id, for a host that holds them (it then updates them
+     * through `onReasonChange`). Without it the card keeps them itself.
+     */
+    reasons?: Readonly<Record<string, string>>;
+    /** A reason was typed: the operation's id and the new text. */
+    onReasonChange?: (id: string | number, reason: string) => void;
+    /** Default "Apply". */
+    applyLabel?: string;
+    /** Default "Discard", or "Dismiss" when nothing can be applied. */
+    discardLabel?: string;
+    /** Turn Apply off for a reason of the host's own (say why in `applyDisabledReason`). */
+    applyDisabled?: boolean;
+    /** Why Apply is off: shown under the buttons and describing Apply. A missing reason supplies its own line when this is unset. */
+    applyDisabledReason?: string;
+    /** A muted line under the buttons while Apply can be pressed ("Each change runs as you"). */
+    hint?: string;
+    /** The result line in `applied` or `discarded`. Defaults: "Applied." and "Discarded; nothing was changed." */
+    result?: string;
+    /** The result line's tone. Default `success` when applied, `secondary` when discarded. */
+    resultTone?: TextTone;
+    /** `destructive`: a danger edge and a danger Apply, for acts that cannot be taken back. */
+    tone?: 'default' | 'destructive';
+    className?: string;
+    'data-testid'?: string;
+}
+
+/** One operation the agent proposes. */
+export declare interface AgentProposalOperation {
+    /** Stable identity: the key for its reason. */
+    id: string | number;
+    /** The operation in plain words ("Reject Dana's Admin request"). */
+    label: string;
+    /** A muted line under it (the record it touches, what it will set). */
+    detail?: string;
+    /** Why it cannot be applied ("You are not the initiative's owner"). It is shown, never run, and never counted. */
+    held?: string;
+    /**
+     * The operation needs a reason before it can run: an input labelled `ask`
+     * ("Why is it rejected?") shows under it, and Apply stays off until it
+     * holds text. Ignored on a `held` operation.
+     */
+    needsReason?: {
+        ask: string;
+        placeholder?: string;
+        maxLength?: number;
+    };
+}
+
+/** Where the proposal is in its life. */
+export declare type AgentProposalState = 'waiting' | 'applying' | 'applied' | 'discarded';
 
 export declare type AgentProtocol = 'a2a' | 'direct';
 
@@ -2771,7 +2843,7 @@ export declare type BuiltinLeafSpec = ButtonLeaf | ButtonGroupLeaf | MenuLeaf | 
 /** Three dotted lines: "bulleted list". Since 2.386.5. */
 export declare function BulletListIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
-export declare function Button({ variant, size: requestedSize, tone, disabled, fullWidth, children, type, className, ref, ...rest }: ButtonProps): JSX.Element;
+export declare function Button({ variant, size: requestedSize, tone, disabled, fullWidth, icon, labelHiddenBelow, children, type, className, ref, ...rest }: ButtonProps): JSX.Element;
 
 /**
  * The one weight every button-like control in the library renders at —
@@ -2806,6 +2878,9 @@ export declare interface ButtonGroupLeaf {
     label?: string;
     items: ReadonlyArray<ButtonLeaf | MenuLeaf>;
 }
+
+/** The viewport steps `Button.labelHiddenBelow` hides a label under (Tailwind's `sm`, `md`, `lg`). */
+export declare type ButtonLabelBreakpoint = 'sm' | 'md' | 'lg';
 
 /** `Button`. `variant` is required: one primary action per region, never the default by accident. */
 export declare interface ButtonLeaf extends Omit<ButtonProps, 'children' | 'variant' | 'ref' | 'style' | 'className'> {
@@ -2857,6 +2932,21 @@ export declare interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButto
      */
     tone?: ButtonTone;
     fullWidth?: boolean;
+    /**
+     * A leading icon, drawn before the label in the button's own gap (since
+     * 2.561.0). Mark it decorative (the library's icons already are): the label
+     * is the button's name.
+     */
+    icon?: ReactNode;
+    /**
+     * Below this viewport width the label is visually hidden and only `icon`
+     * shows (since 2.561.0). The label stays in the button as screen-reader
+     * text, so the accessible name does not change. For a one-row bar that
+     * gives its words up on a phone ("Social" becomes the chat glyph). Needs
+     * `icon`; without one the label always shows, because a button with
+     * nothing visible is no button.
+     */
+    labelHiddenBelow?: ButtonLabelBreakpoint;
     children: ReactNode;
 }
 
@@ -6034,9 +6124,13 @@ export declare const CODE_TONE_SOLID_BG: Record<Tone, string>;
 /** `TONE_TEXT` in the code family — labels and icons on an untinted surface. */
 export declare const CODE_TONE_TEXT: Record<Tone, string>;
 
-export declare function CodeBlock({ code, language, theme, copyButton, showLineNumbers, className, style, 'data-testid': testId, ariaLabel, }: CodeBlockProps): JSX.Element;
+export declare function CodeBlock({ code, language, theme, copyButton, showLineNumbers, wrap, className, style, 'data-testid': testId, ariaLabel, }: CodeBlockProps): JSX.Element;
 
-export declare type CodeBlockLanguage = 'tsx' | 'ts' | 'jsx' | 'js' | 'json' | 'bash' | 'sh' | 'text';
+/**
+ * `template` (since 2.561.0): a prompt or message template, plain text with
+ * its `{{variables}}` picked out in the palette's variable colour.
+ */
+export declare type CodeBlockLanguage = 'tsx' | 'ts' | 'jsx' | 'js' | 'json' | 'bash' | 'sh' | 'text' | 'template';
 
 export declare interface CodeBlockProps {
     code: string;
@@ -6044,6 +6138,13 @@ export declare interface CodeBlockProps {
     theme?: CodeBlockTheme;
     copyButton?: boolean;
     showLineNumbers?: boolean;
+    /**
+     * Wrap long lines instead of scrolling sideways (since 2.561.0): a prompt
+     * template reads as prose. Each line is highlighted on its own so a wrapped
+     * line keeps its number beside its first row; a token that spans lines (a
+     * block comment, a multi-line string) is coloured per line.
+     */
+    wrap?: boolean;
     className?: string;
     style?: CSSProperties;
     'data-testid'?: string;
@@ -9427,6 +9528,8 @@ export declare interface DeckTextFieldProps extends Omit<InputHTMLAttributes<HTM
     onChange: (value: DeckText) => void;
     /** Hide the emphasis toolbar (the field is then a plain `Input` that keeps runs). */
     emphasis?: boolean;
+    /** The emphases the toolbar offers (since 2.561.0). Default: all. */
+    emphases?: readonly DeckEmphasis[];
     /** Test-id for the input; the toolbar is `<id>-emphasis`, the preview `<id>-preview`. */
     'data-testid'?: string;
 }
@@ -11039,6 +11142,13 @@ export declare interface EmphasisToolbarProps {
      * name as the accessible label and a tooltip — the in-place editor's bar.
      */
     variant?: 'labels' | 'icons';
+    /**
+     * The emphases this toolbar offers (since 2.561.0), drawn in the library's
+     * order whatever order the list has. Default: all of them. A full-colour
+     * cover, for example, leaves out `gradient`, which cannot show there.
+     * Plain is always offered.
+     */
+    emphases?: readonly DeckEmphasis[];
 }
 
 /** `EmptyState`. */
@@ -11532,7 +11642,7 @@ export declare interface ExpertSkillMatch {
     strength?: number;
 }
 
-export declare function ExplorerLayout({ rail, children, aside, railWidth, railResize, header, paneHeader, paneFooter, railCount, railCountStyle, railBack, railHeading, railCollapsed, onToggleRail, railLabel, railTitle, railActions, railHeader, railFooter, panePadding, asidePlacement, narrow: narrowProp, className, 'data-testid': testId, }: ExplorerLayoutProps): JSX.Element;
+export declare function ExplorerLayout({ rail, children, aside, railWidth, railResize, header, paneHeader, paneFooter, railCount, railCountStyle, railBack, railHeading, railCollapsed, onToggleRail, railLabel, railTitle, railActions, railHeader, railFooter, panePadding, paneFill, asidePlacement, narrow: narrowProp, className, 'data-testid': testId, }: ExplorerLayoutProps): JSX.Element;
 
 export declare interface ExplorerLayoutProps {
     /** Left rail — flush to the pane's left edge, its own border, scrolls independently. */
@@ -11630,6 +11740,17 @@ export declare interface ExplorerLayoutProps {
     asidePlacement?: 'stack' | 'beside';
     /** Padding inside the main pane. `none` when the pane hosts its own full-bleed surface (an editor). */
     panePadding?: 'none' | 'md';
+    /**
+     * The pane stops being the scroller and hands its child the column's full
+     * height (since 2.561.0). Off (the default), the pane scrolls its content.
+     * On, the pane is a flex column that hides its overflow, and its child is
+     * stretched to the height left under the pane header and over the pane
+     * footer, so a record that keeps its own scrollers (a full-height list
+     * beside a tabbed body with a docked composer) can sit in it. The child
+     * owns every scroll inside it. One child is expected; the narrow form
+     * still applies.
+     */
+    paneFill?: boolean;
     /**
      * The narrow form (since 2.515.1): under 40rem of the frame's own width one
      * of rail and pane fills it. See `ExplorerNarrow`. Omitted, the rail and the
@@ -13038,6 +13159,9 @@ export declare interface GraphEdge {
     weight?: number;
 }
 
+/** Which way a `'flow'` layout's layers run: top to bottom, or left to right. */
+export declare type GraphFlowDirection = 'down' | 'right';
+
 /** The token classes for a group, by its legend position. Exported so PeopleGraph's list can match the graph. */
 export declare function graphGroupPalette(group: string | undefined, groups: string[]): {
     fill: string;
@@ -13076,7 +13200,17 @@ export declare interface GraphicPickerProps {
 /** Star colours for the graphite sky: zinc greys, so no blue cast sits on a white page. */
 export declare const GRAPHITE_PARTICLE_COLORS: readonly ["#f4f4f5", "#d4d4d8", "#a1a1aa"];
 
-export declare type GraphLayout = 'radial' | 'grid' | 'force';
+/**
+ * How a NodeGraph places its nodes. `'flow'` is a layered left-to-right or
+ * top-to-bottom drawing for directed graphs such as a conversation diagram;
+ * its direction comes from `GraphFlowDirection`.
+ */
+export declare type GraphLayout = 'radial' | 'grid' | 'force' | 'flow';
+
+export declare interface GraphLayoutOptions {
+    /** Only read by the `'flow'` layout. Defaults to `'down'`. */
+    direction?: GraphFlowDirection;
+}
 
 export declare interface GraphLayoutSize {
     width: number;
@@ -13800,6 +13934,41 @@ export declare interface HeaderTrailFoldProps {
     actions?: ReactNode;
     className?: string;
     'data-testid'?: string;
+}
+
+export declare function Heatmap({ rows, columns, max, columnLabelEvery, formatValue, cellLabel, caption, emptyTitle, emptyDescription, className, 'data-testid': testId, }: HeatmapProps): JSX.Element;
+
+/** Background classes for bucket 0 (no value) through 5 (the top fifth). */
+export declare const HEATMAP_BUCKET_CLASSES: readonly ["bg-surface", "bg-primary/10", "bg-primary/25", "bg-primary/45", "bg-primary/70", "bg-primary/95"];
+
+/** The bucket a value falls in: 0 for nothing, else 1 to 5 by fifths of `max`. */
+export declare function heatmapBucket(value: number, max: number): number;
+
+export declare interface HeatmapProps {
+    rows: HeatmapRow[];
+    /** Column names, used for the header and every cell's accessible name. */
+    columns: string[];
+    /** Top of the scale. Defaults to the largest value in `rows`. */
+    max?: number;
+    /** Show every nth column name in the header (the rest stay readable by screen readers). Default 1. */
+    columnLabelEvery?: number;
+    /** How a value is written in titles and the legend. Defaults to `toLocaleString()`. */
+    formatValue?: (value: number) => string;
+    /** A cell's hover title and accessible name. Defaults to `"<row> <column>: <value>"`. */
+    cellLabel?: (row: string, column: string, value: number) => string;
+    /** Names the table for screen readers. */
+    caption?: string;
+    /** Shown when there are no rows or every value is zero. */
+    emptyTitle?: string;
+    emptyDescription?: ReactNode;
+    className?: string;
+    'data-testid'?: string;
+}
+
+export declare interface HeatmapRow {
+    label: string;
+    /** One value per column. Missing values read as zero. */
+    values: number[];
 }
 
 declare function Highlight_2({ text, terms, className, markClassName, 'data-testid': testId }: HighlightProps): ReactNode;
@@ -15645,6 +15814,25 @@ export declare function LaptopIcon({ size, ...rest }: GlyphProps): JSX.Element;
 /** Alias kept for diagrams better described as a stack of horizontal layers. */
 export declare const LayerStack: typeof StackDiagram;
 
+/**
+ * A layered drawing in the manner of dagre, without the dependency.
+ *
+ * 1. Cycles are broken by a depth-first walk in node order: an edge that
+ *    points back at a node still on the walk's stack is treated as reversed.
+ * 2. Each node's layer is the length of the longest path reaching it, so
+ *    every edge points from a lower layer to a higher one.
+ * 3. Nodes within a layer start in first-appearance order, then a few
+ *    alternating sweeps sort each layer by the mean position of its
+ *    neighbours in the layers already placed (the barycentre). The ordering
+ *    with the fewest crossings between adjacent layers is kept.
+ * 4. Layers are spaced evenly along the flow, and nodes evenly across it,
+ *    each layer centred.
+ *
+ * Every step iterates in node or edge order and sorts stably, so the result
+ * is deterministic.
+ */
+export declare function layoutFlow(nodes: GraphNode[], edges: GraphEdge[], { width, height, padding }: GraphLayoutSize, direction?: GraphFlowDirection): GraphPositions;
+
 export declare function LayoutGallery({ onSelect, layouts, hiddenLayouts, previews, selected, label, className, testIdPrefix, }: LayoutGalleryProps): JSX.Element;
 
 export declare interface LayoutGalleryProps {
@@ -15676,7 +15864,7 @@ export declare interface LayoutGalleryProps {
     testIdPrefix?: string;
 }
 
-export declare function layoutGraph(nodes: GraphNode[], edges: GraphEdge[], layout: GraphLayout, size: GraphLayoutSize): GraphPositions;
+export declare function layoutGraph(nodes: GraphNode[], edges: GraphEdge[], layout: GraphLayout, size: GraphLayoutSize, options?: GraphLayoutOptions): GraphPositions;
 
 export declare type LayoutMode = 'force' | 'radial';
 
@@ -15936,7 +16124,7 @@ export declare interface ListRail {
     back?: WorkspaceRailBack | null;
 }
 
-export declare function ListRailLayout({ list, header, children, aside, footer, fold, railWidth, countStyle, narrow, className, 'data-testid': testId, }: ListRailLayoutProps): JSX.Element;
+export declare function ListRailLayout({ list, header, children, aside, footer, fold, railWidth, countStyle, narrow, fill, className, 'data-testid': testId, }: ListRailLayoutProps): JSX.Element;
 
 export declare interface ListRailLayoutProps {
     list: ListRail;
@@ -15970,6 +16158,15 @@ export declare interface ListRailLayoutProps {
      * side at every width.
      */
     narrow?: ExplorerNarrow | false;
+    /**
+     * The record fills the content column instead of scrolling in it (since
+     * 2.561.0). The column stops being the scroller: the record is given the
+     * full height between the header and the footer and owns its own
+     * scrollers — a full-height list beside a tabbed body with a docked
+     * composer. Default off: the record scrolls under the header. See
+     * `ExplorerLayout.paneFill`.
+     */
+    fill?: boolean;
     className?: string;
     'data-testid'?: string;
 }
@@ -18093,12 +18290,15 @@ export declare interface NodeCardProps {
 
 export declare type NodeData = TriggerNodeData | LLMNodeData | TransformNodeData | ConditionNodeData | ActionNodeData | ForkNodeData | JoinNodeData | ApprovalNodeData | AgentNodeData | GuardrailNodeData | McpToolNodeData | KnowledgeBaseNodeData | GraphQueryNodeData | MemoryNodeData | PolicyNodeData | AgUiOutputNodeData | ImageSourceNodeData | ImageSaveNodeData | ScatterNodeData | ImageResizeNodeData | ImageTransformNodeData | ImageFormatConvertNodeData | ImageSharpenNodeData | ImageWatermarkNodeData | ImageCropNodeData | ImageAdjustBwNodeData | ImageAdjustLayerNodeData | ImageDimensionsNodeData | ImageUpscaleNodeData | ImageVisionAnalyzeNodeData | ImageVisionClassifyNodeData | ImageVisionDescribeNodeData | ImageVisionTagNodeData | ImageVisionExtractTextNodeData | ImageGenerateNodeData | ImageVariationNodeData | ImageEditPromptNodeData;
 
-export declare function NodeGraph({ nodes, edges, layout, selectedId, onSelect, height, className, 'data-testid': testId, }: NodeGraphProps): JSX.Element;
+export declare function NodeGraph({ nodes, edges, layout, direction, selectedId, onSelect, height, className, 'data-testid': testId, }: NodeGraphProps): JSX.Element;
 
 export declare interface NodeGraphProps {
     nodes: GraphNode[];
     edges: GraphEdge[];
+    /** Node placement. Defaults to `'radial'`; `'flow'` draws a layered diagram. */
     layout?: GraphLayout;
+    /** Which way the `'flow'` layout's layers run. Defaults to `'down'`; ignored by the other layouts. */
+    direction?: GraphFlowDirection;
     selectedId?: string | null;
     onSelect?: (node: GraphNode) => void;
     /** Pixel height of the drawing; the width follows the container. */
@@ -25633,6 +25833,12 @@ export declare interface SlideRegion {
     maxLength?: number;
     /** The list this region leads a row of: turns on its row buttons. Default: derived from the path (`regionRow`). */
     row?: SlideRegionRow;
+    /**
+     * The emphases a `runs` region's bar offers (since 2.561.0): a gradient
+     * cannot show on a full-colour cover, so its title leaves `gradient` out.
+     * Default: the overlay's `emphases`, else all.
+     */
+    emphases?: readonly DeckEmphasis[];
 }
 
 /** A box in slide units: x and y from the slide's top-left corner. */
@@ -25652,7 +25858,7 @@ export declare interface SlideRegionRow {
     index: number;
 }
 
-export declare function SlideRegionsOverlay({ regions, slideSize, layout, onEdit, onPick, onRowAdd, onRowRemove, onRowMove, editPath, onEditPathChange, pickedPath, readOnly, className, testIdPrefix, }: SlideRegionsOverlayProps): JSX.Element;
+export declare function SlideRegionsOverlay({ regions, slideSize, layout, onEdit, onPick, onRowAdd, onRowRemove, onRowMove, editPath, onEditPathChange, pickedPath, readOnly, emphases, className, testIdPrefix, }: SlideRegionsOverlayProps): JSX.Element;
 
 export declare interface SlideRegionsOverlayProps {
     regions: readonly SlideRegion[];
@@ -25672,6 +25878,8 @@ export declare interface SlideRegionsOverlayProps {
     /** The path whose picker is open in the side pane: drawn selected. */
     pickedPath?: string | null;
     readOnly?: boolean;
+    /** The emphases every `runs` region's bar offers unless the region names its own (since 2.561.0). Default: all. */
+    emphases?: readonly DeckEmphasis[];
     className?: string;
     testIdPrefix?: string;
 }

@@ -5,7 +5,7 @@
 // positions, so a graph re-rendered from the same data never jumps and tests
 // can assert exact coordinates.
 
-import type { GraphEdge, GraphLayout, GraphNode, GraphPoint } from './types';
+import type { GraphEdge, GraphFlowDirection, GraphLayout, GraphNode, GraphPoint } from './types';
 
 export interface GraphLayoutSize {
   width: number;
@@ -15,6 +15,11 @@ export interface GraphLayoutSize {
 }
 
 export type GraphPositions = Map<string, GraphPoint>;
+
+export interface GraphLayoutOptions {
+  /** Only read by the `'flow'` layout. Defaults to `'down'`. */
+  direction?: GraphFlowDirection;
+}
 
 /**
  * The node the radial layout puts in the middle: the one whose `group` is
@@ -51,10 +56,12 @@ export function layoutGraph(
   edges: GraphEdge[],
   layout: GraphLayout,
   size: GraphLayoutSize,
+  options: GraphLayoutOptions = {},
 ): GraphPositions {
   if (nodes.length === 0) return new Map();
   switch (layout) {
     case 'grid': return layoutGrid(nodes, size);
+    case 'flow': return layoutFlow(nodes, edges, size, options.direction ?? 'down');
     case 'force': return layoutForce(nodes, edges, size);
     case 'radial':
     default: return layoutRadial(nodes, size);
@@ -206,6 +213,143 @@ function layoutForce(nodes: GraphNode[], edges: GraphEdge[], { width, height, pa
     out.set(node.id, { x: round(offX + (px[i] - minX) * scale), y: round(offY + (py[i] - minY) * scale) });
   });
   return out;
+}
+
+/**
+ * A layered drawing in the manner of dagre, without the dependency.
+ *
+ * 1. Cycles are broken by a depth-first walk in node order: an edge that
+ *    points back at a node still on the walk's stack is treated as reversed.
+ * 2. Each node's layer is the length of the longest path reaching it, so
+ *    every edge points from a lower layer to a higher one.
+ * 3. Nodes within a layer start in first-appearance order, then a few
+ *    alternating sweeps sort each layer by the mean position of its
+ *    neighbours in the layers already placed (the barycentre). The ordering
+ *    with the fewest crossings between adjacent layers is kept.
+ * 4. Layers are spaced evenly along the flow, and nodes evenly across it,
+ *    each layer centred.
+ *
+ * Every step iterates in node or edge order and sorts stably, so the result
+ * is deterministic.
+ */
+export function layoutFlow(
+  nodes: GraphNode[],
+  edges: GraphEdge[],
+  { width, height, padding = 40 }: GraphLayoutSize,
+  direction: GraphFlowDirection = 'down',
+): GraphPositions {
+  const n = nodes.length;
+  const index = new Map(nodes.map((node, i) => [node.id, i]));
+  const out = new Map<number, Set<number>>();
+  const pairs: Array<[number, number]> = [];
+  for (const e of edges) {
+    const a = index.get(e.from);
+    const b = index.get(e.to);
+    if (a === undefined || b === undefined || a === b) continue;
+    const set = out.get(a) ?? new Set<number>();
+    if (set.has(b)) continue;
+    set.add(b);
+    out.set(a, set);
+    pairs.push([a, b]);
+  }
+
+  // 1. Back edges from an iterative DFS (no recursion limit on long chains).
+  const state = new Uint8Array(n); // 0 unvisited, 1 on stack, 2 done
+  const back = new Set<string>();
+  for (let root = 0; root < n; root++) {
+    if (state[root]) continue;
+    const stack: Array<[number, number[]]> = [[root, [...(out.get(root) ?? [])]]];
+    state[root] = 1;
+    while (stack.length) {
+      const top = stack[stack.length - 1];
+      const next = top[1].shift();
+      if (next === undefined) { state[top[0]] = 2; stack.pop(); continue; }
+      if (state[next] === 1) back.add(`${top[0]}>${next}`);
+      else if (state[next] === 0) { state[next] = 1; stack.push([next, [...(out.get(next) ?? [])]]); }
+    }
+  }
+  const dag: Array<[number, number]> = [];
+  const seen = new Set<string>();
+  for (const [a, b] of pairs) {
+    const [u, v] = back.has(`${a}>${b}`) ? [b, a] : [a, b];
+    const key = `${u}>${v}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    dag.push([u, v]);
+  }
+
+  // 2. Longest-path layers via Kahn's order.
+  const succ: number[][] = Array.from({ length: n }, () => []);
+  const pred: number[][] = Array.from({ length: n }, () => []);
+  const indeg = new Array<number>(n).fill(0);
+  for (const [u, v] of dag) { succ[u].push(v); pred[v].push(u); indeg[v]++; }
+  const layer = new Array<number>(n).fill(0);
+  const queue: number[] = [];
+  for (let i = 0; i < n; i++) if (indeg[i] === 0) queue.push(i);
+  for (let q = 0; q < queue.length; q++) {
+    const u = queue[q];
+    for (const v of succ[u]) {
+      layer[v] = Math.max(layer[v], layer[u] + 1);
+      if (--indeg[v] === 0) queue.push(v);
+    }
+  }
+  const layerCount = Math.max(...layer) + 1;
+  let layers: number[][] = Array.from({ length: layerCount }, () => []);
+  for (let i = 0; i < n; i++) layers[layer[i]].push(i);
+
+  // 3. Barycentre sweeps, keeping the best ordering seen.
+  const pos = new Float64Array(n);
+  const place = (ls: number[][]) => ls.forEach((l) => l.forEach((v, i) => { pos[v] = (i + 0.5) / l.length; }));
+  const crossings = (ls: number[][]) => {
+    place(ls);
+    let total = 0;
+    for (let a = 0; a < dag.length; a++) {
+      for (let b = a + 1; b < dag.length; b++) {
+        const [u1, v1] = dag[a];
+        const [u2, v2] = dag[b];
+        if (layer[u1] !== layer[u2] || layer[v1] !== layer[v2]) continue;
+        if ((pos[u1] - pos[u2]) * (pos[v1] - pos[v2]) < 0) total++;
+      }
+    }
+    return total;
+  };
+  let best = layers.map((l) => [...l]);
+  let bestCrossings = crossings(best);
+  for (let sweep = 0; sweep < 8 && bestCrossings > 0; sweep++) {
+    const downward = sweep % 2 === 0;
+    const order = downward ? [...layers.keys()].slice(1) : [...layers.keys()].reverse().slice(1);
+    for (const li of order) {
+      place(layers);
+      const keyed = layers[li].map((v, i) => {
+        const near = downward ? pred[v] : succ[v];
+        const bary = near.length ? near.reduce((sum, w) => sum + pos[w], 0) / near.length : pos[v];
+        return { v, bary, i };
+      });
+      keyed.sort((p, q) => p.bary - q.bary || p.i - q.i);
+      layers[li] = keyed.map((k) => k.v);
+    }
+    const c = crossings(layers);
+    if (c < bestCrossings) { bestCrossings = c; best = layers.map((l) => [...l]); }
+  }
+  layers = best;
+
+  // 4. Even spacing: layers along the flow, nodes across it.
+  const along = direction === 'right' ? width : height;
+  const across = direction === 'right' ? height : width;
+  const usableAlong = Math.max(1, along - padding * 2);
+  const usableAcross = Math.max(1, across - padding * 2);
+  const widest = Math.max(...layers.map((l) => l.length));
+  const gap = usableAcross / widest;
+  const result: GraphPositions = new Map();
+  layers.forEach((l, li) => {
+    const a = layerCount === 1 ? along / 2 : padding + (usableAlong * li) / (layerCount - 1);
+    const start = across / 2 - (gap * l.length) / 2;
+    l.forEach((v, i) => {
+      const c = start + gap * (i + 0.5);
+      result.set(nodes[v].id, direction === 'right' ? { x: round(a), y: round(c) } : { x: round(c), y: round(a) });
+    });
+  });
+  return result;
 }
 
 /** Two decimals: stable to compare, invisible on screen. */

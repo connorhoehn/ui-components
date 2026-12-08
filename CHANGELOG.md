@@ -1,3 +1,17 @@
+## 2.561.0
+
+The portal's third library batch (ledger S-13, K-1, CO-2, CO-7, S-10, S-6 and the queued CI-9 rows). Everything is additive; no default changes.
+
+- **`ListRailLayout fill`** (and `ExplorerLayout paneFill`): the record pane stops scrolling and gives its one child the column's full height, so a record with its own scrollers (a full-height list beside a record with tabs and a docked composer) sits in the frame under the pane header.
+- **`AgentProposalCard`** (change-review, new): an agent's typed proposal in the layout, never a modal: a title, operations (`{ id, label, detail?, held?, needsReason? }`), Apply and Discard, an inline reason per operation that needs one (Apply stays off until each is given), and the waiting, applying, applied and discarded states with a result line. `onApply(reasons)` receives the trimmed reasons by operation id. With nothing applicable the card offers only Dismiss.
+- **`NodeGraph layout="flow"`** with `direction` (`'down' | 'right'`): a layered layout (longest-path layers, cycles broken at back edges, barycentre sweeps against crossings), deterministic, no new dependency. `layoutFlow`, `GraphFlowDirection` and `GraphLayoutOptions` are exported; `layoutGraph` takes the options as a fifth argument.
+- **Allowed emphases per region**: `emphases?: readonly DeckEmphasis[]` on `EmphasisToolbar`, `DeckTextField`, the `SlideRegion` descriptor and `SlideRegionsOverlay`. The region's list wins, then the overlay's, then all; Plain is always offered. A full-colour cover can drop gradient.
+- **`ConversationList` muted rows**: a muted conversation's accessible name ends ", muted" and its unread row is not bold.
+- **`ActiveCallBanner notice`**: one quiet line under the count (for example, that the meeting assistant is listening).
+- **`Button icon` and `labelHiddenBelow`** (`'sm' | 'md' | 'lg'`, type `ButtonLabelBreakpoint`): the label gives way to the icon below the breakpoint and stays the accessible name.
+- **`CodeBlock language="template"`** colours `{{…}}` placeholders; **`CodeBlock wrap`** wraps long lines, each number beside its line.
+- **`Heatmap`** (shared, new): a table of equal cells with a label column, column labels (`columnLabelEvery`), a five-step colour scale with a legend, per-cell labels and an empty state. Exports `heatmapBucket`, `HEATMAP_BUCKET_CLASSES`.
+
 ## 2.560.0
 
 The portal's second library batch (ledger U-1, U-3, C-26 and gaps its lanes found). Everything is additive except a few default changes a host will see: the composer puts the caret back after a send, `NewConversationPanel` no longer offers "…or name a new channel" when no `onCreateChannel` is given, `CatalogGrid` lanes are 12rem minimum (was 13rem), `Tabs size="sm"` is 28px high, and the form hint, transcript speakers and code-playback markers are drawn at readable contrast.

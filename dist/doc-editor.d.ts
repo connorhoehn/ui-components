@@ -1422,6 +1422,8 @@ export declare interface DeckTextFieldProps extends Omit<InputHTMLAttributes<HTM
     onChange: (value: DeckText) => void;
     /** Hide the emphasis toolbar (the field is then a plain `Input` that keeps runs). */
     emphasis?: boolean;
+    /** The emphases the toolbar offers (since 2.561.0). Default: all. */
+    emphases?: readonly DeckEmphasis[];
     /** Test-id for the input; the toolbar is `<id>-emphasis`, the preview `<id>-preview`. */
     'data-testid'?: string;
 }
@@ -2378,6 +2380,13 @@ export declare interface EmphasisToolbarProps {
      * name as the accessible label and a tooltip — the in-place editor's bar.
      */
     variant?: 'labels' | 'icons';
+    /**
+     * The emphases this toolbar offers (since 2.561.0), drawn in the library's
+     * order whatever order the list has. Default: all of them. A full-colour
+     * cover, for example, leaves out `gradient`, which cannot show there.
+     * Plain is always offered.
+     */
+    emphases?: readonly DeckEmphasis[];
 }
 
 export declare const EMPTY_DECK_PRESENCE: DeckPresence;
@@ -4380,6 +4389,12 @@ export declare interface SlideRegion {
     maxLength?: number;
     /** The list this region leads a row of: turns on its row buttons. Default: derived from the path (`regionRow`). */
     row?: SlideRegionRow;
+    /**
+     * The emphases a `runs` region's bar offers (since 2.561.0): a gradient
+     * cannot show on a full-colour cover, so its title leaves `gradient` out.
+     * Default: the overlay's `emphases`, else all.
+     */
+    emphases?: readonly DeckEmphasis[];
 }
 
 /** A box in slide units: x and y from the slide's top-left corner. */
@@ -4399,7 +4414,7 @@ export declare interface SlideRegionRow {
     index: number;
 }
 
-export declare function SlideRegionsOverlay({ regions, slideSize, layout, onEdit, onPick, onRowAdd, onRowRemove, onRowMove, editPath, onEditPathChange, pickedPath, readOnly, className, testIdPrefix, }: SlideRegionsOverlayProps): JSX.Element;
+export declare function SlideRegionsOverlay({ regions, slideSize, layout, onEdit, onPick, onRowAdd, onRowRemove, onRowMove, editPath, onEditPathChange, pickedPath, readOnly, emphases, className, testIdPrefix, }: SlideRegionsOverlayProps): JSX.Element;
 
 export declare interface SlideRegionsOverlayProps {
     regions: readonly SlideRegion[];
@@ -4419,6 +4434,8 @@ export declare interface SlideRegionsOverlayProps {
     /** The path whose picker is open in the side pane: drawn selected. */
     pickedPath?: string | null;
     readOnly?: boolean;
+    /** The emphases every `runs` region's bar offers unless the region names its own (since 2.561.0). Default: all. */
+    emphases?: readonly DeckEmphasis[];
     className?: string;
     testIdPrefix?: string;
 }

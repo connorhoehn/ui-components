@@ -14,12 +14,15 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEve
 import { cn } from '../../lib/cn';
 import { IconButton } from '../ui/IconButton';
 import { graphCenterNode, graphGroups, layoutGraph } from './layout';
-import type { GraphEdge, GraphLayout, GraphNode } from './types';
+import type { GraphEdge, GraphFlowDirection, GraphLayout, GraphNode } from './types';
 
 export interface NodeGraphProps {
   nodes: GraphNode[];
   edges: GraphEdge[];
+  /** Node placement. Defaults to `'radial'`; `'flow'` draws a layered diagram. */
   layout?: GraphLayout;
+  /** Which way the `'flow'` layout's layers run. Defaults to `'down'`; ignored by the other layouts. */
+  direction?: GraphFlowDirection;
   selectedId?: string | null;
   onSelect?: (node: GraphNode) => void;
   /** Pixel height of the drawing; the width follows the container. */
@@ -60,10 +63,10 @@ interface View { x: number; y: number; k: number }
 const HOME: View = { x: 0, y: 0, k: 1 };
 
 export function NodeGraph({
-  nodes, edges, layout = 'radial', selectedId = null, onSelect, height = 320, className, 'data-testid': testId = 'node-graph',
+  nodes, edges, layout = 'radial', direction = 'down', selectedId = null, onSelect, height = 320, className, 'data-testid': testId = 'node-graph',
 }: NodeGraphProps) {
   const width = NODE_GRAPH_VIEW_WIDTH;
-  const positions = useMemo(() => layoutGraph(nodes, edges, layout, { width, height }), [nodes, edges, layout, width, height]);
+  const positions = useMemo(() => layoutGraph(nodes, edges, layout, { width, height }, { direction }), [nodes, edges, layout, direction, width, height]);
   const groups = useMemo(() => graphGroups(nodes), [nodes]);
   const center = useMemo(() => graphCenterNode(nodes), [nodes]);
   const radii = useMemo(() => nodeRadii(nodes, center), [nodes, center]);

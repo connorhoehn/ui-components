@@ -64,6 +64,19 @@ export interface EmphasisToolbarProps {
    * name as the accessible label and a tooltip — the in-place editor's bar.
    */
   variant?: 'labels' | 'icons';
+  /**
+   * The emphases this toolbar offers (since 2.561.0), drawn in the library's
+   * order whatever order the list has. Default: all of them. A full-colour
+   * cover, for example, leaves out `gradient`, which cannot show there.
+   * Plain is always offered.
+   */
+  emphases?: readonly DeckEmphasis[];
+}
+
+/** The emphases a toolbar offers: `allowed` filtered to known kinds, in the library's order; all when absent. */
+export function offeredEmphases(allowed?: readonly DeckEmphasis[]): readonly DeckEmphasis[] {
+  if (!allowed) return DECK_EMPHASES;
+  return DECK_EMPHASES.filter((emphasis) => allowed.includes(emphasis));
 }
 
 /** The glyph each emphasis shows in the `icons` toolbar: an "A" drawn the way the emphasis reads. */
@@ -76,7 +89,7 @@ const EMPHASIS_GLYPH: Record<DeckEmphasis, { text: string; className: string }> 
   gradient: { text: 'A', className: 'bg-gradient-to-r from-primary to-accent bg-clip-text font-bold text-transparent' },
 };
 
-function EmphasisIcons({ active, onApply, disabled = false, label = 'Text emphasis', className, testIdPrefix = 'emphasis' }: EmphasisToolbarProps) {
+function EmphasisIcons({ active, onApply, disabled = false, label = 'Text emphasis', className, testIdPrefix = 'emphasis', emphases }: EmphasisToolbarProps) {
   const item = (key: string, name: string, pressed: boolean | undefined, apply: () => void, glyph: ReactNode) => (
     <Tooltip key={key} content={name} placement="top">
       <IconButton
@@ -94,7 +107,7 @@ function EmphasisIcons({ active, onApply, disabled = false, label = 'Text emphas
   );
   return (
     <RovingToolbar label={label} className={cn('flex flex-nowrap items-center gap-0.5', className)} data-testid={testIdPrefix}>
-      {DECK_EMPHASES.map((emphasis) => item(
+      {offeredEmphases(emphases).map((emphasis) => item(
         emphasis,
         DECK_EMPHASIS_LABELS[emphasis],
         active === emphasis,
@@ -110,10 +123,10 @@ function EmphasisIcons({ active, onApply, disabled = false, label = 'Text emphas
 /** The emphasis buttons as one keyboard stop (`RovingToolbar`); `variant="icons"` is one compact row of icon buttons (2.551.0). Pressing one never takes the field's selection away. */
 export function EmphasisToolbar(props: EmphasisToolbarProps) {
   if (props.variant === 'icons') return <EmphasisIcons {...props} />;
-  const { active, onApply, disabled = false, label = 'Text emphasis', className, testIdPrefix = 'emphasis' } = props;
+  const { active, onApply, disabled = false, label = 'Text emphasis', className, testIdPrefix = 'emphasis', emphases } = props;
   return (
     <RovingToolbar label={label} className={cn('flex flex-wrap items-center gap-0.5', className)} data-testid={testIdPrefix}>
-      {DECK_EMPHASES.map((emphasis) => (
+      {offeredEmphases(emphases).map((emphasis) => (
         <Button
           key={emphasis}
           variant="ghost"
@@ -164,13 +177,15 @@ export interface DeckTextFieldProps
   onChange: (value: DeckText) => void;
   /** Hide the emphasis toolbar (the field is then a plain `Input` that keeps runs). */
   emphasis?: boolean;
+  /** The emphases the toolbar offers (since 2.561.0). Default: all. */
+  emphases?: readonly DeckEmphasis[];
   /** Test-id for the input; the toolbar is `<id>-emphasis`, the preview `<id>-preview`. */
   'data-testid'?: string;
 }
 
 /** An `Input` for a title or bullet, with the emphasis toolbar while it has focus. The ref is the input. */
 export const DeckTextField = forwardRef<HTMLInputElement, DeckTextFieldProps>(function DeckTextField(
-  { value, onChange, emphasis = true, disabled, className, 'data-testid': testId = 'deck-text', 'aria-label': ariaLabel, ...rest },
+  { value, onChange, emphasis = true, emphases, disabled, className, 'data-testid': testId = 'deck-text', 'aria-label': ariaLabel, ...rest },
   ref,
 ) {
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -221,6 +236,7 @@ export const DeckTextField = forwardRef<HTMLInputElement, DeckTextFieldProps>(fu
           active={hasSelection ? emphasisAt(value, start, end) : undefined}
           disabled={!hasSelection}
           onApply={apply}
+          emphases={emphases}
           testIdPrefix={`${testId}-emphasis`}
         />
       )}

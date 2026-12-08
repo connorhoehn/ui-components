@@ -161,6 +161,12 @@ export interface SlideRegion {
   maxLength?: number;
   /** The list this region leads a row of: turns on its row buttons. Default: derived from the path (`regionRow`). */
   row?: SlideRegionRow;
+  /**
+   * The emphases a `runs` region's bar offers (since 2.561.0): a gradient
+   * cannot show on a full-colour cover, so its title leaves `gradient` out.
+   * Default: the overlay's `emphases`, else all.
+   */
+  emphases?: readonly DeckEmphasis[];
 }
 
 export interface SlideSize {
@@ -291,6 +297,8 @@ export interface SlideRegionsOverlayProps {
   /** The path whose picker is open in the side pane: drawn selected. */
   pickedPath?: string | null;
   readOnly?: boolean;
+  /** The emphases every `runs` region's bar offers unless the region names its own (since 2.561.0). Default: all. */
+  emphases?: readonly DeckEmphasis[];
   className?: string;
   testIdPrefix?: string;
 }
@@ -310,6 +318,7 @@ export function SlideRegionsOverlay({
   onEditPathChange,
   pickedPath,
   readOnly = false,
+  emphases,
   className,
   testIdPrefix = 'slide-regions',
 }: SlideRegionsOverlayProps) {
@@ -520,6 +529,7 @@ export function SlideRegionsOverlay({
             active={end > start ? emphasisAt(editing.draft, start, end) : undefined}
             disabled={end <= start}
             onApply={applyRun}
+            emphases={editingRegion.emphases ?? emphases}
             testIdPrefix={`${testIdPrefix}-emphasis`}
           />
         </div>

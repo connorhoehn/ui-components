@@ -5,7 +5,7 @@
 
 Every component-shaped (PascalCase, runtime) export of `@connorhoehn/ui-components`, grouped by job. Before writing any page or hand-rolling markup, find the component here. Import paths are the ones to use: each names a subpath where one exports the component, because a root import pulls the whole library into a consumer bundle. `AppShell` and `ThemeProvider` are on `/shared`; other layout components (`AppLayout`, `CollapsibleSidebar`) are root-only; there is no `/layout` subpath.
 
-1046 components across 23 entry points; 900 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
+1048 components across 23 entry points; 902 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
 
 Also read: [`docs/consumer-adoption.md`](consumer-adoption.md) (decision tree and refactors), [`patterns/`](../patterns/README.md), [`skills/ui-page-build/SKILL.md`](../skills/ui-page-build/SKILL.md) (building a page) and [`skills/ui-dom-audit/SKILL.md`](../skills/ui-dom-audit/SKILL.md) (auditing one).
 
@@ -59,13 +59,13 @@ One component per common job. Reach for these first; the "don't use for" column 
 - [Feedback & states](#feedback--states) (27)
 - [Chat & social](#chat--social) (112)
 - [Video](#video) (115)
-- [Docs & editor](#docs--editor) (161)
+- [Docs & editor](#docs--editor) (162)
 - [Diagram, graph & pipelines](#diagram-graph--pipelines) (142)
 - [Agents & compute](#agents--compute) (37)
 - [Identity](#identity) (28)
 - [Observability](#observability) (12)
 - [Charts & data display](#charts--data-display) (10)
-- [Other](#other) (86)
+- [Other](#other) (87)
 - [Icons](#icons) (116)
 
 ## Page templates
@@ -576,6 +576,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `ActionItemsCard` | `@connorhoehn/ui-components/doc-editor` | — |  | deprecated |
 | `ActionItemsMacro` | `@connorhoehn/ui-components/diagram` | `macro:action-items`, drawn as a checklist you can tick inside the page. |  |  |
 | `ActivityFeed` | `@connorhoehn/ui-components/doc-editor` | Live activity feed showing who did what in the document editor. |  |  |
+| `AgentProposalCard` | `@connorhoehn/ui-components/shared` | An agent's proposal in the layout: its operations (held ones and asked-for reasons included), Apply and Discard, then the result. |  |  |
 | `AttachmentBlock` | `@connorhoehn/ui-components/diagram` | A `macro:attachment` fence, drawn as a file card. |  |  |
 | `AttachmentMacro` | `@connorhoehn/ui-components/diagram` | `macro:attachment`, drawn as a file card inside the page. |  |  |
 | `AttachmentsPanel` | `@connorhoehn/ui-components/doc-editor` | Per-document attachments: file references and linked documents. |  |  |
@@ -1024,6 +1025,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `HeaderDescriptionInfo` | `@connorhoehn/ui-components/shared` | Compact density's home for the description: an info glyph after the title opening the library `HoverCard` — hover or keyboard focus shows it, Enter pins it, Escape closes it, focus never leaves the glyph. |  |  |
 | `HeaderPeople` | `@connorhoehn/ui-components/shared` | The people in a header. |  |  |
 | `HeaderTrailFold` | `@connorhoehn/ui-components/shared` | The collapsed header: one trail row, the title as its last crumb, then the badge and the expand chevron; actions on the right. |  |  |
+| `Heatmap` | `@connorhoehn/ui-components/shared` | Rows of equal cells coloured by a bucketed scale, with a label column, column labels and a legend. |  |  |
 | `Highlight` | `@connorhoehn/ui-components/shared` | Marks the matched search terms inside a run of text. | `shared-highlight` |  |
 | `IdentityProvider` | `@connorhoehn/ui-components` | — |  |  |
 | `ImageCompare` | `@connorhoehn/ui-components/shared` | Two or three images side by side for judging one against another — the original reference, the current version and a new candidate. | `shared-imagecompare` |  |

@@ -149,6 +149,17 @@ export interface ExplorerLayoutProps {
   /** Padding inside the main pane. `none` when the pane hosts its own full-bleed surface (an editor). */
   panePadding?: 'none' | 'md';
   /**
+   * The pane stops being the scroller and hands its child the column's full
+   * height (since 2.561.0). Off (the default), the pane scrolls its content.
+   * On, the pane is a flex column that hides its overflow, and its child is
+   * stretched to the height left under the pane header and over the pane
+   * footer, so a record that keeps its own scrollers (a full-height list
+   * beside a tabbed body with a docked composer) can sit in it. The child
+   * owns every scroll inside it. One child is expected; the narrow form
+   * still applies.
+   */
+  paneFill?: boolean;
+  /**
    * The narrow form (since 2.515.1): under 40rem of the frame's own width one
    * of rail and pane fills it. See `ExplorerNarrow`. Omitted, the rail and the
    * pane sit side by side at every width (unchanged). Ignored with `railResize`.
@@ -200,6 +211,7 @@ export function ExplorerLayout({
   railHeader,
   railFooter,
   panePadding = 'md',
+  paneFill = false,
   asidePlacement = 'stack',
   narrow: narrowProp,
   className,
@@ -283,8 +295,11 @@ export function ExplorerLayout({
   const pane = (
     <div
       data-testid={`${testId}-pane`}
+      {...(paneFill ? { 'data-pane-fill': '' } : {})}
       className={cn(
-        'flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-surface',
+        'flex min-h-0 min-w-0 flex-1 flex-col bg-surface',
+        // Filled, the child takes the full height and owns its scrolling; the pane only clips.
+        paneFill ? 'overflow-hidden *:min-h-0 *:flex-1' : 'overflow-y-auto',
         // Same page gutter token as AppShell / WorkArea / SubNavLayout.
         panePadding === 'md' && 'p-[var(--ui-page-gutter,1.5rem)]',
         list && '@max-[40rem]:hidden',

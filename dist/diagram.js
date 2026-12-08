@@ -1,20 +1,20 @@
 import { n as e, t } from "./useWebSocket-CGc0yRhM.js";
-import { f as n, n as r } from "./Button-DwPf_9pb.js";
-import { t as i } from "./Chip-DVGdTxaN.js";
+import { f as n, n as r } from "./Button-CNs6s-fA.js";
+import { t as i } from "./Chip-CFzNSo6n.js";
 import { n as a } from "./safeHref-dF2rw8EK.js";
-import { t as o } from "./Input-BQkB3poA.js";
-import { t as s } from "./Select-BR15hdPo.js";
-import { t as c } from "./Textarea-BFOSFiBI.js";
-import { t as l } from "./Checkbox-tmvdkINV.js";
+import { t as o } from "./Input-CGBClXJ7.js";
+import { t as s } from "./Select-DGn3dXvf.js";
+import { t as c } from "./Textarea-6NQcyoDM.js";
+import { t as l } from "./Checkbox-qDm0neAX.js";
 import { t as u } from "./formatBytes-05ivRSJY.js";
-import { a as d, i as f, n as p, o as m, r as h, s as g, t as ee } from "./camera-8gUqVpfV.js";
+import { a as d, i as f, n as p, o as m, r as h, s as g, t as ee } from "./camera-CEGBYN_L.js";
 import { Suspense as _, createElement as v, lazy as y, useCallback as b, useEffect as te, useMemo as ne, useRef as re, useState as x } from "react";
 import { Fragment as ie, jsx as S, jsxs as C } from "react/jsx-runtime";
 import { Extension as w } from "@tiptap/core";
 import { NodeSelection as ae, Plugin as oe, PluginKey as se, TextSelection as ce } from "@tiptap/pm/state";
 import { createRoot as le } from "react-dom/client";
 //#region src/components/diagram/CollaborativeExcalidraw.tsx
-var ue = y(() => import("./ExcalidrawCanvas-rSKCVWmb.js"));
+var ue = y(() => import("./ExcalidrawCanvas-GdbdP74c.js"));
 function de({ label: e }) {
 	return /* @__PURE__ */ S("div", {
 		"data-testid": "diagram-loading",

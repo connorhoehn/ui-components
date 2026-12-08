@@ -224,3 +224,15 @@ it('keeps search and header actions outside the shared scrolling body', () => {
   expect(scroll).toContainElement(screen.getByTestId('conversation-rail-list'));
   expect(scroll).not.toContainElement(screen.getByRole('textbox', { name: 'Find a chat' }));
 });
+
+describe('ConversationRail muted rows', () => {
+  it('marks a muted conversation quietly: a "Muted" bell, a quiet count, and "muted" in its accessible name', () => {
+    render(<ConversationRail conversations={[{ ...channel('general'), muted: true, unreadCount: 4 }, { ...channel('random'), unreadCount: 2 }]} onSelect={vi.fn()} />);
+    const [mutedRow, loudRow] = screen.getAllByTestId('conversation-row');
+    expect(mutedRow).toHaveAccessibleName(expect.stringMatching(/muted/i));
+    expect(within(mutedRow).getByTitle('Muted')).toBeTruthy();
+    expect(within(mutedRow).getByTestId('conversation-unread')).toHaveAttribute('data-muted', 'true');
+    expect(loudRow).not.toHaveAccessibleName(expect.stringMatching(/muted/i));
+    expect(within(loudRow).getByTestId('conversation-unread').className).toContain('bg-primary');
+  });
+});

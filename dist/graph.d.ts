@@ -266,6 +266,9 @@ export declare interface GraphEdge {
     weight?: number;
 }
 
+/** Which way a `'flow'` layout's layers run: top to bottom, or left to right. */
+export declare type GraphFlowDirection = 'down' | 'right';
+
 /** The token classes for a group, by its legend position. Exported so PeopleGraph's list can match the graph. */
 export declare function graphGroupPalette(group: string | undefined, groups: string[]): {
     fill: string;
@@ -275,7 +278,17 @@ export declare function graphGroupPalette(group: string | undefined, groups: str
 /** Groups in first-appearance order, the centre bucket excluded; undefined groups collapse to ''. */
 export declare function graphGroups(nodes: GraphNode[]): string[];
 
-export declare type GraphLayout = 'radial' | 'grid' | 'force';
+/**
+ * How a NodeGraph places its nodes. `'flow'` is a layered left-to-right or
+ * top-to-bottom drawing for directed graphs such as a conversation diagram;
+ * its direction comes from `GraphFlowDirection`.
+ */
+export declare type GraphLayout = 'radial' | 'grid' | 'force' | 'flow';
+
+export declare interface GraphLayoutOptions {
+    /** Only read by the `'flow'` layout. Defaults to `'down'`. */
+    direction?: GraphFlowDirection;
+}
 
 export declare interface GraphLayoutSize {
     width: number;
@@ -383,7 +396,26 @@ export declare function indexBusFactorFindings(findings: FindingLike[]): Map<str
 
 export declare function isPeopleGraphData(data: GraphPanelData): data is GraphPanelPeopleData;
 
-export declare function layoutGraph(nodes: GraphNode[], edges: GraphEdge[], layout: GraphLayout, size: GraphLayoutSize): GraphPositions;
+/**
+ * A layered drawing in the manner of dagre, without the dependency.
+ *
+ * 1. Cycles are broken by a depth-first walk in node order: an edge that
+ *    points back at a node still on the walk's stack is treated as reversed.
+ * 2. Each node's layer is the length of the longest path reaching it, so
+ *    every edge points from a lower layer to a higher one.
+ * 3. Nodes within a layer start in first-appearance order, then a few
+ *    alternating sweeps sort each layer by the mean position of its
+ *    neighbours in the layers already placed (the barycentre). The ordering
+ *    with the fewest crossings between adjacent layers is kept.
+ * 4. Layers are spaced evenly along the flow, and nodes evenly across it,
+ *    each layer centred.
+ *
+ * Every step iterates in node or edge order and sorts stably, so the result
+ * is deterministic.
+ */
+export declare function layoutFlow(nodes: GraphNode[], edges: GraphEdge[], { width, height, padding }: GraphLayoutSize, direction?: GraphFlowDirection): GraphPositions;
+
+export declare function layoutGraph(nodes: GraphNode[], edges: GraphEdge[], layout: GraphLayout, size: GraphLayoutSize, options?: GraphLayoutOptions): GraphPositions;
 
 export declare type LayoutMode = 'force' | 'radial';
 
@@ -466,12 +498,15 @@ export declare function membersByDepartment(people: OrgGraphPerson[]): Map<strin
 /** The logical drawing width; the SVG scales it to whatever width it is given. */
 export declare const NODE_GRAPH_VIEW_WIDTH = 480;
 
-export declare function NodeGraph({ nodes, edges, layout, selectedId, onSelect, height, className, 'data-testid': testId, }: NodeGraphProps): JSX.Element;
+export declare function NodeGraph({ nodes, edges, layout, direction, selectedId, onSelect, height, className, 'data-testid': testId, }: NodeGraphProps): JSX.Element;
 
 export declare interface NodeGraphProps {
     nodes: GraphNode[];
     edges: GraphEdge[];
+    /** Node placement. Defaults to `'radial'`; `'flow'` draws a layered diagram. */
     layout?: GraphLayout;
+    /** Which way the `'flow'` layout's layers run. Defaults to `'down'`; ignored by the other layouts. */
+    direction?: GraphFlowDirection;
     selectedId?: string | null;
     onSelect?: (node: GraphNode) => void;
     /** Pixel height of the drawing; the width follows the container. */

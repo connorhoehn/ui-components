@@ -71,12 +71,21 @@ export interface ListRailLayoutProps {
    * side at every width.
    */
   narrow?: ExplorerNarrow | false;
+  /**
+   * The record fills the content column instead of scrolling in it (since
+   * 2.561.0). The column stops being the scroller: the record is given the
+   * full height between the header and the footer and owns its own
+   * scrollers — a full-height list beside a tabbed body with a docked
+   * composer. Default off: the record scrolls under the header. See
+   * `ExplorerLayout.paneFill`.
+   */
+  fill?: boolean;
   className?: string;
   'data-testid'?: string;
 }
 
 export function ListRailLayout({
-  list, header, children, aside, footer, fold, railWidth = 'ms', countStyle = 'chip', narrow, className, 'data-testid': testId,
+  list, header, children, aside, footer, fold, railWidth = 'ms', countStyle = 'chip', narrow, fill = false, className, 'data-testid': testId,
 }: ListRailLayoutProps) {
   return (
     // `data-list-rail` names the composite for layout checks (a page's list rail, not a third navigation column).
@@ -97,6 +106,7 @@ export function ListRailLayout({
       {...(fold ? { railCollapsed: fold.folded, onToggleRail: fold.onToggle } : {})}
       {...(narrow !== undefined ? { narrow } : {})}
       panePadding="none"
+      {...(fill ? { paneFill: true } : {})}
       asidePlacement="beside"
       aside={aside}
       {...(header != null ? { paneHeader: header } : {})}

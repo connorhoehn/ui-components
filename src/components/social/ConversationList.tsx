@@ -694,7 +694,8 @@ export function ConversationList({
                       <span
                         className={cn(
                           'min-w-0 flex-1 truncate text-[14px]',
-                          unread > 0 ? 'font-semibold' : 'font-medium',
+                          // A muted row's unread does not pull the eye: the name keeps its normal weight.
+                          unread > 0 && !muted ? 'font-semibold' : 'font-medium',
                           dark ? 'text-white' : 'text-text-primary',
                         )}
                       >
@@ -716,6 +717,8 @@ export function ConversationList({
                           className={cn('shrink-0', dark ? 'text-white/50' : 'text-text-tertiary')}
                         >
                           <BellMutedIcon size={12} />
+                          {/* The row's accessible name says it is muted; the bell alone says nothing to a screen reader. */}
+                          <span className="sr-only">, muted</span>
                         </span>
                       )}
                       {time && (
