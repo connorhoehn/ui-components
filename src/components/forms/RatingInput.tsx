@@ -79,7 +79,10 @@ export function RatingInput({
           aria-required={wiring['aria-required']}
           aria-disabled={disabled || undefined}
           data-ui-control="rating"
-          className="flex flex-wrap gap-1.5"
+          // One baseline for every choice (U-4): each is a fixed-height
+          // inline box with its label centred, so a wrapped second row lines
+          // up with the first and with the field's label column.
+          className="flex flex-wrap items-center gap-1.5"
         >
           {choices.map((c, idx) => {
             const checked = idx === selected;
@@ -95,7 +98,7 @@ export function RatingInput({
                 onClick={() => onChange(c.value)}
                 onKeyDown={(e) => onKeyDown(e, idx)}
                 className={cn(
-                  'rounded-md border px-2.5 py-1 transition-colors duration-150 outline-none',
+                  'inline-flex min-h-8 items-center rounded-md border px-2.5 py-1 leading-none transition-colors duration-150 outline-none',
                   'focus-visible:ring-2 focus-visible:ring-info/40',
                   checked
                     ? 'border-info bg-info/10'

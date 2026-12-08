@@ -78,13 +78,27 @@ describe('edit and delete on own messages', () => {
     expect(rowOf('m1').textContent).toContain('first draft');
   });
 
-  it('asks before deleting, then hands the message to the host', async () => {
+  it('asks in the row, not a modal, then hands the message to the host (U-4)', async () => {
     const onDeleteMessage = vi.fn().mockResolvedValue(undefined);
     panel({ onDeleteMessage });
     fireEvent.click(openMessageActions(rowOf('m1')).querySelector('[aria-label="Delete message"]')!);
-    expect(screen.getByText('Delete this message?')).toBeTruthy();
-    fireEvent.click(screen.getByTestId('confirm-dialog-confirm'));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    const ask = screen.getByTestId('message-delete');
+    expect(rowOf('m1').contains(ask)).toBe(true);
+    expect(ask.textContent).toContain('Delete this message for everyone');
+    expect(screen.queryByTestId('message-delete-reason')).toBeNull();
+    expect(document.activeElement).toBe(screen.getByTestId('message-delete-cancel'));
+    fireEvent.click(screen.getByTestId('message-delete-confirm'));
     await waitFor(() => expect(onDeleteMessage).toHaveBeenCalledWith(expect.objectContaining({ id: 'm1' })));
+  });
+
+  it('Cancel on the in-row Delete changes nothing', () => {
+    const onDeleteMessage = vi.fn();
+    panel({ onDeleteMessage });
+    fireEvent.click(openMessageActions(rowOf('m1')).querySelector('[aria-label="Delete message"]')!);
+    fireEvent.click(screen.getByTestId('message-delete-cancel'));
+    expect(screen.queryByTestId('message-delete')).toBeNull();
+    expect(onDeleteMessage).not.toHaveBeenCalled();
   });
 });
 

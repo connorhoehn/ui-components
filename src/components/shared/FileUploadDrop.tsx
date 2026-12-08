@@ -3,7 +3,7 @@
 // Validates file type and size before handing off to onFiles.
 // Uses Banner for inline error display.
 
-import { useCallback, useRef, useState, type DragEvent, type ChangeEvent, type InputHTMLAttributes } from 'react';
+import { useCallback, useRef, useState, type DragEvent, type ChangeEvent, type InputHTMLAttributes, type ReactNode } from 'react';
 import Banner from './Banner';
 import { cn } from '../../lib/cn';
 
@@ -18,6 +18,19 @@ export interface FileUploadDropProps {
   disabled?: boolean;
   /** Custom drop-zone label */
   label?: string;
+  /**
+   * The muted line under the label (since 2.559.0). Default: the `accept`
+   * string and the size limit ("image/*,.pdf · Up to 10.0 MB"), which reads
+   * as a file pattern rather than words. Pass words ("PDF, up to 10 MB") to
+   * replace it, or `false` for no line. `accept` still filters the files.
+   */
+  hint?: ReactNode | false;
+  /**
+   * One short row instead of the tall zone (since 2.559.0): the icon beside
+   * the label, for a replace or add-another action under content that is
+   * already shown.
+   */
+  compact?: boolean;
   className?: string;
   'data-testid'?: string;
   /**
@@ -70,6 +83,8 @@ export function FileUploadDrop({
   onError,
   disabled = false,
   label,
+  hint,
+  compact = false,
   className,
   'data-testid': testId,
   inputTestId,
@@ -132,6 +147,9 @@ export function FileUploadDrop({
 
   const sizeHint = maxSize ? `Up to ${formatBytes(maxSize)}` : undefined;
   const typeHint = accept ?? undefined;
+  const hintLine: ReactNode = hint === false ? null
+    : hint !== undefined ? hint
+    : (typeHint || sizeHint) ? [typeHint, sizeHint].filter(Boolean).join(' · ') : null;
 
   return (
     <div className={cn('flex flex-col gap-2', className)} data-testid={testId}>
@@ -155,9 +173,10 @@ export function FileUploadDrop({
             inputRef.current?.click();
           }
         }}
+        data-compact={compact ? '' : undefined}
         className={cn(
-          'flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed',
-          'px-6 py-10 text-center transition-colors duration-150',
+          'flex items-center justify-center gap-2 rounded-xl border-2 border-dashed transition-colors duration-150',
+          compact ? 'flex-row px-4 py-2.5 text-left' : 'flex-col px-6 py-10 text-center',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]',
           dragOver
             ? 'border-[var(--color-primary)] bg-[rgba(59,130,246,0.06)]'
@@ -168,8 +187,8 @@ export function FileUploadDrop({
         )}
       >
         <svg
-          width="32"
-          height="32"
+          width={compact ? 24 : 32}
+          height={compact ? 24 : 32}
           viewBox="0 0 32 32"
           fill="none"
           aria-hidden="true"
@@ -189,9 +208,9 @@ export function FileUploadDrop({
           <p className="text-sm font-semibold text-[var(--color-text-primary)]">
             {label ?? (dragOver ? 'Drop to upload' : 'Drag & drop or click to upload')}
           </p>
-          {(typeHint || sizeHint) && (
-            <p className="text-xs text-[var(--color-text-tertiary)] mt-0.5">
-              {[typeHint, sizeHint].filter(Boolean).join(' · ')}
+          {hintLine != null && hintLine !== '' && (
+            <p className="text-xs text-[var(--color-text-tertiary)] mt-0.5" data-testid={testId ? `${testId}-hint` : undefined}>
+              {hintLine}
             </p>
           )}
         </div>

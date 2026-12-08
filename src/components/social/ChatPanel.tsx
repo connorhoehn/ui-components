@@ -24,7 +24,6 @@ import { ReactionChips } from './ReactionChips';
 import { MessageActionBar } from './MessageActionBar';
 import { InlineMessageEditor } from './InlineMessageEditor';
 import { MessageRemoveConfirm, moderationFromMetadata, type MessageModeration } from './MessageRemoveConfirm';
-import ConfirmDialog from '../shared/ConfirmDialog';
 import { QuoteBlock, type QuotedMessage } from './QuoteBlock';
 import {
   AttachmentBubble,
@@ -1980,6 +1979,23 @@ export function ChatPanel({
     // right: the bar animates in place and the reader is left alone.
   }, [rowCount]);
 
+  // The list keeps its newest line in view when it is resized from outside
+  // (CM-30): Reply's banner, a grown draft or an attachment tray makes the
+  // composer taller and the list shorter, and a reader at the bottom would
+  // otherwise lose the last message under it. Not pinned: left alone.
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    let last = el.clientHeight;
+    const observer = new ResizeObserver(() => {
+      const height = el.clientHeight;
+      if (height !== last && pinnedRef.current) el.scrollTop = el.scrollHeight;
+      last = height;
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   function handleLoadMore() {
     const el = listRef.current;
     if (el) prependRef.current = { scrollHeight: el.scrollHeight, scrollTop: el.scrollTop };
@@ -2420,6 +2436,8 @@ export function ChatPanel({
   // A moderator's remove: anyone's message (cards too), never a deleted one.
   const canRemove = !isDeleted && !!messageId && !!onRemoveMessage && !!canRemoveMessage?.(message);
   const removing = canRemove && removingId === messageId;
+  // The author's own Delete asks in the row too (U-4), never in a modal.
+  const deleting = canDeleteOnly && !!onDeleteMessage && deletingId === messageId;
   // Anyone's, but only WORDS. See the `onForwardMessage` prop for why the
   // exclusion set is wider than Reply's: a card's buttons and an attachment's
   // download URL are both scoped to the conversation they were posted in, so
@@ -2500,6 +2518,17 @@ export function ChatPanel({
           onCancel={() => setEditingId(null)}
         />
       ) : body}
+      {deleting && !removing && (
+        <MessageRemoveConfirm
+          reason={false}
+          question="Delete this message for everyone in this conversation?"
+          confirmLabel="Delete"
+          busyLabel="Deleting…"
+          data-testid="message-delete"
+          onCancel={() => setDeletingId(null)}
+          onConfirm={async () => { await onDeleteMessage!(message); setDeletingId(null); }}
+        />
+      )}
       {removing && (
         <MessageRemoveConfirm
           requireReason={removeReasonRequired}
@@ -2659,8 +2688,8 @@ export function ChatPanel({
         // See `hasCardBody`'s comment above and MessageRow's `contentLayout`
         // doc comment: a card/attachment body sizes itself to its container
         // and collapses inside the default shrink-to-fit bubble.
-        contentLayout={hasCardBody || removing ? 'block' : 'inline'}
-        actions={messageId && !isDeleted && !editing && !removing && (onToggleReaction || canEditDelete || canRemove || (canForward && onForwardMessage) || (!isActivityNotice && (onReply || onTogglePin || onCopyLink))) ? (
+        contentLayout={hasCardBody || removing || deleting ? 'block' : 'inline'}
+        actions={messageId && !isDeleted && !editing && !removing && !deleting && (onToggleReaction || canEditDelete || canRemove || (canForward && onForwardMessage) || (!isActivityNotice && (onReply || onTogglePin || onCopyLink))) ? (
         <MessageActionBar
           // The anchored menu keeps long action lists out of the transcript's
           // layout, including narrow panes where an inline bar would wrap.
@@ -3178,21 +3207,6 @@ export function ChatPanel({
             />
           )}
 
-          {onDeleteMessage && (
-            <ConfirmDialog
-              open={deletingId !== null}
-              tone="destructive"
-              title="Delete this message?"
-              body="It will be removed for everyone in this conversation."
-              confirmLabel="Delete"
-              onCancel={() => setDeletingId(null)}
-              onConfirm={() => {
-                const target = messages.find((m) => m.id === deletingId);
-                setDeletingId(null);
-                if (target) void onDeleteMessage(target);
-              }}
-            />
-          )}
           {/* In-flight transfers sit at the live edge, below every settled
               message. They are not messages yet — the message is written when
               the bytes land — but they occupy the place the message will take,

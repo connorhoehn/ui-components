@@ -20,7 +20,8 @@ describe('ChatPanel remove: the row while the reason is asked', () => {
     expect(within(row).queryByRole('button', { name: 'Message actions' })).toBeNull();
     expect(screen.queryByRole('dialog', { name: 'Message actions' })).toBeNull();
     const confirm = screen.getByTestId('message-remove');
-    for (const cls of ['w-full', 'min-w-0', 'max-w-full']) expect(confirm.className.split(/\s+/)).toContain(cls);
+    // Row-sized since 2.559.0 (U-4): the full width up to 28rem, never past the row.
+    for (const cls of ['w-full', 'min-w-0', 'max-w-md']) expect(confirm.className.split(/\s+/)).toContain(cls);
     expect(screen.getByTestId('message-remove-confirm').parentElement!.className.split(/\s+/)).toContain('flex-wrap');
     // Cancel brings the toolbar back.
     fireEvent.click(screen.getByTestId('message-remove-cancel'));

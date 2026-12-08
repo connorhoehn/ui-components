@@ -213,7 +213,9 @@ export interface ComposerStatus {
    * (`text-xs`), instead of one 11px line cut with an ellipsis; a `danger`
    * line is also set in the danger colour. For a refusal or an error the
    * reader must be able to read in full, notably in `presentation="prompt"`.
-   * Default false (one truncated line). Since 2.553.0.
+   * Default: true for a `danger` or `warning` line (since 2.559.0: a
+   * refusal is never cut to one faint line, CO-9), false otherwise (one
+   * truncated line). Since 2.553.0.
    */
   wrap?: boolean;
   'data-testid'?: string;
@@ -2588,6 +2590,8 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
   // Rows that appear on expanding fade up in place — opacity and transform
   // only, so the one re-layout happens once, not on every animation frame.
   const reveal = collapseWhenIdle && 'motion-safe:[animation:composerReveal_140ms_ease-out]';
+  // A refusal or a warning is read whole (CO-9); a host may still say `wrap: false`.
+  const statusWraps = status ? (status.wrap ?? (status.tone === 'danger' || status.tone === 'warning')) : false;
   // Narrow keeps the toolbar behind a toggle. Opening it is a per-composer
   // choice that survives a resize (someone who opened it wants it open).
   const [formatOpen, setFormatOpen] = useState(false);
@@ -2993,16 +2997,16 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
             role="status"
             data-testid={status['data-testid'] ?? `${testId}-status`}
             data-tone={status.tone ?? 'info'}
-            data-wrap={status.wrap || undefined}
+            data-wrap={statusWraps || undefined}
             className={cn(
               'flex min-w-0 gap-1.5 px-2 pt-1',
-              status.wrap ? 'items-start text-xs' : 'items-center text-[11px]',
-              status.wrap && status.tone === 'danger' ? 'text-danger-fg' : 'text-text-secondary',
+              statusWraps ? 'items-start text-xs' : 'items-center text-[11px]',
+              statusWraps && status.tone === 'danger' ? 'text-danger-fg' : statusWraps && status.tone === 'warning' ? 'text-warning-fg' : 'text-text-secondary',
               reveal,
             )}
           >
-            <span aria-hidden="true" className={cn('inline-block h-1.5 w-1.5 shrink-0 rounded-full', status.wrap && 'mt-1.5', STATUS_DOT[status.tone ?? 'info'])} />
-            <span className={cn('min-w-0 flex-1', status.wrap ? 'whitespace-normal break-words' : 'truncate')} {...(status.wrap ? {} : { title: status.text })}>{status.text}</span>
+            <span aria-hidden="true" className={cn('inline-block h-1.5 w-1.5 shrink-0 rounded-full', statusWraps && 'mt-1.5', STATUS_DOT[status.tone ?? 'info'])} />
+            <span className={cn('min-w-0 flex-1', statusWraps ? 'whitespace-normal break-words' : 'truncate')} {...(statusWraps ? {} : { title: status.text })}>{status.text}</span>
             {status.action && (
               <button
                 data-ui-part=""

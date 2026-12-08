@@ -85,10 +85,19 @@ describe('composer status wrap', () => {
     expect(span.className).not.toContain('truncate');
   });
 
-  it('without wrap it is one truncated line, as before', () => {
-    render(<RichChatComposer {...base} status={{ text, tone: 'danger' }} />);
+  it('an info line is one truncated line, as before', () => {
+    render(<RichChatComposer {...base} status={{ text, tone: 'info' }} />);
     expect(screen.getByText(text).className).toContain('truncate');
     expect(screen.getByTestId('composer-status')).not.toHaveAttribute('data-wrap');
+  });
+  it('a danger or warning line wraps by default (CO-9), and wrap: false still cuts it', () => {
+    const { rerender } = render(<RichChatComposer {...base} status={{ text, tone: 'danger' }} />);
+    expect(screen.getByTestId('composer-status')).toHaveAttribute('data-wrap');
+    expect(screen.getByTestId('composer-status').className).toContain('text-danger-fg');
+    rerender(<RichChatComposer {...base} status={{ text, tone: 'warning' }} />);
+    expect(screen.getByTestId('composer-status').className).toContain('text-warning-fg');
+    rerender(<RichChatComposer {...base} status={{ text, tone: 'danger', wrap: false }} />);
+    expect(screen.getByText(text).className).toContain('truncate');
   });
 });
 

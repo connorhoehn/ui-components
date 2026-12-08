@@ -289,3 +289,5 @@ export type { AddPeoplePickerProps, AddPeoplePickerCandidate } from './AddPeople
 
 export { DialogueSegment } from "./DialogueSegment";
 export type { DialogueSegmentProps } from "./DialogueSegment";
+export { AttachmentImageViewer } from './AttachmentImageViewer';
+export type { AttachmentImageViewerProps } from './AttachmentImageViewer';

@@ -1,3 +1,18 @@
+## 2.559.0
+
+The rest of the portal's library batch (ledger U-4) and the phone-width section rail (S-8). Everything is additive except two behaviour changes a host will see: an author's own Delete now asks in the message row instead of a modal, and a `danger` or `warning` composer status line wraps by default.
+
+- **`ChatPanel`: the author's own Delete asks in the row.** "Delete message" opens the same in-row step as a moderator's Remove (no reason field, Cancel focused, Escape cancels) instead of a modal `ConfirmDialog`; the message stays in view while the author decides (`data-testid="message-delete"`).
+- **`MessageRemoveConfirm`: `question`, `confirmLabel`, `busyLabel`, `reason`** (default true), so one in-row step serves Remove and Delete. It is now at most 28rem wide (`max-w-md`), a row-sized card, not the whole message column.
+- **`ChatPanel`: the list keeps its newest line in view when the composer grows** (CM-30). A reader at the bottom stays at the bottom when Reply's banner, a longer draft or a tray makes the list shorter; a reader scrolled up is left alone.
+- **`AttachmentImageViewer`** (from `/social`, new): a shared image shown whole in the conversation's own layout, with Download, Go to the message and Close, and a dismissible refusal. Not a modal. Was portal code.
+- **`FileUploadDrop` `hint`** (replaces the muted line, which printed the raw `accept` string; `false` drops it) and **`compact`** (one short row, for a replace or add-another action under content already shown; `data-compact`).
+- **`VoiceConfirmCard tone="destructive"`**: a danger edge and a `danger-solid` Confirm (`data-tone`), so an act that cannot be undone can be confirmed in the page's layout instead of a modal.
+- **Composer status: a `danger` or `warning` line wraps by default** (CO-9): the whole refusal at `text-xs`, in the danger or warning colour, instead of one faint 11px line cut with an ellipsis. `wrap: false` keeps the old line.
+- **`SubNavLayout stripActions`**: controls drawn at the end of the `narrow` strip under 40rem (sticky at its right edge, `data-subnav-strip-actions`), since `railHeader` hides with the rail there; a section rail with a [+ New] or a picker can turn on `narrow` without losing them.
+- **`RatingInput`: one baseline for every choice.** The group centres its items and each choice is a 32px-high inline box, so a wrapped second row and mixed label lengths line up.
+- Tests: `u4Batch.test.tsx` (hint and compact, strip actions, the destructive card, the image viewer, rating alignment), `messageEditDelete.test.tsx` and `WrappedChatPanelEditDelete.test.tsx` (Delete in the row), `RichChatComposerHostRules.test.tsx` (the status line's default wrap).
+
 ## 2.558.0
 
 The palette's two faults from the portal's ledger (U-4, S-5) and an on-demand fit for the canvas (U-4). Everything is additive; a host that passes none of the new props gets the selection fixes and sees 2.557.0 otherwise.

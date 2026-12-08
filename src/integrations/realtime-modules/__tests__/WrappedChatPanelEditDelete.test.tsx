@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { render, screen, fireEvent, within, waitFor } from '@testing-library/react';
 import { openMessageActions } from '../../../components/social/__tests__/chatTestActions';
 import { WrappedChatPanel } from '../WrappedChatPanel';
 import type { RMUseChatReturn, RMChatMessage } from '../types';
@@ -30,14 +30,14 @@ describe('WrappedChatPanel edit/delete', () => {
     expect(editMessage).toHaveBeenCalledWith('m1', 'a < b', { html: '<p>a &lt; b</p>' });
   });
 
-  it('maps delete onto chat.deleteMessage after confirm', () => {
+  it('maps delete onto chat.deleteMessage after confirm', async () => {
     const { chat, deleteMessage } = make([msg('m1', 'me', 'mine')]);
     render(<WrappedChatPanel chat={chat} currentUserId="me" />);
     openMessageActions(document.querySelector('[data-message-id="m1"]')!);
     fireEvent.click(screen.getByRole('button', { name: /^delete/i }));
-    const dialog = screen.getByRole('dialog', { name: 'Delete this message?' });
-    fireEvent.click(within(dialog).getByRole('button', { name: /^delete/i }));
-    expect(deleteMessage).toHaveBeenCalledWith('m1');
+    // In the row since 2.559.0, not a dialog.
+    fireEvent.click(within(screen.getByTestId('message-delete')).getByRole('button', { name: /^delete/i }));
+    await waitFor(() => expect(deleteMessage).toHaveBeenCalledWith('m1'));
   });
 
   it('canEdit/canDelete predicates replace the own-message default', () => {

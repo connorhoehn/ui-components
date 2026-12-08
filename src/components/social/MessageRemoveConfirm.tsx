@@ -34,25 +34,42 @@ export interface MessageRemoveConfirmProps {
   onCancel: () => void;
   /** Must a reason be given before Remove is enabled? Default false. */
   requireReason?: boolean;
+  /**
+   * The question, the button and its busy word (since 2.559.0), so the same
+   * in-row step asks an author's own "Delete" (no modal): `question`
+   * "Delete this message for everyone?", `confirmLabel` "Delete",
+   * `busyLabel` "Deleting…". Defaults are the moderator's Remove.
+   */
+  question?: string;
+  confirmLabel?: string;
+  busyLabel?: string;
+  /** Ask for a reason (default true). An author deleting their own words gives none. */
+  reason?: boolean;
   'data-testid'?: string;
 }
 
-/** The in-row confirmation `ChatPanel` opens for "Remove message". */
+/** The in-row confirmation `ChatPanel` opens for "Remove message" and the author's "Delete message". */
 export function MessageRemoveConfirm({
   onConfirm,
   onCancel,
   requireReason = false,
+  question = 'Remove this message for everyone?',
+  confirmLabel = 'Remove',
+  busyLabel = 'Removing…',
+  reason: askReason = true,
   'data-testid': testId = 'message-remove',
 }: MessageRemoveConfirmProps) {
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const ref = useRef<HTMLInputElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => { ref.current?.focus(); }, []);
+  // The reason field when there is one, else Cancel: Enter never deletes by accident.
+  useEffect(() => { (ref.current ?? cancelRef.current)?.focus(); }, []);
 
-  const trimmed = reason.trim();
-  const canConfirm = !busy && (!requireReason || trimmed.length > 0);
+  const trimmed = askReason ? reason.trim() : '';
+  const canConfirm = !busy && (!askReason || !requireReason || trimmed.length > 0);
 
   const confirm = async () => {
     if (!canConfirm) return;
@@ -72,11 +89,17 @@ export function MessageRemoveConfirm({
   };
 
   return (
-    <div className="mt-1.5 box-border flex w-full min-w-0 max-w-full flex-col gap-1.5 rounded-md border border-danger-border bg-danger-bg p-2" data-testid={testId}>
+    // As wide as a message row reads (28rem at most), not the whole message
+    // column: a short line of question and two buttons, beside the avatar.
+    <div
+      className="mt-1.5 box-border flex w-full min-w-0 max-w-md flex-col gap-1.5 rounded-md border border-danger-border bg-danger-bg p-2"
+      data-testid={testId}
+      onKeyDown={(e) => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); onCancel(); } }}
+    >
       <span className="text-xs font-medium text-text-primary">
-        Remove this message for everyone?
+        {question}
       </span>
-      <Input
+      {askReason && <Input
         ref={ref}
         value={reason}
         onChange={(e) => setReason(e.target.value)}
@@ -85,11 +108,11 @@ export function MessageRemoveConfirm({
         placeholder={requireReason ? 'Reason' : 'Reason (optional)'}
         aria-label={requireReason ? 'Reason for removing' : 'Reason for removing (optional)'}
         data-testid={`${testId}-reason`}
-      />
+      />}
       <div className="flex flex-wrap items-center justify-end gap-1.5">
-        <Button variant="ghost" size="sm" onClick={onCancel} disabled={busy} data-testid={`${testId}-cancel`}>Cancel</Button>
+        <Button ref={cancelRef} variant="ghost" size="sm" onClick={onCancel} disabled={busy} data-testid={`${testId}-cancel`}>Cancel</Button>
         <Button variant="danger-solid" size="sm" onClick={() => void confirm()} disabled={!canConfirm} data-testid={`${testId}-confirm`}>
-          {busy ? 'Removing…' : 'Remove'}
+          {busy ? busyLabel : confirmLabel}
         </Button>
       </div>
       {error && <p className="m-0 text-xs text-danger-fg" role="alert" data-testid={`${testId}-error`}>{error}</p>}

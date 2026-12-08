@@ -150,6 +150,13 @@ export interface SubNavLayoutProps {
    */
   narrow?: boolean;
   /**
+   * With `narrow` (since 2.559.0): controls drawn at the end of the narrow
+   * strip, since `railHeader` (an agent picker, a [+ New] button) is part of
+   * the rail and hides with it under 40rem. Pass the one or two controls a
+   * phone still needs; they stay in reach while the links scroll sideways.
+   */
+  stripActions?: ReactNode;
+  /**
    * The main content area. When used with React Router, omit this and pass an
    * `<Outlet />` as children, or leave empty if the router renders children
    * directly. Defaults to rendering children.
@@ -240,6 +247,7 @@ export function SubNavLayout({
   contentLabel,
   collapsed = false,
   narrow: narrowProp = false,
+  stripActions,
   children,
 }: SubNavLayoutProps) {
   const Content = contentAs;
@@ -271,6 +279,11 @@ export function SubNavLayout({
           data-subnav-strip=""
         >
           <FlatItems items={[...items, ...(secondaryItems ?? [])]} renderNavItem={renderNavItem} />
+          {stripActions != null && stripActions !== false && (
+            <div className="sticky right-0 ml-auto flex shrink-0 items-center gap-1 bg-[var(--color-surface)] py-1 pl-2" data-subnav-strip-actions="">
+              {stripActions}
+            </div>
+          )}
         </nav>
       )}
       {/* Primary rail — width is prop-driven, keep inline (the folded strip is a fixed 44px) */}
