@@ -67,7 +67,7 @@ function u({ value: r, onCommit: i, label: u, placeholder: d, maxLength: f, requ
 		title: "Click to edit",
 		"data-testid": S,
 		...v ? { "data-bare": "" } : {},
-		className: e("min-w-0 rounded border border-transparent bg-transparent px-1 py-0.5 text-left font-[inherit]", "hover:border-border hover:bg-surface-hover focus-visible:border-primary focus-visible:outline-none disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent", y ? "whitespace-pre-wrap break-words" : "truncate", l[g], v && "max-w-full rounded-sm border-0 p-0 align-bottom text-[length:inherit] font-[inherit] leading-[inherit] text-inherit focus-visible:underline focus-visible:decoration-primary focus-visible:decoration-2 focus-visible:underline-offset-4", !r && "italic text-text-tertiary", x),
+		className: e("min-w-0 -mx-[5px] rounded border border-transparent bg-transparent px-1 py-0.5 text-left font-[inherit]", "hover:border-border hover:bg-surface-hover focus-visible:border-primary focus-visible:outline-none disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent", y ? "whitespace-pre-wrap break-words" : "truncate", l[g], v && "mx-0 max-w-full rounded-sm border-0 p-0 align-bottom text-[length:inherit] font-[inherit] leading-[inherit] text-inherit focus-visible:underline focus-visible:decoration-primary focus-visible:decoration-2 focus-visible:underline-offset-4", !r && "italic text-text-tertiary", x),
 		children: r || d
 	});
 }

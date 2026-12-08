@@ -1021,8 +1021,10 @@ export function DataTable<T>({
             </tr>
           )}
           <tr>
+            {/* The expand column keeps the table inset on both sides (lib4): a
+                pr-0 first cell sat off the cell grid on every row. */}
             {expandable && (
-              <TableTh className={cn('w-px pr-0', sentenceHeaders && SENTENCE_HEADER)} data-column-expand="">
+              <TableTh className={cn('w-px', sentenceHeaders && SENTENCE_HEADER)} data-column-expand="">
                 {/* A screen-reader name only: the column has no visible header. */}
                 <span className="sr-only">Expand</span>
               </TableTh>
@@ -1072,7 +1074,7 @@ export function DataTable<T>({
           {loading
             ? Array.from({ length: loadingRows }).map((_, i) => (
                 <TableRow key={`skeleton-${i}`} data-testid="datatable-loading-row" className={sticky ? 'bg-surface' : undefined}>
-                  {expandable && <TableTd className="w-px pr-0" />}
+                  {expandable && <TableTd className="w-px" />}
                   {columns.map((col) => (
                     <TableTd key={col.key} numeric={col.numeric} className={cn(alignClass(col.align), hidden.has(col.key) && HIDDEN_COLUMN, stickyCell(col.key))}>
                       <div className="h-4 w-3/4 animate-pulse rounded bg-surface-hover" />
@@ -1149,7 +1151,7 @@ export function DataTable<T>({
                     }
                   >
                     {expandable && (
-                      <TableTd className="w-px pr-0" data-column-expand="" onClick={(e) => e.stopPropagation()}>
+                      <TableTd className="w-px" data-column-expand="" onClick={(e) => e.stopPropagation()}>
                         {kids && (
                           <IconButton
                             size="sm"

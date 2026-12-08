@@ -173,6 +173,32 @@ describe('WorkItemMetaBar', () => {
     expect(screen.getByText('Open').getAttribute('aria-describedby')).toBe(sharedId);
   });
 
+  it('fields with different reasons still say each reason once (WP-23)', () => {
+    const role = 'Your role cannot edit work items';
+    const pipeline = 'Locked by pipeline';
+    render(
+      <WorkItemMetaBar
+        status={{ value: 'open', options: STATUS, readOnlyReason: role }}
+        points={{ value: 3, readOnlyReason: role }}
+        owner={{ value: LAYLA, readOnlyReason: pipeline }}
+      />,
+    );
+    expect(screen.getAllByText(role)).toHaveLength(1);
+    expect(screen.getAllByText(pipeline)).toHaveLength(1);
+    const bar = screen.getByTestId('work-item-meta-bar');
+    // Mixed reasons: no row tooltip, each field keeps its own.
+    expect(bar.getAttribute('title')).toBeNull();
+    expect(bar.querySelector('[data-field="owner"]')?.getAttribute('title')).toBe(pipeline);
+    const described = [...bar.querySelectorAll('[aria-describedby]')].map((el) => el.getAttribute('aria-describedby'));
+    const roleId = screen.getByTestId('work-item-meta-bar-read-only-reason').id;
+    const pipelineId = screen.getByTestId('work-item-meta-bar-read-only-reason-2').id;
+    expect(document.getElementById(roleId)?.textContent).toBe(role);
+    expect(document.getElementById(pipelineId)?.textContent).toBe(pipeline);
+    expect(described.filter((id) => id === roleId).length).toBeGreaterThanOrEqual(2);
+    expect(described).toContain(pipelineId);
+    expect(described.every((id) => id === roleId || id === pipelineId)).toBe(true);
+  });
+
   it('pending marks the field busy and holds the control', () => {
     render(<WorkItemMetaBar status={{ value: 'open', options: STATUS, onChange: () => {}, pending: true }} />);
     const select = screen.getByLabelText('Status') as HTMLSelectElement;

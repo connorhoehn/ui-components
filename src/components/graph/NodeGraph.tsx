@@ -9,11 +9,16 @@
 //
 // No animation on purpose: a layout that never moves needs no reduced-motion
 // branch, and a graph in a chat side pane should not draw attention to itself.
+//
+// `layout="flow"` draws at the container's measured width (480 until it is
+// measured) and asks the layout for the box it needs: in a narrow card the
+// ranks wrap into a snake and the drawing grows taller, rather than packing
+// labels on top of each other or clipping the first node (lib-batch4).
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent as ReactMouseEvent } from 'react';
 import { cn } from '../../lib/cn';
 import { IconButton } from '../ui/IconButton';
-import { graphCenterNode, graphGroups, layoutGraph } from './layout';
+import { estimateGraphLabelWidth, graphCenterNode, graphGroups, layoutGraph, planFlow } from './layout';
 import type { GraphEdge, GraphFlowDirection, GraphLayout, GraphNode } from './types';
 
 export interface NodeGraphProps {
@@ -25,7 +30,11 @@ export interface NodeGraphProps {
   direction?: GraphFlowDirection;
   selectedId?: string | null;
   onSelect?: (node: GraphNode) => void;
-  /** Pixel height of the drawing; the width follows the container. */
+  /**
+   * Pixel height of the drawing; the width follows the container. For
+   * `layout="flow"` this is the minimum: a flow whose ranks wrap onto more
+   * rows grows taller to hold them.
+   */
   height?: number;
   className?: string;
   'data-testid'?: string;
@@ -65,11 +74,28 @@ const HOME: View = { x: 0, y: 0, k: 1 };
 export function NodeGraph({
   nodes, edges, layout = 'radial', direction = 'down', selectedId = null, onSelect, height = 320, className, 'data-testid': testId = 'node-graph',
 }: NodeGraphProps) {
-  const width = NODE_GRAPH_VIEW_WIDTH;
-  const positions = useMemo(() => layoutGraph(nodes, edges, layout, { width, height }, { direction }), [nodes, edges, layout, direction, width, height]);
   const groups = useMemo(() => graphGroups(nodes), [nodes]);
   const center = useMemo(() => graphCenterNode(nodes), [nodes]);
   const radii = useMemo(() => nodeRadii(nodes, center), [nodes, center]);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const measured = useMeasuredWidth(frameRef, layout === 'flow');
+  const plan = useMemo(() => {
+    if (layout !== 'flow') {
+      const w = NODE_GRAPH_VIEW_WIDTH;
+      return { positions: layoutGraph(nodes, edges, layout, { width: w, height }, { direction }), width: w, height };
+    }
+    const nodeRadius = Math.max(16, ...radii.values());
+    // The label line, and the centre's sublabel line under it, as drawn below.
+    const labelWidth = (n: GraphNode) => Math.max(
+      estimateGraphLabelWidth(n.label, 11),
+      n === center && n.sublabel ? estimateGraphLabelWidth(n.sublabel, 10) : 0,
+    );
+    return planFlow(nodes, edges, { width: measured || NODE_GRAPH_VIEW_WIDTH, height }, direction, { labelWidth, nodeRadius });
+  }, [nodes, edges, layout, direction, height, measured, radii, center]);
+  const { positions, width } = plan;
+  // A drawing wider than its container (one label wider than the card) is
+  // scaled down to fit, so its height shrinks with it.
+  const drawnHeight = measured && width > measured ? Math.ceil((plan.height * measured) / width) : plan.height;
 
   const [view, setView] = useState<View>(HOME);
   const [focusedId, setFocusedId] = useState<string | null>(null);
@@ -137,14 +163,14 @@ export function NodeGraph({
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
 
   return (
-    <div className={cn('relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface', className)} data-testid={testId}>
+    <div ref={frameRef} className={cn('relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface', className)} data-testid={testId}>
       <svg
         ref={svgRef}
         role="img"
         aria-label={`Graph of ${nodes.length} nodes`}
-        viewBox={`0 0 ${width} ${height}`}
+        viewBox={`0 0 ${width} ${plan.height}`}
         width="100%"
-        height={height}
+        height={drawnHeight}
         className={cn('block select-none touch-none', dragging ? 'cursor-grabbing' : 'cursor-grab')}
         onMouseDown={onBackgroundMouseDown}
         data-testid={`${testId}-svg`}
@@ -265,6 +291,22 @@ export function NodeGraph({
 // ---------------------------------------------------------------------------
 
 /** Radii by id: 16 as the base, up to 24 for the heaviest node, 22 for the centre. */
+/** The element's content width, tracked while `enabled`; 0 until measured (and in jsdom). */
+function useMeasuredWidth(ref: { current: HTMLElement | null }, enabled: boolean): number {
+  const [w, setW] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!enabled || !el) return;
+    const read = () => setW(Math.round(el.clientWidth));
+    read();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref, enabled]);
+  return w;
+}
+
 function nodeRadii(nodes: GraphNode[], center: GraphNode | null): Map<string, number> {
   const weights = nodes.map((n) => n.weight).filter((w): w is number => typeof w === 'number');
   const min = Math.min(...weights);

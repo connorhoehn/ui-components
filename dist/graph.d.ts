@@ -143,6 +143,13 @@ export declare interface DepartmentInsightStripProps {
     onNavigate?: (href: string, event: MouseEvent_2<HTMLAnchorElement>) => void;
 }
 
+/**
+ * A label's drawn width, estimated from its length: 0.6em per character, a
+ * little wider than an average sans-serif glyph so the estimate errs on the
+ * side of room. Pure, so layouts stay deterministic and testable.
+ */
+export declare function estimateGraphLabelWidth(label: string | undefined, fontSize?: number): number;
+
 /** Deduplicate real records and discard dangling edges after filtering. */
 export declare function filterRecordGraph<R extends RecordGraphRecord, E extends RecordGraphEdge>(records: R[], edges: E[], type: RecordGraphType | 'all'): {
     records: R[];
@@ -202,6 +209,29 @@ export declare function fitTransform(bounds: FitBounds, size: {
     width: number;
     height: number;
 }, padding: number, maxZoom: number, minZoom?: number, inset?: FitInset): ViewTransform;
+
+/** Options for the `'flow'` layout's fit to its box (see `planFlow`). */
+export declare interface FlowLayoutOptions {
+    /**
+     * The drawn width of a node's label (and sublabel, when it shows), in
+     * drawing units. Defaults to `estimateGraphLabelWidth` of the label, and of
+     * the sublabel for the centre node, which is the one NodeGraph draws it for.
+     */
+    labelWidth?: (node: GraphNode) => number;
+    /** The largest node radius drawn. Default 16. */
+    nodeRadius?: number;
+}
+
+/** A flow drawing fitted to its box: where nodes go and the box it needs. */
+export declare interface FlowLayoutPlan {
+    positions: GraphPositions;
+    /** The drawing's width: the given width, or wider only when one label alone is wider than the box. */
+    width: number;
+    /** The drawing's height: the given height, or taller when ranks wrapped onto further rows. */
+    height: number;
+    /** Rows of ranks: 1 when every rank fits across the width (always 1 for `'down'`). */
+    rows: number;
+}
 
 export declare interface FocusedOrgGraph {
     people: OrgGraphPerson[];
@@ -413,7 +443,7 @@ export declare function isPeopleGraphData(data: GraphPanelData): data is GraphPa
  * Every step iterates in node or edge order and sorts stably, so the result
  * is deterministic.
  */
-export declare function layoutFlow(nodes: GraphNode[], edges: GraphEdge[], { width, height, padding }: GraphLayoutSize, direction?: GraphFlowDirection): GraphPositions;
+export declare function layoutFlow(nodes: GraphNode[], edges: GraphEdge[], size: GraphLayoutSize, direction?: GraphFlowDirection, options?: FlowLayoutOptions): GraphPositions;
 
 export declare function layoutGraph(nodes: GraphNode[], edges: GraphEdge[], layout: GraphLayout, size: GraphLayoutSize, options?: GraphLayoutOptions): GraphPositions;
 
@@ -509,7 +539,11 @@ export declare interface NodeGraphProps {
     direction?: GraphFlowDirection;
     selectedId?: string | null;
     onSelect?: (node: GraphNode) => void;
-    /** Pixel height of the drawing; the width follows the container. */
+    /**
+     * Pixel height of the drawing; the width follows the container. For
+     * `layout="flow"` this is the minimum: a flow whose ranks wrap onto more
+     * rows grows taller to hold them.
+     */
     height?: number;
     className?: string;
     'data-testid'?: string;
@@ -808,6 +842,18 @@ export declare interface PersonEvidenceDocument {
     ingestedAt: string | null;
     mentionCount: number;
 }
+
+/**
+ * `layoutFlow` plus the box the drawing needs. With `direction: 'right'`,
+ * when the ranks do not fit across the width with their labels clear of
+ * each other and of the edges, the ranks wrap onto further rows in a snake
+ * (row 1 left to right, row 2 right to left, ...), so consecutive ranks stay
+ * side by side and a chain's turn is a short vertical edge. The returned
+ * height grows to hold the rows; labels never overlap and no node is placed
+ * where its label would cross the left or right edge. When everything fits,
+ * the positions are exactly the even spacing described above.
+ */
+export declare function planFlow(nodes: GraphNode[], edges: GraphEdge[], { width, height, padding }: GraphLayoutSize, direction?: GraphFlowDirection, options?: FlowLayoutOptions): FlowLayoutPlan;
 
 export declare const PRESENCE_DOT: Record<PresenceStatus, {
     fill: string;

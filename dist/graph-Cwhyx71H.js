@@ -15,8 +15,8 @@ import { t as P } from "./EmptyState-_WDGFWXI.js";
 import { t as F } from "./Spinner-Ty671vKo.js";
 import { t as I } from "./LoadingState-C5N6X2jX.js";
 import { t as te } from "./SegmentedControl-D7-TfTie.js";
-import { t as ne } from "./StatusPill-BP2K7-iT.js";
-import { n as L } from "./ChatSidePanelRegistry-CSdd_nqR.js";
+import { t as L } from "./StatusPill-BP2K7-iT.js";
+import { n as ne } from "./ChatSidePanelRegistry-CSdd_nqR.js";
 import { n as R, t as z } from "./Tabs-BvMHdv1p.js";
 import { n as B } from "./Avatar-Cid5teFV.js";
 import { n as V, t as H } from "./FilterChip-BErHRkDQ.js";
@@ -43,14 +43,17 @@ import { Fragment as Me, jsx as Z, jsxs as Q } from "react/jsx-runtime";
 import { Background as Ne, BaseEdge as Pe, Controls as Fe, EdgeLabelRenderer as Ie, Handle as Le, MarkerType as Re, Position as $, ReactFlow as ze, ReactFlowProvider as Be, getBezierPath as Ve, getSmoothStepPath as He, useReactFlow as Ue, useStore as We, useViewport as Ge } from "@xyflow/react";
 import { forceCenter as Ke, forceCollide as qe, forceLink as Je, forceManyBody as Ye, forceSimulation as Xe, forceX as Ze, forceY as Qe } from "d3-force";
 //#region src/components/graph/layout.ts
-function $e(e) {
+function $e(e, t = 11) {
+	return e ? Math.ceil(e.length * t * .6) : 0;
+}
+function et(e) {
 	let t = e.find((e) => e.group === "center");
 	if (t) return t;
 	let n = null, r = !1;
 	for (let t of e) typeof t.weight == "number" && (!n || t.weight > n.weight ? (n = t, r = !1) : t.weight === n.weight && (r = !0));
 	return n && !r ? n : null;
 }
-function et(e) {
+function tt(e) {
 	let t = [];
 	for (let n of e) {
 		let e = n.group ?? "";
@@ -58,22 +61,22 @@ function et(e) {
 	}
 	return t;
 }
-function tt(e, t, n, r, i = {}) {
+function nt(e, t, n, r, i = {}) {
 	if (e.length === 0) return /* @__PURE__ */ new Map();
 	switch (n) {
-		case "grid": return rt(e, r);
-		case "flow": return at(e, t, r, i.direction ?? "down");
-		case "force": return it(e, t, r);
-		default: return nt(e, r);
+		case "grid": return it(e, r);
+		case "flow": return ot(e, t, r, i.direction ?? "down");
+		case "force": return at(e, t, r);
+		default: return rt(e, r);
 	}
 }
-function nt(e, { width: t, height: n, padding: r = 40 }) {
-	let i = /* @__PURE__ */ new Map(), a = t / 2, o = n / 2, s = $e(e), c = e.filter((e) => e !== s);
+function rt(e, { width: t, height: n, padding: r = 40 }) {
+	let i = /* @__PURE__ */ new Map(), a = t / 2, o = n / 2, s = et(e), c = e.filter((e) => e !== s);
 	if (s && i.set(s.id, {
 		x: a,
 		y: o
 	}), c.length === 0) return i;
-	let l = et(c), u = /* @__PURE__ */ new Map();
+	let l = tt(c), u = /* @__PURE__ */ new Map();
 	for (let e of c) {
 		let t = e.group ?? "", n = u.get(t) ?? [];
 		n.push(e), u.set(t, n);
@@ -84,13 +87,13 @@ function nt(e, { width: t, height: n, padding: r = 40 }) {
 		n.forEach((e, t) => {
 			let n = c + t * s;
 			i.set(e.id, {
-				x: ot(a + r * Math.cos(n)),
-				y: ot(o + r * Math.sin(n))
+				x: ft(a + r * Math.cos(n)),
+				y: ft(o + r * Math.sin(n))
 			});
 		});
 	}), i;
 }
-function rt(e, { width: t, height: n, padding: r = 40 }) {
+function it(e, { width: t, height: n, padding: r = 40 }) {
 	let i = /* @__PURE__ */ new Map(), a = [];
 	for (let t of e) {
 		let e = t.group ?? "";
@@ -103,13 +106,13 @@ function rt(e, { width: t, height: n, padding: r = 40 }) {
 		l.forEach((e, t) => {
 			let n = r + o * (t + .5) / l.length;
 			i.set(e.id, {
-				x: ot(n),
-				y: ot(u)
+				x: ft(n),
+				y: ft(u)
 			});
 		});
 	}), i;
 }
-function it(e, t, { width: n, height: r, padding: i = 40 }) {
+function at(e, t, { width: n, height: r, padding: i = 40 }) {
 	let a = e.length, o = new Map(e.map((e, t) => [e.id, t])), s = new Float64Array(a), c = new Float64Array(a);
 	for (let e = 0; e < a; e++) {
 		let t = 2 * Math.PI * e / a;
@@ -153,97 +156,155 @@ function it(e, t, { width: n, height: r, padding: i = 40 }) {
 	let _ = Math.max(1, m - p), v = Math.max(1, g - h), y = Math.min((n - i * 2) / _, (r - i * 2) / v), b = (n - _ * y) / 2, x = (r - v * y) / 2, S = /* @__PURE__ */ new Map();
 	return e.forEach((e, t) => {
 		S.set(e.id, {
-			x: ot(b + (s[t] - p) * y),
-			y: ot(x + (c[t] - h) * y)
+			x: ft(b + (s[t] - p) * y),
+			y: ft(x + (c[t] - h) * y)
 		});
 	}), S;
 }
-function at(e, t, { width: n, height: r, padding: i = 40 }, a = "down") {
-	let o = e.length, s = new Map(e.map((e, t) => [e.id, t])), c = /* @__PURE__ */ new Map(), l = [];
+function ot(e, t, n, r = "down", i = {}) {
+	return st(e, t, n, r, i).positions;
+}
+function st(e, t, { width: n, height: r, padding: i = 40 }, a = "down", o = {}) {
+	let s = e.length;
+	if (s === 0) return {
+		positions: /* @__PURE__ */ new Map(),
+		width: n,
+		height: r,
+		rows: 1
+	};
+	let c = new Map(e.map((e, t) => [e.id, t])), l = /* @__PURE__ */ new Map(), u = [];
 	for (let e of t) {
-		let t = s.get(e.from), n = s.get(e.to);
+		let t = c.get(e.from), n = c.get(e.to);
 		if (t === void 0 || n === void 0 || t === n) continue;
-		let r = c.get(t) ?? /* @__PURE__ */ new Set();
-		r.has(n) || (r.add(n), c.set(t, r), l.push([t, n]));
+		let r = l.get(t) ?? /* @__PURE__ */ new Set();
+		r.has(n) || (r.add(n), l.set(t, r), u.push([t, n]));
 	}
-	let u = new Uint8Array(o), d = /* @__PURE__ */ new Set();
-	for (let e = 0; e < o; e++) {
-		if (u[e]) continue;
-		let t = [[e, [...c.get(e) ?? []]]];
-		for (u[e] = 1; t.length;) {
+	let d = new Uint8Array(s), f = /* @__PURE__ */ new Set();
+	for (let e = 0; e < s; e++) {
+		if (d[e]) continue;
+		let t = [[e, [...l.get(e) ?? []]]];
+		for (d[e] = 1; t.length;) {
 			let e = t[t.length - 1], n = e[1].shift();
 			if (n === void 0) {
-				u[e[0]] = 2, t.pop();
+				d[e[0]] = 2, t.pop();
 				continue;
 			}
-			u[n] === 1 ? d.add(`${e[0]}>${n}`) : u[n] === 0 && (u[n] = 1, t.push([n, [...c.get(n) ?? []]]));
+			d[n] === 1 ? f.add(`${e[0]}>${n}`) : d[n] === 0 && (d[n] = 1, t.push([n, [...l.get(n) ?? []]]));
 		}
 	}
-	let f = [], p = /* @__PURE__ */ new Set();
-	for (let [e, t] of l) {
-		let [n, r] = d.has(`${e}>${t}`) ? [t, e] : [e, t], i = `${n}>${r}`;
-		p.has(i) || (p.add(i), f.push([n, r]));
+	let p = [], m = /* @__PURE__ */ new Set();
+	for (let [e, t] of u) {
+		let [n, r] = f.has(`${e}>${t}`) ? [t, e] : [e, t], i = `${n}>${r}`;
+		m.has(i) || (m.add(i), p.push([n, r]));
 	}
-	let m = Array.from({ length: o }, () => []), h = Array.from({ length: o }, () => []), g = Array(o).fill(0);
-	for (let [e, t] of f) m[e].push(t), h[t].push(e), g[t]++;
-	let _ = Array(o).fill(0), v = [];
-	for (let e = 0; e < o; e++) g[e] === 0 && v.push(e);
-	for (let e = 0; e < v.length; e++) {
-		let t = v[e];
-		for (let e of m[t]) _[e] = Math.max(_[e], _[t] + 1), --g[e] === 0 && v.push(e);
+	let h = Array.from({ length: s }, () => []), g = Array.from({ length: s }, () => []), _ = Array(s).fill(0);
+	for (let [e, t] of p) h[e].push(t), g[t].push(e), _[t]++;
+	let v = Array(s).fill(0), y = [];
+	for (let e = 0; e < s; e++) _[e] === 0 && y.push(e);
+	for (let e = 0; e < y.length; e++) {
+		let t = y[e];
+		for (let e of h[t]) v[e] = Math.max(v[e], v[t] + 1), --_[e] === 0 && y.push(e);
 	}
-	let y = Math.max(..._) + 1, b = Array.from({ length: y }, () => []);
-	for (let e = 0; e < o; e++) b[_[e]].push(e);
-	let x = new Float64Array(o), S = (e) => e.forEach((e) => e.forEach((t, n) => {
-		x[t] = (n + .5) / e.length;
-	})), C = (e) => {
-		S(e);
+	let b = Math.max(...v) + 1, x = Array.from({ length: b }, () => []);
+	for (let e = 0; e < s; e++) x[v[e]].push(e);
+	let S = new Float64Array(s), C = (e) => e.forEach((e) => e.forEach((t, n) => {
+		S[t] = (n + .5) / e.length;
+	})), w = (e) => {
+		C(e);
 		let t = 0;
-		for (let e = 0; e < f.length; e++) for (let n = e + 1; n < f.length; n++) {
-			let [r, i] = f[e], [a, o] = f[n];
-			_[r] === _[a] && _[i] === _[o] && (x[r] - x[a]) * (x[i] - x[o]) < 0 && t++;
+		for (let e = 0; e < p.length; e++) for (let n = e + 1; n < p.length; n++) {
+			let [r, i] = p[e], [a, o] = p[n];
+			v[r] === v[a] && v[i] === v[o] && (S[r] - S[a]) * (S[i] - S[o]) < 0 && t++;
 		}
 		return t;
-	}, w = b.map((e) => [...e]), T = C(w);
-	for (let e = 0; e < 8 && T > 0; e++) {
-		let t = e % 2 == 0, n = t ? [...b.keys()].slice(1) : [...b.keys()].reverse().slice(1);
+	}, T = x.map((e) => [...e]), E = w(T);
+	for (let e = 0; e < 8 && E > 0; e++) {
+		let t = e % 2 == 0, n = t ? [...x.keys()].slice(1) : [...x.keys()].reverse().slice(1);
 		for (let e of n) {
-			S(b);
-			let n = b[e].map((e, n) => {
-				let r = t ? h[e] : m[e];
+			C(x);
+			let n = x[e].map((e, n) => {
+				let r = t ? g[e] : h[e];
 				return {
 					v: e,
-					bary: r.length ? r.reduce((e, t) => e + x[t], 0) / r.length : x[e],
+					bary: r.length ? r.reduce((e, t) => e + S[t], 0) / r.length : S[e],
 					i: n
 				};
 			});
-			n.sort((e, t) => e.bary - t.bary || e.i - t.i), b[e] = n.map((e) => e.v);
+			n.sort((e, t) => e.bary - t.bary || e.i - t.i), x[e] = n.map((e) => e.v);
 		}
-		let r = C(b);
-		r < T && (T = r, w = b.map((e) => [...e]));
+		let r = w(x);
+		r < E && (E = r, T = x.map((e) => [...e]));
 	}
-	b = w;
-	let E = a === "right" ? n : r, D = a === "right" ? r : n, O = Math.max(1, E - i * 2), k = Math.max(1, D - i * 2) / Math.max(...b.map((e) => e.length)), A = /* @__PURE__ */ new Map();
-	return b.forEach((t, n) => {
-		let r = y === 1 ? E / 2 : i + O * n / (y - 1), o = D / 2 - k * t.length / 2;
+	if (x = T, a === "right") {
+		let t = ut(e, x, {
+			width: n,
+			height: r,
+			padding: i
+		}, o);
+		if (t) return t;
+	}
+	let D = a === "right" ? n : r, O = a === "right" ? r : n, k = Math.max(1, D - i * 2), A = Math.max(1, O - i * 2) / Math.max(...x.map((e) => e.length)), j = /* @__PURE__ */ new Map();
+	return x.forEach((t, n) => {
+		let r = b === 1 ? D / 2 : i + k * n / (b - 1), o = O / 2 - A * t.length / 2;
 		t.forEach((t, n) => {
-			let i = o + k * (n + .5);
-			A.set(e[t].id, a === "right" ? {
-				x: ot(r),
-				y: ot(i)
+			let i = o + A * (n + .5);
+			j.set(e[t].id, a === "right" ? {
+				x: ft(r),
+				y: ft(i)
 			} : {
-				x: ot(i),
-				y: ot(r)
+				x: ft(i),
+				y: ft(r)
 			});
 		});
-	}), A;
+	}), {
+		positions: j,
+		width: n,
+		height: r,
+		rows: 1
+	};
 }
-function ot(e) {
+var ct = 12, lt = 8;
+function ut(e, t, { width: n, height: r, padding: i }, { labelWidth: a, nodeRadius: o = 16 }) {
+	let s = a ?? dt, c = o, l = t.map((t) => Math.max(2 * c, ...t.map((t) => s(e[t])))), u = (e) => (l[e] + l[e + 1]) / 2 + ct, d = t.length, f = 2 * c + 32, p = Math.max(...t.map((e) => e.length)), m = Math.max(1, r - i * 2), h = d > 1 ? (n - i * 2) / (d - 1) : Infinity, g = l[0] / 2 <= i && l[d - 1] / 2 <= i && m / p >= f;
+	d === 1 && (g = l[0] / 2 <= n / 2 && m / p >= f);
+	for (let e = 0; g && e < d - 1; e++) h < u(e) && (g = !1);
+	if (g) return null;
+	let _ = d > 1 ? Math.max(...l.slice(0, -1).map((e, t) => u(t))) : 0, v = Math.max(...l), y = Math.max(n, Math.ceil(v + 8)), b = Math.max(Math.min(i, y / 2), v / 2 + 4), x = Math.max(0, y - b * 2), S = _ > 0 ? Math.max(1, Math.min(d, Math.floor(x / _) + 1)) : 1, C = S > 1 ? x / (S - 1) : 0, w = Math.ceil(d / S), T = [];
+	for (let e = 0; e < w; e++) {
+		let n = t.slice(e * S, (e + 1) * S);
+		T.push(Math.max(...n.map((e) => e.length)) * f);
+	}
+	let E = T.reduce((e, t) => e + t, 0) + lt * (w - 1), D = Math.max(r, Math.ceil(E + i * 2)), O = (D - E) / 2, k = /* @__PURE__ */ new Map();
+	for (let n = 0; n < w; n++) {
+		let r = n % 2 == 0;
+		for (let i = 0; i < S; i++) {
+			let a = n * S + i;
+			if (a >= d) break;
+			let o = r ? i : S - 1 - i, s = S > 1 ? b + C * o : y / 2, l = t[a], u = O + (T[n] - f * l.length) / 2;
+			l.forEach((t, n) => k.set(e[t].id, {
+				x: ft(s),
+				y: ft(u + f * n + c + 4)
+			}));
+		}
+		O += T[n] + lt;
+	}
+	return {
+		positions: k,
+		width: y,
+		height: D,
+		rows: w
+	};
+}
+function dt(e) {
+	let t = $e(e.label, 11);
+	return e.group === "center" && e.sublabel ? Math.max(t, $e(e.sublabel, 10)) : t;
+}
+function ft(e) {
 	return Math.round(e * 100) / 100;
 }
 //#endregion
 //#region src/components/graph/NodeGraph.tsx
-var st = 480, ct = [
+var pt = 480, mt = [
 	{
 		fill: "fill-info",
 		bg: "bg-info"
@@ -272,43 +333,59 @@ var st = 480, ct = [
 		fill: "fill-neutral",
 		bg: "bg-neutral"
 	}
-], lt = {
+], ht = {
 	fill: "fill-primary",
 	bg: "bg-primary"
 };
-function ut(e, t) {
-	if (e === "center") return lt;
+function gt(e, t) {
+	if (e === "center") return ht;
 	let n = t.indexOf(e ?? "");
-	return ct[(n < 0 ? 0 : n) % ct.length];
+	return mt[(n < 0 ? 0 : n) % mt.length];
 }
-var dt = .5, ft = 4, pt = {
+var _t = .5, vt = 4, yt = {
 	x: 0,
 	y: 0,
 	k: 1
 };
-function mt({ nodes: e, edges: n, layout: r = "radial", direction: i = "down", selectedId: a = null, onSelect: o, height: s = 320, className: c, "data-testid": l = "node-graph" }) {
-	let u = J(() => tt(e, n, r, {
-		width: 480,
-		height: s
-	}, { direction: i }), [
+function bt({ nodes: e, edges: n, layout: r = "radial", direction: i = "down", selectedId: a = null, onSelect: o, height: s = 320, className: c, "data-testid": l = "node-graph" }) {
+	let u = J(() => tt(e), [e]), d = J(() => et(e), [e]), f = J(() => St(e, d), [e, d]), m = Y(null), h = xt(m, r === "flow"), g = J(() => {
+		if (r !== "flow") return {
+			positions: nt(e, n, r, {
+				width: 480,
+				height: s
+			}, { direction: i }),
+			width: 480,
+			height: s
+		};
+		let t = Math.max(16, ...f.values());
+		return st(e, n, {
+			width: h || 480,
+			height: s
+		}, i, {
+			labelWidth: (e) => Math.max($e(e.label, 11), e === d && e.sublabel ? $e(e.sublabel, 10) : 0),
+			nodeRadius: t
+		});
+	}, [
 		e,
 		n,
 		r,
 		i,
-		480,
-		s
-	]), d = J(() => et(e), [e]), f = J(() => $e(e), [e]), m = J(() => ht(e, f), [e, f]), [h, g] = X(pt), [_, v] = X(null), y = Y(null), b = Y(null), [x, S] = X(!1), C = () => {
-		let e = y.current?.getBoundingClientRect();
-		return e && e.width > 0 ? 480 / e.width : 1;
+		s,
+		h,
+		f,
+		d
+	]), { positions: _, width: v } = g, y = h && v > h ? Math.ceil(g.height * h / v) : g.height, [b, x] = X(yt), [S, C] = X(null), w = Y(null), T = Y(null), [E, D] = X(!1), O = () => {
+		let e = w.current?.getBoundingClientRect();
+		return e && e.width > 0 ? v / e.width : 1;
 	};
 	q(() => {
-		let e = y.current;
+		let e = w.current;
 		if (!e) return;
 		let t = (t) => {
 			t.preventDefault();
-			let n = e.getBoundingClientRect(), r = n.width > 0 ? 480 / n.width : 1, i = (t.clientX - n.left) * r, a = (t.clientY - n.top) * r;
-			g((e) => {
-				let n = _t(e.k * (t.deltaY < 0 ? 1.1 : 1 / 1.1), dt, ft), r = n / e.k;
+			let n = e.getBoundingClientRect(), r = n.width > 0 ? v / n.width : 1, i = (t.clientX - n.left) * r, a = (t.clientY - n.top) * r;
+			x((e) => {
+				let n = wt(e.k * (t.deltaY < 0 ? 1.1 : 1 / 1.1), _t, vt), r = n / e.k;
 				return {
 					k: n,
 					x: i - (i - e.x) * r,
@@ -317,55 +394,56 @@ function mt({ nodes: e, edges: n, layout: r = "radial", direction: i = "down", s
 			});
 		};
 		return e.addEventListener("wheel", t, { passive: !1 }), () => e.removeEventListener("wheel", t);
-	}, [480]);
-	let w = (e) => {
-		e.button === 0 && (b.current = {
+	}, [v]);
+	let k = (e) => {
+		e.button === 0 && (T.current = {
 			startX: e.clientX,
 			startY: e.clientY,
-			originX: h.x,
-			originY: h.y
-		}, S(!0));
+			originX: b.x,
+			originY: b.y
+		}, D(!0));
 	};
 	q(() => {
-		if (!x) return;
+		if (!E) return;
 		let e = (e) => {
-			let t = b.current;
+			let t = T.current;
 			if (!t) return;
-			let n = C();
-			g((r) => ({
+			let n = O();
+			x((r) => ({
 				...r,
 				x: t.originX + (e.clientX - t.startX) * n,
 				y: t.originY + (e.clientY - t.startY) * n
 			}));
 		}, t = () => {
-			b.current = null, S(!1);
+			T.current = null, D(!1);
 		};
 		return window.addEventListener("mousemove", e), window.addEventListener("mouseup", t), () => {
 			window.removeEventListener("mousemove", e), window.removeEventListener("mouseup", t);
 		};
-	}, [x]);
-	let T = (e) => o?.(e), E = (e, t) => {
-		(e.key === "Enter" || e.key === " ") && (e.preventDefault(), T(t));
-	}, D = h.x === 0 && h.y === 0 && h.k === 1, O = J(() => new Map(e.map((e) => [e.id, e])), [e]);
+	}, [E]);
+	let A = (e) => o?.(e), j = (e, t) => {
+		(e.key === "Enter" || e.key === " ") && (e.preventDefault(), A(t));
+	}, M = b.x === 0 && b.y === 0 && b.k === 1, N = J(() => new Map(e.map((e) => [e.id, e])), [e]);
 	return /* @__PURE__ */ Q("div", {
+		ref: m,
 		className: t("relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface", c),
 		"data-testid": l,
 		children: [
 			/* @__PURE__ */ Z("svg", {
-				ref: y,
+				ref: w,
 				role: "img",
 				"aria-label": `Graph of ${e.length} nodes`,
-				viewBox: `0 0 480 ${s}`,
+				viewBox: `0 0 ${v} ${g.height}`,
 				width: "100%",
-				height: s,
-				className: t("block select-none touch-none", x ? "cursor-grabbing" : "cursor-grab"),
-				onMouseDown: w,
+				height: y,
+				className: t("block select-none touch-none", E ? "cursor-grabbing" : "cursor-grab"),
+				onMouseDown: k,
 				"data-testid": `${l}-svg`,
 				children: /* @__PURE__ */ Q("g", {
-					transform: `translate(${h.x} ${h.y}) scale(${h.k})`,
+					transform: `translate(${b.x} ${b.y}) scale(${b.k})`,
 					"data-testid": `${l}-viewport`,
 					children: [n.map((e, t) => {
-						let n = u.get(e.from), r = u.get(e.to);
+						let n = _.get(e.from), r = _.get(e.to);
 						if (!n || !r) return null;
 						let i = a !== null && (e.from === a || e.to === a);
 						return /* @__PURE__ */ Q("g", {
@@ -375,7 +453,7 @@ function mt({ nodes: e, edges: n, layout: r = "radial", direction: i = "down", s
 								y1: n.y,
 								x2: r.x,
 								y2: r.y,
-								strokeWidth: gt(e.weight),
+								strokeWidth: Ct(e.weight),
 								className: i ? "stroke-primary" : "stroke-border-emphasis"
 							}), e.label && /* @__PURE__ */ Z("text", {
 								x: (n.x + r.x) / 2,
@@ -387,9 +465,9 @@ function mt({ nodes: e, edges: n, layout: r = "radial", direction: i = "down", s
 							})]
 						}, `${e.from}->${e.to}#${t}`);
 					}), e.map((e) => {
-						let n = u.get(e.id);
+						let n = _.get(e.id);
 						if (!n) return null;
-						let r = m.get(e.id) ?? 16, i = e.id === a, o = ut(e.group, d), s = `${l}-clip-${e.id}`;
+						let r = f.get(e.id) ?? 16, i = e.id === a, o = gt(e.group, u), s = `${l}-clip-${e.id}`;
 						return /* @__PURE__ */ Q("g", {
 							"data-ui-part": "",
 							role: "button",
@@ -399,17 +477,17 @@ function mt({ nodes: e, edges: n, layout: r = "radial", direction: i = "down", s
 							transform: `translate(${n.x} ${n.y})`,
 							className: "cursor-pointer outline-none",
 							onClick: (t) => {
-								t.stopPropagation(), T(e);
+								t.stopPropagation(), A(e);
 							},
 							onMouseDown: (e) => e.stopPropagation(),
-							onKeyDown: (t) => E(t, e),
-							onFocus: () => v(e.id),
-							onBlur: () => v((t) => t === e.id ? null : t),
+							onKeyDown: (t) => j(t, e),
+							onFocus: () => C(e.id),
+							onBlur: () => C((t) => t === e.id ? null : t),
 							"data-testid": `${l}-node-${e.id}`,
 							"data-selected": i || void 0,
 							children: [
 								/* @__PURE__ */ Z("title", { children: e.sublabel ?? e.label }),
-								(i || _ === e.id) && /* @__PURE__ */ Z("circle", {
+								(i || S === e.id) && /* @__PURE__ */ Z("circle", {
 									r: r + 4,
 									className: t("fill-none", i ? "stroke-primary" : "stroke-border-emphasis"),
 									strokeWidth: 2,
@@ -445,7 +523,7 @@ function mt({ nodes: e, edges: n, layout: r = "radial", direction: i = "down", s
 									textAnchor: "middle",
 									dominantBaseline: "middle",
 									className: "pointer-events-none fill-white text-[10px] font-semibold",
-									children: vt(e.label)
+									children: Tt(e.label)
 								}),
 								/* @__PURE__ */ Z("text", {
 									y: r + 12,
@@ -453,7 +531,7 @@ function mt({ nodes: e, edges: n, layout: r = "radial", direction: i = "down", s
 									className: "pointer-events-none fill-text-primary text-[11px]",
 									children: e.label
 								}),
-								e === f && e.sublabel && /* @__PURE__ */ Z("text", {
+								e === d && e.sublabel && /* @__PURE__ */ Z("text", {
 									y: r + 24,
 									textAnchor: "middle",
 									className: "pointer-events-none fill-text-tertiary text-[10px]",
@@ -466,37 +544,48 @@ function mt({ nodes: e, edges: n, layout: r = "radial", direction: i = "down", s
 			}),
 			/* @__PURE__ */ Q("div", {
 				className: "pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-2",
-				children: [d.length > 0 && (d.length > 1 || d[0] !== "") ? /* @__PURE__ */ Z("ul", {
+				children: [u.length > 0 && (u.length > 1 || u[0] !== "") ? /* @__PURE__ */ Z("ul", {
 					"aria-label": "Legend",
 					className: "pointer-events-auto flex flex-wrap gap-x-3 gap-y-1 rounded-md bg-surface/85 px-2 py-1 text-[11px] text-text-secondary",
 					"data-testid": `${l}-legend`,
-					children: d.map((e) => /* @__PURE__ */ Q("li", {
+					children: u.map((e) => /* @__PURE__ */ Q("li", {
 						className: "flex items-center gap-1",
 						children: [/* @__PURE__ */ Z("span", {
 							"aria-hidden": !0,
-							className: t("inline-block h-2 w-2 rounded-full", ut(e, d).bg)
+							className: t("inline-block h-2 w-2 rounded-full", gt(e, u).bg)
 						}), e || "Other"]
 					}, e || "(none)"))
 				}) : /* @__PURE__ */ Z("span", {}), /* @__PURE__ */ Z(p, {
 					size: "sm",
 					"aria-label": "Reset view",
 					title: "Reset view",
-					disabled: D,
-					onClick: () => g(pt),
+					disabled: M,
+					onClick: () => x(yt),
 					className: "pointer-events-auto bg-surface/85",
 					"data-testid": `${l}-reset`,
 					children: "⟲"
 				})]
 			}),
-			a && O.get(a) && /* @__PURE__ */ Q("span", {
+			a && N.get(a) && /* @__PURE__ */ Q("span", {
 				className: "sr-only",
 				"aria-live": "polite",
-				children: ["Selected ", O.get(a).label]
+				children: ["Selected ", N.get(a).label]
 			})
 		]
 	});
 }
-function ht(e, t) {
+function xt(e, t) {
+	let [n, r] = X(0);
+	return q(() => {
+		let n = e.current;
+		if (!t || !n) return;
+		let i = () => r(Math.round(n.clientWidth));
+		if (i(), typeof ResizeObserver > "u") return;
+		let a = new ResizeObserver(i);
+		return a.observe(n), () => a.disconnect();
+	}, [e, t]), n;
+}
+function St(e, t) {
 	let n = e.map((e) => e.weight).filter((e) => typeof e == "number"), r = Math.min(...n), i = Math.max(...n), a = /* @__PURE__ */ new Map();
 	for (let n of e) {
 		if (n === t) {
@@ -507,20 +596,20 @@ function ht(e, t) {
 	}
 	return a;
 }
-function gt(e) {
-	return typeof e == "number" ? _t(1 + e * 1.5, 1, 5) : 1.5;
+function Ct(e) {
+	return typeof e == "number" ? wt(1 + e * 1.5, 1, 5) : 1.5;
 }
-function _t(e, t, n) {
+function wt(e, t, n) {
 	return Math.min(n, Math.max(t, e));
 }
-function vt(e) {
+function Tt(e) {
 	let t = e.trim().split(/\s+/).filter(Boolean);
 	return t.length === 0 ? "" : t.length === 1 ? t[0].slice(0, 2).toUpperCase() : (t[0][0] + t[t.length - 1][0]).toUpperCase();
 }
 //#endregion
 //#region src/components/graph/PeopleGraph.tsx
-var yt = "__query__";
-function bt(e, t) {
+var Et = "__query__";
+function Dt(e, t) {
 	let n = e.tags ?? [];
 	if (n.length === 0) return;
 	let r = (t ?? "").trim().toLowerCase();
@@ -533,15 +622,15 @@ function bt(e, t) {
 	}
 	return n[0];
 }
-function xt(e, t) {
+function Ot(e, t) {
 	let n = [{
-		id: yt,
+		id: Et,
 		label: t?.trim() || "Everyone",
 		sublabel: `${e.length} ${e.length === 1 ? "person" : "people"}`,
 		group: "center"
 	}], r = [];
 	for (let i of e) {
-		let e = bt(i, t);
+		let e = Dt(i, t);
 		n.push({
 			id: i.id,
 			label: i.name,
@@ -550,7 +639,7 @@ function xt(e, t) {
 			weight: i.score,
 			avatarUrl: i.avatarUrl
 		}), r.push({
-			from: yt,
+			from: Et,
 			to: i.id,
 			label: e,
 			weight: i.score
@@ -561,8 +650,8 @@ function xt(e, t) {
 		edges: r
 	};
 }
-function St({ people: e, query: i, onOpenPerson: a, onMessagePerson: o, graphHeight: c = 300, className: l, "data-testid": u = "people-graph" }) {
-	let [d, p] = X(null), { nodes: m, edges: h } = J(() => xt(e, i), [e, i]), g = J(() => et(m), [m]);
+function kt({ people: e, query: i, onOpenPerson: a, onMessagePerson: o, graphHeight: c = 300, className: l, "data-testid": u = "people-graph" }) {
+	let [d, p] = X(null), { nodes: m, edges: h } = J(() => Ot(e, i), [e, i]), g = J(() => tt(m), [m]);
 	return e.length === 0 ? /* @__PURE__ */ Z(r, {
 		density: "compact",
 		children: /* @__PURE__ */ Z(P, {
@@ -577,7 +666,7 @@ function St({ people: e, query: i, onOpenPerson: a, onMessagePerson: o, graphHei
 		"data-testid": u,
 		children: /* @__PURE__ */ Q("div", {
 			className: "flex min-h-0 flex-col gap-3 @lg:flex-row",
-			children: [/* @__PURE__ */ Z(mt, {
+			children: [/* @__PURE__ */ Z(bt, {
 				nodes: m,
 				edges: h,
 				layout: "radial",
@@ -591,7 +680,7 @@ function St({ people: e, query: i, onOpenPerson: a, onMessagePerson: o, graphHei
 				"aria-label": "People",
 				"data-testid": `${u}-list`,
 				children: e.map((e) => {
-					let r = bt(e, i), c = e.id === d;
+					let r = Dt(e, i), c = e.id === d;
 					return /* @__PURE__ */ Z("li", { children: /* @__PURE__ */ Q(f, {
 						padding: "none",
 						className: t("flex cursor-pointer items-center gap-3 p-2", c && "ring-2 ring-primary"),
@@ -600,7 +689,7 @@ function St({ people: e, query: i, onOpenPerson: a, onMessagePerson: o, graphHei
 						"data-selected": c || void 0,
 						children: [
 							/* @__PURE__ */ Z("span", {
-								className: t("h-2 w-2 shrink-0 rounded-full", ut(r, g).bg),
+								className: t("h-2 w-2 shrink-0 rounded-full", gt(r, g).bg),
 								"aria-hidden": !0
 							}),
 							/* @__PURE__ */ Z(B, {
@@ -657,17 +746,17 @@ function St({ people: e, query: i, onOpenPerson: a, onMessagePerson: o, graphHei
 }
 //#endregion
 //#region src/components/graph/graphPanelRenderer.tsx
-function Ct(e) {
+function At(e) {
 	return Array.isArray(e.people);
 }
-function wt(e) {
-	return (t, n) => /* @__PURE__ */ Z(Tt, {
+function jt(e) {
+	return (t, n) => /* @__PURE__ */ Z(Mt, {
 		panel: t,
 		api: n,
 		options: e
 	});
 }
-function Tt({ panel: e, api: t, options: r }) {
+function Mt({ panel: e, api: t, options: r }) {
 	let { load: i, onOpenPerson: a, onMessagePerson: o, onSelectNode: s, graphHeight: c = 300, "data-testid": l = "graph-panel" } = r, [u, d] = X({ status: "loading" }), [f, p] = X(0), [m, h] = X(null);
 	q(() => {
 		let n = !1;
@@ -729,7 +818,7 @@ function Tt({ panel: e, api: t, options: r }) {
 		})]
 	});
 	let { data: v } = u;
-	return Ct(v) ? /* @__PURE__ */ Z(St, {
+	return At(v) ? /* @__PURE__ */ Z(kt, {
 		people: v.people,
 		query: v.query ?? e.params?.q ?? e.params?.query,
 		graphHeight: c,
@@ -739,7 +828,7 @@ function Tt({ panel: e, api: t, options: r }) {
 	}) : /* @__PURE__ */ Z("div", {
 		className: "p-3",
 		"data-testid": `${l}-nodes`,
-		children: /* @__PURE__ */ Z(mt, {
+		children: /* @__PURE__ */ Z(bt, {
 			nodes: v.nodes,
 			edges: v.edges,
 			layout: v.layout ?? "force",
@@ -754,7 +843,7 @@ function Tt({ panel: e, api: t, options: r }) {
 }
 //#endregion
 //#region src/components/graph/CanvasZoomControls.tsx
-function Et() {
+function Nt() {
 	return /* @__PURE__ */ Z("svg", {
 		"aria-hidden": "true",
 		width: "14",
@@ -767,7 +856,7 @@ function Et() {
 		children: /* @__PURE__ */ Z("path", { d: "M1.5 5 V1.5 H5 M9 1.5 H12.5 V5 M12.5 9 V12.5 H9 M5 12.5 H1.5 V9" })
 	});
 }
-function Dt({ zoom: e, onZoomIn: n, onZoomOut: r, onFit: i, minZoom: a, maxZoom: o, className: s, "aria-label": c = "Zoom", "data-testid": l = "canvas-zoom-controls" }) {
+function Pt({ zoom: e, onZoomIn: n, onZoomOut: r, onFit: i, minZoom: a, maxZoom: o, className: s, "aria-label": c = "Zoom", "data-testid": l = "canvas-zoom-controls" }) {
 	let u = .001, d = e !== void 0 && a !== void 0 && e <= a + u, f = e !== void 0 && o !== void 0 && e >= o - u, m = e !== void 0 && Number.isFinite(e) ? `${Math.round(e * 100)}%` : null;
 	return /* @__PURE__ */ Q("div", {
 		role: "toolbar",
@@ -813,14 +902,14 @@ function Dt({ zoom: e, onZoomIn: n, onZoomOut: r, onFit: i, minZoom: a, maxZoom:
 			variant: "outline",
 			"aria-label": "Fit to view",
 			onClick: i,
-			children: /* @__PURE__ */ Z(Et, {})
+			children: /* @__PURE__ */ Z(Nt, {})
 		})]
 	});
 }
 //#endregion
 //#region src/components/graph/TypedNodeCanvas.tsx
-var Ot = 224, kt = 168;
-function At(e, t) {
+var Ft = 224, It = 168;
+function Lt(e, t) {
 	let n = new Set(e.map((e) => e.id)), r = new Map(e.map((e) => [e.id, 0])), i = new Map(e.map((e) => [e.id, []]));
 	for (let e of t) !n.has(e.from) || !n.has(e.to) || e.from === e.to || (i.get(e.from).push(e.to), r.set(e.to, (r.get(e.to) ?? 0) + 1));
 	let a = /* @__PURE__ */ new Map(), o = e.filter((e) => r.get(e.id) === 0).map((e) => e.id);
@@ -832,8 +921,8 @@ function At(e, t) {
 	for (let t of e) typeof t.rank == "number" && Number.isFinite(t.rank) ? a.set(t.id, t.rank) : a.has(t.id) || a.set(t.id, 0);
 	return a;
 }
-function jt(e, t, n = {}) {
-	let { layout: r = "ltr", nodeWidth: i = Ot, nodeHeight: a = kt, columnGap: o = 144, rowGap: s = 32 } = n, c = /* @__PURE__ */ new Map();
+function Rt(e, t, n = {}) {
+	let { layout: r = "ltr", nodeWidth: i = Ft, nodeHeight: a = It, columnGap: o = 144, rowGap: s = 32 } = n, c = /* @__PURE__ */ new Map();
 	if (r === "manual") {
 		for (let t of e) c.set(t.id, {
 			x: t.x ?? 0,
@@ -841,7 +930,7 @@ function jt(e, t, n = {}) {
 		});
 		return c;
 	}
-	let l = At(e, t), u = /* @__PURE__ */ new Map();
+	let l = Lt(e, t), u = /* @__PURE__ */ new Map();
 	for (let t of e) {
 		let e = l.get(t.id) ?? 0, n = u.get(e) ?? 0, r = typeof t.x == "number" && typeof t.y == "number";
 		r || u.set(e, n + 1), c.set(t.id, r ? {
@@ -854,11 +943,11 @@ function jt(e, t, n = {}) {
 	}
 	return c;
 }
-function Mt(e, t, n) {
+function zt(e, t, n) {
 	return t.x >= e.x + n / 2 ? ["r", "l"] : t.x + n / 2 <= e.x ? ["l", "r"] : t.y >= e.y ? ["b", "t"] : ["t", "b"];
 }
 $.Left, $.Right, $.Top, $.Bottom;
-function Nt({ data: e }) {
+function Bt({ data: e }) {
 	return /* @__PURE__ */ Q("div", {
 		role: "group",
 		tabIndex: 0,
@@ -934,7 +1023,7 @@ function Nt({ data: e }) {
 		]
 	});
 }
-function Pt(e, t, n) {
+function Vt(e, t, n) {
 	switch (n) {
 		case $.Left: return `M${e - 7} ${t - 4} L${e} ${t} L${e - 7} ${t + 4} Z`;
 		case $.Right: return `M${e + 7} ${t - 4} L${e} ${t} L${e + 7} ${t + 4} Z`;
@@ -942,7 +1031,7 @@ function Pt(e, t, n) {
 		default: return `M${e - 4} ${t + 7} L${e} ${t} L${e + 4} ${t + 7} Z`;
 	}
 }
-function Ft({ sourceX: e, sourceY: n, targetX: r, targetY: s, sourcePosition: c, targetPosition: l, data: u }) {
+function Ht({ sourceX: e, sourceY: n, targetX: r, targetY: s, sourcePosition: c, targetPosition: l, data: u }) {
 	let [d, f, p] = He({
 		sourceX: e,
 		sourceY: n,
@@ -965,7 +1054,7 @@ function Ft({ sourceX: e, sourceY: n, targetX: r, targetY: s, sourcePosition: c,
 				strokeWidth: h ? 2.25 : 1.5
 			}),
 			/* @__PURE__ */ Z("path", {
-				d: Pt(r, s, l),
+				d: Vt(r, s, l),
 				fill: v
 			}),
 			/* @__PURE__ */ Z("path", {
@@ -1026,8 +1115,8 @@ function Ft({ sourceX: e, sourceY: n, targetX: r, targetY: s, sourcePosition: c,
 		]
 	});
 }
-var It = { typed: Nt }, Lt = { typed: Ft };
-function Rt({ controls: e, caption: t, minZoom: n, maxZoom: r, fitKey: i, reducedMotion: a, userMoved: o }) {
+var Ut = { typed: Bt }, Wt = { typed: Ht };
+function Gt({ controls: e, caption: t, minZoom: n, maxZoom: r, fitKey: i, reducedMotion: a, userMoved: o }) {
 	let s = Ue(), { zoom: c } = Ge(), l = a ? 0 : 200, u = K(() => {
 		o.current = !1, s.fitView({
 			padding: .15,
@@ -1068,7 +1157,7 @@ function Rt({ controls: e, caption: t, minZoom: n, maxZoom: r, fitKey: i, reduce
 		};
 	}, [i, u]), !e && t == null ? null : /* @__PURE__ */ Q("div", {
 		className: "pointer-events-none absolute inset-x-3 bottom-3 z-10 flex items-center gap-4",
-		children: [e && /* @__PURE__ */ Z(Dt, {
+		children: [e && /* @__PURE__ */ Z(Pt, {
 			className: "pointer-events-auto",
 			zoom: c,
 			minZoom: n,
@@ -1086,7 +1175,7 @@ function Rt({ controls: e, caption: t, minZoom: n, maxZoom: r, fitKey: i, reduce
 		})]
 	});
 }
-function zt({ nodes: e, edges: n, order: r, selectedId: i, onSelectNode: a, onSelectEdge: o, renderListItem: s, ariaLabel: c, testId: l, className: u }) {
+function Kt({ nodes: e, edges: n, order: r, selectedId: i, onSelectNode: a, onSelectEdge: o, renderListItem: s, ariaLabel: c, testId: l, className: u }) {
 	let d = new Map(e.map((e) => [e.id, e])), f = [...e].sort((e, t) => (r.get(e.id) ?? 0) - (r.get(t.id) ?? 0));
 	return /* @__PURE__ */ Z("ol", {
 		"aria-label": c,
@@ -1145,8 +1234,8 @@ function zt({ nodes: e, edges: n, order: r, selectedId: i, onSelectNode: a, onSe
 		})
 	});
 }
-function Bt({ nodes: n, edges: r, renderNode: i, layout: a = "ltr", onSelectNode: o, onSelectEdge: s, selectedId: c = null, listFallback: l = !1, renderListItem: u, nodeWidth: d = Ot, nodeHeight: f = kt, columnGap: p = 144, rowGap: m = 32, controls: h = !0, caption: g, minZoom: _ = .3, maxZoom: v = 2, onViewportChange: y, emptyLabel: b = "Nothing to draw yet", className: x, "aria-label": S = "Graph", "data-testid": C = "typed-node-canvas" }) {
-	let w = e(), T = Y(null), E = Y(!1), D = J(() => jt(n, r, {
+function qt({ nodes: n, edges: r, renderNode: i, layout: a = "ltr", onSelectNode: o, onSelectEdge: s, selectedId: c = null, listFallback: l = !1, renderListItem: u, nodeWidth: d = Ft, nodeHeight: f = It, columnGap: p = 144, rowGap: m = 32, controls: h = !0, caption: g, minZoom: _ = .3, maxZoom: v = 2, onViewportChange: y, emptyLabel: b = "Nothing to draw yet", className: x, "aria-label": S = "Graph", "data-testid": C = "typed-node-canvas" }) {
+	let w = e(), T = Y(null), E = Y(!1), D = J(() => Rt(n, r, {
 		layout: a,
 		nodeWidth: d,
 		nodeHeight: f,
@@ -1172,7 +1261,7 @@ function Bt({ nodes: n, edges: r, renderNode: i, layout: a = "ltr", onSelectNode
 		"data-testid": `${C}-empty`,
 		children: b
 	});
-	if (l) return /* @__PURE__ */ Z(zt, {
+	if (l) return /* @__PURE__ */ Z(Kt, {
 		nodes: n,
 		edges: A,
 		order: O,
@@ -1204,7 +1293,7 @@ function Bt({ nodes: n, edges: r, renderNode: i, layout: a = "ltr", onSelectNode
 			}
 		};
 	}), N = A.map((e) => {
-		let [t, n] = Mt(D.get(e.from), D.get(e.to), d), r = t === "r" ? "r" : t === "b" ? "b" : t === "l" ? "ls" : "ts", i = n === "l" ? "l" : n === "t" ? "t" : n === "r" ? "rt" : "bt";
+		let [t, n] = zt(D.get(e.from), D.get(e.to), d), r = t === "r" ? "r" : t === "b" ? "b" : t === "l" ? "ls" : "ts", i = n === "l" ? "l" : n === "t" ? "t" : n === "r" ? "rt" : "bt";
 		return {
 			id: e.id,
 			type: "typed",
@@ -1246,8 +1335,8 @@ function Bt({ nodes: n, edges: r, renderNode: i, layout: a = "ltr", onSelectNode
 		children: /* @__PURE__ */ Z(ze, {
 			nodes: M,
 			edges: N,
-			nodeTypes: It,
-			edgeTypes: Lt,
+			nodeTypes: Ut,
+			edgeTypes: Wt,
 			fitView: !0,
 			fitViewOptions: {
 				padding: .15,
@@ -1270,7 +1359,7 @@ function Bt({ nodes: n, edges: r, renderNode: i, layout: a = "ltr", onSelectNode
 			deleteKeyCode: null,
 			disableKeyboardA11y: !0,
 			proOptions: { hideAttribution: !0 },
-			children: /* @__PURE__ */ Z(Rt, {
+			children: /* @__PURE__ */ Z(Gt, {
 				controls: h,
 				caption: g,
 				minZoom: _,
@@ -1284,7 +1373,7 @@ function Bt({ nodes: n, edges: r, renderNode: i, layout: a = "ltr", onSelectNode
 }
 //#endregion
 //#region src/components/graph/work/WorkStatus.tsx
-var Vt = {
+var Jt = {
 	idle: {
 		label: "Idle",
 		icon: "○",
@@ -1321,11 +1410,11 @@ var Vt = {
 		tone: "text-warning-fg"
 	}
 };
-function Ht(e, t) {
+function Yt(e, t) {
 	if (!(e !== "waiting" || !t)) return t.reason === "awaiting_approval" ? "Needs approval" : t.step ? `Paused at ${t.step}` : "Paused";
 }
-function Ut({ status: n, sharingFresh: r = !1, label: i, className: a }) {
-	let o = e(), s = Vt[n], c = i ?? s.label, l = n === "running" && r && !o;
+function Xt({ status: n, sharingFresh: r = !1, label: i, className: a }) {
+	let o = e(), s = Jt[n], c = i ?? s.label, l = n === "running" && r && !o;
 	return /* @__PURE__ */ Q("span", {
 		role: "status",
 		"aria-label": i ? `${s.label}: ${i}` : s.label,
@@ -1341,11 +1430,11 @@ function Ut({ status: n, sharingFresh: r = !1, label: i, className: a }) {
 }
 //#endregion
 //#region src/components/graph/work/workKinds.ts
-var Wt = De(void 0);
-function Gt() {
-	return ke(Wt);
+var Zt = De(void 0);
+function Qt() {
+	return ke(Zt);
 }
-var Kt = {
+var $t = {
 	project: "▱",
 	terminal: "⌘",
 	agent: "✦",
@@ -1356,7 +1445,7 @@ var Kt = {
 	meeting: "◉",
 	transcript: "▤",
 	task: "☑"
-}, qt = {
+}, en = {
 	meeting: {
 		bar: "bg-cat-human",
 		chip: "bg-cat-human/10 text-cat-human"
@@ -1397,7 +1486,7 @@ var Kt = {
 		bar: "bg-cat-transform",
 		chip: "bg-cat-transform/10 text-cat-transform"
 	}
-}, Jt = {
+}, tn = {
 	project: "Project",
 	task: "Task",
 	run: "Run",
@@ -1409,17 +1498,17 @@ var Kt = {
 	transcript: "Transcript",
 	terminal: "Terminal"
 };
-function Yt(e) {
+function nn(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) t.set(n.kind, (t.get(n.kind) ?? 0) + 1);
-	return Object.keys(Jt).filter((e) => t.has(e)).map((e) => ({
+	return Object.keys(tn).filter((e) => t.has(e)).map((e) => ({
 		kind: e,
 		count: t.get(e)
 	}));
 }
 //#endregion
 //#region src/components/graph/work/WorkNode.tsx
-var Xt = {
+var rn = {
 	project: "Project",
 	terminal: "Terminal",
 	agent: "Agent",
@@ -1430,14 +1519,14 @@ var Xt = {
 	meeting: "Meeting",
 	transcript: "Transcript",
 	task: "Task"
-}, Zt = {
+}, an = {
 	terminal: "observe-terminal",
 	document: "view-document",
 	conversation: "join-conversation",
 	meeting: "join-meeting",
 	transcript: "view-transcript",
 	run: "view-run"
-}, Qt = {
+}, on = {
 	terminal: "Observe",
 	document: "View",
 	conversation: "Open chat",
@@ -1445,7 +1534,7 @@ var Xt = {
 	transcript: "View",
 	run: "View"
 };
-function $t(e) {
+function sn(e) {
 	if (!e) return null;
 	let t = new Date(e);
 	return Number.isNaN(t.getTime()) ? null : t.toLocaleString(void 0, {
@@ -1453,11 +1542,11 @@ function $t(e) {
 		timeStyle: "short"
 	});
 }
-function en(e, t) {
+function cn(e, t) {
 	return e.locked ? "Restricted work item" : e.title.trim() || `${t} (untitled)`;
 }
-function tn({ node: e, selected: r = !1, sharingFresh: i = !1, onSelect: a, onOpen: o }) {
-	let s = Gt()?.[e.kind] ?? Xt[e.kind], c = en(e, s), l = Zt[e.kind], u = l !== void 0 && e.capabilities.includes(l), d = Qt[e.kind] ?? "Open", f = $t(e.updatedAt), p = $t(e.startedAt), m = $t(e.endedAt), h = () => a?.(e.id);
+function ln({ node: e, selected: r = !1, sharingFresh: i = !1, onSelect: a, onOpen: o }) {
+	let s = Qt()?.[e.kind] ?? rn[e.kind], c = cn(e, s), l = an[e.kind], u = l !== void 0 && e.capabilities.includes(l), d = on[e.kind] ?? "Open", f = sn(e.updatedAt), p = sn(e.startedAt), m = sn(e.endedAt), h = () => a?.(e.id);
 	return /* @__PURE__ */ Q("article", {
 		role: "group",
 		tabIndex: 0,
@@ -1501,7 +1590,7 @@ function tn({ node: e, selected: r = !1, sharingFresh: i = !1, onSelect: a, onOp
 				role: "status",
 				className: "text-xs font-medium text-text-secondary",
 				children: "Recent activity"
-			}) : /* @__PURE__ */ Z(Ut, {
+			}) : /* @__PURE__ */ Z(Xt, {
 				status: e.status,
 				sharingFresh: i
 			}),
@@ -1551,7 +1640,7 @@ function tn({ node: e, selected: r = !1, sharingFresh: i = !1, onSelect: a, onOp
 }
 //#endregion
 //#region src/components/graph/work/WorkEdge.tsx
-var nn = {
+var un = {
 	"works-on": "Works on",
 	"runs-in": "Runs in",
 	"operates-on": "Operates on",
@@ -1561,8 +1650,8 @@ var nn = {
 	discussed: "Discussed",
 	"derived-from": "Derived from"
 };
-function rn({ edge: e, selected: n = !1, reducedMotion: r = !1, fromLabel: i, toLabel: a, onSelect: o }) {
-	let s = nn[e.relation], c = e.disclosure === "existence", l = c ? "Shared connection" : e.label?.trim() || s;
+function dn({ edge: e, selected: n = !1, reducedMotion: r = !1, fromLabel: i, toLabel: a, onSelect: o }) {
+	let s = un[e.relation], c = e.disclosure === "existence", l = c ? "Shared connection" : e.label?.trim() || s;
 	return /* @__PURE__ */ Q("button", {
 		"data-ui-part": "",
 		type: "button",
@@ -1594,7 +1683,7 @@ function rn({ edge: e, selected: n = !1, reducedMotion: r = !1, fromLabel: i, to
 					]
 				})]
 			}),
-			/* @__PURE__ */ Z(Ut, { status: e.status }),
+			/* @__PURE__ */ Z(Xt, { status: e.status }),
 			/* @__PURE__ */ Z("span", {
 				"aria-hidden": "true",
 				className: t("h-px min-w-4 flex-1 bg-border", n ? "bg-primary" : "group-hover:bg-primary/50")
@@ -1608,7 +1697,7 @@ function rn({ edge: e, selected: n = !1, reducedMotion: r = !1, fromLabel: i, to
 }
 //#endregion
 //#region src/components/graph/work/WorkSharingControls.tsx
-var an = [
+var fn = [
 	{
 		value: "existence",
 		label: "Existence only"
@@ -1622,24 +1711,24 @@ var an = [
 		label: "Details"
 	}
 ];
-function on(e) {
+function pn(e) {
 	return e.locked ? "Restricted work item" : e.title.trim() || "Untitled work item";
 }
-function sn(e) {
+function mn(e) {
 	return e.label?.trim() || `${e.relation} relationship`;
 }
-function cn(e, t, n, r) {
+function hn(e, t, n, r) {
 	let i = e[t];
 	return {
 		...e,
 		[t]: r ? i.includes(n) ? i : [...i, n] : i.filter((e) => e !== n)
 	};
 }
-function ln(e) {
+function gn(e) {
 	return e.audience.kind === "organization" ? ["Everyone in your organization"] : e.audience.kind === "people" ? e.audience.personIds : e.audience.conversationIds;
 }
-var un = 8;
-function dn({ legend: e, empty: t, saving: n, idPrefix: r, items: i, selected: a, onToggle: o }) {
+var _n = 8;
+function vn({ legend: e, empty: t, saving: n, idPrefix: r, items: i, selected: a, onToggle: o }) {
 	let [s, c] = X(""), l = s.trim().toLowerCase(), u = l ? i.filter((e) => `${e.label} ${e.meta}`.toLowerCase().includes(l)) : i, d = i.filter((e) => a.includes(e.id)).length;
 	return /* @__PURE__ */ Q("fieldset", {
 		disabled: n,
@@ -1659,7 +1748,7 @@ function dn({ legend: e, empty: t, saving: n, idPrefix: r, items: i, selected: a
 		}), i.length === 0 ? /* @__PURE__ */ Z("p", {
 			className: "text-sm text-text-secondary",
 			children: t
-		}) : /* @__PURE__ */ Q(Me, { children: [i.length > un && /* @__PURE__ */ Z(M, {
+		}) : /* @__PURE__ */ Q(Me, { children: [i.length > _n && /* @__PURE__ */ Z(M, {
 			type: "search",
 			value: s,
 			placeholder: `Filter ${e.toLowerCase()}`,
@@ -1696,8 +1785,8 @@ function dn({ legend: e, empty: t, saving: n, idPrefix: r, items: i, selected: a
 		})] })]
 	});
 }
-function fn({ state: e, value: t, availableNodes: r, availableEdges: i, saving: a = !1, error: o, conflict: s = !1, onChange: c, onStart: l, onPause: u, onResume: d, onStop: f }) {
-	let p = Ae(), m = ln(t), h = e === "off" ? "Off" : e.charAt(0).toUpperCase() + e.slice(1);
+function yn({ state: e, value: t, availableNodes: r, availableEdges: i, saving: a = !1, error: o, conflict: s = !1, onChange: c, onStart: l, onPause: u, onResume: d, onStop: f }) {
+	let p = Ae(), m = gn(t), h = e === "off" ? "Off" : e.charAt(0).toUpperCase() + e.slice(1);
 	return /* @__PURE__ */ Q("section", {
 		"data-ui-part": "",
 		"aria-labelledby": "work-sharing-heading",
@@ -1760,31 +1849,31 @@ function fn({ state: e, value: t, availableNodes: r, availableEdges: i, saving: 
 					})
 				]
 			}),
-			/* @__PURE__ */ Z(dn, {
+			/* @__PURE__ */ Z(vn, {
 				legend: "Work items",
 				empty: "No work items are available.",
 				saving: a,
 				idPrefix: `${p}-node`,
 				items: r.map((e) => ({
 					id: e.id,
-					label: on(e),
+					label: pn(e),
 					meta: e.kind
 				})),
 				selected: t.selectedNodeIds,
-				onToggle: (e, n) => c(cn(t, "selectedNodeIds", e, n))
+				onToggle: (e, n) => c(hn(t, "selectedNodeIds", e, n))
 			}),
-			/* @__PURE__ */ Z(dn, {
+			/* @__PURE__ */ Z(vn, {
 				legend: "Relationships",
 				empty: "No relationships are available.",
 				saving: a,
 				idPrefix: `${p}-edge`,
 				items: i.map((e) => ({
 					id: e.id,
-					label: sn(e),
+					label: mn(e),
 					meta: e.relation
 				})),
 				selected: t.selectedEdgeIds,
-				onToggle: (e, n) => c(cn(t, "selectedEdgeIds", e, n))
+				onToggle: (e, n) => c(hn(t, "selectedEdgeIds", e, n))
 			}),
 			/* @__PURE__ */ Q("div", {
 				className: "grid gap-4 sm:grid-cols-2",
@@ -1802,7 +1891,7 @@ function fn({ state: e, value: t, availableNodes: r, availableEdges: i, saving: 
 							...t,
 							disclosure: e.target.value
 						}),
-						options: an.map((e) => ({
+						options: fn.map((e) => ({
 							value: e.value,
 							label: e.label
 						}))
@@ -1935,7 +2024,7 @@ function fn({ state: e, value: t, availableNodes: r, availableEdges: i, saving: 
 }
 //#endregion
 //#region src/components/graph/work/WorkReferenceCard.tsx
-var pn = /* @__PURE__ */ new Set([
+var bn = /* @__PURE__ */ new Set([
 	"view-document",
 	"edit-document",
 	"join-conversation",
@@ -1945,7 +2034,7 @@ var pn = /* @__PURE__ */ new Set([
 	"view-transcript",
 	"view-run"
 ]);
-function mn({ target: e, state: t, node: r, edge: i, unavailableLabel: a, onSelect: o, onOpen: s }) {
+function xn({ target: e, state: t, node: r, edge: i, unavailableLabel: a, onSelect: o, onOpen: s }) {
 	let c = e?.kind === "node" ? r : e?.kind === "edge" ? i : void 0;
 	if (t === "loading") return /* @__PURE__ */ Z("article", {
 		"aria-label": "Shared work reference",
@@ -1965,7 +2054,7 @@ function mn({ target: e, state: t, node: r, edge: i, unavailableLabel: a, onSele
 			children: a ?? "This work item is unavailable."
 		})
 	});
-	let l = e.kind === "node" ? r?.locked ? "Restricted work item" : r?.title : i?.label?.trim() || `${i?.relation ?? "Shared"} relationship`, u = (e.kind === "node" ? r?.capabilities ?? [] : i?.capabilities ?? []).some((e) => pn.has(e)), d = e;
+	let l = e.kind === "node" ? r?.locked ? "Restricted work item" : r?.title : i?.label?.trim() || `${i?.relation ?? "Shared"} relationship`, u = (e.kind === "node" ? r?.capabilities ?? [] : i?.capabilities ?? []).some((e) => bn.has(e)), d = e;
 	return /* @__PURE__ */ Q("article", {
 		"aria-label": "Shared work reference",
 		className: "space-y-3 rounded-lg border border-border bg-surface p-3",
@@ -2000,7 +2089,7 @@ function mn({ target: e, state: t, node: r, edge: i, unavailableLabel: a, onSele
 }
 //#endregion
 //#region src/components/graph/work/WorkActivityTimeline.tsx
-function hn(e, t) {
+function Sn(e, t) {
 	let n = new Intl.DateTimeFormat("en-US", {
 		timeZone: t,
 		year: "numeric",
@@ -2016,12 +2105,12 @@ function hn(e, t) {
 		time: `${r("hour")}:${r("minute")}`
 	};
 }
-function gn(e, t, n, r, i) {
+function Cn(e, t, n, r, i) {
 	let a = t.updatedAt || t.startedAt;
 	if (!a) return null;
 	let o = new Date(a);
 	if (Number.isNaN(o.getTime())) return null;
-	let s = hn(o, i);
+	let s = Sn(o, i);
 	return s.day === r ? {
 		key: `${e}:${t.id}`,
 		selection: {
@@ -2034,7 +2123,7 @@ function gn(e, t, n, r, i) {
 		live: t.status === "running" && !t.endedAt
 	} : null;
 }
-function _n({ day: e, timezone: t, nodes: n, edges: r, selection: i, onSelectionChange: a }) {
+function wn({ day: e, timezone: t, nodes: n, edges: r, selection: i, onSelectionChange: a }) {
 	let [o, s] = X(() => /* @__PURE__ */ new Date());
 	q(() => {
 		let e = window.setInterval(() => s(/* @__PURE__ */ new Date()), 6e4);
@@ -2042,7 +2131,7 @@ function _n({ day: e, timezone: t, nodes: n, edges: r, selection: i, onSelection
 	}, []);
 	let c = J(() => {
 		let i = new Map(n.map((e) => [e.id, e.locked ? "Restricted work item" : e.title.trim() || "Untitled work item"]));
-		return [...n.map((n) => gn("node", n, i.get(n.id), e, t)), ...r.map((n) => gn("edge", n, `${i.get(n.fromId) ?? "Work item"} → ${i.get(n.toId) ?? "Work item"}`, e, t))].filter((e) => e !== null).sort((e, t) => e.minute - t.minute || e.key.localeCompare(t.key));
+		return [...n.map((n) => Cn("node", n, i.get(n.id), e, t)), ...r.map((n) => Cn("edge", n, `${i.get(n.fromId) ?? "Work item"} → ${i.get(n.toId) ?? "Work item"}`, e, t))].filter((e) => e !== null).sort((e, t) => e.minute - t.minute || e.key.localeCompare(t.key));
 	}, [
 		e,
 		t,
@@ -2053,7 +2142,7 @@ function _n({ day: e, timezone: t, nodes: n, edges: r, selection: i, onSelection
 		let t = Math.floor(e.minute / 60), n = l.get(t) ?? [];
 		n.push(e), l.set(t, n);
 	}
-	let u = hn(o, t), d = u.day === e;
+	let u = Sn(o, t), d = u.day === e;
 	return /* @__PURE__ */ Q("div", {
 		className: "rounded-lg border border-border bg-surface px-4 py-3",
 		"aria-label": `Activity on ${e}`,
@@ -2149,24 +2238,24 @@ function _n({ day: e, timezone: t, nodes: n, edges: r, selection: i, onSelection
 }
 //#endregion
 //#region src/components/graph/work/effortLayout.ts
-var vn = .4, yn = .1, bn = vn, xn = .8, Sn = 2, Cn = 0, wn = (e, t, n) => JSON.stringify([
+var Tn = .4, En = .1, Dn = Tn, On = .8, kn = 2, An = 0, jn = (e, t, n) => JSON.stringify([
 	e,
 	t,
 	n
 ]);
-function Tn(e) {
+function Mn(e) {
 	if (!e) return 0;
 	let t = Date.parse(e);
 	return Number.isNaN(t) ? 0 : t;
 }
-var En = /* @__PURE__ */ new Set(["document"]);
-function Dn(e, t, n = {}) {
+var Nn = /* @__PURE__ */ new Set(["document"]);
+function Pn(e, t, n = {}) {
 	let r = n.max ?? 2;
 	if (!Number.isFinite(r) || r <= 0 || e.length <= r) return [...e];
-	let i = new Map(t.map((e) => [e.id, Math.max(Tn(e.updatedAt), Tn(e.startedAt))])), a = e.map((e, t) => ({
+	let i = new Map(t.map((e) => [e.id, Math.max(Mn(e.updatedAt), Mn(e.startedAt))])), a = e.map((e, t) => ({
 		index: t,
 		recency: Math.max(0, ...e.nodeIds.map((e) => i.get(e) ?? 0))
-	})).sort((e, t) => t.recency - e.recency || e.index - t.index), o = a.slice(0, r), s = new Map(t.map((e) => [e.id, e.kind])), c = (t) => e[t].nodeIds.some((e) => En.has(s.get(e)));
+	})).sort((e, t) => t.recency - e.recency || e.index - t.index), o = a.slice(0, r), s = new Map(t.map((e) => [e.id, e.kind])), c = (t) => e[t].nodeIds.some((e) => Nn.has(s.get(e)));
 	if (n.keepLatestMade !== !1 && !o.some((e) => c(e.index))) {
 		let e = a.find((e) => c(e.index));
 		e && (o[o.length - 1] = e);
@@ -2178,7 +2267,7 @@ function Dn(e, t, n = {}) {
 	}
 	return e.filter((e, t) => l.has(t));
 }
-function On(e, t, n, r) {
+function Fn(e, t, n, r) {
 	let i = new Map(e.map((e) => [e.id, e])), a = new Map(t.map((e) => [e.id, e])), o = new Set(r.expandedSourceEfforts), s = new Set(r.reversedEdgeIds), c = r.full ? 28 : 20, l = r.full ? 64 : 36, u = Math.max(240, r.width - 32), d = n.length >= 3 && !r.focusedEffortId, f = r.focusedEffortId ? n.filter((e) => e.id === r.focusedEffortId) : n, p = [];
 	for (let e of f) {
 		let t = [...new Set(e.nodeIds)].filter((e) => i.has(e)), n = new Set(t), l = new Set(e.contextNodeIds?.filter((e) => n.has(e))), u = (d || r.foldedForHeight?.includes(e.id)) && !o.has(e.id) && l.size < t.length ? t.filter((e) => !l.has(e)) : t;
@@ -2219,7 +2308,7 @@ function On(e, t, n, r) {
 			}
 			O.add(n), k.set(e, n);
 		}
-		let j = Math.max(w.length, ...[...k.values()].map((e) => e + 1), 1), M = r.labelledEdgeIds?.some((e) => m.some((t) => t.id === e && k.has(t.from))) ? 132 : 56, N = T.length ? Math.max(...T.map((e) => x(e).width)) : 0, ee = c + (N ? N + M : 0), P = (e) => [...w.filter((t) => E.get(t) === e), ...[...k].filter(([, t]) => t === e).map(([e]) => e)], F = [...Array(j).keys()].map((e) => Math.max(0, ...P(e).map((e) => x(e).height))), I = [...Array(j).keys()].map((e) => 32 + Math.max(1, ...P(e).map((e) => m.filter((t) => t.to === e).length)) * 24), te = F.reduce((e, t, n) => e + t + (n ? I[n] : 0), 56 + c), ne = T.length === 0 && r.height && te > r.height && j > 2 ? F.reduce((e, t, n) => {
+		let j = Math.max(w.length, ...[...k.values()].map((e) => e + 1), 1), M = r.labelledEdgeIds?.some((e) => m.some((t) => t.id === e && k.has(t.from))) ? 132 : 56, N = T.length ? Math.max(...T.map((e) => x(e).width)) : 0, ee = c + (N ? N + M : 0), P = (e) => [...w.filter((t) => E.get(t) === e), ...[...k].filter(([, t]) => t === e).map(([e]) => e)], F = [...Array(j).keys()].map((e) => Math.max(0, ...P(e).map((e) => x(e).height))), I = [...Array(j).keys()].map((e) => 32 + Math.max(1, ...P(e).map((e) => m.filter((t) => t.to === e).length)) * 24), te = F.reduce((e, t, n) => e + t + (n ? I[n] : 0), 56 + c), L = T.length === 0 && r.height && te > r.height && j > 2 ? F.reduce((e, t, n) => {
 			let r = e.run + t + (n ? I[n] : 0);
 			return r < te / 2 ? {
 				row: n + 1,
@@ -2228,16 +2317,16 @@ function On(e, t, n, r) {
 		}, {
 			row: 0,
 			run: 56
-		}).row || Math.ceil(j / 2) : j, L = (e) => e < ne ? 0 : 1, R = F.reduce((e, t, n) => [...e, n === 0 || L(n) !== L(n - 1) ? 56 : e[n - 1] + F[n - 1] + I[n]], []), z = Math.max(0, ...w.map((e) => x(e).width)), B = (e) => ee + L(e) * (z + Math.max(96, M)), V = [];
+		}).row || Math.ceil(j / 2) : j, ne = (e) => e < L ? 0 : 1, R = F.reduce((e, t, n) => [...e, n === 0 || ne(n) !== ne(n - 1) ? 56 : e[n - 1] + F[n - 1] + I[n]], []), z = Math.max(0, ...w.map((e) => x(e).width)), B = (e) => ee + ne(e) * (z + Math.max(96, M)), V = [];
 		for (let t of w) V.push({
-			id: wn(e.id, "node", t),
+			id: jn(e.id, "node", t),
 			entityId: t,
 			x: B(E.get(t)),
 			y: R[E.get(t)],
 			...x(t)
 		});
 		for (let [t, n] of k) V.push({
-			id: wn(e.id, "node", t),
+			id: jn(e.id, "node", t),
 			entityId: t,
 			x: c,
 			y: R[n],
@@ -2262,10 +2351,10 @@ function On(e, t, n, r) {
 				re.set(t.to, n + 1);
 				let r = U.get(t.from), i = U.get(t.to), a = r.x !== i.x, o = a ? "out-right" : "out-bottom", s = a ? "in-left" : "in-top";
 				return {
-					id: wn(e.id, "edge", t.id),
+					id: jn(e.id, "edge", t.id),
 					entityId: t.id,
-					source: wn(e.id, "node", t.from),
-					target: wn(e.id, "node", t.to),
+					source: jn(e.id, "node", t.from),
+					target: jn(e.id, "node", t.to),
 					sourceHandle: o,
 					targetHandle: s,
 					labelX: a ? (r.x + r.width + i.x) / 2 : i.x + i.width / 2 + 44,
@@ -2288,7 +2377,7 @@ function On(e, t, n, r) {
 	}, h = m(!1), g = m(!0), _ = p.length <= 1 || g.zoom <= h.zoom * 1.25 ? h : g;
 	if (r.height && !r.focusedEffortId && _.zoom < .4) {
 		let i = p.filter((e) => e.sourceCount > 0 && e.sourceCount < e.nodes.length && e.collapsedSourceCount === 0 && !o.has(e.id) && !r.foldedForHeight?.includes(e.id));
-		if (i.length) return On(e, t, n, {
+		if (i.length) return Fn(e, t, n, {
 			...r,
 			foldedForHeight: [...r.foldedForHeight ?? [], ...i.map((e) => e.id)]
 		});
@@ -2298,7 +2387,7 @@ function On(e, t, n, r) {
 }
 //#endregion
 //#region src/components/graph/work/WorkActivityNode.tsx
-var kn = "flex items-center justify-center [&>*]:h-full [&>*]:w-full [&_img]:h-full [&_img]:w-full [&_img]:object-contain [&_svg]:h-full [&_svg]:w-full", An = {
+var In = "flex items-center justify-center [&>*]:h-full [&>*]:w-full [&_img]:h-full [&_img]:w-full [&_img]:object-contain [&_svg]:h-full [&_svg]:w-full", Ln = {
 	idle: "bg-border-emphasis",
 	running: "bg-info",
 	waiting: "bg-caution",
@@ -2307,8 +2396,8 @@ var kn = "flex items-center justify-center [&>*]:h-full [&>*]:w-full [&_img]:h-f
 	stopped: "bg-border-emphasis",
 	stale: "bg-border-emphasis"
 };
-function jn({ node: e, detail: n, selected: r, selectedRevisionId: i, live: a, onSelect: o, onFeedback: s }) {
-	let c = e.locked || e.disclosure === "existence" ? void 0 : n, l = i ? c?.artifact?.revisions.find((e) => e.id === i) : c?.artifact?.revisions.at(-1), u = c?.artifact?.pending, d = e.locked ? "Restricted work item" : e.title, f = a && c?.fresh === !0, m = c?.emphasis === "earlier" || c?.emphasis === "input", h = u?.status === "generating", g = !!c?.artifact?.revisions.length && e.status !== "running" && !h, _ = qt[e.kind], v = e.status === "error", b = c?.emphasis === "current" || !m && e.status === "running" && f, x = e.status === "running" && a && !f, S = Ht(e.status, c?.pause), C = x ? "Running · updates delayed" : S ?? e.status, w = c?.lines?.length ? x ? [...c.lines, "Updates delayed"] : c.lines : [C], T = u?.status === "generating" ? `${u.label} generating` : u?.status === "failed" ? `${u.label} generation failed` : e.status === "running" && !f ? "running, updates delayed" : S ? `waiting, ${S}` : e.status, E = {
+function Rn({ node: e, detail: n, selected: r, selectedRevisionId: i, live: a, onSelect: o, onFeedback: s }) {
+	let c = e.locked || e.disclosure === "existence" ? void 0 : n, l = i ? c?.artifact?.revisions.find((e) => e.id === i) : c?.artifact?.revisions.at(-1), u = c?.artifact?.pending, d = e.locked ? "Restricted work item" : e.title, f = a && c?.fresh === !0, m = c?.emphasis === "earlier" || c?.emphasis === "input", h = u?.status === "generating", g = !!c?.artifact?.revisions.length && e.status !== "running" && !h, _ = en[e.kind], v = e.status === "error", b = c?.emphasis === "current" || !m && e.status === "running" && f, x = e.status === "running" && a && !f, S = Yt(e.status, c?.pause), C = x ? "Running · updates delayed" : S ?? e.status, w = c?.lines?.length ? x ? [...c.lines, "Updates delayed"] : c.lines : [C], T = u?.status === "generating" ? `${u.label} generating` : u?.status === "failed" ? `${u.label} generation failed` : e.status === "running" && !f ? "running, updates delayed" : S ? `waiting, ${S}` : e.status, E = {
 		kind: "node",
 		id: e.id,
 		...l ? { revisionId: l.id } : {}
@@ -2341,7 +2430,7 @@ function jn({ node: e, detail: n, selected: r, selectedRevisionId: i, live: a, o
 							/* @__PURE__ */ Z("span", {
 								"aria-hidden": "true",
 								className: t("flex h-5 w-5 shrink-0 items-center justify-center rounded text-xs leading-none", _.chip),
-								children: Kt[e.kind]
+								children: $t[e.kind]
 							}),
 							/* @__PURE__ */ Z("span", {
 								title: d,
@@ -2350,7 +2439,7 @@ function jn({ node: e, detail: n, selected: r, selectedRevisionId: i, live: a, o
 							}),
 							/* @__PURE__ */ Z("span", {
 								"aria-hidden": "true",
-								className: t("h-2 w-2 shrink-0 rounded-full", m ? "bg-border-emphasis" : An[e.status])
+								className: t("h-2 w-2 shrink-0 rounded-full", m ? "bg-border-emphasis" : Ln[e.status])
 							})
 						]
 					}),
@@ -2472,7 +2561,7 @@ function jn({ node: e, detail: n, selected: r, selectedRevisionId: i, live: a, o
 }
 //#endregion
 //#region src/components/graph/work/WorkOmittedGroup.tsx
-var Mn = {
+var zn = {
 	run: "Run",
 	agent: "Agent",
 	document: "Document",
@@ -2484,7 +2573,7 @@ var Mn = {
 	project: "Project",
 	task: "Work item"
 };
-function Nn(e, t) {
+function Bn(e, t) {
 	let n = new Date(e);
 	if (Number.isNaN(n.getTime())) return "";
 	try {
@@ -2500,8 +2589,8 @@ function Nn(e, t) {
 		}).format(n);
 	}
 }
-function Pn({ omitted: e, timezone: r, className: i }) {
-	let { count: a, expanded: o, items: s, loading: c, error: l, hasMore: u, onExpand: d, onCollapse: f, onLoadMore: p } = e, m = a.toLocaleString(), h = Gt();
+function Vn({ omitted: e, timezone: r, className: i }) {
+	let { count: a, expanded: o, items: s, loading: c, error: l, hasMore: u, onExpand: d, onCollapse: f, onLoadMore: p } = e, m = a.toLocaleString(), h = Qt();
 	if (!o) return /* @__PURE__ */ Q("div", {
 		className: t("flex items-center gap-2 rounded-xl border border-dashed border-border bg-surface/90 px-3 py-1.5 shadow-sm", i),
 		"data-testid": "work-omitted-group",
@@ -2554,12 +2643,12 @@ function Pn({ omitted: e, timezone: r, className: i }) {
 						}), /* @__PURE__ */ Q("span", {
 							className: "block text-[12px] text-text-tertiary",
 							children: [
-								h?.[e.kind] ?? Mn[e.kind] ?? e.kind,
+								h?.[e.kind] ?? zn[e.kind] ?? e.kind,
 								" · ",
-								Nn(e.updatedAt, r)
+								Bn(e.updatedAt, r)
 							]
 						})]
-					}), /* @__PURE__ */ Z(Ut, {
+					}), /* @__PURE__ */ Z(Xt, {
 						status: e.status,
 						className: "shrink-0 text-[12px]"
 					})]
@@ -2593,24 +2682,24 @@ function Pn({ omitted: e, timezone: r, className: i }) {
 }
 //#endregion
 //#region src/components/graph/work/WorkActivityCanvas.tsx
-var Fn = 24, In = 56, Ln = "!h-1.5 !w-1.5 !min-h-0 !min-w-0 !border-0 !bg-border-emphasis";
-function Rn({ data: e, selected: t }) {
+var Hn = 24, Un = 56, Wn = "!h-1.5 !w-1.5 !min-h-0 !min-w-0 !border-0 !bg-border-emphasis";
+function Gn({ data: e, selected: t }) {
 	return /* @__PURE__ */ Q(Me, { children: [
 		/* @__PURE__ */ Z(Le, {
 			type: "target",
 			id: "in-left",
 			position: $.Left,
 			isConnectable: !1,
-			className: Ln
+			className: Wn
 		}),
 		/* @__PURE__ */ Z(Le, {
 			type: "target",
 			id: "in-top",
 			position: $.Top,
 			isConnectable: !1,
-			className: Ln
+			className: Wn
 		}),
-		/* @__PURE__ */ Z(jn, {
+		/* @__PURE__ */ Z(Rn, {
 			node: e.entity,
 			detail: e.detail,
 			live: e.live,
@@ -2624,18 +2713,18 @@ function Rn({ data: e, selected: t }) {
 			id: "out-right",
 			position: $.Right,
 			isConnectable: !1,
-			className: Ln
+			className: Wn
 		}),
 		/* @__PURE__ */ Z(Le, {
 			type: "source",
 			id: "out-bottom",
 			position: $.Bottom,
 			isConnectable: !1,
-			className: Ln
+			className: Wn
 		})
 	] });
 }
-function zn({ data: e }) {
+function Kn({ data: e }) {
 	return /* @__PURE__ */ Z(re, {
 		tone: "surface",
 		titleText: e.title,
@@ -2683,7 +2772,7 @@ function zn({ data: e }) {
 		})
 	});
 }
-function Bn(e) {
+function qn(e) {
 	let n = e.data;
 	return n ? /* @__PURE__ */ Q(Me, { children: [/* @__PURE__ */ Z(Te, {
 		...e,
@@ -2706,16 +2795,16 @@ function Bn(e) {
 		})
 	}) })] }) : null;
 }
-var Vn = {
-	activity: Rn,
-	effort: zn
-}, Hn = { activity: Bn }, Un = {
+var Jn = {
+	activity: Gn,
+	effort: Kn
+}, Yn = { activity: qn }, Xn = {
 	ArrowRight: [1, 0],
 	ArrowLeft: [-1, 0],
 	ArrowDown: [0, 1],
 	ArrowUp: [0, -1]
 };
-function Wn(e, t, [n, r]) {
+function Zn(e, t, [n, r]) {
 	let i = e.left + e.width / 2, a = e.top + e.height / 2, o = null;
 	for (let { element: e, rect: s } of t) {
 		let t = s.left + s.width / 2 - i, c = s.top + s.height / 2 - a, l = t * n + c * r;
@@ -2728,7 +2817,7 @@ function Wn(e, t, [n, r]) {
 	}
 	return o?.element ?? null;
 }
-function Gn(e) {
+function Qn(e) {
 	let { activity: t, nodes: r, edges: i, selection: a, viewport: o, onViewportChange: s, onSelectionChange: c, background: l = "ripple-grid", onViewAsList: u, maxEfforts: d = 2 } = e, f = Y(null), [m, h] = X({
 		width: 640,
 		height: 480
@@ -2745,7 +2834,7 @@ function Gn(e) {
 		});
 		return t.observe(e), () => t.disconnect();
 	}, []);
-	let T = [...Object.keys(t.edgeLabels ?? {}), ...t.failedEdgeIds ?? []].sort().join("\0"), E = a?.kind === "node" ? a.id : void 0, D = S.focusedEffortId ?? (E ? t.efforts.find((e) => e.nodeIds.includes(E))?.id ?? null : null), O = J(() => Dn(t.efforts, r, {
+	let T = [...Object.keys(t.edgeLabels ?? {}), ...t.failedEdgeIds ?? []].sort().join("\0"), E = a?.kind === "node" ? a.id : void 0, D = S.focusedEffortId ?? (E ? t.efforts.find((e) => e.nodeIds.includes(E))?.id ?? null : null), O = J(() => Pn(t.efforts, r, {
 		max: d,
 		keepEffortId: D
 	}), [
@@ -2753,7 +2842,7 @@ function Gn(e) {
 		r,
 		d,
 		D
-	]), k = J(() => On(r, i, O, {
+	]), k = J(() => Fn(r, i, O, {
 		width: m.width,
 		height: m.height,
 		full: t.mode === "full",
@@ -2782,10 +2871,10 @@ function Gn(e) {
 			height: Math.max(1, ...k.map((e) => e.y + e.height)) - t
 		};
 	}, [k]), j = K((e, t) => e <= m.width - 48 ? (m.width - e) / 2 - t : 24 - t, [m]), M = K(() => {
-		let { left: e, top: t, width: n, height: r } = A, i = Math.max(1, m.height - Fn - In), a = Math.max(yn, Math.min(1.2, (m.width - 48) / n, i / r));
+		let { left: e, top: t, width: n, height: r } = A, i = Math.max(1, m.height - Hn - Un), a = Math.max(En, Math.min(1.2, (m.width - 48) / n, i / r));
 		return {
 			x: j(n * a, e * a),
-			y: Fn + Math.max(0, (i - r * a) / 2) - t * a,
+			y: Hn + Math.max(0, (i - r * a) / 2) - t * a,
 			zoom: a
 		};
 	}, [
@@ -2795,10 +2884,10 @@ function Gn(e) {
 	]), N = d !== 0, ee = K(() => {
 		let e = M();
 		if (!N) return e;
-		let { left: t, top: n, width: r } = A, i = Math.max(e.zoom, Math.min(xn, (m.width - 48) / r));
+		let { left: t, top: n, width: r } = A, i = Math.max(e.zoom, Math.min(On, (m.width - 48) / r));
 		return i <= e.zoom ? e : {
 			x: j(r * i, t * i),
-			y: Fn - n * i,
+			y: Hn - n * i,
 			zoom: i
 		};
 	}, [
@@ -2821,7 +2910,7 @@ function Gn(e) {
 		return null;
 	}, [k, E]), F = Math.max(1, m.width - w), I = K((e) => {
 		if (!P) return e;
-		let t = Math.max(e.zoom, Math.min(xn, (F - 48) / P.width));
+		let t = Math.max(e.zoom, Math.min(On, (F - 48) / P.width));
 		return {
 			x: F / 2 - (P.x + P.width / 2) * t,
 			y: m.height / 2 - (P.y + P.height / 2) * t,
@@ -2885,11 +2974,11 @@ function Gn(e) {
 		I,
 		s
 	]);
-	let ne = (e) => C({
+	let L = (e) => C({
 		...S,
 		focusedEffortId: S.focusedEffortId === e ? null : e,
 		overviewViewport: S.focusedEffortId ? S.overviewViewport : o
-	}), L = new Map(r.map((e) => [e.id, e])), R = new Map(i.map((e) => [e.id, e])), z = t.window.following, B = new Set(z ? t.activeEdgeIds : []), V = new Set(t.failedEdgeIds ?? []), H = [], U = [];
+	}), ne = new Map(r.map((e) => [e.id, e])), R = new Map(i.map((e) => [e.id, e])), z = t.window.following, B = new Set(z ? t.activeEdgeIds : []), V = new Set(t.failedEdgeIds ?? []), H = [], U = [];
 	for (let e of k) {
 		let n = JSON.stringify(["effort", e.id]), r = S.expandedSourceEfforts.includes(e.id);
 		H.push({
@@ -2909,12 +2998,12 @@ function Gn(e) {
 			data: {
 				title: e.title,
 				subtitle: e.subtitle,
-				live: z && e.nodes.some((e) => L.get(e.entityId)?.status === "running"),
+				live: z && e.nodes.some((e) => ne.get(e.entityId)?.status === "running"),
 				sources: !S.focusedEffortId && (e.collapsedSourceCount > 0 || r) ? e.sourceCount : 0,
 				expanded: r,
 				focused: S.focusedEffortId === e.id,
 				cycle: e.cyclicNodeIds.length > 0,
-				onFocus: () => ne(e.id),
+				onFocus: () => L(e.id),
 				onSources: () => C({
 					...S,
 					expandedSourceEfforts: r ? S.expandedSourceEfforts.filter((t) => t !== e.id) : [...S.expandedSourceEfforts, e.id]
@@ -2934,7 +3023,7 @@ function Gn(e) {
 			selected: a?.kind === "node" && a.id === r.entityId,
 			focusable: !1,
 			data: {
-				entity: L.get(r.entityId),
+				entity: ne.get(r.entityId),
 				detail: t.details?.[r.entityId],
 				revisionId: a?.kind === "node" && a.id === r.entityId ? a.revisionId : void 0,
 				live: z,
@@ -2973,17 +3062,17 @@ function Gn(e) {
 			});
 		}
 	}
-	let re = new Map(H.filter((e) => e.type === "activity").map((e) => [e.id, e.data.entity.id])), W = Math.min(vn, o.zoom), ae = (e) => s({
+	let re = new Map(H.filter((e) => e.type === "activity").map((e) => [e.id, e.data.entity.id])), W = Math.min(Tn, o.zoom), ae = (e) => s({
 		...o,
 		zoom: Math.max(W, Math.min(2.5, o.zoom * e))
-	}), oe = o.zoom < bn, ce = (e) => {
-		let t = Un[e.key], n = t && e.target instanceof HTMLElement ? e.target.closest("[data-work-card]") : null, r = f.current;
+	}), oe = o.zoom < Dn, ce = (e) => {
+		let t = Xn[e.key], n = t && e.target instanceof HTMLElement ? e.target.closest("[data-work-card]") : null, r = f.current;
 		if (!t || !n || !r || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
 		e.preventDefault(), e.stopPropagation();
 		let i = [...r.querySelectorAll("[data-work-card]")].filter((e) => e !== n).map((e) => ({
 			element: e,
 			rect: e.getBoundingClientRect()
-		})), a = Wn(n.getBoundingClientRect(), i, t);
+		})), a = Zn(n.getBoundingClientRect(), i, t);
 		if (!a) return;
 		a.focus({ preventScroll: !0 });
 		let c = r.getBoundingClientRect(), l = a.getBoundingClientRect(), u = c.right - w;
@@ -3009,8 +3098,8 @@ function Gn(e) {
 			/* @__PURE__ */ Z(ze, {
 				nodes: H,
 				edges: U,
-				nodeTypes: Vn,
-				edgeTypes: Hn,
+				nodeTypes: Jn,
+				edgeTypes: Yn,
 				viewport: o,
 				onViewportChange: s,
 				onPaneClick: () => c(null),
@@ -3061,7 +3150,7 @@ function Gn(e) {
 						"data-testid": "work-activity-zoom-hint-list",
 						children: "View as accessible list"
 					})]
-				}), t.omitted && /* @__PURE__ */ Z(Pn, {
+				}), t.omitted && /* @__PURE__ */ Z(Vn, {
 					omitted: t.omitted,
 					timezone: e.timezone,
 					className: "pointer-events-auto nodrag nopan"
@@ -3094,7 +3183,7 @@ function Gn(e) {
 		]
 	});
 }
-function Kn({ live: e }) {
+function $n({ live: e }) {
 	return /* @__PURE__ */ Z("ul", {
 		"aria-label": "Activity emphasis legend",
 		className: "hidden items-center gap-2 text-xs text-text-tertiary @xl:flex",
@@ -3126,24 +3215,24 @@ function Kn({ live: e }) {
 }
 //#endregion
 //#region src/components/graph/work/WorkActivityHeader.tsx
-var qn = [{
+var er = [{
 	id: "activity",
 	label: "Activity"
 }, {
 	id: "lab",
 	label: "Computer Lab"
-}], Jn = [
+}], tr = [
 	1,
 	2,
 	3,
 	5
-], Yn = "all";
-function Xn({ title: e, subtitle: n, expanded: r = !1, onExpand: i, onPopOut: a, onClose: o, actions: s, view: c = "activity", onViewChange: l, viewNote: u, effortCount: d = 0, maxEfforts: f, onMaxEffortsChange: m, className: h, "data-testid": g = "work-activity-header" }) {
-	let _ = !!m && d > 1, v = f ?? 0, y = Number.isFinite(v) && v > 0 && v < d, b = [...[.../* @__PURE__ */ new Set([...Jn, ...y ? [v] : []])].filter((e) => e < d).sort((e, t) => e - t).map((e) => ({
+], nr = "all";
+function rr({ title: e, subtitle: n, expanded: r = !1, onExpand: i, onPopOut: a, onClose: o, actions: s, view: c = "activity", onViewChange: l, viewNote: u, effortCount: d = 0, maxEfforts: f, onMaxEffortsChange: m, className: h, "data-testid": g = "work-activity-header" }) {
+	let _ = !!m && d > 1, v = f ?? 0, y = Number.isFinite(v) && v > 0 && v < d, b = [...[.../* @__PURE__ */ new Set([...tr, ...y ? [v] : []])].filter((e) => e < d).sort((e, t) => e - t).map((e) => ({
 		value: String(e),
 		label: `Show ${e} of ${d} activities`
 	})), {
-		value: Yn,
+		value: nr,
 		label: `All ${d} activities`
 	}], S = /* @__PURE__ */ Q("header", {
 		"data-testid": g,
@@ -3235,7 +3324,7 @@ function Xn({ title: e, subtitle: n, expanded: r = !1, onExpand: i, onPopOut: a,
 			className: "@container flex shrink-0 items-center gap-2.5 border-b border-border bg-surface px-3 py-1.5",
 			children: [
 				l && /* @__PURE__ */ Z(R, {
-					items: qn,
+					items: er,
 					value: c,
 					onValueChange: (e) => l(e),
 					variant: "segmented",
@@ -3250,8 +3339,8 @@ function Xn({ title: e, subtitle: n, expanded: r = !1, onExpand: i, onPopOut: a,
 					"aria-label": "Activities shown",
 					"data-testid": `${g}-max-efforts`,
 					options: b,
-					value: y ? String(v) : Yn,
-					onChange: (e) => m(e.target.value === Yn ? 0 : Number(e.target.value))
+					value: y ? String(v) : nr,
+					onChange: (e) => m(e.target.value === nr ? 0 : Number(e.target.value))
 				}),
 				u && /* @__PURE__ */ Z("span", {
 					className: "hidden min-w-0 truncate text-[12px] text-text-tertiary @lg:inline",
@@ -3264,9 +3353,9 @@ function Xn({ title: e, subtitle: n, expanded: r = !1, onExpand: i, onPopOut: a,
 }
 //#endregion
 //#region src/components/graph/work/WorkKindLegend.tsx
-var Zn = (e, t, n) => `${e} ${e === 1 ? t : n}`;
-function Qn({ nodes: e, edges: n, kindLabels: r, className: i, "data-testid": a = "work-kind-legend" }) {
-	let o = Yt(e), s = Gt(), c = (e) => r?.[e] ?? s?.[e] ?? Jt[e];
+var ir = (e, t, n) => `${e} ${e === 1 ? t : n}`;
+function ar({ nodes: e, edges: n, kindLabels: r, className: i, "data-testid": a = "work-kind-legend" }) {
+	let o = nn(e), s = Qt(), c = (e) => r?.[e] ?? s?.[e] ?? tn[e];
 	return /* @__PURE__ */ Q("span", {
 		className: t("flex min-w-0 items-center gap-3 text-[12px] text-text-tertiary", i),
 		"data-testid": a,
@@ -3285,8 +3374,8 @@ function Qn({ nodes: e, edges: n, kindLabels: r, className: i, "data-testid": a 
 					children: [
 						/* @__PURE__ */ Z("span", {
 							"aria-hidden": "true",
-							className: t("flex h-4 w-4 items-center justify-center rounded text-[10px] leading-none", qt[e].chip),
-							children: Kt[e]
+							className: t("flex h-4 w-4 items-center justify-center rounded text-[10px] leading-none", en[e].chip),
+							children: $t[e]
 						}),
 						/* @__PURE__ */ Z("span", {
 							"aria-hidden": "true",
@@ -3307,16 +3396,16 @@ function Qn({ nodes: e, edges: n, kindLabels: r, className: i, "data-testid": a 
 			"data-nodes": e.length,
 			"data-edges": n.length,
 			children: [
-				Zn(e.length, "item", "items"),
+				ir(e.length, "item", "items"),
 				" · ",
-				Zn(n.length, "link", "links")
+				ir(n.length, "link", "links")
 			]
 		})]
 	});
 }
 //#endregion
 //#region src/components/graph/work/WorkArtifactInspector.tsx
-function $n(e, t) {
+function or(e, t) {
 	let n = t.revisionId ? e.revisions.find((e) => e.id === t.revisionId) : e.revisions.at(-1), r = n?.slides ?? [];
 	return {
 		revision: n,
@@ -3324,8 +3413,8 @@ function $n(e, t) {
 		slide: r.find((e) => e.id === t.anchorId) ?? r.find((e) => e.id === n?.anchorId) ?? r[0]
 	};
 }
-function er({ node: e, artifact: r, selection: i, onSelectionChange: a, onOpen: o, onReference: s, quiet: c = !1 }) {
-	let l = Ae(), { revision: u, slides: d, slide: f } = $n(r, i), m = f ? d.indexOf(f) : -1, h = {
+function sr({ node: e, artifact: r, selection: i, onSelectionChange: a, onOpen: o, onReference: s, quiet: c = !1 }) {
+	let l = Ae(), { revision: u, slides: d, slide: f } = or(r, i), m = f ? d.indexOf(f) : -1, h = {
 		...i,
 		revisionId: u?.id,
 		anchorId: f?.id ?? u?.anchorId
@@ -3394,7 +3483,7 @@ function er({ node: e, artifact: r, selection: i, onSelectionChange: a, onOpen: 
 				children: [
 					/* @__PURE__ */ Z("div", {
 						"aria-label": `${u.label} preview`,
-						className: t("aspect-video overflow-hidden rounded-lg border border-border bg-surface", kn),
+						className: t("aspect-video overflow-hidden rounded-lg border border-border bg-surface", In),
 						children: f?.preview ?? u.preview ?? /* @__PURE__ */ Z("span", {
 							className: "flex h-full items-center justify-center text-sm text-text-secondary",
 							children: "Preview unavailable"
@@ -3474,7 +3563,7 @@ function er({ node: e, artifact: r, selection: i, onSelectionChange: a, onOpen: 
 }
 //#endregion
 //#region src/components/graph/work/WorkComputePane.tsx
-var tr = Oe(() => import("./ChatLabTerminal-C_tZ1xQW.js")), nr = {
+var cr = Oe(() => import("./ChatLabTerminal-C_tZ1xQW.js")), lr = {
 	planning: {
 		label: "PLANNING",
 		pill: "info",
@@ -3531,7 +3620,7 @@ var tr = Oe(() => import("./ChatLabTerminal-C_tZ1xQW.js")), nr = {
 		busy: !1,
 		tone: "info"
 	}
-}, rr = {
+}, ur = {
 	pending: {
 		dot: "bg-border-emphasis",
 		text: "text-text-tertiary",
@@ -3557,7 +3646,7 @@ var tr = Oe(() => import("./ChatLabTerminal-C_tZ1xQW.js")), nr = {
 		text: "text-text-tertiary line-through",
 		word: "Skipped"
 	}
-}, ir = {
+}, dr = {
 	prompt: {
 		glyph: "$",
 		text: "text-code-green"
@@ -3578,7 +3667,7 @@ var tr = Oe(() => import("./ChatLabTerminal-C_tZ1xQW.js")), nr = {
 		glyph: "·",
 		text: "text-code-subtle"
 	}
-}, ar = {
+}, fr = {
 	command: {
 		glyph: "$",
 		text: "text-code-mauve"
@@ -3608,34 +3697,34 @@ var tr = Oe(() => import("./ChatLabTerminal-C_tZ1xQW.js")), nr = {
 		text: "text-code-yellow"
 	}
 };
-function or(e) {
+function pr(e) {
 	let t = 2166136261;
 	for (let n = 0; n < e.length; n += 1) t ^= e.charCodeAt(n), t = Math.imul(t, 16777619);
 	return t >>> 0;
 }
-function sr(e) {
+function mr(e) {
 	let t = new Date(e);
 	return Number.isNaN(t.getTime()) ? "" : t.toLocaleTimeString([], { hour12: !1 });
 }
-function cr(e) {
+function hr(e) {
 	if (e == null || !Number.isFinite(e) || e < 0) return "";
 	let t = Math.round(e / 1e3);
 	if (t < 60) return `${t}s`;
 	let n = Math.floor(t / 60);
 	return n < 60 ? t % 60 ? `${n}m ${t % 60}s` : `${n}m` : `${Math.floor(n / 60)}h ${String(n % 60).padStart(2, "0")}m`;
 }
-function lr(e) {
-	let t = rr[e.status].word, n = cr(e.elapsedMs);
+function gr(e) {
+	let t = ur[e.status].word, n = hr(e.elapsedMs);
 	return n ? e.status === "running" ? `${t} · ${n} elapsed` : `${t} · ${n}` : t;
 }
-function ur(e) {
+function _r(e) {
 	let { metrics: t, task: n } = e, r = t.contextBudgetTokens;
 	return {
 		id: e.label,
 		label: e.label,
 		sessionId: e.shell?.sessionId ?? "",
 		createdAt: n.startedAt ?? "",
-		status: nr[e.status].box,
+		status: lr[e.status].box,
 		...e.project ? { project: e.project } : {},
 		...e.stopsInMs == null ? {} : { stopsInMs: e.stopsInMs },
 		...r ? { contextUsed: Math.min(1, Math.max(0, t.contextTokens / r)) } : {},
@@ -3652,7 +3741,7 @@ function ur(e) {
 		currentTask: e.workItem ? `${e.workItem.key} · ${n.title}` : n.title
 	};
 }
-function dr({ label: e, value: t, title: n }) {
+function vr({ label: e, value: t, title: n }) {
 	return /* @__PURE__ */ Q("div", {
 		className: "min-w-0 rounded-md border border-border bg-surface-inset px-2 py-1.5",
 		children: [/* @__PURE__ */ Z("span", {
@@ -3665,7 +3754,7 @@ function dr({ label: e, value: t, title: n }) {
 		})]
 	});
 }
-function fr({ label: e, trailing: t, children: n }) {
+function yr({ label: e, trailing: t, children: n }) {
 	return /* @__PURE__ */ Q("section", {
 		"data-ui-part": "",
 		className: "space-y-1.5 rounded-md border border-border p-2.5",
@@ -3681,7 +3770,7 @@ function fr({ label: e, trailing: t, children: n }) {
 		}), n]
 	});
 }
-function pr({ lines: e, running: n, label: r, environment: i, seed: a, testId: o }) {
+function br({ lines: e, running: n, label: r, environment: i, seed: a, testId: o }) {
 	return /* @__PURE__ */ Q("div", {
 		"data-testid": o,
 		className: "overflow-hidden rounded-md border border-code-border bg-code-bg font-mono text-[11px] leading-relaxed",
@@ -3714,7 +3803,7 @@ function pr({ lines: e, running: n, label: r, environment: i, seed: a, testId: o
 			"data-testid": `${o}-particles`,
 			children: [
 				e.map((e, n) => {
-					let r = ir[e.glyph] ?? ir.text;
+					let r = dr[e.glyph] ?? dr.text;
 					return /* @__PURE__ */ Q("p", {
 						className: "flex gap-1.5",
 						children: [/* @__PURE__ */ Z("span", {
@@ -3743,12 +3832,12 @@ function pr({ lines: e, running: n, label: r, environment: i, seed: a, testId: o
 		})]
 	});
 }
-function mr({ compute: e, banner: r, className: i, "data-testid": a = "work-compute-pane" }) {
-	let [o, c] = X("activity"), [l, u] = X([]), d = nr[e.status] ?? nr.running, { metrics: f, task: p } = e, m = e.runtime === "agentcore-microvm" ? "AgentCore microVM" : "Local runtime", h = J(() => ur(e), [e]), g = J(() => or(e.shell?.sessionId ?? e.label), [e.shell?.sessionId, e.label]), _ = f.contextBudgetTokens, v = _ ? `${Math.round(f.contextTokens / _ * 100)}% (${ye(_)})` : ye(f.contextTokens), y = J(() => e.events.map((e) => {
-		let n = l.includes(e.id), r = ar[e.kind] ?? ar.text;
+function xr({ compute: e, banner: r, className: i, "data-testid": a = "work-compute-pane" }) {
+	let [o, c] = X("activity"), [l, u] = X([]), d = lr[e.status] ?? lr.running, { metrics: f, task: p } = e, m = e.runtime === "agentcore-microvm" ? "AgentCore microVM" : "Local runtime", h = J(() => _r(e), [e]), g = J(() => pr(e.shell?.sessionId ?? e.label), [e.shell?.sessionId, e.label]), _ = f.contextBudgetTokens, v = _ ? `${Math.round(f.contextTokens / _ * 100)}% (${ye(_)})` : ye(f.contextTokens), y = J(() => e.events.map((e) => {
+		let n = l.includes(e.id), r = fr[e.kind] ?? fr.text;
 		return {
 			id: e.id,
-			timestamp: sr(e.at),
+			timestamp: mr(e.at),
 			...e.kind === "error" ? { level: "error" } : {},
 			message: /* @__PURE__ */ Q("span", {
 				className: "flex flex-wrap items-baseline gap-1.5",
@@ -3879,7 +3968,7 @@ function mr({ compute: e, banner: r, className: i, "data-testid": a = "work-comp
 							children: e.shared ? "Shared with you" : "Yours"
 						})]
 					}),
-					/* @__PURE__ */ Z(ne, {
+					/* @__PURE__ */ Z(L, {
 						state: d.pill,
 						label: d.label,
 						size: "sm",
@@ -3938,21 +4027,21 @@ function mr({ compute: e, banner: r, className: i, "data-testid": a = "work-comp
 				className: "grid grid-cols-2 gap-2",
 				"data-testid": `${a}-metrics`,
 				children: [
-					/* @__PURE__ */ Z(dr, {
+					/* @__PURE__ */ Z(vr, {
 						label: "Model",
 						value: Se(f.model),
 						title: f.model
 					}),
-					/* @__PURE__ */ Z(dr, {
+					/* @__PURE__ */ Z(vr, {
 						label: "Cost",
 						value: f.costUsd == null ? "—" : `$${f.costUsd.toFixed(4)}`
 					}),
-					/* @__PURE__ */ Z(dr, {
+					/* @__PURE__ */ Z(vr, {
 						label: "Context",
 						value: v,
 						title: `${f.contextTokens} tokens used`
 					}),
-					/* @__PURE__ */ Z(dr, {
+					/* @__PURE__ */ Z(vr, {
 						label: "Environment",
 						value: p.environment
 					})
@@ -4069,14 +4158,14 @@ function mr({ compute: e, banner: r, className: i, "data-testid": a = "work-comp
 							className: "rounded-md border border-code-border bg-code-bg px-2 py-6 text-center font-mono text-[11px] text-code-muted",
 							children: "Loading terminal…"
 						}),
-						children: /* @__PURE__ */ Z(tr, {
+						children: /* @__PURE__ */ Z(cr, {
 							sessionId: e.shell.sessionId,
 							shellUrl: e.shell.shellUrl,
 							className: "flex h-72 min-h-0 flex-col overflow-hidden rounded-md border border-code-border",
 							"data-testid": `${a}-terminal`
 						})
 					}) : /* @__PURE__ */ Q(Me, { children: [
-						/* @__PURE__ */ Z(pr, {
+						/* @__PURE__ */ Z(br, {
 							lines: e.terminalPreview.lines,
 							running: e.terminalPreview.running,
 							label: e.label,
@@ -4110,14 +4199,14 @@ function mr({ compute: e, banner: r, className: i, "data-testid": a = "work-comp
 				when: w,
 				className: "space-y-3",
 				children: [
-					/* @__PURE__ */ Z(fr, {
+					/* @__PURE__ */ Z(yr, {
 						label: "Progress",
 						trailing: `${e.progress.length} ${e.progress.length === 1 ? "step" : "steps"}`,
 						children: e.progress.length ? /* @__PURE__ */ Z("ol", {
 							className: "space-y-1.5",
 							"data-testid": `${a}-progress`,
 							children: e.progress.map((e) => {
-								let n = rr[e.status];
+								let n = ur[e.status];
 								return /* @__PURE__ */ Q("li", {
 									"data-state": e.status,
 									className: "flex items-baseline gap-2 text-[12px]",
@@ -4133,7 +4222,7 @@ function mr({ compute: e, banner: r, className: i, "data-testid": a = "work-comp
 										}),
 										/* @__PURE__ */ Z("span", {
 											className: "shrink-0 text-[11px] tabular-nums text-text-tertiary",
-											children: lr(e)
+											children: gr(e)
 										})
 									]
 								}, e.id);
@@ -4143,7 +4232,7 @@ function mr({ compute: e, banner: r, className: i, "data-testid": a = "work-comp
 							children: "No plan was recorded for this session."
 						})
 					}),
-					/* @__PURE__ */ Z(fr, {
+					/* @__PURE__ */ Z(yr, {
 						label: "Artifacts",
 						trailing: `${e.artifacts.length} ${e.artifacts.length === 1 ? "file" : "files"}`,
 						children: e.artifacts.length ? /* @__PURE__ */ Z("ul", {
@@ -4172,7 +4261,7 @@ function mr({ compute: e, banner: r, className: i, "data-testid": a = "work-comp
 							children: "This session has not written a file you can see."
 						})
 					}),
-					e.workItem && /* @__PURE__ */ Z(fr, {
+					e.workItem && /* @__PURE__ */ Z(yr, {
 						label: "Work item",
 						children: (() => {
 							let t = e.workItem, n = /* @__PURE__ */ Q(Me, { children: [/* @__PURE__ */ Q("span", {
@@ -4223,7 +4312,7 @@ function mr({ compute: e, banner: r, className: i, "data-testid": a = "work-comp
 }
 //#endregion
 //#region src/components/graph/work/WorkNodePane.tsx
-var hr = {
+var Sr = {
 	info: {
 		card: "border-info-border bg-info-bg",
 		dot: "bg-info",
@@ -4240,8 +4329,8 @@ var hr = {
 		title: "text-danger-fg"
 	}
 };
-function gr({ banner: e }) {
-	let n = hr[e.tone];
+function Cr({ banner: e }) {
+	let n = Sr[e.tone];
 	return /* @__PURE__ */ Q("div", {
 		role: "status",
 		className: t("flex gap-2 rounded-md border p-2.5", n.card),
@@ -4262,7 +4351,7 @@ function gr({ banner: e }) {
 		})]
 	});
 }
-function _r({ label: e, children: t }) {
+function wr({ label: e, children: t }) {
 	return /* @__PURE__ */ Q("section", {
 		"data-ui-part": "",
 		className: "space-y-1.5",
@@ -4272,7 +4361,7 @@ function _r({ label: e, children: t }) {
 		}), t]
 	});
 }
-function vr({ item: e, onSelect: t }) {
+function Tr({ item: e, onSelect: t }) {
 	let n = /* @__PURE__ */ Q(Me, { children: [
 		/* @__PURE__ */ Z("span", {
 			"aria-hidden": "true",
@@ -4306,7 +4395,7 @@ function vr({ item: e, onSelect: t }) {
 		children: n
 	});
 }
-function yr({ transcript: e, onSelect: t }) {
+function Er({ transcript: e, onSelect: t }) {
 	let n = Ae(), [r, i] = X("transcript"), a = e.ask;
 	return /* @__PURE__ */ Q("div", {
 		className: "space-y-3",
@@ -4356,7 +4445,7 @@ function yr({ transcript: e, onSelect: t }) {
 				idPrefix: n,
 				id: "ask",
 				when: r,
-				children: /* @__PURE__ */ Z(br, {
+				children: /* @__PURE__ */ Z(Dr, {
 					ask: a,
 					onSelect: t
 				})
@@ -4364,7 +4453,7 @@ function yr({ transcript: e, onSelect: t }) {
 		]
 	});
 }
-function br({ ask: e, onSelect: t }) {
+function Dr({ ask: e, onSelect: t }) {
 	let [r, i] = X(""), [a, o] = X(null), [s, c] = X(null), [l, u] = X(!1);
 	if (!e.enabled) return /* @__PURE__ */ Z("p", {
 		className: "text-sm text-text-secondary",
@@ -4430,7 +4519,7 @@ function br({ ask: e, onSelect: t }) {
 							variant: "secondary",
 							onClick: () => t(e.selection),
 							children: [e.label, " ↗"]
-						}, e.id) : /* @__PURE__ */ Z(Cr, { children: e.label }, e.id))
+						}, e.id) : /* @__PURE__ */ Z(Ar, { children: e.label }, e.id))
 					}),
 					a.note && /* @__PURE__ */ Z("p", {
 						className: "text-[11px] text-text-tertiary",
@@ -4441,14 +4530,14 @@ function br({ ask: e, onSelect: t }) {
 		]
 	});
 }
-function xr(e) {
+function Or(e) {
 	return e.replace(/\s+/g, " ").trim().toLowerCase();
 }
-function Sr(e, t) {
-	let n = xr(e);
-	return !n || t.some((e) => !!e && (xr(e) === n || n.length >= 8 && xr(e).includes(n)));
+function kr(e, t) {
+	let n = Or(e);
+	return !n || t.some((e) => !!e && (Or(e) === n || n.length >= 8 && Or(e).includes(n)));
 }
-function Cr({ children: e, title: t, tone: n }) {
+function Ar({ children: e, title: t, tone: n }) {
 	return /* @__PURE__ */ Z(s, {
 		size: "sm",
 		className: "max-w-full min-w-0",
@@ -4460,15 +4549,15 @@ function Cr({ children: e, title: t, tone: n }) {
 		})
 	});
 }
-function wr({ node: e, detail: r, selection: i, onSelectionChange: a, onClose: o, onOpen: s, onReference: c, live: l, headerAccessory: u, className: d, "data-testid": f = "activity-inspector" }) {
-	let m = e.locked || e.disclosure === "existence", h = m ? void 0 : r, g = e.locked ? "Restricted work item" : e.title, _ = h?.sections, v = h?.artifact ? $n(h.artifact, i) : void 0, y = v?.revision ? {
+function jr({ node: e, detail: r, selection: i, onSelectionChange: a, onClose: o, onOpen: s, onReference: c, live: l, headerAccessory: u, className: d, "data-testid": f = "activity-inspector" }) {
+	let m = e.locked || e.disclosure === "existence", h = m ? void 0 : r, g = e.locked ? "Restricted work item" : e.title, _ = h?.sections, v = h?.artifact ? or(h.artifact, i) : void 0, y = v?.revision ? {
 		...i,
 		revisionId: v.revision.id,
 		anchorId: v.slide?.id ?? i.anchorId ?? v.revision.anchorId
-	} : { ...i }, b = h?.compute, S = h?.banner?.description && Sr(h.banner.description, [g, h.subtitle]) ? {
+	} : { ...i }, b = h?.compute, S = h?.banner?.description && kr(h.banner.description, [g, h.subtitle]) ? {
 		tone: h.banner.tone,
 		title: h.banner.title
-	} : h?.banner, C = S && Sr(S.title, [g]) ? S.description ? {
+	} : h?.banner, C = S && kr(S.title, [g]) ? S.description ? {
 		tone: S.tone,
 		title: S.description
 	} : void 0 : S, w = !m && !!l && e.status === "running" && h?.fresh !== !0, T = w ? h?.subtitle ? `${h.subtitle} · updates delayed` : "Running · updates delayed" : h?.subtitle, E = !!b || !!h?.artifact || !!h?.transcript, D = [
@@ -4477,7 +4566,7 @@ function wr({ node: e, detail: r, selection: i, onSelectionChange: a, onClose: o
 		_?.description,
 		h?.subtitle,
 		h?.excerpt
-	], O = E ? [] : (h?.lines ?? []).filter((e, t, n) => n.indexOf(e) === t && !Sr(e, D)), k = E ? void 0 : h?.excerpt, A = h?.actions ?? [], j = !!s && !!v?.revision && (e.capabilities.includes("view-document") || e.capabilities.includes("edit-document")), M = !b && !C && !h?.artifact && !h?.transcript && !_ && !h?.note && !h?.actions?.length && !k && O.length === 0;
+	], O = E ? [] : (h?.lines ?? []).filter((e, t, n) => n.indexOf(e) === t && !kr(e, D)), k = E ? void 0 : h?.excerpt, A = h?.actions ?? [], j = !!s && !!v?.revision && (e.capabilities.includes("view-document") || e.capabilities.includes("edit-document")), M = !b && !C && !h?.artifact && !h?.transcript && !_ && !h?.note && !h?.actions?.length && !k && O.length === 0;
 	return /* @__PURE__ */ Q("section", {
 		"data-ui-part": "",
 		"aria-label": g,
@@ -4520,8 +4609,8 @@ function wr({ node: e, detail: r, selection: i, onSelectionChange: a, onClose: o
 			/* @__PURE__ */ Q("div", {
 				className: "min-h-0 flex-1 space-y-4 overflow-auto p-3",
 				children: [
-					!b && C && /* @__PURE__ */ Z(gr, { banner: C }),
-					b && /* @__PURE__ */ Z(mr, {
+					!b && C && /* @__PURE__ */ Z(Cr, { banner: C }),
+					b && /* @__PURE__ */ Z(xr, {
 						compute: b,
 						...C ? { banner: C } : {}
 					}),
@@ -4539,50 +4628,50 @@ function wr({ node: e, detail: r, selection: i, onSelectionChange: a, onClose: o
 						className: "text-[13px] leading-snug text-text-secondary",
 						children: _.description
 					}),
-					h?.artifact && /* @__PURE__ */ Z(er, {
+					h?.artifact && /* @__PURE__ */ Z(sr, {
 						node: e,
 						artifact: h.artifact,
 						selection: i,
 						onSelectionChange: a,
 						quiet: !!h.banner
 					}),
-					h?.transcript && /* @__PURE__ */ Z(yr, {
+					h?.transcript && /* @__PURE__ */ Z(Er, {
 						transcript: h.transcript,
 						onSelect: a
 					}),
-					!!_?.inputs?.length && /* @__PURE__ */ Z(_r, {
+					!!_?.inputs?.length && /* @__PURE__ */ Z(wr, {
 						label: "Inputs",
 						children: /* @__PURE__ */ Z("div", {
 							className: "flex flex-wrap gap-1.5",
-							children: _.inputs.map((e, t) => typeof e == "string" ? /* @__PURE__ */ Z(Cr, { children: e }, `${t}-${e}`) : /* @__PURE__ */ Z(Cr, {
+							children: _.inputs.map((e, t) => typeof e == "string" ? /* @__PURE__ */ Z(Ar, { children: e }, `${t}-${e}`) : /* @__PURE__ */ Z(Ar, {
 								title: e.meta,
 								children: e.title
 							}, e.id))
 						})
 					}),
-					!!_?.tools?.length && /* @__PURE__ */ Z(_r, {
+					!!_?.tools?.length && /* @__PURE__ */ Z(wr, {
 						label: "Tools in this run",
 						children: /* @__PURE__ */ Z("div", {
 							className: "flex flex-wrap gap-1.5",
-							children: _.tools.map((e, t) => /* @__PURE__ */ Z(Cr, {
+							children: _.tools.map((e, t) => /* @__PURE__ */ Z(Ar, {
 								tone: "info",
 								children: e
 							}, `${t}-${e}`))
 						})
 					}),
-					!!_?.sources?.length && /* @__PURE__ */ Z(_r, {
+					!!_?.sources?.length && /* @__PURE__ */ Z(wr, {
 						label: "Sources used",
 						children: /* @__PURE__ */ Z("div", {
 							className: "space-y-1.5",
-							children: _.sources.map((e) => /* @__PURE__ */ Z(vr, {
+							children: _.sources.map((e) => /* @__PURE__ */ Z(Tr, {
 								item: e,
 								onSelect: a
 							}, e.id))
 						})
 					}),
-					_?.workItem && /* @__PURE__ */ Z(_r, {
+					_?.workItem && /* @__PURE__ */ Z(wr, {
 						label: "Work item",
-						children: /* @__PURE__ */ Z(vr, {
+						children: /* @__PURE__ */ Z(Tr, {
 							item: _.workItem,
 							onSelect: a
 						})
@@ -4631,7 +4720,7 @@ function wr({ node: e, detail: r, selection: i, onSelectionChange: a, onClose: o
 }
 //#endregion
 //#region src/components/forms/RangeSlider.tsx
-function Tr({ value: e, min: n, max: r, step: i = 1, minDistance: a = i, labels: o, formatValue: s, onChange: c, className: l }) {
+function Mr({ value: e, min: n, max: r, step: i = 1, minDistance: a = i, labels: o, formatValue: s, onChange: c, className: l }) {
 	let u = Ae(), d = Math.max(1, r - n), f = (e) => Math.max(n, Math.min(r, e)), p = f(e[0]), m = Math.max(p, f(e[1])), h = Math.min(a, r - n);
 	return /* @__PURE__ */ Q("div", {
 		className: t("relative h-7 min-w-0", l),
@@ -4668,31 +4757,31 @@ function Tr({ value: e, min: n, max: r, step: i = 1, minDistance: a = i, labels:
 }
 //#endregion
 //#region src/components/graph/work/WorkTimeWindow.tsx
-var Er = 6e4, Dr = 60 * Er, Or = [
-	[2 * Dr, 30 * Er],
-	[6 * Dr, Dr],
-	[12 * Dr, 2 * Dr],
-	[Infinity, 3 * Dr]
-], kr = 80, Ar = 44, jr = {
+var Nr = 6e4, Pr = 60 * Nr, Fr = [
+	[2 * Pr, 30 * Nr],
+	[6 * Pr, Pr],
+	[12 * Pr, 2 * Pr],
+	[Infinity, 3 * Pr]
+], Ir = 80, Lr = 44, Rr = {
 	earliest: "No earlier work in this window",
 	newest: "Already at the newest work",
 	following: "Already following the newest work"
 };
-function Mr(e) {
+function zr(e) {
 	return {
-		previous: e.start <= e.boundsStart ? jr.earliest : null,
-		next: e.end >= e.liveEnd ? jr.newest : null,
-		follow: e.following ? jr.following : null
+		previous: e.start <= e.boundsStart ? Rr.earliest : null,
+		next: e.end >= e.liveEnd ? Rr.newest : null,
+		follow: e.following ? Rr.following : null
 	};
 }
-function Nr(e, t) {
+function Br(e, t) {
 	return e ? {
 		title: e,
 		"aria-describedby": t
 	} : {};
 }
-function Pr({ activity: e, timezone: r = "UTC" }) {
-	let { bounds: i, window: a, onWindowChange: o } = e, s = Math.max(Er, a.end - a.start), c = new Intl.DateTimeFormat(void 0, {
+function Vr({ activity: e, timezone: r = "UTC" }) {
+	let { bounds: i, window: a, onWindowChange: o } = e, s = Math.max(Nr, a.end - a.start), c = new Intl.DateTimeFormat(void 0, {
 		timeZone: r,
 		hour: "numeric",
 		minute: "2-digit"
@@ -4704,7 +4793,7 @@ function Pr({ activity: e, timezone: r = "UTC" }) {
 	}), f = (e) => {
 		let t = d.formatToParts(e), n = t.find((e) => e.type === "hour")?.value ?? "0", r = t.find((e) => e.type === "minute")?.value ?? "00";
 		return `${Number(n)}:${r}`;
-	}, m = e.now ?? (a.following ? a.end : Date.now()), h = e.temporalMode === "recent" || a.following ? Math.min(i.end, Math.max(i.start + Er, m)) : i.end, g = Math.max(1, h - i.start), _ = (e) => Math.min(100, Math.max(0, (e - i.start) / g * 100)), v = (e, t, n = s) => {
+	}, m = e.now ?? (a.following ? a.end : Date.now()), h = e.temporalMode === "recent" || a.following ? Math.min(i.end, Math.max(i.start + Nr, m)) : i.end, g = Math.max(1, h - i.start), _ = (e) => Math.min(100, Math.max(0, (e - i.start) / g * 100)), v = (e, t, n = s) => {
 		let r = Math.max(i.start + Math.min(n, g), Math.min(h, e));
 		o({
 			start: Math.max(i.start, r - n),
@@ -4715,20 +4804,20 @@ function Pr({ activity: e, timezone: r = "UTC" }) {
 		15,
 		30,
 		60
-	].find((e) => s === e * Er), b = a.start === i.start && a.end >= h, x = a.end >= h, S = Mr({
+	].find((e) => s === e * Nr), b = a.start === i.start && a.end >= h, x = a.end >= h, S = zr({
 		start: a.start,
 		end: a.end,
 		following: a.following,
 		boundsStart: i.start,
 		liveEnd: h
-	}), C = Ae(), w = [Math.min(Math.max(a.start, i.start), h), Math.min(Math.max(a.end, i.start), h)], T = Or.find(([e]) => g <= e)[1], E = he(), D = E.width ?? 0, O = [];
+	}), C = Ae(), w = [Math.min(Math.max(a.start, i.start), h), Math.min(Math.max(a.end, i.start), h)], T = Fr.find(([e]) => g <= e)[1], E = he(), D = E.width ?? 0, O = [];
 	for (let e = Math.ceil(i.start / T) * T; e <= h; e += T) {
 		let t = (e - i.start) / g;
 		if (!(t >= .82)) {
 			if (D > 0) {
-				if ((1 - t) * D < kr) continue;
+				if ((1 - t) * D < Ir) continue;
 				let n = O[O.length - 1];
-				if (n !== void 0 && (e - n) / g * D < Ar) continue;
+				if (n !== void 0 && (e - n) / g * D < Lr) continue;
 			}
 			O.push(e);
 		}
@@ -4755,7 +4844,7 @@ function Pr({ activity: e, timezone: r = "UTC" }) {
 						size: "sm",
 						"aria-label": "Previous interval",
 						disabled: !!S.previous,
-						...Nr(S.previous, `${C}-previous`),
+						...Br(S.previous, `${C}-previous`),
 						onClick: () => v(a.end - s, !1),
 						children: "‹"
 					}),
@@ -4763,7 +4852,7 @@ function Pr({ activity: e, timezone: r = "UTC" }) {
 						size: "sm",
 						"aria-label": "Next interval",
 						disabled: !!S.next,
-						...Nr(S.next, `${C}-next`),
+						...Br(S.next, `${C}-next`),
 						onClick: () => v(a.end + s, !1),
 						children: "›"
 					}),
@@ -4771,7 +4860,7 @@ function Pr({ activity: e, timezone: r = "UTC" }) {
 						size: "sm",
 						variant: "secondary",
 						disabled: !!S.follow,
-						...Nr(S.follow, `${C}-follow`),
+						...Br(S.follow, `${C}-follow`),
 						onClick: () => v(h, !0),
 						children: [/* @__PURE__ */ Z("span", {
 							"aria-hidden": "true",
@@ -4815,7 +4904,7 @@ function Pr({ activity: e, timezone: r = "UTC" }) {
 								label: "Full day"
 							}
 						],
-						onChange: (e) => v(a.end, a.following, e.target.value === "day" ? g : Number(e.target.value) * Er)
+						onChange: (e) => v(a.end, a.following, e.target.value === "day" ? g : Number(e.target.value) * Nr)
 					})
 				]
 			}),
@@ -4852,12 +4941,12 @@ function Pr({ activity: e, timezone: r = "UTC" }) {
 					}, e.at);
 				})
 			}),
-			/* @__PURE__ */ Z(Tr, {
+			/* @__PURE__ */ Z(Mr, {
 				className: "mx-1",
 				value: w,
 				min: i.start,
 				max: h,
-				step: Er,
+				step: Nr,
 				labels: ["Interval start", "Interval end"],
 				formatValue: l,
 				onChange: ([e, t]) => o({
@@ -4875,15 +4964,15 @@ function Pr({ activity: e, timezone: r = "UTC" }) {
 }
 //#endregion
 //#region src/components/graph/work/WorkActivityGraph.tsx
-var Fr = 820, Ir = 720;
-function Lr(e) {
+var Hr = 820, Ur = 720;
+function Wr(e) {
 	let { nodes: r, edges: i, selection: a, activity: o, onSelectionChange: s, onMaxEffortsChange: c } = e, l = Y(null), d = Y(null), f = Y(null), [p, m] = X(!1), [h, g] = X(!0), [_, v] = X(!1), [y, b] = X(null), [x, S] = X(e.maxEfforts ?? 2), C = c ? e.maxEfforts ?? 2 : x, w = (e) => {
 		if (!c) {
 			S(e);
 			return;
 		}
 		c(e);
-	}, T = a?.kind === "node" ? a.id : null, E = o.view.focusedEffortId ?? null, D = E ?? (T ? o.efforts.find((e) => e.nodeIds.includes(T))?.id ?? null : null), O = Dn(o.efforts, r, {
+	}, T = a?.kind === "node" ? a.id : null, E = o.view.focusedEffortId ?? null, D = E ?? (T ? o.efforts.find((e) => e.nodeIds.includes(T))?.id ?? null : null), O = Pn(o.efforts, r, {
 		max: C,
 		keepEffortId: D
 	}), k = O.length, A = E ? O.filter((e) => e.id === E) : O, j = o.efforts.length === 0 ? void 0 : A.map((e) => ({
@@ -4918,18 +5007,18 @@ function Lr(e) {
 				" activities"
 			]
 		})]
-	}) : void 0, P = (e) => Ht(e.status, o.details?.[e.id]?.pause), F = /* @__PURE__ */ Z(Ce, {
+	}) : void 0, P = (e) => Yt(e.status, o.details?.[e.id]?.pause), F = /* @__PURE__ */ Z(Ce, {
 		...e,
 		edges: N,
 		groups: j,
 		footer: ee,
 		statusLabelOf: P
-	}), I = a?.kind === "node" ? r.find((e) => e.id === a.id) : void 0, te = a?.kind === "edge" ? i.find((e) => e.id === a.id && r.some((t) => t.id === e.fromId) && r.some((t) => t.id === e.toId)) : void 0, ne = !!(I || te), { window: R, bounds: z, onWindowChange: B, onEarlier: V } = o, H = o.detailsPlacement ?? "auto", U = H === "overlay" || H === "auto" && !h;
+	}), I = a?.kind === "node" ? r.find((e) => e.id === a.id) : void 0, te = a?.kind === "edge" ? i.find((e) => e.id === a.id && r.some((t) => t.id === e.fromId) && r.some((t) => t.id === e.toId)) : void 0, L = !!(I || te), { window: R, bounds: z, onWindowChange: B, onEarlier: V } = o, H = o.detailsPlacement ?? "auto", U = H === "overlay" || H === "auto" && !h;
 	q(() => {
-		a && !ne && s(null);
+		a && !L && s(null);
 	}, [
 		a,
-		ne,
+		L,
 		s
 	]), q(() => {
 		a && l.current?.contains(document.activeElement) && document.activeElement instanceof HTMLElement && !document.activeElement.closest("[data-testid=\"activity-inspector\"]") && (f.current = document.activeElement);
@@ -4950,12 +5039,12 @@ function Lr(e) {
 	}, [a]), q(() => {
 		let e = d.current;
 		if (!e || typeof ResizeObserver > "u") return;
-		let t = new ResizeObserver(([e]) => g(e.contentRect.width >= Fr));
+		let t = new ResizeObserver(([e]) => g(e.contentRect.width >= Hr));
 		return t.observe(e), () => t.disconnect();
 	}, []), q(() => {
 		let e = l.current;
 		if (!e || typeof ResizeObserver > "u") return;
-		let t = new ResizeObserver(([e]) => v(e.contentRect.height < Ir));
+		let t = new ResizeObserver(([e]) => v(e.contentRect.height < Ur));
 		return t.observe(e), () => t.disconnect();
 	}, []);
 	let W = () => {
@@ -4973,13 +5062,13 @@ function Lr(e) {
 			end: t + e,
 			following: !1
 		});
-	}, ae = ne, oe = a ? `${a.kind}:${a.id}` : null, se = ae && e.viewport.zoom < .4 && y !== oe, ce = se || p && _, G = p && !ce, le = ce || G, ue = () => {
+	}, ae = L, oe = a ? `${a.kind}:${a.id}` : null, se = ae && e.viewport.zoom < .4 && y !== oe, ce = se || p && _, G = p && !ce, le = ce || G, ue = () => {
 		if (!le) {
 			m(!0);
 			return;
 		}
 		m(!1), se && b(oe);
-	}, fe = de().right, pe = R.start <= z.start ? jr.earliest : null, me = `${Ae()}-earlier-reason`, he = fe > 0 ? { paddingRight: fe } : void 0, ge = U ? "absolute inset-y-0 right-0 z-10 w-[min(340px,85%)] shadow-lg" : "w-[340px] max-w-[45%] shrink-0";
+	}, fe = de().right, pe = R.start <= z.start ? Rr.earliest : null, me = `${Ae()}-earlier-reason`, he = fe > 0 ? { paddingRight: fe } : void 0, ge = U ? "absolute inset-y-0 right-0 z-10 w-[min(340px,85%)] shadow-lg" : "w-[340px] max-w-[45%] shrink-0";
 	return /* @__PURE__ */ Q("section", {
 		"data-ui-part": "",
 		ref: l,
@@ -4989,7 +5078,7 @@ function Lr(e) {
 			e.key === "Escape" && a && (e.stopPropagation(), W());
 		},
 		children: [
-			o.title && /* @__PURE__ */ Z(Xn, {
+			o.title && /* @__PURE__ */ Z(rr, {
 				title: o.title,
 				subtitle: o.subtitle,
 				expanded: o.expanded ?? o.mode === "full",
@@ -5000,7 +5089,7 @@ function Lr(e) {
 				maxEfforts: C,
 				onMaxEffortsChange: w,
 				viewNote: o.viewNote,
-				actions: o.headerActions || o.kindLegend ? /* @__PURE__ */ Q(Me, { children: [o.headerActions, o.kindLegend && /* @__PURE__ */ Z(Qn, {
+				actions: o.headerActions || o.kindLegend ? /* @__PURE__ */ Q(Me, { children: [o.headerActions, o.kindLegend && /* @__PURE__ */ Z(ar, {
 					nodes: r,
 					edges: i
 				})] }) : void 0
@@ -5019,7 +5108,7 @@ function Lr(e) {
 						/* @__PURE__ */ Z("div", {
 							style: he,
 							"data-testid": "work-activity-time-window-frame",
-							children: /* @__PURE__ */ Z(Pr, {
+							children: /* @__PURE__ */ Z(Vr, {
 								activity: o,
 								timezone: e.timezone
 							})
@@ -5032,7 +5121,7 @@ function Lr(e) {
 								className: t("flex min-h-0 flex-1 flex-col", ce && "invisible"),
 								"aria-hidden": ce || void 0,
 								inert: ce || void 0,
-								children: /* @__PURE__ */ Z(Gn, {
+								children: /* @__PURE__ */ Z(Qn, {
 									...e,
 									maxEfforts: C,
 									onViewAsList: () => m(!0)
@@ -5058,12 +5147,12 @@ function Lr(e) {
 							}) : /* @__PURE__ */ Q("span", { children: [k < o.efforts.length ? `Showing ${k} of ${o.efforts.length} parallel activities` : `${o.efforts.length} parallel activities`, " · Newest work first"] }), /* @__PURE__ */ Q("span", {
 								className: "ml-auto flex items-center gap-3",
 								children: [
-									!ce && /* @__PURE__ */ Z(Kn, { live: o.window.following }),
+									!ce && /* @__PURE__ */ Z($n, { live: o.window.following }),
 									/* @__PURE__ */ Z(n, {
 										size: "sm",
 										variant: "ghost",
 										disabled: !!pe,
-										...Nr(pe, me),
+										...Br(pe, me),
 										onClick: ie,
 										children: "← Earlier work"
 									}),
@@ -5077,7 +5166,7 @@ function Lr(e) {
 							})]
 						})
 					]
-				}), H !== "none" && ne && (I && a?.kind === "node" ? /* @__PURE__ */ Z(wr, {
+				}), H !== "none" && L && (I && a?.kind === "node" ? /* @__PURE__ */ Z(jr, {
 					node: I,
 					detail: o.details?.[I.id],
 					selection: a,
@@ -5086,7 +5175,7 @@ function Lr(e) {
 					onOpen: e.onOpen,
 					onReference: e.onReference,
 					className: ge
-				}) : /* @__PURE__ */ Z(L, {
+				}) : /* @__PURE__ */ Z(ne, {
 					title: te?.label || "Relationship",
 					onClose: W,
 					className: ge,
@@ -5115,7 +5204,7 @@ function Lr(e) {
 }
 //#endregion
 //#region src/components/graph/work/WorkGraph.tsx
-var Rr = 328, zr = 224, Br = {
+var Gr = 328, Kr = 224, qr = {
 	project: 0,
 	terminal: 1,
 	agent: 2,
@@ -5127,10 +5216,10 @@ var Rr = 328, zr = 224, Br = {
 	meeting: 8,
 	transcript: 9
 };
-function Vr(e) {
+function Jr(e) {
 	return e.locked ? "Restricted work item" : e.title.trim() || "Untitled work item";
 }
-function Hr({ data: e }) {
+function Yr({ data: e }) {
 	return /* @__PURE__ */ Q("div", {
 		className: "w-[248px]",
 		children: [
@@ -5140,7 +5229,7 @@ function Hr({ data: e }) {
 				isConnectable: !1,
 				className: "opacity-0"
 			}),
-			/* @__PURE__ */ Z(tn, {
+			/* @__PURE__ */ Z(ln, {
 				node: e.entity,
 				selected: e.selected,
 				onSelect: e.onSelect,
@@ -5155,7 +5244,7 @@ function Hr({ data: e }) {
 		]
 	});
 }
-function Ur({ id: t, sourceX: n, sourceY: r, targetX: i, targetY: a, sourcePosition: o, targetPosition: s, markerEnd: c, data: l }) {
+function Xr({ id: t, sourceX: n, sourceY: r, targetX: i, targetY: a, sourcePosition: o, targetPosition: s, markerEnd: c, data: l }) {
 	let u = e(), [d, f, p] = Ve({
 		sourceX: n,
 		sourceY: r,
@@ -5194,7 +5283,7 @@ function Ur({ id: t, sourceX: n, sourceY: r, targetX: i, targetY: a, sourcePosit
 			children: /* @__PURE__ */ Z("div", {
 				className: "nodrag nopan w-52",
 				"data-work-edge-label": l.entity.id,
-				children: /* @__PURE__ */ Z(rn, {
+				children: /* @__PURE__ */ Z(dn, {
 					edge: l.entity,
 					selected: l.selected,
 					reducedMotion: u,
@@ -5206,17 +5295,17 @@ function Ur({ id: t, sourceX: n, sourceY: r, targetX: i, targetY: a, sourcePosit
 		})
 	] });
 }
-var Wr = { work: Hr }, Gr = { work: Ur };
-function Kr(e, t) {
+var Zr = { work: Yr }, Qr = { work: Xr };
+function $r(e, t) {
 	let n = new Set(e.map((e) => e.id)), r = new Map(e.map((e) => [e.id, 0])), i = new Map(e.map((e) => [e.id, []]));
 	for (let e of t) !n.has(e.fromId) || !n.has(e.toId) || e.fromId === e.toId || (i.get(e.fromId)?.push(e.toId), r.set(e.toId, (r.get(e.toId) ?? 0) + 1));
-	let a = /* @__PURE__ */ new Map(), o = e.filter((e) => r.get(e.id) === 0).sort(qr).map((e) => e.id);
+	let a = /* @__PURE__ */ new Map(), o = e.filter((e) => r.get(e.id) === 0).sort(ei).map((e) => e.id);
 	for (let e of o) a.set(e, 0);
 	for (let e = 0; e < o.length; e += 1) {
 		let t = o[e], n = (a.get(t) ?? 0) + 1;
 		for (let e of (i.get(t) ?? []).sort()) a.set(e, Math.max(a.get(e) ?? 0, n)), r.set(e, (r.get(e) ?? 1) - 1), r.get(e) === 0 && o.push(e);
 	}
-	for (let t of [...e].sort(qr)) a.has(t.id) || a.set(t.id, Br[t.kind] % 4);
+	for (let t of [...e].sort(ei)) a.has(t.id) || a.set(t.id, qr[t.kind] % 4);
 	let s = /* @__PURE__ */ new Map();
 	for (let t of e) {
 		let e = a.get(t.id) ?? 0, n = s.get(e) ?? [];
@@ -5232,23 +5321,23 @@ function Kr(e, t) {
 				let t = (l.get(e) ?? []).map((e) => u.get(e)).filter((e) => e !== void 0);
 				return t.length ? t.reduce((e, t) => e + t, 0) / t.length : Infinity;
 			};
-			return n(e.id) - n(t.id) || qr(e, t);
+			return n(e.id) - n(t.id) || ei(e, t);
 		}), t.forEach((t, n) => {
 			u.set(t.id, n), c.set(t.id, {
-				x: 48 + e * Rr,
-				y: 48 + n * zr
+				x: 48 + e * Gr,
+				y: 48 + n * Kr
 			});
 		});
 	}
 	return c;
 }
-function qr(e, t) {
-	return Br[e.kind] - Br[t.kind] || e.id.localeCompare(t.id);
+function ei(e, t) {
+	return qr[e.kind] - qr[t.kind] || e.id.localeCompare(t.id);
 }
-function Jr(e, t, n) {
+function ti(e, t, n) {
 	return e ? e.kind === "node" ? t.some((t) => t.id === e.id) : n.some((t) => t.id === e.id) : !1;
 }
-function Yr({ state: e, errorMessage: t, onRetry: r }) {
+function ni({ state: e, errorMessage: t, onRetry: r }) {
 	return e === "loading" ? /* @__PURE__ */ Z("div", {
 		role: "status",
 		"data-testid": "work-graph-loading",
@@ -5270,8 +5359,8 @@ function Yr({ state: e, errorMessage: t, onRetry: r }) {
 		description: "There is no shared work available for this day."
 	});
 }
-function Xr({ nodes: e, edges: n, selection: r, viewport: i, day: a, timezone: o, sources: s = [], state: c = "ready", errorMessage: l, className: u, onSelectionChange: d, onViewportChange: f, onRetry: p, onOpen: m, onReference: h, onRequestCollaboration: g }) {
-	let _ = J(() => new Set(e.map((e) => e.id)), [e]), v = J(() => n.filter((e) => _.has(e.fromId) && _.has(e.toId)), [n, _]), y = Jr(r, e, v) ? r : null;
+function ri({ nodes: e, edges: n, selection: r, viewport: i, day: a, timezone: o, sources: s = [], state: c = "ready", errorMessage: l, className: u, onSelectionChange: d, onViewportChange: f, onRetry: p, onOpen: m, onReference: h, onRequestCollaboration: g }) {
+	let _ = J(() => new Set(e.map((e) => e.id)), [e]), v = J(() => n.filter((e) => _.has(e.fromId) && _.has(e.toId)), [n, _]), y = ti(r, e, v) ? r : null;
 	q(() => {
 		r && !y && d(null);
 	}, [
@@ -5279,7 +5368,7 @@ function Xr({ nodes: e, edges: n, selection: r, viewport: i, day: a, timezone: o
 		d,
 		r
 	]);
-	let b = Kr(e.map((e) => ({
+	let b = $r(e.map((e) => ({
 		id: e.id,
 		kind: e.kind
 	})), v), x = new Map(e.map((e) => [e.id, e])), S = e.map((e) => ({
@@ -5314,8 +5403,8 @@ function Xr({ nodes: e, edges: n, selection: r, viewport: i, day: a, timezone: o
 		data: {
 			entity: e,
 			selected: y?.kind === "edge" && y.id === e.id,
-			fromLabel: Vr(x.get(e.fromId)),
-			toLabel: Vr(x.get(e.toId)),
+			fromLabel: Jr(x.get(e.fromId)),
+			toLabel: Jr(x.get(e.toId)),
 			onSelect: (e) => d({
 				kind: "edge",
 				id: e
@@ -5326,7 +5415,7 @@ function Xr({ nodes: e, edges: n, selection: r, viewport: i, day: a, timezone: o
 		"data-ui-part": "",
 		"aria-label": "Shared work graph",
 		className: t("min-w-0", u),
-		children: /* @__PURE__ */ Z(Yr, {
+		children: /* @__PURE__ */ Z(ni, {
 			state: c === "ready" ? "empty" : c,
 			errorMessage: l,
 			onRetry: p
@@ -5351,7 +5440,7 @@ function Xr({ nodes: e, edges: n, selection: r, viewport: i, day: a, timezone: o
 					children: w.map((e) => /* @__PURE__ */ Z("li", { children: e.message || `${e.source} is ${e.health}.` }, e.source))
 				}) : null]
 			}) : null,
-			a ? /* @__PURE__ */ Z(_n, {
+			a ? /* @__PURE__ */ Z(wn, {
 				day: a,
 				timezone: o || "UTC",
 				nodes: e,
@@ -5368,8 +5457,8 @@ function Xr({ nodes: e, edges: n, selection: r, viewport: i, day: a, timezone: o
 					children: /* @__PURE__ */ Q(ze, {
 						nodes: S,
 						edges: C,
-						nodeTypes: Wr,
-						edgeTypes: Gr,
+						nodeTypes: Zr,
+						edgeTypes: Qr,
 						viewport: i,
 						onViewportChange: f,
 						onPaneClick: () => d(null),
@@ -5408,28 +5497,28 @@ function Xr({ nodes: e, edges: n, selection: r, viewport: i, day: a, timezone: o
 		]
 	});
 }
-function Zr(e) {
-	let t = e.activity && e.nodes.length > 0 && e.state !== "loading" && e.state !== "error" && e.state !== "empty" ? /* @__PURE__ */ Z(Lr, {
+function ii(e) {
+	let t = e.activity && e.nodes.length > 0 && e.state !== "loading" && e.state !== "error" && e.state !== "empty" ? /* @__PURE__ */ Z(Wr, {
 		...e,
 		activity: e.activity
-	}) : /* @__PURE__ */ Z(Xr, { ...e });
-	return e.kindLabels ? /* @__PURE__ */ Z(Wt.Provider, {
+	}) : /* @__PURE__ */ Z(ri, { ...e });
+	return e.kindLabels ? /* @__PURE__ */ Z(Zt.Provider, {
 		value: e.kindLabels,
 		children: t
 	}) : t;
 }
-var Qr = 40, $r = 16 / 9, ei = (e, t, n) => Math.min(n, Math.max(t, e));
-function ti(e, t, n) {
-	let r = Math.max(1, e), i = Math.max(1, t), a = Math.max(1, n), o = Math.sqrt(i * a / r), s = ei(o * .7, 60, 240), c = -ei(o * o / 70, 150, 1500);
-	if (r > Qr) {
-		let e = i / a / $r;
+var ai = 40, oi = 16 / 9, si = (e, t, n) => Math.min(n, Math.max(t, e));
+function ci(e, t, n) {
+	let r = Math.max(1, e), i = Math.max(1, t), a = Math.max(1, n), o = Math.sqrt(i * a / r), s = si(o * .7, 60, 240), c = -si(o * o / 70, 150, 1500);
+	if (r > ai) {
+		let e = i / a / oi;
 		return {
 			linkDistance: s,
 			linkStiffness: .3,
 			charge: c,
 			collidePadding: 6,
-			xStrength: ei(.1 / e, .03, .2),
-			yStrength: ei(.1 * e, .03, .3),
+			xStrength: si(.1 / e, .03, .2),
+			yStrength: si(.1 * e, .03, .3),
 			jitter: 50
 		};
 	}
@@ -5439,27 +5528,27 @@ function ti(e, t, n) {
 		linkStiffness: .03,
 		charge: c,
 		collidePadding: 18,
-		xStrength: ei(l / u, .01, .3),
-		yStrength: ei(l * u, .01, .3),
+		xStrength: si(l / u, .01, .3),
+		yStrength: si(l * u, .01, .3),
 		jitter: Math.min(s, 150)
 	};
 }
-function ni(e, t) {
+function li(e, t) {
 	let n = (2166136261 ^ t) >>> 0;
 	for (let t = 0; t < e.length; t++) n = Math.imul(n ^ e.charCodeAt(t), 16777619) >>> 0;
 	return n ^= n >>> 16, n = Math.imul(n, 2246822507) >>> 0, n ^= n >>> 13, n = Math.imul(n, 3266489909) >>> 0, n ^= n >>> 16, (n >>> 0) / 4294967296;
 }
-var ri = (e) => 15 + e.influenceScore * 20;
-function ii({ people: e, relationships: t, departments: n, width: r, height: i, nodeRadiusOf: a = ri }) {
-	let o = ti(e.length, r, i), s = ai(n.map((e) => e.name), r, i), c = e.map((e) => {
+var ui = (e) => 15 + e.influenceScore * 20;
+function di({ people: e, relationships: t, departments: n, width: r, height: i, nodeRadiusOf: a = ui }) {
+	let o = ci(e.length, r, i), s = fi(n.map((e) => e.name), r, i), c = e.map((e) => {
 		let t = s.get(e.department) ?? {
 			x: r / 2,
 			y: i / 2
 		};
 		return {
 			...e,
-			x: t.x + (ni(e.id, 0) - .5) * 2 * o.jitter,
-			y: t.y + (ni(e.id, 1) - .5) * 2 * o.jitter
+			x: t.x + (li(e.id, 0) - .5) * 2 * o.jitter,
+			y: t.y + (li(e.id, 1) - .5) * 2 * o.jitter
 		};
 	}), l = new Set(e.map((e) => e.id)), u = t.filter((e) => l.has(e.source) && l.has(e.target)).map((e) => ({
 		source: e.source,
@@ -5474,8 +5563,8 @@ function ii({ people: e, relationships: t, departments: n, width: r, height: i, 
 		params: o
 	};
 }
-function ai(e, t, n) {
-	let r = e.length, i = Math.max(1, t), a = Math.max(1, n), o = ei(Math.round(Math.sqrt(i / a * r)), 1, Math.max(1, r)), s = Math.max(1, Math.ceil(r / o)), c = /* @__PURE__ */ new Map();
+function fi(e, t, n) {
+	let r = e.length, i = Math.max(1, t), a = Math.max(1, n), o = si(Math.round(Math.sqrt(i / a * r)), 1, Math.max(1, r)), s = Math.max(1, Math.ceil(r / o)), c = /* @__PURE__ */ new Map();
 	return e.forEach((e, t) => {
 		let n = Math.floor(t / o), l = n === s - 1 ? r - n * o : o, u = t % o;
 		c.set(e, {
@@ -5484,7 +5573,7 @@ function ai(e, t, n) {
 		});
 	}), c;
 }
-function oi(e, t) {
+function pi(e, t) {
 	let n = [];
 	for (let r of e) {
 		let e = t.get(r.source), i = t.get(r.target);
@@ -5497,10 +5586,10 @@ function oi(e, t) {
 	}
 	return n;
 }
-function si(e, t) {
+function mi(e, t) {
 	return Math.PI * (3 * (e + t) - Math.sqrt((3 * e + t) * (e + 3 * t)));
 }
-function ci(e, t, n, r) {
+function hi(e, t, n, r) {
 	let i = (n) => {
 		let r = n * 2 * Math.PI / 720 - Math.PI / 2;
 		return {
@@ -5520,10 +5609,10 @@ function ci(e, t, n, r) {
 	}
 	return s;
 }
-function li(e, t, n, r = {}) {
-	let i = Math.max(0, e - 1), a = r.maxRadius ?? 30, o = Math.max(1, t / 2 - Math.max(a, 40)), s = Math.max(1, n / 2 - (a + 18)), c = ei(o / s, .25, 6), l = Math.max(76, 2 * a + 18), u = Math.max(2 * a + 18 + 4, 76 / c), d = (e, t) => {
+function gi(e, t, n, r = {}) {
+	let i = Math.max(0, e - 1), a = r.maxRadius ?? 30, o = Math.max(1, t / 2 - Math.max(a, 40)), s = Math.max(1, n / 2 - (a + 18)), c = si(o / s, .25, 6), l = Math.max(76, 2 * a + 18), u = Math.max(2 * a + 18 + 4, 76 / c), d = (e, t) => {
 		let n = [];
-		for (let r = 1; r <= e; r++) n.push(Math.max(1, Math.floor(si(r * t * c, r * t) / l)));
+		for (let r = 1; r <= e; r++) n.push(Math.max(1, Math.floor(mi(r * t * c, r * t) / l)));
 		return n;
 	}, f = (e) => e.reduce((e, t) => e + t, 0), p = (e) => {
 		let t = f(e), n = e.map((e) => Math.min(e, Math.floor(i * e / t))), r = i - f(n);
@@ -5562,16 +5651,16 @@ function li(e, t, n, r = {}) {
 	}
 	return h;
 }
-function ui(e, t, n, r) {
+function _i(e, t, n, r) {
 	if (e.length === 0) return [];
-	let i = [...e].sort((e, t) => t.influenceScore - e.influenceScore), a = t / 2, o = n / 2, s = Math.max(...e.map(r)), { stepX: c, stepY: l, counts: u } = li(e.length, t, n, { maxRadius: s }), d = [{
+	let i = [...e].sort((e, t) => t.influenceScore - e.influenceScore), a = t / 2, o = n / 2, s = Math.max(...e.map(r)), { stepX: c, stepY: l, counts: u } = gi(e.length, t, n, { maxRadius: s }), d = [{
 		...i[0],
 		x: a,
 		y: o
 	}], f = 1;
 	return u.forEach((e, t) => {
 		let n = t + 1;
-		ci(n * c, n * l, e, n % 2 ? 0 : .5).forEach((e) => {
+		hi(n * c, n * l, e, n % 2 ? 0 : .5).forEach((e) => {
 			d.push({
 				...i[f++],
 				x: a + e.x,
@@ -5580,17 +5669,17 @@ function ui(e, t, n, r) {
 		});
 	}), d;
 }
-function di({ people: e, relationships: t, departments: n, width: r, height: i, layout: a = "force", nodeRadiusOf: o }) {
+function vi({ people: e, relationships: t, departments: n, width: r, height: i, layout: a = "force", nodeRadiusOf: o }) {
 	let [s, c] = X([]), [l, u] = X([]), [d, f] = X(!1), [p, m] = X(!1), h = Y(null), g = Y(o);
 	return g.current = o, q(() => {
 		if (!e.length || !r || !i) return;
 		if (h.current?.stop(), h.current = null, a === "radial") {
-			let n = ui(e, r, i, g.current ?? ri), a = new Map(n.map((e) => [e.id, e]));
-			c(n), u(oi(t, a)), f(!0), m(!0);
+			let n = _i(e, r, i, g.current ?? ui), a = new Map(n.map((e) => [e.id, e]));
+			c(n), u(pi(t, a)), f(!0), m(!0);
 			return;
 		}
 		f(!1), m(!1);
-		let { sim: o, simNodes: s, simLinks: l } = ii({
+		let { sim: o, simNodes: s, simLinks: l } = di({
 			people: e,
 			relationships: t,
 			departments: n,
@@ -5626,11 +5715,11 @@ function di({ people: e, relationships: t, departments: n, width: r, height: i, 
 }
 //#endregion
 //#region src/components/graph/org/fitTransform.ts
-var fi = .9, pi = .3, mi = {
+var yi = .9, bi = .3, xi = {
 	width: 172,
 	height: 48
 };
-function hi(e, t, n) {
+function Si(e, t, n) {
 	if (e.right >= n.width || e.bottom >= n.height) return e;
 	let r = Math.max(1, t.width - e.left - e.right), i = Math.max(1, t.height - e.top - e.bottom);
 	return (n.height - e.bottom) / i <= (n.width - e.right) / r ? {
@@ -5641,7 +5730,7 @@ function hi(e, t, n) {
 		right: n.width
 	};
 }
-function gi(e, t, n, r, i = 0, a = {}) {
+function Ci(e, t, n, r, i = 0, a = {}) {
 	let o = Math.max(0, a.left ?? 0), s = Math.max(0, a.right ?? 0), c = Math.max(0, a.top ?? 0), l = Math.max(0, a.bottom ?? 0), u = Math.max(0, e.maxX - e.minX), d = Math.max(0, e.maxY - e.minY), f = Math.max(1, t.width - o - s - 2 * n), p = Math.max(1, t.height - c - l - 2 * n), m = [u > 0 ? f / u : Infinity, d > 0 ? p / d : Infinity], h = Math.max(i, Math.min(r, ...m)), g = (e.minX + e.maxX) / 2, _ = (e.minY + e.maxY) / 2;
 	return {
 		x: u * h > f + .5 ? o + n - e.minX * h : o + (t.width - o - s) / 2 - g * h,
@@ -5649,12 +5738,12 @@ function gi(e, t, n, r, i = 0, a = {}) {
 		scale: h
 	};
 }
-function _i(e) {
+function wi(e) {
 	return Math.ceil(e.length * 6 + 10);
 }
-function vi(e, t, n) {
+function Ti(e, t, n) {
 	return e.map((e) => {
-		let r = t(e.id), i = n?.has(e.id) ?? !1, a = i ? e.name : e.name.split(" ")[0] ?? "", o = Math.max(r, _i(a) / 2);
+		let r = t(e.id), i = n?.has(e.id) ?? !1, a = i ? e.name : e.name.split(" ")[0] ?? "", o = Math.max(r, wi(a) / 2);
 		return {
 			id: e.id,
 			minX: e.x - o,
@@ -5664,7 +5753,7 @@ function vi(e, t, n) {
 		};
 	});
 }
-function yi(e) {
+function Ei(e) {
 	if (e.length === 0) return null;
 	let t = Infinity, n = Infinity, r = -Infinity, i = -Infinity;
 	for (let a of e) t = Math.min(t, a.minX), r = Math.max(r, a.maxX), n = Math.min(n, a.minY), i = Math.max(i, a.maxY);
@@ -5675,7 +5764,7 @@ function yi(e) {
 		maxY: i
 	};
 }
-function bi(e, t, n) {
+function Di(e, t, n) {
 	let { width: r, height: i } = e, a = [];
 	return (t.left ?? 0) > 0 && a.push({
 		left: 0,
@@ -5704,7 +5793,7 @@ function bi(e, t, n) {
 		bottom: i
 	}), a;
 }
-function xi(e, t) {
+function Oi(e, t) {
 	return {
 		left: e.minX * t.scale + t.x,
 		right: e.maxX * t.scale + t.x,
@@ -5712,10 +5801,10 @@ function xi(e, t) {
 		bottom: e.maxY * t.scale + t.y
 	};
 }
-function Si(e, t) {
+function ki(e, t) {
 	return e.left < t.right && e.right > t.left && e.top < t.bottom && e.bottom > t.top;
 }
-function Ci(e, t, n, r) {
+function Ai(e, t, n, r) {
 	let i = {
 		left: 0,
 		top: 0,
@@ -5723,16 +5812,16 @@ function Ci(e, t, n, r) {
 		bottom: r.height
 	};
 	return e.filter((e) => {
-		let r = xi(e, t);
-		return Si(r, i) && n.some((e) => Si(r, e));
+		let r = Oi(e, t);
+		return ki(r, i) && n.some((e) => ki(r, e));
 	});
 }
-function wi(e, t, n, r, i) {
+function ji(e, t, n, r, i) {
 	if (n.length === 0 || t.length === 0) return e;
 	let a = i.keep ?? [], o = (e) => a.every((t) => {
-		let n = xi(t, e);
+		let n = Oi(t, e);
 		return n.left >= 0 && n.top >= 0 && n.right <= r.width && n.bottom <= r.height;
-	}), s = (e) => Ci(t, e, n, r).length, c = s(e);
+	}), s = (e) => Ai(t, e, n, r).length, c = s(e);
 	if (c === 0 && o(e) || !i.axes.x && !i.axes.y) return e;
 	o(e) || (c = Infinity);
 	let l = Math.max(1, i.step ?? 4), u = 0, d = 0;
@@ -5763,12 +5852,12 @@ function wi(e, t, n, r, i) {
 	}
 	return v;
 }
-function Ti(e) {
-	let t = e.padding ?? 32, n = e.maxZoom ?? 1.25, r = Math.max(pi, e.floor ?? .9), i = vi(e.nodes, e.radiusOf, e.focus), a = yi(i);
+function Mi(e) {
+	let t = e.padding ?? 32, n = e.maxZoom ?? 1.25, r = Math.max(bi, e.floor ?? .9), i = Ti(e.nodes, e.radiusOf, e.focus), a = Ei(i);
 	if (!a) return null;
-	let o = e.mode === "all" || e.layout === "radial" && e.focus.size === 0, s = gi(a, e.size, t, n, o ? pi : r, e.inset), c = Math.max(0, e.inset.left ?? 0), l = Math.max(0, e.inset.right ?? 0), u = Math.max(0, e.inset.top ?? 0), d = Math.max(0, e.inset.bottom ?? 0), f = Math.max(1, e.size.width - c - l - 2 * t), p = Math.max(1, e.size.height - u - d - 2 * t), m = (a.maxX - a.minX) * s.scale > f + .5, h = (a.maxY - a.minY) * s.scale > p + .5;
+	let o = e.mode === "all" || e.layout === "radial" && e.focus.size === 0, s = Ci(a, e.size, t, n, o ? bi : r, e.inset), c = Math.max(0, e.inset.left ?? 0), l = Math.max(0, e.inset.right ?? 0), u = Math.max(0, e.inset.top ?? 0), d = Math.max(0, e.inset.bottom ?? 0), f = Math.max(1, e.size.width - c - l - 2 * t), p = Math.max(1, e.size.height - u - d - 2 * t), m = (a.maxX - a.minX) * s.scale > f + .5, h = (a.maxY - a.minY) * s.scale > p + .5;
 	if (!m && !h) return s;
-	let g = i.filter((t) => e.focus.has(t.id)), _ = yi(g);
+	let g = i.filter((t) => e.focus.has(t.id)), _ = Ei(g);
 	if (!o && _) {
 		let n = s.scale;
 		if (m) {
@@ -5786,7 +5875,7 @@ function Ti(e) {
 			};
 		}
 	}
-	return wi(s, i, e.overlays, e.size, {
+	return ji(s, i, e.overlays, e.size, {
 		axes: {
 			x: m,
 			y: h
@@ -5796,17 +5885,17 @@ function Ti(e) {
 }
 //#endregion
 //#region src/components/graph/recordGraphLayout.ts
-var Ei = 140, Di = 104, Oi = .8, ki = 1, Ai = .7, ji = .02, Mi = .6, Ni = .4, Pi = 24, Fi = 56;
-function Ii(e, t) {
+var Ni = 140, Pi = 104, Fi = .8, Ii = 1, Li = .7, Ri = .02, zi = .6, Bi = .4, Vi = 24, Hi = 56;
+function Ui(e, t) {
 	return {
-		width: Math.max(1, e - 48) / Ai * .98,
-		height: Math.max(1, t - Pi - Fi) / Ai * .98
+		width: Math.max(1, e - 48) / Li * .98,
+		height: Math.max(1, t - Vi - Hi) / Li * .98
 	};
 }
-var Li = {
+var Wi = {
 	width: 1160,
 	height: 420
-}, Ri = {
+}, Gi = {
 	person: 0,
 	initiative: 1,
 	work: 2,
@@ -5816,21 +5905,21 @@ var Li = {
 	asset: 2,
 	run: 2,
 	proposal: 2
-}, zi = (e, t, n) => Math.min(n, Math.max(t, e));
-function Bi(e, t) {
+}, Ki = (e, t, n) => Math.min(n, Math.max(t, e));
+function qi(e, t) {
 	return Math.max(1, e) / Math.max(1, t) * (104 / 140);
 }
-function Vi(e, t = Li.width, n = Li.height) {
-	let r = Math.max(1, e), i = Math.max(1, t) / Oi, a = Math.max(1, n) / Oi, o = Math.sqrt(i * a / r), s = Bi(t, n), c = zi((r * 172 * 128 / (i * a) - .35) / .35, 0, 1), l = .2 + .1 * c, u = s ** +(1 + c);
+function Ji(e, t = Wi.width, n = Wi.height) {
+	let r = Math.max(1, e), i = Math.max(1, t) / Fi, a = Math.max(1, n) / Fi, o = Math.sqrt(i * a / r), s = qi(t, n), c = Ki((r * 172 * 128 / (i * a) - .35) / .35, 0, 1), l = .2 + .1 * c, u = s ** +(1 + c);
 	return {
-		linkDistance: zi(o * .75, 130, 240),
-		charge: -zi(o * o / 60, 300, 1200),
+		linkDistance: Ki(o * .75, 130, 240),
+		charge: -Ki(o * o / 60, 300, 1200),
 		collide: 90,
-		xStrength: zi(l / u, .005, 1),
-		yStrength: zi(l * u, .005, 1)
+		xStrength: Ki(l / u, .005, 1),
+		yStrength: Ki(l * u, .005, 1)
 	};
 }
-function Hi(e, t, n) {
+function Yi(e, t, n) {
 	let r = new Set(e), i = new Set((n ?? []).filter((e) => r.has(e)));
 	if (!i.size) return [];
 	let a = new Set(i);
@@ -5838,7 +5927,7 @@ function Hi(e, t, n) {
 		!r.has(e.source) || !r.has(e.target) || (i.has(e.source) && a.add(e.target), i.has(e.target) && a.add(e.source));
 	}), e.filter((e) => a.has(e));
 }
-var Ui = [
+var Xi = [
 	{
 		value: "person",
 		label: "People"
@@ -5876,18 +5965,18 @@ var Ui = [
 		label: "Runbook proposals"
 	}
 ];
-function Wi(e) {
+function Zi(e) {
 	return `${e.type}:${e.id}`;
 }
-function Gi(e, t, n) {
-	let r = [...new Map(e.filter((e) => n === "all" || e.type === n).map((e) => [Wi(e), e])).values()], i = new Set(r.map(Wi));
+function Qi(e, t, n) {
+	let r = [...new Map(e.filter((e) => n === "all" || e.type === n).map((e) => [Zi(e), e])).values()], i = new Set(r.map(Zi));
 	return {
 		records: r,
 		edges: [...new Map(t.filter((e) => i.has(e.source) && i.has(e.target)).map((e) => [e.id, e])).values()]
 	};
 }
-var Ki = 124;
-function qi(e, t) {
+var $i = 124;
+function ea(e, t) {
 	let n = new Map(e.map((e) => [e, []]));
 	t.forEach((e) => {
 		e.source !== e.target && n.get(e.source).push(e.target);
@@ -5918,20 +6007,20 @@ function qi(e, t) {
 	}
 	return c;
 }
-function Ji(e, t, n, r, i) {
-	let a = qi(t, n);
+function ta(e, t, n, r, i) {
+	let a = ea(t, n);
 	if (Math.max(...a.values()) === 0) {
-		let n = new Map(e.map((e) => [Wi(e), e.type])), r = [...new Set(t.map((e) => Ri[n.get(e)]))].sort((e, t) => e - t);
-		a = new Map(t.map((e) => [e, r.indexOf(Ri[n.get(e)])]));
+		let n = new Map(e.map((e) => [Zi(e), e.type])), r = [...new Set(t.map((e) => Gi[n.get(e)]))].sort((e, t) => e - t);
+		a = new Map(t.map((e) => [e, r.indexOf(Gi[n.get(e)])]));
 	}
-	let o = Ii(r, i), s = zi(Math.floor((o.height - 104) / 116) + 1, 3, 12), c = zi((o.height - 104) / Math.max(1, s - 1), 116, Ki), l = /* @__PURE__ */ new Map();
+	let o = Ui(r, i), s = Ki(Math.floor((o.height - 104) / 116) + 1, 3, 12), c = Ki((o.height - 104) / Math.max(1, s - 1), 116, $i), l = /* @__PURE__ */ new Map();
 	t.forEach((e) => {
 		let t = a.get(e);
 		l.set(t, [...l.get(t) ?? [], e]);
 	});
 	let u = /* @__PURE__ */ new Map(), d = /* @__PURE__ */ new Map();
 	n.forEach((e) => d.set(e.target, [...d.get(e.target) ?? [], e.source]));
-	let f = [...l.keys()].sort((e, t) => e - t), p = (e) => Math.ceil(l.get(e).length / s), m = f.reduce((e, t) => e + p(t), 0), h = m - f.length, g = f.length - 1, _ = h * 36 + g * 132, v = m * 140 + _ > Math.max(1, r - 48) ? o.width : Math.max(1, r - 48), y = _ > 0 ? zi((v - m * 140) / _, 0, 2) : 1, b = Math.max(16, 36 * y), x = Math.max(48, 132 * y), S = /* @__PURE__ */ new Map(), C = 0;
+	let f = [...l.keys()].sort((e, t) => e - t), p = (e) => Math.ceil(l.get(e).length / s), m = f.reduce((e, t) => e + p(t), 0), h = m - f.length, g = f.length - 1, _ = h * 36 + g * 132, v = m * 140 + _ > Math.max(1, r - 48) ? o.width : Math.max(1, r - 48), y = _ > 0 ? Ki((v - m * 140) / _, 0, 2) : 1, b = Math.max(16, 36 * y), x = Math.max(48, 132 * y), S = /* @__PURE__ */ new Map(), C = 0;
 	f.forEach((e) => {
 		let t = l.get(e), n = (e) => {
 			let t = (d.get(e) ?? []).filter((e) => u.has(e));
@@ -5952,10 +6041,10 @@ function Ji(e, t, n, r, i) {
 		e.x -= w / 2;
 	}), S;
 }
-function Yi(e, t) {
+function na(e, t) {
 	return Math.PI * (3 * (e + t) - Math.sqrt((3 * e + t) * (e + 3 * t)));
 }
-function Xi(e, t, n, r) {
+function ra(e, t, n, r) {
 	let i = (n) => {
 		let r = n * 2 * Math.PI / 720 - Math.PI / 2;
 		return {
@@ -5975,8 +6064,8 @@ function Xi(e, t, n, r) {
 	}
 	return s;
 }
-var Zi = 170;
-function Qi(e, t, n, r = ta) {
+var ia = 170;
+function aa(e, t, n, r = ca) {
 	let i = Math.max(0, e - 1);
 	if (!i) return [{
 		rings: 0,
@@ -5985,12 +6074,12 @@ function Qi(e, t, n, r = ta) {
 		counts: [],
 		fits: !0
 	}];
-	let a = Ii(t, n), o = Math.max(70, (a.width - 140) / 2), s = Math.max(52, (a.height - 104) / 2), c = zi(t / n, 1, 2.4), l = Math.max(Zi, 128 * c), u = (e, t, n) => Array.from({ length: e }, (e, r) => Math.max(1, Math.floor(Yi((r + 1) * t, (r + 1) * n) / Zi))), d = (e) => e.reduce((e, t) => e + t, 0), f = (e) => {
+	let a = Ui(t, n), o = Math.max(70, (a.width - 140) / 2), s = Math.max(52, (a.height - 104) / 2), c = Ki(t / n, 1, 2.4), l = Math.max(ia, 128 * c), u = (e, t, n) => Array.from({ length: e }, (e, r) => Math.max(1, Math.floor(na((r + 1) * t, (r + 1) * n) / ia))), d = (e) => e.reduce((e, t) => e + t, 0), f = (e) => {
 		let t = d(e), n = e.map((e) => Math.min(e, Math.floor(i * e / t))), r = i - d(n);
 		for (let t = e.length - 1; r > 0; t = (t - 1 + e.length) % e.length) n[t] < e[t] && (n[t]++, r--);
 		return n;
 	}, p = [];
-	for (let e of [!1, !0]) for (let t = 1; t <= 6 && o / t >= Zi / 2; t++) {
+	for (let e of [!1, !0]) for (let t = 1; t <= 6 && o / t >= ia / 2; t++) {
 		let n = Math.min(128, s / t), r = e ? o / t : Math.min(l, o / t), a = u(t, r, n);
 		d(a) >= i && p.push({
 			rings: t,
@@ -6000,7 +6089,7 @@ function Qi(e, t, n, r = ta) {
 			fits: !0
 		});
 	}
-	p.push(...ia(i, t, n, r, u, f));
+	p.push(...da(i, t, n, r, u, f));
 	let m = 1;
 	for (; d(u(m, l, 128)) < i;) m++;
 	return p.push({
@@ -6011,24 +6100,24 @@ function Qi(e, t, n, r = ta) {
 		fits: !1
 	}), p;
 }
-var $i = 150, ea = 110, ta = [
+var oa = 150, sa = 110, ca = [
 	"People",
 	"Initiatives",
 	"Work",
 	"Decisions",
 	"Knowledge"
-], na = .01, ra = 12;
-function ia(e, t, n, r, i, a) {
-	let o = va({
+], la = .01, ua = 12;
+function da(e, t, n, r, i, a) {
+	let o = Ta({
 		width: t,
 		height: n
 	}, {
-		legend: r.length ? _a(r, t) : null,
-		controls: da
-	}), s = (e) => e > 0 ? Math.max(Pi, e + fa) : Pi, c = Math.max(1, t - s(o.left) - s(o.right)), l = Math.max(1, n - s(o.top) - s(o.bottom)), u = (e) => e.reduce((e, t) => e + t, 0), d = [];
-	for (let t = Ai; t >= .099999999; t -= na) {
+		legend: r.length ? wa(r, t) : null,
+		controls: va
+	}), s = (e) => e > 0 ? Math.max(Vi, e + ya) : Vi, c = Math.max(1, t - s(o.left) - s(o.right)), l = Math.max(1, n - s(o.top) - s(o.bottom)), u = (e) => e.reduce((e, t) => e + t, 0), d = [];
+	for (let t = Li; t >= .099999999; t -= la) {
 		let n = (c / t - 140) / 2, r = (l / t - 104) / 2;
-		if (!(n <= 0 || r <= 0) && !((2 * n / $i + 1) * (2 * r / ea + 1) < e + 1)) for (let t = 1; t <= ra && n / t >= Zi / 2; t++) {
+		if (!(n <= 0 || r <= 0) && !((2 * n / oa + 1) * (2 * r / sa + 1) < e + 1)) for (let t = 1; t <= ua && n / t >= ia / 2; t++) {
 			let o = n / t, s = r / t, c = i(t, o, s);
 			if (!(u(c) < e)) {
 				d.push({
@@ -6045,14 +6134,14 @@ function ia(e, t, n, r, i, a) {
 	}
 	return d;
 }
-function aa(e, t, n, r) {
-	let i = oa(Qi(e.length, t, n, r));
+function fa(e, t, n, r) {
+	let i = pa(aa(e.length, t, n, r));
 	return i ? new Map(e.map((e, t) => [e, i.points[t]])) : /* @__PURE__ */ new Map();
 }
-function oa(e) {
+function pa(e) {
 	for (let t = 0; t < e.length; t++) {
 		if (!e[t].shaped) {
-			let n = sa(e[t]);
+			let n = ma(e[t]);
 			if (n) return {
 				plan: e[t],
 				points: n
@@ -6061,14 +6150,14 @@ function oa(e) {
 		}
 		let n = t;
 		for (; n < e.length && e[n].shaped;) n++;
-		let r = sa(e[n - 1]);
+		let r = ma(e[n - 1]);
 		if (r) {
 			let i = t, a = n - 1, o = {
 				plan: e[a],
 				points: r
 			};
 			for (; i < a;) {
-				let t = Math.floor((i + a) / 2), n = sa(e[t]);
+				let t = Math.floor((i + a) / 2), n = ma(e[t]);
 				n ? (o = {
 					plan: e[t],
 					points: n
@@ -6080,16 +6169,16 @@ function oa(e) {
 	}
 	return null;
 }
-function sa(e) {
+function ma(e) {
 	let t = [{
 		x: 0,
 		y: 0
 	}];
 	if (e.counts.forEach((n, r) => {
 		let i = r + 1;
-		t.push(...Xi(i * e.stepX, i * e.stepY, n, i % 2 ? .25 : .75));
+		t.push(...ra(i * e.stepX, i * e.stepY, n, i % 2 ? .25 : .75));
 	}), (e.fits || e.shaped) && e.rings > 0) {
-		let n = e.rings * e.stepX, r = e.rings * e.stepY, i = $i, a = ea, o = [t[0]], s = (e, t) => o.every((n) => Math.abs(n.x - e) >= i || Math.abs(n.y - t) >= a), c = Math.max(4, Math.sqrt(4 * n * r / 2e4));
+		let n = e.rings * e.stepX, r = e.rings * e.stepY, i = oa, a = sa, o = [t[0]], s = (e, t) => o.every((n) => Math.abs(n.x - e) >= i || Math.abs(n.y - t) >= a), c = Math.max(4, Math.sqrt(4 * n * r / 2e4));
 		for (let e = 1; e < t.length; e++) {
 			let l = t[e], u = s(l.x, l.y) ? l : null, d = 0;
 			if (!u) for (let e = -r; e <= r + .01; e += c) for (let t = -n; t <= n + .01; t += c) {
@@ -6105,17 +6194,17 @@ function sa(e) {
 	}
 	return t;
 }
-function ca(e, t, n, r = {}) {
-	let i = r.width && r.width > 0 ? r.width : Li.width, a = r.height && r.height > 0 ? r.height : Li.height, o = e.map(Wi);
+function ha(e, t, n, r = {}) {
+	let i = r.width && r.width > 0 ? r.width : Wi.width, a = r.height && r.height > 0 ? r.height : Wi.height, o = e.map(Zi);
 	if (!o.length) return /* @__PURE__ */ new Map();
 	let s = new Map(o.map((e) => [e, 0])), c = t.filter((e) => s.has(e.source) && s.has(e.target));
 	c.forEach((e) => {
 		s.set(e.source, s.get(e.source) + 1), s.set(e.target, s.get(e.target) + 1);
 	});
 	let l = [...o].sort((e, t) => s.get(t) - s.get(e) || e.localeCompare(t)), u = /* @__PURE__ */ new Map();
-	if (n === "radial") return aa(l, i, a, Ui.filter((t) => e.some((e) => e.type === t.value)).map((e) => e.label));
-	if (n === "hierarchy") return Ji(e, l, c, i, a);
-	let d = Vi(o.length, i, a), f = d.linkDistance, p = Bi(i, a), m = l.map((e, t) => {
+	if (n === "radial") return fa(l, i, a, Xi.filter((t) => e.some((e) => e.type === t.value)).map((e) => e.label));
+	if (n === "hierarchy") return ta(e, l, c, i, a);
+	let d = Ji(o.length, i, a), f = d.linkDistance, p = qi(i, a), m = l.map((e, t) => {
 		let n = f * Math.sqrt((t + .5) / l.length) * 1.5;
 		return {
 			id: e,
@@ -6127,7 +6216,7 @@ function ca(e, t, n, r = {}) {
 		target: e.target
 	}))).id((e) => e.id).distance(d.linkDistance).strength(.1)).force("charge", Ye().strength(d.charge)).force("collide", qe(d.collide).iterations(3)).force("x", Ze(0).strength(d.xStrength)).force("y", Qe(0).strength(d.yStrength)).force("center", Ke(0, 0)).stop();
 	h.tick(300), h.force("link", null).force("charge", null).force("x", null).force("y", null).force("center", null), h.tick(80);
-	let g = m.map((e) => e.y * .7428571428571429), _ = Math.max(...g) - Math.min(...g) + 104, v = (Ii(i, a).height - 104) / (_ - 104), y = 1;
+	let g = m.map((e) => e.y * .7428571428571429), _ = Math.max(...g) - Math.min(...g) + 104, v = (Ui(i, a).height - 104) / (_ - 104), y = 1;
 	if (v < 1 && v >= .85) {
 		let e = (e) => {
 			let t = 0;
@@ -6141,11 +6230,11 @@ function ca(e, t, n, r = {}) {
 		y: g[t] * y
 	})), u;
 }
-var la = .25, ua = .1, da = {
+var ga = .25, _a = .1, va = {
 	width: 212,
 	height: 48
-}, fa = 8, pa = 16, ma = 260, ha = .4, ga = .6;
-function _a(e, t) {
+}, ya = 8, ba = 16, xa = 260, Sa = .4, Ca = .6;
+function wa(e, t) {
 	if (!e.length) return {
 		width: 0,
 		height: 0
@@ -6156,7 +6245,7 @@ function _a(e, t) {
 		height: 14 + i * 16 + (i - 1) * 4 + 12
 	};
 }
-function va(e, t) {
+function Ta(e, t) {
 	let n = {
 		left: 0,
 		right: 0,
@@ -6165,7 +6254,7 @@ function va(e, t) {
 	}, { legend: r, controls: i } = t;
 	if (r && r.width > 0 && i && i.width > 0) {
 		let t = e.height - 48, a = r.height + i.height + 16;
-		if (t < ma && a > ha * t) return r.width + i.width + 16 <= ga * e.width ? {
+		if (t < xa && a > Sa * t) return r.width + i.width + 16 <= Ca * e.width ? {
 			...n,
 			left: r.width,
 			right: i.width
@@ -6174,8 +6263,8 @@ function va(e, t) {
 			bottom: Math.max(r.height, i.height)
 		};
 	}
-	if (t.controls && t.controls.width > 0 && (n = hi(n, e, t.controls)), t.legend && t.legend.width > 0) {
-		let r = hi({
+	if (t.controls && t.controls.width > 0 && (n = Si(n, e, t.controls)), t.legend && t.legend.width > 0) {
+		let r = Si({
 			...n,
 			left: n.right,
 			right: n.left
@@ -6188,7 +6277,7 @@ function va(e, t) {
 	}
 	return n;
 }
-function ya(e, t) {
+function Ea(e, t) {
 	let n = [], { legend: r, controls: i } = t ?? {};
 	return r && r.width > 0 && r.height > 0 && n.push({
 		left: 0,
@@ -6202,18 +6291,18 @@ function ya(e, t) {
 		bottom: e.height
 	}), n;
 }
-var ba = {
+var Da = {
 	x0: 0,
 	y0: 0,
 	x1: 140,
 	y1: 104
-}, xa = {
+}, Oa = {
 	x0: 40,
 	y0: -2,
 	x1: 100,
 	y1: 58
 };
-function Sa(e, t, n = ba) {
+function ka(e, t, n = Da) {
 	let r = null;
 	for (let i of t) {
 		let t = e.get(i);
@@ -6233,10 +6322,10 @@ function Sa(e, t, n = ba) {
 	}
 	return r;
 }
-function Ca(e, t, n) {
-	let { minZoom: r = Oi, maxZoom: i = 1, inset: a = {}, readableZoom: o = Ai, neighbourhoodZoom: s = Mi, focusMinZoom: c = Ni } = n, l = Math.max(pa, n.padding ?? 24), u = Sa(e, e.keys());
+function Aa(e, t, n) {
+	let { minZoom: r = Fi, maxZoom: i = 1, inset: a = {}, readableZoom: o = Li, neighbourhoodZoom: s = zi, focusMinZoom: c = Bi } = n, l = Math.max(ba, n.padding ?? 24), u = ka(e, e.keys());
 	if (!u || t.width <= 0 || t.height <= 0) return null;
-	let d = (e) => e && e > 0 ? Math.max(l, e + fa) : l, f = {
+	let d = (e) => e && e > 0 ? Math.max(l, e + ya) : l, f = {
 		x0: d(a.left),
 		x1: t.width - d(a.right),
 		y0: d(a.top),
@@ -6245,28 +6334,28 @@ function Ca(e, t, n) {
 		x: (f.x0 + f.x1) / 2 - (u.x0 + u.x1) / 2 * e,
 		y: (f.y0 + f.y1) / 2 - (u.y0 + u.y1) / 2 * e,
 		zoom: e
-	}), _ = o - ji;
+	}), _ = o - Ri;
 	if (n.mode === "auto" && h(u) >= _ - 1e-9) return g(Math.min(h(u), i));
-	if (n.mode === "auto" && !Sa(e, n.focusKeys ?? [])) {
+	if (n.mode === "auto" && !ka(e, n.focusKeys ?? [])) {
 		let i = Math.min(r, n.fitAllMinZoom ?? .25);
-		return Ca(e, t, {
+		return Aa(e, t, {
 			...n,
 			mode: "all",
 			minZoom: i
 		});
 	}
-	if (n.mode === "all" && h(u) < r && r <= .25 && t.height - 2 * l < 300 && !Sa(e, n.focusKeys ?? [])) return g(Math.max(ua, Math.min(h(u), i)));
+	if (n.mode === "all" && h(u) < r && r <= .25 && t.height - 2 * l < 300 && !ka(e, n.focusKeys ?? [])) return g(Math.max(_a, Math.min(h(u), i)));
 	if (n.mode === "all" && h(u) >= r) return g(Math.min(h(u), i));
-	let v = Sa(e, n.focusKeys ?? []), y = v ? Sa(e, n.focusKeys ?? [], xa) : null, b = v && y ? {
+	let v = ka(e, n.focusKeys ?? []), y = v ? ka(e, n.focusKeys ?? [], Oa) : null, b = v && y ? {
 		x0: Math.min(v.x0, y.x0),
 		y0: Math.min(v.y0, y.y0),
 		x1: Math.max(v.x1, y.x1),
 		y1: Math.max(v.y1, y.y1)
-	} : null, x = v ? Sa(e, n.fitKeys?.length ? n.fitKeys : n.focusKeys ?? []) : null, S = (e, n) => {
+	} : null, x = v ? ka(e, n.fitKeys?.length ? n.fitKeys : n.focusKeys ?? []) : null, S = (e, n) => {
 		let r = (t, r, i, a, o) => {
 			for (let o of n) if ((o[r] - o[t]) * e <= a - i + .5) return (i + a) / 2 - (o[t] + o[r]) / 2 * e;
 			if (v && y && b) {
-				let n = (i + a) / 2 - (v[t] + v[r]) / 2 * e, s = [pa, o - pa], c = [
+				let n = (i + a) / 2 - (v[t] + v[r]) / 2 * e, s = [ba, o - ba], c = [
 					[
 						b,
 						i,
@@ -6282,9 +6371,9 @@ function Ca(e, t, n) {
 				];
 				for (let [i, a, o] of c) {
 					let s = a - i[t] * e, c = o - i[r] * e;
-					if (s <= c + .5) return zi(n, s, Math.max(s, c));
+					if (s <= c + .5) return Ki(n, s, Math.max(s, c));
 				}
-				return pa - y[t] * e;
+				return ba - y[t] * e;
 			}
 			return i - n[n.length - 1][t] * e;
 		};
@@ -6302,14 +6391,14 @@ function Ca(e, t, n) {
 			v
 		]));
 	}
-	let C = S(zi(h(u), r, i), v ? [u, v] : [u]);
+	let C = S(Ki(h(u), r, i), v ? [u, v] : [u]);
 	return v ? T(C) : C;
 	function w() {
 		if (!b || !v) return null;
-		let a = ya(t, n.overlays), o = pa, s = Math.max(1, t.width - 32 - 1), c = Math.max(1, t.height - 32 - 1), l = Math.min(r, i, s / (b.x1 - b.x0), c / (b.y1 - b.y0));
+		let a = Ea(t, n.overlays), o = ba, s = Math.max(1, t.width - 32 - 1), c = Math.max(1, t.height - 32 - 1), l = Math.min(r, i, s / (b.x1 - b.x0), c / (b.y1 - b.y0));
 		if (l < _ - 1e-9) return null;
 		let u = (n.focusKeys ?? []).flatMap((t) => {
-			let n = Sa(e, [t]), r = Sa(e, [t], xa);
+			let n = ka(e, [t]), r = ka(e, [t], Oa);
 			return n ? [{
 				x0: Math.min(n.x0, r?.x0 ?? n.x0),
 				y0: Math.min(n.y0, r?.y0 ?? n.y0),
@@ -6330,10 +6419,10 @@ function Ca(e, t, n) {
 		for (let e = l; e >= _ - 1e-9; e -= .01) {
 			let n = o - b.x0 * e, r = t.width - o - b.x1 * e, i = o - b.y0 * e, a = t.height - o - b.y1 * e;
 			if (n > r + .5 || i > a + .5) continue;
-			let s = zi((t.width - (b.x0 + b.x1) * e) / 2, n, Math.max(n, r)), c = zi((t.height - (b.y0 + b.y1) * e) / 2, i, Math.max(i, a)), l = Math.ceil(Math.max(r - n, a - i) / 8);
+			let s = Ki((t.width - (b.x0 + b.x1) * e) / 2, n, Math.max(n, r)), c = Ki((t.height - (b.y0 + b.y1) * e) / 2, i, Math.max(i, a)), l = Math.ceil(Math.max(r - n, a - i) / 8);
 			for (let t = 0; t <= l; t++) for (let o = -t; o <= t; o++) for (let l = -t; l <= t; l++) {
 				if (Math.max(Math.abs(l), Math.abs(o)) !== t) continue;
-				let u = zi(s + l * 8, n, Math.max(n, r)), f = zi(c + o * 8, i, Math.max(i, a));
+				let u = Ki(s + l * 8, n, Math.max(n, r)), f = Ki(c + o * 8, i, Math.max(i, a));
 				if (d(e, u, f)) return {
 					x: u,
 					y: f,
@@ -6345,7 +6434,7 @@ function Ca(e, t, n) {
 	}
 	function T(r) {
 		if (!b || t.height - 2 * l < 300) return r;
-		let i = ya(t, n.overlays);
+		let i = Ea(t, n.overlays);
 		if (!i.length) return r;
 		let a = [];
 		for (let t of e.values()) a.push({
@@ -6362,7 +6451,7 @@ function Ca(e, t, n) {
 		}], s = r.zoom, c = {
 			x: u.x0 * s + r.x < f.x0 - .5 || u.x1 * s + r.x > f.x1 + .5,
 			y: u.y0 * s + r.y < f.y0 - .5 || u.y1 * s + r.y > f.y1 + .5
-		}, d = wi({
+		}, d = ji({
 			x: r.x,
 			y: r.y,
 			scale: s
@@ -6379,7 +6468,7 @@ function Ca(e, t, n) {
 }
 //#endregion
 //#region src/components/graph/RecordGraph.tsx
-var wa = "No recorded connections — search, or select related records", Ta = {
+var ja = "No recorded connections — search, or select related records", Ma = {
 	person: "Person",
 	initiative: "Initiative",
 	work: "Work",
@@ -6389,7 +6478,7 @@ var wa = "No recorded connections — search, or select related records", Ta = {
 	asset: "Agent library",
 	run: "Run",
 	proposal: "Runbook proposal"
-}, Ea = {
+}, Na = {
 	person: {
 		bg: "var(--color-primary-bg)",
 		fg: "var(--color-primary-fg)",
@@ -6435,18 +6524,18 @@ var wa = "No recorded connections — search, or select related records", Ta = {
 		fg: "var(--color-caution-fg)",
 		swatch: "var(--color-caution)"
 	}
-}, Da = {
+}, Pa = {
 	bg: "var(--color-danger-bg)",
 	fg: "var(--color-danger-fg)",
 	swatch: "var(--color-danger)"
-}, Oa = /* @__PURE__ */ new Set([
+}, Fa = /* @__PURE__ */ new Set([
 	"blocked",
 	"failed",
 	"at_risk",
 	"error",
 	"cancelled",
 	"canceled"
-]), ka = /* @__PURE__ */ new Set([
+]), Ia = /* @__PURE__ */ new Set([
 	"open",
 	"in_progress",
 	"active",
@@ -6454,23 +6543,23 @@ var wa = "No recorded connections — search, or select related records", Ta = {
 	"running",
 	"todo"
 ]);
-function Aa(e) {
+function La(e) {
 	return (e ?? "").trim().toLowerCase().replace(/[\s-]+/g, "_");
 }
-function ja(e) {
+function Ra(e) {
 	let t = e.replace(/[_-]+/g, " ").trim();
 	return t.charAt(0).toUpperCase() + t.slice(1);
 }
-var Ma = /related (result|match)/i, Na = 48, Pa = 28, Fa = 28, Ia = 30, La = {
+var za = /related (result|match)/i, Ba = 48, Va = 28, Ha = 28, Ua = 30, Wa = {
 	padding: .12,
-	minZoom: Oi,
+	minZoom: Fi,
 	maxZoom: 1
-}, Ra = 16, za = 40;
-function Ba({ data: e }) {
-	let { record: n, selected: r, onToggle: i } = e, a = Oa.has(Aa(n.status)), o = a && n.type !== "person" ? Da : Ea[n.type], s = n.type === "person" ? void 0 : a ? /* @__PURE__ */ Z(m, { size: 22 }) : n.type === "asset" ? /* @__PURE__ */ Z(_, { size: 22 }) : n.type === "recording" ? /* @__PURE__ */ Z(S, { size: 22 }) : n.type === "run" ? /* @__PURE__ */ Z(O, { size: 22 }) : n.type === "proposal" ? /* @__PURE__ */ Z(k, { size: 22 }) : /* @__PURE__ */ Z(h, { size: 22 }), c = n.status ? ja(n.status) : n.subtitle || Ta[n.type], l = !!n.status && (n.type === "work" || n.type === "decision");
+}, Ga = 16, Ka = 40;
+function qa({ data: e }) {
+	let { record: n, selected: r, onToggle: i } = e, a = Fa.has(La(n.status)), o = a && n.type !== "person" ? Pa : Na[n.type], s = n.type === "person" ? void 0 : a ? /* @__PURE__ */ Z(m, { size: 22 }) : n.type === "asset" ? /* @__PURE__ */ Z(_, { size: 22 }) : n.type === "recording" ? /* @__PURE__ */ Z(S, { size: 22 }) : n.type === "run" ? /* @__PURE__ */ Z(O, { size: 22 }) : n.type === "proposal" ? /* @__PURE__ */ Z(k, { size: 22 }) : /* @__PURE__ */ Z(h, { size: 22 }), c = n.status ? Ra(n.status) : n.subtitle || Ma[n.type], l = !!n.status && (n.type === "work" || n.type === "decision");
 	return /* @__PURE__ */ Q("div", {
 		className: "relative flex h-[104px] w-[140px] flex-col items-center",
-		"data-record-key": Wi(n),
+		"data-record-key": Zi(n),
 		children: [
 			/* @__PURE__ */ Z(Le, {
 				type: "target",
@@ -6483,7 +6572,7 @@ function Ba({ data: e }) {
 				type: "button",
 				onClick: i,
 				"aria-pressed": r,
-				"aria-label": `${Ta[n.type]}: ${n.title}${n.status ? `, ${ja(n.status)}` : ""}`,
+				"aria-label": `${Ma[n.type]}: ${n.title}${n.status ? `, ${Ra(n.status)}` : ""}`,
 				title: n.description ?? n.title,
 				className: t("nodrag nopan pointer-events-auto flex h-full w-full cursor-pointer flex-col items-center gap-1 rounded-lg border-none bg-transparent px-2 pb-1 pt-1 text-center", "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"),
 				children: [
@@ -6492,7 +6581,7 @@ function Ba({ data: e }) {
 						children: [/* @__PURE__ */ Z(B, {
 							name: n.title,
 							src: n.type === "person" ? n.avatarUrl : void 0,
-							size: Na,
+							size: Ba,
 							color: o.bg,
 							foreground: o.fg,
 							icon: s,
@@ -6512,7 +6601,7 @@ function Ba({ data: e }) {
 					}),
 					l ? /* @__PURE__ */ Z(W, {
 						size: "xs",
-						color: a ? "var(--color-danger)" : ka.has(Aa(n.status)) ? "var(--color-success)" : "var(--color-text-tertiary)",
+						color: a ? "var(--color-danger)" : Ia.has(La(n.status)) ? "var(--color-success)" : "var(--color-text-tertiary)",
 						label: c,
 						className: "max-w-full truncate rounded-sm bg-surface px-1 text-xs text-text-secondary"
 					}) : /* @__PURE__ */ Z("span", {
@@ -6530,11 +6619,11 @@ function Ba({ data: e }) {
 		]
 	});
 }
-function Va({ id: e, data: n }) {
+function Ja({ id: e, data: n }) {
 	if (!n) return null;
 	let { from: r, to: i, label: a, related: o, labelShown: s } = n, c = i.x - r.x, l = i.y - r.y, u = Math.hypot(c, l);
 	if (u < 62) return null;
-	let d = c / u, f = l / u, p = r.x + d * Fa, m = r.y + f * Fa, h = i.x - d * Ia, g = i.y - f * Ia, _ = Math.min(40, u * .08), v = (p + h) / 2 - f * _, y = (m + g) / 2 + d * _, b = h - v, x = g - y, S = Math.hypot(b, x) || 1, C = b / S, w = x / S, T = `M${h} ${g} L${h - C * 8 - w * 4} ${g - w * 8 + C * 4} L${h - C * 8 + w * 4} ${g - w * 8 - C * 4} Z`, E = .25 * p + .5 * v + .25 * h, D = .25 * m + .5 * y + .25 * g, O = "var(--color-text-tertiary)";
+	let d = c / u, f = l / u, p = r.x + d * Ha, m = r.y + f * Ha, h = i.x - d * Ua, g = i.y - f * Ua, _ = Math.min(40, u * .08), v = (p + h) / 2 - f * _, y = (m + g) / 2 + d * _, b = h - v, x = g - y, S = Math.hypot(b, x) || 1, C = b / S, w = x / S, T = `M${h} ${g} L${h - C * 8 - w * 4} ${g - w * 8 + C * 4} L${h - C * 8 + w * 4} ${g - w * 8 - C * 4} Z`, E = .25 * p + .5 * v + .25 * h, D = .25 * m + .5 * y + .25 * g, O = "var(--color-text-tertiary)";
 	return /* @__PURE__ */ Q("g", {
 		"data-edge-id": e,
 		"data-related": o ? "true" : "false",
@@ -6576,8 +6665,8 @@ function Va({ id: e, data: n }) {
 		]
 	});
 }
-var Ha = { record: Ba }, Ua = { record: Va };
-function Wa({ exit: e }) {
+var Ya = { record: qa }, Xa = { record: Ja };
+function Za({ exit: e }) {
 	return /* @__PURE__ */ Z("svg", {
 		"aria-hidden": "true",
 		width: "14",
@@ -6590,7 +6679,7 @@ function Wa({ exit: e }) {
 		children: e ? /* @__PURE__ */ Z("path", { d: "M5 1.5 V5 H1.5 M9 1.5 V5 H12.5 M12.5 9 H9 V12.5 M1.5 9 H5 V12.5" }) : /* @__PURE__ */ Z("path", { d: "M1.5 5 V1.5 H5 M9 1.5 H12.5 V5 M12.5 9 V12.5 H9 M5 12.5 H1.5 V9" })
 	});
 }
-function Ga({ graphKey: e, positions: t, focusKeys: n, fitKeys: r, canvasRef: i, apiRef: a, legend: o, fullscreen: s, onFullscreen: c, testId: u }) {
+function Qa({ graphKey: e, positions: t, focusKeys: n, fitKeys: r, canvasRef: i, apiRef: a, legend: o, fullscreen: s, onFullscreen: c, testId: u }) {
 	let d = Ue(), { zoom: f } = Ge(), m = o.map((e) => e.label), h = Y({
 		positions: t,
 		focusKeys: n,
@@ -6610,17 +6699,17 @@ function Ga({ graphKey: e, positions: t, focusKeys: n, fitKeys: r, canvasRef: i,
 			width: n.width,
 			height: n.height
 		}, l = {
-			legend: s.length ? _a(s, c.width) : null,
-			controls: da
-		}, u = va(c, l);
-		return Ca(r, c, {
+			legend: s.length ? wa(s, c.width) : null,
+			controls: va
+		}, u = Ta(c, l);
+		return Aa(r, c, {
 			mode: a.length || e === "auto" ? e : "all",
 			focusKeys: a,
 			fitKeys: o,
 			inset: u,
 			overlays: l,
-			minZoom: t && e === "all" ? la : La.minZoom,
-			maxZoom: La.maxZoom
+			minZoom: t && e === "all" ? ga : Wa.minZoom,
+			maxZoom: Wa.maxZoom
 		});
 	}, [i]), _ = K((e, t = !1) => {
 		let n = g(e, t);
@@ -6630,9 +6719,9 @@ function Ga({ graphKey: e, positions: t, focusKeys: n, fitKeys: r, canvasRef: i,
 		}
 		let r = h.current.fitKeys;
 		d.fitView(e !== "all" && r.length ? {
-			...La,
+			...Wa,
 			nodes: r.map((e) => ({ id: e }))
-		} : La);
+		} : Wa);
 	}, [d, g]), v = K(() => _("auto"), [_]), y = K(() => _("all", !0), [_]);
 	return q(() => (a.current = {
 		fitToFocus: () => _("focus", !0),
@@ -6665,7 +6754,7 @@ function Ga({ graphKey: e, positions: t, focusKeys: n, fitKeys: r, canvasRef: i,
 		children: o.map((e) => /* @__PURE__ */ Z("li", {
 			className: "inline-flex items-center",
 			children: /* @__PURE__ */ Z(W, {
-				color: Ea[e.value].swatch,
+				color: Na[e.value].swatch,
 				size: "sm",
 				label: e.label
 			})
@@ -6674,7 +6763,7 @@ function Ga({ graphKey: e, positions: t, focusKeys: n, fitKeys: r, canvasRef: i,
 		gap: "xs",
 		wrap: !1,
 		className: "absolute bottom-3 right-3 z-10",
-		children: [/* @__PURE__ */ Z(Dt, {
+		children: [/* @__PURE__ */ Z(Pt, {
 			zoom: f,
 			minZoom: .15,
 			maxZoom: 2,
@@ -6688,35 +6777,35 @@ function Ga({ graphKey: e, positions: t, focusKeys: n, fitKeys: r, canvasRef: i,
 			"aria-label": s ? "Exit full screen" : "Full screen connections",
 			"aria-pressed": s,
 			onClick: c,
-			children: /* @__PURE__ */ Z(Wa, { exit: s })
+			children: /* @__PURE__ */ Z(Za, { exit: s })
 		})]
 	})] });
 }
-function Ka({ records: e, edges: i, selectedKeys: a, onSelectionChange: o, onAskSelection: s, onOpenRecord: u, layout: f, onLayoutChange: p, typeFilter: m, onTypeFilterChange: h, typeLabels: g, className: _, "data-testid": v = "record-graph", "aria-label": y = "Record connections", emptyLabel: b = wa, showIsolated: x = !1, focusKeys: S, ref: C }) {
+function $a({ records: e, edges: i, selectedKeys: a, onSelectionChange: o, onAskSelection: s, onOpenRecord: u, layout: f, onLayoutChange: p, typeFilter: m, onTypeFilterChange: h, typeLabels: g, className: _, "data-testid": v = "record-graph", "aria-label": y = "Record connections", emptyLabel: b = ja, showIsolated: x = !1, focusKeys: S, ref: C }) {
 	let [w, T] = X("force"), [E, D] = X("all"), [O, k] = X(!1), [A, j] = X(!1), M = Y(null), ee = Y(null), F = Y(null);
 	je(C, () => ({
 		fitToFocus: () => F.current?.fitToFocus(),
 		fitAll: () => F.current?.fitAll()
 	}), []);
-	let [I, ne] = X(null), L = f ?? w, R = m ?? E, z = J(() => Ui.map((e) => ({
+	let [I, L] = X(null), ne = f ?? w, R = m ?? E, z = J(() => Xi.map((e) => ({
 		value: e.value,
 		label: g?.[e.value] ?? e.label
-	})), [g]), B = J(() => Gi(e, i, R), [
+	})), [g]), B = J(() => Qi(e, i, R), [
 		e,
 		i,
 		R
-	]), V = J(() => ca(B.records, B.edges, L, I ?? void 0), [
+	]), V = J(() => ha(B.records, B.edges, ne, I ?? void 0), [
 		B,
-		L,
+		ne,
 		I
-	]), H = J(() => new Set(a), [a]), U = e.filter((e) => H.has(Wi(e))), re = K((e) => {
+	]), H = J(() => new Set(a), [a]), U = e.filter((e) => H.has(Zi(e))), re = K((e) => {
 		o(H.has(e) ? a.filter((t) => t !== e) : [...a, e]);
 	}, [
 		o,
 		H,
 		a
 	]), W = B.records.map((e) => {
-		let t = Wi(e);
+		let t = Zi(e);
 		return {
 			id: t,
 			type: "record",
@@ -6734,11 +6823,11 @@ function Ka({ records: e, edges: i, selectedKeys: a, onSelectionChange: o, onAsk
 				onToggle: () => re(t)
 			}
 		};
-	}), ie = /* @__PURE__ */ new Set([...S ?? [], ...a]), ae = !ie.size && B.edges.length <= Ra, oe = (e) => {
+	}), ie = /* @__PURE__ */ new Set([...S ?? [], ...a]), ae = !ie.size && B.edges.length <= Ga, oe = (e) => {
 		let t = V.get(e);
 		return {
 			x: t.x + 70,
-			y: t.y + Pa
+			y: t.y + Va
 		};
 	}, se = B.edges.filter((e) => e.source !== e.target).map((e) => ({
 		id: e.id,
@@ -6751,10 +6840,10 @@ function Ka({ records: e, edges: i, selectedKeys: a, onSelectionChange: o, onAsk
 			from: oe(e.source),
 			to: oe(e.target),
 			label: e.label,
-			related: Ma.test(e.label),
+			related: za.test(e.label),
 			labelShown: ae || ie.has(e.source) || ie.has(e.target)
 		}
-	})), ce = `${L}:${I ? `${I.width}x${I.height}` : ""}:${B.records.map(Wi).join("|")}:${B.edges.map((e) => e.id).join("|")}`, G = J(() => Hi(B.records.map(Wi), B.edges, S), [B, S]), le = J(() => {
+	})), ce = `${ne}:${I ? `${I.width}x${I.height}` : ""}:${B.records.map(Zi).join("|")}:${B.edges.map((e) => e.id).join("|")}`, G = J(() => Yi(B.records.map(Zi), B.edges, S), [B, S]), le = J(() => {
 		let e = new Set(G);
 		return (S ?? []).filter((t) => e.has(t));
 	}, [G, S]), ue = B.records.length > 0 && (se.length > 0 || x);
@@ -6765,10 +6854,10 @@ function Ka({ records: e, edges: i, selectedKeys: a, onSelectionChange: o, onAsk
 			let t = e[0]?.contentRect;
 			if (!t || t.width <= 0 || t.height <= 0) return;
 			let n = {
-				width: Math.round(t.width / za) * za,
-				height: Math.round(t.height / za) * za
+				width: Math.round(t.width / Ka) * Ka,
+				height: Math.round(t.height / Ka) * Ka
 			};
-			ne((e) => e && e.width === n.width && e.height === n.height ? e : n);
+			L((e) => e && e.width === n.width && e.height === n.height ? e : n);
 		});
 		return t.observe(e), () => t.disconnect();
 	}, [ue]);
@@ -6801,7 +6890,7 @@ function Ka({ records: e, edges: i, selectedKeys: a, onSelectionChange: o, onAsk
 						density: "compact",
 						children: /* @__PURE__ */ Z(te, {
 							"aria-label": "Connection layout",
-							value: L,
+							value: ne,
 							options: [
 								{
 									value: "force",
@@ -6893,8 +6982,8 @@ function Ka({ records: e, edges: i, selectedKeys: a, onSelectionChange: o, onAsk
 				children: /* @__PURE__ */ Z(Be, { children: /* @__PURE__ */ Q(ze, {
 					nodes: W,
 					edges: se,
-					nodeTypes: Ha,
-					edgeTypes: Ua,
+					nodeTypes: Ya,
+					edgeTypes: Xa,
 					minZoom: .15,
 					maxZoom: 2,
 					nodesDraggable: !1,
@@ -6909,7 +6998,7 @@ function Ka({ records: e, edges: i, selectedKeys: a, onSelectionChange: o, onAsk
 						color: "var(--color-border)",
 						gap: 22,
 						size: 1
-					}), /* @__PURE__ */ Z(Ga, {
+					}), /* @__PURE__ */ Z(Qa, {
 						graphKey: ce,
 						positions: V,
 						focusKeys: le,
@@ -6932,18 +7021,18 @@ function Ka({ records: e, edges: i, selectedKeys: a, onSelectionChange: o, onAsk
 }
 //#endregion
 //#region src/components/graph/org/graphInsights.ts
-var qa = {
+var eo = {
 	collaborates: "collaborates",
 	mentors: "mentors",
 	reports_to: "reports to",
 	expert_in_common: "shared expertise"
-}, Ja = 2, Ya = 2, Xa = {
+}, to = 2, no = 2, ro = {
 	personMatches: [],
 	skillMatches: []
 };
-function Za(e, t) {
+function io(e, t) {
 	let n = t.trim().toLowerCase();
-	if (n.length < Ya) return Xa;
+	if (n.length < no) return ro;
 	let r = e.filter((e) => e.name.toLowerCase().includes(n) || e.title.toLowerCase().includes(n) || e.department.toLowerCase().includes(n)).slice(0, 6), i = /* @__PURE__ */ new Map();
 	for (let t of e) for (let e of t.skills) {
 		if (!e.toLowerCase().includes(n)) continue;
@@ -6958,7 +7047,7 @@ function Za(e, t) {
 		})).sort((e, t) => t.personIds.length - e.personIds.length).slice(0, 4)
 	};
 }
-function Qa(e) {
+function ao(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) {
 		let e = t.get(n.department);
@@ -6966,7 +7055,7 @@ function Qa(e) {
 	}
 	return t;
 }
-function $a(e, t) {
+function oo(e, t) {
 	let n = e.filter((e) => e.department === t), r = /* @__PURE__ */ new Map();
 	for (let e of n) for (let t of e.skills) r.set(t, (r.get(t) ?? 0) + 1);
 	let i = [...r.entries()].sort((e, t) => t[1] - e[1]).slice(0, 6), a = /* @__PURE__ */ new Map();
@@ -6984,13 +7073,13 @@ function $a(e, t) {
 		})).sort((e, t) => e.holderCount - t.holderCount).slice(0, 8)
 	};
 }
-function eo(e) {
+function so(e) {
 	return e.split(" ")[0] ?? e;
 }
-function to(e) {
+function co(e) {
 	return e ? e.split(",").map((e) => e.trim()).filter(Boolean) : [];
 }
-function no(e) {
+function lo(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) for (let e of n.skills) {
 		let r = t.get(e);
@@ -7002,52 +7091,52 @@ function no(e) {
 		holderCount: t.length
 	}))).sort((e, t) => e.holderCount - t.holderCount || e.skill.localeCompare(t.skill)).slice(0, 16) };
 }
-var ro = "bus_factor", io = "/iq/work/findings";
-function ao(e, t, n = io) {
+var uo = "bus_factor", fo = "/iq/work/findings";
+function po(e, t, n = fo) {
 	return `${n}?${(t ? new URLSearchParams({
-		sweep: ro,
+		sweep: uo,
 		finding: t
 	}) : new URLSearchParams({
-		sweep: ro,
+		sweep: uo,
 		q: e
 	})).toString()}`;
 }
-function oo(e) {
+function mo(e) {
 	let t = e.indexOf(":");
 	return t <= 0 || !e.slice(t + 1).trim().toLowerCase().includes("holder") ? null : e.slice(0, t).trim().toLowerCase();
 }
-function so(e) {
+function ho(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) {
 		if (n.sweep !== "bus_factor" || n.entityType !== "skill") continue;
-		let e = oo(n.title);
+		let e = mo(n.title);
 		!e || t.has(e) || t.set(e, n);
 	}
 	return t;
 }
-function co(e, t) {
+function go(e, t) {
 	return e.get(t.trim().toLowerCase()) ?? null;
 }
-var lo = 12, uo = 18;
-function fo(e) {
+var _o = 12, vo = 18;
+function yo(e) {
 	return Number.isFinite(e) ? Math.max(0, Math.min(1, e)) : 0;
 }
-function po(e, t, n, r) {
-	return lo + (e ? fo(t) : r > 0 ? fo(n / r) : 0) * uo;
+function bo(e, t, n, r) {
+	return _o + (e ? yo(t) : r > 0 ? yo(n / r) : 0) * vo;
 }
-function mo(e) {
+function xo(e) {
 	let t = /* @__PURE__ */ new Map(), n = (e) => t.set(e, (t.get(e) ?? 0) + 1);
 	for (let t of e) n(t.source), t.target !== t.source && n(t.target);
 	return t;
 }
-function ho(e) {
+function So(e) {
 	let t = 0;
 	for (let n of e.values()) n > t && (t = n);
 	return t;
 }
 //#endregion
 //#region src/components/graph/org/presence.ts
-var go = {
+var Co = {
 	office: {
 		fill: o("success"),
 		stroke: "var(--color-surface)",
@@ -7083,15 +7172,15 @@ var go = {
 		stroke: "var(--color-border)",
 		label: "No check-in"
 	}
-}, _o = [
+}, wo = [
 	"pto",
 	"vacation",
 	"sick"
 ];
-function vo(e, t) {
-	return t ? t === "office" ? e === "office" : t === "remote" ? e === "wfh" || e === "travel" : _o.includes(e) : !0;
+function To(e, t) {
+	return t ? t === "office" ? e === "office" : t === "remote" ? e === "wfh" || e === "travel" : wo.includes(e) : !0;
 }
-var yo = {
+var Eo = {
 	collaborates: {
 		color: "var(--color-text-tertiary)",
 		label: "Collaborates"
@@ -7112,8 +7201,8 @@ var yo = {
 };
 //#endregion
 //#region src/components/graph/org/OrgGraphNode.tsx
-function bo({ node: e, departments: t, isSelected: n, isHighlighted: r, onSelect: i, onHover: a, presenceFilter: o, showInfluence: s, degree: c, maxDegree: l, showLabel: u = !0 }) {
-	let d = t.find((t) => t.name === e.department)?.color ?? "var(--color-text-tertiary)", f = po(s, e.influenceScore, c, l), p = e.name.split(" ")[0] ?? e.name, m = e.presence ?? "unknown", h = go[m], g = r || n ? 1 : .3, _ = vo(m, o) ? g : .15, v = Math.max(2, f * .14), y = Math.PI * .25, b = (f - v * .4) * Math.cos(y), x = (f - v * .4) * Math.sin(y);
+function Do({ node: e, departments: t, isSelected: n, isHighlighted: r, onSelect: i, onHover: a, presenceFilter: o, showInfluence: s, degree: c, maxDegree: l, showLabel: u = !0 }) {
+	let d = t.find((t) => t.name === e.department)?.color ?? "var(--color-text-tertiary)", f = bo(s, e.influenceScore, c, l), p = e.name.split(" ")[0] ?? e.name, m = e.presence ?? "unknown", h = Co[m], g = r || n ? 1 : .3, _ = To(m, o) ? g : .15, v = Math.max(2, f * .14), y = Math.PI * .25, b = (f - v * .4) * Math.cos(y), x = (f - v * .4) * Math.sin(y);
 	function S(t) {
 		(t.key === "Enter" || t.key === " " || t.key === "Spacebar") && (t.preventDefault(), i(e.id));
 	}
@@ -7137,7 +7226,7 @@ function bo({ node: e, departments: t, isSelected: n, isHighlighted: r, onSelect
 			m === "wfh" && /* @__PURE__ */ Z("circle", {
 				r: f + 3,
 				fill: "none",
-				stroke: go.wfh.fill,
+				stroke: Co.wfh.fill,
 				strokeWidth: 1.5,
 				strokeDasharray: "4 3",
 				opacity: .5
@@ -7154,9 +7243,9 @@ function bo({ node: e, departments: t, isSelected: n, isHighlighted: r, onSelect
 				className: "pointer-events-none select-none",
 				"data-org-label": "",
 				children: [/* @__PURE__ */ Z("rect", {
-					x: -_i(p) / 2,
+					x: -wi(p) / 2,
 					y: f + 4,
-					width: _i(p),
+					width: wi(p),
 					height: 14,
 					rx: 7,
 					fill: "var(--color-surface)",
@@ -7170,9 +7259,9 @@ function bo({ node: e, departments: t, isSelected: n, isHighlighted: r, onSelect
 				})]
 			}),
 			n && /* @__PURE__ */ Z("rect", {
-				x: -_i(e.name) * .55,
+				x: -wi(e.name) * .55,
 				y: -f - 19,
-				width: _i(e.name) * 1.1,
+				width: wi(e.name) * 1.1,
 				height: 16,
 				rx: 8,
 				fill: "var(--color-surface)",
@@ -7203,8 +7292,8 @@ function bo({ node: e, departments: t, isSelected: n, isHighlighted: r, onSelect
 }
 //#endregion
 //#region src/components/graph/org/OrgGraphEdge.tsx
-function xo({ source: e, target: t, type: n, strength: r, isHighlighted: i, targetRadius: a, arrowMarkerId: o }) {
-	let s = yo[n], c = s?.color ?? "var(--color-border-emphasis)", l = i ? .8 : .2, u = n === "reports_to" ? 1.5 : 1 + r * 1.5, d = t.x ?? 0, f = t.y ?? 0;
+function Oo({ source: e, target: t, type: n, strength: r, isHighlighted: i, targetRadius: a, arrowMarkerId: o }) {
+	let s = Eo[n], c = s?.color ?? "var(--color-border-emphasis)", l = i ? .8 : .2, u = n === "reports_to" ? 1.5 : 1 + r * 1.5, d = t.x ?? 0, f = t.y ?? 0;
 	if (n === "reports_to") {
 		let n = (a ?? 12 + (t.influenceScore ?? 0) * 18) + 15 + 2, r = (t.x ?? 0) - (e.x ?? 0), i = (t.y ?? 0) - (e.y ?? 0), o = Math.sqrt(r * r + i * i);
 		o > n && (d = (t.x ?? 0) - r / o * n, f = (t.y ?? 0) - i / o * n);
@@ -7225,9 +7314,9 @@ function xo({ source: e, target: t, type: n, strength: r, isHighlighted: i, targ
 }
 //#endregion
 //#region src/components/graph/org/OrgGraphTooltip.tsx
-var So = 220;
-function Co({ node: e, departments: t, x: n, y: r, containerWidth: i, showInfluence: a }) {
-	let o = t.find((t) => t.name === e.department), c = Math.max(8, Math.min(n + 20, i - So - 20)), u = Math.max(r - 40, 10);
+var ko = 220;
+function Ao({ node: e, departments: t, x: n, y: r, containerWidth: i, showInfluence: a }) {
+	let o = t.find((t) => t.name === e.department), c = Math.max(8, Math.min(n + 20, i - ko - 20)), u = Math.max(r - 40, 10);
 	return /* @__PURE__ */ Q(f, {
 		role: "tooltip",
 		className: "pointer-events-none absolute z-[100] w-[220px] px-4 py-3 shadow-md",
@@ -7291,15 +7380,15 @@ function Co({ node: e, departments: t, x: n, y: r, containerWidth: i, showInflue
 }
 //#endregion
 //#region src/components/graph/org/OrgGraphLegend.tsx
-var wo = [
+var jo = [
 	"office",
 	"wfh",
 	"travel",
 	"pto",
 	"vacation",
 	"sick"
-], To = 200;
-function Eo({ departments: e, filter: r, onFilter: i, presenceFilter: a, pinned: o = !1, className: s, "data-testid": u = "org-graph-legend" }) {
+], Mo = 200;
+function No({ departments: e, filter: r, onFilter: i, presenceFilter: a, pinned: o = !1, className: s, "data-testid": u = "org-graph-legend" }) {
 	let [d, p] = X(!1);
 	return /* @__PURE__ */ Q(f, {
 		onMouseEnter: () => p(!0),
@@ -7342,7 +7431,7 @@ function Eo({ departments: e, filter: r, onFilter: i, presenceFilter: a, pinned:
 					gap: "none",
 					className: "mb-1.5 text-xs font-semibold text-text-primary",
 					children: "Relationships"
-				}), Object.entries(yo).map(([e, t]) => /* @__PURE__ */ Q(l, {
+				}), Object.entries(Eo).map(([e, t]) => /* @__PURE__ */ Q(l, {
 					gap: "xs",
 					wrap: !1,
 					className: "mb-[3px]",
@@ -7381,14 +7470,14 @@ function Eo({ departments: e, filter: r, onFilter: i, presenceFilter: a, pinned:
 						className: "mb-[5px] text-xs font-semibold text-text-primary",
 						children: "Presence today"
 					}),
-					wo.map((e) => /* @__PURE__ */ Q(l, {
+					jo.map((e) => /* @__PURE__ */ Q(l, {
 						gap: "xs",
 						wrap: !1,
 						className: "mb-[3px]",
 						children: [/* @__PURE__ */ Z(W, {
-							color: go[e].fill,
+							color: Co[e].fill,
 							size: "xs"
-						}), /* @__PURE__ */ Z("span", { children: go[e].label })]
+						}), /* @__PURE__ */ Z("span", { children: Co[e].label })]
 					}, e)),
 					/* @__PURE__ */ Q(l, {
 						gap: "xs",
@@ -7409,7 +7498,7 @@ function Eo({ departments: e, filter: r, onFilter: i, presenceFilter: a, pinned:
 }
 //#endregion
 //#region src/components/graph/org/focusOrgGraph.ts
-function Do(e, t) {
+function Po(e, t) {
 	let n = [...e].sort((e, t) => t.strength - e.strength), r = /* @__PURE__ */ new Map(), i = [];
 	for (let e of n) {
 		let n = r.get(e.source) ?? 0, a = r.get(e.target) ?? 0;
@@ -7417,9 +7506,9 @@ function Do(e, t) {
 	}
 	return i;
 }
-function Oo(e, t, n, { hops: r = 1, minStrength: i = 0, topK: a } = {}) {
+function Fo(e, t, n, { hops: r = 1, minStrength: i = 0, topK: a } = {}) {
 	let o = new Set(e.map((e) => e.id)), s = t.filter((e) => e.strength >= i && o.has(e.source) && o.has(e.target));
-	a !== void 0 && (s = Do(s, a));
+	a !== void 0 && (s = Po(s, a));
 	let c = [...n ?? []].filter((e) => o.has(e));
 	if (c.length === 0) {
 		let n = new Set(s);
@@ -7442,9 +7531,9 @@ function Oo(e, t, n, { hops: r = 1, minStrength: i = 0, topK: a } = {}) {
 }
 //#endregion
 //#region src/components/graph/org/OrgGraph.tsx
-var ko = .3, Ao = 3, jo = 1.25, Mo = 32, No = 40;
-function Po(e, t) {
-	let n = mo(e);
+var Io = .3, Lo = 3, Ro = 1.25, zo = 32, Bo = 40;
+function Vo(e, t) {
+	let n = xo(e);
 	if (t.size === 0) return n;
 	let r = 0;
 	return n.forEach((e, n) => {
@@ -7453,7 +7542,7 @@ function Po(e, t) {
 		n.has(e) && n.set(e, Math.min(n.get(e) ?? 0, r));
 	}), n;
 }
-function Fo({ people: e, relationships: n, departments: r, onPersonSelect: i, multiSelectIds: a, onToggleMultiSelect: o, spotlightIds: s, layout: l, presenceFilter: u, showInfluence: d = !1, legend: f = !0, controls: p = !0, focusIds: m, focusHops: h = 1, pruneToFocus: g = !0, fitInset: _, minFitZoom: v = fi, ref: y, className: b, "aria-label": x = "Org graph", "data-testid": S = "org-graph" }) {
+function Ho({ people: e, relationships: n, departments: r, onPersonSelect: i, multiSelectIds: a, onToggleMultiSelect: o, spotlightIds: s, layout: l, presenceFilter: u, showInfluence: d = !1, legend: f = !0, controls: p = !0, focusIds: m, focusHops: h = 1, pruneToFocus: g = !0, fitInset: _, minFitZoom: v = yi, ref: y, className: b, "aria-label": x = "Org graph", "data-testid": S = "org-graph" }) {
 	let C = Y(null), w = `org-arrow-${Ae().replace(/:/g, "")}`, [T, E] = X({
 		width: 800,
 		height: 600
@@ -7477,7 +7566,7 @@ function Fo({ people: e, relationships: n, departments: r, onPersonSelect: i, mu
 		});
 		return t.observe(e), () => t.disconnect();
 	}, []);
-	let te = m ? [...m].sort().join("\0") : "", ne = J(() => te && g ? Oo(e, n, te.split("\0"), { hops: h }) : {
+	let te = m ? [...m].sort().join("\0") : "", L = J(() => te && g ? Fo(e, n, te.split("\0"), { hops: h }) : {
 		people: e,
 		relationships: n
 	}, [
@@ -7486,22 +7575,22 @@ function Fo({ people: e, relationships: n, departments: r, onPersonSelect: i, mu
 		te,
 		h,
 		g
-	]), L = J(() => new Set(te ? te.split("\0").filter((e) => ne.people.some((t) => t.id === e)) : []), [te, ne]), R = J(() => j ? ne.people.filter((e) => e.department === j) : ne.people, [ne, j]), z = J(() => {
-		if (!j) return ne.relationships;
+	]), ne = J(() => new Set(te ? te.split("\0").filter((e) => L.people.some((t) => t.id === e)) : []), [te, L]), R = J(() => j ? L.people.filter((e) => e.department === j) : L.people, [L, j]), z = J(() => {
+		if (!j) return L.relationships;
 		let e = new Set(R.map((e) => e.id));
-		return ne.relationships.filter((t) => e.has(t.source) && e.has(t.target));
+		return L.relationships.filter((t) => e.has(t.source) && e.has(t.target));
 	}, [
-		ne,
+		L,
 		R,
 		j
 	]), B = J(() => {
 		let e = new Set(R.map((e) => e.id));
-		return Po(z.filter((t) => e.has(t.source) && e.has(t.target)), L);
+		return Vo(z.filter((t) => e.has(t.source) && e.has(t.target)), ne);
 	}, [
 		R,
 		z,
-		L
-	]), V = J(() => ho(B), [B]), H = J(() => ({
+		ne
+	]), V = J(() => So(B), [B]), H = J(() => ({
 		left: _?.left ?? (f ? 200 : 0),
 		right: _?.right ?? 0,
 		top: _?.top ?? 0,
@@ -7512,29 +7601,29 @@ function Fo({ people: e, relationships: n, departments: r, onPersonSelect: i, mu
 		_?.top,
 		_?.bottom,
 		f
-	]), U = J(() => p ? hi(H, T, mi) : H, [
+	]), U = J(() => p ? Si(H, T, xi) : H, [
 		H,
 		p,
 		T
-	]), re = J(() => bi(T, H, p ? mi : null), [
+	]), re = J(() => Di(T, H, p ? xi : null), [
 		T,
 		H,
 		p
-	]), W = Math.max(pi, v), ie = J(() => ({
+	]), W = Math.max(bi, v), ie = J(() => ({
 		width: Math.max(160, (T.width - U.left - U.right - 64) / W),
 		height: Math.max(120, (T.height - U.top - U.bottom - 64) / W)
 	}), [
 		T,
 		U,
 		W
-	]), { nodes: ae, links: oe, isSettled: se, isDone: ce } = di({
+	]), { nodes: ae, links: oe, isSettled: se, isDone: ce } = vi({
 		people: R,
 		relationships: z,
 		departments: r,
 		width: ie.width,
 		height: ie.height,
 		layout: l,
-		nodeRadiusOf: (e) => po(d, e.influenceScore, B.get(e.id) ?? 0, V)
+		nodeRadiusOf: (e) => bo(d, e.influenceScore, B.get(e.id) ?? 0, V)
 	}), G = Y(!0), le = Y(!1), ue = J(() => R.map((e) => e.id).sort().join("\0"), [R]), de = J(() => ae.map((e) => e.id).sort().join("\0"), [ae]), fe = Y(ue);
 	q(() => {
 		fe.current !== ue && (fe.current = ue, G.current = !0, le.current = !1, ee({
@@ -7545,25 +7634,25 @@ function Fo({ people: e, relationships: n, departments: r, onPersonSelect: i, mu
 	}, [ue]);
 	let pe = K((e) => {
 		let t = new Map(ae.map((e) => [e.id, e]));
-		return Ti({
+		return Mi({
 			nodes: ae,
-			radiusOf: (e) => po(d, t.get(e)?.influenceScore ?? 0, B.get(e) ?? 0, V),
-			focus: L,
+			radiusOf: (e) => bo(d, t.get(e)?.influenceScore ?? 0, B.get(e) ?? 0, V),
+			focus: ne,
 			size: T,
 			inset: U,
 			overlays: re,
 			layout: l ?? "force",
 			mode: e ? "all" : "auto",
 			floor: W,
-			padding: Mo,
-			maxZoom: jo
+			padding: zo,
+			maxZoom: Ro
 		});
 	}, [
 		ae,
 		d,
 		B,
 		V,
-		L,
+		ne,
 		T,
 		U,
 		re,
@@ -7592,7 +7681,7 @@ function Fo({ people: e, relationships: n, departments: r, onPersonSelect: i, mu
 		return oe.forEach((n) => {
 			n.source.id === e && t.add(n.target.id), n.target.id === e && t.add(n.source.id);
 		}), t;
-	}, [oe]), ge = k ?? D, _e = L.size > 0 ? /* @__PURE__ */ new Set([...s ?? [], ...L]) : s, ve = !!_e && _e.size > 0, ye = ve ? /* @__PURE__ */ new Set([..._e ?? [], ...Array.from(he(ge))]) : he(ge), be = K((t) => {
+	}, [oe]), ge = k ?? D, _e = ne.size > 0 ? /* @__PURE__ */ new Set([...s ?? [], ...ne]) : s, ve = !!_e && _e.size > 0, ye = ve ? /* @__PURE__ */ new Set([..._e ?? [], ...Array.from(he(ge))]) : he(ge), be = K((t) => {
 		if (o) {
 			o(t);
 			return;
@@ -7609,7 +7698,7 @@ function Fo({ people: e, relationships: n, departments: r, onPersonSelect: i, mu
 	]), xe = K((e) => {
 		G.current = !1;
 		let t = e.deltaY > 0 ? .9 : 1.1;
-		ee((e) => Io(e, Math.max(ko, Math.min(Ao, e.scale * t)), T));
+		ee((e) => Uo(e, Math.max(Io, Math.min(Lo, e.scale * t)), T));
 	}, [T]), Se = K((e) => {
 		(e.target === e.currentTarget || e.target.tagName === "svg") && (F(!0), G.current = !1, I.current = {
 			x: e.clientX - N.x,
@@ -7621,7 +7710,7 @@ function Fo({ people: e, relationships: n, departments: r, onPersonSelect: i, mu
 			x: e.clientX - I.current.x,
 			y: e.clientY - I.current.y
 		}));
-	}, [P]), we = K(() => F(!1), []), Te = k ? ae.find((e) => e.id === k) : null, Ee = (e, t) => po(d, t, B.get(e) ?? 0, V);
+	}, [P]), we = K(() => F(!1), []), Te = k ? ae.find((e) => e.id === k) : null, Ee = (e, t) => bo(d, t, B.get(e) ?? 0, V);
 	return /* @__PURE__ */ Q(c, {
 		ref: C,
 		gap: "none",
@@ -7653,7 +7742,7 @@ function Fo({ people: e, relationships: n, departments: r, onPersonSelect: i, mu
 					})
 				}) }), /* @__PURE__ */ Q("g", {
 					transform: `translate(${N.x}, ${N.y}) scale(${N.scale})`,
-					children: [oe.map((e) => /* @__PURE__ */ Z(xo, {
+					children: [oe.map((e) => /* @__PURE__ */ Z(Oo, {
 						source: e.source,
 						target: e.target,
 						type: e.type,
@@ -7662,8 +7751,8 @@ function Fo({ people: e, relationships: n, departments: r, onPersonSelect: i, mu
 						arrowMarkerId: w,
 						isHighlighted: !ge || ye.has(e.source.id) && ye.has(e.target.id)
 					}, `${e.source.id}-${e.target.id}-${e.type}`)), ae.map((e) => {
-						let t = a ? a.has(e.id) : D === e.id, n = ve ? ye.has(e.id) : !ge || ye.has(e.id), i = n || t || ae.length <= No;
-						return /* @__PURE__ */ Z(bo, {
+						let t = a ? a.has(e.id) : D === e.id, n = ve ? ye.has(e.id) : !ge || ye.has(e.id), i = n || t || ae.length <= Bo;
+						return /* @__PURE__ */ Z(Do, {
 							node: e,
 							departments: r,
 							isSelected: t,
@@ -7679,13 +7768,13 @@ function Fo({ people: e, relationships: n, departments: r, onPersonSelect: i, mu
 					})]
 				})]
 			}),
-			f && /* @__PURE__ */ Z(Eo, {
+			f && /* @__PURE__ */ Z(No, {
 				departments: r,
 				filter: j,
 				onFilter: M,
 				presenceFilter: u
 			}),
-			Te && /* @__PURE__ */ Z(Co, {
+			Te && /* @__PURE__ */ Z(Ao, {
 				node: Te,
 				departments: r,
 				x: Te.x * N.scale + N.x,
@@ -7693,16 +7782,16 @@ function Fo({ people: e, relationships: n, departments: r, onPersonSelect: i, mu
 				containerWidth: T.width,
 				showInfluence: d
 			}),
-			p && /* @__PURE__ */ Z(Dt, {
+			p && /* @__PURE__ */ Z(Pt, {
 				className: "absolute bottom-3 right-3",
 				zoom: N.scale,
-				minZoom: ko,
-				maxZoom: Ao,
+				minZoom: Io,
+				maxZoom: Lo,
 				onZoomIn: () => {
-					G.current = !1, ee((e) => Io(e, Math.min(Ao, e.scale * 1.2), T));
+					G.current = !1, ee((e) => Uo(e, Math.min(Lo, e.scale * 1.2), T));
 				},
 				onZoomOut: () => {
-					G.current = !1, ee((e) => Io(e, Math.max(ko, e.scale * .8), T));
+					G.current = !1, ee((e) => Uo(e, Math.max(Io, e.scale * .8), T));
 				},
 				onFit: me,
 				"data-testid": `${S}-zoom`
@@ -7710,7 +7799,7 @@ function Fo({ people: e, relationships: n, departments: r, onPersonSelect: i, mu
 		]
 	});
 }
-function Io(e, t, n) {
+function Uo(e, t, n) {
 	let r = n.width / 2, i = n.height / 2, a = t / e.scale;
 	return {
 		x: r - (r - e.x) * a,
@@ -7720,7 +7809,7 @@ function Io(e, t, n) {
 }
 //#endregion
 //#region src/components/graph/org/graphOverlay.tsx
-function Lo({ children: e, "aria-label": t, "data-testid": n }) {
+function Wo({ children: e, "aria-label": t, "data-testid": n }) {
 	return /* @__PURE__ */ Z(l, {
 		gap: "md",
 		align: "center",
@@ -7732,7 +7821,7 @@ function Lo({ children: e, "aria-label": t, "data-testid": n }) {
 		children: e
 	});
 }
-function Ro({ children: e, tone: n = "default", className: r }) {
+function Go({ children: e, tone: n = "default", className: r }) {
 	return /* @__PURE__ */ Z(j, {
 		className: t("whitespace-nowrap", n === "warning" && "text-warning", r),
 		children: e
@@ -7740,7 +7829,7 @@ function Ro({ children: e, tone: n = "default", className: r }) {
 }
 //#endregion
 //#region src/components/graph/org/GraphSearchBox.tsx
-function zo({ people: e, onPickPerson: n, onPickSkill: i, placeholder: a = "Find a person or skill…", className: o }) {
+function Ko({ people: e, onPickPerson: n, onPickSkill: i, placeholder: a = "Find a person or skill…", className: o }) {
 	let [s, l] = X(""), [u, d] = X(!1), [f, p] = X(0), m = Y(null), h = `graph-search-${Ae().replace(/:/g, "")}`;
 	q(() => {
 		if (!u) return;
@@ -7749,7 +7838,7 @@ function zo({ people: e, onPickPerson: n, onPickSkill: i, placeholder: a = "Find
 		};
 		return document.addEventListener("mousedown", e), () => document.removeEventListener("mousedown", e);
 	}, [u]);
-	let { personMatches: g, skillMatches: _ } = J(() => Za(e, s), [s, e]), v = g.length + _.length, y = s.trim().length > 0;
+	let { personMatches: g, skillMatches: _ } = J(() => io(e, s), [s, e]), v = g.length + _.length, y = s.trim().length > 0;
 	function b(e) {
 		if (e < g.length) {
 			let t = g[e];
@@ -7808,7 +7897,7 @@ function zo({ people: e, onPickPerson: n, onPickSkill: i, placeholder: a = "Find
 						gap: "none",
 						className: "px-3 pb-1 pt-1.5",
 						role: "presentation",
-						children: /* @__PURE__ */ Z(Ro, { children: "Skills" })
+						children: /* @__PURE__ */ Z(Go, { children: "Skills" })
 					}),
 					_.map((e, t) => {
 						let n = g.length + t;
@@ -7843,7 +7932,7 @@ function zo({ people: e, onPickPerson: n, onPickSkill: i, placeholder: a = "Find
 }
 //#endregion
 //#region src/components/graph/org/PersonDetailCard.tsx
-function Bo(e) {
+function qo(e) {
 	let t = Date.parse(e);
 	if (Number.isNaN(t)) return e;
 	let n = Math.max(0, (Date.now() - t) / 1e3);
@@ -7853,7 +7942,7 @@ function Bo(e) {
 		year: "numeric"
 	});
 }
-function Vo({ person: e, evidence: r = [], loading: i = !1, error: a, onClose: o, onFocusPerson: u, onAsk: d, showInfluence: m = !1, formatTime: h = Bo, askLabel: g = (e) => `Ask agent about ${eo(e.name)} →`, className: _, "data-testid": v = "person-detail-card" }) {
+function Jo({ person: e, evidence: r = [], loading: i = !1, error: a, onClose: o, onFocusPerson: u, onAsk: d, showInfluence: m = !1, formatTime: h = qo, askLabel: g = (e) => `Ask agent about ${so(e.name)} →`, className: _, "data-testid": v = "person-detail-card" }) {
 	let y = J(() => e ? [...e.connections].filter((e) => e.otherPerson).sort((e, t) => t.strength - e.strength).slice(0, 8) : [], [e]), b = Math.max(...y.map((e) => e.strength), .001);
 	return /* @__PURE__ */ Z(f, {
 		padding: "md",
@@ -7923,7 +8012,7 @@ function Vo({ person: e, evidence: r = [], loading: i = !1, error: a, onClose: o
 								onClick: () => u(n.id),
 								title: `Add ${n.name} to selection`,
 								label: n.name,
-								note: qa[e.type] ?? e.type,
+								note: eo[e.type] ?? e.type,
 								meter: /* @__PURE__ */ Z(V, {
 									value: e.strength / b,
 									tone: "info",
@@ -7985,13 +8074,13 @@ function Vo({ person: e, evidence: r = [], loading: i = !1, error: a, onClose: o
 }
 //#endregion
 //#region src/components/graph/org/connectionPath.ts
-var Ho = {
+var Yo = {
 	collaborates: "collaborates with",
 	mentors: "mentors",
 	reports_to: "reports to",
 	expert_in_common: "shares expertise with"
 };
-function Uo(e, t, n, r) {
+function Xo(e, t, n, r) {
 	if (n === r) return null;
 	let i = new Map(e.map((e) => [e.id, e]));
 	if (!i.has(n) || !i.has(r)) return null;
@@ -8040,9 +8129,9 @@ function Uo(e, t, n, r) {
 }
 //#endregion
 //#region src/components/graph/org/ConnectionPathStrip.tsx
-function Wo({ path: e, onHighlightPath: t }) {
+function Zo({ path: e, onHighlightPath: t }) {
 	let r = e.length - 2;
-	return /* @__PURE__ */ Q(Lo, {
+	return /* @__PURE__ */ Q(Wo, {
 		"aria-label": "Connection path",
 		"data-testid": "connection-path-strip",
 		children: [
@@ -8064,7 +8153,7 @@ function Wo({ path: e, onHighlightPath: t }) {
 						className: "whitespace-nowrap text-[10px] text-text-tertiary",
 						children: [
 							"—",
-							Ho[t.viaType] ?? t.viaType,
+							Yo[t.viaType] ?? t.viaType,
 							"→"
 						]
 					}), /* @__PURE__ */ Z("span", {
@@ -8087,8 +8176,8 @@ function Wo({ path: e, onHighlightPath: t }) {
 }
 //#endregion
 //#region src/components/graph/org/DepartmentChips.tsx
-function Go({ departments: e, people: t, activeDepartment: n, onToggle: r, className: i }) {
-	let a = J(() => Qa(t), [t]);
+function Qo({ departments: e, people: t, activeDepartment: n, onToggle: r, className: i }) {
+	let a = J(() => ao(t), [t]);
 	return /* @__PURE__ */ Z(l, {
 		gap: "xs",
 		align: "center",
@@ -8116,15 +8205,15 @@ function Go({ departments: e, people: t, activeDepartment: n, onToggle: r, class
 }
 //#endregion
 //#region src/components/graph/org/DepartmentInsightStrip.tsx
-function Ko({ department: e, people: t, onFocusPerson: r, busFactorFindings: i, busFactorFindingsUnavailable: a, findingHref: o = ao, onNavigate: s }) {
-	let { members: c, topSkills: u, atRisk: d } = J(() => e ? $a(t, e) : {
+function $o({ department: e, people: t, onFocusPerson: r, busFactorFindings: i, busFactorFindingsUnavailable: a, findingHref: o = po, onNavigate: s }) {
+	let { members: c, topSkills: u, atRisk: d } = J(() => e ? oo(t, e) : {
 		members: t,
 		topSkills: [],
-		...no(t)
+		...lo(t)
 	}, [e, t]), f = (e) => (t) => {
 		!s || t.defaultPrevented || t.button !== 0 || t.metaKey || t.ctrlKey || t.shiftKey || t.altKey || (t.preventDefault(), s(e, t));
 	};
-	return /* @__PURE__ */ Q(Lo, {
+	return /* @__PURE__ */ Q(Wo, {
 		"aria-label": e ? `${e} insight` : "Org-wide rare skills",
 		"data-testid": "department-insight-strip",
 		children: [
@@ -8143,7 +8232,7 @@ function Ko({ department: e, people: t, onFocusPerson: r, busFactorFindings: i, 
 				wrap: !0,
 				as: "span",
 				className: "text-text-secondary",
-				children: [/* @__PURE__ */ Z(Ro, { children: "Top skills" }), u.map(([e, t]) => /* @__PURE__ */ Q("span", {
+				children: [/* @__PURE__ */ Z(Go, { children: "Top skills" }), u.map(([e, t]) => /* @__PURE__ */ Q("span", {
 					className: "whitespace-nowrap",
 					children: [
 						e,
@@ -8164,11 +8253,11 @@ function Ko({ department: e, people: t, onFocusPerson: r, busFactorFindings: i, 
 				align: "center",
 				wrap: !0,
 				as: "span",
-				children: [/* @__PURE__ */ Z(Ro, {
+				children: [/* @__PURE__ */ Z(Go, {
 					tone: "warning",
 					children: "⚠ rare skills"
 				}), d.map(({ skill: e, holder: t, holderCount: a }) => {
-					let s = i ? co(i, e) : void 0, c = s !== null, u = c ? o(e, s?.id) : "";
+					let s = i ? go(i, e) : void 0, c = s !== null, u = c ? o(e, s?.id) : "";
 					return /* @__PURE__ */ Q(l, {
 						gap: "none",
 						align: "center",
@@ -8183,7 +8272,7 @@ function Ko({ department: e, people: t, onFocusPerson: r, busFactorFindings: i, 
 							children: [
 								e,
 								" · ",
-								eo(t.name)
+								so(t.name)
 							]
 						}), c ? /* @__PURE__ */ Z(ge, {
 							href: u,
@@ -8209,7 +8298,7 @@ function Ko({ department: e, people: t, onFocusPerson: r, busFactorFindings: i, 
 }
 //#endregion
 //#region src/components/search/recordMarks.tsx
-var qo = (e) => `${e.type}:${e.id}`, Jo = {
+var es = (e) => `${e.type}:${e.id}`, ts = {
 	person: "People",
 	initiative: "Initiatives",
 	work: "Work",
@@ -8221,14 +8310,14 @@ var qo = (e) => `${e.type}:${e.id}`, Jo = {
 	proposal: "Runbook proposals",
 	bot: "Bots",
 	message: "Messages"
-}, Yo = /* @__PURE__ */ new Set([
+}, ns = /* @__PURE__ */ new Set([
 	"blocked",
 	"failed",
 	"at_risk",
 	"error",
 	"cancelled",
 	"canceled"
-]), Xo = /* @__PURE__ */ new Set([
+]), rs = /* @__PURE__ */ new Set([
 	"open",
 	"in_progress",
 	"active",
@@ -8236,15 +8325,15 @@ var qo = (e) => `${e.type}:${e.id}`, Jo = {
 	"running",
 	"todo"
 ]);
-function Zo(e) {
+function is(e) {
 	let t = (e ?? "").trim().toLowerCase().replace(/[\s-]+/g, "_");
-	return Yo.has(t) ? "danger" : Xo.has(t) ? "success" : "neutral";
+	return ns.has(t) ? "danger" : rs.has(t) ? "success" : "neutral";
 }
-function Qo(e) {
+function as(e) {
 	let t = e.replace(/[_-]+/g, " ").trim();
 	return t.charAt(0).toUpperCase() + t.slice(1);
 }
-var $o = {
+var os = {
 	initiative: {
 		tone: "info",
 		icon: (e) => /* @__PURE__ */ Z(w, { size: e })
@@ -8285,14 +8374,14 @@ var $o = {
 		tone: "neutral",
 		icon: (e) => /* @__PURE__ */ Z(y, { size: e })
 	}
-}, es = {
+}, ss = {
 	tone: "neutral",
 	icon: (e) => /* @__PURE__ */ Z(h, { size: e })
 };
-function ts(e) {
-	return (Object.prototype.hasOwnProperty.call($o, e) ? $o[e] : void 0) ?? es;
+function cs(e) {
+	return (Object.prototype.hasOwnProperty.call(os, e) ? os[e] : void 0) ?? ss;
 }
-function ns({ record: e, size: t = 32 }) {
+function ls({ record: e, size: t = 32 }) {
 	if (e.type === "person") return /* @__PURE__ */ Z("span", {
 		"aria-hidden": !0,
 		className: "inline-flex shrink-0",
@@ -8303,7 +8392,7 @@ function ns({ record: e, size: t = 32 }) {
 			showTitle: !1
 		})
 	});
-	let n = ts(e.type), r = e.type === "work" && Zo(e.status) === "danger", i = Math.round(t / 2);
+	let n = cs(e.type), r = e.type === "work" && is(e.status) === "danger", i = Math.round(t / 2);
 	return /* @__PURE__ */ Z("span", {
 		"aria-hidden": !0,
 		className: "inline-flex shrink-0",
@@ -8317,27 +8406,27 @@ function ns({ record: e, size: t = 32 }) {
 		})
 	});
 }
-function rs({ status: e, className: t }) {
-	let n = Zo(e);
+function us({ status: e, className: t }) {
+	let n = is(e);
 	return /* @__PURE__ */ Z("span", {
 		className: t,
 		"data-testid": "record-status",
 		"data-tone": n,
 		children: /* @__PURE__ */ Z(W, {
 			color: o(n),
-			label: Qo(e),
+			label: as(e),
 			className: "whitespace-nowrap"
 		})
 	});
 }
 //#endregion
 //#region src/components/search/RecordGraphCard.tsx
-var is = 6, as = (e, t, n) => `${e} ${e === 1 ? t : n}`;
-function os(e, t) {
-	return `${as(e, "record", "records")} · ${as(t, "connection", "connections")}`;
+var ds = 6, fs = (e, t, n) => `${e} ${e === 1 ? t : n}`;
+function ps(e, t) {
+	return `${fs(e, "record", "records")} · ${fs(t, "connection", "connections")}`;
 }
-function ss({ records: e, edges: r, selectedKeys: i, title: a = "Connections", summary: o, expanded: s, onToggleExpanded: c, onOpen: u, onSelectionChange: p, onOpenRecord: m, onAskSelection: h, height: _ = 320, className: v, "data-testid": y = "record-graph-card" }) {
-	let [b, x] = X(!1), [S, w] = X([]), E = s ?? b, D = i ?? S, O = J(() => new Map(e.map((e) => [Wi(e), e])), [e]), k = J(() => r.filter((e) => O.has(e.source) && O.has(e.target)), [r, O]), A = k.length > 0, j = J(() => {
+function ms({ records: e, edges: r, selectedKeys: i, title: a = "Connections", summary: o, expanded: s, onToggleExpanded: c, onOpen: u, onSelectionChange: p, onOpenRecord: m, onAskSelection: h, height: _ = 320, className: v, "data-testid": y = "record-graph-card" }) {
+	let [b, x] = X(!1), [S, w] = X([]), E = s ?? b, D = i ?? S, O = J(() => new Map(e.map((e) => [Zi(e), e])), [e]), k = J(() => r.filter((e) => O.has(e.source) && O.has(e.target)), [r, O]), A = k.length > 0, j = J(() => {
 		let e = D.map((e) => O.get(e)).filter((e) => !!e);
 		if (e.length) return e;
 		let t = /* @__PURE__ */ new Map();
@@ -8347,12 +8436,12 @@ function ss({ records: e, edges: r, selectedKeys: i, title: a = "Connections", s
 		D,
 		O,
 		k
-	]), M = j.slice(0, is), N = j.length - M.length, ee = () => {
+	]), M = j.slice(0, ds), N = j.length - M.length, ee = () => {
 		let e = !E;
 		s === void 0 && x(e), c?.(e);
 	}, P = (e) => {
 		i === void 0 && w(e), p?.(e);
-	}, F = A ? o ?? os(e.length, k.length) : "No recorded connections", I = E && A, te = { height: _ };
+	}, F = A ? o ?? ps(e.length, k.length) : "No recorded connections", I = E && A, te = { height: _ };
 	return /* @__PURE__ */ Q(f, {
 		"data-testid": y,
 		"data-expanded": I ? "true" : "false",
@@ -8394,14 +8483,14 @@ function ss({ records: e, edges: r, selectedKeys: i, title: a = "Connections", s
 						role: "listitem",
 						title: e.title,
 						className: "relative inline-flex rounded-full ring-2 ring-surface",
-						children: [/* @__PURE__ */ Z(ns, {
+						children: [/* @__PURE__ */ Z(ls, {
 							record: e,
 							size: 22
 						}), /* @__PURE__ */ Z("span", {
 							className: "sr-only",
 							children: e.title
 						})]
-					}, Wi(e))), N > 0 && /* @__PURE__ */ Q(d, {
+					}, Zi(e))), N > 0 && /* @__PURE__ */ Q(d, {
 						as: "span",
 						className: "pl-2.5 text-xs text-text-tertiary",
 						children: ["+", N]
@@ -8441,7 +8530,7 @@ function ss({ records: e, edges: r, selectedKeys: i, title: a = "Connections", s
 			className: "flex min-h-0 flex-col border-t border-border px-2",
 			style: te,
 			"data-testid": `${y}-canvas`,
-			children: /* @__PURE__ */ Z(Ka, {
+			children: /* @__PURE__ */ Z($a, {
 				records: e,
 				edges: r,
 				selectedKeys: D,
@@ -8456,4 +8545,4 @@ function ss({ records: e, edges: r, selectedKeys: i, title: a = "Connections", s
 	});
 }
 //#endregion
-export { gi as $, eo as A, Tt as At, ki as B, $e as Bt, qa as C, Yt as Ct, mo as D, jt as Dt, Ja as E, Bt as Et, no as F, bt as Ft, Gi as G, Di as H, at as Ht, to as I, xt as It, Hi as J, ca as K, ao as L, st as Lt, ho as M, Ct as Mt, Qa as N, yt as Nt, $a as O, At as Ot, po as P, St as Pt, fi as Q, Za as R, mt as Rt, vo as S, Gt as St, ro as T, Ht as Tt, Ei as U, tt as Ut, Oi as V, et as Vt, Ui as W, mi as X, Wi as Y, pi as Z, Oo as _, fn as _t, rs as a, wr as at, go as b, Jt as bt, Zo as c, mr as ct, Wo as d, Xn as dt, ti as et, Ho as f, Pn as ft, Fo as g, mn as gt, zo as h, Dn as ht, ns as i, Tr as it, so as j, wt as jt, co as k, Dt as kt, Ko as l, er as lt, Vo as m, Sn as mt, os as n, di as nt, qo as o, gr as ot, Uo as p, Cn as pt, Vi as q, Jo as r, Zr as rt, Qo as s, yr as st, ss as t, ai as tt, Go as u, Qn as ut, To as v, rn as vt, io as w, Ut as wt, yo as x, Wt as xt, Eo as y, tn as yt, Ka as z, ut as zt };
+export { Ci as $, so as A, Mt as At, Ii as B, $e as Bt, eo as C, nn as Ct, xo as D, Rt as Dt, to as E, qt as Et, lo as F, Dt as Ft, Qi as G, st as Gt, Pi as H, tt as Ht, co as I, Ot as It, Yi as J, ha as K, po as L, pt as Lt, So as M, At as Mt, ao as N, Et as Nt, oo as O, Lt as Ot, bo as P, kt as Pt, yi as Q, io as R, bt as Rt, To as S, Qt as St, uo as T, Yt as Tt, Ni as U, ot as Ut, Fi as V, et as Vt, Xi as W, nt as Wt, xi as X, Zi as Y, bi as Z, Fo as _, yn as _t, us as a, jr as at, Co as b, tn as bt, is as c, xr as ct, Zo as d, rr as dt, ci as et, Yo as f, Vn as ft, Ho as g, xn as gt, Ko as h, Pn as ht, ls as i, Mr as it, ho as j, jt, go as k, Pt as kt, $o as l, sr as lt, Jo as m, kn as mt, ps as n, vi as nt, es as o, Cr as ot, Xo as p, An as pt, Ji as q, ts as r, ii as rt, as as s, Er as st, ms as t, fi as tt, Qo as u, ar as ut, Mo as v, dn as vt, fo as w, Xt as wt, Eo as x, Zt as xt, No as y, ln as yt, $a as z, gt as zt };

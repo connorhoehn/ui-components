@@ -1,3 +1,16 @@
+## 2.562.0
+
+The portal's fourth library batch (ledger CO-7, C-26 and W-13). Additive except where noted: a narrow flow diagram now wraps instead of squeezing.
+
+- **`NodeGraph layout="flow"` fits a narrow card**: a `direction="right"` flow whose ranks do not fit the measured width wraps them into rows (a snake) and grows taller, and a label wider than the card scales the drawing down, so labels never overlap and no node is cut at the edge. For flow, `height` is now a minimum. New exports from the graph subpath: `planFlow(nodes, edges, size, direction?, options?)` returning `{ positions, width, height, rows }`, `estimateGraphLabelWidth(label?, fontSize?)` and `FlowLayoutOptions` (`labelWidth?`, `nodeRadius?`); `layoutFlow` takes the same optional options.
+- **`CatalogGrid laneMinWidth="fluid"`** (and any CSS length): lanes shrink to fit the container down to `laneFluidFloor` (default `9rem`) before the board scrolls, so a five-lane board fits beside the rails at 1440.
+- **`WorkItemMetaBar`** says each read-only reason once; every field with that reason points at the one line instead of repeating it as hidden text.
+- **`InlineEditableText`**: the read state's text starts on the inset grid (the button's border and padding are cancelled by a negative margin; `bare` is unchanged).
+- **`CodePlayback`** markers draw solid borders per the tokens (a reached stop carries `data-reached`).
+- **`DataTable`**: the expand column that leads a table with `rowChildren` keeps its right padding.
+- **`HuddleBar`**: the "Calls are off here" notice truncates with an ellipsis (its full text is the title) so the one-row footer never runs past a 390px screen; it still folds into More when the row is full.
+- **ui-dom-audit**: a contract may name `folded` (default `[data-ui-folded]`; the work contract adds `footer[data-empty]`): a hidden root that carries it counts as present for `required` and `count` rules and is skipped by `box` rules, so a footer that folds away when it has nothing to show is not reported missing.
+
 ## 2.561.0
 
 The portal's third library batch (ledger S-13, K-1, CO-2, CO-7, S-10, S-6 and the queued CI-9 rows). Everything is additive; no default changes.

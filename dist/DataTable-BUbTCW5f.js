@@ -542,7 +542,7 @@ function He({ rowHeight: t = "fixed", columnGroups: n, stickyFirstColumn: u = !1
 						]
 					}), /* @__PURE__ */ E("tr", { children: [
 						P && /* @__PURE__ */ T(o, {
-							className: e("w-px pr-0", I && O),
+							className: e("w-px", I && O),
 							"data-column-expand": "",
 							children: /* @__PURE__ */ T("span", {
 								className: "sr-only",
@@ -598,7 +598,7 @@ function He({ rowHeight: t = "fixed", columnGroups: n, stickyFirstColumn: u = !1
 						"data-testid": "datatable-loading-row",
 						className: $ ? "bg-surface" : void 0,
 						children: [
-							P && /* @__PURE__ */ T(r, { className: "w-px pr-0" }),
+							P && /* @__PURE__ */ T(r, { className: "w-px" }),
 							L.map((t) => /* @__PURE__ */ T(r, {
 								numeric: t.numeric,
 								className: e(Ve(t.align), X.has(t.key) && Ee, Mt(t.key)),
@@ -637,7 +637,7 @@ function He({ rowHeight: t = "fixed", columnGroups: n, stickyFirstColumn: u = !1
 							} : void 0,
 							children: [
 								P && /* @__PURE__ */ T(r, {
-									className: "w-px pr-0",
+									className: "w-px",
 									"data-column-expand": "",
 									onClick: (e) => e.stopPropagation(),
 									children: s && /* @__PURE__ */ T(l, {

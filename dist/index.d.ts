@@ -4234,7 +4234,7 @@ export declare interface CardProps extends HTMLAttributes<HTMLDivElement> {
     ref?: Ref<HTMLDivElement>;
 }
 
-export declare function CatalogGrid({ children, columns, dense, variant, laneMinWidth, className, style, 'data-testid': testId, }: CatalogGridProps): JSX.Element;
+export declare function CatalogGrid({ children, columns, dense, variant, laneMinWidth, laneFluidFloor, className, style, 'data-testid': testId, }: CatalogGridProps): JSX.Element;
 
 export declare type CatalogGridColumns = 1 | 2 | 3 | 4 | 5;
 
@@ -4263,8 +4263,21 @@ export declare interface CatalogGridProps {
      * 1024px, so a five-lane sprint board fits the ~1100px content column a
      * 1440px window leaves beside a left rail. `13rem` restores the old width;
      * `10rem` packs six-plus-wide boards on narrow screens.
+     *
+     * Since lib-batch4 it also takes any CSS length (`'11.5rem'`, `'180px'`,
+     * `'clamp(9rem,15vw,13rem)'`), applied through the `--catalog-lane-min`
+     * variable, and `'fluid'`: the lanes share the row's width equally
+     * (`minmax(0,1fr)` in effect) and only scroll once each would drop below
+     * `laneFluidFloor`. A five-lane board in `'fluid'` fits any content column
+     * of 5 × 9rem + gaps (~784px dense) or wider, so it never scrolls in a
+     * 1440px window beside the left rails.
      */
-    laneMinWidth?: CatalogGridLaneMinWidth;
+    laneMinWidth?: CatalogGridLaneMinWidth | 'fluid' | (string & {});
+    /**
+     * `lanes` + `laneMinWidth="fluid"` only: the width below which a lane stops
+     * shrinking and the row scrolls instead. Any CSS length. Default `9rem`.
+     */
+    laneFluidFloor?: string;
     className?: string;
     style?: CSSProperties;
     'data-testid'?: string;
@@ -11406,6 +11419,13 @@ export declare interface ErrorStateProps {
     compact?: boolean;
 }
 
+/**
+ * A label's drawn width, estimated from its length: 0.6em per character, a
+ * little wider than an average sans-serif glyph so the estimate errs on the
+ * side of room. Pure, so layouts stay deterministic and testable.
+ */
+export declare function estimateGraphLabelWidth(label: string | undefined, fontSize?: number): number;
+
 export declare function EstimateRow({ label, estimate, className, 'data-testid': testId }: EstimateRowProps): JSX.Element;
 
 export declare interface EstimateRowProps {
@@ -12266,6 +12286,29 @@ export declare interface FloatingPanelProps {
  * floors is kept (as `SplitPane` does). Unmeasured: the ratio unchanged.
  */
 export declare function floorSidePaneRatio(ratio: number, splitWidthPx: number | null, minPanePx: number, minPrimaryPx: number): number;
+
+/** Options for the `'flow'` layout's fit to its box (see `planFlow`). */
+export declare interface FlowLayoutOptions {
+    /**
+     * The drawn width of a node's label (and sublabel, when it shows), in
+     * drawing units. Defaults to `estimateGraphLabelWidth` of the label, and of
+     * the sublabel for the centre node, which is the one NodeGraph draws it for.
+     */
+    labelWidth?: (node: GraphNode) => number;
+    /** The largest node radius drawn. Default 16. */
+    nodeRadius?: number;
+}
+
+/** A flow drawing fitted to its box: where nodes go and the box it needs. */
+export declare interface FlowLayoutPlan {
+    positions: GraphPositions;
+    /** The drawing's width: the given width, or wider only when one label alone is wider than the box. */
+    width: number;
+    /** The drawing's height: the given height, or taller when ranks wrapped onto further rows. */
+    height: number;
+    /** Rows of ranks: 1 when every rank fits across the width (always 1 for `'down'`). */
+    rows: number;
+}
 
 export declare interface FocusedOrgGraph {
     people: OrgGraphPerson[];
@@ -15831,7 +15874,7 @@ export declare const LayerStack: typeof StackDiagram;
  * Every step iterates in node or edge order and sorts stably, so the result
  * is deterministic.
  */
-export declare function layoutFlow(nodes: GraphNode[], edges: GraphEdge[], { width, height, padding }: GraphLayoutSize, direction?: GraphFlowDirection): GraphPositions;
+export declare function layoutFlow(nodes: GraphNode[], edges: GraphEdge[], size: GraphLayoutSize, direction?: GraphFlowDirection, options?: FlowLayoutOptions): GraphPositions;
 
 export declare function LayoutGallery({ onSelect, layouts, hiddenLayouts, previews, selected, label, className, testIdPrefix, }: LayoutGalleryProps): JSX.Element;
 
@@ -18301,7 +18344,11 @@ export declare interface NodeGraphProps {
     direction?: GraphFlowDirection;
     selectedId?: string | null;
     onSelect?: (node: GraphNode) => void;
-    /** Pixel height of the drawing; the width follows the container. */
+    /**
+     * Pixel height of the drawing; the width follows the container. For
+     * `layout="flow"` this is the minimum: a flow whose ranks wrap onto more
+     * rows grows taller to hold them.
+     */
     height?: number;
     className?: string;
     'data-testid'?: string;
@@ -20406,6 +20453,18 @@ export declare type PipelineWireEventType = keyof PipelineEventMap | 'pipeline.r
 
 /** The text a reader sees: runs joined, whitespace collapsed. */
 export declare function plainText(t: DeckText | undefined): string;
+
+/**
+ * `layoutFlow` plus the box the drawing needs. With `direction: 'right'`,
+ * when the ranks do not fit across the width with their labels clear of
+ * each other and of the edges, the ranks wrap onto further rows in a snake
+ * (row 1 left to right, row 2 right to left, ...), so consecutive ranks stay
+ * side by side and a chain's turn is a short vertical edge. The returned
+ * height grows to hold the rows; labels never overlap and no node is placed
+ * where its label would cross the left or right edge. When everything fits,
+ * the positions are exactly the even spacing described above.
+ */
+export declare function planFlow(nodes: GraphNode[], edges: GraphEdge[], { width, height, padding }: GraphLayoutSize, direction?: GraphFlowDirection, options?: FlowLayoutOptions): FlowLayoutPlan;
 
 export declare function PlaybackReactionsLayer({ reactions, currentTimeMs, className, }: PlaybackReactionsLayerProps): JSX.Element;
 

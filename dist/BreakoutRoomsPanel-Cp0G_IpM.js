@@ -18,7 +18,7 @@ import { t as M } from "./Switch-DPa1l17s.js";
 import { t as N } from "./Textarea-6NQcyoDM.js";
 import { t as te } from "./StatusDot-Bewx0y-8.js";
 import { t as P } from "./InlineAlert-Z0N2uzRm.js";
-import { n as F, t as ne } from "./NumberInput-DtSdpdWT.js";
+import { n as F, t as ne } from "./NumberInput-BPsqjYDZ.js";
 import { t as I } from "./Badge-DtkwZGag.js";
 import { t as re } from "./ActivityFeed-CDkgG-aG.js";
 import { t as ie } from "./Checkbox-qDm0neAX.js";

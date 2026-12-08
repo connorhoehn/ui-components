@@ -36,8 +36,8 @@ import { t as Ae } from "./PresenceAvatars-CejJkLmo.js";
 import { t as je } from "./Badge-DtkwZGag.js";
 import { t as Me } from "./Checkbox-qDm0neAX.js";
 import { t as Ne } from "./activationKey-CjbL3LUv.js";
-import { A as Pe, C as Fe, E as Ie, H as Le, K as Re, S as ze, U as Be, X as Ve, Z as He, ct as Ue, k as We, lt as Ge, ot as Ke } from "./BreakoutRoomsPanel-CVpBxlYJ.js";
-import "./RecordingConsentNotice-BtcnbJ9O.js";
+import { A as Pe, C as Fe, E as Ie, H as Le, K as Re, S as ze, U as Be, X as Ve, Z as He, ct as Ue, k as We, lt as Ge, ot as Ke } from "./BreakoutRoomsPanel-Cp0G_IpM.js";
+import "./RecordingConsentNotice-CDmlwgfk.js";
 import { useCallback as K, useEffect as q, useId as qe, useImperativeHandle as Je, useLayoutEffect as Ye, useMemo as Xe, useRef as J, useState as Y } from "react";
 import { Fragment as X, jsx as Z, jsxs as Q } from "react/jsx-runtime";
 //#region src/components/video/VideoPlayer.tsx
@@ -4573,10 +4573,12 @@ function li({ name: n, showContext: r = !0, phase: i = "live", statusLabel: o, s
 		id: "calls-off",
 		priority: ii.chat + 5,
 		fact: H,
+		slotClassName: "min-w-0 max-w-[5rem] @sm:max-w-[16rem]",
 		node: /* @__PURE__ */ Z(a, {
 			size: "xs",
 			tone: "secondary",
-			className: "whitespace-nowrap",
+			truncate: !0,
+			title: H,
 			"data-testid": `${B}-calls-off`,
 			children: H
 		})
@@ -4721,7 +4723,7 @@ function li({ name: n, showContext: r = !0, phase: i = "live", statusLabel: o, s
 			"data-collapsible": t.priority !== null,
 			"data-collapsed": n ? "" : void 0,
 			"aria-hidden": n || void 0,
-			className: e("flex shrink-0 items-center empty:hidden", t.id === "extras" && (ie ? "gap-1" : "gap-2"), n && "pointer-events-none invisible absolute left-0 top-0"),
+			className: e("flex shrink-0 items-center empty:hidden", t.id === "extras" && (ie ? "gap-1" : "gap-2"), t.slotClassName, n && "pointer-events-none invisible absolute left-0 top-0"),
 			children: t.node
 		}, t.id);
 	};

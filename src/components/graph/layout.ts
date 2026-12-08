@@ -21,6 +21,38 @@ export interface GraphLayoutOptions {
   direction?: GraphFlowDirection;
 }
 
+/** Options for the `'flow'` layout's fit to its box (see `planFlow`). */
+export interface FlowLayoutOptions {
+  /**
+   * The drawn width of a node's label (and sublabel, when it shows), in
+   * drawing units. Defaults to `estimateGraphLabelWidth` of the label, and of
+   * the sublabel for the centre node, which is the one NodeGraph draws it for.
+   */
+  labelWidth?: (node: GraphNode) => number;
+  /** The largest node radius drawn. Default 16. */
+  nodeRadius?: number;
+}
+
+/** A flow drawing fitted to its box: where nodes go and the box it needs. */
+export interface FlowLayoutPlan {
+  positions: GraphPositions;
+  /** The drawing's width: the given width, or wider only when one label alone is wider than the box. */
+  width: number;
+  /** The drawing's height: the given height, or taller when ranks wrapped onto further rows. */
+  height: number;
+  /** Rows of ranks: 1 when every rank fits across the width (always 1 for `'down'`). */
+  rows: number;
+}
+
+/**
+ * A label's drawn width, estimated from its length: 0.6em per character, a
+ * little wider than an average sans-serif glyph so the estimate errs on the
+ * side of room. Pure, so layouts stay deterministic and testable.
+ */
+export function estimateGraphLabelWidth(label: string | undefined, fontSize = 11): number {
+  return label ? Math.ceil(label.length * fontSize * 0.6) : 0;
+}
+
 /**
  * The node the radial layout puts in the middle: the one whose `group` is
  * `'center'`, else the node with the strictly highest weight, else none.
@@ -235,10 +267,32 @@ function layoutForce(nodes: GraphNode[], edges: GraphEdge[], { width, height, pa
 export function layoutFlow(
   nodes: GraphNode[],
   edges: GraphEdge[],
+  size: GraphLayoutSize,
+  direction: GraphFlowDirection = 'down',
+  options: FlowLayoutOptions = {},
+): GraphPositions {
+  return planFlow(nodes, edges, size, direction, options).positions;
+}
+
+/**
+ * `layoutFlow` plus the box the drawing needs. With `direction: 'right'`,
+ * when the ranks do not fit across the width with their labels clear of
+ * each other and of the edges, the ranks wrap onto further rows in a snake
+ * (row 1 left to right, row 2 right to left, ...), so consecutive ranks stay
+ * side by side and a chain's turn is a short vertical edge. The returned
+ * height grows to hold the rows; labels never overlap and no node is placed
+ * where its label would cross the left or right edge. When everything fits,
+ * the positions are exactly the even spacing described above.
+ */
+export function planFlow(
+  nodes: GraphNode[],
+  edges: GraphEdge[],
   { width, height, padding = 40 }: GraphLayoutSize,
   direction: GraphFlowDirection = 'down',
-): GraphPositions {
+  options: FlowLayoutOptions = {},
+): FlowLayoutPlan {
   const n = nodes.length;
+  if (n === 0) return { positions: new Map(), width, height, rows: 1 };
   const index = new Map(nodes.map((node, i) => [node.id, i]));
   const out = new Map<number, Set<number>>();
   const pairs: Array<[number, number]> = [];
@@ -333,6 +387,12 @@ export function layoutFlow(
   }
   layers = best;
 
+  // 4a. Ranks that do not fit across a 'right' drawing wrap onto rows.
+  if (direction === 'right') {
+    const wrapped = wrapRanks(nodes, layers, { width, height, padding }, options);
+    if (wrapped) return wrapped;
+  }
+
   // 4. Even spacing: layers along the flow, nodes across it.
   const along = direction === 'right' ? width : height;
   const across = direction === 'right' ? height : width;
@@ -349,7 +409,82 @@ export function layoutFlow(
       result.set(nodes[v].id, direction === 'right' ? { x: round(a), y: round(c) } : { x: round(c), y: round(a) });
     });
   });
-  return result;
+  return { positions: result, width, height, rows: 1 };
+}
+
+/** Space kept between two neighbouring labels. */
+const LABEL_GUTTER = 12;
+/** Space between two rows of wrapped ranks. */
+const ROW_GAP = 8;
+
+/**
+ * The snake wrap for a `'right'` flow, or null when the even spacing already
+ * fits (so the plain layout stands, coordinates unchanged).
+ */
+function wrapRanks(
+  nodes: GraphNode[],
+  layers: number[][],
+  { width, height, padding }: { width: number; height: number; padding: number },
+  { labelWidth, nodeRadius = 16 }: FlowLayoutOptions,
+): FlowLayoutPlan | null {
+  const measure = labelWidth ?? defaultLabelWidth;
+  const r = nodeRadius;
+  // A rank is as wide as its widest label, and never narrower than a node.
+  const rankW = layers.map((l) => Math.max(2 * r, ...l.map((v) => measure(nodes[v]))));
+  const pairNeed = (i: number) => (rankW[i] + rankW[i + 1]) / 2 + LABEL_GUTTER;
+  const count = layers.length;
+  // One node's cell across the flow: the circle, its label line, the centre's sublabel line.
+  const cellAcross = 2 * r + 32;
+  const widest = Math.max(...layers.map((l) => l.length));
+  const usableAcross = Math.max(1, height - padding * 2);
+  // The plain layout fits when neighbours clear each other, the end labels
+  // clear the box, and every layer's cells fit across the height.
+  const step = count > 1 ? (width - padding * 2) / (count - 1) : Infinity;
+  let fits = rankW[0] / 2 <= padding && rankW[count - 1] / 2 <= padding && usableAcross / widest >= cellAcross;
+  if (count === 1) fits = rankW[0] / 2 <= width / 2 && usableAcross / widest >= cellAcross;
+  for (let i = 0; fits && i < count - 1; i++) if (step < pairNeed(i)) fits = false;
+  if (fits) return null;
+
+  // Ranks per row: as many as fit at the largest neighbour distance.
+  const need = count > 1 ? Math.max(...rankW.slice(0, -1).map((_, i) => pairNeed(i))) : 0;
+  const widestRank = Math.max(...rankW);
+  const viewWidth = Math.max(width, Math.ceil(widestRank + 8));
+  const margin = Math.max(Math.min(padding, viewWidth / 2), widestRank / 2 + 4);
+  const avail = Math.max(0, viewWidth - margin * 2);
+  const perRow = need > 0 ? Math.max(1, Math.min(count, Math.floor(avail / need) + 1)) : 1;
+  const rowStep = perRow > 1 ? avail / (perRow - 1) : 0;
+  const rowCount = Math.ceil(count / perRow);
+
+  const rowHeights: number[] = [];
+  for (let row = 0; row < rowCount; row++) {
+    const inRow = layers.slice(row * perRow, (row + 1) * perRow);
+    rowHeights.push(Math.max(...inRow.map((l) => l.length)) * cellAcross);
+  }
+  const drawn = rowHeights.reduce((a, b) => a + b, 0) + ROW_GAP * (rowCount - 1);
+  const viewHeight = Math.max(height, Math.ceil(drawn + padding * 2));
+  let top = (viewHeight - drawn) / 2;
+
+  const positions: GraphPositions = new Map();
+  for (let row = 0; row < rowCount; row++) {
+    const forward = row % 2 === 0;
+    for (let j = 0; j < perRow; j++) {
+      const li = row * perRow + j;
+      if (li >= count) break;
+      const slot = forward ? j : perRow - 1 - j;
+      const x = perRow > 1 ? margin + rowStep * slot : viewWidth / 2;
+      const l = layers[li];
+      const start = top + (rowHeights[row] - cellAcross * l.length) / 2;
+      // The circle sits in the upper part of its cell, its label below it.
+      l.forEach((v, i) => positions.set(nodes[v].id, { x: round(x), y: round(start + cellAcross * i + r + 4) }));
+    }
+    top += rowHeights[row] + ROW_GAP;
+  }
+  return { positions, width: viewWidth, height: viewHeight, rows: rowCount };
+}
+
+function defaultLabelWidth(node: GraphNode): number {
+  const label = estimateGraphLabelWidth(node.label, 11);
+  return node.group === 'center' && node.sublabel ? Math.max(label, estimateGraphLabelWidth(node.sublabel, 10)) : label;
 }
 
 /** Two decimals: stable to compare, invisible on screen. */

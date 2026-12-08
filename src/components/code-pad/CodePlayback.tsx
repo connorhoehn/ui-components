@@ -309,12 +309,15 @@ export function CodePlayback({
                     // The body font at the 12px meta step (lib-batch2): the
                     // 10px monospace letter was off the type scale, and the
                     // 70% opacity on stops not yet reached took the kind
-                    // colours under 4.5:1. A stop ahead now reads dashed.
-                    'absolute top-0 flex h-5 min-w-5 -translate-x-1/2 cursor-pointer items-center justify-center rounded border bg-surface px-1 text-xs font-semibold leading-none',
+                    // colours under 4.5:1. Every stop draws the solid token
+                    // border (lib4: a dashed border for stops ahead was off
+                    // the control border style); whether the playhead has
+                    // reached it is `data-reached`, and its place on the track.
+                    'absolute top-0 flex h-5 min-w-5 -translate-x-1/2 cursor-pointer items-center justify-center rounded border border-solid bg-surface px-1 text-xs font-semibold leading-none',
                     'outline-none focus-visible:ring-2 focus-visible:ring-primary',
                     KIND_CLASS[m.kind] ?? 'border-border text-text-secondary',
-                    m.atMs <= time ? 'border-solid' : 'border-dashed',
                   )}
+                  data-reached={m.atMs <= time ? '' : undefined}
                   // A stop's place is its time: there is no class for 37.4%.
                   style={markerRows[i] ? { left: `${pct(m.atMs)}%`, top: `${markerRows[i] * MARKER_ROW_PX}px` } : { left: `${pct(m.atMs)}%` }}
                 >

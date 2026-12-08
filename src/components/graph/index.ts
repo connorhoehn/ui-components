@@ -17,6 +17,9 @@ export type { GraphNode, GraphEdge, GraphLayout, GraphPoint } from './types';
 // Layered flow layout for NodeGraph (lib-batch3).
 export { layoutFlow } from './layout';
 export type { GraphLayoutOptions } from './layout';
+// The flow layout's fit to a narrow box: ranks wrap into a snake (lib-batch4).
+export { planFlow, estimateGraphLabelWidth } from './layout';
+export type { FlowLayoutOptions, FlowLayoutPlan } from './layout';
 export type { GraphFlowDirection } from './types';
 // Typed-node canvas (2.388.0) — an xyflow canvas of host-drawn typed nodes
 // (lineage, tier flow) with its list equivalent, and the standalone zoom cluster.

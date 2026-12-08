@@ -27,7 +27,7 @@ import { t as F } from "./Badge-DtkwZGag.js";
 import { t as I } from "./ActivityFeed-CDkgG-aG.js";
 import { t as L } from "./ReactionsOverlay-p6VZEr4D.js";
 import { d as te, n as ne, t as re, u as ie } from "./ConversationSurface-Dn2-sJzA.js";
-import { D as R, N as ae, O as oe, _ as se, et as z, i as B, it as ce, k as le, n as ue, nt as de, q as fe, s as pe, t as V, x as me, y as he } from "./BreakoutRoomsPanel-CVpBxlYJ.js";
+import { D as R, N as ae, O as oe, _ as se, et as z, i as B, it as ce, k as le, n as ue, nt as de, q as fe, s as pe, t as V, x as me, y as he } from "./BreakoutRoomsPanel-Cp0G_IpM.js";
 import { t as ge } from "./useActiveSpeaker-BGKJU3Lb.js";
 import { c as _e, o as ve, s as ye } from "./useDocumentImageUpload-ZHz99yNX.js";
 import { Component as be, createContext as xe, createElement as Se, useCallback as H, useContext as U, useEffect as W, useId as Ce, useMemo as G, useRef as K, useState as q } from "react";

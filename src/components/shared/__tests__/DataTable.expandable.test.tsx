@@ -124,4 +124,13 @@ describe('DataTable expandable rows (rowChildren)', () => {
     expect(visible.every((el) => (el.textContent ?? '') === '')).toBe(true);
     expect(th.querySelector('.sr-only')).toHaveTextContent('Expand');
   });
+
+  it('the expand column keeps the table inset on both sides: no pr-0 on its header or cells', () => {
+    const { container } = render(
+      <DataTable data={data} columns={columns} keyField={(r) => r.id} rowChildren={(r) => r.children} />,
+    );
+    const cells = Array.from(container.querySelectorAll('[data-column-expand]'));
+    expect(cells.length).toBeGreaterThan(1);
+    for (const cell of cells) expect(cell.className).not.toMatch(/(^|\s)pr-0(\s|$)/);
+  });
 });

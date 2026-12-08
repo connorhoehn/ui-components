@@ -6,7 +6,7 @@ import { I as a, m as o } from "./Icons-DmqMEcux.js";
 import { t as s } from "./Tooltip-Bx4hHU7Y.js";
 import { i as c, n as l, r as u } from "./Tabs-BvMHdv1p.js";
 import { n as d } from "./Avatar-Cid5teFV.js";
-import { n as f } from "./NumberInput-DtSdpdWT.js";
+import { n as f } from "./NumberInput-BPsqjYDZ.js";
 import { t as p } from "./Breadcrumbs-Cb2y9ojr.js";
 import { useCallback as m, useEffect as h, useId as g, useLayoutEffect as _, useRef as v, useState as y } from "react";
 import { Fragment as b, jsx as x, jsxs as S } from "react/jsx-runtime";

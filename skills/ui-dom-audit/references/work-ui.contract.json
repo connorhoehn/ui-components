@@ -2,6 +2,7 @@
   "version": 1,
   "name": "Work shared UI compact layout",
   "tolerance": 1,
+  "folded": "[data-ui-folded], footer[data-empty]",
   "librarySelectors": {
     "shellColumns": "[data-testid=\"app-shell-body\"]:has(> [data-sidebar-flow=\"in-flow\"])",
     "contentColumns": "[data-page-column]:not([data-page-column] *, [data-docked-column-body] *)",

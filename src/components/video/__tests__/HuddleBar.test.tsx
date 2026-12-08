@@ -279,4 +279,15 @@ describe('HuddleBar callNoun', () => {
     expect(screen.queryByTestId('huddle-bar-calls-off')).toBeNull();
     expect(screen.getByTestId('huddle-bar-start')).not.toBeDisabled();
   });
+
+  it('callsOff: the notice is capped and cut to an ellipsis on a narrow row, whole text as its title', () => {
+    render(<HuddleBar name="Interview" phase="idle" onStart={() => {}} callsOff />);
+    const notice = screen.getByTestId('huddle-bar-calls-off');
+    expect(notice).toHaveClass('truncate', 'min-w-0');
+    expect(notice).toHaveAttribute('title', 'Calls are off here');
+    const slot = notice.closest('[data-bar-item="calls-off"]');
+    expect(slot).toHaveClass('min-w-0', 'max-w-[5rem]', '@sm:max-w-[16rem]');
+    expect(slot).toHaveAttribute('data-collapsible', 'true');
+    expect(notice.className).not.toMatch(/whitespace-nowrap/);
+  });
 });

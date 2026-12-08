@@ -88,4 +88,20 @@ describe('InlineEditableText', () => {
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(onCommit).toHaveBeenCalledWith('b');
   });
+
+  it('read state bleeds its padding so the text sits on the inset grid', () => {
+    render(<InlineEditableText value="Notes" label="Notes" onCommit={() => {}} data-testid="t" />);
+    const cls = screen.getByTestId('t').className;
+    // 1px border + px-1 (4px) = 5px, cancelled by the negative margin.
+    expect(cls).toContain('px-1');
+    expect(cls).toContain('border');
+    expect(cls).toContain('-mx-[5px]');
+  });
+
+  it('bare read state has no padding and no bleed', () => {
+    render(<InlineEditableText value="Notes" label="Notes" bare onCommit={() => {}} data-testid="t" />);
+    const cls = screen.getByTestId('t').className;
+    expect(cls).toContain('mx-0');
+    expect(cls).not.toContain('-mx-[5px]');
+  });
 });

@@ -1479,7 +1479,7 @@ export declare interface CardProps extends HTMLAttributes<HTMLDivElement> {
     ref?: Ref<HTMLDivElement>;
 }
 
-export declare function CatalogGrid({ children, columns, dense, variant, laneMinWidth, className, style, 'data-testid': testId, }: CatalogGridProps): JSX.Element;
+export declare function CatalogGrid({ children, columns, dense, variant, laneMinWidth, laneFluidFloor, className, style, 'data-testid': testId, }: CatalogGridProps): JSX.Element;
 
 export declare type CatalogGridColumns = 1 | 2 | 3 | 4 | 5;
 
@@ -1508,8 +1508,21 @@ export declare interface CatalogGridProps {
      * 1024px, so a five-lane sprint board fits the ~1100px content column a
      * 1440px window leaves beside a left rail. `13rem` restores the old width;
      * `10rem` packs six-plus-wide boards on narrow screens.
+     *
+     * Since lib-batch4 it also takes any CSS length (`'11.5rem'`, `'180px'`,
+     * `'clamp(9rem,15vw,13rem)'`), applied through the `--catalog-lane-min`
+     * variable, and `'fluid'`: the lanes share the row's width equally
+     * (`minmax(0,1fr)` in effect) and only scroll once each would drop below
+     * `laneFluidFloor`. A five-lane board in `'fluid'` fits any content column
+     * of 5 × 9rem + gaps (~784px dense) or wider, so it never scrolls in a
+     * 1440px window beside the left rails.
      */
-    laneMinWidth?: CatalogGridLaneMinWidth;
+    laneMinWidth?: CatalogGridLaneMinWidth | 'fluid' | (string & {});
+    /**
+     * `lanes` + `laneMinWidth="fluid"` only: the width below which a lane stops
+     * shrinking and the row scrolls instead. Any CSS length. Default `9rem`.
+     */
+    laneFluidFloor?: string;
     className?: string;
     style?: CSSProperties;
     'data-testid'?: string;

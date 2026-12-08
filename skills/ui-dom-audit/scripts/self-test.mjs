@@ -270,6 +270,21 @@ try {
     assert.ok(result.issues.some(issue => issue.rule === rule), `${name} must fail ${rule}: ${JSON.stringify(result.issues)}`);
     console.log('PASS detects ' + name);
   }
+  // A footer that folds away when its row has nothing to show is still the
+  // footer (folded root declared by data-ui-folded or the contract's footer[data-empty]);
+  // an undeclared zero-height footer is still missing.
+  for (const [name, attr] of [['data-ui-folded', 'data-ui-folded'], ['footer[data-empty]', 'data-empty']]) {
+    await page.setContent(html);
+    await page.evaluate(([a]) => { const f = document.querySelector('#footer'); f.style.height = '0'; f.style.overflow = 'hidden'; f.setAttribute(a, ''); }, [attr]);
+    const folded = await measure();
+    assert.deepEqual(folded.issues.filter(i => i.rule.startsWith('shell.footer') || i.rule === 'coverage.required'), [], `a folded footer (${name}) counts as present: ` + JSON.stringify(folded.issues));
+    console.log('PASS accepts a folded footer (' + name + ')');
+  }
+  await page.setContent(html);
+  await page.evaluate(() => { const f = document.querySelector('#footer'); f.style.height = '0'; f.style.overflow = 'hidden'; });
+  const unfolded = await measure();
+  assert.ok(unfolded.issues.some(i => i.rule === 'shell.footer.count') && unfolded.issues.some(i => i.rule === 'coverage.required' && i.selector.includes('footer')), 'an undeclared zero-height footer is missing: ' + JSON.stringify(unfolded.issues));
+  console.log('PASS detects an undeclared zero-height footer');
   await page.setContent(html);
   await page.evaluate(() => document.querySelector('#shelf-wrapper').style.setProperty('--ui-content-gutter', '20px'));
   const scoped = await measure();

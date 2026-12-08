@@ -9,7 +9,9 @@
 // aria-describedby, so "why can't I change this?" has an answer. When every
 // locked field gives the same reason (a role that cannot edit), the bar says it
 // once — one tooltip on the row, one hidden description every field points at —
-// instead of once per field (WP-23). `pending`
+// instead of once per field (WP-23). Fields with different reasons still never
+// repeat one: the bar renders each distinct reason once, and every field with
+// that reason points its aria-describedby at the same element. `pending`
 // marks a save in flight: a spinner, aria-busy, and the control held still.
 //
 // The owner picker (and LinkedItemsSection's "Add link") share
@@ -220,25 +222,30 @@ export function WorkSearchPicker<T>({
 // Field chrome: read-only reason + pending.
 // ---------------------------------------------------------------------------
 
-// The bar's one read-only reason, when every locked field shares it.
-const SharedReason = createContext<{ reason: string; id: string } | null>(null);
+// The bar's read-only reasons: each distinct reason maps to the id of the one
+// hidden element that says it; `row` is set when every locked field shares one
+// reason, which then becomes the row's tooltip instead of each field's.
+const SharedReason = createContext<{ ids: ReadonlyMap<string, string>; row: string | null } | null>(null);
 
-/** The id a field's control describes itself by: the bar's, when the reason is shared. */
+/** The id a field's control describes itself by: the bar's element for that reason. */
 function useReasonId(reason: string | undefined): string {
   const own = useId();
   const shared = useContext(SharedReason);
-  return shared && reason && shared.reason === reason ? shared.id : own;
+  return (reason && shared?.ids.get(reason)) || own;
 }
 
 function Field({
   name, readOnlyReason, pending, reasonId, children,
 }: { name: string; readOnlyReason?: string; pending?: boolean; reasonId: string; children: ReactNode }) {
   const shared = useContext(SharedReason);
-  const own = readOnlyReason && !(shared && shared.reason === readOnlyReason) ? readOnlyReason : undefined;
+  // The tooltip moves to the row only when the whole bar shares the reason;
+  // the hidden description lives on the bar whenever the bar knows the reason.
+  const title = readOnlyReason && shared?.row !== readOnlyReason ? readOnlyReason : undefined;
+  const own = readOnlyReason && !shared?.ids.has(readOnlyReason) ? readOnlyReason : undefined;
   return (
     <div
       className="inline-flex min-w-0 items-center gap-1.5"
-      title={own}
+      title={title}
       aria-busy={pending || undefined}
       data-field={name}
     >
@@ -569,14 +576,19 @@ export function WorkItemMetaBar({
   }
   if (fields.length === 0) return null;
   const reasons = [status, points, owner, priority].map((field) => field?.readOnlyReason).filter((r): r is string => !!r);
-  const sharedReason = reasons.length > 1 && reasons.every((r) => r === reasons[0]) ? reasons[0] : null;
-  const shared = sharedReason ? { reason: sharedReason, id: sharedReasonId } : null;
-  const once = shared ? <VisuallyHidden id={shared.id} data-testid={`${testId}-read-only-reason`}>{shared.reason}</VisuallyHidden> : null;
+  const distinct = [...new Set(reasons)];
+  const rowReason = reasons.length > 1 && distinct.length === 1 ? distinct[0] : null;
+  const ids = new Map(distinct.map((r, i) => [r, `${sharedReasonId}-${i}`] as const));
+  const shared = distinct.length > 0 ? { ids, row: rowReason } : null;
+  const shown = { reason: rowReason ?? undefined };
+  const once = distinct.length > 0 ? distinct.map((r, i) => (
+    <VisuallyHidden key={`reason-${i}`} id={ids.get(r)!} data-testid={i === 0 ? `${testId}-read-only-reason` : `${testId}-read-only-reason-${i + 1}`}>{r}</VisuallyHidden>
+  )) : null;
   const wrap = (bar: ReactNode) => <SharedReason.Provider value={shared}>{bar}</SharedReason.Provider>;
   if (divided) {
     return wrap(
       <div
-        title={shared?.reason}
+        title={shown.reason}
         role="group"
         aria-label="Work item details"
         data-testid={testId}
@@ -598,7 +610,7 @@ export function WorkItemMetaBar({
     });
     return wrap(
       <div className="@container w-full min-w-0">
-        <div role="group" aria-label="Work item details" data-testid={testId} data-appearance="boxed" title={shared?.reason}
+        <div role="group" aria-label="Work item details" data-testid={testId} data-appearance="boxed" title={shown.reason}
           className={cn('flex flex-wrap items-center gap-x-4 gap-y-2 @max-xl:gap-x-3', className)}>
           {out}
           {once}
@@ -611,7 +623,7 @@ export function WorkItemMetaBar({
       role="group"
       aria-label="Work item details"
       data-testid={testId}
-      title={shared?.reason}
+      title={shown.reason}
       className={cn('flex flex-wrap items-center gap-x-3 gap-y-2', className)}
     >
       {fields.flatMap((node, i) => (i === 0 ? [node] : [<Separator key={`sep-${i}`} />, node]))}

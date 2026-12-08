@@ -80,14 +80,24 @@ describe('CodePlayback', () => {
     expect(codePlaybackMarkerLetter('run')).toBe('R');
   });
 
-  it('marker letters use the body font at 12px, full opacity; a stop ahead reads dashed', () => {
+  it('marker letters use the body font at 12px, full opacity; every stop draws a solid border', () => {
     render(<CodePlayback frames={frames} markers={markers} durationMs={10_000} timeMs={0} />);
     const stops = screen.getAllByTestId('code-playback-marker');
     for (const stop of stops) {
       expect(stop.className).toContain('text-xs');
       expect(stop.className).not.toMatch(/font-mono|text-\[10px\]|opacity-70/);
-      expect(stop.className).toContain('border-dashed');
+      expect(stop.className).toContain('border-solid');
+      expect(stop.className).not.toContain('border-dashed');
     }
+  });
+
+  it('a stop the playhead has reached carries data-reached; one ahead does not', () => {
+    render(<CodePlayback frames={frames} markers={markers} durationMs={10_000} timeMs={10_000} />);
+    for (const stop of screen.getAllByTestId('code-playback-marker')) expect(stop.hasAttribute('data-reached')).toBe(true);
+    cleanup();
+    render(<CodePlayback frames={frames} markers={markers} durationMs={10_000} timeMs={0} />);
+    const ahead = screen.getAllByTestId('code-playback-marker').filter((stop) => !stop.hasAttribute('data-reached'));
+    expect(ahead.length).toBeGreaterThan(0);
   });
 
   it('choosing a marker or moving the slider calls onTimeChange', () => {

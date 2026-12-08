@@ -776,7 +776,8 @@ function Me({ frames: t, markers: a = [], durationMs: s, timeMs: c, onTimeChange
 							},
 							onFocus: () => B(n),
 							onKeyDown: (e) => U(e, n),
-							className: e("absolute top-0 flex h-5 min-w-5 -translate-x-1/2 cursor-pointer items-center justify-center rounded border bg-surface px-1 text-xs font-semibold leading-none", "outline-none focus-visible:ring-2 focus-visible:ring-primary", Ee[t.kind] ?? "border-border text-text-secondary", t.atMs <= D ? "border-solid" : "border-dashed"),
+							className: e("absolute top-0 flex h-5 min-w-5 -translate-x-1/2 cursor-pointer items-center justify-center rounded border border-solid bg-surface px-1 text-xs font-semibold leading-none", "outline-none focus-visible:ring-2 focus-visible:ring-primary", Ee[t.kind] ?? "border-border text-text-secondary"),
+							"data-reached": t.atMs <= D ? "" : void 0,
 							style: Y[n] ? {
 								left: `${W(t.atMs)}%`,
 								top: `${Y[n] * ke}px`

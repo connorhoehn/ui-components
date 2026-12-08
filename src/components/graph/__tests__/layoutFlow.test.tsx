@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { layoutFlow, layoutGraph } from '../layout';
+import { estimateGraphLabelWidth, layoutFlow, layoutGraph, planFlow } from '../layout';
 import { NodeGraph } from '../NodeGraph';
 import type { GraphEdge, GraphNode } from '../types';
 
@@ -77,5 +77,75 @@ describe('NodeGraph layout="flow"', () => {
     const x = (id: string) => Number(screen.getByTestId(`g-node-${id}`).getAttribute('transform')!.match(/translate\(([\d.]+)/)![1]);
     expect(x('topic')).toBeLessThan(x('a'));
     expect(x('a')).toBeLessThan(x('b'));
+  });
+});
+
+describe('flow in a narrow card (lib-batch4)', () => {
+  // The portal's chat card: eight steps, the topic first, drawn right at ~480px.
+  const labels = ['Auth migration', 'Inventory clients', 'Rotate signing key', 'Ship SAML shim', 'Dual-issue tokens', 'Migrate sessions', 'Cut over login', 'Retire old IdP'];
+  const nodes: GraphNode[] = labels.map((label, i) => ({
+    id: `n${i}`, label, ...(i === 0 ? { group: 'center', sublabel: 'Auth migration plan' } : {}),
+  }));
+  const edges: GraphEdge[] = labels.slice(1).map((_, i) => ({ from: `n${i}`, to: `n${i + 1}` }));
+  const R = 22; // the centre's radius, the largest NodeGraph draws
+  const labelBox = (id: string, p: { x: number; y: number }) => {
+    const n = nodes.find((m) => m.id === id)!;
+    const w = Math.max(estimateGraphLabelWidth(n.label, 11), n.sublabel ? estimateGraphLabelWidth(n.sublabel, 10) : 0);
+    return { left: p.x - w / 2, right: p.x + w / 2, top: p.y - R, bottom: p.y + R + (n.sublabel ? 28 : 16) };
+  };
+  const overlaps = (a: ReturnType<typeof labelBox>, b: ReturnType<typeof labelBox>) =>
+    a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+  const assertClear = (positions: Map<string, { x: number; y: number }>, width: number) => {
+    const boxes = [...positions.entries()].map(([id, p]) => ({ id, box: labelBox(id, p), p }));
+    for (const { p, box } of boxes) {
+      expect(p.x - R).toBeGreaterThanOrEqual(0);
+      expect(box.left).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBeLessThanOrEqual(width);
+    }
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        expect(overlaps(boxes[i].box, boxes[j].box), `${boxes[i].id} vs ${boxes[j].id}`).toBe(false);
+      }
+    }
+  };
+
+  it('planFlow wraps the ranks into a snake: no node crosses x<0, no two labels overlap', () => {
+    const plan = planFlow(nodes, edges, { width: 480, height: 240 }, 'right', {
+      nodeRadius: R,
+      labelWidth: (n) => Math.max(estimateGraphLabelWidth(n.label, 11), n.sublabel ? estimateGraphLabelWidth(n.sublabel, 10) : 0),
+    });
+    expect(plan.width).toBe(480);
+    expect(plan.rows).toBeGreaterThan(1);
+    expect(plan.height).toBeGreaterThan(240);
+    expect(plan.positions.size).toBe(8);
+    assertClear(plan.positions, plan.width);
+    // Snake: the second row runs right to left, so consecutive ranks stay neighbours.
+    const row2 = [...plan.positions.values()].filter((p) => p.y > plan.positions.get('n0')!.y);
+    expect(row2.length).toBeGreaterThan(0);
+    // Every node inside the drawing's height.
+    for (const p of plan.positions.values()) expect(p.y + R + 28).toBeLessThanOrEqual(plan.height);
+  });
+
+  it('NodeGraph at 480px draws the same eight nodes clear of each other and grows the svg', () => {
+    render(<NodeGraph nodes={nodes} edges={edges} layout="flow" direction="right" height={240} data-testid="g" />);
+    const svg = screen.getByTestId('g-svg');
+    const [, , vw, vh] = svg.getAttribute('viewBox')!.split(' ').map(Number);
+    expect(vw).toBe(480);
+    expect(vh).toBeGreaterThan(240);
+    expect(Number(svg.getAttribute('height'))).toBe(vh);
+    const positions = new Map(nodes.map((n) => {
+      const m = screen.getByTestId(`g-node-${n.id}`).getAttribute('transform')!.match(/translate\(([\d.]+) ([\d.]+)\)/)!;
+      return [n.id, { x: Number(m[1]), y: Number(m[2]) }] as const;
+    }));
+    assertClear(positions, vw);
+  });
+
+  it('keeps the plain even spacing when everything fits', () => {
+    const short = ['a', 'b', 'c'].map(node);
+    const plan = planFlow(short, [{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }], SIZE, 'right');
+    expect(plan.rows).toBe(1);
+    expect(plan.height).toBe(320);
+    expect(plan.positions.get('a')).toEqual({ x: 40, y: 160 });
   });
 });

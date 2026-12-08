@@ -177,12 +177,15 @@ export function InlineEditableText({
       data-testid={testId}
       {...(bare ? { 'data-bare': '' } : {})}
       className={cn(
-        'min-w-0 rounded border border-transparent bg-transparent px-1 py-0.5 text-left font-[inherit]',
+        // The 1px border plus px-1 pad the hover box; the matching negative
+        // margin keeps the read-state text on the column's inset grid, flush
+        // with the text above and below it.
+        'min-w-0 -mx-[5px] rounded border border-transparent bg-transparent px-1 py-0.5 text-left font-[inherit]',
         'hover:border-border hover:bg-surface-hover focus-visible:border-primary focus-visible:outline-none disabled:cursor-default disabled:hover:border-transparent disabled:hover:bg-transparent',
         multiline ? 'whitespace-pre-wrap break-words' : 'truncate',
         TONE[tone],
         // After the tone, so the heading's own size, weight and colour win.
-        bare && 'max-w-full rounded-sm border-0 p-0 align-bottom text-[length:inherit] font-[inherit] leading-[inherit] text-inherit focus-visible:underline focus-visible:decoration-primary focus-visible:decoration-2 focus-visible:underline-offset-4',
+        bare && 'mx-0 max-w-full rounded-sm border-0 p-0 align-bottom text-[length:inherit] font-[inherit] leading-[inherit] text-inherit focus-visible:underline focus-visible:decoration-primary focus-visible:decoration-2 focus-visible:underline-offset-4',
         !value && 'italic text-text-tertiary',
         className,
       )}

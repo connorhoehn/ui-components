@@ -391,7 +391,7 @@ export function HuddleBar({
   });
   useEffect(() => () => { observer.current?.disconnect(); observer.current = null; }, []);
 
-  interface Entry { id: string; priority: number | null; node: ReactNode; menu?: DropdownMenuItem; fact?: string }
+  interface Entry { id: string; priority: number | null; node: ReactNode; menu?: DropdownMenuItem; fact?: string; slotClassName?: string }
   const menuRow = (id: string, m: HuddleBarActionMenu): DropdownMenuItem => ({
     label: m.label,
     ...(m.description !== undefined ? { description: m.description } : {}),
@@ -432,7 +432,10 @@ export function HuddleBar({
   });
   if (callsOffNotice && outside) entries.push({
     id: 'calls-off', priority: HUDDLE_BAR_PRIORITY.chat + 5, fact: callsOffNotice,
-    node: <T size="xs" tone="secondary" className="whitespace-nowrap" data-testid={`${testId}-calls-off`}>{callsOffNotice}</T>,
+    // Capped and cut to an ellipsis (the whole notice is its title) so a
+    // narrow phone row stays one line; on a roomier bar it shows in full.
+    slotClassName: 'min-w-0 max-w-[5rem] @sm:max-w-[16rem]',
+    node: <T size="xs" tone="secondary" truncate title={callsOffNotice} data-testid={`${testId}-calls-off`}>{callsOffNotice}</T>,
   });
   if (phase === 'idle' && onStart) entries.push({
     id: 'start', priority: null,
@@ -576,7 +579,7 @@ export function HuddleBar({
         data-collapsible={entry.priority !== null}
         data-collapsed={off ? '' : undefined}
         aria-hidden={off || undefined}
-        className={cn('flex shrink-0 items-center empty:hidden', entry.id === 'extras' && (compact ? 'gap-1' : 'gap-2'), off && 'pointer-events-none invisible absolute left-0 top-0')}
+        className={cn('flex shrink-0 items-center empty:hidden', entry.id === 'extras' && (compact ? 'gap-1' : 'gap-2'), entry.slotClassName, off && 'pointer-events-none invisible absolute left-0 top-0')}
       >
         {entry.node}
       </div>

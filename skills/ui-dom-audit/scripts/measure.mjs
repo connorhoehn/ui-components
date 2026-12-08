@@ -38,6 +38,16 @@ export function measureDOM({ contract, selectors, required = [], composerExpecta
     const all = [...document.querySelectorAll(s)];
     return includeHidden ? all : all.filter(visible);
   };
+  // A region that folds away when it has nothing to show (a footer whose row
+  // is empty) declares it on its own root: `data-ui-folded`, or the contract's
+  // `folded` selector. A folded root still counts as present for `required`
+  // aliases and `count` rules, and `box` rules skip it and its descendants; an
+  // undeclared hidden or zero-height region is still missing.
+  const foldedSel = contract.folded ?? '[data-ui-folded]';
+  const present = (name, sel = foldedSel) => {
+    const shown = query(name);
+    return sel ? [...shown, ...query(name, true).filter(el => !shown.includes(el) && el.matches(css(sel)))] : shown;
+  };
   const rect = el => { const b = el.getBoundingClientRect(); return Object.fromEntries(['x', 'y', 'left', 'right', 'top', 'bottom', 'width', 'height'].map(k => [k, Math.round(b[k] * 100) / 100])); };
   const add = (rule, el, property, expected, actual, category = 'violation') => issues.push({ rule: rule.id, category, owner: rule.owner ?? 'shared UI contract', selector: el ? selectorOf(el) : css(rule.selector) ?? 'document', property, expected, actual, ...(el ? { bounds: rect(el) } : {}) });
   // A token resolves on the document root, or — `scope: "element"` — on the
@@ -303,12 +313,16 @@ export function measureDOM({ contract, selectors, required = [], composerExpecta
   // separate from the measured display/geometry, so a broken layout still fails.
   const profileFor = (el, profiles = []) => profiles.find(p => el?.matches(css(p.selector))
     && (!p.when || cs(el).getPropertyValue(p.when.property).trim() === p.when.value));
-  for (const name of required) if (query(name).length === 0) add({ id: 'coverage.required', selector: name }, null, 'rendered count', '>= 1', 0, 'coverage');
+  for (const name of required) if (present(name).length === 0) add({ id: 'coverage.required', selector: name }, null, 'rendered count', '>= 1', 0, 'coverage');
   for (const rule of contract.rules) {
     try {
       // `includeHidden`: count elements whether or not they paint — a native
       // <select> hidden behind a custom trigger is still a native dropdown.
-      let nodes = rule.selector ? query(rule.selector, rule.includeHidden === true) : [];
+      const ruleFolded = rule.folded === false ? null : (rule.folded ?? foldedSel);
+      let nodes = !rule.selector ? []
+        : rule.kind === 'count' && rule.includeHidden !== true ? present(rule.selector, ruleFolded)
+          : query(rule.selector, rule.includeHidden === true);
+      if (rule.kind === 'box' && ruleFolded) nodes = nodes.filter(el => !el.closest(css(ruleFolded)));
       const excluded = [];
       for (const exclusion of rule.exclude ?? []) {
         if (!exclusion.reason) throw new Error(`Exclusion on ${rule.id} needs a reason`);
