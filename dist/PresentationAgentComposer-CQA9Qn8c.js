@@ -1,7 +1,7 @@
 import { s as e } from "./Button-DwPf_9pb.js";
 import { t } from "./SegmentedControl-CKdSbD8t.js";
 import { t as n } from "./FollowUpChips-B8Noedqr.js";
-import { r } from "./RichChatComposer-CnJ0N-lZ.js";
+import { r } from "./RichChatComposer-YLZCH7ah.js";
 import { jsx as i, jsxs as a } from "react/jsx-runtime";
 //#region src/components/doc-editor/presentation/PresentationAgentComposer.tsx
 var o = {

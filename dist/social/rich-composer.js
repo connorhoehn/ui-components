@@ -9,9 +9,9 @@ import { t as u } from "../DecisionPath-C1vZwuUb.js";
 import { a as d, c as f, i as p, l as m, n as h, r as g, t as _ } from "../composerSendError-CiAgI44r.js";
 import { a as ee, i as v, n as y, r as b, t as x } from "../composerContext-BLn1-Nao.js";
 import { a as S, i as C, n as te, o as ne, r as w, s as T, t as re } from "../ConversationInputs-U5UzvEKk.js";
-import { a as E, c as D, d as ie, i as O, l as k, n as ae, o as A, r as j, s as M, t as oe, u as se } from "../RichChatComposer-CnJ0N-lZ.js";
-import { t as ce } from "../ContextComposer-D2xXiLGF.js";
-import { t as N } from "../AgentComposerDock-DD6ZXbSF.js";
+import { a as E, c as D, d as ie, i as O, l as k, n as ae, o as A, r as j, s as M, t as oe, u as se } from "../RichChatComposer-YLZCH7ah.js";
+import { t as ce } from "../ContextComposer-BsCk9XM7.js";
+import { t as N } from "../AgentComposerDock-C1nrgeKI.js";
 import { useCallback as P, useContext as le, useEffect as F, useId as ue, useMemo as I, useRef as L, useState as R } from "react";
 import { jsx as z, jsxs as B } from "react/jsx-runtime";
 //#region src/components/social/ComposerConfirmFlow.tsx

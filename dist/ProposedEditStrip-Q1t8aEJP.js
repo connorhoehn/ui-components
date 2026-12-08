@@ -2434,7 +2434,7 @@ function Mr({ items: e, selectedId: t, readOnly: n = !1, onSelect: i, onMove: a,
 }
 //#endregion
 //#region src/components/doc-editor/presentation/Filmstrip.tsx
-var Nr = ve(() => import("./SortableSlideList-BM2oOwxS.js"));
+var Nr = ve(() => import("./SortableSlideList-CtKMTgbN.js"));
 function Pr(e, t) {
 	if (e) return Array.from(e.querySelectorAll("[data-slide-id]")).find((e) => e.dataset.slideId === t);
 }
@@ -6323,7 +6323,7 @@ function La({ testIdPrefix: e }) {
 		children: "The agent box needs the rich-text composer (the optional @tiptap peers). Edit the slide by hand below."
 	});
 }
-var Ra = ve(() => import("./PresentationAgentComposer-DWZtw7nE.js").catch(() => ({ default: La })));
+var Ra = ve(() => import("./PresentationAgentComposer-CQA9Qn8c.js").catch(() => ({ default: La })));
 function za({ back: e }) {
 	return /* @__PURE__ */ V("svg", {
 		viewBox: "0 0 16 16",

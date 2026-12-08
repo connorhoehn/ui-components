@@ -9,7 +9,7 @@ import { t as re } from "./QuoteBlock-nEnmOQxg.js";
 import { i as ie } from "./composerSendError-CiAgI44r.js";
 import { a as ae, i as oe, r as c } from "./composerContext-BLn1-Nao.js";
 import { i as se, t as ce } from "./FloatingComposerDock-DWGsFjIv.js";
-import { r as le } from "./RichChatComposer-CnJ0N-lZ.js";
+import { r as le } from "./RichChatComposer-YLZCH7ah.js";
 import { useCallback as l, useId as ue, useMemo as de, useRef as u, useState as d } from "react";
 import { Fragment as f, jsx as p, jsxs as m } from "react/jsx-runtime";
 //#region src/components/social/ContextComposer.tsx

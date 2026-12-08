@@ -1,4 +1,4 @@
-import { n as e, t } from "./useWebSocket-CGc0yRhM.js";
+import { n as e, t } from "./useWebSocket-D4PAHlj8.js";
 import { f as n, n as r } from "./Button-DwPf_9pb.js";
 import { t as i } from "./Chip-DVGdTxaN.js";
 import { n as a } from "./safeHref-dF2rw8EK.js";
@@ -14,7 +14,7 @@ import { Extension as w } from "@tiptap/core";
 import { NodeSelection as ae, Plugin as oe, PluginKey as se, TextSelection as ce } from "@tiptap/pm/state";
 import { createRoot as le } from "react-dom/client";
 //#region src/components/diagram/CollaborativeExcalidraw.tsx
-var ue = y(() => import("./ExcalidrawCanvas-BgiPIYk7.js"));
+var ue = y(() => import("./ExcalidrawCanvas-rSKCVWmb.js"));
 function de({ label: e }) {
 	return /* @__PURE__ */ S("div", {
 		"data-testid": "diagram-loading",

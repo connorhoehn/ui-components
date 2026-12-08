@@ -6451,7 +6451,7 @@ export declare interface Command {
     run: () => void | Promise<void>;
 }
 
-export declare function CommandPalette({ placeholder, emptyState, className, searchRecords, onOpenRecord, recordDebounceMs, minRecordQueryLength, }?: CommandPaletteProps): JSX.Element;
+export declare function CommandPalette({ placeholder, emptyState, className, searchRecords, onOpenRecord, recordDebounceMs, minRecordQueryLength, rankItem, }?: CommandPaletteProps): JSX.Element;
 
 export declare interface CommandPaletteController {
     open: () => void;
@@ -6502,6 +6502,14 @@ export declare interface CommandPaletteProps {
     recordDebounceMs?: number;
     /** Shortest trimmed query sent to `searchRecords`. Default 2. */
     minRecordQueryLength?: number;
+    /**
+     * Ranking hook (since 2.558.0). Scores every command and record row for the
+     * typed query; higher sorts first and the highest row is the one Enter opens.
+     * Receives the library's own score as `defaultScore` (see `rankPaletteItem`),
+     * so a host can adjust rather than rewrite it. A command scored 0 is hidden;
+     * a record row stays shown whatever its score (the host's search found it).
+     */
+    rankItem?: RankPaletteItem;
 }
 
 export declare function CommandPaletteProvider({ commands, getDynamicCommands, recentsKey, recentsLimit, children, }: CommandPaletteProviderProps): JSX.Element;
@@ -11209,6 +11217,9 @@ export declare interface EventRowProps {
     onClick?: () => void;
     selected?: boolean;
 }
+
+/** Score of an exact title or label match: above any token or fuzzy match (at most 1). */
+export declare const EXACT_MATCH_SCORE = 2;
 
 /** Caps an excerpt on a word boundary so a quote never dominates its reply. */
 export declare function excerpt(text: string, limit?: number): string;
@@ -18662,6 +18673,16 @@ export declare interface PageTemplateTrailProps {
     onToggleCollapsed?: () => void;
 }
 
+/** One row the palette ranks: a command, or a record from `searchRecords`. */
+export declare type PaletteRankItem = {
+    type: 'command';
+    command: Command;
+} | {
+    type: 'record';
+    record: PaletteRecord;
+    group: string;
+};
+
 /** One record a host's search returned (a person, an initiative, a request…). */
 export declare interface PaletteRecord {
     id: string;
@@ -21393,6 +21414,17 @@ export declare interface RangeSliderProps {
     onChange: (value: [number, number]) => void;
     className?: string;
 }
+
+export declare type RankPaletteItem = (item: PaletteRankItem, query: string, defaultScore: number) => number;
+
+/**
+ * The palette's default ranking (since 2.558.0). A command's label or a
+ * record's title equal to the query (case and spacing ignored) scores
+ * `EXACT_MATCH_SCORE`, above every token or fuzzy match, so typing a record's
+ * exact title puts that record first. Otherwise `matchTokens` over a command's
+ * id, label and keywords, or a record's title, subtitle, group and id.
+ */
+export declare function rankPaletteItem(item: PaletteRankItem, query: string): number;
 
 /** Longest-path rank from the roots; cycles fall back to column 0. Exported for tests. */
 export declare function rankTypedNodes(nodes: Pick<TypedCanvasNode, 'id' | 'rank'>[], edges: Pick<TypedCanvasEdge, 'from' | 'to'>[]): Map<string, number>;
