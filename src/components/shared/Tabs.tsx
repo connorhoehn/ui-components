@@ -89,7 +89,9 @@ export interface TabsProps {
 }
 
 const SIZE: Record<'sm' | 'md', string> = {
-  sm: 'px-2.5 py-1 text-xs',
+  // sm is the 28px toolbar control (lib-batch2): 4px padding round a 16px line
+  // drew 24px (26px under the underline's 2px rule) beside 28px buttons/selects.
+  sm: 'h-7 px-2.5 py-0 text-xs',
   md: 'px-3 py-1.5 text-sm',
 };
 

@@ -69,14 +69,16 @@ describe('DataTable sticky first column', () => {
 });
 
 describe('DataTable rowHeight="content"', () => {
-  it('lets prose wrap in a compact table: no fixed height, no single line', () => {
+  it('lets prose wrap in a compact table, keeping the 44px row as a floor', () => {
     table({ rowHeight: 'content', size: 'sm' });
     const cell = screen.getByText(/long paragraph/);
     expect(cell.tagName).toBe('TD');
     expect(cell.className).toContain('whitespace-normal');
-    expect(cell.className).toContain('h-auto');
+    expect(cell.className).not.toContain('h-auto');
     expect(cell.className).not.toContain('whitespace-nowrap');
-    expect(cell.className).not.toMatch(/h-\[var\(--ui-table-row/);
+    // A td's height is a minimum: the row grows when it wraps, never under 44px.
+    expect(cell.className).toMatch(/h-\[var\(--ui-table-row,2\.75rem\)\]/);
+    expect(cell.className).toContain('[[data-size=sm]_&]:py-3');
   });
 
   it('keeps the fixed compact row by default', () => {

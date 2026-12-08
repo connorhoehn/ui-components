@@ -7,9 +7,9 @@ import type { ReactNode } from 'react';
 import { Avatar } from '../shared/Avatar';
 import { StatusDot } from '../shared/StatusDot';
 import { toneVar, type Tone } from '../shared/tones';
-import { ActivityIcon, BotIcon, BranchIcon, ChecklistIcon, DocumentIcon, EditIcon, FolderIcon, PlayCircleIcon, SparkleIcon, WarningIcon } from '../ui/Icons';
+import { ActivityIcon, BotIcon, BranchIcon, ChatIcon, ChecklistIcon, DocumentIcon, EditIcon, FolderIcon, PlayCircleIcon, SparkleIcon, WarningIcon } from '../ui/Icons';
 
-export type RecordResultType = 'person' | 'initiative' | 'work' | 'decision' | 'knowledge' | 'recording' | 'asset' | 'run' | 'proposal' | 'bot';
+export type RecordResultType = 'person' | 'initiative' | 'work' | 'decision' | 'knowledge' | 'recording' | 'asset' | 'run' | 'proposal' | 'bot' | 'message';
 
 /** One typed org record, as a search read model returns it. */
 export interface RecordResultItem {
@@ -44,6 +44,7 @@ export const RECORD_TYPE_LABELS: Record<RecordResultType, string> = {
   run: 'Runs',
   proposal: 'Runbook proposals',
   bot: 'Bots',
+  message: 'Messages',
 };
 
 const DANGER = new Set(['blocked', 'failed', 'at_risk', 'error', 'cancelled', 'canceled']);
@@ -73,6 +74,7 @@ const KIND: Record<Exclude<RecordResultType, 'person'>, { tone: Tone; icon: (siz
   run: { tone: 'success', icon: (s) => <ActivityIcon size={s} /> },
   proposal: { tone: 'caution', icon: (s) => <EditIcon size={s} /> },
   bot: { tone: 'accent', icon: (s) => <BotIcon size={s} /> },
+  message: { tone: 'neutral', icon: (s) => <ChatIcon size={s} /> },
 };
 
 /** The mark for a type this version does not know (a newer read model's type): a neutral document glyph, never a throw. */

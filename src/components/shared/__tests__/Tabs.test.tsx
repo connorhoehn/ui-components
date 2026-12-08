@@ -175,6 +175,16 @@ describe('Tabs', () => {
       expect(tab.className).toContain('custom-tab');
     }
   });
+
+  it('size sm is the 28px toolbar control in every variant', () => {
+    for (const variant of ['underline', 'pill', 'segmented'] as const) {
+      const { unmount } = render(<Tabs items={ITEMS} value="a" onValueChange={() => {}} size="sm" variant={variant} />);
+      const tab = screen.getByRole('tab', { name: 'Alpha' });
+      expect(tab.className).toContain('h-7');
+      expect(tab.className).toContain('py-0');
+      unmount();
+    }
+  });
 });
 
 describe('TabPanel', () => {

@@ -9,8 +9,12 @@ import { cn } from '../../lib/cn';
 
 export interface CardHeaderProps {
   title: string;
-  /** Semantic heading level, independent of visual size. Use h2 directly under a page title. */
-  as?: 'h2' | 'h3' | 'h4';
+  /**
+   * Semantic heading level, independent of visual size. Use h2 directly under
+   * a page title; h1 when the card IS the page's primary heading (a detail
+   * page whose only title is this card). The visual size does not change.
+   */
+  as?: 'h1' | 'h2' | 'h3' | 'h4';
   /** Small text below the title. */
   subtitle?: string;
   /** Extra content rendered immediately to the right of the title (badges/chips). */

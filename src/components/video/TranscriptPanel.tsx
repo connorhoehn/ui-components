@@ -7,7 +7,7 @@
 // player's `onTimeUpdate` callback, converted to ms) and the active
 // segment gets visually highlighted.
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import TechnicalDetails from '../shared/TechnicalDetails';
 import { onActivationKey } from '../../lib/activationKey';
@@ -100,8 +100,10 @@ function formatTimestamp(ms: number): string {
 }
 
 // Deterministic color picker — same speakerId → same hue across renders.
-// 36-color rotation through the perceptual color wheel. Saturation + lightness
-// fixed so dark/light themes both render legibly.
+// A hue from the seed, drawn at a fixed OKLCH lightness and mixed half-and-half
+// with the theme's primary ink (lib-batch2): every hue then reads >= 4.5:1 —
+// at least 7.8:1 on light surfaces, 5:1 on dark ones. The old hsl(h,65%,60%)
+// was 2–3:1 on white.
 function speakerHue(seed: string): number {
   let hash = 0;
   for (let i = 0; i < seed.length; i++) {
@@ -123,11 +125,14 @@ function speakerHue(seed: string): number {
  * speaker identity — a hue picked from nothing claims a distinction the
  * transcript does not make.
  */
-function speakerColor(segment: Pick<TranscriptSegment, 'speakerId' | 'speakerLabel'>): string | null {
+function speakerColor(segment: Pick<TranscriptSegment, 'speakerId' | 'speakerLabel'>): number | null {
   const seed = segment.speakerId || segment.speakerLabel;
   if (!seed) return null;
-  return `hsl(${speakerHue(seed)}, 65%, 60%)`;
+  return speakerHue(seed);
 }
+
+/** The speaker colour; the hue arrives as `--uic-speaker-hue` on the element, mixed half-and-half with the inherited text colour. */
+const SPEAKER_INK = 'text-[color-mix(in_oklab,oklch(0.6_0.15_var(--uic-speaker-hue))_50%,currentColor)]';
 
 /** What to call a speaker the payload did not name. */
 const UNKNOWN_SPEAKER = 'Speaker';
@@ -314,8 +319,9 @@ export function TranscriptPanel({
               <div className={cn('flex gap-2 mb-1', portraits ? 'items-center' : 'items-baseline')}>
                 {portraits && <Avatar name={seg.speakerLabel ?? UNKNOWN_SPEAKER} src={seg.speakerAvatarUrl ?? undefined} size={20} showTitle={false} />}
                 <span
-                  className={cn('text-xs font-semibold', !color && 'text-text-secondary')}
-                  {...(color ? { style: { color } } : {})}
+                  className={cn('text-xs font-semibold', color == null ? 'text-text-secondary' : SPEAKER_INK)}
+                  data-speaker-hue={color ?? undefined}
+                  {...(color == null ? {} : { style: { '--uic-speaker-hue': String(color) } as CSSProperties })}
                 >
                   {seg.speakerLabel ?? UNKNOWN_SPEAKER}
                 </span>

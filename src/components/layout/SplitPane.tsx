@@ -109,9 +109,11 @@ export function SplitPane({
     // Pixel floors win over the fraction: a pane you cannot use is not a pane.
     const lo = width > 0 ? minPrimaryPx / width : 0.15;
     const hi = width > 0 ? 1 - minSecondaryPx / width : 0.85;
-    // Three decimals: enough for a pixel at any width, and no 0.42000000000000004
-    // leaking into a host's persisted value or a test's expectation.
-    const clamped = Math.round(clamp(next, Math.min(lo, hi), Math.max(lo, hi)) * 1000) / 1000;
+    // Six decimals (lib-batch2; three before): a thousandth of a pixel at any
+    // width, so the pane lands exactly under the pointer instead of jumping by
+    // up to 0.1% (1.4px at 1440), and still no 0.42000000000000004 leaking into
+    // a host's persisted value or a test's expectation.
+    const clamped = Math.round(clamp(next, Math.min(lo, hi), Math.max(lo, hi)) * 1e6) / 1e6;
     if (controlled === undefined) setOwn(clamped);
     onRatioChange?.(clamped);
   }, [controlled, minPrimaryPx, minSecondaryPx, onRatioChange, vertical]);
@@ -182,7 +184,9 @@ export function SplitPane({
     );
   }
 
-  const pct = Math.round(ratio * 1000) / 10;
+  // Full precision (lib-batch2): rounding the share to 0.1% moved the pane off
+  // the pointer; 1e-4 % only trims float noise.
+  const pct = Math.round(ratio * 1e6) / 1e4;
   return (
     <div ref={rootRef} data-testid={testId} data-orientation={vertical ? 'vertical' : undefined} className={cn('flex h-full min-h-0 min-w-0', vertical && 'flex-col', className)}>
       {/* Widths are the one thing here that has to be computed, so they are the

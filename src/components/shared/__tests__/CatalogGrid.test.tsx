@@ -33,9 +33,22 @@ describe('CatalogGrid', () => {
     render(<CatalogGrid columns={4} variant="lanes">x</CatalogGrid>);
     const grid = screen.getByTestId('catalog-grid');
     expect(grid).toHaveAttribute('data-ui-board');
-    expect(grid.className).toContain('grid-cols-[repeat(4,minmax(13rem,1fr))]');
+    expect(grid.className).toContain('grid-cols-[repeat(4,minmax(12rem,1fr))]');
     expect(grid.className).toContain('overflow-x-auto');
     expect(grid.className).not.toContain('grid-cols-1');
+  });
+
+  it('lanes: five 12rem lanes and four gaps fit the ~1100px column a 1440 window leaves beside a rail', () => {
+    render(<CatalogGrid columns={5} variant="lanes">x</CatalogGrid>);
+    const grid = screen.getByTestId('catalog-grid');
+    expect(grid.className).toContain('grid-cols-[repeat(5,minmax(12rem,1fr))]');
+    expect(grid).toHaveAttribute('data-lane-min-width', '12rem');
+    expect(5 * 12 * 16 + 4 * 16).toBeLessThanOrEqual(1100);
+  });
+
+  it('lanes: laneMinWidth picks another minimum', () => {
+    render(<CatalogGrid columns={3} variant="lanes" laneMinWidth="13rem">x</CatalogGrid>);
+    expect(screen.getByTestId('catalog-grid').className).toContain('grid-cols-[repeat(3,minmax(13rem,1fr))]');
   });
 
   it('tiles (the default) carry no board marker', () => {

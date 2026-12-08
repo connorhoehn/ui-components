@@ -307,13 +307,15 @@ export function ContextColumn({
                 {...(iconOnly ? { 'aria-label': p.badge ? `${p.label} (${p.badge} unread)` : p.label, title: p.label } : {})}
                 onClick={() => onActivate(p.id)}
                 className={cn(
-                  'flex h-7 cursor-pointer items-center gap-1.5 rounded-md border-none px-2 text-[12px] font-medium transition-colors',
+                  // px-2.5 and a 16px icon box (lib-batch2): the 12px tab family's inset and
+                  // the 28px controls' icon; it was px-2 with a 14px icon.
+                  'flex h-7 cursor-pointer items-center gap-1.5 rounded-md border-none px-2.5 text-[12px] font-medium transition-colors',
                   selected ? 'min-w-0' : 'shrink-0',
                   selected ? 'bg-surface text-text-primary shadow-sm' : 'bg-transparent text-text-secondary hover:bg-surface-hover hover:text-text-primary',
                 )}
                 data-testid={`${testId}-tab-${p.id}`}
               >
-                <span className="flex h-3.5 w-3.5 items-center justify-center" aria-hidden="true">{p.icon}</span>
+                <span className="flex h-4 w-4 items-center justify-center [&>svg]:h-4 [&>svg]:w-4" aria-hidden="true">{p.icon}</span>
                 {!iconOnly && <span className="truncate">{p.label}</span>}
                 {p.badge ? <Badge n={p.badge} testId={`${testId}-badge-${p.id}`} /> : null}
               </button>

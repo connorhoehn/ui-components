@@ -20,6 +20,7 @@ export type {
   ChangeReviewCardStatus,
   ChangeAuthor,
   ChangeApplyOutcome,
+  ChangeReviewConfirmAccept,
 } from './ChangeReviewCard';
 
 export { ChangeLocation } from './ChangeLocation';

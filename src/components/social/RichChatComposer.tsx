@@ -348,6 +348,15 @@ export interface RichChatComposerProps {
   inputLabel?: string;
   disabled?: boolean;
   /**
+   * After a send or a picked command settles (resolved or rejected) and the
+   * editor is editable again, put the caret back in the editor — but only when
+   * focus was lost (it fell to `<body>` because the editor or Send was
+   * disabled while pending), never when something else on the page took it.
+   * Default true: a person who pressed Enter types the next line without
+   * clicking back in. False leaves focus alone, as before.
+   */
+  refocusAfterSend?: boolean;
+  /**
    * The reader may read here but not write (since 2.450.0): the whole
    * composer says so, not only Send. The editor is not editable or focusable
    * (`aria-readonly`), the placeholder is replaced by this line (a lock and
@@ -1210,6 +1219,7 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
   onPrivacyChange,
   privacyLabels,
   disabled = false,
+  refocusAfterSend = true,
   readOnly,
   references,
   onRemoveReference,
@@ -1323,6 +1333,9 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
   const mountedRef = useRef(true);
   useEffect(() => { mountedRef.current = true; return () => { mountedRef.current = false; }; }, []);
   const [sending, setSending] = useState(false);
+  // Bumped each time a send or a picked command settles; the refocus effect reads it.
+  const [settledTick, setSettledTick] = useState(0);
+  const settled = useCallback(() => { if (mountedRef.current) setSettledTick((n) => n + 1); }, []);
   // false: no alert. true: a send failed for no reason the host gave. A
   // string: the host's ComposerSendError message.
   const [sendError, setSendError] = useState<boolean | string>(false);
@@ -1973,6 +1986,17 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
     editor?.setEditable(!blocked);
   }, [editor, blocked]);
 
+  // Focus returns to the editor once a send settles (`refocusAfterSend`). Runs
+  // after the `editable` effect above, so the editor can take it; waits while
+  // the composer is still blocked (a host's own pending pause).
+  useEffect(() => {
+    if (!refocusAfterSend || !settledTick || blocked || !editor || editor.isDestroyed) return;
+    if (typeof document === 'undefined') return;
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    editor.commands.focus('end');
+  }, [refocusAfterSend, settledTick, blocked, editor]);
+
   // A changed `inputLabel` (or test id), on the living view.
   useEffect(() => {
     if (!editor || editor.isDestroyed || appliedInputAttributesRef.current === inputAttributes) return;
@@ -2290,12 +2314,14 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
         void result.then(accepted, (error: unknown) => { if (mountedRef.current && !editor.isDestroyed) setSendError(composerSendErrorReason(error) ?? true); }).finally(() => {
           sendingRef.current = false;
           if (mountedRef.current && !editor.isDestroyed) setSending(false);
+          settled();
         });
-      } else { accepted(result); sendingRef.current = false; }
+      } else { accepted(result); sendingRef.current = false; settled(); }
     } catch (error) {
       sendingRef.current = false; setSendError(composerSendErrorReason(error) ?? true);
+      settled();
     }
-  }, [editor, canSend, onSend, staged, privacy, terminalMode, activeMode, modesEnabled, fixedMode]);
+  }, [editor, canSend, onSend, staged, privacy, terminalMode, activeMode, modesEnabled, fixedMode, settled]);
 
   sendRef.current = send;
   commandPickRef.current = onCommandPick ? (command: ComposerCommand) => {
@@ -2303,8 +2329,9 @@ export const RichChatComposer = forwardRef<RichChatComposerHandle, RichChatCompo
     const fail = (error: unknown) => { if (mountedRef.current) setSendError(composerSendErrorReason(error) ?? true); };
     try {
       const result = onCommandPick(command);
-      if (result && typeof result === 'object' && 'then' in result) void result.then(undefined, fail);
-    } catch (error) { fail(error); }
+      if (result && typeof result === 'object' && 'then' in result) void result.then(settled, (error: unknown) => { fail(error); settled(); });
+      else settled();
+    } catch (error) { fail(error); settled(); }
   } : null;
 
   // The prompt card's command switch (`/adjust ▾` → `/crop`): rewrites the

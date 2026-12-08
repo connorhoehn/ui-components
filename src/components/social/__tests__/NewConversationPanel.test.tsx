@@ -90,6 +90,23 @@ describe('NewConversationPanel', () => {
       target: { value: 'anything' },
     });
     expect(screen.queryByTestId('new-conversation-create-channel')).toBeNull();
+    expect(screen.getByTestId('new-conversation-query')).toHaveAttribute('placeholder', 'Search people');
+  });
+
+  it('drops the channel wording and the create path when canCreateChannel is false', () => {
+    const { query, onCreateChannel } = setup({ canCreateChannel: false });
+    expect(query()).toHaveAttribute('placeholder', 'Search people');
+    expect(query()).toHaveAttribute('aria-label', 'Search people');
+    fireEvent.change(query(), { target: { value: 'incident-room' } });
+    expect(screen.queryByTestId('new-conversation-create-channel')).toBeNull();
+    expect(screen.getByTestId('new-conversation-empty')).toHaveTextContent('Nobody by that name.');
+    fireEvent.keyDown(query(), { key: 'Enter' });
+    expect(onCreateChannel).not.toHaveBeenCalled();
+  });
+
+  it('keeps the channel wording by default when creation is wired', () => {
+    const { query } = setup();
+    expect(query()).toHaveAttribute('placeholder', 'Search people, or name a new channel');
   });
 });
 

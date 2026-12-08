@@ -104,4 +104,14 @@ describe('ConfirmDialog', () => {
       expect(cls).not.toContain('text-[13px]');
     }
   });
+
+  it('takes a node body: drawn in a div with the body type, not a paragraph', () => {
+    render(<ConfirmDialog open onConfirm={() => {}} onCancel={() => {}} title="Accept?"
+      body={<span data-testid="scope">Applies to <strong>all runbooks</strong>.</span>} />);
+    const scope = screen.getByTestId('scope');
+    const wrap = scope.parentElement!;
+    expect(wrap.tagName).toBe('DIV');
+    expect(wrap).toHaveAttribute('data-confirm-body');
+    expect(wrap.className).toContain('text-text-secondary');
+  });
 });

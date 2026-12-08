@@ -5,7 +5,7 @@
 
 Every component-shaped (PascalCase, runtime) export of `@connorhoehn/ui-components`, grouped by job. Before writing any page or hand-rolling markup, find the component here. Import paths are the ones to use: each names a subpath where one exports the component, because a root import pulls the whole library into a consumer bundle. `AppShell` and `ThemeProvider` are on `/shared`; other layout components (`AppLayout`, `CollapsibleSidebar`) are root-only; there is no `/layout` subpath.
 
-1043 components across 23 entry points; 897 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
+1046 components across 23 entry points; 900 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
 
 Also read: [`docs/consumer-adoption.md`](consumer-adoption.md) (decision tree and refactors), [`patterns/`](../patterns/README.md), [`skills/ui-page-build/SKILL.md`](../skills/ui-page-build/SKILL.md) (building a page) and [`skills/ui-dom-audit/SKILL.md`](../skills/ui-dom-audit/SKILL.md) (auditing one).
 
@@ -61,11 +61,11 @@ One component per common job. Reach for these first; the "don't use for" column 
 - [Video](#video) (115)
 - [Docs & editor](#docs--editor) (161)
 - [Diagram, graph & pipelines](#diagram-graph--pipelines) (142)
-- [Agents & compute](#agents--compute) (36)
+- [Agents & compute](#agents--compute) (37)
 - [Identity](#identity) (28)
 - [Observability](#observability) (12)
 - [Charts & data display](#charts--data-display) (10)
-- [Other](#other) (84)
+- [Other](#other) (86)
 - [Icons](#icons) (116)
 
 ## Page templates
@@ -899,6 +899,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `ComputeDock` | `@connorhoehn/ui-components/compute` | Shells that stay alive above the app while you work. | `compute-computedock` |  |
 | `ComputeProvider` | `@connorhoehn/ui-components/compute` | — |  |  |
 | `ComputerLab` | `@connorhoehn/ui-components/compute` | Computer Lab — a terminal multiplexer over the whole fleet. | `compute-computerlab` |  |
+| `ComputerWorkspace` | `@connorhoehn/ui-components/compute` | One computer's workspace (since NEXT): its panes, the pane toolbar and the Nudge bar, with no fleet rail and no lab header, at a height of its own, for a detail section under a computers table. |  |  |
 | `ConversationHistory` | `@connorhoehn/ui-components/agents` | — |  |  |
 | `GuardrailBadge` | `@connorhoehn/ui-components/agents` | — |  |  |
 | `LabChooser` | `@connorhoehn/ui-components/compute` | Fuzzy jump across the lab — tmux's `choose-tree`, and the reason the rail is optional rather than load-bearing. | `compute-labchooser` |  |
@@ -1007,6 +1008,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `ConsoleSurfaceContext` | `@connorhoehn/ui-components/shared` | — |  |  |
 | `DeadLetterQueuePage` | `@connorhoehn/ui-components/ingest` | Operator-facing inspect + replay surface for failed ingest items sitting in the dead-letter queue. | `ingest-deadletterqueuepage` |  |
 | `DecisionPath` | `@connorhoehn/ui-components/shared` | DecisionPath (2.482.0) — the hairline path a multi-stage answer walks inside one response box: `Choose → Draft request → Confirm → Done`, completed steps ticked, the current step emphasised, an alternate branch (`Choo… | `shared-decisionpath` |  |
+| `DemoDataMark` | `@connorhoehn/ui-components/shared` | The "Demo data" mark (since NEXT): a small warning chip for a row, section or page whose figures come from a hand-written fixture, with a tooltip that says what that means. |  |  |
 | `DensityProvider` | `@connorhoehn/ui-components/shared` | Sets the density for everything under it. |  |  |
 | `DiffViewer` | `@connorhoehn/ui-components/shared` | A unified git diff, rendered for review. | `shared-diffviewer` |  |
 | `DisconnectReconnect` | `@connorhoehn/ui-components/shared` | Developer control: drop and restore the WebSocket connection with a single click so the reconnection flow can be observed without touching the terminal. |  |  |
@@ -1015,6 +1017,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `EntityCell` | `@connorhoehn/ui-components/shared` | — | `shared-entitycell` |  |
 | `ErrorDisplay` | `@connorhoehn/ui-components/shared` | — |  |  |
 | `EventLog` | `@connorhoehn/ui-components/shared` | Dev tool component that renders a timestamped, scrollable list of WebSocket messages sent and received. |  |  |
+| `EvidenceLine` | `@connorhoehn/ui-components/shared` | Evidence line (since NEXT): sentences that pair each figure with its sample size ("In the last 30 days 4 of 12 runs were given a runbook."). |  |  |
 | `FileKindMark` | `@connorhoehn/ui-components/shared` | The small square glyph that says what KIND of file a row is: a page, a presentation, a recording, a transcript, a diagram, a folder. | `shared-filekindmark` |  |
 | `FrameStrip` | `@connorhoehn/ui-components/shared` | A scrubbable image sequence — "20 frames of it moving". | `shared-framestrip` |  |
 | `GenerativeImagePreview` | `@connorhoehn/ui-components/shared` | "Image synthesizing" visual for generative pipeline nodes (NODE-VISUALS-AUDIT §3.2). | `image-generativeimagepreview` |  |

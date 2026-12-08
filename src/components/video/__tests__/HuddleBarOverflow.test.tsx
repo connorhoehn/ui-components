@@ -92,4 +92,38 @@ describe('HuddleBar overflow', () => {
     fireEvent.click(screen.getByTestId('huddle-bar-more-end'));
     expect(onEnd).toHaveBeenCalledTimes(1);
   });
+
+  // mic, camera, share, note, leave = 500 + 4 gaps; 480 holds four and More, so one of share/note folds.
+  const shareBar = (over: { shareMenu?: boolean; sharePriority?: number; onShare?: () => void } = {}) => (
+    <HuddleBar
+      name="Planning" showContext={false}
+      mic={{ on: true, onToggle: () => {} }} camera={{ on: true, onToggle: () => {} }} onLeave={() => {}}
+      shareSlot={<Button size="sm">Share page</Button>}
+      {...(over.shareMenu === false ? {} : { shareMenu: { label: 'Share page', onSelect: over.onShare ?? (() => {}) } })}
+      {...(over.sharePriority !== undefined ? { sharePriority: over.sharePriority } : {})}
+      actions={[{ id: 'note', priority: 70, node: <Button size="sm">Notes</Button>, menu: { label: 'Notes' } }]}
+    />
+  );
+
+  it('folds the share control into More by its menu form, and runs it from there', () => {
+    barWidth = 480;
+    const onShare = vi.fn();
+    render(shareBar({ onShare }));
+    expect(collapsed()).toEqual(['share']);
+    fireEvent.click(screen.getByTestId('huddle-bar-more'));
+    fireEvent.click(screen.getByTestId('huddle-bar-more-share'));
+    expect(onShare).toHaveBeenCalledTimes(1);
+  });
+
+  it('places the share control in the collapse order by sharePriority', () => {
+    barWidth = 480;
+    render(shareBar({ sharePriority: 90 }));
+    expect(collapsed()).toEqual(['action:note']);
+  });
+
+  it('never folds a share slot without a menu form', () => {
+    barWidth = 480;
+    render(shareBar({ shareMenu: false, sharePriority: 1 }));
+    expect(collapsed()).toEqual(['action:note']);
+  });
 });

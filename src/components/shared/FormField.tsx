@@ -144,7 +144,9 @@ export default function FormField({
       id={describedById}
       data-testid={hintTestId}
       // 12/400 meta (2.445.0): the hint was 11px, off the app's type scale.
-      className={cn('text-xs font-normal leading-4', error ? 'text-danger-fg' : 'text-neutral')}
+      // Secondary ink (lib-batch2): the neutral grey read 4.2:1 on a tinted
+      // panel; secondary is 6.9:1 on slate-100 and 7:1 on dark slate-700.
+      className={cn('text-xs font-normal leading-4', error ? 'text-danger-fg' : 'text-text-secondary')}
     >
       {error ?? hint}
     </div>

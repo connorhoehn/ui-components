@@ -13,6 +13,11 @@ describe('CardHeader', () => {
     expect(screen.getAllByRole('heading').map(heading => heading.tagName)).toEqual(['H1', 'H2']);
   });
 
+  it('can be the page title (h1)', () => {
+    render(<CardHeader as="h1" title="Candidate" />);
+    expect(screen.getByRole('heading', { name: 'Candidate', level: 1 })).toBeInTheDocument();
+  });
+
   it('renders subtitle only when provided', () => {
     const { rerender } = render(<CardHeader title="T" />);
     expect(screen.queryByText('Last 24h')).toBeNull();

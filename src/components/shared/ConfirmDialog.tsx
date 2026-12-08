@@ -6,7 +6,12 @@ export interface ConfirmDialogProps {
   onConfirm: () => void;
   onCancel: () => void;
   title?: string;
-  body?: string;
+  /**
+   * The sentence under the title. A string draws as a paragraph; since NEXT
+   * a node (a scope sentence with a link, a list of what will change) draws
+   * in a `div` with the same type, `data-confirm-body` on it.
+   */
+  body?: React.ReactNode;
   confirmLabel?: string;
   cancelLabel?: string;
   confirmDisabled?: boolean;
@@ -67,7 +72,9 @@ export default function ConfirmDialog({
         </>
       }
     >
-      {body && <p className="m-0 mb-3 text-[13px] text-text-secondary">{body}</p>}
+      {body != null && body !== false && body !== '' && (typeof body === 'string' || typeof body === 'number'
+        ? <p className="m-0 mb-3 text-[13px] text-text-secondary">{body}</p>
+        : <div className="mb-3 text-[13px] text-text-secondary" data-confirm-body="">{body}</div>)}
       {children}
     </Modal>
   );

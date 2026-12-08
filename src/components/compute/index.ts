@@ -18,6 +18,8 @@ export { ComputerLab } from './components/ComputerLab';
 export type {
   ComputerLabProps, LabInstruction, LabInstructionOutcome, LabInstructionScope,
 } from './components/ComputerLab';
+export { ComputerWorkspace } from './components/ComputerWorkspace';
+export type { ComputerWorkspaceProps, ComputerWorkspaceSize } from './components/ComputerWorkspace';
 export { LabFleetRail, groupQuickLine } from './components/LabFleetRail';
 export type { LabFleetRailProps, LabFleetTab } from './components/LabFleetRail';
 export { LabHeader, LabPaneToolbar, WorkspacePane } from './components/LabWorkspaceChrome';
@@ -148,7 +150,7 @@ export {
   installMockTailSource, mockTailUrl, MOCK_TAIL_SCHEME, MOCK_TAIL_SCRIPTS, MOCK_TAIL_DEMO_SCRIPTS,
 } from './fixtures/mockTail';
 export type { MockTailOptions, MockTailScript } from './fixtures/mockTail';
-export type { MockShellOptions } from './fixtures/mockShell';
+export type { MockShellOptions, MockShellBanner } from './fixtures/mockShell';
 
 // Types
 export type {

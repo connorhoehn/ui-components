@@ -51,10 +51,11 @@ describe('TranscriptPanel with no speaker attribution', () => {
         segments={[{ startMs: 0, endMs: 1000, speakerLabel: 'Alice', text: 'Hi' }]}
       />,
     );
-    // jsdom normalises hsl() to rgb(); what matters is that a colour was
-    // derived at all rather than the neutral token.
-    const color = (screen.getByText('Alice') as HTMLElement).style.color;
-    expect(color).toMatch(/^rgb\(/);
+    // What matters is that a hue was derived at all rather than the neutral
+    // token; the ink mixes it with the primary text colour for >= 4.5:1.
+    const hue = (screen.getByText('Alice') as HTMLElement).style.getPropertyValue('--uic-speaker-hue');
+    expect(hue).toMatch(/^\d+$/);
+    expect((screen.getByText('Alice') as HTMLElement).className).toContain('color-mix(in_oklab');
     expect((screen.getByText('Alice') as HTMLElement).className)
       .not.toContain('text-text-secondary');
   });
@@ -71,7 +72,7 @@ describe('TranscriptPanel with no speaker attribution', () => {
     );
     const alice = screen.getByText('Alice') as HTMLElement;
     const bob = screen.getByText('Bob') as HTMLElement;
-    expect(alice.style.color).not.toBe('');
-    expect(alice.style.color).not.toBe(bob.style.color);
+    expect(alice.style.getPropertyValue('--uic-speaker-hue')).not.toBe('');
+    expect(alice.style.getPropertyValue('--uic-speaker-hue')).not.toBe(bob.style.getPropertyValue('--uic-speaker-hue'));
   });
 });

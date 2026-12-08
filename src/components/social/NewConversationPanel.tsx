@@ -42,6 +42,12 @@ export interface NewConversationPanelProps {
   onStartDm: (userId: string) => void | Promise<void>;
   /** Create a channel with this name. Omit to disable channel creation. */
   onCreateChannel?: (name: string) => void | Promise<void>;
+  /**
+   * Whether this viewer may create a channel. Default true. False drops the
+   * create row and the "…or name a new channel" wording even when
+   * `onCreateChannel` is wired; omitting `onCreateChannel` does the same.
+   */
+  canCreateChannel?: boolean;
   onCancel?: () => void;
   /**
    * Set when the directory fetch FAILED. An empty list and a failed fetch look
@@ -68,6 +74,7 @@ export function NewConversationPanel({
   people,
   onStartDm,
   onCreateChannel,
+  canCreateChannel: mayCreateChannel = true,
   onCancel,
   peopleError = null,
   busy = false,
@@ -86,7 +93,9 @@ export function NewConversationPanel({
   const channelName = toChannelName(query);
   // Offered only when it is a real alternative: there is something to name, and
   // channel creation is wired.
-  const canCreateChannel = !!onCreateChannel && channelName.length > 0;
+  const createsChannels = mayCreateChannel && !!onCreateChannel;
+  const canCreateChannel = createsChannels && channelName.length > 0;
+  const queryLabel = createsChannels ? 'Search people, or name a new channel' : 'Search people';
 
   return (
     <div
@@ -109,8 +118,8 @@ export function NewConversationPanel({
               else if (matches.length === 0 && canCreateChannel) void onCreateChannel?.(channelName);
             }
           }}
-          placeholder="Search people, or name a new channel"
-          aria-label="Search people, or name a new channel"
+          placeholder={queryLabel}
+          aria-label={queryLabel}
           data-testid={`${testId}-query`}
           disabled={busy}
           className="min-w-0 flex-1"

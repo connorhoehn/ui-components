@@ -158,6 +158,13 @@ export interface ComputerLabProps {
    * path: they have no runtime session to resume.
    */
   onInstruct?: (instruction: LabInstruction) => Promise<LabInstructionOutcome | void>;
+  /**
+   * One computer (since NEXT; `workspace` appearance only): no header, no
+   * fleet rail and no "Jump to a computer", and the instruction bar sends to
+   * the focused pane only (no scope menu). Pair it with `focusComputerId`.
+   * `ComputerWorkspace` is this with its own height. Default false.
+   */
+  single?: boolean;
   className?: string;
 }
 
@@ -174,6 +181,7 @@ export function ComputerLab({
   title = 'Computer Lab',
   headerActions,
   onInstruct,
+  single = false,
   className,
 }: ComputerLabProps) {
   const { client, computers, canManage, create, models, notify, refresh, paneKinds, projects } = useCompute();
@@ -521,7 +529,7 @@ export function ComputerLab({
           return;
         }
         case 'toggle-broadcast':
-          if (workspace) setScope((v) => (v === 'all' ? 'focused' : 'all'));
+          if (workspace) { if (!single) setScope((v) => (v === 'all' ? 'focused' : 'all')); }
           else setBroadcast((v) => !v);
           return;
         case 'help': setShowHelp((v) => !v); return;
@@ -681,7 +689,7 @@ export function ComputerLab({
       },
       {
         items: [
-          { label: 'Jump to a computer…', trailing: chord('jump') ?? undefined, onSelect: () => setShowChooser(true) },
+          ...(single ? [] : [{ label: 'Jump to a computer…', trailing: chord('jump') ?? undefined, onSelect: () => setShowChooser(true) }]),
           { label: 'Arrange side by side', onSelect: () => layout.arrange('columns') },
           { label: 'Keyboard shortcuts', trailing: chord('help') ?? undefined, onSelect: () => setShowHelp(true) },
         ],
@@ -709,6 +717,7 @@ export function ComputerLab({
           : { role: 'region' as const })}
         aria-label="Computer Lab"
         data-appearance="workspace"
+        {...(single ? { 'data-single': '' } : {})}
         style={chromeVars}
         className={cn(
           'flex flex-col bg-surface text-text-primary',
@@ -718,7 +727,7 @@ export function ComputerLab({
           className,
         )}
       >
-        <LabHeader
+        {!single && <LabHeader
           title={title}
           summary={summary}
           statusFilter={statusFilter}
@@ -745,10 +754,10 @@ export function ComputerLab({
             </>
           )}
           leaderLabel={leaderArmed && leader ? leader.label : null}
-        />
+        />}
 
         <div className="flex flex-1 min-h-0">
-          <div ref={railRef} className="contents">
+          {!single && <div ref={railRef} className="contents">
             <LabFleetRail
               className="w-[224px] xl:w-[300px] shrink-0"
               computers={computers}
@@ -774,7 +783,7 @@ export function ComputerLab({
               }}
               onOpenInPane={(computer) => layout.split('row', computer.id, kindForNewPane(computer))}
             />
-          </div>
+          </div>}
 
           <div className="flex flex-col flex-1 min-w-0 min-h-0 bg-surface-inset">
             <LabPaneToolbar
@@ -899,6 +908,7 @@ export function ComputerLab({
                     ],
                   }]}
                 />
+                {!single && <>
                 <span aria-hidden="true" className="h-4 w-px bg-border" />
                 <DropdownMenu
                   trigger={<span className="text-[12px] tabular-nums">{scopeLabel[scope]} · {scopeCount[scope]} ▾</span>}
@@ -917,6 +927,7 @@ export function ComputerLab({
                     })),
                   }]}
                 />
+                </>}
                 <span aria-hidden="true" className="font-mono text-[12px] text-text-tertiary pl-1">&gt;</span>
                 {composer}
                 <button

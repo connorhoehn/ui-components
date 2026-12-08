@@ -122,6 +122,11 @@ describe('SplitPane', () => {
       expect(screen.getByTestId('split-pane-primary').style.flexBasis).toBe('50%');
     });
 
+    it('keeps the share at full precision (no 0.1% rounding)', () => {
+      render(<SplitPane primary={<p>a</p>} secondary={<p>b</p>} ratio={0.62345} data-testid="precise" />);
+      expect(screen.getAllByText('a')[0]!.closest('[data-testid$="-primary"]')!.getAttribute('style')).toContain('62.345%');
+    });
+
     it('vertical moves with ArrowUp / ArrowDown, not Left / Right', () => {
       const { divider, onRatioChange } = stacked();
       fireEvent.keyDown(divider, { key: 'ArrowDown' });

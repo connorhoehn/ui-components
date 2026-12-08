@@ -6,7 +6,10 @@
 // that is still editable — an empty field is where a person starts, not a dead
 // end. A field is read-only when it has no `onChange` or carries a
 // `readOnlyReason`; the reason is exposed as the field's title and via
-// aria-describedby, so "why can't I change this?" has an answer. `pending`
+// aria-describedby, so "why can't I change this?" has an answer. When every
+// locked field gives the same reason (a role that cannot edit), the bar says it
+// once — one tooltip on the row, one hidden description every field points at —
+// instead of once per field (WP-23). `pending`
 // marks a save in flight: a spinner, aria-busy, and the control held still.
 //
 // The owner picker (and LinkedItemsSection's "Add link") share
@@ -14,7 +17,7 @@
 // InlinePopover, so neither hand-rolls a floating layer.
 
 import {
-  useEffect, useId, useRef, useState,
+  createContext, useContext, useEffect, useId, useRef, useState,
   type ReactNode, type RefObject,
 } from 'react';
 import { cn } from '../../lib/cn';
@@ -217,18 +220,30 @@ export function WorkSearchPicker<T>({
 // Field chrome: read-only reason + pending.
 // ---------------------------------------------------------------------------
 
+// The bar's one read-only reason, when every locked field shares it.
+const SharedReason = createContext<{ reason: string; id: string } | null>(null);
+
+/** The id a field's control describes itself by: the bar's, when the reason is shared. */
+function useReasonId(reason: string | undefined): string {
+  const own = useId();
+  const shared = useContext(SharedReason);
+  return shared && reason && shared.reason === reason ? shared.id : own;
+}
+
 function Field({
   name, readOnlyReason, pending, reasonId, children,
 }: { name: string; readOnlyReason?: string; pending?: boolean; reasonId: string; children: ReactNode }) {
+  const shared = useContext(SharedReason);
+  const own = readOnlyReason && !(shared && shared.reason === readOnlyReason) ? readOnlyReason : undefined;
   return (
     <div
       className="inline-flex min-w-0 items-center gap-1.5"
-      title={readOnlyReason}
+      title={own}
       aria-busy={pending || undefined}
       data-field={name}
     >
       {children}
-      {readOnlyReason && <VisuallyHidden id={reasonId}>{readOnlyReason}</VisuallyHidden>}
+      {own && <VisuallyHidden id={reasonId}>{own}</VisuallyHidden>}
       {pending && <Spinner size="sm" aria-label={`Saving ${name}`} />}
     </div>
   );
@@ -246,7 +261,7 @@ const optionOf = (options: WorkMetaOption[], value: string | null) =>
 // ---------------------------------------------------------------------------
 
 function StatusField({ f, boxed, big = false }: { f: NonNullable<WorkItemMetaBarProps['status']>; boxed: boolean; big?: boolean }) {
-  const reasonId = useId();
+  const reasonId = useReasonId(f.readOnlyReason);
   const opt = optionOf(f.options, f.value);
   const editable = !!f.onChange && !f.readOnlyReason;
   const dot = <StatusDot color={opt?.tone ? toneVar(opt.tone) : undefined} />;
@@ -299,7 +314,7 @@ function pointsLabel(v: number | null): string {
 }
 
 function PointsField({ f, boxed, big = false }: { f: NonNullable<WorkItemMetaBarProps['points']>; boxed: boolean; big?: boolean }) {
-  const reasonId = useId();
+  const reasonId = useReasonId(f.readOnlyReason);
   const editable = !!f.onChange && !f.readOnlyReason;
   const [editing, setEditing] = useState(false);
   const draft = useRef<number | undefined>(undefined);
@@ -376,7 +391,7 @@ function PointsField({ f, boxed, big = false }: { f: NonNullable<WorkItemMetaBar
 
 function OwnerField({ f, boxed: boxedIn, big = false }: { f: NonNullable<WorkItemMetaBarProps['owner']>; boxed: boolean; big?: boolean }) {
   const boxed = boxedIn || big;
-  const reasonId = useId();
+  const reasonId = useReasonId(f.readOnlyReason);
   const editable = !!f.onChange && !f.readOnlyReason;
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -438,7 +453,7 @@ function OwnerField({ f, boxed: boxedIn, big = false }: { f: NonNullable<WorkIte
 }
 
 function PriorityField({ f, boxed, tag = false, big = false }: { f: NonNullable<WorkItemMetaBarProps['priority']>; boxed: boolean; tag?: boolean; big?: boolean }) {
-  const reasonId = useId();
+  const reasonId = useReasonId(f.readOnlyReason);
   const labelId = useId();
   const opt = optionOf(f.options, f.value);
   const editable = !!f.onChange && !f.readOnlyReason;
@@ -528,6 +543,7 @@ export function WorkItemMetaBar({
   status, points, owner, priority, appearance = 'inline', flags, layout = 'default', priorityStyle = 'label',
   className, 'data-testid': testId = 'work-item-meta-bar',
 }: WorkItemMetaBarProps) {
+  const sharedReasonId = useId();
   const boxed = appearance === 'boxed';
   const divided = layout === 'divided' && !boxed;
   const tag = priorityStyle === 'tag';
@@ -552,9 +568,15 @@ export function WorkItemMetaBar({
     if (priority) fields.push(<PriorityField key="priority" f={priority} boxed={boxed} tag={tag} />);
   }
   if (fields.length === 0) return null;
+  const reasons = [status, points, owner, priority].map((field) => field?.readOnlyReason).filter((r): r is string => !!r);
+  const sharedReason = reasons.length > 1 && reasons.every((r) => r === reasons[0]) ? reasons[0] : null;
+  const shared = sharedReason ? { reason: sharedReason, id: sharedReasonId } : null;
+  const once = shared ? <VisuallyHidden id={shared.id} data-testid={`${testId}-read-only-reason`}>{shared.reason}</VisuallyHidden> : null;
+  const wrap = (bar: ReactNode) => <SharedReason.Provider value={shared}>{bar}</SharedReason.Provider>;
   if (divided) {
-    return (
+    return wrap(
       <div
+        title={shared?.reason}
         role="group"
         aria-label="Work item details"
         data-testid={testId}
@@ -562,6 +584,7 @@ export function WorkItemMetaBar({
         className={cn('flex flex-wrap items-center gap-x-4 gap-y-2', className)}
       >
         {fields.flatMap((node, i) => (i === 0 ? [node] : [<Separator key={`sep-${i}`} />, node]))}
+        {once}
       </div>
     );
   }
@@ -573,23 +596,26 @@ export function WorkItemMetaBar({
       if (i > 0 && (node as { key?: string }).key === 'owner' && points) out.push(<Separator key="sep-owner" />);
       out.push(node);
     });
-    return (
+    return wrap(
       <div className="@container w-full min-w-0">
-        <div role="group" aria-label="Work item details" data-testid={testId} data-appearance="boxed"
+        <div role="group" aria-label="Work item details" data-testid={testId} data-appearance="boxed" title={shared?.reason}
           className={cn('flex flex-wrap items-center gap-x-4 gap-y-2 @max-xl:gap-x-3', className)}>
           {out}
+          {once}
         </div>
       </div>
     );
   }
-  return (
+  return wrap(
     <div
       role="group"
       aria-label="Work item details"
       data-testid={testId}
+      title={shared?.reason}
       className={cn('flex flex-wrap items-center gap-x-3 gap-y-2', className)}
     >
       {fields.flatMap((node, i) => (i === 0 ? [node] : [<Separator key={`sep-${i}`} />, node]))}
+      {once}
     </div>
   );
 }

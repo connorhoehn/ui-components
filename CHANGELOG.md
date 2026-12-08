@@ -1,3 +1,27 @@
+## 2.560.0
+
+The portal's second library batch (ledger U-1, U-3, C-26 and gaps its lanes found). Everything is additive except a few default changes a host will see: the composer puts the caret back after a send, `NewConversationPanel` no longer offers "…or name a new channel" when no `onCreateChannel` is given, `CatalogGrid` lanes are 12rem minimum (was 13rem), `Tabs size="sm"` is 28px high, and the form hint, transcript speakers and code-playback markers are drawn at readable contrast.
+
+- **`DemoDataMark`** (shared, new): the "Demo data" warning chip with a tooltip sentence (`show`, `label`, `sentence`, `size`). Exports `DEMO_DATA_LABEL`, `DEMO_DATA_SENTENCE`.
+- **`EvidenceLine`** (shared, new): sentences whose figures carry their sample size (`{ count, of, unit }`), so a figure cannot be shown without its n; `windowDays`, `title` (a `DetailSection`), `emptyText`. Helpers `evidenceFigureText`, `evidenceSentenceText`.
+- **`DataTable` column `wrap: 'prose'`** with `maxWidth` (default 28rem): a column of sentences wraps in full. Rows of `rowHeight="content"` keep 44px as a minimum.
+- **`CanvasDocumentView fitHeight="content"`**: a read-only document as tall as its content, no fixed-height parent needed.
+- **`ChangeReviewCard` `acceptLabel` and `confirmAccept`** (`{ body, confirmLabel, cancelLabel, canConfirm, onOpenChange }`): Accept reveals a confirmation body inside the card; its confirm button calls `onAccept`. Type `ChangeReviewConfirmAccept`.
+- **`ConfirmDialog body`** takes a node.
+- **`ComputerWorkspace`** (compute, new) and **`ComputerLab single`**: one computer's panes and Nudge bar without the fleet rail, sized by `size` (sm/md/lg), no fixed-height parent.
+- **Mock shell**: says "Simulated computer shell" and "This computer understands"; `installMockShellSocket({ banner })`, type `MockShellBanner`.
+- **`RecordResultType` gains `'message'`** ("Messages", chat mark).
+- **`TeamChannelTree canManage`** (tree and per team): a plain member sees "Team details", not "Manage team" (CM-38).
+- **`NewConversationPanel canCreateChannel`** (default true): the channel wording and create row only when a channel can be created (CM-34).
+- **`RichChatComposer refocusAfterSend`** (default true; `ConversationComposer` passes it): the caret returns to the composer after a send or a picked command when focus fell to the page.
+- **Call dock tiles are keyed by seat** (`CallTileParticipant.tileKey`, filled from the media id), so two seats of one person no longer collide.
+- **`HuddleBar sharePriority`**; `shareSlot` docs point at the existing `shareMenu` More-menu form.
+- **`CardHeader as="h1"`**.
+- **`CatalogGrid laneMinWidth`** (`10rem`/`12rem`/`13rem`, default 12rem): five sprint lanes fit at 1440 beside a rail.
+- **`WorkItemMetaBar`** says a shared read-only reason once for the bar, not per field (WP-23).
+- **Look (C-26)**: `FormField` hint uses the secondary text colour (about 7:1); `CodePlayback` marker letters are body-font `text-xs`, unreached stops dashed instead of faded; `TranscriptPanel` speaker colours mixed toward the text colour (at least 5:1 dark, 7.8:1 light); `Tabs size="sm"` 28px; `ContextColumn` tab icons 16px; `SplitPane` keeps its share to six decimals instead of rounding to 0.1%.
+- Tests: `DemoDataMarkEvidenceLine`, `DataTable.proseWrap`, `confirmAccept`, `ComputerWorkspace`, `RichChatComposerRefocus`, `CallDockSeatKeys`, and cases in `CanvasDocumentView.chrome`, `ConfirmDialog`, `mockShellLogs`, `RecordResultList`, `TeamChannelTree`, `NewConversationPanel`, `HuddleBarOverflow`, `CardHeader`, `CatalogGrid`, `WorkItemMetaBar`, `FormField`, `Tabs`, `CodePlayback`, `TranscriptPanel.speaker`, `ContextColumnChrome`, `SplitPane`.
+
 ## 2.559.0
 
 The rest of the portal's library batch (ledger U-4) and the phone-width section rail (S-8). Everything is additive except two behaviour changes a host will see: an author's own Delete now asks in the message row instead of a modal, and a `danger` or `warning` composer status line wraps by default.

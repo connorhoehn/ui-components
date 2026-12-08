@@ -21,6 +21,8 @@ export * from './Banner';
 export * from './Chart';
 export { default as Chip } from './Chip';
 export * from './Chip';
+export * from './DemoDataMark';
+export * from './EvidenceLine';
 export { default as CodeBlock } from './CodeBlock';
 export * from './CodeBlock';
 export { default as CodeEditor } from './CodeEditor';
@@ -223,7 +225,7 @@ export type { RippleGridBackgroundProps } from './RippleGridBackground';
 export { default as ThumbnailCard } from './ThumbnailCard';
 export type { ThumbnailCardProps } from './ThumbnailCard';
 export { default as CatalogGrid } from './CatalogGrid';
-export type { CatalogGridProps, CatalogGridColumns } from './CatalogGrid';
+export type { CatalogGridProps, CatalogGridColumns, CatalogGridLaneMinWidth } from './CatalogGrid';
 export { default as StackDiagram, LayerStack } from './StackDiagram';
 export type {
   StackDiagramProps,

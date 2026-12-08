@@ -92,8 +92,18 @@ export interface DataTableColumn<T> {
    * With `truncate` (since 2.518.0): `two-lines` lets the value wrap onto a
    * second line before it is cut (a line clamp), for titles that are the
    * row's name — a decision, an initiative. Default `one-line`.
+   *
+   * `prose` (since NEXT, without `truncate`): the cell wraps its text in full,
+   * whatever the table's `rowHeight`, inside a column no wider than
+   * `maxWidth` (default `28rem`), for a column of sentences that would
+   * otherwise run off the table. `data-wrap="prose"` on the cell.
    */
-  wrap?: 'one-line' | 'two-lines';
+  wrap?: 'one-line' | 'two-lines' | 'prose';
+  /**
+   * With `wrap: 'prose'` (since NEXT): the widest the cell's text runs before
+   * it wraps, as a CSS length. Default `28rem`.
+   */
+  maxWidth?: string;
   /**
    * With `responsiveColumns` on the table (since 2.516.0): `1` (and the
    * default) is always shown; higher numbers hide first as the table's own
@@ -360,10 +370,13 @@ const SENTENCE_HEADER = 'normal-case tracking-normal';
 // column's share instead of its content's width; the inner span cuts the
 // text. The narrow (stacked card) form undoes the cap.
 const TRUNCATE_CELL = 'max-w-0 overflow-hidden whitespace-nowrap @max-[40rem]:max-w-none';
-// `rowHeight="content"`: undoes the compact cell's fixed height and single
-// line (tailwind-merge replaces `Table`'s `h-[…]` and `whitespace-nowrap`), so
-// prose wraps; the row aligns to its top line.
-const CONTENT_CELL = 'h-auto whitespace-normal break-words align-top [[data-size=sm]_&]:py-2';
+// `rowHeight="content"`: undoes the compact cell's single line (tailwind-merge
+// replaces `Table`'s `whitespace-nowrap`), so prose wraps; the row aligns to
+// its top line. It keeps `Table`'s `h-[…]`: a cell's height is a floor, so a
+// row that wraps grows but a one-line row stays 44px at `sm` (lib-batch2: it
+// was `h-auto` with 8px padding, 37–41px rows beside the 44px family). 12px
+// block padding at `sm` puts a one-line row's text where a fixed row's sits.
+const CONTENT_CELL = 'whitespace-normal break-words align-top [[data-size=sm]_&]:py-3';
 // `stickyFirstColumn`: the cell inherits the row's fill (stripe, selection,
 // hover) so the columns scrolling under it never show through; an inset
 // shadow draws its edge (a collapsed border would not travel with it).
@@ -388,6 +401,11 @@ function columnGroupRuns<T>(shown: DataTableColumn<T>[], groups: DataTableColumn
 // Two lines, then the clamp: the cell wraps (no nowrap) and the inner span clamps.
 const CLAMP_CELL = 'max-w-0 overflow-hidden @max-[40rem]:max-w-none';
 const CLAMP_TEXT = 'line-clamp-2 whitespace-normal break-words';
+// `wrap: 'prose'`: the cell drops the compact row's single line; its fixed
+// height stays as the row's floor (a td grows past `height`, lib-batch2); the
+// inner block caps the line length (`maxWidth`, default 28rem).
+const PROSE_CELL = 'whitespace-normal break-words';
+const PROSE_TEXT = 'block max-w-[var(--datatable-prose-max,28rem)] whitespace-normal break-words';
 
 /** The full text a truncating cell shows as its `title`. */
 function truncateTitle<T>(col: DataTableColumn<T>, row: T, content: ReactNode): string {
@@ -1158,21 +1176,25 @@ export function DataTable<T>({
                         : String((row as Record<string, unknown>)[col.key] ?? '');
                       const fullText = col.truncate ? truncateTitle(col, row, content) : '';
                       const indent = col.key === firstShown;
+                      const prose = !col.truncate && col.wrap === 'prose';
                       const cell = col.truncate ? (
                         <Tooltip content={fullText} disabled={!fullText} onlyWhenTruncated triggerClassName="block min-w-0" data-testid="datatable-cell-tooltip">
                           <span className={cn('block min-w-0', col.wrap === 'two-lines' ? CLAMP_TEXT : 'truncate')}>{content}</span>
                         </Tooltip>
+                      ) : prose ? (
+                        <span className={PROSE_TEXT} data-wrap-text="" {...(col.maxWidth ? { style: { '--datatable-prose-max': col.maxWidth } as CSSProperties } : {})}>{content}</span>
                       ) : content;
                       return (
                       <TableTd
                         key={col.key}
                         colSpan={span}
                         numeric={col.numeric}
-                        className={cn(alignClass(col.align), contentRows && CONTENT_CELL, col.truncate && (col.wrap === 'two-lines' ? CLAMP_CELL : TRUNCATE_CELL), narrow && NARROW_CELL, col.className, stacked && STACK_CELL, hidden.has(col.key) && hideClass, col.hideInCards && narrow && '@max-[40rem]:hidden!', col.hideInCards && stacked && 'hidden!', stickyCell(col.key))}
+                        className={cn(alignClass(col.align), contentRows && CONTENT_CELL, col.truncate && (col.wrap === 'two-lines' ? CLAMP_CELL : TRUNCATE_CELL), prose && PROSE_CELL, narrow && NARROW_CELL, col.className, stacked && STACK_CELL, hidden.has(col.key) && hideClass, col.hideInCards && narrow && '@max-[40rem]:hidden!', col.hideInCards && stacked && 'hidden!', stickyCell(col.key))}
                         {...stickyMark(col.key)}
                         {...(labelled ? { 'data-label': col.cardLabel?.(row) || columnLabel(col) } : {})}
                         {...(col.truncate ? { 'data-truncate': col.wrap === 'two-lines' ? 'two-lines' : '' } : {})}
                         {...(fullText ? { 'data-full-text': fullText } : {})}
+                        {...(prose ? { 'data-wrap': 'prose' } : {})}
                       >
                         {indent ? <span className={CHILD_INDENT} data-row-indent="">{cell}</span> : cell}
                       </TableTd>

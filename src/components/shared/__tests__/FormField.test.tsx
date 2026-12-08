@@ -25,6 +25,8 @@ describe('FormField', () => {
     const describedBy = input.getAttribute('aria-describedby');
     expect(describedBy).toBeTruthy();
     expect(screen.getByText('we never share this').id).toBe(describedBy);
+    // Secondary ink, >= 4.5:1 on tinted panels too (the neutral grey read 4.2:1).
+    expect(screen.getByText('we never share this').className).toContain('text-text-secondary');
   });
 
   it('renders an error message in place of hint and sets aria-invalid', () => {

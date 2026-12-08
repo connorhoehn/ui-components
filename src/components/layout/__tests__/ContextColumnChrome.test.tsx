@@ -41,4 +41,11 @@ describe('Drawer docked', () => {
     expect(screen.getByText('Start a call').className).toContain('text-lg');
     expect(screen.getByTestId('x')).toBeTruthy();
   });
+
+  it('a header tab matches the 12px tab family: 10px inset, 16px icon box', () => {
+    render(<ContextColumn state="open" onStateChange={() => {}} panels={panels} activeId="chat" onActivate={() => {}} />);
+    const tab = screen.getByTestId('context-column-tab-chat');
+    expect(tab.className).toContain('px-2.5');
+    expect(tab.querySelector('span[aria-hidden="true"]')!.className).toContain('h-4 w-4');
+  });
 });

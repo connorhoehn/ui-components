@@ -112,7 +112,7 @@ const AGENT_RUN: ReadonlyArray<readonly [string, string]> = [
 ];
 
 const HELP = [
-  'This box understands:',
+  'This computer understands:',
   '',
   '  help                  this list',
   '  ls [path]             list the workspace',
@@ -279,8 +279,8 @@ class SimulatedShellSocket extends EventTarget {
       this.session.attached
         ? `${ANSI.dim}reattached to ${this.shellId}${ANSI.reset}\r\n`
         : [
-            `${ANSI.green}AgentCore devbox${ANSI.reset} ${ANSI.dim}· simulated shell, no runtime attached${ANSI.reset}`,
-            `${ANSI.dim}Type ${ANSI.reset}help${ANSI.dim} for what this box understands.${ANSI.reset}`,
+            `${ANSI.green}${banner.title}${ANSI.reset} ${ANSI.dim}· ${banner.detail}${ANSI.reset}`,
+            `${ANSI.dim}Type ${ANSI.reset}help${ANSI.dim} for what this computer understands.${ANSI.reset}`,
             '',
           ].join('\r\n'),
     );
@@ -582,9 +582,26 @@ function toBytes(data: string | ArrayBufferLike | Blob | ArrayBufferView): Uint8
  */
 let installed: { native: typeof WebSocket; count: number } | null = null;
 
+/** The first line a fresh simulated shell prints (since NEXT). */
+export interface MockShellBanner {
+  /** Green lead. Default `Simulated computer shell`. */
+  title?: string;
+  /** Dim text after it. Default `no computer attached`. */
+  detail?: string;
+}
+
+const DEFAULT_BANNER: Required<MockShellBanner> = { title: 'Simulated computer shell', detail: 'no computer attached' };
+let banner: Required<MockShellBanner> = DEFAULT_BANNER;
+
 export interface MockShellOptions {
   /** URL prefix routed to the simulator. Default `mock-shell:`. */
   scheme?: string;
+  /**
+   * The banner a fresh shell prints (since NEXT; before, it read "AgentCore
+   * devbox · simulated shell"). The latest install that passes one wins;
+   * the default returns when the last install is released.
+   */
+  banner?: MockShellBanner;
 }
 
 /**
@@ -596,6 +613,7 @@ export interface MockShellOptions {
  */
 export function installMockShellSocket(options: MockShellOptions = {}): () => void {
   const scheme = options.scheme ?? MOCK_SHELL_SCHEME;
+  if (options.banner) banner = { ...DEFAULT_BANNER, ...options.banner };
   const Native = globalThis.WebSocket;
   if (typeof Native !== 'function') return () => {};
 
@@ -626,6 +644,7 @@ export function installMockShellSocket(options: MockShellOptions = {}): () => vo
     if (installed.count > 0) return;
     globalThis.WebSocket = installed.native;
     installed = null;
+    banner = DEFAULT_BANNER;
     SESSIONS.clear();
   };
 }

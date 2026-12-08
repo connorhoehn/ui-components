@@ -155,6 +155,24 @@ describe('WorkItemMetaBar', () => {
     expect(open.closest('[data-field="status"]')?.getAttribute('title')).toBe('Only the owner can change status');
   });
 
+  it('a reason every locked field shares is said once for the bar (WP-23)', () => {
+    const reason = 'Your role cannot edit work items';
+    render(
+      <WorkItemMetaBar
+        status={{ value: 'open', options: STATUS, readOnlyReason: reason }}
+        points={{ value: 3, readOnlyReason: reason }}
+        owner={{ value: LAYLA, readOnlyReason: reason }}
+        priority={{ value: 'high', options: PRIORITY, readOnlyReason: reason }}
+      />,
+    );
+    expect(screen.getAllByText(reason)).toHaveLength(1);
+    const bar = screen.getByTestId('work-item-meta-bar');
+    expect(bar.getAttribute('title')).toBe(reason);
+    expect(bar.querySelectorAll('[data-field][title]')).toHaveLength(0);
+    const sharedId = screen.getByTestId('work-item-meta-bar-read-only-reason').id;
+    expect(screen.getByText('Open').getAttribute('aria-describedby')).toBe(sharedId);
+  });
+
   it('pending marks the field busy and holds the control', () => {
     render(<WorkItemMetaBar status={{ value: 'open', options: STATUS, onChange: () => {}, pending: true }} />);
     const select = screen.getByLabelText('Status') as HTMLSelectElement;

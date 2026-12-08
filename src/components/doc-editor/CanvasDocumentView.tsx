@@ -398,8 +398,13 @@ export interface CanvasDocumentViewProps {
    * floating composer's `--dock-height`. Measured to the window there, the
    * workspace ran under the dock and the composer covered the last lines of
    * the page and the status bar.
+   *
+   * `content` (since NEXT): the workspace is as tall as the document, with no
+   * measured height and no fixed-height parent needed, for a read-only text
+   * set in a page that scrolls as a whole (a frozen brief or report). The page
+   * scroll moves it; the contents list scrolls the window to a heading.
    */
-  fitHeight?: 'viewport' | 'parent';
+  fitHeight?: 'viewport' | 'parent' | 'content';
   /**
    * Show the outline column beside the page.
    *
@@ -744,7 +749,7 @@ export default function CanvasDocumentView({
   const [workspaceHeight, setWorkspaceHeight] = useState<number | null>(null);
   useEffect(() => {
     const el = workspaceRef.current;
-    if (fitHeight === 'parent') { setWorkspaceHeight(null); return; }
+    if (fitHeight === 'parent' || fitHeight === 'content') { setWorkspaceHeight(null); return; }
     if (!el || typeof window === 'undefined') return;
     const measure = () => {
       const top = el.getBoundingClientRect().top + window.scrollY;
@@ -874,11 +879,13 @@ export default function CanvasDocumentView({
     if (!(heading instanceof HTMLElement) || !workspace) return;
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
-    workspace.scrollTo({ top: workspace.scrollTop + heading.getBoundingClientRect().top - workspace.getBoundingClientRect().top - 16, behavior: 'smooth' });
+    if (fitHeight === 'content') heading.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
+    else workspace.scrollTo({ top: workspace.scrollTop + heading.getBoundingClientRect().top - workspace.getBoundingClientRect().top - 16, behavior: 'smooth' });
     setReadingSection(id);
   };
   const returnToContents = () => {
-    workspaceRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    if (fitHeight === 'content') workspaceRef.current?.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
+    else workspaceRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
     contentsRef.current?.focus({ preventScroll: true });
     setReadingSection(null);
   };
@@ -1174,8 +1181,8 @@ export default function CanvasDocumentView({
           // `overflow-x-auto`: a page zoomed past the width of the workspace
           // has to be scrollable to, not squeezed into it.
           data-reading-presentation={readingPane ? 'pane' : 'page'}
-          className={cn('@container rounded-lg bg-workspace overflow-y-auto overflow-x-auto', fitHeight === 'parent' && 'min-h-0 flex-1')}
-          style={fitHeight === 'parent' || workspaceHeight === null ? undefined : { height: workspaceHeight }}
+          className={cn('@container rounded-lg bg-workspace overflow-x-auto', fitHeight === 'content' ? 'h-auto' : 'overflow-y-auto', fitHeight === 'parent' && 'min-h-0 flex-1')}
+          style={fitHeight === 'parent' || fitHeight === 'content' || workspaceHeight === null ? undefined : { height: workspaceHeight }}
         >
           {/* Chrome, not paper: the toolbar is themed and goes dark, while the
               sheet below it stays white. Sticky so it survives scrolling a

@@ -165,7 +165,11 @@ export interface HuddleBarProps {
   ringingCount?: number;
   mic?: HuddleBarMedia;
   camera?: HuddleBarMedia;
-  /** The share-page control (a host's "Share page" button, or a menu). Drawn after the media toggles. */
+  /**
+   * The share-page control (a host's "Share page" button, or a menu). Drawn
+   * after the media toggles. Give `shareMenu` too so it can fold into More
+   * when the bar is narrow; alone, it never leaves the row.
+   */
   shareSlot?: ReactNode;
   /** The chat toggle. Absent: no chat button. */
   onToggleChat?: () => void;
@@ -228,6 +232,12 @@ export interface HuddleBarProps {
    * (after the media toggle, before chat); without, it stays on the row. Since 2.543.0.
    */
   shareMenu?: HuddleBarActionMenu;
+  /**
+   * The share control's place in the collapse order, like an action's
+   * `priority` (higher stays on the row longer). Read only with `shareMenu`.
+   * Default `HUDDLE_BAR_PRIORITY.share` (50).
+   */
+  sharePriority?: number;
   /**
    * The host's controls before Leave, each with a place in the collapse order
    * and a More-menu form. Since 2.543.0.
@@ -295,6 +305,7 @@ export function HuddleBar({
   leaveLabel = 'Leave',
   meetingItems,
   shareMenu,
+  sharePriority = HUDDLE_BAR_PRIORITY.share,
   actions,
   moreLabel = 'More',
   extras,
@@ -395,7 +406,7 @@ export function HuddleBar({
   if (!joinable && mic) entries.push({ id: 'mic', priority: null, node: media('microphone', mic) });
   if (!joinable && camera) entries.push({ id: 'camera', priority: null, node: media('camera', camera) });
   if (!joinable && shareSlot != null) entries.push({
-    id: 'share', priority: shareMenu ? HUDDLE_BAR_PRIORITY.share : null,
+    id: 'share', priority: shareMenu ? sharePriority : null,
     node: <T className="items-center" data-testid={`${testId}-share`}>{shareSlot}</T>,
     ...(shareMenu ? { menu: menuRow('share', shareMenu) } : {}),
   });

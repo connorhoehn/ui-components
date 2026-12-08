@@ -386,6 +386,17 @@ describe('CanvasDocumentView — fitHeight', () => {
     expect(ws.className).toContain('flex-1');
     expect(ws.style.height).toBe('');
   });
+
+  it('grows to its content with fitHeight="content": no measured height, no flex fill, no vertical scroller', () => {
+    renderView({ fitHeight: 'content' });
+    const root = screen.getByTestId('canvas-document');
+    const ws = screen.getByTestId('canvas-document-workspace');
+    expect(root.getAttribute('data-fit-height')).toBe('content');
+    expect(root.className).not.toContain('h-full');
+    expect(ws.className).not.toContain('flex-1');
+    expect(ws.className).not.toContain('overflow-y-auto');
+    expect(ws.style.height).toBe('');
+  });
 });
 
 describe('CanvasDocumentView — no status bar: zoom goes to the toolbar, length to the host', () => {

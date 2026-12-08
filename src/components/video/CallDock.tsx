@@ -258,6 +258,9 @@ function toTile(p: CallDockParticipant, isLocal: boolean, reconnecting: boolean)
   return {
     ...p,
     id: p.userId,
+    // Two seats of one person (same user, two devices) share a user id; the
+    // host's own `id` is the seat (participant / media id), so it keys the tile.
+    tileKey: p.id || p.userId,
     isLocal,
     isMuted: !p.audioOn,
     // Camera off → the tile draws the initials, but the video element stays

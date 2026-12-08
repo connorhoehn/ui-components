@@ -37,6 +37,8 @@ export interface TeamTreeItem {
   expanded?: boolean;
   /** Pinned among the other teams — see `onTogglePinTeam` on the tree props. */
   pinned?: boolean;
+  /** Whether the viewer may manage this team; overrides the tree's `canManage`. */
+  canManage?: boolean;
 }
 
 export interface TeamChannelTreeProps {
@@ -51,8 +53,17 @@ export interface TeamChannelTreeProps {
    * the whole app.
    */
   onCreateChannel?: (teamId: string, trigger: HTMLElement) => void;
-  /** "Manage team" in the team's ⋯ menu. */
+  /**
+   * "Manage team" in the team's ⋯ menu. When the viewer cannot manage the team
+   * (`canManage` false here or on the team) the same item reads "Team details":
+   * a plain member still reaches the team page, without a promise of admin.
+   */
   onManageTeam?: (teamId: string) => void;
+  /**
+   * Whether the viewer may manage teams. Default true (today's "Manage team").
+   * A team's own `canManage` wins over this.
+   */
+  canManage?: boolean;
   /** "Leave team" in the team's ⋯ menu. */
   onLeaveTeam?: (teamId: string) => void;
   /**
@@ -137,6 +148,7 @@ export function TeamChannelTree({
   onToggleTeam,
   onCreateChannel,
   onManageTeam,
+  canManage = true,
   onLeaveTeam,
   onTogglePinTeam,
   onTogglePinChannel,
@@ -352,7 +364,7 @@ export function TeamChannelTree({
         const menuItems: DropdownMenuItem[] = [];
         if (onManageTeam) {
           menuItems.push({
-            label: 'Manage team',
+            label: (team.canManage ?? canManage) ? 'Manage team' : 'Team details',
             onSelect: () => onManageTeam(team.teamId),
             'data-testid': `${testId}-team-${team.teamId}-menu-manage`,
           });

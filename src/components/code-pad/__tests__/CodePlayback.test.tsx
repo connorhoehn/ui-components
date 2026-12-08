@@ -80,6 +80,16 @@ describe('CodePlayback', () => {
     expect(codePlaybackMarkerLetter('run')).toBe('R');
   });
 
+  it('marker letters use the body font at 12px, full opacity; a stop ahead reads dashed', () => {
+    render(<CodePlayback frames={frames} markers={markers} durationMs={10_000} timeMs={0} />);
+    const stops = screen.getAllByTestId('code-playback-marker');
+    for (const stop of stops) {
+      expect(stop.className).toContain('text-xs');
+      expect(stop.className).not.toMatch(/font-mono|text-\[10px\]|opacity-70/);
+      expect(stop.className).toContain('border-dashed');
+    }
+  });
+
   it('choosing a marker or moving the slider calls onTimeChange', () => {
     const onTimeChange = vi.fn();
     render(<CodePlayback frames={frames} markers={markers} durationMs={10_000} timeMs={0} onTimeChange={onTimeChange} />);

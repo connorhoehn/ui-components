@@ -50,6 +50,20 @@ export interface ChangeApplyOutcome {
 /** `withdrawn` (since 2.554.0): its author took it back; it reads "Withdrawn", not "Rejected". */
 export type ChangeReviewCardStatus = 'pending' | 'applied' | 'rejected' | 'withdrawn';
 
+/** `ChangeReviewCard confirmAccept` (since NEXT). */
+export interface ChangeReviewConfirmAccept {
+  /** What accepting will do, and anything the reviewer must tick first. */
+  body: ReactNode;
+  /** The confirm button. Default "Confirm". */
+  confirmLabel?: string;
+  /** The cancel button. Default "Cancel". */
+  cancelLabel?: string;
+  /** False keeps the confirm button off (a script not yet ticked). Default true. */
+  canConfirm?: boolean;
+  /** Told when the step opens (Accept) and closes (Cancel, or after the apply). */
+  onOpenChange?: (open: boolean) => void;
+}
+
 export interface ChangeReviewCardProps {
   /**
    * What KIND of change this is, in the reviewer's words — "Title", "Payment
@@ -102,6 +116,14 @@ export interface ChangeReviewCardProps {
    * this component is shaped to prevent.
    */
   onAccept?: () => Promise<ChangeApplyOutcome> | ChangeApplyOutcome;
+  /** The accept button's text (since NEXT). Default "Apply change". */
+  acceptLabel?: string;
+  /**
+   * An in-card confirmation step before `onAccept` (since NEXT). Accept first
+   * reveals `body` inside the card (the scope in words, a tick per script)
+   * with a confirm button, which calls `onAccept`, and Cancel. No dialog.
+   */
+  confirmAccept?: ChangeReviewConfirmAccept;
   onReject?: (reason: string) => void;
   /**
    * The reject reason is required (since 2.554.0): its label drops
@@ -138,6 +160,8 @@ export function ChangeReviewCard({
   draftError,
   badges,
   onAccept,
+  acceptLabel = 'Apply change',
+  confirmAccept,
   onReject,
   rejectReasonRequired = false,
   rejectReasonLabel,
@@ -150,6 +174,11 @@ export function ChangeReviewCard({
   const [outcome, setOutcome] = useState<ChangeApplyOutcome | null>(null);
   const [rejecting, setRejecting] = useState(false);
   const [reason, setReason] = useState('');
+  const [confirming, setConfirming] = useState(false);
+  const setConfirmOpen = (open: boolean) => {
+    setConfirming(open);
+    confirmAccept?.onOpenChange?.(open);
+  };
 
   const applied = status === 'applied';
   const withdrawn = status === 'withdrawn';
@@ -162,6 +191,7 @@ export function ChangeReviewCard({
     setOutcome(null);
     try {
       const result = await onAccept();
+      if (confirming && result?.ok) setConfirmOpen(false);
       // Keep a failed outcome on screen. Clearing it and re-enabling the button
       // would present a refused apply as a transient glitch.
       setOutcome(result);
@@ -286,11 +316,12 @@ export function ChangeReviewCard({
             <Button
               size="sm"
               variant="primary"
-              disabled={busy || !!draftError}
-              onClick={handleAccept}
+              disabled={busy || !!draftError || confirming}
+              onClick={confirmAccept ? () => { setRejecting(false); setConfirmOpen(true); } : handleAccept}
+              aria-expanded={confirmAccept ? confirming : undefined}
               data-testid={`${testId}-accept`}
             >
-              {busy ? 'Applying…' : 'Apply change'}
+              {busy && !confirmAccept ? 'Applying…' : acceptLabel}
             </Button>
           )}
           {onReject && (
@@ -298,7 +329,7 @@ export function ChangeReviewCard({
               size="sm"
               variant="ghost"
               disabled={busy}
-              onClick={() => setRejecting((v) => !v)}
+              onClick={() => { if (confirming) setConfirmOpen(false); setRejecting((v) => !v); }}
               data-testid={`${testId}-reject`}
             >
               Reject
@@ -316,6 +347,26 @@ export function ChangeReviewCard({
             </Button>
           )}
           {actions}
+        </div>
+      )}
+
+      {confirming && !decided && confirmAccept && onAccept && (
+        <div className="flex flex-col gap-2 rounded-md border border-border bg-surface-inset p-3 text-[13px] text-text-secondary" role="group" aria-label="Confirm accept" data-testid={`${testId}-confirm`}>
+          {confirmAccept.body}
+          <div className="flex gap-2">
+            <Button
+              size="sm"
+              variant="primary"
+              disabled={busy || !!draftError || confirmAccept.canConfirm === false}
+              onClick={handleAccept}
+              data-testid={`${testId}-accept-confirm`}
+            >
+              {busy ? 'Applying…' : confirmAccept.confirmLabel ?? 'Confirm'}
+            </Button>
+            <Button size="sm" variant="ghost" disabled={busy} onClick={() => setConfirmOpen(false)} data-testid={`${testId}-accept-cancel`}>
+              {confirmAccept.cancelLabel ?? 'Cancel'}
+            </Button>
+          </div>
         </div>
       )}
 

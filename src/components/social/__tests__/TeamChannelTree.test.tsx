@@ -121,6 +121,25 @@ describe('TeamChannelTree', () => {
     expect(onManageTeam).toHaveBeenCalledWith('t1');
   });
 
+  it('says "Team details" instead of "Manage team" to a viewer who cannot manage, per tree or per team', () => {
+    const onManageTeam = vi.fn();
+    const { unmount } = render(<TeamChannelTree teams={TEAMS} onSelectChannel={vi.fn()} onManageTeam={onManageTeam} />);
+    fireEvent.click(screen.getByTestId('team-channel-tree-team-t1-menu'));
+    expect(screen.getByTestId('team-channel-tree-team-t1-menu-manage')).toHaveTextContent('Manage team');
+    unmount();
+    render(<TeamChannelTree teams={TEAMS} onSelectChannel={vi.fn()} onManageTeam={onManageTeam} canManage={false} />);
+    fireEvent.click(screen.getByTestId('team-channel-tree-team-t1-menu'));
+    const item = screen.getByTestId('team-channel-tree-team-t1-menu-manage');
+    expect(item).toHaveTextContent('Team details');
+    expect(item).not.toHaveTextContent('Manage');
+    fireEvent.click(item);
+    expect(onManageTeam).toHaveBeenCalledWith('t1');
+    cleanup();
+    render(<TeamChannelTree teams={TEAMS.map((t) => ({ ...t, canManage: true }))} onSelectChannel={vi.fn()} onManageTeam={onManageTeam} canManage={false} />);
+    fireEvent.click(screen.getByTestId('team-channel-tree-team-t1-menu'));
+    expect(screen.getByTestId('team-channel-tree-team-t1-menu-manage')).toHaveTextContent('Manage team');
+  });
+
   it('creates a channel from a + on the team row, and hands back the button to anchor to', () => {
     const onCreateChannel = vi.fn();
     render(<TeamChannelTree teams={TEAMS} onSelectChannel={vi.fn()} onCreateChannel={onCreateChannel} />);

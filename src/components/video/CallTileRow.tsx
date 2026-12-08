@@ -49,6 +49,18 @@ export interface CallTileParticipant extends HangoutLayoutParticipant {
    * answer. `dock`/`grid` only.
    */
   ringing?: boolean;
+  /**
+   * The tile's React identity when `id` is not unique: one person seated twice
+   * (two devices) shares an `id` (their user id) but has two media seats. Set
+   * it to the seat's participant / media id. Defaults to `id`. `CallDock`
+   * fills it from its participant's own `id`.
+   */
+  tileKey?: string;
+}
+
+/** A tile's React key: its seat (`tileKey`) when given, else its `id`. */
+export function tileKey(p: Pick<CallTileParticipant, 'id' | 'tileKey'>): string {
+  return p.tileKey || p.id;
 }
 
 export interface CallTileRowProps {
@@ -171,7 +183,7 @@ export function CallTileRow({
       >
         {all.map((p) => (
           <DockTile
-            key={p.id}
+            key={tileKey(p)}
             participant={p}
             width={0}
             height={0}
@@ -228,7 +240,7 @@ export function CallTileRow({
   const tiles = localParticipant ? [...participants, localParticipant] : participants;
   const tileNodes = tiles.map((p) => (
     <ParticipantTile
-      key={p.id}
+      key={tileKey(p)}
       id={p.id}
       displayName={p.displayName}
       {...(p.avatarUrl ? { avatarUrl: p.avatarUrl } : {})}
@@ -265,7 +277,7 @@ export function CallTileRow({
           {tiles.map((p) =>
             p.videoElement ? (
               <ParticipantTile
-                key={p.id}
+                key={tileKey(p)}
                 id={p.id}
                 displayName={p.displayName}
                 {...(p.avatarUrl ? { avatarUrl: p.avatarUrl } : {})}
@@ -289,7 +301,7 @@ export function CallTileRow({
               />
             ) : (
               <AvatarBubble
-                key={p.id}
+                key={tileKey(p)}
                 participant={p}
                 speaking={p.id === activeSpeakerId}
                 {...(onParticipantClick ? { onClick: () => onParticipantClick(p.id) } : {})}
@@ -385,7 +397,7 @@ function DockRow({ all, activeSpeakerId, highlightedId, tileWidth, tileHeight, o
   // (their audio rides their video element), and a +N badge on the last
   // tile that fits counts them.
   const [fold, setFold] = useState<DockRowFold | null>(null);
-  const shownKey = shown.map((p) => p.id).join('|');
+  const shownKey = shown.map(tileKey).join('|');
   useLayoutEffect(() => {
     const row = rowRef.current;
     if (!row || overflow !== 'collapse') return undefined;
@@ -431,7 +443,7 @@ function DockRow({ all, activeSpeakerId, highlightedId, tileWidth, tileHeight, o
       >
         {shown.map((p) => (
           <DockTile
-            key={p.id}
+            key={tileKey(p)}
             participant={p}
             width={tileWidth}
             height={tileHeight}
@@ -455,7 +467,7 @@ function DockRow({ all, activeSpeakerId, highlightedId, tileWidth, tileHeight, o
           >
             {/* Folded people keep playing: their voice rides the same stream as their video. */}
             {folded.map((p) => (p.videoElement != null || p.audioElement != null) && (
-              <div key={p.id} className="pointer-events-none absolute left-0 top-0 h-px w-px overflow-hidden opacity-0" aria-hidden="true" data-testid={`${tileTestIdPrefix}-${p.id}-media-sink`}>
+              <div key={tileKey(p)} className="pointer-events-none absolute left-0 top-0 h-px w-px overflow-hidden opacity-0" aria-hidden="true" data-testid={`${tileTestIdPrefix}-${p.id}-media-sink`}>
                 {p.videoElement}
                 {p.audioElement}
               </div>
@@ -504,7 +516,7 @@ function DockGallery({ all, activeSpeakerId, highlightedId, tileWidth, tileHeigh
       {shown.map((p, index) => {
         const tile = (
           <DockTile
-            key={p.id}
+            key={tileKey(p)}
             participant={p}
             width={tileWidth}
             height={tileHeight}
@@ -516,7 +528,7 @@ function DockGallery({ all, activeSpeakerId, highlightedId, tileWidth, tileHeigh
         );
         if (index !== shown.length - 1 || folded.length === 0) return tile;
         return (
-          <div key={p.id} className="relative shrink-0">
+          <div key={tileKey(p)} className="relative shrink-0">
             {tile}
             <span
               className="pointer-events-none absolute right-1 top-1 z-20 rounded-full bg-surface-inverse/70 px-2 py-0.5 text-xs font-medium text-white"
@@ -528,7 +540,7 @@ function DockGallery({ all, activeSpeakerId, highlightedId, tileWidth, tileHeigh
             </span>
             {/* Folded people keep playing: their voice rides the same stream as their video. */}
             {folded.map((f) => (f.videoElement != null || f.audioElement != null) && (
-              <div key={f.id} className="pointer-events-none absolute left-0 top-0 h-px w-px overflow-hidden opacity-0" aria-hidden="true" data-testid={`${tileTestIdPrefix}-${f.id}-media-sink`}>
+              <div key={tileKey(f)} className="pointer-events-none absolute left-0 top-0 h-px w-px overflow-hidden opacity-0" aria-hidden="true" data-testid={`${tileTestIdPrefix}-${f.id}-media-sink`}>
                 {f.videoElement}
                 {f.audioElement}
               </div>

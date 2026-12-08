@@ -9,8 +9,8 @@ import { SHELL_CHANNEL } from '../lib/shellProtocol';
 let uninstall: (() => void) | null = null;
 afterEach(() => { uninstall?.(); uninstall = null; });
 
-function open() {
-  uninstall = installMockShellSocket();
+function open(options?: Parameters<typeof installMockShellSocket>[0]) {
+  uninstall = installMockShellSocket(options);
   const socket = new WebSocket(mockShellUrl('sess-demo', `t-${Math.random()}`).url);
   socket.binaryType = 'arraybuffer';
   let out = '';
@@ -52,5 +52,19 @@ describe('mock shell — the agent workspace', () => {
     await waitFor(() => expect(shell.output()).toContain('microVM up'));
     shell.type('tail logs');
     await waitFor(() => expect(shell.output()).toContain('Is a directory'));
+  });
+
+  it('greets as a simulated computer, never a devbox', async () => {
+    const shell = open();
+    await waitFor(() => expect(shell.output()).toContain('Simulated computer shell · no computer attached'));
+    expect(shell.output()).toContain('for what this computer understands');
+    expect(shell.output()).not.toMatch(/AgentCore|devbox|this box/);
+    shell.type('help');
+    await waitFor(() => expect(shell.output()).toContain('This computer understands:'));
+  });
+
+  it('takes a banner option', async () => {
+    const shell = open({ banner: { title: 'Lab computer', detail: 'practice shell' } });
+    await waitFor(() => expect(shell.output()).toContain('Lab computer · practice shell'));
   });
 });
