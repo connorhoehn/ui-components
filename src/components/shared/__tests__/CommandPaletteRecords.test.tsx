@@ -143,10 +143,11 @@ describe('palette record results', () => {
     await flush();
     const input = screen.getByTestId('command-palette-input');
     const rec = screen.getByTestId('command-palette-record-p-001');
-    // Move the cmdk selection onto the record (command rows come first).
-    for (let i = 0; i < 6 && rec.getAttribute('aria-selected') !== 'true'; i++) {
-      fireEvent.keyDown(input, { key: 'ArrowDown' });
-    }
+    // No command matches "rhea", so the first record is selected as it arrives
+    // (2.558.0). Down and back up moves cmdk's active descendant onto it too.
+    expect(rec.getAttribute('aria-selected')).toBe('true');
+    fireEvent.keyDown(input, { key: 'ArrowDown' });
+    fireEvent.keyDown(input, { key: 'ArrowUp' });
     expect(input.getAttribute('aria-activedescendant')).toBe(rec.id);
     fireEvent.keyDown(input, { key: 'Enter' });
     await flush();

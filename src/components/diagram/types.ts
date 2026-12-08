@@ -92,6 +92,18 @@ export interface SharedDiagramProps {
      */
     fitOnOpen?: boolean | DiagramFitOptions;
     /**
+     * Fit the view now, on demand (since 2.558.0). Each new `key` frames the
+     * targets (every element, or `elementIds` / `elementIdPrefix`) with the
+     * same camera maths as `fitOnOpen`, whether or not the person has moved
+     * the view: a host's "fit" button, or a refit after the scene or the
+     * canvas size changed. Replaces dispatching Excalidraw's Shift+1, whose
+     * fit measures its toolbar in window coordinates and squeezes the result
+     * on a canvas that sits lower on the page. The same key does nothing
+     * again; null or absent never fits. Waits (about two seconds) for the
+     * canvas to have a size and the scene to have the targets.
+     */
+    fit?: DiagramFitRequest | null;
+    /**
      * Excalidraw's help "?" button. `'corner'` (the default) leaves it in the
      * bottom-right corner; `'start'` moves it into the footer beside the zoom
      * and undo controls (clear of an overlay in that corner); `'hidden'`
@@ -116,6 +128,11 @@ export interface DiagramFitOptions {
     maxZoom?: number;
     /** Share of the canvas kept clear on each side. Default 0.05. */
     margin?: number;
+}
+
+/** An on-demand fit: `fit` on the canvas. A new `key` fits again. */
+export interface DiagramFitRequest extends DiagramFitOptions {
+    key: string | number;
 }
 
 /** Props of the lazily-loaded canvas — always fully resolved by this point. */

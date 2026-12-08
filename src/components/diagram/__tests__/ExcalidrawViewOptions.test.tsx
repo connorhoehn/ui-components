@@ -148,6 +148,39 @@ describe('fitOnOpen', () => {
     });
 });
 
+describe('fit (on demand)', () => {
+    it('fits each new key, after the person moved the view, and not again for the same key', async () => {
+        sceneElements = [{ id: 'a', x: 0, y: 0, width: 100, height: 100 }];
+        const { rerender } = renderCanvas({ fit: { key: 1 } });
+        await act(async () => {});
+        expect(cameraWrites()).toContainEqual({ scrollX: 544, scrollY: 199, zoom: { value: 1 } });
+        updateScene.mockClear();
+        // The person pans away; the same key does not move them back.
+        act(() => onChange?.([], { ...appState, scrollX: 10, scrollY: 10 }));
+        const props = { ydoc: {} as never, awareness: null, user: { displayName: 'Al', color: '#00f' } };
+        rerender(<ExcalidrawCanvas {...props} fit={{ key: 1 }} />);
+        await act(async () => {});
+        expect(cameraWrites()).toEqual([]);
+        rerender(<ExcalidrawCanvas {...props} fit={{ key: 2, elementIds: ['a'] }} />);
+        await act(async () => {});
+        expect(cameraWrites()).toContainEqual({ scrollX: 544, scrollY: 199, zoom: { value: 1 } });
+    });
+
+    it('waits for the targets to arrive', async () => {
+        vi.useFakeTimers();
+        try {
+            renderCanvas({ fit: { key: 'k', elementIdPrefix: 'mt-' } });
+            await act(async () => {});
+            expect(cameraWrites()).toEqual([]);
+            sceneElements = [{ id: 'mt-1', x: 0, y: 0, width: 100, height: 100 }];
+            await act(async () => { await vi.advanceTimersByTimeAsync(150); });
+            expect(cameraWrites()).toContainEqual({ scrollX: 544, scrollY: 199, zoom: { value: 1 } });
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+});
+
 describe('helpButton', () => {
     it('leaves Excalidraw’s corner button alone by default', () => {
         renderCanvas();

@@ -22,7 +22,7 @@ import type { DiagramElement } from '@connorhoehn/realtime-modules/adapters/exca
 import { cn } from '../../lib/cn';
 import { useResolvedTheme } from './useResolvedTheme';
 import { DiagramPresenceBar } from './DiagramPresenceBar';
-import type { DiagramFitOptions, ExcalidrawCanvasProps } from './types';
+import type { DiagramFitOptions, DiagramFitRequest, ExcalidrawCanvasProps } from './types';
 import { cameraToContain, sceneBounds, visibleSceneArea } from './camera';
 import type { DiagramCamera, DiagramCanvasSize } from './camera';
 
@@ -72,6 +72,7 @@ export default function ExcalidrawCanvas({
     followFit = 'mirror',
     onViewportInput,
     fitOnOpen = false,
+    fit = null,
     helpButton = 'corner',
     onExcalidrawAPI,
     presenceActions,
@@ -171,6 +172,25 @@ export default function ExcalidrawCanvas({
     // measures the toolbar in window coordinates, which squeezes the result on
     // a canvas that sits lower on the page. Runs once, after hydration sees
     // elements, and never after the person has moved the view.
+    /** Point the camera at the fit's targets; false when there are none yet. */
+    const frame = useCallback((api: ExcalidrawAPI, canvas: DiagramCanvasSize, fit: true | DiagramFitOptions): boolean => {
+        const rect = sceneBounds(
+            fitTargets(api.getSceneElementsIncludingDeleted() as unknown as Array<{
+                id?: string; x: number; y: number; width: number; height: number; isDeleted?: boolean;
+            }>, fit),
+        );
+        if (!rect) return false;
+        const opts = fit === true ? {} : fit;
+        applyCamera(
+            cameraToContain(rect, canvas, {
+                zoom: opts.maxZoom ?? 1,
+                minZoom: opts.minZoom,
+                margin: opts.margin,
+                overflow: 'start',
+            }),
+        );
+        return true;
+    }, [applyCamera]);
     const fitOpening = useCallback(() => {
         const fit = fitOnOpenRef.current;
         if (!fit || fitDoneRef.current) return;
@@ -183,26 +203,37 @@ export default function ExcalidrawCanvas({
             if (fitRetriesRef.current++ < 20) setTimeout(() => fitOpeningRef.current(), 100);
             return;
         }
-        const rect = sceneBounds(
-            fitTargets(api.getSceneElementsIncludingDeleted() as unknown as Array<{
-                id?: string; x: number; y: number; width: number; height: number; isDeleted?: boolean;
-            }>, fit),
-        );
-        if (!rect) return;
-        fitDoneRef.current = true;
-        const opts = fit === true ? {} : fit;
-        applyCamera(
-            cameraToContain(rect, canvas, {
-                zoom: opts.maxZoom ?? 1,
-                minZoom: opts.minZoom,
-                margin: opts.margin,
-                overflow: 'start',
-            }),
-        );
-    }, [applyCamera, ownCanvas]);
+        if (frame(api, canvas, fit)) fitDoneRef.current = true;
+    }, [ownCanvas, frame]);
     const fitRetriesRef = useRef(0);
     const fitOpeningRef = useRef(fitOpening);
     fitOpeningRef.current = fitOpening;
+
+    // ---- On-demand fit (`fit`) ---------------------------------------------
+    // Each new key fits once, retrying for a moment until the canvas has a
+    // size and the scene has the targets. It also counts as the opening fit.
+    const fitKey = fit?.key;
+    const fitRequestRef = useRef<DiagramFitRequest | null>(fit);
+    fitRequestRef.current = fit;
+    useEffect(() => {
+        if (fitKey === undefined || !apiReady) return;
+        let tries = 0;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const attempt = () => {
+            const request = fitRequestRef.current;
+            const api = apiRef.current;
+            if (!request || request.key !== fitKey || !api) return;
+            const canvas = ownCanvas();
+            const { key: _key, ...options } = request;
+            if (canvas && frame(api, canvas, options)) {
+                fitDoneRef.current = true;
+                return;
+            }
+            if (tries++ < 20) timer = setTimeout(attempt, 100);
+        };
+        attempt();
+        return () => { if (timer !== undefined) clearTimeout(timer); };
+    }, [fitKey, apiReady, ownCanvas, frame]);
 
     // ---- Hydrate the canvas from the shared scene --------------------------
     //

@@ -121,6 +121,50 @@ export interface CommandPaletteProps {
   recordDebounceMs?: number;
   /** Shortest trimmed query sent to `searchRecords`. Default 2. */
   minRecordQueryLength?: number;
+  /**
+   * Ranking hook (since 2.558.0). Scores every command and record row for the
+   * typed query; higher sorts first and the highest row is the one Enter opens.
+   * Receives the library's own score as `defaultScore` (see `rankPaletteItem`),
+   * so a host can adjust rather than rewrite it. A command scored 0 is hidden;
+   * a record row stays shown whatever its score (the host's search found it).
+   */
+  rankItem?: RankPaletteItem;
+}
+
+/** One row the palette ranks: a command, or a record from `searchRecords`. */
+export type PaletteRankItem =
+  | { type: 'command'; command: Command }
+  | { type: 'record'; record: PaletteRecord; group: string };
+
+export type RankPaletteItem = (
+  item: PaletteRankItem,
+  query: string,
+  defaultScore: number,
+) => number;
+
+const normalise = (v: string) => v.trim().toLowerCase().replace(/\s+/g, ' ');
+
+/** Score of an exact title or label match: above any token or fuzzy match (at most 1). */
+export const EXACT_MATCH_SCORE = 2;
+
+/**
+ * The palette's default ranking (since 2.558.0). A command's label or a
+ * record's title equal to the query (case and spacing ignored) scores
+ * `EXACT_MATCH_SCORE`, above every token or fuzzy match, so typing a record's
+ * exact title puts that record first. Otherwise `matchTokens` over a command's
+ * id, label and keywords, or a record's title, subtitle, group and id.
+ */
+export function rankPaletteItem(item: PaletteRankItem, query: string): number {
+  const q = normalise(query);
+  if (!q) return 1;
+  if (item.type === 'command') {
+    const c = item.command;
+    if (normalise(c.label) === q) return EXACT_MATCH_SCORE;
+    return matchTokens(`${c.id} ${c.label} ${(c.keywords ?? []).join(' ')}`, query);
+  }
+  const r = item.record;
+  if (normalise(r.title) === q) return EXACT_MATCH_SCORE;
+  return matchTokens(`${r.title} ${r.subtitle ?? ''} ${item.group} ${r.id}`, query);
 }
 
 export interface CommandPaletteHintProps {
@@ -409,6 +453,19 @@ interface GroupedCommands {
   items: Command[];
 }
 
+/** cmdk score given to a record row its rank put at 0, so it stays listed and selectable. */
+const RECORD_SCORE_FLOOR = 0.001;
+
+/** The cmdk value of a command row (also its fallback haystack). */
+function commandValue(cmd: Command): string {
+  return `${cmd.id} ${cmd.label} ${(cmd.keywords ?? []).join(' ')}`.trim();
+}
+
+/** The cmdk value of a record row. */
+function recordValue(group: string, rec: PaletteRecord): string {
+  return `record ${group} ${rec.id} ${rec.title}`.trim();
+}
+
 function groupCommands(commands: Command[]): GroupedCommands[] {
   const groups = new Map<string | null, Command[]>();
   for (const cmd of commands) {
@@ -519,6 +576,7 @@ export function CommandPalette({
   onOpenRecord,
   recordDebounceMs = 200,
   minRecordQueryLength = 2,
+  rankItem,
 }: CommandPaletteProps = {}) {
   const {
     isOpen,
@@ -551,19 +609,37 @@ export function CommandPalette({
     minRecordQueryLength,
   );
   const trimmed = query.trim();
-  const commandMatchCount = useMemo(
+
+  // Every row's cmdk value maps back to what it is, so the filter can rank it
+  // with `rankItem` and the selection logic below can reason about it.
+  const rank = useCallback(
+    (item: PaletteRankItem, q: string) => {
+      const base = rankPaletteItem(item, q);
+      return rankItem ? rankItem(item, q, base) : base;
+    },
+    [rankItem],
+  );
+  const rowsByValue = useMemo(() => {
+    const m = new Map<string, PaletteRankItem>();
+    for (const c of mergedCommands) m.set(commandValue(c), { type: 'command', command: c });
+    for (const g of records.groups) {
+      for (const r of g.items) m.set(recordValue(g.group, r), { type: 'record', record: r, group: g.group });
+    }
+    return m;
+  }, [mergedCommands, records.groups]);
+  const rowsRef = useRef(rowsByValue);
+  rowsRef.current = rowsByValue;
+
+  const commandScores = useMemo(
     () =>
       trimmed === ''
-        ? mergedCommands.length
-        : mergedCommands.filter(
-            (c) =>
-              matchTokens(
-                `${c.id} ${c.label} ${(c.keywords ?? []).join(' ')}`,
-                trimmed,
-              ) > 0,
-          ).length,
-    [mergedCommands, trimmed],
+        ? []
+        : mergedCommands
+            .map((c) => ({ value: commandValue(c), score: rank({ type: 'command', command: c }, trimmed) }))
+            .filter((x) => x.score > 0),
+    [mergedCommands, trimmed, rank],
   );
+  const commandMatchCount = trimmed === '' ? mergedCommands.length : commandScores.length;
   const recordCount = records.groups.reduce((n, g) => n + g.items.length, 0);
   const totalMatches = commandMatchCount + recordCount;
   const showEmpty =
@@ -594,6 +670,33 @@ export function CommandPalette({
     [close, onOpenRecord],
   );
 
+  // Record rows join cmdk's keyboard list (they are not forceMount), so when
+  // no command matches, cmdk selects the first record as it arrives and Enter
+  // opens it (ledger S-5). One thing cmdk cannot do by itself: a record that
+  // arrives after it has picked a command keeps the command selected even when
+  // the record outranks it (its title is the query). Such a result is drawn
+  // above the commands, and on the render where it lands cmdk is handed an
+  // empty value, so it selects its first row, which is that record. The value
+  // is released (cmdk is uncontrolled again) as soon as cmdk reports its pick.
+  const [promotedFor, setPromotedFor] = useState<PaletteRecordGroup[] | null>(null);
+  // Records draw above the commands when the best record outranks every
+  // matching command (cmdk 1.1 sorts rows inside a group but not the groups).
+  const recordsFirst = useMemo(() => {
+    if (trimmed === '' || records.groups.length === 0 || commandScores.length === 0) return false;
+    let topRecord = -Infinity;
+    for (const g of records.groups) {
+      for (const r of g.items) topRecord = Math.max(topRecord, rank({ type: 'record', record: r, group: g.group }, trimmed));
+    }
+    const topCommand = commandScores.reduce((m, c) => Math.max(m, c.score), -Infinity);
+    return topRecord > topCommand;
+  }, [records.groups, commandScores, rank, trimmed]);
+  const promoteRecord = recordsFirst && promotedFor !== records.groups;
+  const groupsRef = useRef(records.groups);
+  groupsRef.current = records.groups;
+  const handleValueChange = useCallback(() => {
+    setPromotedFor(groupsRef.current);
+  }, []);
+
   // We close BEFORE invoking run() so navigation/route changes happen with a
   // clean modal state. Any async work in run() resolves after the close has
   // committed.
@@ -607,6 +710,88 @@ export function CommandPalette({
     [close, noteSelection],
   );
 
+  const commandGroups = grouped.map(({ groupName, items }) => (
+    <Cmdk.Group
+      key={groupName ?? '__ungrouped__'}
+      heading={groupName ?? undefined}
+    >
+      {items.map((cmd) => (
+        <Cmdk.Item
+          key={cmd.id}
+          value={commandValue(cmd)}
+          keywords={cmd.keywords}
+          onSelect={() => handleSelect(cmd)}
+          data-testid={`command-palette-item-${cmd.id}`}
+          className={cn(
+            'flex items-center gap-2 px-3 py-2 mx-1 rounded-md cursor-pointer text-sm',
+            'text-text-primary aria-selected:bg-surface-hover',
+          )}
+        >
+          {cmd.icon && (
+            <span className="shrink-0 text-text-secondary">
+              {cmd.icon}
+            </span>
+          )}
+          <span className="flex-1 truncate">{cmd.label}</span>
+          {cmd.hint && (
+            <span className="text-xs text-text-tertiary truncate">
+              {cmd.hint}
+            </span>
+          )}
+          {cmd.shortcut && cmd.shortcut.length > 0 && (
+            <span className="flex items-center gap-1 shrink-0">
+              {cmd.shortcut.map((k, i) => (
+                <kbd
+                  key={`${cmd.id}-kbd-${i}`}
+                  className={cn(
+                    'inline-flex items-center justify-center min-w-[18px] h-[18px] px-1',
+                    'text-[11px] font-mono font-medium',
+                    'bg-surface-hover text-text-secondary',
+                    'border border-border rounded',
+                  )}
+                >
+                  {k}
+                </kbd>
+              ))}
+            </span>
+          )}
+        </Cmdk.Item>
+      ))}
+    </Cmdk.Group>
+  ));
+  const recordGroups = records.groups.map((g) => (
+    <Cmdk.Group
+      key={`records-${recordsFirst ? 'first' : 'last'}-${g.group}`}
+      heading={g.group}
+      data-testid={`command-palette-records-${g.group}`}
+    >
+      {g.items.map((rec) => (
+        <Cmdk.Item
+          key={`${g.group}-${rec.id}`}
+          value={recordValue(g.group, rec)}
+          onSelect={() => handleOpenRecord(rec)}
+          data-testid={`command-palette-record-${rec.id}`}
+          className={ITEM_CLASS}
+        >
+          {rec.icon && (
+            <span className="shrink-0 text-text-secondary">{rec.icon}</span>
+          )}
+          <span className="min-w-0 flex-1">
+            <span className="block truncate">{rec.title}</span>
+            {rec.subtitle && (
+              <span className="block truncate text-xs text-text-tertiary">
+                {rec.subtitle}
+              </span>
+            )}
+          </span>
+          <span className="shrink-0 rounded border border-border px-1.5 text-xs text-text-secondary">
+            {rec.kind}
+          </span>
+        </Cmdk.Item>
+      ))}
+    </Cmdk.Group>
+  ));
+
   return (
     <Modal
       open={isOpen}
@@ -618,10 +803,16 @@ export function CommandPalette({
     >
       <Cmdk
         label="Command palette"
-        value={undefined}
-        filter={(value, search, keywords) =>
-          matchTokens(`${value} ${(keywords ?? []).join(' ')}`, search)
-        }
+        value={promoteRecord ? '' : undefined}
+        onValueChange={promoteRecord ? handleValueChange : undefined}
+        filter={(value, search, keywords) => {
+          const row = rowsRef.current.get(value.trim());
+          if (!row) return matchTokens(`${value} ${(keywords ?? []).join(' ')}`, search);
+          const score = rank(row, search);
+          // A record row is never hidden: the host's search found it. The floor
+          // keeps it in cmdk's keyboard list (a forceMount row is left out of it).
+          return row.type === 'record' ? Math.max(score, RECORD_SCORE_FLOOR) : score;
+        }}
         // cmdk uses its own internal input value; we mirror it via the
         // Input's onValueChange so the provider owns query state.
         className={cn('flex flex-col gap-0 w-full', className)}
@@ -671,89 +862,9 @@ export function CommandPalette({
               ))}
             </Cmdk.Group>
           )}
-          {grouped.map(({ groupName, items }) => (
-            <Cmdk.Group
-              key={groupName ?? '__ungrouped__'}
-              heading={groupName ?? undefined}
-            >
-              {items.map((cmd) => (
-                <Cmdk.Item
-                  key={cmd.id}
-                  value={`${cmd.id} ${cmd.label} ${(cmd.keywords ?? []).join(' ')}`}
-                  keywords={cmd.keywords}
-                  onSelect={() => handleSelect(cmd)}
-                  data-testid={`command-palette-item-${cmd.id}`}
-                  className={cn(
-                    'flex items-center gap-2 px-3 py-2 mx-1 rounded-md cursor-pointer text-sm',
-                    'text-text-primary aria-selected:bg-surface-hover',
-                  )}
-                >
-                  {cmd.icon && (
-                    <span className="shrink-0 text-text-secondary">
-                      {cmd.icon}
-                    </span>
-                  )}
-                  <span className="flex-1 truncate">{cmd.label}</span>
-                  {cmd.hint && (
-                    <span className="text-xs text-text-tertiary truncate">
-                      {cmd.hint}
-                    </span>
-                  )}
-                  {cmd.shortcut && cmd.shortcut.length > 0 && (
-                    <span className="flex items-center gap-1 shrink-0">
-                      {cmd.shortcut.map((k, i) => (
-                        <kbd
-                          key={`${cmd.id}-kbd-${i}`}
-                          className={cn(
-                            'inline-flex items-center justify-center min-w-[18px] h-[18px] px-1',
-                            'text-[11px] font-mono font-medium',
-                            'bg-surface-hover text-text-secondary',
-                            'border border-border rounded',
-                          )}
-                        >
-                          {k}
-                        </kbd>
-                      ))}
-                    </span>
-                  )}
-                </Cmdk.Item>
-              ))}
-            </Cmdk.Group>
-          ))}
-          {records.groups.map((g) => (
-            <Cmdk.Group
-              key={`records-${g.group}`}
-              heading={g.group}
-              forceMount
-              data-testid={`command-palette-records-${g.group}`}
-            >
-              {g.items.map((rec) => (
-                <Cmdk.Item
-                  key={`${g.group}-${rec.id}`}
-                  value={`record ${g.group} ${rec.id} ${rec.title}`}
-                  forceMount
-                  onSelect={() => handleOpenRecord(rec)}
-                  data-testid={`command-palette-record-${rec.id}`}
-                  className={ITEM_CLASS}
-                >
-                  {rec.icon && (
-                    <span className="shrink-0 text-text-secondary">{rec.icon}</span>
-                  )}
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate">{rec.title}</span>
-                    {rec.subtitle && (
-                      <span className="block truncate text-xs text-text-tertiary">
-                        {rec.subtitle}
-                      </span>
-                    )}
-                  </span>
-                  <span className="shrink-0 rounded border border-border px-1.5 text-xs text-text-secondary">
-                    {rec.kind}
-                  </span>
-                </Cmdk.Item>
-              ))}
-            </Cmdk.Group>
-          ))}
+          {recordsFirst && recordGroups}
+          {commandGroups}
+          {!recordsFirst && recordGroups}
           {records.status === 'loading' && (
             <div
               className="px-3 py-2 text-sm text-text-tertiary"
