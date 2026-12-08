@@ -435,7 +435,7 @@ export declare interface Computer {
 /** See `Computer.kind`. */
 export declare type ComputerKind = 'microvm' | 'local';
 
-export declare function ComputerLab({ open, onClose, focusComputerId, variant, chrome: chromeTone, keymap, leader, idleWindowMs, appearance, title, headerActions, onInstruct, className, }: ComputerLabProps): JSX.Element | null;
+export declare function ComputerLab({ open, onClose, focusComputerId, variant, chrome: chromeTone, keymap, leader, idleWindowMs, appearance, title, headerActions, onInstruct, single, className, }: ComputerLabProps): JSX.Element | null;
 
 export declare interface ComputerLabProps {
     open: boolean;
@@ -530,6 +530,13 @@ export declare interface ComputerLabProps {
      * path: they have no runtime session to resume.
      */
     onInstruct?: (instruction: LabInstruction) => Promise<LabInstructionOutcome | void>;
+    /**
+     * One computer (since NEXT; `workspace` appearance only): no header, no
+     * fleet rail and no "Jump to a computer", and the instruction bar sends to
+     * the focused pane only (no scope menu). Pair it with `focusComputerId`.
+     * `ComputerWorkspace` is this with its own height. Default false.
+     */
+    single?: boolean;
     className?: string;
 }
 
@@ -560,6 +567,33 @@ export declare interface ComputeRuntimeStatus {
     /** Absolute path of the persistent workspace, e.g. `/mnt/workspace`. */
     workspace?: string;
 }
+
+/**
+ * One computer's workspace (since NEXT): its panes, the pane toolbar and the
+ * Nudge bar, with no fleet rail and no lab header, at a height of its own,
+ * for a detail section under a computers table. It is `ComputerLab
+ * appearance="workspace" variant="inline" single` (same keyboard, pane kinds
+ * and saved layout); mount it inside a `ComputeProvider`.
+ */
+export declare function ComputerWorkspace({ computerId, onInstruct, size, keymap, leader, idleWindowMs, chrome, className, }: ComputerWorkspaceProps): JSX.Element;
+
+export declare interface ComputerWorkspaceProps {
+    /** The computer whose panes this shows. Must be in the `ComputeProvider` fleet. */
+    computerId: string;
+    /** Nudge route, as `ComputerLab onInstruct`; absent, the provider's client runs it. */
+    onInstruct?: (instruction: LabInstruction) => Promise<LabInstructionOutcome | void>;
+    /** Default `md` (34rem, at most 75vh). */
+    size?: ComputerWorkspaceSize;
+    keymap?: readonly KeyBinding[];
+    leader?: LeaderConfig | null;
+    idleWindowMs?: number;
+    /** Chrome palette. Default `app`. */
+    chrome?: ChromeTone;
+    className?: string;
+}
+
+/** How tall `ComputerWorkspace` draws (since NEXT). */
+export declare type ComputerWorkspaceSize = 'sm' | 'md' | 'lg';
 
 /**
  * Where the fleet on screen came from.
@@ -1361,9 +1395,23 @@ export declare const MOCK_TAIL_SCHEME = "mock-tail:";
 
 export declare const MOCK_TAIL_SCRIPTS: MockTailScript[];
 
+/** The first line a fresh simulated shell prints (since NEXT). */
+export declare interface MockShellBanner {
+    /** Green lead. Default `Simulated computer shell`. */
+    title?: string;
+    /** Dim text after it. Default `no computer attached`. */
+    detail?: string;
+}
+
 export declare interface MockShellOptions {
     /** URL prefix routed to the simulator. Default `mock-shell:`. */
     scheme?: string;
+    /**
+     * The banner a fresh shell prints (since NEXT; before, it read "AgentCore
+     * devbox · simulated shell"). The latest install that passes one wins;
+     * the default returns when the last install is released.
+     */
+    banner?: MockShellBanner;
 }
 
 /**

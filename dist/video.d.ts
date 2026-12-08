@@ -1002,6 +1002,13 @@ export declare interface CallTileParticipant extends HangoutLayoutParticipant {
      * answer. `dock`/`grid` only.
      */
     ringing?: boolean;
+    /**
+     * The tile's React identity when `id` is not unique: one person seated twice
+     * (two devices) shares an `id` (their user id) but has two media seats. Set
+     * it to the seat's participant / media id. Defaults to `id`. `CallDock`
+     * fills it from its participant's own `id`.
+     */
+    tileKey?: string;
 }
 
 export declare function CallTileRow({ participants, localParticipant, activeSpeakerId, tileWidth, controls, title, onParticipantClick, variant, highlightedId, overflow, maxVisible, tileHeight, tileTestIdPrefix, maxColumns, fitBox, wrap, className, style, 'data-testid': testId, }: CallTileRowProps): JSX.Element;
@@ -2119,7 +2126,7 @@ export declare const HUDDLE_BAR_PRIORITY: {
     readonly meeting: 30;
 };
 
-export declare function HuddleBar({ name, showContext, phase, statusLabel, startedAt, participantCount, ringingCount, mic, camera, shareSlot, onToggleChat, chatOpen, chatUnread, onToggleMedia, mediaOpen, mediaToggleLabel, onStart, startLabel, callNoun: callNounProp, startDisabledReason: startDisabledReasonProp, callsOff, liveParticipants, onJoin, joinLabel, joinDisabledReason: joinDisabledReasonProp, chatLabel, chatDisabledReason, onLeave, leaveLabel, meetingItems, shareMenu, actions, moreLabel, extras, compact, className, 'data-testid': testId, }: HuddleBarProps): JSX.Element;
+export declare function HuddleBar({ name, showContext, phase, statusLabel, startedAt, participantCount, ringingCount, mic, camera, shareSlot, onToggleChat, chatOpen, chatUnread, onToggleMedia, mediaOpen, mediaToggleLabel, onStart, startLabel, callNoun: callNounProp, startDisabledReason: startDisabledReasonProp, callsOff, liveParticipants, onJoin, joinLabel, joinDisabledReason: joinDisabledReasonProp, chatLabel, chatDisabledReason, onLeave, leaveLabel, meetingItems, shareMenu, sharePriority, actions, moreLabel, extras, compact, className, 'data-testid': testId, }: HuddleBarProps): JSX.Element;
 
 /**
  * One of the host's controls on the bar (since 2.543.0). While there is room
@@ -2202,7 +2209,11 @@ export declare interface HuddleBarProps {
     ringingCount?: number;
     mic?: HuddleBarMedia;
     camera?: HuddleBarMedia;
-    /** The share-page control (a host's "Share page" button, or a menu). Drawn after the media toggles. */
+    /**
+     * The share-page control (a host's "Share page" button, or a menu). Drawn
+     * after the media toggles. Give `shareMenu` too so it can fold into More
+     * when the bar is narrow; alone, it never leaves the row.
+     */
     shareSlot?: ReactNode;
     /** The chat toggle. Absent: no chat button. */
     onToggleChat?: () => void;
@@ -2265,6 +2276,12 @@ export declare interface HuddleBarProps {
      * (after the media toggle, before chat); without, it stays on the row. Since 2.543.0.
      */
     shareMenu?: HuddleBarActionMenu;
+    /**
+     * The share control's place in the collapse order, like an action's
+     * `priority` (higher stays on the row longer). Read only with `shareMenu`.
+     * Default `HUDDLE_BAR_PRIORITY.share` (50).
+     */
+    sharePriority?: number;
     /**
      * The host's controls before Leave, each with a place in the collapse order
      * and a More-menu form. Since 2.543.0.

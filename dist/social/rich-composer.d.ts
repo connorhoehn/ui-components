@@ -1905,6 +1905,15 @@ export declare interface RichChatComposerProps {
     inputLabel?: string;
     disabled?: boolean;
     /**
+     * After a send or a picked command settles (resolved or rejected) and the
+     * editor is editable again, put the caret back in the editor — but only when
+     * focus was lost (it fell to `<body>` because the editor or Send was
+     * disabled while pending), never when something else on the page took it.
+     * Default true: a person who pressed Enter types the next line without
+     * clicking back in. False leaves focus alone, as before.
+     */
+    refocusAfterSend?: boolean;
+    /**
      * The reader may read here but not write (since 2.450.0): the whole
      * composer says so, not only Send. The editor is not editable or focusable
      * (`aria-readonly`), the placeholder is replaced by this line (a lock and

@@ -363,8 +363,13 @@ export declare interface CanvasDocumentViewProps {
      * floating composer's `--dock-height`. Measured to the window there, the
      * workspace ran under the dock and the composer covered the last lines of
      * the page and the status bar.
+     *
+     * `content` (since NEXT): the workspace is as tall as the document, with no
+     * measured height and no fixed-height parent needed, for a read-only text
+     * set in a page that scrolls as a whole (a frozen brief or report). The page
+     * scroll moves it; the contents list scrolls the window to a heading.
      */
-    fitHeight?: 'viewport' | 'parent';
+    fitHeight?: 'viewport' | 'parent' | 'content';
     /**
      * Show the outline column beside the page.
      *

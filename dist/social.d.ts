@@ -3553,7 +3553,7 @@ export declare interface NewChatDialogProps {
     'data-testid'?: string;
 }
 
-export declare function NewConversationPanel({ people, onStartDm, onCreateChannel, onCancel, peopleError, busy, className, 'data-testid': testId, }: NewConversationPanelProps): JSX.Element;
+export declare function NewConversationPanel({ people, onStartDm, onCreateChannel, canCreateChannel: mayCreateChannel, onCancel, peopleError, busy, className, 'data-testid': testId, }: NewConversationPanelProps): JSX.Element;
 
 export declare interface NewConversationPanelProps {
     people: readonly NewConversationPerson[];
@@ -3561,6 +3561,12 @@ export declare interface NewConversationPanelProps {
     onStartDm: (userId: string) => void | Promise<void>;
     /** Create a channel with this name. Omit to disable channel creation. */
     onCreateChannel?: (name: string) => void | Promise<void>;
+    /**
+     * Whether this viewer may create a channel. Default true. False drops the
+     * create row and the "…or name a new channel" wording even when
+     * `onCreateChannel` is wired; omitting `onCreateChannel` does the same.
+     */
+    canCreateChannel?: boolean;
     onCancel?: () => void;
     /**
      * Set when the directory fetch FAILED. An empty list and a failed fetch look
@@ -4177,7 +4183,7 @@ export declare interface TeamChannelItem {
     pinned?: boolean;
 }
 
-export declare function TeamChannelTree({ teams, activeChannel, onSelectChannel, onToggleTeam, onCreateChannel, onManageTeam, onLeaveTeam, onTogglePinTeam, onTogglePinChannel, onCreateTeam, heading, filter, collapsed, onToggleCollapse, className, 'data-testid': testId, }: TeamChannelTreeProps): JSX.Element;
+export declare function TeamChannelTree({ teams, activeChannel, onSelectChannel, onToggleTeam, onCreateChannel, onManageTeam, canManage, onLeaveTeam, onTogglePinTeam, onTogglePinChannel, onCreateTeam, heading, filter, collapsed, onToggleCollapse, className, 'data-testid': testId, }: TeamChannelTreeProps): JSX.Element;
 
 export declare interface TeamChannelTreeProps {
     teams: readonly TeamTreeItem[];
@@ -4191,8 +4197,17 @@ export declare interface TeamChannelTreeProps {
      * the whole app.
      */
     onCreateChannel?: (teamId: string, trigger: HTMLElement) => void;
-    /** "Manage team" in the team's ⋯ menu. */
+    /**
+     * "Manage team" in the team's ⋯ menu. When the viewer cannot manage the team
+     * (`canManage` false here or on the team) the same item reads "Team details":
+     * a plain member still reaches the team page, without a promise of admin.
+     */
     onManageTeam?: (teamId: string) => void;
+    /**
+     * Whether the viewer may manage teams. Default true (today's "Manage team").
+     * A team's own `canManage` wins over this.
+     */
+    canManage?: boolean;
     /** "Leave team" in the team's ⋯ menu. */
     onLeaveTeam?: (teamId: string) => void;
     /**
@@ -4257,6 +4272,8 @@ export declare interface TeamTreeItem {
     expanded?: boolean;
     /** Pinned among the other teams — see `onTogglePinTeam` on the tree props. */
     pinned?: boolean;
+    /** Whether the viewer may manage this team; overrides the tree's `canManage`. */
+    canManage?: boolean;
 }
 
 export declare type TeamVisibility = 'org' | 'private';

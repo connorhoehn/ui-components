@@ -1347,8 +1347,12 @@ export declare function CardHeader({ title, as: Heading, subtitle, meta, action,
 
 export declare interface CardHeaderProps {
     title: string;
-    /** Semantic heading level, independent of visual size. Use h2 directly under a page title. */
-    as?: 'h2' | 'h3' | 'h4';
+    /**
+     * Semantic heading level, independent of visual size. Use h2 directly under
+     * a page title; h1 when the card IS the page's primary heading (a detail
+     * page whose only title is this card). The visual size does not change.
+     */
+    as?: 'h1' | 'h2' | 'h3' | 'h4';
     /** Small text below the title. */
     subtitle?: string;
     /** Extra content rendered immediately to the right of the title (badges/chips). */
@@ -1385,9 +1389,12 @@ export declare interface CardProps extends HTMLAttributes<HTMLDivElement> {
     ref?: Ref<HTMLDivElement>;
 }
 
-export declare function CatalogGrid({ children, columns, dense, variant, className, style, 'data-testid': testId, }: CatalogGridProps): JSX.Element;
+export declare function CatalogGrid({ children, columns, dense, variant, laneMinWidth, className, style, 'data-testid': testId, }: CatalogGridProps): JSX.Element;
 
 export declare type CatalogGridColumns = 1 | 2 | 3 | 4 | 5;
+
+/** Lane minimum widths. Each class is written out in full so Tailwind sees it. */
+export declare type CatalogGridLaneMinWidth = '10rem' | '12rem' | '13rem';
 
 export declare interface CatalogGridProps {
     /** Children — expected to be <ThumbnailCard> instances (any node accepted). */
@@ -1398,13 +1405,21 @@ export declare interface CatalogGridProps {
     dense?: boolean;
     /**
      * `lanes` (since 2.446.1): a board's columns — `columns` lanes in ONE row
-     * that never wrap; below the width they need (13rem each) the row scrolls
+     * that never wrap; below the width they need (`laneMinWidth` each) the row scrolls
      * sideways inside itself instead of stacking lanes into a second row, where
      * "In review" would sit under "Open". Children stretch to the row height,
      * so `BoardColumn` lanes run the full board height. Emits `data-ui-board`
      * for the DOM audit. Default `tiles`.
      */
     variant?: 'tiles' | 'lanes';
+    /**
+     * `lanes` only: each lane's minimum width before the row scrolls. Default
+     * `12rem` (13rem until lib-batch2): five lanes plus four 16px gaps need
+     * 1024px, so a five-lane sprint board fits the ~1100px content column a
+     * 1440px window leaves beside a left rail. `13rem` restores the old width;
+     * `10rem` packs six-plus-wide boards on narrow screens.
+     */
+    laneMinWidth?: CatalogGridLaneMinWidth;
     className?: string;
     style?: CSSProperties;
     'data-testid'?: string;
@@ -1468,7 +1483,7 @@ export declare interface ChangeLocationProps {
     'data-testid'?: string;
 }
 
-export declare function ChangeReviewCard({ category, author, path, locationHint, pairs, beforeLabel, afterLabel, utterance, rationale, verdict, verdictStatus, verdictError, revision, status, draftError, badges, onAccept, onReject, rejectReasonRequired, rejectReasonLabel, onRereview, actions, className, 'data-testid': testId, }: ChangeReviewCardProps): JSX.Element;
+export declare function ChangeReviewCard({ category, author, path, locationHint, pairs, beforeLabel, afterLabel, utterance, rationale, verdict, verdictStatus, verdictError, revision, status, draftError, badges, onAccept, acceptLabel, confirmAccept, onReject, rejectReasonRequired, rejectReasonLabel, onRereview, actions, className, 'data-testid': testId, }: ChangeReviewCardProps): JSX.Element;
 
 export declare interface ChangeReviewCardProps {
     /**
@@ -1519,6 +1534,14 @@ export declare interface ChangeReviewCardProps {
      * this component is shaped to prevent.
      */
     onAccept?: () => Promise<ChangeApplyOutcome> | ChangeApplyOutcome;
+    /** The accept button's text (since NEXT). Default "Apply change". */
+    acceptLabel?: string;
+    /**
+     * An in-card confirmation step before `onAccept` (since NEXT). Accept first
+     * reveals `body` inside the card (the scope in words, a tick per script)
+     * with a confirm button, which calls `onAccept`, and Cancel. No dialog.
+     */
+    confirmAccept?: ChangeReviewConfirmAccept;
     onReject?: (reason: string) => void;
     /**
      * The reject reason is required (since 2.554.0): its label drops
@@ -1538,6 +1561,20 @@ export declare interface ChangeReviewCardProps {
 
 /** `withdrawn` (since 2.554.0): its author took it back; it reads "Withdrawn", not "Rejected". */
 export declare type ChangeReviewCardStatus = 'pending' | 'applied' | 'rejected' | 'withdrawn';
+
+/** `ChangeReviewCard confirmAccept` (since NEXT). */
+export declare interface ChangeReviewConfirmAccept {
+    /** What accepting will do, and anything the reviewer must tick first. */
+    body: ReactNode;
+    /** The confirm button. Default "Confirm". */
+    confirmLabel?: string;
+    /** The cancel button. Default "Cancel". */
+    cancelLabel?: string;
+    /** False keeps the confirm button off (a script not yet ticked). Default true. */
+    canConfirm?: boolean;
+    /** Told when the step opens (Accept) and closes (Cancel, or after the apply). */
+    onOpenChange?: (open: boolean) => void;
+}
 
 export declare function ChangeReviewList({ documentTitle, changeCount, documentMeta, headerActions, pageSize, emptyState, notices, footer, children, className, 'data-testid': testId, }: ChangeReviewListProps): JSX.Element;
 
@@ -2687,7 +2724,12 @@ export declare interface ConfirmDialogProps {
     onConfirm: () => void;
     onCancel: () => void;
     title?: string;
-    body?: string;
+    /**
+     * The sentence under the title. A string draws as a paragraph; since NEXT
+     * a node (a scope sentence with a link, a list of what will change) draws
+     * in a `div` with the same type, `data-confirm-body` on it.
+     */
+    body?: React.ReactNode;
     confirmLabel?: string;
     cancelLabel?: string;
     confirmDisabled?: boolean;
@@ -3107,8 +3149,18 @@ export declare interface DataTableColumn<T> {
      * With `truncate` (since 2.518.0): `two-lines` lets the value wrap onto a
      * second line before it is cut (a line clamp), for titles that are the
      * row's name — a decision, an initiative. Default `one-line`.
+     *
+     * `prose` (since NEXT, without `truncate`): the cell wraps its text in full,
+     * whatever the table's `rowHeight`, inside a column no wider than
+     * `maxWidth` (default `28rem`), for a column of sentences that would
+     * otherwise run off the table. `data-wrap="prose"` on the cell.
      */
-    wrap?: 'one-line' | 'two-lines';
+    wrap?: 'one-line' | 'two-lines' | 'prose';
+    /**
+     * With `wrap: 'prose'` (since NEXT): the widest the cell's text runs before
+     * it wraps, as a CSS length. Default `28rem`.
+     */
+    maxWidth?: string;
     /**
      * With `responsiveColumns` on the table (since 2.516.0): `1` (and the
      * default) is always shown; higher numbers hide first as the table's own
@@ -3376,6 +3428,32 @@ export declare const DEFAULT_PIPELINE_ICONS: string[];
 
 /** Typed identity for authoring a spec: `const page = definePage({ template: 'collection', … })`. */
 export declare function definePage<S extends PageSpec>(spec: S): S;
+
+/** The mark's label (since NEXT). */
+export declare const DEMO_DATA_LABEL = "Demo data";
+
+/** What the mark means, in words: its tooltip and accessible name (since NEXT). */
+export declare const DEMO_DATA_SENTENCE = "These figures are sample data written for the demo. They do not change when you use the app.";
+
+/**
+ * The "Demo data" mark (since NEXT): a small warning chip for a row, section
+ * or page whose figures come from a hand-written fixture, with a tooltip
+ * that says what that means. One mark everywhere, so a reader learns it once.
+ */
+export declare function DemoDataMark({ show, label, sentence, size, className, 'data-testid': testId, }: DemoDataMarkProps): JSX.Element | null;
+
+export declare interface DemoDataMarkProps {
+    /** Whether to draw the mark. Default `true`; `false` renders nothing, so a host can pass its "is this a fixture?" flag. */
+    show?: boolean;
+    /** The chip text. Default `Demo data`. */
+    label?: string;
+    /** The tooltip sentence and the second half of the accessible name. Default `DEMO_DATA_SENTENCE`; `null` for no tooltip. */
+    sentence?: string | null;
+    size?: 'xs' | 'sm';
+    className?: string;
+    /** Default `demo-data-mark`. */
+    'data-testid'?: string;
+}
 
 export declare const DENSITIES: readonly Density[];
 
@@ -4486,6 +4564,62 @@ export declare interface EventRowProps {
     onClick?: () => void;
     selected?: boolean;
 }
+
+/**
+ * One figure and the sample it comes from (since NEXT): `{ count: 4, of: 12,
+ * unit: 'run' }` reads "4 of 12 runs"; with no `count`, `{ of: 12, unit:
+ * 'run' }` reads "12 runs". There is no way to write a figure without its n.
+ */
+export declare interface EvidenceFigure {
+    count?: number;
+    /** The sample size: how many the figure was counted from. */
+    of: number;
+    /** Singular noun for one of the sample (`run`). */
+    unit: string;
+    /** Plural noun. Default: `unit` + `s`. */
+    unitPlural?: string;
+}
+
+/** "4 of 12 runs", "12 runs", "1 run" (since NEXT). */
+export declare function evidenceFigureText(f: EvidenceFigure): string;
+
+/**
+ * Evidence line (since NEXT): sentences that pair each figure with its sample
+ * size ("In the last 30 days 4 of 12 runs were given a runbook."). Figures
+ * are `EvidenceFigure`s, so the rule that a figure is never shown without
+ * its n lives here; each figure is a tabular-number span with
+ * `data-evidence-figure`, `data-count` and `data-of`.
+ */
+export declare function EvidenceLine({ sentences, windowDays, title, description, as, first, emptyText, className, 'data-testid': testId, }: EvidenceLineProps): JSX.Element;
+
+export declare interface EvidenceLineProps {
+    /** One entry per sentence: the parts, or `{ id, parts }`. */
+    sentences: Array<EvidencePart[] | EvidenceSentence>;
+    /** The counting window: "In the last N days" opens the first sentence. */
+    windowDays?: number;
+    /** With a title the line is a `DetailSection` (heading variant); without one, the bare sentences. */
+    title?: string;
+    /** Default: "Counted with the number each figure comes from." when titled. */
+    description?: ReactNode;
+    as?: 'h2' | 'h3' | 'h4';
+    first?: boolean;
+    /** Shown when `sentences` is empty. Default "Nothing counted yet." */
+    emptyText?: string;
+    className?: string;
+    /** Default `evidence-line`; each sentence is `evidence-sentence`. */
+    'data-testid'?: string;
+}
+
+/** Text between figures, or a figure. Parts join with a space, except before punctuation. */
+export declare type EvidencePart = string | EvidenceFigure;
+
+export declare interface EvidenceSentence {
+    id?: string;
+    parts: EvidencePart[];
+}
+
+/** A sentence's plain text (since NEXT), with the window prefix when given. */
+export declare function evidenceSentenceText(parts: EvidencePart[], windowDays?: number): string;
 
 /** Score of an exact title or label match: above any token or fuzzy match (at most 1). */
 export declare const EXACT_MATCH_SCORE = 2;
