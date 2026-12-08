@@ -422,6 +422,27 @@ export declare interface AttachmentBubbleProps {
     className?: string;
 }
 
+export declare function AttachmentImageViewer({ image, src, error, onDismissError, onDownload, onGoToMessage, onClose, className, 'data-testid': testId, }: AttachmentImageViewerProps): JSX.Element | null;
+
+export declare interface AttachmentImageViewerProps {
+    /** The image being viewed, or null for none (the viewer renders nothing unless `error`). */
+    image: {
+        name: string;
+        messageId?: string | null;
+    } | null;
+    /** The image's displayable source; null or undefined while it loads ("Loading <name>…"). */
+    src?: string | null;
+    /** Why the image could not be opened. Shown above the picture, dismissible with `onDismissError`. */
+    error?: string | null;
+    onDismissError?: () => void;
+    onDownload?: () => void;
+    /** Wired, "Go to the message" shows when `image.messageId` is set; the viewer closes after it. */
+    onGoToMessage?: (messageId: string) => void;
+    onClose: () => void;
+    className?: string;
+    'data-testid'?: string;
+}
+
 /** What a console surface paints behind itself. `none` keeps the ordinary surface. */
 declare type BackdropTone = 'auto' | 'night' | 'graphite' | 'none';
 
@@ -3404,8 +3425,8 @@ export declare interface MessageReaction {
     displayName?: string;
 }
 
-/** The in-row confirmation `ChatPanel` opens for "Remove message". */
-export declare function MessageRemoveConfirm({ onConfirm, onCancel, requireReason, 'data-testid': testId, }: MessageRemoveConfirmProps): JSX.Element;
+/** The in-row confirmation `ChatPanel` opens for "Remove message" and the author's "Delete message". */
+export declare function MessageRemoveConfirm({ onConfirm, onCancel, requireReason, question, confirmLabel, busyLabel, reason: askReason, 'data-testid': testId, }: MessageRemoveConfirmProps): JSX.Element;
 
 export declare interface MessageRemoveConfirmProps {
     /** Resolves once the server has removed it; rejects with a reason to show. */
@@ -3413,6 +3434,17 @@ export declare interface MessageRemoveConfirmProps {
     onCancel: () => void;
     /** Must a reason be given before Remove is enabled? Default false. */
     requireReason?: boolean;
+    /**
+     * The question, the button and its busy word (since 2.559.0), so the same
+     * in-row step asks an author's own "Delete" (no modal): `question`
+     * "Delete this message for everyone?", `confirmLabel` "Delete",
+     * `busyLabel` "Deleting…". Defaults are the moderator's Remove.
+     */
+    question?: string;
+    confirmLabel?: string;
+    busyLabel?: string;
+    /** Ask for a reason (default true). An author deleting their own words gives none. */
+    reason?: boolean;
     'data-testid'?: string;
 }
 

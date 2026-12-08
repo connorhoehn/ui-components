@@ -89,6 +89,12 @@ export declare interface VoiceConfirmCardProps extends VoiceConfirmCardOptions {
      * Confirm: Enter confirms only while Confirm itself has focus.
      */
     autoFocus?: boolean;
+    /**
+     * `destructive` (since 2.559.0): the card for an act that cannot be taken
+     * back (revoke, delete) drawn in the page's layout instead of a modal
+     * `ConfirmDialog`: a danger edge and a danger Confirm. Default `default`.
+     */
+    tone?: 'default' | 'destructive';
     className?: string;
     'data-testid'?: string;
 }

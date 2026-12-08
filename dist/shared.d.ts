@@ -4733,7 +4733,7 @@ export declare interface FilePickerButtonProps {
     'data-testid'?: string;
 }
 
-export declare function FileUploadDrop({ accept, maxSize, multiple, onFiles, onError, disabled, label, className, 'data-testid': testId, inputTestId, inputProps, }: FileUploadDropProps): JSX.Element;
+export declare function FileUploadDrop({ accept, maxSize, multiple, onFiles, onError, disabled, label, hint, compact, className, 'data-testid': testId, inputTestId, inputProps, }: FileUploadDropProps): JSX.Element;
 
 export declare interface FileUploadDropProps {
     /** Comma-separated MIME types or extensions, e.g. "image/*,.pdf" */
@@ -4746,6 +4746,19 @@ export declare interface FileUploadDropProps {
     disabled?: boolean;
     /** Custom drop-zone label */
     label?: string;
+    /**
+     * The muted line under the label (since 2.559.0). Default: the `accept`
+     * string and the size limit ("image/*,.pdf · Up to 10.0 MB"), which reads
+     * as a file pattern rather than words. Pass words ("PDF, up to 10 MB") to
+     * replace it, or `false` for no line. `accept` still filters the files.
+     */
+    hint?: ReactNode | false;
+    /**
+     * One short row instead of the tall zone (since 2.559.0): the icon beside
+     * the label, for a replace or add-another action under content that is
+     * already shown.
+     */
+    compact?: boolean;
     className?: string;
     'data-testid'?: string;
     /**
@@ -11845,7 +11858,7 @@ export declare interface SubNavItem {
     groupScrollAfter?: number;
 }
 
-export declare function SubNavLayout({ title, items, compactHeader, railContent, contentPadding, titleAction, railHeader, railWidth, storageKey, secondaryTitle, secondaryItems, secondaryStorageKey, secondaryRailWidth, renderNavItem, railLabel, contentAs, contentLabel, collapsed, narrow: narrowProp, children, }: SubNavLayoutProps): JSX.Element;
+export declare function SubNavLayout({ title, items, compactHeader, railContent, contentPadding, titleAction, railHeader, railWidth, storageKey, secondaryTitle, secondaryItems, secondaryStorageKey, secondaryRailWidth, renderNavItem, railLabel, contentAs, contentLabel, collapsed, narrow: narrowProp, stripActions, children, }: SubNavLayoutProps): JSX.Element;
 
 export declare interface SubNavLayoutProps {
     /** Section title shown at top of the rail. */
@@ -11935,6 +11948,13 @@ export declare interface SubNavLayoutProps {
      * rail. Omitted: the rails sit beside the content at every width.
      */
     narrow?: boolean;
+    /**
+     * With `narrow` (since 2.559.0): controls drawn at the end of the narrow
+     * strip, since `railHeader` (an agent picker, a [+ New] button) is part of
+     * the rail and hides with it under 40rem. Pass the one or two controls a
+     * phone still needs; they stay in reach while the links scroll sideways.
+     */
+    stripActions?: ReactNode;
     /**
      * The main content area. When used with React Router, omit this and pass an
      * `<Outlet />` as children, or leave empty if the router renders children

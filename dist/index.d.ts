@@ -1888,6 +1888,27 @@ export declare interface AttachmentBubbleProps {
     className?: string;
 }
 
+export declare function AttachmentImageViewer({ image, src, error, onDismissError, onDownload, onGoToMessage, onClose, className, 'data-testid': testId, }: AttachmentImageViewerProps): JSX.Element | null;
+
+export declare interface AttachmentImageViewerProps {
+    /** The image being viewed, or null for none (the viewer renders nothing unless `error`). */
+    image: {
+        name: string;
+        messageId?: string | null;
+    } | null;
+    /** The image's displayable source; null or undefined while it loads ("Loading <name>…"). */
+    src?: string | null;
+    /** Why the image could not be opened. Shown above the picture, dismissible with `onDismissError`. */
+    error?: string | null;
+    onDismissError?: () => void;
+    onDownload?: () => void;
+    /** Wired, "Go to the message" shows when `image.messageId` is set; the viewer closes after it. */
+    onGoToMessage?: (messageId: string) => void;
+    onClose: () => void;
+    className?: string;
+    'data-testid'?: string;
+}
+
 export declare function AttachToggle({ attached, onToggle, labels, size, tabIndex, className, 'aria-label': ariaLabel, 'data-testid': testId, }: AttachToggleProps): JSX.Element;
 
 export declare interface AttachToggleProps {
@@ -6974,7 +6995,9 @@ declare interface ComposerStatus {
      * (`text-xs`), instead of one 11px line cut with an ellipsis; a `danger`
      * line is also set in the danger colour. For a refusal or an error the
      * reader must be able to read in full, notably in `presentation="prompt"`.
-     * Default false (one truncated line). Since 2.553.0.
+     * Default: true for a `danger` or `warning` line (since 2.559.0: a
+     * refusal is never cut to one faint line, CO-9), false otherwise (one
+     * truncated line). Since 2.553.0.
      */
     wrap?: boolean;
     'data-testid'?: string;
@@ -11650,7 +11673,7 @@ export declare interface FilePickerButtonProps {
     'data-testid'?: string;
 }
 
-export declare function FileUploadDrop({ accept, maxSize, multiple, onFiles, onError, disabled, label, className, 'data-testid': testId, inputTestId, inputProps, }: FileUploadDropProps): JSX.Element;
+export declare function FileUploadDrop({ accept, maxSize, multiple, onFiles, onError, disabled, label, hint, compact, className, 'data-testid': testId, inputTestId, inputProps, }: FileUploadDropProps): JSX.Element;
 
 export declare interface FileUploadDropProps {
     /** Comma-separated MIME types or extensions, e.g. "image/*,.pdf" */
@@ -11663,6 +11686,19 @@ export declare interface FileUploadDropProps {
     disabled?: boolean;
     /** Custom drop-zone label */
     label?: string;
+    /**
+     * The muted line under the label (since 2.559.0). Default: the `accept`
+     * string and the size limit ("image/*,.pdf · Up to 10.0 MB"), which reads
+     * as a file pattern rather than words. Pass words ("PDF, up to 10 MB") to
+     * replace it, or `false` for no line. `accept` still filters the files.
+     */
+    hint?: ReactNode | false;
+    /**
+     * One short row instead of the tall zone (since 2.559.0): the icon beside
+     * the label, for a replace or add-another action under content that is
+     * already shown.
+     */
+    compact?: boolean;
     className?: string;
     'data-testid'?: string;
     /**
@@ -16921,8 +16957,8 @@ export declare interface MessageReaction {
     displayName?: string;
 }
 
-/** The in-row confirmation `ChatPanel` opens for "Remove message". */
-export declare function MessageRemoveConfirm({ onConfirm, onCancel, requireReason, 'data-testid': testId, }: MessageRemoveConfirmProps): JSX.Element;
+/** The in-row confirmation `ChatPanel` opens for "Remove message" and the author's "Delete message". */
+export declare function MessageRemoveConfirm({ onConfirm, onCancel, requireReason, question, confirmLabel, busyLabel, reason: askReason, 'data-testid': testId, }: MessageRemoveConfirmProps): JSX.Element;
 
 export declare interface MessageRemoveConfirmProps {
     /** Resolves once the server has removed it; rejects with a reason to show. */
@@ -16930,6 +16966,17 @@ export declare interface MessageRemoveConfirmProps {
     onCancel: () => void;
     /** Must a reason be given before Remove is enabled? Default false. */
     requireReason?: boolean;
+    /**
+     * The question, the button and its busy word (since 2.559.0), so the same
+     * in-row step asks an author's own "Delete" (no modal): `question`
+     * "Delete this message for everyone?", `confirmLabel` "Delete",
+     * `busyLabel` "Deleting…". Defaults are the moderator's Remove.
+     */
+    question?: string;
+    confirmLabel?: string;
+    busyLabel?: string;
+    /** Ask for a reason (default true). An author deleting their own words gives none. */
+    reason?: boolean;
     'data-testid'?: string;
 }
 
@@ -26959,7 +27006,7 @@ export declare interface SubNavItem {
     groupScrollAfter?: number;
 }
 
-export declare function SubNavLayout({ title, items, compactHeader, railContent, contentPadding, titleAction, railHeader, railWidth, storageKey, secondaryTitle, secondaryItems, secondaryStorageKey, secondaryRailWidth, renderNavItem, railLabel, contentAs, contentLabel, collapsed, narrow: narrowProp, children, }: SubNavLayoutProps): JSX.Element;
+export declare function SubNavLayout({ title, items, compactHeader, railContent, contentPadding, titleAction, railHeader, railWidth, storageKey, secondaryTitle, secondaryItems, secondaryStorageKey, secondaryRailWidth, renderNavItem, railLabel, contentAs, contentLabel, collapsed, narrow: narrowProp, stripActions, children, }: SubNavLayoutProps): JSX.Element;
 
 export declare interface SubNavLayoutProps {
     /** Section title shown at top of the rail. */
@@ -27049,6 +27096,13 @@ export declare interface SubNavLayoutProps {
      * rail. Omitted: the rails sit beside the content at every width.
      */
     narrow?: boolean;
+    /**
+     * With `narrow` (since 2.559.0): controls drawn at the end of the narrow
+     * strip, since `railHeader` (an agent picker, a [+ New] button) is part of
+     * the rail and hides with it under 40rem. Pass the one or two controls a
+     * phone still needs; they stay in reach while the links scroll sideways.
+     */
+    stripActions?: ReactNode;
     /**
      * The main content area. When used with React Router, omit this and pass an
      * `<Outlet />` as children, or leave empty if the router renders children

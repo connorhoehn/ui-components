@@ -997,7 +997,9 @@ export declare interface ComposerStatus {
      * (`text-xs`), instead of one 11px line cut with an ellipsis; a `danger`
      * line is also set in the danger colour. For a refusal or an error the
      * reader must be able to read in full, notably in `presentation="prompt"`.
-     * Default false (one truncated line). Since 2.553.0.
+     * Default: true for a `danger` or `warning` line (since 2.559.0: a
+     * refusal is never cut to one faint line, CO-9), false otherwise (one
+     * truncated line). Since 2.553.0.
      */
     wrap?: boolean;
     'data-testid'?: string;

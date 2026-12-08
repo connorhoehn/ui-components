@@ -1,4 +1,4 @@
-import { n as e, t } from "./useWebSocket-D4PAHlj8.js";
+import { n as e, t } from "./useWebSocket-CGc0yRhM.js";
 import { f as n, n as r, s as i } from "./Button-DwPf_9pb.js";
 import { t as a } from "./Chip-DVGdTxaN.js";
 import { n as o, t as s } from "./Stack-BPtkNzDm.js";
@@ -8,38 +8,38 @@ import { t as u } from "./IconButton-BmDqeC-b.js";
 import { bt as d, m as f, mt as p } from "./Icons-DmqMEcux.js";
 import { i as m } from "./MediaIcons-_ai5Til2.js";
 import { n as h, r as g } from "./ErrorBoundary-CMvKQGTs.js";
-import { t as _ } from "./Badge-CoS1XhYu.js";
-import { t as v } from "./Banner-Cm2vSbjx.js";
-import { t as y } from "./Modal-CEcJQMxG.js";
-import { t as b } from "./Input-BQkB3poA.js";
-import { t as x } from "./Select-BR15hdPo.js";
-import { t as S } from "./InlinePopover-C-Dtxban.js";
-import { t as C } from "./DropdownMenu-Dgz0lLRW.js";
-import { t as w } from "./EmptyState-BUeW7XOr.js";
-import { t as T } from "./ErrorState-Cfh63LhO.js";
+import { t as _ } from "./Banner-Cm2vSbjx.js";
+import { t as v } from "./Modal-CEcJQMxG.js";
+import { t as y } from "./Input-BQkB3poA.js";
+import { t as b } from "./Select-BR15hdPo.js";
+import { t as x } from "./InlinePopover-C-Dtxban.js";
+import { t as S } from "./DropdownMenu-Dgz0lLRW.js";
+import { t as C } from "./EmptyState-BUeW7XOr.js";
+import { t as w } from "./ErrorState-Cfh63LhO.js";
 import { t as ee } from "./LoadingState-D19sK4DN.js";
-import { t as te } from "./SegmentedControl-CKdSbD8t.js";
-import { n as ne } from "./Tabs-B66rLWOf.js";
-import { n as re } from "./Avatar-BWzSZ73h.js";
-import { t as ie } from "./Textarea-BFOSFiBI.js";
+import { t as T } from "./SegmentedControl-CKdSbD8t.js";
+import { n as te } from "./Tabs-B66rLWOf.js";
+import { n as ne } from "./Avatar-BWzSZ73h.js";
+import { t as re } from "./Textarea-BFOSFiBI.js";
 import { t as E } from "./InlineAlert-DoLPfet9.js";
-import { t as D } from "./CardHeader--V2WcTQ0.js";
-import { n as O } from "./NumberInput-BmErwgSn.js";
-import { t as k } from "./Breadcrumbs-BALh6O9m.js";
-import { t as A } from "./PresenceAvatars-g_VszLJh.js";
+import { t as ie } from "./CardHeader--V2WcTQ0.js";
+import { n as D } from "./NumberInput-BmErwgSn.js";
+import { t as O } from "./Breadcrumbs-BALh6O9m.js";
+import { t as k } from "./PresenceAvatars-g_VszLJh.js";
+import { t as A } from "./Badge-sdVNYA8L.js";
 import { o as ae, s as oe, t as se } from "./VerdictChip-BgZahejN.js";
 import { t as ce } from "./MetaLine-B5U6Ewxz.js";
 import { t as le } from "./Checkbox-tmvdkINV.js";
 import { n as ue } from "./FileKindMark-DtRZ2Gh4.js";
 import { t as j } from "./activationKey-CjbL3LUv.js";
 import { A as M, k as N } from "./renderers-BAb33LuX.js";
-import { $ as P, $t as de, A as F, An as I, At as fe, B as L, Bn as R, Bt as z, C as B, Cn as pe, Ct as me, D as he, Dn as ge, Dt as _e, E as ve, En as ye, Et as be, F as xe, Fn as Se, Ft as Ce, G as we, Gt as Te, H as Ee, Ht as De, I as Oe, In as ke, It as Ae, J as je, Jt as Me, K as Ne, Kt as Pe, L as Fe, Ln as Ie, Lt as Le, M as Re, Mn as ze, Mt as Be, N as Ve, Nn as He, Nt as Ue, O as We, On as Ge, Ot as Ke, P as qe, Pn as Je, Pt as Ye, Q as Xe, Qt as Ze, R as Qe, Rn as $e, Rt as et, S as tt, Sn as nt, St as rt, T as it, Tn as at, Tt as ot, U as st, Ut as ct, V as lt, Vn as ut, Vt as dt, W as ft, Wt as pt, X as mt, Xt as ht, Y as gt, Yt as _t, Z as vt, Zt as yt, _ as bt, _n as xt, _t as St, a as Ct, an as wt, at as Tt, b as Et, bn as Dt, bt as Ot, c as kt, cn as At, ct as jt, d as Mt, dn as Nt, dt as Pt, en as Ft, et as It, f as Lt, fn as Rt, ft as zt, g as Bt, gn as Vt, gt as Ht, h as Ut, hn as Wt, ht as Gt, i as Kt, in as qt, it as Jt, j as Yt, jn as Xt, jt as Zt, k as Qt, kn as $t, kt as en, l as tn, ln as nn, lt as rn, m as an, mn as on, mt as sn, n as cn, nn as ln, nt as un, o as dn, on as fn, ot as pn, p as mn, pn as hn, pt as gn, q as _n, qt as vn, r as yn, rn as bn, rt as xn, s as Sn, sn as Cn, st as wn, t as Tn, tn as En, tt as Dn, u as On, un as kn, ut as An, v as jn, vn as Mn, vt as Nn, w as Pn, wn as Fn, wt as In, x as Ln, xn as Rn, xt as zn, y as Bn, yn as Vn, yt as Hn, z as Un, zn as Wn, zt as Gn } from "./ProposedEditStrip-Q1t8aEJP.js";
+import { $ as P, $t as de, A as F, An as I, At as fe, B as L, Bn as R, Bt as z, C as B, Cn as pe, Ct as me, D as he, Dn as ge, Dt as _e, E as ve, En as ye, Et as be, F as xe, Fn as Se, Ft as Ce, G as we, Gt as Te, H as Ee, Ht as De, I as Oe, In as ke, It as Ae, J as je, Jt as Me, K as Ne, Kt as Pe, L as Fe, Ln as Ie, Lt as Le, M as Re, Mn as ze, Mt as Be, N as Ve, Nn as He, Nt as Ue, O as We, On as Ge, Ot as Ke, P as qe, Pn as Je, Pt as Ye, Q as Xe, Qt as Ze, R as Qe, Rn as $e, Rt as et, S as tt, Sn as nt, St as rt, T as it, Tn as at, Tt as ot, U as st, Ut as ct, V as lt, Vn as ut, Vt as dt, W as ft, Wt as pt, X as mt, Xt as ht, Y as gt, Yt as _t, Z as vt, Zt as yt, _ as bt, _n as xt, _t as St, a as Ct, an as wt, at as Tt, b as Et, bn as Dt, bt as Ot, c as kt, cn as At, ct as jt, d as Mt, dn as Nt, dt as Pt, en as Ft, et as It, f as Lt, fn as Rt, ft as zt, g as Bt, gn as Vt, gt as Ht, h as Ut, hn as Wt, ht as Gt, i as Kt, in as qt, it as Jt, j as Yt, jn as Xt, jt as Zt, k as Qt, kn as $t, kt as en, l as tn, ln as nn, lt as rn, m as an, mn as on, mt as sn, n as cn, nn as ln, nt as un, o as dn, on as fn, ot as pn, p as mn, pn as hn, pt as gn, q as _n, qt as vn, r as yn, rn as bn, rt as xn, s as Sn, sn as Cn, st as wn, t as Tn, tn as En, tt as Dn, u as On, un as kn, ut as An, v as jn, vn as Mn, vt as Nn, w as Pn, wn as Fn, wt as In, x as Ln, xn as Rn, xt as zn, y as Bn, yn as Vn, yt as Hn, z as Un, zn as Wn, zt as Gn } from "./ProposedEditStrip-BB2rSNBo.js";
 import { a as Kn, c as qn, d as Jn, f as Yn, h as Xn, i as Zn, l as Qn, m as $n, n as er, o as tr, p as nr, r as rr, s as ir, t as ar, u as or } from "./TiptapEditor-YQv6sB-9.js";
 import { i as sr, n as cr, r as lr, t as ur } from "./FloatingComposerDock-DWGsFjIv.js";
-import { A as dr, B as fr, C as pr, D as mr, E as hr, F as gr, G as _r, H as vr, I as yr, J as br, K as xr, L as Sr, M as Cr, N as wr, O as Tr, P as Er, R as Dr, S as Or, T as kr, U as Ar, V as jr, W as Mr, _ as Nr, a as Pr, b as Fr, c as Ir, d as Lr, f as Rr, g as zr, h as Br, i as Vr, j as Hr, k as Ur, l as Wr, m as Gr, o as Kr, p as qr, q as Jr, r as Yr, s as Xr, t as Zr, u as Qr, v as $r, w as ei, x as ti, y as ni, z as ri } from "./DocumentEditorPage-DNhz8U2P.js";
+import { A as dr, B as fr, C as pr, D as mr, E as hr, F as gr, G as _r, H as vr, I as yr, J as br, K as xr, L as Sr, M as Cr, N as wr, O as Tr, P as Er, R as Dr, S as Or, T as kr, U as Ar, V as jr, W as Mr, _ as Nr, a as Pr, b as Fr, c as Ir, d as Lr, f as Rr, g as zr, h as Br, i as Vr, j as Hr, k as Ur, l as Wr, m as Gr, o as Kr, p as qr, q as Jr, r as Yr, s as Xr, t as Zr, u as Qr, v as $r, w as ei, x as ti, y as ni, z as ri } from "./DocumentEditorPage-DjhAZy-v.js";
 import { C as ii, S as ai, T as oi, _ as si, a as ci, b as li, c as ui, d as di, f as fi, g as pi, h as mi, i as hi, l as gi, m as _i, n as vi, o as yi, p as bi, r as xi, s as Si, t as Ci, u as wi, v as Ti, w as Ei, x as Di, y as Oi } from "./useDocumentImageUpload-D2LMIzmR.js";
 import { i as ki } from "./ConversationInputs-U5UzvEKk.js";
-import { r as Ai } from "./RichChatComposer-YLZCH7ah.js";
+import { r as Ai } from "./RichChatComposer-CNs8G5Mk.js";
 import { forwardRef as ji, useCallback as V, useEffect as H, useId as Mi, useImperativeHandle as Ni, useMemo as U, useRef as W, useState as G } from "react";
 import { Fragment as K, jsx as q, jsxs as J } from "react/jsx-runtime";
 import * as Pi from "yjs";
@@ -381,8 +381,8 @@ function pa({ gatewayUrl: r, docId: i, authToken: a, channel: o, user: s, fragme
 		documentId: i,
 		ws: b,
 		onMessage: _
-	}), w = U(() => x ? x.getXmlFragment(c) : null, [x, c]), T = !!x && !!w && (m !== !0 || C), ee = W(!1);
-	return !ee.current && T && w && x && (ee.current = !0, f?.(w, x)), T ? /* @__PURE__ */ q("div", {
+	}), w = U(() => x ? x.getXmlFragment(c) : null, [x, c]), ee = !!x && !!w && (m !== !0 || C), T = W(!1);
+	return !T.current && ee && w && x && (T.current = !0, f?.(w, x)), ee ? /* @__PURE__ */ q("div", {
 		className: n(d),
 		children: /* @__PURE__ */ q(ar, {
 			fragment: w,
@@ -559,7 +559,7 @@ function va({ item: e, onAck: t, onReject: r }) {
 				]
 			}), i && /* @__PURE__ */ J("div", {
 				className: n("mt-2"),
-				children: [/* @__PURE__ */ q(ie, {
+				children: [/* @__PURE__ */ q(re, {
 					value: o,
 					onChange: (e) => s(e.target.value),
 					onKeyDown: (e) => {
@@ -1014,12 +1014,12 @@ var Va = {
 	field: "Field change",
 	prose: "Body text"
 };
-function Ha({ utterance: e, kind: t, status: i, confidence: o, attachState: s, targetLabel: c, targetReason: l, before: u, after: d, edits: f, rationale: p, draftError: m, author: h, category: g, path: _, locationHint: v, verdict: y, verdictStatus: x = "idle", verdictError: S, revision: C, onRereview: w, onAccept: T, onReject: ee, onRedraft: te, onReattach: ne, onConfirmAttachment: ie, className: E, "data-testid": D = "proposal-card" }) {
+function Ha({ utterance: e, kind: t, status: i, confidence: o, attachState: s, targetLabel: c, targetReason: l, before: u, after: d, edits: f, rationale: p, draftError: m, author: h, category: g, path: _, locationHint: v, verdict: b, verdictStatus: x = "idle", verdictError: S, revision: C, onRereview: w, onAccept: ee, onReject: T, onRedraft: te, onReattach: re, onConfirmAttachment: E, className: ie, "data-testid": D = "proposal-card" }) {
 	let [O, k] = G(!1), [A, ce] = G(null), [le, ue] = G(!1), [j, M] = G(""), N = i === "applied", P = i === "rejected", de = N || P;
 	async function F() {
 		k(!0), ce(null);
 		try {
-			let e = await T();
+			let e = await ee();
 			ce(e);
 		} catch (e) {
 			ce({
@@ -1038,7 +1038,7 @@ function Ha({ utterance: e, kind: t, status: i, confidence: o, attachState: s, t
 		"data-testid": D,
 		"data-status": i,
 		"data-confidence": o,
-		className: n("flex flex-col gap-3 rounded-lg border bg-surface p-3", N ? "border-success-border" : "border-border", P && "opacity-60", E),
+		className: n("flex flex-col gap-3 rounded-lg border bg-surface p-3", N ? "border-success-border" : "border-border", P && "opacity-60", ie),
 		children: [
 			/* @__PURE__ */ J("div", {
 				className: "flex flex-wrap items-center gap-2",
@@ -1051,7 +1051,7 @@ function Ha({ utterance: e, kind: t, status: i, confidence: o, attachState: s, t
 					h && /* @__PURE__ */ J("span", {
 						className: "flex min-w-0 items-center gap-1.5",
 						"data-testid": `${D}-requester`,
-						children: [/* @__PURE__ */ q(re, {
+						children: [/* @__PURE__ */ q(ne, {
 							name: h.name,
 							size: 18,
 							...h.avatarUrl ? { src: h.avatarUrl } : {}
@@ -1135,7 +1135,7 @@ function Ha({ utterance: e, kind: t, status: i, confidence: o, attachState: s, t
 				"data-testid": `${D}-diff`
 			}),
 			i !== "drafting" && /* @__PURE__ */ q(se, {
-				verdict: y,
+				verdict: b,
 				status: x,
 				error: S,
 				revision: C,
@@ -1194,19 +1194,19 @@ function Ha({ utterance: e, kind: t, status: i, confidence: o, attachState: s, t
 						"data-testid": `${D}-rereview`,
 						children: "Re-run review"
 					}),
-					ne && /* @__PURE__ */ q(r, {
+					re && /* @__PURE__ */ q(r, {
 						size: "sm",
 						variant: "ghost",
 						disabled: O,
-						onClick: ne,
+						onClick: re,
 						"data-testid": `${D}-reattach`,
 						children: "Move…"
 					}),
-					ie && s === "author_only" && /* @__PURE__ */ q(r, {
+					E && s === "author_only" && /* @__PURE__ */ q(r, {
 						size: "sm",
 						variant: "secondary",
 						disabled: O,
-						onClick: ie,
+						onClick: E,
 						"data-testid": `${D}-confirm`,
 						children: "Right place"
 					})
@@ -1220,7 +1220,7 @@ function Ha({ utterance: e, kind: t, status: i, confidence: o, attachState: s, t
 						htmlFor: `${D}-reason`,
 						children: "Why? (optional — helps the next draft)"
 					}),
-					/* @__PURE__ */ q(b, {
+					/* @__PURE__ */ q(y, {
 						id: `${D}-reason`,
 						size: "sm",
 						value: j,
@@ -1233,7 +1233,7 @@ function Ha({ utterance: e, kind: t, status: i, confidence: o, attachState: s, t
 							size: "sm",
 							variant: "danger",
 							onClick: () => {
-								ee(j), ue(!1);
+								T(j), ue(!1);
 							},
 							"data-testid": `${D}-reject-confirm`,
 							children: "Reject proposal"
@@ -1252,7 +1252,7 @@ function Ha({ utterance: e, kind: t, status: i, confidence: o, attachState: s, t
 //#endregion
 //#region src/components/doc-editor/WorkItemRow.tsx
 function Ua({ itemId: e, utterance: t, unplaced: i = !1, targetLabel: o, reason: s, contextSplit: c, drafting: u = !1, draftError: d, candidates: f, sections: p, onPropose: m, onAttach: h, onDismiss: g, className: _, "data-testid": v = `work-item-${e}` }) {
-	let y = [...f ?? []].sort((e, t) => t.score - e.score), b = new Set(y.map((e) => e.sectionId)), S = p.filter((e) => !b.has(e.id));
+	let y = [...f ?? []].sort((e, t) => t.score - e.score), x = new Set(y.map((e) => e.sectionId)), S = p.filter((e) => !x.has(e.id));
 	return /* @__PURE__ */ q(l, {
 		padding: "sm",
 		className: _,
@@ -1331,7 +1331,7 @@ function Ua({ itemId: e, utterance: t, unplaced: i = !1, targetLabel: o, reason:
 					children: [/* @__PURE__ */ q("span", {
 						className: "text-[11px] uppercase tracking-wide text-text-tertiary",
 						children: "Or file it under"
-					}), /* @__PURE__ */ q(x, {
+					}), /* @__PURE__ */ q(b, {
 						size: "sm",
 						value: "",
 						placeholder: "Choose a section…",
@@ -1383,9 +1383,9 @@ function Ja({ threads: e, containerRef: t, hoverDelayMs: n = 140, hoverEnabled: 
 		openComment: (e, t) => b(e, t, "click"),
 		close: y
 	}), [b, y]);
-	let x = W(null), C = d?.id ?? null;
+	let S = W(null), C = d?.id ?? null;
 	H(() => {
-		x.current !== C && (x.current = C, o?.(C));
+		S.current !== C && (S.current = C, o?.(C));
 	}, [C, o]), H(() => v, [v]), H(() => {
 		let e = t?.current;
 		if (!e) return;
@@ -1418,10 +1418,10 @@ function Ja({ threads: e, containerRef: t, hoverDelayMs: n = 140, hoverEnabled: 
 		y,
 		v
 	]);
-	let w = C ? g.get(C) ?? null : null, T = (e) => () => {
+	let w = C ? g.get(C) ?? null : null, ee = (e) => () => {
 		w && (e?.(w.id), y());
 	};
-	return /* @__PURE__ */ q(S, {
+	return /* @__PURE__ */ q(x, {
 		trigger: p,
 		open: !!w,
 		onClose: y,
@@ -1443,7 +1443,7 @@ function Ja({ threads: e, containerRef: t, hoverDelayMs: n = 140, hoverEnabled: 
 				/* @__PURE__ */ J("div", {
 					className: "flex items-center gap-2",
 					children: [
-						/* @__PURE__ */ q(re, {
+						/* @__PURE__ */ q(ne, {
 							name: w.author,
 							size: 20,
 							color: w.color
@@ -1482,13 +1482,13 @@ function Ja({ threads: e, containerRef: t, hoverDelayMs: n = 140, hoverEnabled: 
 						children: [s && /* @__PURE__ */ q(r, {
 							size: "sm",
 							variant: "ghost",
-							onClick: T(s),
+							onClick: ee(s),
 							"data-testid": `${u}-open`,
 							children: "Open thread"
 						}), c && !w.resolved && /* @__PURE__ */ q(r, {
 							size: "sm",
 							variant: "ghost",
-							onClick: T(c),
+							onClick: ee(c),
 							"data-testid": `${u}-resolve`,
 							children: "Resolve"
 						})]
@@ -1644,7 +1644,7 @@ function ro({ open: e, onClose: t, documentTitle: n, people: i, generalAccess: a
 		let e = p.trim();
 		!e || !l || (l(e), m(""));
 	};
-	return /* @__PURE__ */ q(y, {
+	return /* @__PURE__ */ q(v, {
 		open: e,
 		onClose: t,
 		title: n ? `Share “${n}”` : "Share",
@@ -1686,7 +1686,7 @@ function ro({ open: e, onClose: t, documentTitle: n, people: i, generalAccess: a
 						className: "flex items-center gap-2",
 						"data-testid": `${f}-person`,
 						children: [
-							/* @__PURE__ */ q(re, {
+							/* @__PURE__ */ q(ne, {
 								name: e.displayName,
 								size: 26,
 								...e.avatarUrl ? { src: e.avatarUrl } : {}
@@ -1699,7 +1699,7 @@ function ro({ open: e, onClose: t, documentTitle: n, people: i, generalAccess: a
 								className: "text-xs text-text-tertiary",
 								"data-testid": `${f}-role-static`,
 								children: e.role === "owner" ? "Owner" : e.role
-							}) : /* @__PURE__ */ q(x, {
+							}) : /* @__PURE__ */ q(b, {
 								size: "sm",
 								variant: "ghost",
 								value: e.role,
@@ -1719,7 +1719,7 @@ function ro({ open: e, onClose: t, documentTitle: n, people: i, generalAccess: a
 					children: [/* @__PURE__ */ q("span", {
 						className: "text-xs font-medium text-text-secondary",
 						children: "General access"
-					}), /* @__PURE__ */ q(x, {
+					}), /* @__PURE__ */ q(b, {
 						size: "md",
 						value: a,
 						onChange: (e) => s?.(e.target.value),
@@ -1782,7 +1782,7 @@ function ao({ mode: e, onModeChange: t, showViewing: r = !0, openCount: a = null
 		className: n("inline-flex items-center gap-2", o && "pointer-events-none opacity-50", s),
 		children: [/* @__PURE__ */ q(i, {
 			density: "compact",
-			children: /* @__PURE__ */ q(te, {
+			children: /* @__PURE__ */ q(T, {
 				options: l,
 				value: e,
 				"aria-label": "What your typing does",
@@ -1862,7 +1862,7 @@ function mo({ kind: e, author: t, when: i = null, context: a, deletedText: o = "
 						"aria-label": `Select suggestion by ${t.trim() || "unknown author"}`,
 						"data-testid": `${y}-select`
 					}),
-					/* @__PURE__ */ q(re, {
+					/* @__PURE__ */ q(ne, {
 						name: b,
 						size: 20
 					}),
@@ -2699,7 +2699,7 @@ function Es(e) {
 }
 //#endregion
 //#region src/components/doc-editor/SuggestionReviewList.tsx
-function Ds({ count: e, children: t, onAcceptAll: o, onRejectAll: s, acceptLabel: c = "Accept all", selectedCount: u, error: d = null, headerExtra: f, emptyTitle: p = "No suggestions", emptyBody: m = "Proposed changes to this document show up here for review.", title: h = "Suggestions", variant: g = "card", className: _, "data-testid": y = "suggestion-review-list" }) {
+function Ds({ count: e, children: t, onAcceptAll: o, onRejectAll: s, acceptLabel: c = "Accept all", selectedCount: u, error: d = null, headerExtra: f, emptyTitle: p = "No suggestions", emptyBody: m = "Proposed changes to this document show up here for review.", title: h = "Suggestions", variant: g = "card", className: v, "data-testid": y = "suggestion-review-list" }) {
 	let b = e > 0 && (o || s), x = b || f ? /* @__PURE__ */ J("span", {
 		className: "flex items-center gap-1.5",
 		children: [
@@ -2722,7 +2722,7 @@ function Ds({ count: e, children: t, onAcceptAll: o, onRejectAll: s, acceptLabel
 		]
 	}) : void 0, S = /* @__PURE__ */ J(K, { children: [d && /* @__PURE__ */ q("div", {
 		className: n("pt-2", g === "card" && "px-3"),
-		children: /* @__PURE__ */ q(v, {
+		children: /* @__PURE__ */ q(_, {
 			variant: "error",
 			layout: "stacked",
 			"data-testid": `${y}-error`,
@@ -2730,7 +2730,7 @@ function Ds({ count: e, children: t, onAcceptAll: o, onRejectAll: s, acceptLabel
 		})
 	}), e === 0 ? /* @__PURE__ */ q(i, {
 		density: "compact",
-		children: /* @__PURE__ */ q(w, {
+		children: /* @__PURE__ */ q(C, {
 			title: p,
 			body: m,
 			testId: `${y}-empty`
@@ -2741,7 +2741,7 @@ function Ds({ count: e, children: t, onAcceptAll: o, onRejectAll: s, acceptLabel
 		children: t
 	})] });
 	return g === "pane" ? /* @__PURE__ */ J("div", {
-		className: n("flex min-h-0 flex-1 flex-col", _),
+		className: n("flex min-h-0 flex-1 flex-col", v),
 		"data-testid": y,
 		"data-variant": "pane",
 		children: [/* @__PURE__ */ J("div", {
@@ -2757,9 +2757,9 @@ function Ds({ count: e, children: t, onAcceptAll: o, onRejectAll: s, acceptLabel
 		})]
 	}) : /* @__PURE__ */ J(l, {
 		padding: "none",
-		className: n("overflow-hidden", _),
+		className: n("overflow-hidden", v),
 		"data-testid": y,
-		children: [/* @__PURE__ */ q(D, {
+		children: [/* @__PURE__ */ q(ie, {
 			title: h,
 			meta: /* @__PURE__ */ q(a, {
 				tone: "neutral",
@@ -2824,7 +2824,7 @@ function Os({ request: e, onDecide: t, onWithdraw: n }) {
 					tone: "error",
 					children: d
 				}),
-				t && e.state === "pending" && /* @__PURE__ */ J(K, { children: [/* @__PURE__ */ q(ie, {
+				t && e.state === "pending" && /* @__PURE__ */ J(K, { children: [/* @__PURE__ */ q(re, {
 					value: i,
 					onChange: (e) => c(e.target.value),
 					rows: 2,
@@ -2860,10 +2860,10 @@ function Os({ request: e, onDecide: t, onWithdraw: n }) {
 	});
 }
 function ks({ requests: e, reviewers: t = [], currentUserId: n, loading: i, error: a, onRefresh: c, onRequest: l, onDecide: u, onWithdraw: d }) {
-	let [f, p] = G(""), [m, g] = G(""), [_, v] = G(!0), [y, b] = G(!1), [S, C] = G(null), w = W(!1);
-	async function T() {
+	let [f, p] = G(""), [m, g] = G(""), [_, v] = G(!0), [y, x] = G(!1), [S, C] = G(null), w = W(!1);
+	async function ee() {
 		if (!(!l || !t.some((e) => e.id === f) || w.current)) {
-			w.current = !0, b(!0), C(null);
+			w.current = !0, x(!0), C(null);
 			try {
 				await l({
 					reviewerId: f,
@@ -2873,7 +2873,7 @@ function ks({ requests: e, reviewers: t = [], currentUserId: n, loading: i, erro
 			} catch (e) {
 				C(e instanceof Error ? e.message : "The review could not be requested.");
 			} finally {
-				w.current = !1, b(!1);
+				w.current = !1, x(!1);
 			}
 		}
 	}
@@ -2887,7 +2887,7 @@ function ks({ requests: e, reviewers: t = [], currentUserId: n, loading: i, erro
 			l && /* @__PURE__ */ J(o, {
 				gap: "sm",
 				children: [
-					/* @__PURE__ */ q(x, {
+					/* @__PURE__ */ q(b, {
 						"aria-label": "Reviewer",
 						placeholder: "Choose a reviewer",
 						value: f,
@@ -2898,7 +2898,7 @@ function ks({ requests: e, reviewers: t = [], currentUserId: n, loading: i, erro
 						})),
 						onChange: (e) => p(e.target.value)
 					}),
-					/* @__PURE__ */ q(ie, {
+					/* @__PURE__ */ q(re, {
 						"aria-label": "Review request note",
 						placeholder: "What should they review?",
 						rows: 2,
@@ -2923,7 +2923,7 @@ function ks({ requests: e, reviewers: t = [], currentUserId: n, loading: i, erro
 					/* @__PURE__ */ q(r, {
 						size: "sm",
 						disabled: y || i || !t.some((e) => e.id === f),
-						onClick: () => void T(),
+						onClick: () => void ee(),
 						children: y ? "Requesting…" : "Request review"
 					})
 				]
@@ -2982,7 +2982,7 @@ function js({ filled: e }) {
 		children: /* @__PURE__ */ q("path", { d: "M8 1.9l1.8 3.7 4.1.6-3 2.9.7 4.1L8 11.3l-3.6 1.9.7-4.1-3-2.9 4.1-.6L8 1.9Z" })
 	});
 }
-function Ms({ breadcrumbs: e, title: t, onTitleChange: r, titleLabel: i = "File name", kind: o, starred: s = !1, onStarredChange: c, statusPill: l, path: d, crumbsTrailing: p, subtitle: m, metaBar: h, participants: g, onParticipantClick: v, onFollowParticipant: y, followingParticipantId: b, meta: x, saveState: S, headActions: C, tabs: w, activeTab: T, onTabChange: ee, toolbar: te, children: re, footer: ie, proposal: E, notices: D, surface: ae = "workspace", explorer: oe, workbench: se, label: ce = "Editor", variant: le = "document", itemType: j, itemKey: M, titleSize: N = "md", titleAs: P = "h1", titleOverflow: de = "truncate", tabsTrailing: F, headerInset: I = "editor", className: fe, "data-testid": L = "editor-shell" }) {
+function Ms({ breadcrumbs: e, title: t, onTitleChange: r, titleLabel: i = "File name", kind: o, starred: s = !1, onStarredChange: c, statusPill: l, path: d, crumbsTrailing: p, subtitle: m, metaBar: h, participants: g, onParticipantClick: _, onFollowParticipant: v, followingParticipantId: y, meta: b, saveState: x, headActions: S, tabs: C, activeTab: w, onTabChange: ee, toolbar: T, children: ne, footer: re, proposal: E, notices: ie, surface: ae = "workspace", explorer: oe, workbench: se, label: ce = "Editor", variant: le = "document", itemType: j, itemKey: M, titleSize: N = "md", titleAs: P = "h1", titleOverflow: de = "truncate", tabsTrailing: F, headerInset: I = "editor", className: fe, "data-testid": L = "editor-shell" }) {
 	let R = le === "work-item", z = R && (j || M) ? /* @__PURE__ */ J(K, { children: [j && /* @__PURE__ */ q(a, {
 		size: "sm",
 		tone: "info",
@@ -2992,15 +2992,15 @@ function Ms({ breadcrumbs: e, title: t, onTitleChange: r, titleLabel: i = "File 
 		className: "font-mono text-[12px] text-text-secondary",
 		"data-testid": `${L}-item-key`,
 		children: M
-	})] }) : null, B = z || p != null ? /* @__PURE__ */ J(K, { children: [z, p] }) : null, pe = R && (e && e.length > 0 || B != null), me = N === "lg" ? "text-[26px] font-semibold leading-8" : N === "sm" ? "text-sm font-semibold leading-5" : R ? "text-[22px] font-bold leading-7" : "text-xl font-bold leading-6", he = `${L}-${Mi().replace(/:/g, "")}`, ge = !!w && w.length > 0, _e = ge ? w.some((e) => e.id === T) ? T : w[0].id : void 0, ve = g && g.length > 0 || x != null || !!S, ye = (e) => /* @__PURE__ */ q(ne, {
-		items: w.map((e) => ({
+	})] }) : null, B = z || p != null ? /* @__PURE__ */ J(K, { children: [z, p] }) : null, pe = R && (e && e.length > 0 || B != null), me = N === "lg" ? "text-[26px] font-semibold leading-8" : N === "sm" ? "text-sm font-semibold leading-5" : R ? "text-[22px] font-bold leading-7" : "text-xl font-bold leading-6", he = `${L}-${Mi().replace(/:/g, "")}`, ge = !!C && C.length > 0, _e = ge ? C.some((e) => e.id === w) ? w : C[0].id : void 0, ve = g && g.length > 0 || b != null || !!x, ye = (e) => /* @__PURE__ */ q(te, {
+		items: C.map((e) => ({
 			id: e.id,
 			label: e.label,
 			...e.disabled ? { disabled: !0 } : {},
 			...e.count ? { badge: R ? /* @__PURE__ */ q("span", {
 				"aria-label": `${e.count} in ${e.label}`,
 				children: e.count
-			}) : /* @__PURE__ */ q(_, {
+			}) : /* @__PURE__ */ q(A, {
 				variant: "count",
 				value: e.count,
 				color: "muted",
@@ -3040,7 +3040,7 @@ function Ms({ breadcrumbs: e, title: t, onTitleChange: r, titleLabel: i = "File 
 								"aria-hidden": "true",
 								className: "-ml-1 shrink-0 text-text-tertiary"
 							}),
-							e && e.length > 0 && /* @__PURE__ */ q(k, {
+							e && e.length > 0 && /* @__PURE__ */ q(O, {
 								items: e,
 								maxItems: 4,
 								lastIsCurrent: !1,
@@ -3059,14 +3059,14 @@ function Ms({ breadcrumbs: e, title: t, onTitleChange: r, titleLabel: i = "File 
 								children: B
 							}),
 							/* @__PURE__ */ q("span", { className: "flex-1" }),
-							C && /* @__PURE__ */ q("div", {
+							S && /* @__PURE__ */ q("div", {
 								className: "flex shrink-0 items-center gap-2",
 								"data-testid": `${L}-actions`,
-								children: C
+								children: S
 							})
 						]
 					}),
-					!R && e && e.length > 0 && !p && /* @__PURE__ */ q(k, {
+					!R && e && e.length > 0 && !p && /* @__PURE__ */ q(O, {
 						items: e,
 						maxItems: 4,
 						size: "sm",
@@ -3076,7 +3076,7 @@ function Ms({ breadcrumbs: e, title: t, onTitleChange: r, titleLabel: i = "File 
 					!R && p && /* @__PURE__ */ J("div", {
 						className: "flex min-w-0 items-center gap-2 text-xs [@media(max-height:640px)]:hidden",
 						"data-testid": `${L}-crumbs-row`,
-						children: [e && e.length > 0 && /* @__PURE__ */ q(k, {
+						children: [e && e.length > 0 && /* @__PURE__ */ q(O, {
 							items: e,
 							maxItems: 4,
 							size: "sm",
@@ -3108,7 +3108,7 @@ function Ms({ breadcrumbs: e, title: t, onTitleChange: r, titleLabel: i = "File 
 											/* @__PURE__ */ J("span", {
 												className: "flex min-w-0 max-w-full flex-initial flex-nowrap items-center gap-x-2",
 												"data-testid": `${L}-title-group`,
-												children: [r ? /* @__PURE__ */ q(O, {
+												children: [r ? /* @__PURE__ */ q(D, {
 													value: t,
 													onCommit: r,
 													label: i,
@@ -3136,7 +3136,7 @@ function Ms({ breadcrumbs: e, title: t, onTitleChange: r, titleLabel: i = "File 
 											d && d.length > 0 && /* @__PURE__ */ q("span", {
 												className: "flex min-w-0 flex-1 items-center border-l border-border pl-3",
 												"data-testid": `${L}-path`,
-												children: /* @__PURE__ */ q(k, {
+												children: /* @__PURE__ */ q(O, {
 													items: d,
 													"aria-label": "Document location",
 													maxItems: 4,
@@ -3157,32 +3157,32 @@ function Ms({ breadcrumbs: e, title: t, onTitleChange: r, titleLabel: i = "File 
 										className: "flex min-w-0 flex-wrap items-center gap-2 text-[13px] text-text-tertiary [@media(max-height:640px)]:max-w-[50%] [@media(max-height:640px)]:flex-nowrap",
 										"data-testid": `${L}-byline`,
 										children: [
-											g && g.length > 0 && /* @__PURE__ */ q(A, {
+											g && g.length > 0 && /* @__PURE__ */ q(k, {
 												users: g,
 												size: 22,
 												maxVisible: 4,
-												...v ? { onUserClick: v } : {},
-												...y ? {
-													onFollowUser: y,
-													followingUserId: b ?? null
+												..._ ? { onUserClick: _ } : {},
+												...v ? {
+													onFollowUser: v,
+													followingUserId: y ?? null
 												} : {}
 											}),
-											x != null && /* @__PURE__ */ q("span", {
+											b != null && /* @__PURE__ */ q("span", {
 												className: "min-w-0 truncate",
-												children: x
+												children: b
 											}),
 											/* @__PURE__ */ q(yr, {
-												state: S,
+												state: x,
 												className: "text-xs"
 											})
 										]
 									})
 								]
 							}),
-							C && !pe && /* @__PURE__ */ q("div", {
+							S && !pe && /* @__PURE__ */ q("div", {
 								className: "ml-auto flex shrink-0 flex-wrap items-center gap-3",
 								"data-testid": `${L}-actions`,
-								children: C
+								children: S
 							})
 						]
 					}),
@@ -3208,19 +3208,19 @@ function Ms({ breadcrumbs: e, title: t, onTitleChange: r, titleLabel: i = "File 
 					})
 				]
 			}),
-			te && /* @__PURE__ */ q("div", {
+			T && /* @__PURE__ */ q("div", {
 				className: "flex min-w-0 items-center gap-1 border-b border-border px-[var(--dock-inset,1rem)] py-1.5",
 				"data-testid": `${L}-toolbar`,
-				children: te
+				children: T
 			}),
 			/* @__PURE__ */ J("div", {
 				className: n("relative flex min-h-0 flex-1 flex-col", ae === "workspace" ? "bg-workspace" : "bg-surface"),
 				"data-testid": `${L}-surface`,
 				children: [
-					D != null && /* @__PURE__ */ q("div", {
+					ie != null && /* @__PURE__ */ q("div", {
 						className: "flex max-h-[30%] min-h-0 shrink-0 flex-col gap-1.5 overflow-y-auto empty:hidden px-[var(--dock-inset,1rem)] pt-2",
 						"data-testid": `${L}-notices`,
-						children: D
+						children: ie
 					}),
 					/* @__PURE__ */ q("div", {
 						...ge ? {
@@ -3228,21 +3228,21 @@ function Ms({ breadcrumbs: e, title: t, onTitleChange: r, titleLabel: i = "File 
 							id: `${he}-panel-${_e}`,
 							"aria-labelledby": `${he}-tab-${_e}`
 						} : {},
-						className: n("flex-1 overflow-auto", E != null || ie != null ? "min-h-28" : "min-h-0"),
+						className: n("flex-1 overflow-auto", E != null || re != null ? "min-h-28" : "min-h-0"),
 						"data-testid": `${L}-scroller`,
-						children: re
+						children: ne
 					}),
 					E != null && /* @__PURE__ */ q("div", {
 						className: "relative z-20 max-h-[40%] min-h-16 shrink overflow-auto px-[var(--dock-inset,1rem)] pb-1 pt-2",
 						"data-testid": `${L}-proposal`,
 						children: E
 					}),
-					ie != null && /* @__PURE__ */ q("div", {
+					re != null && /* @__PURE__ */ q("div", {
 						className: "relative z-20 flex max-h-[max(var(--dock-max-height,50%),var(--dock-floor,0px))] min-h-0 shrink-0 flex-col",
 						"data-testid": `${L}-dock`,
 						children: /* @__PURE__ */ q(ur.Provider, {
 							value: "pinned",
-							children: ie
+							children: re
 						})
 					})
 				]
@@ -3276,7 +3276,7 @@ function Ps({ title: e, slides: t, open: n, slideIndex: i, onSlideChange: a, onC
 	let m = ki(), h = f ?? (m.present ? () => {
 		m.request({ mode: "agent" });
 	} : void 0);
-	return /* @__PURE__ */ J(y, {
+	return /* @__PURE__ */ J(v, {
 		open: n,
 		onClose: o,
 		ariaLabel: `Present ${e}`,
@@ -3310,7 +3310,7 @@ function Ps({ title: e, slides: t, open: n, slideIndex: i, onSlideChange: a, onC
 		}), u ? /* @__PURE__ */ q("div", {
 			className: "flex min-h-0 flex-1 items-center justify-center",
 			"data-testid": `${p}-error`,
-			children: /* @__PURE__ */ q(T, {
+			children: /* @__PURE__ */ q(w, {
 				title: "Couldn't prepare the presentation",
 				description: u,
 				...d ? {
@@ -3372,7 +3372,7 @@ var Fs = [
 	}
 ], Is = () => {};
 function Ls({ spec: e, compactReview: t = !1, fileActions: i, preview: a, previewCurrent: o = !0, onRequestPreview: l, slideViewers: u, selectSlideRequest: d, onSelectedSlideChange: f, onNavigateSlide: p, renderFrame: m, footer: h, onFocusConversation: g, presentation: _ = "in-place", onFocusModeChange: v, "data-testid": y = "deck-reader" }) {
-	let [b, S] = G(e.slides[0]?.id ?? ""), [T, te] = G(!1), [ne, re] = G(null), E = ne ?? !t, [D, O] = G("fit"), [k, A] = G(!1), ae = _ === "in-place";
+	let [x, w] = G(e.slides[0]?.id ?? ""), [T, te] = G(!1), [ne, E] = G(null), ie = ne ?? !t, [D, O] = G("fit"), [k, A] = G(!1), ae = _ === "in-place";
 	Sn(ae && k, v);
 	let oe = W(null), se = W(!1);
 	H(() => {
@@ -3405,13 +3405,13 @@ function Ls({ spec: e, compactReview: t = !1, fileActions: i, preview: a, previe
 			svg: e.svg,
 			generated: !0
 		}))];
-	}, [e.slides, L]), z = Math.max(0, R.findIndex((e) => e.id === b)), B = R[z], pe = (e) => {
-		R.some((t) => t.id === e) && (S(e), p?.(e));
+	}, [e.slides, L]), z = Math.max(0, R.findIndex((e) => e.id === x)), B = R[z], pe = (e) => {
+		R.some((t) => t.id === e) && (w(e), p?.(e));
 	};
 	H(() => {
 		B && N.current?.(B.id);
 	}, [B?.id]), H(() => {
-		d && R.some((e) => e.id === d.slideId) && S(d.slideId);
+		d && R.some((e) => e.id === d.slideId) && w(d.slideId);
 	}, [d?.key, R]), H(() => {
 		let e = ce.current;
 		if (!e || typeof ResizeObserver > "u") return;
@@ -3488,7 +3488,7 @@ function Ls({ spec: e, compactReview: t = !1, fileActions: i, preview: a, previe
 				onClick: () => me(z + 1),
 				children: "→"
 			}),
-			!t && /* @__PURE__ */ J(K, { children: [/* @__PURE__ */ q(x, {
+			!t && /* @__PURE__ */ J(K, { children: [/* @__PURE__ */ q(b, {
 				size: "sm",
 				"aria-label": "Slide zoom",
 				value: D,
@@ -3498,8 +3498,8 @@ function Ls({ spec: e, compactReview: t = !1, fileActions: i, preview: a, previe
 			}), /* @__PURE__ */ q(r, {
 				size: "sm",
 				variant: "secondary",
-				"aria-pressed": E,
-				onClick: () => re(!E),
+				"aria-pressed": ie,
+				onClick: () => E(!ie),
 				children: "Notes"
 			})] }),
 			/* @__PURE__ */ q("span", { className: "deck-reader-toolbar-spacer flex-1" }),
@@ -3511,7 +3511,7 @@ function Ls({ spec: e, compactReview: t = !1, fileActions: i, preview: a, previe
 				title: "Focus the presentation conversation",
 				children: "Chat & agent"
 			}),
-			t && /* @__PURE__ */ q(C, {
+			t && /* @__PURE__ */ q(S, {
 				trigger: "View",
 				triggerLabel: "Presentation view options",
 				triggerVariant: "default",
@@ -3528,8 +3528,8 @@ function Ls({ spec: e, compactReview: t = !1, fileActions: i, preview: a, previe
 					},
 					{
 						label: "Speaker notes",
-						active: E,
-						onSelect: () => re(!E)
+						active: ie,
+						onSelect: () => E(!ie)
 					},
 					{
 						label: "Fit slide",
@@ -3648,11 +3648,11 @@ function Ls({ spec: e, compactReview: t = !1, fileActions: i, preview: a, previe
 							})]
 						})
 					})
-				}) : /* @__PURE__ */ q(w, {
+				}) : /* @__PURE__ */ q(C, {
 					title: "No slides yet",
 					body: "This saved version contains no slides."
 				})
-			}), E && /* @__PURE__ */ q("div", {
+			}), ie && /* @__PURE__ */ q("div", {
 				className: "deck-reader-notes max-h-[120px] shrink-0 overflow-y-auto px-4 pt-1.5 max-[1199px]:px-2 max-[1199px]:pt-0.5",
 				children: B?.slide ? /* @__PURE__ */ J("section", {
 					"data-ui-part": "",
@@ -3668,7 +3668,7 @@ function Ls({ spec: e, compactReview: t = !1, fileActions: i, preview: a, previe
 							className: "max-[1199px]:leading-4",
 							children: "Speaker notes"
 						})
-					}), /* @__PURE__ */ q(ie, {
+					}), /* @__PURE__ */ q(re, {
 						id: `${j}-text`,
 						value: B.slide.notes ?? "",
 						readOnly: !0,
