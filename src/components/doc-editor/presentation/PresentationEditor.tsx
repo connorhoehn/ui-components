@@ -103,6 +103,7 @@ import { SlideStage } from './SlideStage';
 import { SlidesToolbar, type SlidesToolbarTheme } from './SlidesToolbar';
 import { LayoutGallery } from './LayoutGallery';
 import { SlideRegionsOverlay, type SlideRegion, type SlideSize } from './SlideRegionsOverlay';
+import type { SlidePictureAreaState, SlidePictureStatus } from './SlidePictureArea';
 import { DeckIconPicker, type DeckIconSource } from './IconPicker';
 import { GraphicPicker, type DeckGraphicSource } from './GraphicPicker';
 import { DeckStylePicker } from './DeckStylePicker';
@@ -422,6 +423,46 @@ export interface PresentationEditorProps {
   onDeckStyleChange?: (style: DeckStyle) => void;
   /** A preview image per style for the style picker. */
   stylePreviews?: Partial<Record<DeckStyle, string>>;
+  /**
+   * Pictures on the slide (since 2.563.0). Passed (with `slideRegions`), each
+   * `image` region on the stage is a picture area: an empty one shows "Add
+   * picture" in place (click to choose a file, or drop one on it); a filled
+   * one, selected or focused, offers Replace and Remove on the picture, and
+   * takes a dropped file as a replacement. `areaKey` is the region's path
+   * (`image`, `people[1]`). Return a promise to have the area say "Uploading…"
+   * until it settles; a rejection's message is shown on the area. Resolve
+   * with the stored picture's asset id and the editor writes it into the
+   * slide (`<areaKey>.assetId`, an unsaved edit through `onChange`); resolve
+   * with nothing when the host writes the spec itself.
+   */
+  onPictureAdd?: (slideId: string, areaKey: string, file: File) => Promise<string | void> | void;
+  /**
+   * The Remove button on a filled picture area (since 2.563.0). Fires after
+   * the editor has cleared the area's `assetId` and `url` from the slide.
+   */
+  onPictureRemove?: (slideId: string, areaKey: string) => void;
+  /**
+   * The host's own upload state per slide id, then area key (since 2.563.0):
+   * `{ state: 'uploading', progress?: 0–100 }` or `{ state: 'error', message }`.
+   * Wins over the state the editor keeps from `onPictureAdd`'s promise.
+   */
+  pictureStatus?: Readonly<Record<string, Readonly<Record<string, SlidePictureStatus>>>>;
+  /** File types a picture area accepts (since 2.563.0). Default `image/png,image/jpeg`. */
+  pictureAccept?: string;
+  /**
+   * Where a picture is edited (since 2.563.0). `stage` (the default when
+   * `onPictureAdd` is given): on the slide, as above. `pane`: a picture
+   * region opens the side pane's outline form as before 2.563.0, for a host
+   * that keeps its own upload row; it is also what happens without
+   * `onPictureAdd`.
+   */
+  pictureEditing?: 'stage' | 'pane';
+  /**
+   * Offers "Chat & agent" in present mode (since 2.563.0): the host shows
+   * the deck's conversation beside the slides (its far-right pane) without
+   * leaving present mode.
+   */
+  onFocusConversation?: () => void;
   /** The editor's imperative handle (`focusSlideTitle`), since 2.549.0. */
   ref?: Ref<PresentationEditorHandle>;
   className?: string;
@@ -551,6 +592,12 @@ export function PresentationEditor({
   deckStyle,
   onDeckStyleChange,
   stylePreviews,
+  onPictureAdd,
+  onPictureRemove,
+  pictureStatus,
+  pictureAccept,
+  pictureEditing,
+  onFocusConversation,
   ref,
   className,
   'data-testid': testId = 'presentation-editor',
@@ -579,6 +626,9 @@ export function PresentationEditor({
   const inPlace = !!slideRegions;
   const [regionEditPath, setRegionEditPath] = useState<string | null>(null);
   const [picked, setPicked] = useState<{ slideId: string; region: SlideRegion } | null>(null);
+  // Pictures on the slide (2.563.0): the state of each `onPictureAdd` promise, by `slideId\u0000areaKey`.
+  const [pictureJobs, setPictureJobs] = useState<Readonly<Record<string, SlidePictureStatus>>>({});
+  const picturesOnStage = !!onPictureAdd && (pictureEditing ?? 'stage') === 'stage';
   const askTitleFocus = useCallback((id: string) => {
     setTitleFocus((previous) => ({ id, n: (previous?.n ?? 0) + 1 }));
   }, []);
@@ -595,6 +645,11 @@ export function PresentationEditor({
   const [agentError, setAgentError] = useState<string | null>(null);
   const [changedIds, setChangedIds] = useState<ReadonlySet<string>>(() => new Set());
   const { edit, undo, redo, canUndo, canRedo } = useSpecHistory(spec, onChange);
+  // The latest spec and edit, for a picture upload that settles later (2.563.0).
+  const specRef = useRef(spec);
+  specRef.current = spec;
+  const editRef = useRef(edit);
+  editRef.current = edit;
 
   // The last slide images that actually arrived. Held so a re-render in flight
   // does not blank the stage on every keystroke — see the file header.
@@ -1431,6 +1486,75 @@ export function PresentationEditor({
     applyInPlace(setSlidePath(selected, path, value));
     onRegionEdit?.(selected.id, path, value);
   };
+  // Pictures on the slide (2.563.0).
+  const pathValue = (slide: DeckSlide, path: string): unknown => {
+    let at: unknown = slide;
+    for (const key of path.replace(/\[(\d+)\]/g, '.$1').split('.')) at = at && typeof at === 'object' ? (at as Record<string, unknown>)[key] : undefined;
+    return at;
+  };
+  // The field that names the area's picture: `<path>.assetId`, or the path itself when it already is one.
+  const pictureField = (path: string) => (/(^|\.)(assetId)$/.test(path) ? path : `${path}.assetId`);
+  const pictureFilled = (slide: DeckSlide, path: string): boolean => {
+    const value = pathValue(slide, path);
+    if (typeof value === 'string') return value.length > 0;
+    if (!value || typeof value !== 'object') return false;
+    const picture = value as { assetId?: unknown; url?: unknown };
+    return !!picture.assetId || !!picture.url;
+  };
+  const pictureAreas: Record<string, SlidePictureAreaState> | undefined = picturesOnStage && selected && slideRegions?.[selected.id]
+    ? Object.fromEntries(slideRegions![selected.id]!.filter((region) => region.kind === 'image').map((region) => {
+        const status = pictureStatus?.[selected.id]?.[region.path] ?? pictureJobs[`${selected.id}\u0000${region.path}`];
+        return [region.path, { filled: pictureFilled(selected, region.path), ...(status ? { status } : {}) }];
+      }))
+    : undefined;
+  const addPicture = (path: string, file: File) => {
+    if (!selected || !onPictureAdd) return;
+    const slideId = selected.id;
+    const key = `${slideId}\u0000${path}`;
+    const settle = (status?: SlidePictureStatus) => setPictureJobs((current) => {
+      const next = { ...current };
+      if (status) next[key] = status;
+      else delete next[key];
+      return next;
+    });
+    let out: Promise<string | void> | void;
+    try {
+      out = onPictureAdd(slideId, path, file);
+    } catch (cause) {
+      settle({ state: 'error', message: cause instanceof Error && cause.message ? cause.message : 'The picture could not be added.' });
+      return;
+    }
+    if (!out || typeof (out as Promise<unknown>).then !== 'function') { settle(); return; }
+    settle({ state: 'uploading' });
+    (out as Promise<string | void>).then(
+      (assetId) => {
+        settle();
+        if (typeof assetId === 'string' && assetId) {
+          const slide = specRef.current.slides.find((s) => s.id === slideId);
+          if (slide) {
+            const next = setSlidePath(slide, pictureField(path), assetId);
+            if (next !== slide) editRef.current(replaceSlide(specRef.current, next));
+          }
+        }
+      },
+      (cause: unknown) => settle({ state: 'error', message: cause instanceof Error && cause.message ? cause.message : 'The picture could not be added.' }),
+    );
+  };
+  const removePicture = (path: string) => {
+    if (!selected) return;
+    let next = setSlidePath(selected, pictureField(path), undefined);
+    if (!/(^|\.)assetId$/.test(path)) next = setSlidePath(next, `${path}.url`, undefined);
+    applyInPlace(next);
+    setPictureJobs((current) => {
+      const key = `${selected.id}\u0000${path}`;
+      if (!(key in current)) return current;
+      const copy = { ...current };
+      delete copy[key];
+      return copy;
+    });
+    onPictureRemove?.(selected.id, path);
+  };
+
   const pickedRegion = picked && selected && picked.slideId === selected.id ? picked.region : null;
   const pickedValue = (() => {
     if (!pickedRegion || !selected) return undefined;
@@ -1561,6 +1685,12 @@ export function PresentationEditor({
                 onRowMove={(list, from, to) => { applyInPlace(moveSlideRow(selected, list, from, to)); onRowMove?.(selected.id, list, from, to); }}
                 editPath={regionEditPath}
                 onEditPathChange={setRegionEditPath}
+                {...(picturesOnStage ? {
+                  onPictureFile: addPicture,
+                  onPictureRemove: removePicture,
+                  ...(pictureAreas ? { pictureAreas } : {}),
+                  ...(pictureAccept ? { pictureAccept } : {}),
+                } : {})}
                 testIdPrefix={`${testId}-regions`}
               />
             )}
@@ -1683,6 +1813,7 @@ export function PresentationEditor({
       {...(presentError ? { error: presentError } : {})}
       {...(renderable && presentError ? { onRetry: () => onRequestPreview(spec) } : {})}
       showNotes={showNotes}
+      {...(onFocusConversation ? { onFocusConversation } : {})}
       testId={`${testId}-present`}
     />
   );

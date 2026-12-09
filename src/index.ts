@@ -265,6 +265,8 @@ export { DeckTextField, EmphasisToolbar } from './components/doc-editor/presenta
 export type { DeckTextFieldProps, EmphasisToolbarProps } from './components/doc-editor/presentation/DeckTextField';
 export { SlideRegionsOverlay, deckFontStack, emphasisBarPlacement } from './components/doc-editor/presentation/SlideRegionsOverlay';
 export type { SlideRegionsOverlayProps, SlideRegion, SlideRegionKind, SlideRegionBox, SlideRegionRow, SlideSize, SlideRegionTextStyle } from './components/doc-editor/presentation/SlideRegionsOverlay';
+export { SlidePictureArea, pictureFileAccepted } from './components/doc-editor/presentation/SlidePictureArea';
+export type { SlidePictureAreaProps, SlidePictureAreaState, SlidePictureStatus } from './components/doc-editor/presentation/SlidePictureArea';
 
 // An agent's pending edits to an open document (2.408.0). Named explicitly,
 // like PresentationEditor above: the strip imports only shared primitives, so

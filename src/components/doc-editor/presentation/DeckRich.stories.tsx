@@ -139,3 +139,33 @@ export const InPlace: Story = {
     </SlideStage>
   ),
 };
+
+const PICTURE_REGIONS: SlideRegion[] = [
+  { path: 'title', kind: 'runs', box: { x: 480, y: 60, w: 420, h: 60 }, value: 'A picture beside the words', fontSize: 32 },
+  { path: 'image', kind: 'image', box: { x: 60, y: 60, w: 380, h: 420 }, label: 'Slide picture' },
+];
+
+function PicturesOnTheSlide() {
+  const [filled, setFilled] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  return (
+    <SlideStage label="Slide 1">
+      <SlideRegionsOverlay
+        regions={PICTURE_REGIONS}
+        layout="image-text"
+        onEdit={() => {}}
+        onPick={() => {}}
+        pickedPath={filled ? 'image' : null}
+        pictureAreas={{ image: { filled, ...(uploading ? { status: { state: 'uploading', progress: 40 } } : {}) } }}
+        onPictureFile={() => { setUploading(true); setTimeout(() => { setUploading(false); setFilled(true); }, 1200); }}
+        onPictureRemove={() => setFilled(false)}
+      />
+    </SlideStage>
+  );
+}
+
+/** Pictures on the slide (2.563.0): "Add picture" in place, Replace and Remove on a filled picture, drop a file on either. */
+export const Pictures: Story = {
+  args: IconPicker.args!,
+  render: () => <PicturesOnTheSlide />,
+};

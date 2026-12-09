@@ -26,6 +26,9 @@
 //   real size however small the stage is drawn;
 // - an icon, graphic, chart, image or figure region calls `onPick` instead:
 //   the editor opens the matching picker in its side pane;
+// - with `onPictureFile` (since 2.563.0) an image region is a
+//   `SlidePictureArea` instead: "Add picture" in place when empty, Replace and
+//   Remove on the picture when filled, drop a file on either;
 // - a region that is a row of a list (`row`) shows small Add after, Move
 //   earlier, Move later and Remove buttons while hovered or focused.
 //
@@ -39,6 +42,7 @@ import { EmphasisToolbar } from './DeckTextField';
 import { DeckTextPreview } from './DeckTextField';
 import { applyEmphasis, deckTextValue, editDeckText, emphasisAt } from './deckText';
 import type { DeckEmphasis, DeckText, SlideLayout } from './deckSpec';
+import { SlidePictureArea, type SlidePictureAreaState } from './SlidePictureArea';
 
 export type SlideRegionKind = 'text' | 'runs' | 'icon' | 'graphic' | 'chart' | 'image' | 'figure';
 
@@ -299,6 +303,20 @@ export interface SlideRegionsOverlayProps {
   readOnly?: boolean;
   /** The emphases every `runs` region's bar offers unless the region names its own (since 2.561.0). Default: all. */
   emphases?: readonly DeckEmphasis[];
+  /**
+   * Pictures on the slide (since 2.563.0). Passed, each `image` region is a
+   * `SlidePictureArea`: an empty one shows "Add picture" in place (click or
+   * drop a file), a filled one offers Replace and Remove when selected or
+   * focused, and dropping a file on it replaces the picture. Called with the
+   * region's path and the file.
+   */
+  onPictureFile?: (path: string, file: File) => void;
+  /** The Remove button on a filled picture area (since 2.563.0). */
+  onPictureRemove?: (path: string) => void;
+  /** Per image region path: filled or not, and the host's upload state (since 2.563.0). Missing: empty, idle. */
+  pictureAreas?: Readonly<Record<string, SlidePictureAreaState>>;
+  /** File types a picture area accepts (since 2.563.0). Default `image/png,image/jpeg`. */
+  pictureAccept?: string;
   className?: string;
   testIdPrefix?: string;
 }
@@ -319,9 +337,14 @@ export function SlideRegionsOverlay({
   pickedPath,
   readOnly = false,
   emphases,
+  onPictureFile,
+  onPictureRemove,
+  pictureAreas,
+  pictureAccept,
   className,
   testIdPrefix = 'slide-regions',
 }: SlideRegionsOverlayProps) {
+  const isPictureArea = (region: SlideRegion) => region.kind === 'image' && !!onPictureFile;
   // The engine sends regions in reading order: Tab follows the array.
   const ordered = regions;
   const [editing, setEditing] = useState<{ path: string; draft: DeckText } | null>(null);
@@ -423,7 +446,7 @@ export function SlideRegionsOverlay({
       role="group"
       aria-label="Slide elements"
     >
-      {ordered.map((region) => {
+      {ordered.filter((region) => !isPictureArea(region)).map((region) => {
         const { x, y, w, h } = region.box;
         const label = region.label ?? regionLabel(region.path, layout);
         const isEditing = editing?.path === region.path;
@@ -502,6 +525,23 @@ export function SlideRegionsOverlay({
         );
       })}
     </svg>
+    {onPictureFile && ordered.filter(isPictureArea).map((region) => (
+      <SlidePictureArea
+        key={`picture-${region.path}`}
+        path={region.path}
+        label={region.label ?? regionLabel(region.path, layout)}
+        box={region.box}
+        slideSize={slideSize}
+        area={pictureAreas?.[region.path] ?? { filled: false }}
+        selected={pickedPath === region.path}
+        onSelect={() => onPick?.(region)}
+        onFile={(file) => onPictureFile(region.path, file)}
+        {...(onPictureRemove ? { onRemove: () => onPictureRemove(region.path) } : {})}
+        {...(pictureAccept ? { accept: pictureAccept } : {})}
+        readOnly={readOnly}
+        testIdPrefix={testIdPrefix}
+      />
+    ))}
     {bar && editing && editingRegion && (() => {
       const [start, end] = selection;
       const vars = {

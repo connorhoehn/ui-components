@@ -700,7 +700,8 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `SlideForm` | `@connorhoehn/ui-components/doc-editor` | The inline form under the slide preview — the fields THIS layout reads. | `doceditor-slideform` |  |
 | `SlideLayoutSchematic` | `@connorhoehn/ui-components/doc-editor` | A layout drawn as blocks (title bar, text lines, bars, figures) in a 16:9 frame — what `LayoutGallery` shows when the host has no rendered preview. |  |  |
 | `SlideList` | `@connorhoehn/ui-components/doc-editor` | The slide rail's list, without drag. |  |  |
-| `SlideRegionsOverlay` | `@connorhoehn/ui-components/doc-editor` | Edit a slide by clicking its elements (since 2.550.0), in the slide's own type with a compact emphasis bar outside the box (2.551.0). |  |  |
+| `SlideRegionsOverlay` | `@connorhoehn/ui-components/doc-editor` | Edit a slide by clicking its elements (since 2.550.0), in the slide's own type with a compact emphasis bar outside the box (2.551.0); with `onPictureFile` its image regions are picture areas edited on the slide (2.563.0). |  |  |
+| `SlidePictureArea` | `@connorhoehn/ui-components/doc-editor` | A slide's picture area edited on the slide (since 2.563.0): "Add picture" in place when empty (click or drop a file), Replace and Remove on the picture when selected, drop to replace, the host's upload progress and failure on the area. `PresentationEditor` draws it from `onPictureAdd`. | `doceditor-richdeck--pictures` |  |
 | `SlideRow` | `@connorhoehn/ui-components/doc-editor` | One row of the slide rail: a thumbnail, its number, its title, its controls. |  |  |
 | `SlideSources` | `@connorhoehn/ui-components/doc-editor` | The citations on one slide, and the Documents-explorer search that adds them. |  |  |
 | `SlideStage` | `@connorhoehn/ui-components/doc-editor` | The slide stage: one centred 16:9 frame for the slide being edited. |  |  |

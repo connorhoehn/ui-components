@@ -19769,6 +19769,9 @@ export declare interface PickerDialogProps {
 /** The first container this browser can record, or `undefined` for its default. */
 export declare function pickRecordingMimeType(preferred?: string): string | undefined;
 
+/** Does the file match an `accept` list (`image/png`, `image/*`, `.jpg`)? */
+export declare function pictureFileAccepted(file: File, accept?: string): boolean;
+
 /** A pushpin: "keep this at the top". */
 export declare function PinIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
@@ -20869,7 +20872,7 @@ declare interface PresenceUser_3 {
  * per-slide findings, open the gallery (`layoutGalleryOpen`) and call
  * `focusSlideTitle` on the `ref`.
  */
-export declare function PresentationEditor({ spec, onChange, preview, onRequestPreview, onSaveRevision, revisions, activeRevisionId, onSelectRevision, olderRevisions, sources, onSearchSources, onDownload, onOpenPresentationView, onFocusModeChange, showNotes, previewCurrent, readOnly, onInstruct, instructHints, onUndoInstruct, generatingSlideIds, slideViewers, selectSlideRequest, footer, renderFrame, onSelectedSlideChange, themes, layoutPreviews, layoutGalleryOpen: layoutGalleryOpenProp, onLayoutGalleryOpenChange, slideFindings, slideRegions, slideSize, onRegionEdit, onRowAdd, onRowRemove, onRowMove, icons, graphics, onDecorationChange, hiddenLayouts, deckStyle, onDeckStyleChange, stylePreviews, ref, className, 'data-testid': testId, }: PresentationEditorProps): JSX.Element;
+export declare function PresentationEditor({ spec, onChange, preview, onRequestPreview, onSaveRevision, revisions, activeRevisionId, onSelectRevision, olderRevisions, sources, onSearchSources, onDownload, onOpenPresentationView, onFocusModeChange, showNotes, previewCurrent, readOnly, onInstruct, instructHints, onUndoInstruct, generatingSlideIds, slideViewers, selectSlideRequest, footer, renderFrame, onSelectedSlideChange, themes, layoutPreviews, layoutGalleryOpen: layoutGalleryOpenProp, onLayoutGalleryOpenChange, slideFindings, slideRegions, slideSize, onRegionEdit, onRowAdd, onRowRemove, onRowMove, icons, graphics, onDecorationChange, hiddenLayouts, deckStyle, onDeckStyleChange, stylePreviews, onPictureAdd, onPictureRemove, pictureStatus, pictureAccept, pictureEditing, onFocusConversation, ref, className, 'data-testid': testId, }: PresentationEditorProps): JSX.Element;
 
 /** The parts `renderFrame` receives. */
 declare interface PresentationEditorFrame {
@@ -21067,6 +21070,46 @@ export declare interface PresentationEditorProps {
     onDeckStyleChange?: (style: DeckStyle) => void;
     /** A preview image per style for the style picker. */
     stylePreviews?: Partial<Record<DeckStyle, string>>;
+    /**
+     * Pictures on the slide (since 2.563.0). Passed (with `slideRegions`), each
+     * `image` region on the stage is a picture area: an empty one shows "Add
+     * picture" in place (click to choose a file, or drop one on it); a filled
+     * one, selected or focused, offers Replace and Remove on the picture, and
+     * takes a dropped file as a replacement. `areaKey` is the region's path
+     * (`image`, `people[1]`). Return a promise to have the area say "Uploading…"
+     * until it settles; a rejection's message is shown on the area. Resolve
+     * with the stored picture's asset id and the editor writes it into the
+     * slide (`<areaKey>.assetId`, an unsaved edit through `onChange`); resolve
+     * with nothing when the host writes the spec itself.
+     */
+    onPictureAdd?: (slideId: string, areaKey: string, file: File) => Promise<string | void> | void;
+    /**
+     * The Remove button on a filled picture area (since 2.563.0). Fires after
+     * the editor has cleared the area's `assetId` and `url` from the slide.
+     */
+    onPictureRemove?: (slideId: string, areaKey: string) => void;
+    /**
+     * The host's own upload state per slide id, then area key (since 2.563.0):
+     * `{ state: 'uploading', progress?: 0–100 }` or `{ state: 'error', message }`.
+     * Wins over the state the editor keeps from `onPictureAdd`'s promise.
+     */
+    pictureStatus?: Readonly<Record<string, Readonly<Record<string, SlidePictureStatus>>>>;
+    /** File types a picture area accepts (since 2.563.0). Default `image/png,image/jpeg`. */
+    pictureAccept?: string;
+    /**
+     * Where a picture is edited (since 2.563.0). `stage` (the default when
+     * `onPictureAdd` is given): on the slide, as above. `pane`: a picture
+     * region opens the side pane's outline form as before 2.563.0, for a host
+     * that keeps its own upload row; it is also what happens without
+     * `onPictureAdd`.
+     */
+    pictureEditing?: 'stage' | 'pane';
+    /**
+     * Offers "Chat & agent" in present mode (since 2.563.0): the host shows
+     * the deck's conversation beside the slides (its far-right pane) without
+     * leaving present mode.
+     */
+    onFocusConversation?: () => void;
     /** The editor's imperative handle (`focusSlideTitle`), since 2.549.0. */
     ref?: Ref<PresentationEditorHandle>;
     className?: string;
@@ -25868,6 +25911,41 @@ export declare function SlideLayoutSchematic({ layout, className }: {
     className?: string;
 }): JSX.Element;
 
+export declare function SlidePictureArea({ path, label, box, slideSize, area, selected, onSelect, onFile, onRemove, accept, readOnly, testIdPrefix, }: SlidePictureAreaProps): JSX.Element;
+
+export declare interface SlidePictureAreaProps {
+    path: string;
+    label: string;
+    box: SlideRegionBox;
+    slideSize: SlideSize;
+    area: SlidePictureAreaState;
+    /** Drawn selected (its picker is open): Replace and Remove show. */
+    selected?: boolean;
+    /** The area was clicked (a filled area): select it. */
+    onSelect?: () => void;
+    onFile: (file: File) => void;
+    onRemove?: () => void;
+    /** Accepted file types for the chooser and for a drop. Default `image/png,image/jpeg`. */
+    accept?: string;
+    readOnly?: boolean;
+    testIdPrefix: string;
+}
+
+/** What the overlay knows about a picture area: whether it holds a picture, and the host's state. */
+export declare interface SlidePictureAreaState {
+    filled: boolean;
+    status?: SlidePictureStatus;
+}
+
+/** The host's state for one picture area: an upload in flight (with an optional 0–100 progress) or a failure. */
+export declare type SlidePictureStatus = {
+    state: 'uploading';
+    progress?: number;
+} | {
+    state: 'error';
+    message: string;
+};
+
 export declare const Slider: ForwardRefExoticComponent<SliderProps & RefAttributes<HTMLInputElement>>;
 
 export declare interface SlideRegion {
@@ -25917,7 +25995,7 @@ export declare interface SlideRegionRow {
     index: number;
 }
 
-export declare function SlideRegionsOverlay({ regions, slideSize, layout, onEdit, onPick, onRowAdd, onRowRemove, onRowMove, editPath, onEditPathChange, pickedPath, readOnly, emphases, className, testIdPrefix, }: SlideRegionsOverlayProps): JSX.Element;
+export declare function SlideRegionsOverlay({ regions, slideSize, layout, onEdit, onPick, onRowAdd, onRowRemove, onRowMove, editPath, onEditPathChange, pickedPath, readOnly, emphases, onPictureFile, onPictureRemove, pictureAreas, pictureAccept, className, testIdPrefix, }: SlideRegionsOverlayProps): JSX.Element;
 
 export declare interface SlideRegionsOverlayProps {
     regions: readonly SlideRegion[];
@@ -25939,6 +26017,20 @@ export declare interface SlideRegionsOverlayProps {
     readOnly?: boolean;
     /** The emphases every `runs` region's bar offers unless the region names its own (since 2.561.0). Default: all. */
     emphases?: readonly DeckEmphasis[];
+    /**
+     * Pictures on the slide (since 2.563.0). Passed, each `image` region is a
+     * `SlidePictureArea`: an empty one shows "Add picture" in place (click or
+     * drop a file), a filled one offers Replace and Remove when selected or
+     * focused, and dropping a file on it replaces the picture. Called with the
+     * region's path and the file.
+     */
+    onPictureFile?: (path: string, file: File) => void;
+    /** The Remove button on a filled picture area (since 2.563.0). */
+    onPictureRemove?: (path: string) => void;
+    /** Per image region path: filled or not, and the host's upload state (since 2.563.0). Missing: empty, idle. */
+    pictureAreas?: Readonly<Record<string, SlidePictureAreaState>>;
+    /** File types a picture area accepts (since 2.563.0). Default `image/png,image/jpeg`. */
+    pictureAccept?: string;
     className?: string;
     testIdPrefix?: string;
 }

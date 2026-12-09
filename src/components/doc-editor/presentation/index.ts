@@ -198,4 +198,6 @@ export { DeckStylePicker, DeckStyleSwatch } from './DeckStylePicker';
 export type { DeckStylePickerProps } from './DeckStylePicker';
 export { SlideRegionsOverlay, regionLabel, regionRow, normalizeRegionPath, readingOrder, DEFAULT_SLIDE_SIZE, deckFontStack, emphasisBarPlacement } from './SlideRegionsOverlay';
 export type { SlideRegionsOverlayProps, SlideRegion, SlideRegionKind, SlideRegionBox, SlideRegionRow, SlideSize, SlideRegionTextStyle } from './SlideRegionsOverlay';
+export { SlidePictureArea, pictureFileAccepted, DEFAULT_PICTURE_ACCEPT } from './SlidePictureArea';
+export type { SlidePictureAreaProps, SlidePictureAreaState, SlidePictureStatus } from './SlidePictureArea';
 export { ItemsEditor, MatrixEditor, PeopleEditor, FunnelEditor, ImageEditor, DecorationField } from './SlideRichForms';
