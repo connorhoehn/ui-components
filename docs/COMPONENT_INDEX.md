@@ -5,7 +5,7 @@
 
 Every component-shaped (PascalCase, runtime) export of `@connorhoehn/ui-components`, grouped by job. Before writing any page or hand-rolling markup, find the component here. Import paths are the ones to use: each names a subpath where one exports the component, because a root import pulls the whole library into a consumer bundle. `AppShell` and `ThemeProvider` are on `/shared`; other layout components (`AppLayout`, `CollapsibleSidebar`) are root-only; there is no `/layout` subpath.
 
-1048 components across 23 entry points; 902 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
+1049 components across 23 entry points; 903 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
 
 Also read: [`docs/consumer-adoption.md`](consumer-adoption.md) (decision tree and refactors), [`patterns/`](../patterns/README.md), [`skills/ui-page-build/SKILL.md`](../skills/ui-page-build/SKILL.md) (building a page) and [`skills/ui-dom-audit/SKILL.md`](../skills/ui-dom-audit/SKILL.md) (auditing one).
 
@@ -59,7 +59,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 - [Feedback & states](#feedback--states) (27)
 - [Chat & social](#chat--social) (112)
 - [Video](#video) (115)
-- [Docs & editor](#docs--editor) (162)
+- [Docs & editor](#docs--editor) (163)
 - [Diagram, graph & pipelines](#diagram-graph--pipelines) (142)
 - [Agents & compute](#agents--compute) (37)
 - [Identity](#identity) (28)
@@ -700,8 +700,8 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `SlideForm` | `@connorhoehn/ui-components/doc-editor` | The inline form under the slide preview — the fields THIS layout reads. | `doceditor-slideform` |  |
 | `SlideLayoutSchematic` | `@connorhoehn/ui-components/doc-editor` | A layout drawn as blocks (title bar, text lines, bars, figures) in a 16:9 frame — what `LayoutGallery` shows when the host has no rendered preview. |  |  |
 | `SlideList` | `@connorhoehn/ui-components/doc-editor` | The slide rail's list, without drag. |  |  |
-| `SlideRegionsOverlay` | `@connorhoehn/ui-components/doc-editor` | Edit a slide by clicking its elements (since 2.550.0), in the slide's own type with a compact emphasis bar outside the box (2.551.0); with `onPictureFile` its image regions are picture areas edited on the slide (2.563.0). |  |  |
-| `SlidePictureArea` | `@connorhoehn/ui-components/doc-editor` | A slide's picture area edited on the slide (since 2.563.0): "Add picture" in place when empty (click or drop a file), Replace and Remove on the picture when selected, drop to replace, the host's upload progress and failure on the area. `PresentationEditor` draws it from `onPictureAdd`. | `doceditor-richdeck--pictures` |  |
+| `SlidePictureArea` | `@connorhoehn/ui-components/doc-editor` | A picture area of a slide, edited on the slide (since 2.563.0). |  |  |
+| `SlideRegionsOverlay` | `@connorhoehn/ui-components/doc-editor` | Edit a slide by clicking its elements (since 2.550.0), in the slide's own type with a compact emphasis bar outside the box (2.551.0). |  |  |
 | `SlideRow` | `@connorhoehn/ui-components/doc-editor` | One row of the slide rail: a thumbnail, its number, its title, its controls. |  |  |
 | `SlideSources` | `@connorhoehn/ui-components/doc-editor` | The citations on one slide, and the Documents-explorer search that adds them. |  |  |
 | `SlideStage` | `@connorhoehn/ui-components/doc-editor` | The slide stage: one centred 16:9 frame for the slide being edited. |  |  |
