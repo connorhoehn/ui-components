@@ -1,14 +1,42 @@
-name: Publish Package
+name: CI and publish
+# Lint, typecheck, tests and the built export surface run on every push to
+# main and every pull request, so the gate is seen before a release is tagged.
+# A v* tag runs the same jobs and publishes only when all of them pass.
 on:
   push:
+    branches: [main]
     tags: ['v*']
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # Supersede an older run of a branch or pull request; never cancel a tag's run.
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+# Every npm ci runs with install scripts off (npm_config_ignore_scripts on
+# that step): no package code runs during the install. Nothing here needs an
+# install script: esbuild takes its binary from a platform package and fsevents
+# is macOS-only. The environment variable, not the --ignore-scripts flag, is
+# used because nested installs inherit it too.
+#
+# @connorhoehn/realtime-modules is an optional peer. package.json links it
+# from a sibling checkout for local development (file:../realtime-modules);
+# a runner has no sibling, so each job puts the release pinned in package.json
+# ("realtimeModulesRelease") into node_modules from the public release archive,
+# with the release's runtime dependencies (.github/actions/realtime-modules).
+#
+# Tokens: npm ci needs none (every direct dependency is on the public npm
+# registry). The realtime-modules step needs GH_PACKAGES_TOKEN, a token with
+# read access to the private distributed-core and service-runtime repositories
+# (prefer a fine-grained token with Contents: read on those repositories only);
+# it is in the git config for that step alone, with install scripts off, and is
+# removed after. The publish job's GITHUB_TOKEN (packages: write) is given to
+# the npm publish step alone.
 jobs:
-  # Publish needs both jobs below, so a tag whose lint (link-sink check,
-  # typecheck of the library and the demo) or test suite fails is never published.
   lint:
     name: Lint and typecheck
     runs-on: ubuntu-latest
@@ -21,9 +49,22 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - name: Lint and typecheck
+      - name: npm ci (install scripts off)
+        run: npm ci --no-audit --no-fund
+        env:
+          npm_config_ignore_scripts: "true"
+      - uses: ./.github/actions/realtime-modules
+        with:
+          packages-token: ${{ secrets.GH_PACKAGES_TOKEN }}
+      - name: Lint and typecheck (link sinks, library and demo)
         run: npm run lint
+      - name: README imports resolve
+        run: npm run lint:readme
+      - name: No hex colour utilities
+        run: npm run lint:hex-colors
+      # Not gated yet, because each still reports existing code:
+      #   lint:static-styles  16 files with inline styles not on its allowlist
+      #   lint:node-controls  17 files with raw form controls over its baseline
 
   test:
     # ~1,170 test files take ~830 CPU-seconds (3.5 minutes on 4+ local cores),
@@ -47,12 +88,57 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - name: npm ci (install scripts off)
+        run: npm ci --no-audit --no-fund
+        env:
+          npm_config_ignore_scripts: "true"
+      - uses: ./.github/actions/realtime-modules
+        with:
+          packages-token: ${{ secrets.GH_PACKAGES_TOKEN }}
       - name: Test
         run: npx vitest run --shard=${{ matrix.shard }}/3
 
+  build:
+    # The test shards check the committed dist/ (a git install ships it). This
+    # job rebuilds dist/ from source and fails when the result differs from what
+    # is committed, so a stale dist/ cannot be tagged, and then checks the
+    # export-surface snapshot against the fresh build: a public export added or
+    # removed without updating src/__tests__/export-surface.snapshot.ts fails
+    # here (run `npm run snapshot:exports` after a deliberate change).
+    name: Build, committed dist and export surface
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: npm ci (install scripts off)
+        run: npm ci --no-audit --no-fund
+        env:
+          npm_config_ignore_scripts: "true"
+      - uses: ./.github/actions/realtime-modules
+        with:
+          packages-token: ${{ secrets.GH_PACKAGES_TOKEN }}
+      - name: Build
+        run: npm run build
+      - name: Committed dist matches the build
+        run: |
+          git add -A -N dist
+          if ! git diff --quiet -- dist; then
+            git diff --stat -- dist | tail -n 30
+            echo "::error::dist/ differs from a fresh build. Run npm run build and commit dist/ (git add -f for new files)."
+            exit 1
+          fi
+      - name: Export surface of the fresh build
+        run: npx vitest run src/__tests__/export-surface.test.ts src/__tests__/export-ambiguity.test.ts
+
   publish:
-    needs: [lint, test]
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [lint, test, build]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -66,8 +152,22 @@ jobs:
         with:
           node-version: 22
           registry-url: https://npm.pkg.github.com
-      - run: npm ci
+      - name: npm ci (install scripts off)
+        run: npm ci --no-audit --no-fund
+        env:
+          npm_config_ignore_scripts: "true"
+      - name: The tag names the package version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::tag $TAG does not match package.json version $version"
+            exit 1
+          fi
       - run: npm run build
-      - run: npm publish
+      # The write token is given to this step only; --ignore-scripts keeps
+      # lifecycle scripts from running beside it (dist/ was built just above).
+      - run: npm publish --ignore-scripts
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

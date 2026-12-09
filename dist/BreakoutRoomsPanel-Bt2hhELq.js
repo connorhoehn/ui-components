@@ -1542,7 +1542,7 @@ function xt(e, t, n) {
 	};
 }
 var St = L(function({ participants: e, localParticipantId: t, activeSpeakerId: n, followingUserId: r, reconnecting: i, size: a, grid: o = !1, gallery: s = !1, wrap: c = !1, maxColumns: l, fitWidth: u = 0, fitHeight: d = 0, onTileClick: f, title: p }) {
-	let m = e.find((e) => e.userId === t) ?? null, h = e.filter((e) => e.userId !== t);
+	let m = e.find((e) => e.isLocal && e.userId === t) ?? e.find((e) => e.userId === t) ?? null, h = m ? e.filter((e) => e !== m) : e;
 	return /* @__PURE__ */ U(ze, {
 		variant: s ? "gallery" : o ? "grid" : "dock",
 		participants: h.map((e) => xt(e, !1, i)),

@@ -308,8 +308,15 @@ const CallDockTiles = memo(function CallDockTiles({
   onTileClick: ((userId: string) => void) | undefined;
   title: string;
 }) {
-  const local = participants.find((p) => p.userId === localParticipantId) ?? null;
-  const remotes = participants.filter((p) => p.userId !== localParticipantId);
+  // The viewer's own seat: the one the host marks `isLocal`, else the first whose
+  // userId is `localParticipantId`. Every other seat is a remote tile, the
+  // viewer's other devices included: since realtime-modules 0.160.1 all seats of
+  // one person share a userId, and filtering by userId dropped the second device.
+  const local =
+    participants.find((p) => p.isLocal && p.userId === localParticipantId) ??
+    participants.find((p) => p.userId === localParticipantId) ??
+    null;
+  const remotes = local ? participants.filter((p) => p !== local) : participants;
   return (
     <CallTileRow
       variant={gallery ? 'gallery' : grid ? 'grid' : 'dock'}

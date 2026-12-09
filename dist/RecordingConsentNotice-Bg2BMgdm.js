@@ -5,7 +5,7 @@ import { h as i } from "./Icons-DmqMEcux.js";
 import { t as a } from "./Tooltip-Bx4hHU7Y.js";
 import { t as o } from "./LiveRegion-DOMNUSPR.js";
 import { t as s } from "./Link-Ck34hHmc.js";
-import { rt as c } from "./BreakoutRoomsPanel-Cp0G_IpM.js";
+import { rt as c } from "./BreakoutRoomsPanel-Bt2hhELq.js";
 import { useCallback as l, useEffect as u, useRef as d, useState as f } from "react";
 import { Fragment as p, jsx as m, jsxs as h } from "react/jsx-runtime";
 //#region src/components/video/RecordingConsentNotice.tsx

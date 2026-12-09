@@ -31,6 +31,7 @@ const BARREL = {
   '/doc-editor': 'src/components/doc-editor/index.ts',
   '/observability': 'src/components/observability/index.ts',
   '/ingest': 'src/components/ingest/index.ts',
+  '/integrations/realtime': 'src/integrations/realtime/index.ts',
   '/integrations/realtime-modules': 'src/integrations/realtime-modules/index.ts',
 };
 
@@ -69,7 +70,8 @@ for (const m of readme.matchAll(IMPORT_RE)) {
   if (!barrel) { errors.push(`README imports from an unknown subpath '${subpath}'`); continue; }
   const available = exportedNames(barrel);
   if (available.size === 0) continue; // could not parse — do not cry wolf
-  for (const raw of m[1].split(',')) {
+  // Drop `// ...` comments first: they may contain commas.
+  for (const raw of m[1].replace(/\/\/[^\n]*/g, '').split(',')) {
     const name = raw.trim().split(/\s+as\s+/)[0].trim();
     if (!name || name === 'type') continue;
     if (!available.has(name)) {

@@ -136,10 +136,13 @@ describe('public export surface (every package.json "exports" entrypoint)', () =
 
   for (const [key, distPath] of entries) {
     describe(`entrypoint "${key}"`, () => {
+      // The first import of an entrypoint transforms its whole built bundle
+      // (the root one takes 9-11 s on a busy 10-core machine), well past the
+      // 5 s default; the later tests reuse the loaded module.
       it('loads without throwing and exposes a non-empty named export surface', async () => {
         const ns = await import(/* @vite-ignore */ distPath);
         expect(Object.keys(ns).length).toBeGreaterThan(0);
-      });
+      }, 60_000);
 
       it('has no export name that resolves to undefined', async () => {
         // Rarely fires against dist directly — a name that a barrel forgot

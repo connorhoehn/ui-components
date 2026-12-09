@@ -41,6 +41,28 @@ describe('call tiles keyed by seat', () => {
     expect(duplicateKeyWarnings(errors)).toHaveLength(0);
   });
 
+  // G-R3: since realtime-modules 0.160.1 every seat of one person carries the
+  // same userId and localParticipantId is that user id. The viewer in the call
+  // from a laptop and a phone has two seats; the one marked isLocal is "You"
+  // and the other device is drawn as a tile of its own, not dropped.
+  it("draws the viewer's other device as its own tile; the seat marked isLocal is You", () => {
+    const laptop = { ...seat('m-me-laptop', 'me', 'Connor'), isLocal: true };
+    const phone = { ...seat('m-me-phone', 'me', 'Connor'), audioOn: false };
+    render(<CallDock {...props([phone, laptop, seat('m-vera', 'vera', 'Vera Green')])} />);
+    const mine = screen.getAllByTestId('call-tile-me');
+    expect(mine).toHaveLength(2);
+    const you = mine.filter((t) => t.getAttribute('data-is-local') === 'true');
+    expect(you).toHaveLength(1);
+    // The laptop (isLocal, mic on) is You even though the phone comes first.
+    expect(you[0]).toHaveAttribute('data-is-muted', 'false');
+    expect(screen.getAllByTestId('call-tile-vera')).toHaveLength(1);
+  });
+
+  it('without isLocal the first seat matching localParticipantId is You and the others still draw', () => {
+    render(<CallDock {...props([seat('m-me-laptop', 'me', 'Connor'), seat('m-me-phone', 'me', 'Connor')])} />);
+    expect(screen.getAllByTestId('call-tile-me')).toHaveLength(2);
+  });
+
   it('CallTileRow keeps its old key (id) when no tileKey is given', () => {
     const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
     render(<CallTileRow variant="dock" participants={[{ id: 'a', displayName: 'A' }, { id: 'b', displayName: 'B' }]} />);

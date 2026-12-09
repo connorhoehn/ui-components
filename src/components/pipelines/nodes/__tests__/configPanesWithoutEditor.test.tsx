@@ -89,7 +89,9 @@ describe('every exported config pane renders without the library’s own editor 
     );
     const covered = PANES.map(([name]) => name);
     expect([...exported].sort()).toEqual([...covered].sort());
-  });
+    // Importing the whole package from source takes several seconds on a busy
+    // machine, past the 5 s default.
+  }, 60_000);
 
   it('ScatterConfig still shows its corrected alias help with no editor around', () => {
     const { getByText } = render(

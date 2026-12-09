@@ -10,7 +10,14 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { PdfViewer } from '../index';
 
-const WORKER = pathToFileURL(resolve('node_modules/pdfjs-dist/build/pdf.worker.mjs')).href;
+// pdf.js ships two builds: the default one for current browsers and a
+// "legacy" one for older browsers and Node ("Please use the legacy build in
+// Node.js environments"). The default build uses Promise.try and
+// Uint8Array.prototype.toHex, which Node 22 (the CI runner) lacks, so every load
+// failed there and the tests timed out. These tests run pdf.js inside Node, so
+// they use the legacy build and its worker; the viewer's own code is the same.
+vi.mock('pdfjs-dist', () => import('pdfjs-dist/legacy/build/pdf.mjs'));
+const WORKER = pathToFileURL(resolve('node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs')).href;
 
 /** A valid PDF with `pages` blank pages of 200 x 100 points. */
 function makePdf(pages: number): Uint8Array {

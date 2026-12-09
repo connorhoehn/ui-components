@@ -81,7 +81,10 @@ describe('VoicemailRecorder', () => {
 
 describe('AuthedAudio', () => {
   it('fetches with the bearer only when asked, then plays from an object URL', async () => {
-    const fetchMock = vi.fn(async () => new Response(new Blob(['x'], { type: 'audio/webm' }), { status: 200 }));
+    // A string body, not a Blob: this file runs under jsdom, whose Blob is not
+    // the one Node's Response understands (Node 22 throws "object.stream is not
+    // a function"; later versions quietly send the text "[object Blob]").
+    const fetchMock = vi.fn(async () => new Response('x', { status: 200, headers: { 'content-type': 'audio/webm' } }));
     vi.stubGlobal('fetch', fetchMock);
     const onFirstPlay = vi.fn();
     render(<AuthedAudio src="/api/vm/1/audio" getAuthToken={() => 'tok'} onFirstPlay={onFirstPlay} />);
