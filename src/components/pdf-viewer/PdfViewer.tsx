@@ -205,8 +205,18 @@ export function PdfViewer({
         canvas.height = Math.floor(viewport.height);
         canvas.style.width = `${Math.floor(viewport.width / ratio)}px`;
         canvas.style.height = `${Math.floor(viewport.height / ratio)}px`;
-        renderTask = pdfPage.render({ canvas, viewport });
         setShownScale(scale);
+        // A browser can refuse a 2D context (iOS Safari does past its canvas
+        // memory limit, at a high zoom). Handed such a canvas, pdf.js fails
+        // part-way into the draw and aborts the page's operator stream, which
+        // rejects a promise inside its worker that nothing handles. Ask first,
+        // with the attributes pdf.js itself asks for, so the context it then
+        // gets is the same one.
+        if (!canvas.getContext('2d', { alpha: false, willReadFrequently: true })) {
+          console.error(new Error('PdfViewer: the browser gave no 2D canvas context, so the page cannot be drawn.'));
+          return;
+        }
+        renderTask = pdfPage.render({ canvas, viewport });
         await renderTask.promise;
       } catch (err) {
         if (cancelled || (err instanceof Error && err.name === 'RenderingCancelledException')) return;

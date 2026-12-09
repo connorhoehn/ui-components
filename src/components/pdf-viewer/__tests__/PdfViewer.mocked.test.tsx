@@ -33,14 +33,21 @@ function task(promise: Promise<unknown>) {
 const viewer = () => screen.getByTestId('pdf-viewer');
 
 let errorSpy: ReturnType<typeof vi.spyOn>;
+let contextSpy: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {
   pdfjs.getDocument.mockReset();
   pdfjs.GlobalWorkerOptions.workerSrc = '';
   errorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  // The shared setup gives every canvas a null context, as jsdom has none;
+  // these tests stand in for a browser that hands one out.
+  contextSpy = vi
+    .spyOn(HTMLCanvasElement.prototype, 'getContext')
+    .mockReturnValue({} as unknown as CanvasRenderingContext2D);
 });
 afterEach(() => {
   cleanup();
   errorSpy.mockRestore();
+  contextSpy.mockRestore();
 });
 
 describe('PdfViewer states (pdf.js mocked)', () => {
@@ -121,5 +128,25 @@ describe('PdfViewer states (pdf.js mocked)', () => {
     expect([...passed]).toEqual([...bytes]);
     unmount();
     expect(t.destroy).toHaveBeenCalled();
+  });
+
+  it('asks for the context pdf.js draws with, and does not hand pdf.js a canvas the browser refused one for', async () => {
+    const doc = fakeDoc(2);
+    pdfjs.getDocument.mockReturnValue(task(Promise.resolve(doc)));
+    render(<PdfViewer src="/resume.pdf" workerSrc="/w.mjs" />);
+    await waitFor(() => expect(doc.render).toHaveBeenCalledTimes(1));
+    expect(contextSpy).toHaveBeenCalledWith('2d', { alpha: false, willReadFrequently: true });
+
+    // iOS Safari refuses a 2D context past its canvas memory limit.
+    contextSpy.mockReturnValue(null);
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    await waitFor(() =>
+      expect(errorSpy).toHaveBeenCalledWith(
+        expect.objectContaining({ message: expect.stringContaining('no 2D canvas context') }),
+      ),
+    );
+    expect(doc.getPage).toHaveBeenLastCalledWith(2);
+    expect(doc.render).toHaveBeenCalledTimes(1);
+    expect(viewer().getAttribute('data-state')).toBe('ready');
   });
 });

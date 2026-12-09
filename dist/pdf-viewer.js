@@ -99,10 +99,17 @@ function C({ src: v, data: y, withCredentials: C, workerSrc: w, title: T = "Docu
 				if (e) return;
 				let r = n.getViewport({ scale: 1 }), i = z === "fit-width" ? U > x ? (U - x) / r.width : 1 : z, a = typeof window < "u" && window.devicePixelRatio > 0 ? window.devicePixelRatio : 1, o = n.getViewport({ scale: i * a }), s = K.current;
 				if (!s) return;
-				s.width = Math.floor(o.width), s.height = Math.floor(o.height), s.style.width = `${Math.floor(o.width / a)}px`, s.style.height = `${Math.floor(o.height / a)}px`, t = n.render({
+				if (s.width = Math.floor(o.width), s.height = Math.floor(o.height), s.style.width = `${Math.floor(o.width / a)}px`, s.style.height = `${Math.floor(o.height / a)}px`, H(i), !s.getContext("2d", {
+					alpha: !1,
+					willReadFrequently: !0
+				})) {
+					console.error(/* @__PURE__ */ Error("PdfViewer: the browser gave no 2D canvas context, so the page cannot be drawn."));
+					return;
+				}
+				t = n.render({
 					canvas: s,
 					viewport: o
-				}), H(i), await t.promise;
+				}), await t.promise;
 			} catch (t) {
 				if (e || t instanceof Error && t.name === "RenderingCancelledException") return;
 				console.error(t);

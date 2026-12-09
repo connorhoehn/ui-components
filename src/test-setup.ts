@@ -62,6 +62,27 @@ if (typeof Element !== 'undefined' && !Element.prototype.scrollIntoView) {
   Element.prototype.scrollIntoView = function scrollIntoView() {};
 }
 
+// jsdom implements no layout and leaves `Range.prototype.getClientRects` and
+// `Range.prototype.getBoundingClientRect` out entirely (Element has both,
+// returning empty rects). ProseMirror measures a Range over the text at the
+// selection whenever it scrolls the selection into view, which Tiptap's
+// `focus()` does a frame later, so any test that focuses an editor holding
+// text could throw "target.getClientRects is not a function" from an
+// animation frame, outside the test. Give Range the same empty answers jsdom
+// gives Element.
+if (typeof Range !== 'undefined') {
+  if (!Range.prototype.getClientRects) {
+    Range.prototype.getClientRects = function getClientRects() {
+      return Object.assign([], { item: () => null }) as unknown as DOMRectList;
+    };
+  }
+  if (!Range.prototype.getBoundingClientRect) {
+    Range.prototype.getBoundingClientRect = function getBoundingClientRect() {
+      return new DOMRect(0, 0, 0, 0);
+    };
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Global React StrictMode
 // ---------------------------------------------------------------------------

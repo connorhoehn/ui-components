@@ -3,7 +3,8 @@
 // jsdom can run pdf.js's parser (its "fake worker" loads the worker module in
 // process from a file: URL) but has no canvas 2D context, so these tests read
 // what the viewer laid out (page count, page label, the canvas's pixel size)
-// rather than pixels. A failed draw is logged and ignored, as in a browser.
+// rather than pixels. With no context to draw into, the viewer logs that and
+// leaves pdf.js's draw unstarted, as it does in a browser that refuses one.
 import { describe, it, expect, vi, beforeAll, afterAll, afterEach } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { pathToFileURL } from 'node:url';
@@ -103,6 +104,26 @@ describe('PdfViewer with pdf.js', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Fit width' }));
     await waitFor(() => expect(canvas().width).toBe(200));
     expect(screen.getByRole('button', { name: 'Fit width' }).getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('leaves no rejection behind in pdf.js when the canvas has no 2D context', async () => {
+    // Handed a canvas with no context, pdf.js fails mid-draw and aborts the
+    // page's operator stream, rejecting a promise in its worker (here the
+    // "fake worker", in this process) that nothing handles.
+    const rejections: unknown[] = [];
+    const onRejection = (reason: unknown) => rejections.push(reason);
+    process.on('unhandledRejection', onRejection);
+    try {
+      render(<PdfViewer data={makePdf(2)} workerSrc={WORKER} />);
+      await waitFor(() => expect(canvas().width).toBe(200), { timeout: 5000 });
+      fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+      await waitFor(() => expect(viewer().getAttribute('data-page')).toBe('2'));
+      // Long enough for the worker to stream a page's operator list.
+      await act(() => new Promise((r) => setTimeout(r, 500)));
+      expect(rejections).toEqual([]);
+    } finally {
+      process.off('unhandledRejection', onRejection);
+    }
   });
 
   it('starts on the requested page, kept inside the document', async () => {
