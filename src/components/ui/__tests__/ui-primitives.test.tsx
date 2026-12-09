@@ -219,20 +219,20 @@ describe('Table primitives', () => {
     );
     const [head, a, b] = screen.getAllByRole('row');
     // Header rows sit outside a TableBody and never band.
-    expect(head!.className).not.toContain('bg-surface-inset');
-    expect(a!.className).toContain('even:bg-surface-inset');
+    expect(head!.className).not.toContain('bg-row-stripe');
+    expect(a!.className).toContain('even:bg-row-stripe');
     // The stripe sorts before hover, so the clickable row still hovers.
-    expect(a!.className).toContain('hover:bg-surface-panel');
+    expect(a!.className).toContain('hover:bg-surface-hover');
     // A row with its own background keeps it.
     expect(b!.className).toContain('bg-warning-callout');
-    expect(b!.className).not.toContain('bg-surface-inset');
+    expect(b!.className).not.toContain('bg-row-stripe');
   });
 
   it('TableBody striped={false} opts out', () => {
     render(
       <Table><TableBody striped={false}><TableRow><TableTd>A</TableTd></TableRow></TableBody></Table>,
     );
-    expect(screen.getByRole('row').className).not.toContain('bg-surface-inset');
+    expect(screen.getByRole('row').className).not.toContain('bg-row-stripe');
   });
 
   it('TableRow with clickable applies cursor-pointer', () => {

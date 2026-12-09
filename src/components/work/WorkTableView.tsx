@@ -10,7 +10,7 @@ import { Checkbox } from '../forms/Checkbox';
 import { Button } from '../ui/Button';
 import { IconButton } from '../ui/IconButton';
 import { ChevronIcon } from '../ui/Icons';
-import { Table, TableBody, TableHead, TableTd as Td, TableTh as Th, TableRow as Tr } from '../ui/Table';
+import { STRIPE_FILL_CLASS, Table, TableBody, TableHead, TableTd as Td, TableTh as Th, TableRow as Tr } from '../ui/Table';
 import { WorkListToolbar, type WorkListItem, type WorkListToolbarProps, type WorkListViewProps } from './WorkListView';
 import { DensityProvider } from '../shared/Density';
 
@@ -103,7 +103,7 @@ export function WorkTableView({
                   // The title, completion toggle and signal each own their action.
                   if (!item.disabled && !(event.target as Element).closest('button, input, label, a')) onOpenItem?.(item);
                 }}
-                className={cn(index % 2 === 1 && 'bg-surface-inset', item.signal?.state === 'blocked' && 'bg-warning-callout', currentId === item.id && 'bg-primary/10', item.disabled && 'opacity-50')}>
+                className={cn(index % 2 === 1 && STRIPE_FILL_CLASS, item.signal?.state === 'blocked' && 'bg-warning-callout', currentId === item.id && 'bg-primary/10', item.disabled && 'opacity-50')}>
                 <Td className={cn(cell, 'min-w-0 px-2.5 text-text-primary')} data-testid="work-table-title-cell">
                   <div className="flex min-w-0 items-center gap-3">
                     <div className="min-w-0 flex-1">

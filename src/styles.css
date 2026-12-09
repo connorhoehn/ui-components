@@ -40,6 +40,12 @@
   --color-workspace: #eef2f6;
   --color-surface-panel: #f8fafc;
   --color-surface-hover: #f1f5f9;
+  /* A table's alternate-row band (2.565.0). An ink wash, not a surface colour:
+     --color-surface-inset (#fafbfc) banded a table on white by 5/255 and one on
+     a panel surface (#f8fafc) by 2/255, which is no band at all, so a host
+     whose pages sit on the panel got unstriped tables. A wash darkens whatever
+     the table sits on by the same slight step. */
+  --color-row-stripe: rgba(15, 23, 42, 0.024);
 
   --color-border: #e2e8f0;
   --color-border-emphasis: #cbd5e1;
@@ -343,6 +349,7 @@
 
   --color-surface: #1e293b;
   --color-surface-inset: #1b2536;
+  --color-row-stripe: rgba(255, 255, 255, 0.03);
   /* The desk stays clearly darker than the sheet — the same relationship as
      light mode, not its mirror. Deeper than --color-surface-panel (#0f172a)
      so the chrome above the workspace still separates from it, and deeper

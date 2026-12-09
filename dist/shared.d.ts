@@ -12017,6 +12017,15 @@ export declare type StatusPillVariant = 'pill' | 'text' | 'tag' | 'label';
  */
 export declare function StopCircleIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
+/**
+ * The stripe fill, shared with `DataTable`: `row-stripe`, a slight ink wash
+ * that bands the table on whatever surface it sits on (white, a panel, a dark
+ * card). Until 2.565.0 it was `surface-inset`, a fixed colour that vanished on
+ * a panel surface. `even:` sorts before `hover:` in Tailwind's variant order,
+ * so a clickable striped row still shows its hover fill.
+ */
+export declare const STRIPE_FILL_CLASS = "bg-row-stripe";
+
 /** The most facts the frame draws (concepts §5 draws eight). */
 export declare const SUBJECT_FRAME_MAX_FACTS = 8;
 

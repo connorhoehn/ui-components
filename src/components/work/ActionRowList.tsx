@@ -59,6 +59,7 @@ import type { ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { useDensitySize } from '../shared/Density';
 import { ArrowRightIcon, ChevronIcon } from '../ui/Icons';
+import { STRIPE_FILL_CLASS } from '../ui/Table';
 import type { Tone } from '../shared/tones';
 import { Avatar } from '../shared/Avatar';
 import { safeHref } from '../../lib/safeHref';
@@ -338,7 +339,7 @@ export function ActionRowList({
                 )
               : undefined;
             return (
-            <li key={item.id} className={cn(!toned && 'border-b border-border', stripe && 'bg-surface-inset', itemClass)} data-testid={`${testId}-row-${item.id}`} {...(stripe ? { 'data-stripe': '' } : {})} {...(rowTone !== 'neutral' ? { 'data-tone': rowTone } : {})} {...(rowAccent === 'bar' ? { 'data-accent': 'bar' } : {})}>
+            <li key={item.id} className={cn(!toned && 'border-b border-border', stripe && STRIPE_FILL_CLASS, itemClass)} data-testid={`${testId}-row-${item.id}`} {...(stripe ? { 'data-stripe': '' } : {})} {...(rowTone !== 'neutral' ? { 'data-tone': rowTone } : {})} {...(rowAccent === 'bar' ? { 'data-accent': 'bar' } : {})}>
               {item.href && !item.disabled ? (
                 <a href={safeHref(item.href) ?? undefined} onClick={() => onOpen?.(item)} className={rowClass} data-testid={`${testId}-open-${item.id}`} data-ui-row-main="">
                   {body}

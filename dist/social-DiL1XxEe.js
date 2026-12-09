@@ -12,7 +12,7 @@ import { t as j } from "./Input-CGBClXJ7.js";
 import { t as M } from "./Select-DGn3dXvf.js";
 import { t as N } from "./InlinePopover-DdtJXDV7.js";
 import { t as P } from "./SearchInput-BSh2WwW8.js";
-import { t as F } from "./DataTable-BUbTCW5f.js";
+import { t as F } from "./DataTable-BztgZSxr.js";
 import { t as ee } from "./DropdownMenu-Bwb3Z_1h.js";
 import { t as I } from "./EmptyState-_WDGFWXI.js";
 import { d as te, i as ne, n as L } from "./ActivityPanel-Cn86r7Nc.js";

@@ -1,3 +1,11 @@
+## 2.565.0
+
+A striped table shows its bands on any surface.
+
+- **`--color-row-stripe` (new token, `bg-row-stripe`).** A slight ink wash (`rgba(15, 23, 42, 0.024)`; in dark, `rgba(255, 255, 255, 0.03)`) that darkens whatever the table sits on by the same small step. `Table`/`TableBody`, `DataTable`, `WorkTableView` and `ActionRowList` band their rows with it. Until now the band was `surface-inset` (#fafbfc), a fixed colour: 5/255 off white, and 2/255 off a panel surface (#f8fafc), so a host whose pages sit on the panel got tables with no visible bands although striping was on. `STRIPE_FILL_CLASS` is exported from `ui/Table` for a component that bands rows by index.
+- **`DataTable` with `stickyFirstColumn` keeps an opaque band** (`surface-inset` on `surface`): cells scroll under the sticky column, which inherits the row's fill.
+- **A clickable `TableRow` hovers on `surface-hover`** (it was `surface-panel`): darker than the band on white and on a panel, where `surface-panel` was the page's own colour and showed nothing.
+
 ## 2.564.0
 
 A stepper drawn as bare circles can say what each step is.

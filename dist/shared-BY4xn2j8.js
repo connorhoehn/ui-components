@@ -10,7 +10,7 @@ import { n as w } from "./safeHref-dF2rw8EK.js";
 import { c as T } from "./usePromptContext-CUNhKC01.js";
 import { F as E, O as D, P as O, z as k } from "./GenerativeImagePreview-G7kYLCrm.js";
 import { t as A } from "./Card-BIPp59Bx.js";
-import { a as j, i as M, n as N, o as P, r as F, t as I } from "./Table-BkhbYMyI.js";
+import { a as j, i as M, n as N, o as P, r as F, s as I } from "./Table-zY0hZ2uq.js";
 import { n as L, t as ee } from "./PageSection-DOVxHdUs.js";
 import { t as R } from "./IconButton-DBa7thdk.js";
 import { B as z, Ct as B, D as te, E as ne, Et as V, F as H, G as re, I as ie, J as ae, K as oe, M as se, P as ce, S as le, T as ue, W as de, Y as fe, at as pe, c as me, f as he, h as ge, ht as _e, it as ve, k as ye, m as U, n as be, ot as xe, t as Se, vt as Ce, w as we, y as Te } from "./Icons-DmqMEcux.js";
@@ -32,7 +32,7 @@ import { t as Ve } from "./FilterPopover-4oHRywjQ.js";
 import { t as He } from "./FormField-CvTPNYK_.js";
 import { t as Ue } from "./SearchInput-BSh2WwW8.js";
 import { n as We } from "./Toolbar-HDtIb8XR.js";
-import { n as Ge, r as Ke, t as qe } from "./DataTable-BUbTCW5f.js";
+import { n as Ge, r as Ke, t as qe } from "./DataTable-BztgZSxr.js";
 import { t as Je } from "./KeyValue-DwmP3Ejt.js";
 import { t as Ye } from "./DropdownMenu-Bwb3Z_1h.js";
 import { t as Xe } from "./EmptyState-_WDGFWXI.js";
@@ -9590,7 +9590,7 @@ function $c({ items: e, onOpen: t, footer: n, emptyLabel: r, columns: a, tone: o
 					size: h
 				}), b = e.trailing != null && e.trailing !== !1, x = r === "neutral" ? void 0 : i(Jc[r], "rounded-r-md"), S = _ ? i(p, "col-start-1 min-w-0 flex-1 basis-0 hover:bg-transparent") : i(p, x, l === "bar" && Yc[r]), C = _ ? i("col-span-full grid grid-cols-subgrid items-center transition-colors duration-100 @max-[35rem]:flex @max-[35rem]:flex-wrap", r === "neutral" && !e.disabled && "hover:bg-surface-hover", x, l === "bar" && Yc[r]) : void 0;
 				return /* @__PURE__ */ Q("li", {
-					className: i(!g && "border-b border-border", f && "bg-surface-inset", C),
+					className: i(!g && "border-b border-border", f && "bg-row-stripe", C),
 					"data-testid": `${m}-row-${e.id}`,
 					...f ? { "data-stripe": "" } : {},
 					...r === "neutral" ? {} : { "data-tone": r },
@@ -12879,26 +12879,26 @@ function Dd({ items: e, groups: t, count: n = e.length, title: r = "Work", curre
 					onClick: f,
 					children: "Try again"
 				}) : void 0
-			}) : e.length ? /* @__PURE__ */ Q(X, { children: [/* @__PURE__ */ Q(I, {
+			}) : e.length ? /* @__PURE__ */ Q(X, { children: [/* @__PURE__ */ Q(N, {
 				"data-ui-table-rows": "work",
 				className: "min-w-[520px] table-fixed border-collapse text-left",
 				"aria-label": `Work items grouped by ${B}`,
-				children: [/* @__PURE__ */ Z(F, {
+				children: [/* @__PURE__ */ Z(M, {
 					className: "border-t border-border bg-transparent",
-					children: /* @__PURE__ */ Q(M, { children: [
-						/* @__PURE__ */ Z(P, {
+					children: /* @__PURE__ */ Q(j, { children: [
+						/* @__PURE__ */ Z(I, {
 							className: i(re, "px-2.5"),
 							children: "Work item"
 						}),
-						/* @__PURE__ */ Z(P, {
+						/* @__PURE__ */ Z(I, {
 							className: i(re, "w-[184px]"),
 							children: "Owner"
 						}),
-						/* @__PURE__ */ Z(P, {
+						/* @__PURE__ */ Z(I, {
 							className: i(re, "w-[89px] pl-5"),
 							children: "Points"
 						}),
-						/* @__PURE__ */ Z(P, {
+						/* @__PURE__ */ Z(I, {
 							className: i(re, "w-[50px]"),
 							children: /* @__PURE__ */ Z("span", {
 								className: "sr-only",
@@ -12910,9 +12910,9 @@ function Dd({ items: e, groups: t, count: n = e.length, title: r = "Work", curre
 					let n = e.filter((e) => te(e) === t.id);
 					if (!n.length) return null;
 					let r = `${B}:${t.id}`, s = ee[r] ?? t.defaultOpen === !1;
-					return /* @__PURE__ */ Q(N, {
+					return /* @__PURE__ */ Q(F, {
 						striped: !1,
-						children: [/* @__PURE__ */ Z(M, { children: /* @__PURE__ */ Z(P, {
+						children: [/* @__PURE__ */ Z(j, { children: /* @__PURE__ */ Z(I, {
 							colSpan: 4,
 							scope: "rowgroup",
 							className: "border-b border-border p-0 normal-case tracking-normal",
@@ -12939,15 +12939,15 @@ function Dd({ items: e, groups: t, count: n = e.length, title: r = "Work", curre
 									})
 								]
 							})
-						}) }), !s && n.map((e, t) => /* @__PURE__ */ Q(M, {
+						}) }), !s && n.map((e, t) => /* @__PURE__ */ Q(j, {
 							"data-work-row": e.id,
 							clickable: !!o && !e.disabled,
 							onClick: (t) => {
 								!e.disabled && !t.target.closest("button, input, label, a") && o?.(e);
 							},
-							className: i(t % 2 == 1 && "bg-surface-inset", e.signal?.state === "blocked" && "bg-warning-callout", a === e.id && "bg-primary/10", e.disabled && "opacity-50"),
+							className: i(t % 2 == 1 && "bg-row-stripe", e.signal?.state === "blocked" && "bg-warning-callout", a === e.id && "bg-primary/10", e.disabled && "opacity-50"),
 							children: [
-								/* @__PURE__ */ Z(j, {
+								/* @__PURE__ */ Z(P, {
 									className: i(H, "min-w-0 px-2.5 text-text-primary"),
 									"data-testid": "work-table-title-cell",
 									children: /* @__PURE__ */ Q("div", {
@@ -13007,7 +13007,7 @@ function Dd({ items: e, groups: t, count: n = e.length, title: r = "Work", curre
 										})]
 									})
 								}),
-								/* @__PURE__ */ Z(j, {
+								/* @__PURE__ */ Z(P, {
 									className: i(H, "min-w-0"),
 									"data-testid": "work-table-owner-cell",
 									children: e.owner ? /* @__PURE__ */ Z(Qc, {
@@ -13016,14 +13016,14 @@ function Dd({ items: e, groups: t, count: n = e.length, title: r = "Work", curre
 										size: 24
 									}) : "Unassigned"
 								}),
-								/* @__PURE__ */ Z(j, {
+								/* @__PURE__ */ Z(P, {
 									className: H,
 									children: /* @__PURE__ */ Z("span", {
 										className: "flex h-6 items-center border-l border-border pl-5",
 										children: e.points == null ? "Unsized" : `${e.points} pts`
 									})
 								}),
-								/* @__PURE__ */ Z(j, {
+								/* @__PURE__ */ Z(P, {
 									className: i(H, "pl-4 pr-2.5"),
 									children: o && /* @__PURE__ */ Z(R, {
 										className: "h-6 w-6",

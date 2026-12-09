@@ -25,6 +25,7 @@ import {
   TableTh,
   TableTd,
   type TableSize,
+  STRIPE_FILL_CLASS,
 } from '../ui/Table';
 
 export interface DataTableColumn<T> {
@@ -1121,8 +1122,10 @@ export function DataTable<T>({
                       narrow && NARROW_ROW,
                       stacked && STACK_ROW,
                       // The selection tint wins over the stripe (one background).
-                      // A sticky first column inherits the row's fill, so every row needs one.
-                      selected ? 'bg-primary-bg hover:bg-primary-bg' : rowClassName?.(row) || (striped && stripe % 2 === 1 ? 'bg-surface-inset' : sticky ? 'bg-surface' : undefined),
+                      // A sticky first column inherits the row's fill, so every row needs one,
+                      // and an opaque one (cells scroll under it): there the band stays
+                      // the `surface-inset` colour instead of the wash.
+                      selected ? 'bg-primary-bg hover:bg-primary-bg' : rowClassName?.(row) || (striped && stripe % 2 === 1 ? (sticky ? 'bg-surface-inset' : STRIPE_FILL_CLASS) : sticky ? 'bg-surface' : undefined),
                       // Only a clickable row joins the tab order — a plain
                       // display table has nothing to activate, and adding a
                       // stop with no effect would be a worse keyboard

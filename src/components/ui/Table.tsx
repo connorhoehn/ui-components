@@ -25,12 +25,14 @@ const TableSizeContext = createContext<TableSize>('md');
 const TableStripedContext = createContext(false);
 
 /**
- * The stripe fill, shared with `DataTable`: `surface-inset` at full strength,
- * lighter than `surface-panel` (the hover fill) so hover still reads as the
- * darker row. `even:` sorts before `hover:` in Tailwind's variant order, so a
- * clickable striped row still shows its hover fill.
+ * The stripe fill, shared with `DataTable`: `row-stripe`, a slight ink wash
+ * that bands the table on whatever surface it sits on (white, a panel, a dark
+ * card). Until 2.565.0 it was `surface-inset`, a fixed colour that vanished on
+ * a panel surface. `even:` sorts before `hover:` in Tailwind's variant order,
+ * so a clickable striped row still shows its hover fill.
  */
-const STRIPE_ROW_CLASS = 'even:bg-surface-inset';
+export const STRIPE_FILL_CLASS = 'bg-row-stripe';
+const STRIPE_ROW_CLASS = 'even:bg-row-stripe';
 // A row that sets its own background (selected, blocked, highlighted) owns
 // its fill; the stripe must never paint over a state colour.
 const OWN_BACKGROUND = /(?:^|\s)bg-/;
@@ -123,7 +125,9 @@ export function TableRow({ children, clickable, className, ...rest }: TableRowPr
       className={cn(
         'border-b border-border-subtle last:border-b-0 transition-colors',
         striped && !(className && OWN_BACKGROUND.test(className)) && STRIPE_ROW_CLASS,
-        clickable && 'cursor-pointer hover:bg-surface-panel',
+        // `surface-hover`, darker than the band on white and on a panel (2.565.0; it was
+        // `surface-panel`, which is the page itself where a host's pages sit on the panel).
+        clickable && 'cursor-pointer hover:bg-surface-hover',
         className,
       )}
       {...rest}

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { render, screen, fireEvent, within, waitFor } from '@testing-library/react';
 import { DataTable, type DataTableColumn } from '../DataTable';
 
@@ -377,8 +379,8 @@ describe('DataTable', () => {
       />,
     );
     const rows = [...container.querySelectorAll('tbody tr')];
-    expect(rows[0]!.className).not.toContain('bg-surface-inset');
-    expect(rows[1]!.className).toContain('bg-surface-inset');
+    expect(rows[0]!.className).not.toContain('bg-row-stripe');
+    expect(rows[1]!.className).toContain('bg-row-stripe');
   });
 
   it('striped={false} opts out', () => {
@@ -391,7 +393,7 @@ describe('DataTable', () => {
       />,
     );
     for (const tr of container.querySelectorAll('tbody tr')) {
-      expect(tr.className).not.toContain('bg-surface-inset');
+      expect(tr.className).not.toContain('bg-row-stripe');
     }
   });
 
@@ -406,12 +408,33 @@ describe('DataTable', () => {
     );
     const rows = [...container.querySelectorAll('tbody tr')];
     expect(rows).toHaveLength(3);
-    expect(rows[0]!.className).not.toContain('bg-surface-inset');
-    expect(rows[1]!.className).toContain('bg-surface-inset');
+    expect(rows[0]!.className).not.toContain('bg-row-stripe');
+    expect(rows[1]!.className).toContain('bg-row-stripe');
     // Full strength, not a fraction of it: at 50% the tint measured ~1% off
     // the surface and could not be seen at all.
-    expect(rows[1]!.className).not.toContain('bg-surface-inset/');
-    expect(rows[2]!.className).not.toContain('bg-surface-inset');
+    expect(rows[1]!.className).not.toContain('bg-row-stripe/');
+    expect(rows[2]!.className).not.toContain('bg-row-stripe');
+  });
+
+  it('the band is a wash that shows on any surface; a sticky first column keeps an opaque band (2.565.0)', () => {
+    // A host's pages sat on the panel surface, where the old fixed stripe
+    // colour differed from the page by 2/255: no band at all.
+    const css = readFileSync(resolve(__dirname, '../../../styles.css'), 'utf8');
+    expect(css).toMatch(/--color-row-stripe:\s*rgba\(15, 23, 42, 0\.0\d+\)/);
+    expect(css).toMatch(/--color-row-stripe:\s*rgba\(255, 255, 255, 0\.0\d+\)/);
+    const { container } = render(
+      <DataTable
+        stickyFirstColumn
+        data={[{ id: 'a' }, { id: 'b' }]}
+        columns={[{ key: 'id', header: 'ID' }]}
+        keyField={(r) => r.id}
+      />,
+    );
+    const rows = [...container.querySelectorAll('tbody tr')];
+    // Cells scroll under the sticky column, which inherits the row's fill.
+    expect(rows[0]!.className).toContain('bg-surface');
+    expect(rows[1]!.className).toContain('bg-surface-inset');
+    expect(rows[1]!.className).not.toContain('bg-row-stripe');
   });
 
   it('the stripe never outranks hover on a clickable row', () => {
@@ -427,8 +450,8 @@ describe('DataTable', () => {
       />,
     );
     const striped = [...container.querySelectorAll('tbody tr')][1]!;
-    expect(striped.className).toContain('bg-surface-inset');
-    expect(striped.className).toContain('hover:bg-surface-panel');
+    expect(striped.className).toContain('bg-row-stripe');
+    expect(striped.className).toContain('hover:bg-surface-hover');
   });
 
   it('is not keyboard-reachable when onRowClick is absent', () => {

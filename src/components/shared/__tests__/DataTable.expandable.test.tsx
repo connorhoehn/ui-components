@@ -56,7 +56,7 @@ describe('DataTable expandable rows (rowChildren)', () => {
 
   it('stripes every drawn row, children included', () => {
     render(<DataTable data={data} columns={columns} keyField={(r) => r.id} rowChildren={(r) => r.children} defaultExpanded={['dot']} />);
-    const banded = bodyRows().map((r) => r.className.includes('bg-surface-inset'));
+    const banded = bodyRows().map((r) => r.className.includes('bg-row-stripe'));
     expect(banded).toEqual([false, true, false, true, false]);
   });
 
