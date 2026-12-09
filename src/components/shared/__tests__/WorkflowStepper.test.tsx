@@ -204,4 +204,21 @@ describe('WorkflowStepper step hint (2.564.0)', () => {
     fireEvent.mouseEnter(markers[2]);
     expect(screen.queryByRole('tooltip')).toBeNull();
   });
+
+  it('a compact track of bare circles draws no empty label and shorter connectors (2.566.0)', () => {
+    // Six bare steps in a table column measured 260px against a 150px column and pushed the table past its box.
+    const bare = [1, 2, 3].map((n) => ({ step: n, label: '', done: n === 1, active: n === 2, hint: `Step ${n}` }));
+    const { container, rerender } = render(<WorkflowStepper size="compact" steps={bare} />);
+    const heads = [...container.querySelectorAll('[data-workflow-step-head]')];
+    expect(heads).toHaveLength(3);
+    for (const head of heads) expect(head.children).toHaveLength(1);
+    const connector = container.querySelector('li > div[aria-hidden="true"]')!;
+    expect(connector.className).toContain('mx-1');
+    expect(connector.className).toContain('w-2.5');
+    // One labelled step and the track is the ordinary compact one.
+    rerender(<WorkflowStepper size="compact" steps={[{ ...bare[0]!, label: 'Outline' }, bare[1]!, bare[2]!]} />);
+    const labelled = container.querySelector('li > div[aria-hidden="true"]')!;
+    expect(labelled.className).toContain('mx-2');
+    expect(container.querySelector('[data-workflow-step-head]')!.textContent).toBe('Outline');
+  });
 });

@@ -191,6 +191,9 @@ export function WorkflowStepper({ steps, size: sizeProp, wrap = false, orientati
   if (sizeProp === 'sm') warnDeprecatedSize('WorkflowStepper', 'sm');
   const size: StepperSize = sizeProp ?? (density === 'compact' ? 'compact' : 'md');
   const compact = size === 'compact';
+  // A track of bare circles (every label empty: a table column whose steps are named by their hints). The empty
+  // label and its gap are not drawn and the connectors are shorter, so six steps take 186px, not 260 (2.566.0).
+  const bare = compact && steps.every((s) => !s.label);
   if (orientation === 'vertical') return <VerticalStepper steps={steps} size={size} tone={tone} className={className} ariaLabel={ariaLabel} testId={testId} />;
   const detailed = steps.some(step => step.description != null);
   return (
@@ -224,8 +227,8 @@ export function WorkflowStepper({ steps, size: sizeProp, wrap = false, orientati
         </li>;
         return <li key={step.step} aria-current={step.active ? 'step' : undefined} data-state={state}
           className={compact ? 'flex items-center' : 'flex flex-1 items-center last:flex-none'}>
-          <div className="flex items-center gap-1 whitespace-nowrap" data-workflow-step-head="">{node}{label}</div>
-          {!isLast && <div aria-hidden="true" className={cn(compact ? 'mx-2 h-0.5 w-3' : 'mx-2 h-1 flex-1', 'rounded-full transition-colors', connectorClass)} />}
+          <div className="flex items-center gap-1 whitespace-nowrap" data-workflow-step-head="">{node}{step.label ? label : null}</div>
+          {!isLast && <div aria-hidden="true" className={cn(compact ? (bare ? 'mx-1 h-0.5 w-2.5' : 'mx-2 h-0.5 w-3') : 'mx-2 h-1 flex-1', 'rounded-full transition-colors', connectorClass)} />}
         </li>;
       })}
     </ol>

@@ -322,7 +322,7 @@ function k({ steps: e, size: t, tone: r, className: i, ariaLabel: a, testId: o }
 function A({ steps: r, size: i, wrap: a = !1, orientation: o = "horizontal", currentTone: s = "info", className: c, "aria-label": l, "data-testid": u = "workflow-stepper" }) {
 	let d = e();
 	i === "sm" && t("WorkflowStepper", "sm");
-	let f = i ?? (d === "compact" ? "compact" : "md"), p = f === "compact";
+	let f = i ?? (d === "compact" ? "compact" : "md"), p = f === "compact", m = p && r.every((e) => !e.label);
 	if (o === "vertical") return /* @__PURE__ */ g(k, {
 		steps: r,
 		size: f,
@@ -331,9 +331,9 @@ function A({ steps: r, size: i, wrap: a = !1, orientation: o = "horizontal", cur
 		ariaLabel: l,
 		testId: u
 	});
-	let m = r.some((e) => e.description != null);
+	let h = r.some((e) => e.description != null);
 	return /* @__PURE__ */ g("ol", {
-		className: n(m || p ? "m-0 inline-flex w-fit max-w-full list-none p-0" : "flex", a ? "flex-wrap gap-y-2" : "overflow-x-auto", m ? "items-start" : "items-center", c),
+		className: n(h || p ? "m-0 inline-flex w-fit max-w-full list-none p-0" : "flex", a ? "flex-wrap gap-y-2" : "overflow-x-auto", h ? "items-start" : "items-center", c),
 		...a ? { "data-wrap": "" } : {},
 		"data-orientation": "horizontal",
 		"data-testid": u,
@@ -346,10 +346,10 @@ function A({ steps: r, size: i, wrap: a = !1, orientation: o = "horizontal", cur
 				size: f,
 				tone: s
 			}), u = /* @__PURE__ */ g("span", {
-				className: n(m ? "block text-xs font-semibold leading-4" : T[f], e.active ? "text-text-primary" : e.done ? "text-text-secondary" : "text-text-tertiary"),
+				className: n(h ? "block text-xs font-semibold leading-4" : T[f], e.active ? "text-text-primary" : e.done ? "text-text-secondary" : "text-text-tertiary"),
 				children: e.label
 			});
-			return m ? /* @__PURE__ */ _("li", {
+			return h ? /* @__PURE__ */ _("li", {
 				"aria-current": e.active ? "step" : void 0,
 				"data-state": c,
 				className: n("shrink-0", p ? "w-32" : "w-40"),
@@ -375,10 +375,10 @@ function A({ steps: r, size: i, wrap: a = !1, orientation: o = "horizontal", cur
 				children: [/* @__PURE__ */ _("div", {
 					className: "flex items-center gap-1 whitespace-nowrap",
 					"data-workflow-step-head": "",
-					children: [l, u]
+					children: [l, e.label ? u : null]
 				}), !i && /* @__PURE__ */ g("div", {
 					"aria-hidden": "true",
-					className: n(p ? "mx-2 h-0.5 w-3" : "mx-2 h-1 flex-1", "rounded-full transition-colors", o)
+					className: n(p ? m ? "mx-1 h-0.5 w-2.5" : "mx-2 h-0.5 w-3" : "mx-2 h-1 flex-1", "rounded-full transition-colors", o)
 				})]
 			}, e.step);
 		})

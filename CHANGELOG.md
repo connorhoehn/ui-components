@@ -1,3 +1,9 @@
+## 2.566.0
+
+A stepper of bare circles fits a table column.
+
+- **`WorkflowStepper` `size="compact"` with every label empty** (a column of circles named by their `hint`s): the empty label and its gap are no longer drawn and the connectors are shorter, so six steps take 186px where they took 260. A track with any labelled step is unchanged.
+
 ## 2.565.0
 
 A striped table shows its bands on any surface.
