@@ -14775,7 +14775,7 @@ export declare interface ImageSourceNodeData {
     outputKey?: string;
 }
 
-export declare function ImageThumbnail({ src, alt, size, maxWidth, aspectRatio, rounded, fallback, loading, className, 'data-testid': testId, }: ImageThumbnailProps): JSX.Element;
+export declare function ImageThumbnail({ src, alt, size, maxWidth, aspectRatio, rounded, fallback, loading, playable, className, 'data-testid': testId, }: ImageThumbnailProps): JSX.Element;
 
 export declare type ImageThumbnailAspect = 'square' | 'video' | 'auto';
 
@@ -14794,6 +14794,13 @@ export declare interface ImageThumbnailProps {
     /** Rendered when the image fails to load. Defaults to a broken-image icon. */
     fallback?: ReactNode;
     loading?: 'lazy' | 'eager';
+    /**
+     * The picture stands for a video that can be watched: a small play mark in
+     * its lower left corner (`data-playable` on the frame). The mark is
+     * decoration: the control that plays it, and its name, are the caller's
+     * (a row's click, a "Watch" action). Since 2.567.0.
+     */
+    playable?: boolean;
     className?: string;
     'data-testid'?: string;
 }

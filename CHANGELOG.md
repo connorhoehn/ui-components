@@ -1,3 +1,9 @@
+## 2.567.0
+
+A thumbnail can say it stands for a video.
+
+- **`ImageThumbnail` `playable`**: a small play mark in the picture's lower left corner (`data-playable` on the frame). Decoration only: the control that plays the video is the caller's. A table of episodes showed stills with nothing to say which could be watched.
+
 ## 2.566.0
 
 A stepper of bare circles fits a table column.

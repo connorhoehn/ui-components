@@ -25,6 +25,13 @@ export interface ImageThumbnailProps {
   /** Rendered when the image fails to load. Defaults to a broken-image icon. */
   fallback?: ReactNode;
   loading?: 'lazy' | 'eager';
+  /**
+   * The picture stands for a video that can be watched: a small play mark in
+   * its lower left corner (`data-playable` on the frame). The mark is
+   * decoration: the control that plays it, and its name, are the caller's
+   * (a row's click, a "Watch" action). Since 2.567.0.
+   */
+  playable?: boolean;
   className?: string;
   'data-testid'?: string;
 }
@@ -71,6 +78,7 @@ export function ImageThumbnail({
   rounded = false,
   fallback,
   loading = 'lazy',
+  playable = false,
   className,
   'data-testid': testId,
 }: ImageThumbnailProps) {
@@ -89,6 +97,7 @@ export function ImageThumbnail({
     <div
       data-testid={testId}
       data-max-width={maxWidth}
+      {...(playable ? { 'data-playable': '' } : {})}
       className={cn(
         'relative overflow-hidden bg-surface-hover',
         maxWidth ? cn('w-full', IMAGE_MAX_WIDTH[maxWidth]) : sizeClasses[size],
@@ -125,6 +134,17 @@ export function ImageThumbnail({
           status === 'loaded' ? 'opacity-100' : 'opacity-0',
         )}
       />}
+      {playable && (
+        <span
+          aria-hidden="true"
+          data-thumbnail-play=""
+          className="pointer-events-none absolute bottom-0.5 left-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-black/65 text-white"
+        >
+          <svg viewBox="0 0 16 16" className="h-2.5 w-2.5" fill="currentColor">
+            <path d="M5.5 3.6v8.8a.5.5 0 0 0 .76.43l7.1-4.4a.5.5 0 0 0 0-.86l-7.1-4.4a.5.5 0 0 0-.76.43Z" />
+          </svg>
+        </span>
+      )}
     </div>
   );
 }

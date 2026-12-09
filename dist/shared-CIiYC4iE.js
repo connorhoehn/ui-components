@@ -8,7 +8,7 @@ import { n as b, t as x } from "./Stack-BH1bSV8v.js";
 import { n as S, t as C } from "./Text-CNzUNZwm.js";
 import { n as w } from "./safeHref-dF2rw8EK.js";
 import { c as T } from "./usePromptContext-CUNhKC01.js";
-import { F as E, O as D, P as O, z as k } from "./GenerativeImagePreview-G7kYLCrm.js";
+import { F as E, O as D, P as O, z as k } from "./GenerativeImagePreview-Be6WEE3M.js";
 import { t as A } from "./Card-BIPp59Bx.js";
 import { a as j, i as M, n as N, o as P, r as F, t as I } from "./Table-C9cMfoeP.js";
 import { n as L, t as ee } from "./PageSection-DOVxHdUs.js";

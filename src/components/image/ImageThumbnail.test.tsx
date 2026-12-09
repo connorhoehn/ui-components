@@ -50,4 +50,17 @@ describe('ImageThumbnail preview states', () => {
     expect(box.className).toContain('w-full');
     expect(box.className).not.toContain('w-32');
   });
+
+  it('marks a picture that stands for a video with a play mark (2.567.0)', () => {
+    const { container, rerender } = render(<ImageThumbnail src="/a.png" alt="Episode 11" playable />);
+    expect(container.firstElementChild).toHaveAttribute('data-playable');
+    const mark = container.querySelector('[data-thumbnail-play]')!;
+    expect(mark).toHaveAttribute('aria-hidden', 'true');
+    // With no picture the mark still shows: the video is there even when its still is not.
+    rerender(<ImageThumbnail src="" alt="" playable />);
+    expect(container.querySelector('[data-thumbnail-play]')).not.toBeNull();
+    rerender(<ImageThumbnail src="/a.png" alt="Episode 11" />);
+    expect(container.querySelector('[data-thumbnail-play]')).toBeNull();
+    expect(container.firstElementChild).not.toHaveAttribute('data-playable');
+  });
 });

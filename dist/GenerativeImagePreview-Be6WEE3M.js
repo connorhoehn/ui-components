@@ -1392,21 +1392,22 @@ function Ue() {
 		]
 	});
 }
-function We({ src: e, alt: t, size: r = "md", maxWidth: i, aspectRatio: a = "square", rounded: o = !1, fallback: s, loading: c = "lazy", className: l, "data-testid": u }) {
-	let [d, f] = k({
+function We({ src: e, alt: t, size: r = "md", maxWidth: i, aspectRatio: a = "square", rounded: o = !1, fallback: s, loading: c = "lazy", playable: l = !1, className: u, "data-testid": d }) {
+	let [f, m] = k({
 		src: e,
 		status: "loading"
-	}), m = e ? d.src === e ? d.status : "loading" : "error", h = o ? a === "square" ? "rounded-full" : "rounded-lg" : "rounded-md";
+	}), h = e ? f.src === e ? f.status : "loading" : "error", g = o ? a === "square" ? "rounded-full" : "rounded-lg" : "rounded-md";
 	return /* @__PURE__ */ M("div", {
-		"data-testid": u,
+		"data-testid": d,
 		"data-max-width": i,
-		className: n("relative overflow-hidden bg-surface-hover", i ? n("w-full", p[i]) : Ve[r], a !== "auto" && He[a], h, l),
+		...l ? { "data-playable": "" } : {},
+		className: n("relative overflow-hidden bg-surface-hover", i ? n("w-full", p[i]) : Ve[r], a !== "auto" && He[a], g, u),
 		children: [
-			m === "loading" && /* @__PURE__ */ j("div", {
+			h === "loading" && /* @__PURE__ */ j("div", {
 				"aria-hidden": "true",
 				className: "absolute inset-0 animate-pulse bg-surface-emphasis"
 			}),
-			m === "error" && /* @__PURE__ */ j("div", {
+			h === "error" && /* @__PURE__ */ j("div", {
 				className: "absolute inset-0 flex items-center justify-center bg-surface-hover",
 				children: s ?? /* @__PURE__ */ j(Ue, {})
 			}),
@@ -1414,16 +1415,27 @@ function We({ src: e, alt: t, size: r = "md", maxWidth: i, aspectRatio: a = "squ
 				src: e,
 				alt: t,
 				loading: c,
-				onLoad: () => f({
+				onLoad: () => m({
 					src: e,
 					status: "loaded"
 				}),
-				onError: () => f({
+				onError: () => m({
 					src: e,
 					status: "error"
 				}),
-				className: n("w-full h-full object-cover transition-opacity duration-200", m === "loaded" ? "opacity-100" : "opacity-0")
-			}, e)
+				className: n("w-full h-full object-cover transition-opacity duration-200", h === "loaded" ? "opacity-100" : "opacity-0")
+			}, e),
+			l && /* @__PURE__ */ j("span", {
+				"aria-hidden": "true",
+				"data-thumbnail-play": "",
+				className: "pointer-events-none absolute bottom-0.5 left-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-black/65 text-white",
+				children: /* @__PURE__ */ j("svg", {
+					viewBox: "0 0 16 16",
+					className: "h-2.5 w-2.5",
+					fill: "currentColor",
+					children: /* @__PURE__ */ j("path", { d: "M5.5 3.6v8.8a.5.5 0 0 0 .76.43l7.1-4.4a.5.5 0 0 0 0-.86l-7.1-4.4a.5.5 0 0 0-.76.43Z" })
+				})
+			})
 		]
 	});
 }
