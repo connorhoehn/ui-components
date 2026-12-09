@@ -468,6 +468,13 @@ function Ve({ rowHeight: t = "fixed", columnGroups: n, stickyFirstColumn: u = !1
 			}, zt(a);
 		}, s = () => {
 			window.removeEventListener("pointermove", o), window.removeEventListener("pointerup", s), Bt(a);
+			let e = (e) => {
+				e.stopPropagation(), e.preventDefault();
+			};
+			window.addEventListener("click", e, {
+				capture: !0,
+				once: !0
+			}), setTimeout(() => window.removeEventListener("click", e, { capture: !0 }), 0);
 		};
 		window.addEventListener("pointermove", o), window.addEventListener("pointerup", s);
 	}, Ht = (e) => Bt(Object.fromEntries(Object.entries(Rt).filter(([t]) => t !== e))), Ut = (e) => {

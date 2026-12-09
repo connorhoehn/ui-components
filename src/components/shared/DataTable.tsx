@@ -988,6 +988,10 @@ export function DataTable<T>({
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
       keepWidths(latest);
+      // The click that ends a drag lands on the header (the pointer left the handle): it must not sort the column.
+      const swallow = (e: MouseEvent) => { e.stopPropagation(); e.preventDefault(); };
+      window.addEventListener('click', swallow, { capture: true, once: true });
+      setTimeout(() => window.removeEventListener('click', swallow, { capture: true }), 0);
     };
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
