@@ -48,6 +48,21 @@ export const FailedRun: Story = {
 };
 
 /**
+ * Hints (2.564.0): a compact strip of bare circles, as in a table column —
+ * hover or focus a circle to read what the step is and where it stands.
+ */
+export const CompactWithHints: Story = {
+  args: { size: 'compact', 'aria-label': 'Episode stages', steps: [
+    { step: 1, label: '', done: true, active: false, hint: 'Storyboard: done' },
+    { step: 2, label: '', done: true, active: false, hint: 'Shots: done' },
+    { step: 3, label: '', done: false, active: true, hint: 'Voices: current step' },
+    { step: 4, label: '', done: false, active: false, hint: 'Preview: not started' },
+    { step: 5, label: '', done: false, active: false, hint: 'Render: not started' },
+    { step: 6, label: '', done: false, active: false, hint: 'Publish: not started' },
+  ] },
+};
+
+/**
  * Vertical (2.512.0): the stages as a timeline down the page — each a row
  * with its marker, its one fact and, on the active step, its action.
  */

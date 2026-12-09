@@ -1,3 +1,10 @@
+## 2.564.0
+
+A stepper drawn as bare circles can say what each step is.
+
+- **`WorkflowStepper`: `WorkflowStep.hint?: string`.** What the step is and where it stands ("Storyboard: done", "Voices: current step"). A step with a hint makes its marker focusable, names it with the hint (`role="img"`, `aria-label`) and shows the hint in the library `Tooltip` on hover and on keyboard focus, in both orientations and at every size. For a compact strip with empty labels in a table column (a host's Stage column of six circles per row), where nothing said what a circle was. A step without a hint draws as before.
+- **`data-workflow-step-state`** on every step marker (`done`, `current`, `upcoming`, `failed`, `cancelled`), so a host test can read a step's state.
+
 ## 2.563.0
 
 Pictures are edited on the slide, and present mode can hand over to the conversation.

@@ -1,4 +1,4 @@
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent, act } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { WorkflowStepper, type WorkflowStep } from '../WorkflowStepper';
 
@@ -145,5 +145,63 @@ describe('WorkflowStepper currentTone', () => {
       expect(screen.getByTestId('workflow-stepper').getAttribute('data-current-tone')).toBe('primary');
       cleanup();
     }
+  });
+});
+
+describe('WorkflowStepper step hint (2.564.0)', () => {
+  const HINTED: WorkflowStep[] = [
+    { step: 1, label: '', done: true, active: false, hint: 'Storyboard: done' },
+    { step: 2, label: '', done: false, active: true, hint: 'Voices: current step' },
+    { step: 3, label: '', done: false, active: false, hint: 'Render: not started' },
+  ];
+
+  it('names each marker with its hint and makes it focusable, at every size and in the vertical orientation', () => {
+    for (const props of [{ size: 'sm' as const }, { size: 'md' as const }, { size: 'compact' as const }, { orientation: 'vertical' as const }]) {
+      render(<WorkflowStepper steps={HINTED} {...props} />);
+      for (const s of HINTED) {
+        const marker = screen.getByRole('img', { name: s.hint });
+        expect(marker).toHaveAttribute('tabindex', '0');
+        expect(marker).toHaveAttribute('data-workflow-marker');
+      }
+      cleanup();
+    }
+  });
+
+  it('shows the hint in the library tooltip on hover', async () => {
+    render(<WorkflowStepper steps={HINTED} size="compact" />);
+    fireEvent.mouseEnter(screen.getByRole('img', { name: 'Voices: current step' }));
+    const tip = await screen.findByRole('tooltip');
+    expect(tip).toHaveTextContent('Voices: current step');
+    expect(tip).toHaveAttribute('data-testid', 'workflow-step-hint');
+  });
+
+  it('shows the hint on keyboard focus, in the vertical orientation too', () => {
+    render(<WorkflowStepper steps={HINTED} orientation="vertical" />);
+    const marker = screen.getByRole('img', { name: 'Render: not started' });
+    act(() => marker.focus());
+    expect(screen.getByRole('tooltip')).toHaveTextContent('Render: not started');
+    expect(marker.parentElement).toHaveAttribute('aria-describedby', screen.getByRole('tooltip').id);
+  });
+
+  it('marks each marker with its state', () => {
+    const { container } = render(<WorkflowStepper steps={[...HINTED,
+      { step: 4, label: 'X', done: false, active: false, outcome: 'failed' },
+      { step: 5, label: 'Y', done: false, active: false, outcome: 'cancelled' }]} />);
+    const states = [...container.querySelectorAll('[data-workflow-marker]')].map((m) => m.getAttribute('data-workflow-step-state'));
+    expect(states).toEqual(['done', 'current', 'upcoming', 'failed', 'cancelled']);
+  });
+
+  it('leaves a marker without a hint unfocusable, unnamed and without a tooltip', () => {
+    const { container } = render(<WorkflowStepper steps={STEPS} size="compact" />);
+    const markers = [...container.querySelectorAll('[data-workflow-marker]')];
+    expect(markers).toHaveLength(6);
+    for (const m of markers) {
+      expect(m.hasAttribute('tabindex')).toBe(false);
+      expect(m.hasAttribute('role')).toBe(false);
+      expect(m.hasAttribute('aria-label')).toBe(false);
+      expect(m.parentElement?.tagName).not.toBe('SPAN');
+    }
+    fireEvent.mouseEnter(markers[2]);
+    expect(screen.queryByRole('tooltip')).toBeNull();
   });
 });

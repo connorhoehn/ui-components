@@ -4948,6 +4948,15 @@ declare interface WorkflowStep {
     action?: ReactNode;
     /** Terminal outcomes must not look like successful completion. */
     outcome?: 'failed' | 'cancelled';
+    /**
+     * Since 2.564.0: what the step is and where it stands ("Storyboard: done",
+     * "Voices: current step", "Render: not started"). The marker becomes
+     * focusable, takes the hint as its accessible name and shows it in the
+     * library `Tooltip` on hover and focus — so a strip drawn with empty labels
+     * (bare circles in a table cell) still says what each step is. Works in
+     * both orientations and at every size. Omit it and the marker is unchanged.
+     */
+    hint?: string;
 }
 
 declare type WorkGraphCapability = 'message' | 'view-document' | 'edit-document' | 'join-conversation' | 'join-meeting' | 'observe-terminal' | 'control-terminal' | 'view-transcript' | 'view-run' | 'dispatch-run';

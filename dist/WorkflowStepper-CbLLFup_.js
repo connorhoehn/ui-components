@@ -222,16 +222,19 @@ function S({ title: e, description: t, state: m = "running", progress: S, elapse
 }
 //#endregion
 //#region src/components/shared/WorkflowStepper.tsx
-var C = {
+function C(e) {
+	return e.outcome ?? (e.done ? "done" : e.active ? "current" : "upcoming");
+}
+var w = {
 	sm: "h-5 w-5",
 	md: "h-6 w-6",
 	compact: "h-4 w-4"
-}, w = {
+}, T = {
 	sm: "text-xs font-medium leading-4",
 	md: "text-xs font-medium leading-4",
 	compact: "text-xs font-semibold leading-4"
 };
-function T({ compact: e }) {
+function E({ compact: e }) {
 	return /* @__PURE__ */ g("svg", {
 		viewBox: "0 0 16 16",
 		fill: "none",
@@ -246,18 +249,29 @@ function T({ compact: e }) {
 		})
 	});
 }
-function E({ step: e, size: t, tone: r }) {
-	let i = r === "primary", a = t === "compact";
-	return /* @__PURE__ */ g("div", {
+function D({ step: e, size: t, tone: r }) {
+	let i = r === "primary", a = t === "compact", o = e.hint != null && e.hint !== "", s = /* @__PURE__ */ g("div", {
 		"data-workflow-marker": e.outcome ?? (e.done ? "done" : e.active ? "active" : "todo"),
-		className: n("flex flex-shrink-0 items-center justify-center rounded-full transition-colors", C[t], e.outcome === "failed" ? "border-2 border-danger bg-danger-bg text-danger" : e.outcome === "cancelled" ? "border-2 border-border bg-surface-inset text-text-secondary" : e.done ? "bg-success text-white" : e.active ? n(a ? "border-[1.5px]" : "border-2", i ? "border-primary bg-primary-bg" : "border-info bg-info-bg") : "border border-border bg-surface-inset"),
-		children: e.outcome ? /* @__PURE__ */ g("span", { className: n("rounded-full", e.outcome === "failed" ? "bg-danger" : "bg-text-secondary", a ? "h-1.5 w-1.5" : "h-2 w-2") }) : e.done ? /* @__PURE__ */ g(T, { compact: a }) : e.active ? /* @__PURE__ */ g("span", { className: n("rounded-full", i ? "bg-primary" : "bg-info", a ? "h-1.5 w-1.5" : "h-2 w-2") }) : null
+		"data-workflow-step-state": C(e),
+		...o ? {
+			role: "img",
+			"aria-label": e.hint,
+			tabIndex: 0
+		} : {},
+		className: n("flex flex-shrink-0 items-center justify-center rounded-full transition-colors", w[t], o && "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary", e.outcome === "failed" ? "border-2 border-danger bg-danger-bg text-danger" : e.outcome === "cancelled" ? "border-2 border-border bg-surface-inset text-text-secondary" : e.done ? "bg-success text-white" : e.active ? n(a ? "border-[1.5px]" : "border-2", i ? "border-primary bg-primary-bg" : "border-info bg-info-bg") : "border border-border bg-surface-inset"),
+		children: e.outcome ? /* @__PURE__ */ g("span", { className: n("rounded-full", e.outcome === "failed" ? "bg-danger" : "bg-text-secondary", a ? "h-1.5 w-1.5" : "h-2 w-2") }) : e.done ? /* @__PURE__ */ g(E, { compact: a }) : e.active ? /* @__PURE__ */ g("span", { className: n("rounded-full", i ? "bg-primary" : "bg-info", a ? "h-1.5 w-1.5" : "h-2 w-2") }) : null
 	});
+	return o ? /* @__PURE__ */ g(u, {
+		content: e.hint,
+		triggerClassName: "contents",
+		"data-testid": "workflow-step-hint",
+		children: s
+	}) : s;
 }
-function D(e, t) {
+function O(e, t) {
 	return e.done ? t?.done ? "full" : "partial" : "none";
 }
-function O({ steps: e, size: t, tone: r, className: i, ariaLabel: a, testId: o }) {
+function k({ steps: e, size: t, tone: r, className: i, ariaLabel: a, testId: o }) {
 	return /* @__PURE__ */ g("ol", {
 		className: n("m-0 flex min-w-0 list-none flex-col p-0", i),
 		"data-orientation": "vertical",
@@ -266,14 +280,14 @@ function O({ steps: e, size: t, tone: r, className: i, ariaLabel: a, testId: o }
 		...t === "compact" ? { "data-density": "compact" } : {},
 		...a ? { "aria-label": a } : {},
 		children: e.map((i, a) => {
-			let o = a === e.length - 1, s = D(i, e[a + 1]), c = i.outcome ?? (i.done ? "done" : i.active ? "active" : "pending");
+			let o = a === e.length - 1, s = O(i, e[a + 1]), c = i.outcome ?? (i.done ? "done" : i.active ? "active" : "pending");
 			return /* @__PURE__ */ _("li", {
 				"aria-current": i.active ? "step" : void 0,
 				"data-state": c,
 				className: "flex min-w-0 gap-3",
 				children: [/* @__PURE__ */ _("div", {
 					className: "flex flex-shrink-0 flex-col items-center",
-					children: [/* @__PURE__ */ g(E, {
+					children: [/* @__PURE__ */ g(D, {
 						step: i,
 						size: t,
 						tone: r
@@ -305,11 +319,11 @@ function O({ steps: e, size: t, tone: r, className: i, ariaLabel: a, testId: o }
 		})
 	});
 }
-function k({ steps: r, size: i, wrap: a = !1, orientation: o = "horizontal", currentTone: s = "info", className: c, "aria-label": l, "data-testid": u = "workflow-stepper" }) {
+function A({ steps: r, size: i, wrap: a = !1, orientation: o = "horizontal", currentTone: s = "info", className: c, "aria-label": l, "data-testid": u = "workflow-stepper" }) {
 	let d = e();
 	i === "sm" && t("WorkflowStepper", "sm");
 	let f = i ?? (d === "compact" ? "compact" : "md"), p = f === "compact";
-	if (o === "vertical") return /* @__PURE__ */ g(O, {
+	if (o === "vertical") return /* @__PURE__ */ g(k, {
 		steps: r,
 		size: f,
 		tone: s,
@@ -327,12 +341,12 @@ function k({ steps: r, size: i, wrap: a = !1, orientation: o = "horizontal", cur
 		...p ? { "data-density": "compact" } : {},
 		...l ? { "aria-label": l } : {},
 		children: r.map((e, t) => {
-			let i = t === r.length - 1, a = r[t + 1], o = e.done ? a?.done ? "bg-success" : "bg-gradient-to-r from-success to-success/30" : "bg-border", c = e.outcome ?? (e.done ? "done" : e.active ? "active" : "pending"), l = /* @__PURE__ */ g(E, {
+			let i = t === r.length - 1, a = r[t + 1], o = e.done ? a?.done ? "bg-success" : "bg-gradient-to-r from-success to-success/30" : "bg-border", c = e.outcome ?? (e.done ? "done" : e.active ? "active" : "pending"), l = /* @__PURE__ */ g(D, {
 				step: e,
 				size: f,
 				tone: s
 			}), u = /* @__PURE__ */ g("span", {
-				className: n(m ? "block text-xs font-semibold leading-4" : w[f], e.active ? "text-text-primary" : e.done ? "text-text-secondary" : "text-text-tertiary"),
+				className: n(m ? "block text-xs font-semibold leading-4" : T[f], e.active ? "text-text-primary" : e.done ? "text-text-secondary" : "text-text-tertiary"),
 				children: e.label
 			});
 			return m ? /* @__PURE__ */ _("li", {
@@ -371,4 +385,4 @@ function k({ steps: r, size: i, wrap: a = !1, orientation: o = "horizontal", cur
 	});
 }
 //#endregion
-export { v as i, S as n, y as r, k as t };
+export { v as i, S as n, y as r, A as t };

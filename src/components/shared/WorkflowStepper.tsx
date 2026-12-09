@@ -14,10 +14,22 @@
 // connector that fills as the workflow advances, then the label, its one
 // fact (`description`: "Mina (proposed)") and, on the active step only, its
 // `action` (the step's next move, a Button).
+//
+// Hint (since 2.564.0, `WorkflowStep.hint`): what a step is and where it
+// stands ("Storyboard: done"), for a strip drawn with empty labels — a
+// compact track of bare circles in a table column. A step with a hint makes
+// its marker focusable, names the marker with the hint, and shows the hint in
+// the library `Tooltip` on hover and on keyboard focus. Every orientation and
+// size. A step without a hint draws exactly as before.
+//
+// Every marker carries `data-workflow-step-state`
+// (`done|current|upcoming|failed|cancelled`, since 2.564.0) so a host test
+// can read a step's state.
 
 import { cn } from '../../lib/cn';
 import type { ReactNode } from 'react';
 import { useDensity, warnDeprecatedSize } from './Density';
+import { Tooltip } from './Tooltip';
 
 export interface WorkflowStep {
   step: number;
@@ -37,6 +49,22 @@ export interface WorkflowStep {
   action?: ReactNode;
   /** Terminal outcomes must not look like successful completion. */
   outcome?: 'failed' | 'cancelled';
+  /**
+   * Since 2.564.0: what the step is and where it stands ("Storyboard: done",
+   * "Voices: current step", "Render: not started"). The marker becomes
+   * focusable, takes the hint as its accessible name and shows it in the
+   * library `Tooltip` on hover and focus — so a strip drawn with empty labels
+   * (bare circles in a table cell) still says what each step is. Works in
+   * both orientations and at every size. Omit it and the marker is unchanged.
+   */
+  hint?: string;
+}
+
+/** A step's state as `data-workflow-step-state` on its marker (since 2.564.0). */
+export type WorkflowStepState = 'done' | 'current' | 'upcoming' | 'failed' | 'cancelled';
+
+function stepState(step: WorkflowStep): WorkflowStepState {
+  return step.outcome ?? (step.done ? 'done' : step.active ? 'current' : 'upcoming');
 }
 
 /** The current step's colour: the library's blue or the host's brand (since 2.538.0). */
@@ -102,9 +130,13 @@ function CheckIcon({ compact }: { compact: boolean }) {
 function StepMarker({ step, size, tone }: { step: WorkflowStep; size: StepperSize; tone: WorkflowStepperCurrentTone }) {
   const brand = tone === 'primary';
   const compact = size === 'compact';
-  return (
+  const hinted = step.hint != null && step.hint !== '';
+  const marker = (
     <div data-workflow-marker={step.outcome ?? (step.done ? 'done' : step.active ? 'active' : 'todo')}
+      data-workflow-step-state={stepState(step)}
+      {...(hinted ? { role: 'img', 'aria-label': step.hint, tabIndex: 0 } : {})}
       className={cn('flex flex-shrink-0 items-center justify-center rounded-full transition-colors', NODE_SIZE[size],
+        hinted && 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
         step.outcome === 'failed' ? 'border-2 border-danger bg-danger-bg text-danger'
           : step.outcome === 'cancelled' ? 'border-2 border-border bg-surface-inset text-text-secondary'
             : step.done ? 'bg-success text-white'
@@ -114,6 +146,9 @@ function StepMarker({ step, size, tone }: { step: WorkflowStep; size: StepperSiz
         : step.done ? <CheckIcon compact={compact} /> : step.active ? <span className={cn('rounded-full', brand ? 'bg-primary' : 'bg-info', compact ? 'h-1.5 w-1.5' : 'h-2 w-2')} /> : null}
     </div>
   );
+  // `contents`: the wrapping span adds no box, so the marker keeps its place
+  // in the head row or the vertical rail exactly as without a hint.
+  return hinted ? <Tooltip content={step.hint} triggerClassName="contents" data-testid="workflow-step-hint">{marker}</Tooltip> : marker;
 }
 
 /** How much of the connector after `step` is filled: both ends done, done into the next, or not yet. */
