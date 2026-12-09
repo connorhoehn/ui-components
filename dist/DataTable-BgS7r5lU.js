@@ -603,9 +603,7 @@ function Ve({ rowHeight: t = "fixed", columnGroups: n, stickyFirstColumn: u = !1
 								"data-column": P ? t.key : void 0,
 								...Y.has(t.key) ? { "data-column-hidden": "" } : {},
 								children: [t.header, F && !J && /* @__PURE__ */ E("span", {
-									role: "separator",
-									"aria-orientation": "vertical",
-									"aria-label": `Resize the ${Se(t)} column`,
+									"aria-hidden": "true",
 									title: "Drag to resize; double-click to reset",
 									"data-column-resize": t.key,
 									onPointerDown: Vt(t.key),

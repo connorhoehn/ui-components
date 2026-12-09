@@ -32,7 +32,7 @@ import { t as Ve } from "./FilterPopover-4oHRywjQ.js";
 import { t as He } from "./FormField-CvTPNYK_.js";
 import { t as Ue } from "./SearchInput-BSh2WwW8.js";
 import { n as We } from "./Toolbar-HDtIb8XR.js";
-import { n as Ge, r as Ke, t as qe } from "./DataTable-W9RNYAh8.js";
+import { n as Ge, r as Ke, t as qe } from "./DataTable-BgS7r5lU.js";
 import { t as Je } from "./KeyValue-DwmP3Ejt.js";
 import { t as Ye } from "./DropdownMenu-Bwb3Z_1h.js";
 import { t as Xe } from "./EmptyState-_WDGFWXI.js";

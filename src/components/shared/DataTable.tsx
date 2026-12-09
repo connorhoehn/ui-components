@@ -1100,9 +1100,9 @@ export function DataTable<T>({
                   {col.header}
                   {resizableColumns && !stacked && (
                     <span
-                      role="separator"
-                      aria-orientation="vertical"
-                      aria-label={`Resize the ${columnLabel(col)} column`}
+                      // A pointer affordance only, hidden from the accessibility tree: a labelled child would be read
+                      // as part of the column header's own name ("Still Resize the Still column").
+                      aria-hidden="true"
                       title="Drag to resize; double-click to reset"
                       data-column-resize={col.key}
                       onPointerDown={startResize(col.key)}
