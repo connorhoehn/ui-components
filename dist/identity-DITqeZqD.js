@@ -3,7 +3,7 @@ import { t as n } from "./Chip-CFzNSo6n.js";
 import { n as r } from "./safeHref-dF2rw8EK.js";
 import { t as i } from "./useEventCallback-Cwx9QVSi.js";
 import { t as a } from "./Card-BIPp59Bx.js";
-import { a as o, i as s, n as c, o as l, r as u, s as d } from "./Table-zY0hZ2uq.js";
+import { a as o, i as s, n as c, o as l, r as u, t as d } from "./Table-C9cMfoeP.js";
 import { t as f } from "./PageSection-DOVxHdUs.js";
 import { t as p } from "./Banner-Dj9B8GJl.js";
 import { t as m } from "./Modal-C6NeESe8.js";
@@ -11,7 +11,7 @@ import { t as h } from "./ConfirmDialog-sl3ZUcBb.js";
 import { t as g } from "./Input-CGBClXJ7.js";
 import { t as _ } from "./Select-DGn3dXvf.js";
 import { t as v } from "./FormField-CvTPNYK_.js";
-import { t as y } from "./DataTable-BztgZSxr.js";
+import { t as y } from "./DataTable-BZVDbkau.js";
 import { t as b } from "./EmptyState-_WDGFWXI.js";
 import { t as x } from "./Textarea-6NQcyoDM.js";
 import { t as S } from "./Checkbox-qDm0neAX.js";
@@ -2269,10 +2269,10 @@ function ce({ rates: e }) {
 	return t.length === 0 ? /* @__PURE__ */ j("p", {
 		className: "p-5 text-center text-text-tertiary text-sm m-0",
 		children: "No rate limiter data available."
-	}) : /* @__PURE__ */ M(c, { children: [/* @__PURE__ */ j(s, { children: /* @__PURE__ */ M("tr", { children: [/* @__PURE__ */ j(d, { children: "Key" }), /* @__PURE__ */ j(d, { children: "Value" })] }) }), /* @__PURE__ */ j(u, { children: t.map(([e, t]) => /* @__PURE__ */ M(o, { children: [/* @__PURE__ */ j(l, {
+	}) : /* @__PURE__ */ M(d, { children: [/* @__PURE__ */ j(u, { children: /* @__PURE__ */ M("tr", { children: [/* @__PURE__ */ j(l, { children: "Key" }), /* @__PURE__ */ j(l, { children: "Value" })] }) }), /* @__PURE__ */ j(c, { children: t.map(([e, t]) => /* @__PURE__ */ M(s, { children: [/* @__PURE__ */ j(o, {
 		className: "font-mono text-xs",
 		children: e
-	}), /* @__PURE__ */ j(l, { children: typeof t == "object" ? JSON.stringify(t) : String(t) })] }, e)) })] });
+	}), /* @__PURE__ */ j(o, { children: typeof t == "object" ? JSON.stringify(t) : String(t) })] }, e)) })] });
 }
 function le({ diagnostics: e, rates: r, dlq: m, onRedrive: h, onPurge: g, onRefresh: _, loading: v }) {
 	let [y, b] = k(!1), x = O(null), C = i(_);
@@ -2357,36 +2357,36 @@ function le({ diagnostics: e, rates: r, dlq: m, onRedrive: h, onPurge: g, onRefr
 				!m || m.length === 0 ? /* @__PURE__ */ j("p", {
 					className: "p-5 text-center text-text-tertiary text-sm m-0",
 					children: "Dead letter queue is empty."
-				}) : /* @__PURE__ */ M(c, { children: [/* @__PURE__ */ j(s, { children: /* @__PURE__ */ M("tr", { children: [
-					/* @__PURE__ */ j(d, { children: "ID" }),
-					/* @__PURE__ */ j(d, { children: "Error" }),
-					/* @__PURE__ */ j(d, { children: "Failed At" }),
-					/* @__PURE__ */ j(d, { children: "Retries" }),
-					/* @__PURE__ */ j(d, {
+				}) : /* @__PURE__ */ M(d, { children: [/* @__PURE__ */ j(u, { children: /* @__PURE__ */ M("tr", { children: [
+					/* @__PURE__ */ j(l, { children: "ID" }),
+					/* @__PURE__ */ j(l, { children: "Error" }),
+					/* @__PURE__ */ j(l, { children: "Failed At" }),
+					/* @__PURE__ */ j(l, { children: "Retries" }),
+					/* @__PURE__ */ j(l, {
 						className: "text-right",
 						children: "Actions"
 					})
-				] }) }), /* @__PURE__ */ j(u, { children: m.map((e) => /* @__PURE__ */ M(o, { children: [
-					/* @__PURE__ */ M(l, {
+				] }) }), /* @__PURE__ */ j(c, { children: m.map((e) => /* @__PURE__ */ M(s, { children: [
+					/* @__PURE__ */ M(o, {
 						className: "font-mono text-xs",
 						children: [e.id.substring(0, 12), "..."]
 					}),
-					/* @__PURE__ */ j(l, { children: /* @__PURE__ */ j(n, {
+					/* @__PURE__ */ j(o, { children: /* @__PURE__ */ j(n, {
 						tone: "danger",
 						size: "xs",
 						children: e.error
 					}) }),
-					/* @__PURE__ */ j(l, {
+					/* @__PURE__ */ j(o, {
 						className: "text-xs text-neutral",
 						children: new Date(e.failedAt).toLocaleString()
 					}),
-					/* @__PURE__ */ j(l, { children: /* @__PURE__ */ j(n, {
+					/* @__PURE__ */ j(o, { children: /* @__PURE__ */ j(n, {
 						tone: "neutral",
 						size: "xs",
 						mono: !0,
 						children: e.retryCount
 					}) }),
-					/* @__PURE__ */ j(l, {
+					/* @__PURE__ */ j(o, {
 						className: "text-right",
 						children: /* @__PURE__ */ M("div", {
 							className: "flex items-center justify-end gap-2",

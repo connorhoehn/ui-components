@@ -59,7 +59,7 @@ import type { ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { useDensitySize } from '../shared/Density';
 import { ArrowRightIcon, ChevronIcon } from '../ui/Icons';
-import { STRIPE_FILL_CLASS } from '../ui/Table';
+import { STRIPE_FILL_CLASS } from '../ui/tableStripe';
 import type { Tone } from '../shared/tones';
 import { Avatar } from '../shared/Avatar';
 import { safeHref } from '../../lib/safeHref';

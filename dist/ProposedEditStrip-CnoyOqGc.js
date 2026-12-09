@@ -3,7 +3,7 @@ import { f as r, n as i, s as a } from "./Button-CNs6s-fA.js";
 import { t as o } from "./Chip-CFzNSo6n.js";
 import { t as s } from "./Stack-BH1bSV8v.js";
 import { n as c } from "./Text-CNzUNZwm.js";
-import { a as l, i as u, n as d, o as f, r as p, s as m } from "./Table-zY0hZ2uq.js";
+import { a as l, i as u, n as d, o as f, r as p, t as m } from "./Table-C9cMfoeP.js";
 import { t as h } from "./IconButton-DBa7thdk.js";
 import { m as g, ot as _ } from "./Icons-DmqMEcux.js";
 import { c as v, o as y } from "./ErrorBoundary-Ba7MGwFh.js";
@@ -2434,7 +2434,7 @@ function jr({ items: e, selectedId: t, readOnly: n = !1, onSelect: i, onMove: a,
 }
 //#endregion
 //#region src/components/doc-editor/presentation/Filmstrip.tsx
-var Mr = he(() => import("./SortableSlideList-CTV4w5kV.js"));
+var Mr = he(() => import("./SortableSlideList-B2bP0vel.js"));
 function Nr(e, t) {
 	if (e) return Array.from(e.querySelectorAll("[data-slide-id]")).find((e) => e.dataset.slideId === t);
 }
@@ -4042,9 +4042,9 @@ function vi({ table: e, onChange: t, readOnly: n, testIdPrefix: r }) {
 			]
 		}), /* @__PURE__ */ U("div", {
 			className: "overflow-x-auto rounded-md border border-border",
-			children: /* @__PURE__ */ W(d, {
+			children: /* @__PURE__ */ W(m, {
 				"data-testid": `${r}-grid`,
-				children: [/* @__PURE__ */ U(u, { children: /* @__PURE__ */ W(l, { children: [e.header.map((i, o) => /* @__PURE__ */ U(m, { children: /* @__PURE__ */ W("div", {
+				children: [/* @__PURE__ */ U(p, { children: /* @__PURE__ */ W(u, { children: [e.header.map((i, o) => /* @__PURE__ */ U(f, { children: /* @__PURE__ */ W("div", {
 					className: "flex items-center gap-1",
 					children: [/* @__PURE__ */ U(w, {
 						size: "sm",
@@ -4063,10 +4063,10 @@ function vi({ table: e, onChange: t, readOnly: n, testIdPrefix: r }) {
 						onClick: () => g(o),
 						testId: `${r}-remove-column-${o}`
 					})]
-				}) }, o)), !n && /* @__PURE__ */ U(m, { children: /* @__PURE__ */ U("span", {
+				}) }, o)), !n && /* @__PURE__ */ U(f, { children: /* @__PURE__ */ U("span", {
 					className: "sr-only",
 					children: "Row actions"
-				}) })] }) }), /* @__PURE__ */ U(p, { children: e.rows.map((t, i) => /* @__PURE__ */ W(l, { children: [e.header.map((a, o) => /* @__PURE__ */ U(f, { children: /* @__PURE__ */ U(w, {
+				}) })] }) }), /* @__PURE__ */ U(d, { children: e.rows.map((t, i) => /* @__PURE__ */ W(u, { children: [e.header.map((a, o) => /* @__PURE__ */ U(l, { children: /* @__PURE__ */ U(w, {
 					size: "sm",
 					value: t[o] ?? "",
 					maxLength: 40,
@@ -4074,7 +4074,7 @@ function vi({ table: e, onChange: t, readOnly: n, testIdPrefix: r }) {
 					"aria-label": `Row ${i + 1}, ${e.header[o] || `column ${o + 1}`}`,
 					onChange: (e) => _(i, o, e.target.value),
 					"data-testid": `${r}-cell-${i}-${o}`
-				}) }, o)), !n && /* @__PURE__ */ U(f, { children: /* @__PURE__ */ U(pi, {
+				}) }, o)), !n && /* @__PURE__ */ U(l, { children: /* @__PURE__ */ U(pi, {
 					label: `Remove row ${i + 1}`,
 					disabled: e.rows.length <= 1,
 					onClick: () => s(i),
@@ -4744,11 +4744,11 @@ function zi({ chart: e, onChange: t, readOnly: n, testIdPrefix: r }) {
 			}),
 			/* @__PURE__ */ U("div", {
 				className: "overflow-x-auto rounded-md border border-border",
-				children: /* @__PURE__ */ W(d, {
+				children: /* @__PURE__ */ W(m, {
 					"data-testid": `${r}-table`,
-					children: [/* @__PURE__ */ U(u, { children: /* @__PURE__ */ W(l, { children: [
-						/* @__PURE__ */ U(m, { children: "Label" }),
-						e.series.map((i, a) => /* @__PURE__ */ U(m, { children: /* @__PURE__ */ W("div", {
+					children: [/* @__PURE__ */ U(p, { children: /* @__PURE__ */ W(u, { children: [
+						/* @__PURE__ */ U(f, { children: "Label" }),
+						e.series.map((i, a) => /* @__PURE__ */ U(f, { children: /* @__PURE__ */ W("div", {
 							className: "flex items-center gap-1",
 							children: [/* @__PURE__ */ U(w, {
 								size: "sm",
@@ -4775,9 +4775,9 @@ function zi({ chart: e, onChange: t, readOnly: n, testIdPrefix: r }) {
 								"data-testid": `${r}-remove-series-${a}`
 							})]
 						}) }, a)),
-						!n && /* @__PURE__ */ U(m, {})
-					] }) }), /* @__PURE__ */ U(p, { children: e.labels.map((i, o) => /* @__PURE__ */ W(l, { children: [
-						/* @__PURE__ */ U(f, { children: /* @__PURE__ */ U(w, {
+						!n && /* @__PURE__ */ U(f, {})
+					] }) }), /* @__PURE__ */ U(d, { children: e.labels.map((i, o) => /* @__PURE__ */ W(u, { children: [
+						/* @__PURE__ */ U(l, { children: /* @__PURE__ */ U(w, {
 							size: "sm",
 							value: i,
 							disabled: n,
@@ -4788,7 +4788,7 @@ function zi({ chart: e, onChange: t, readOnly: n, testIdPrefix: r }) {
 							}),
 							"data-testid": `${r}-label-${o}`
 						}) }),
-						e.series.map((e, t) => /* @__PURE__ */ U(f, { children: /* @__PURE__ */ U(w, {
+						e.series.map((e, t) => /* @__PURE__ */ U(l, { children: /* @__PURE__ */ U(w, {
 							size: "sm",
 							type: "number",
 							value: String(e.values[o] ?? 0),
@@ -4797,7 +4797,7 @@ function zi({ chart: e, onChange: t, readOnly: n, testIdPrefix: r }) {
 							onChange: (e) => a(t, o, e.target.value),
 							"data-testid": `${r}-value-${t}-${o}`
 						}) }, t)),
-						!n && /* @__PURE__ */ U(f, { children: /* @__PURE__ */ U(h, {
+						!n && /* @__PURE__ */ U(l, { children: /* @__PURE__ */ U(h, {
 							"aria-label": `Remove row ${o + 1}`,
 							variant: "ghost",
 							size: "sm",

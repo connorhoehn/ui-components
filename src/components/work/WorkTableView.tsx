@@ -10,7 +10,8 @@ import { Checkbox } from '../forms/Checkbox';
 import { Button } from '../ui/Button';
 import { IconButton } from '../ui/IconButton';
 import { ChevronIcon } from '../ui/Icons';
-import { STRIPE_FILL_CLASS, Table, TableBody, TableHead, TableTd as Td, TableTh as Th, TableRow as Tr } from '../ui/Table';
+import { STRIPE_FILL_CLASS } from '../ui/tableStripe';
+import { Table, TableBody, TableHead, TableTd as Td, TableTh as Th, TableRow as Tr } from '../ui/Table';
 import { WorkListToolbar, type WorkListItem, type WorkListToolbarProps, type WorkListViewProps } from './WorkListView';
 import { DensityProvider } from '../shared/Density';
 

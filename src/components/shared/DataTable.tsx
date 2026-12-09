@@ -25,8 +25,8 @@ import {
   TableTh,
   TableTd,
   type TableSize,
-  STRIPE_FILL_CLASS,
 } from '../ui/Table';
+import { STRIPE_FILL_CLASS } from '../ui/tableStripe';
 
 export interface DataTableColumn<T> {
   /** Stable id for the column. When `accessor` is omitted, used as the data key on T. */

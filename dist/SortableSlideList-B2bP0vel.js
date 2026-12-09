@@ -1,5 +1,5 @@
 import { f as e } from "./Button-CNs6s-fA.js";
-import { Q as t } from "./ProposedEditStrip-D89ckLj4.js";
+import { Q as t } from "./ProposedEditStrip-CnoyOqGc.js";
 import { jsx as n } from "react/jsx-runtime";
 import { DndContext as r, KeyboardSensor as i, PointerSensor as a, closestCenter as o, useSensor as s, useSensors as c } from "@dnd-kit/core";
 import { SortableContext as l, sortableKeyboardCoordinates as u, useSortable as d, verticalListSortingStrategy as f } from "@dnd-kit/sortable";

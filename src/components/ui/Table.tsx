@@ -5,6 +5,7 @@
 import { createContext, useContext, type HTMLAttributes, type TdHTMLAttributes, type ThHTMLAttributes, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { useDensitySize } from '../shared/Density';
+import { STRIPE_ROW_CLASS } from './tableStripe';
 
 /**
  * Row density. `md` (default) is the original 12px-padded cell. `sm` (since
@@ -24,15 +25,6 @@ const TableSizeContext = createContext<TableSize>('md');
 // header rows (and rows rendered without a body) never pick up the band.
 const TableStripedContext = createContext(false);
 
-/**
- * The stripe fill, shared with `DataTable`: `row-stripe`, a slight ink wash
- * that bands the table on whatever surface it sits on (white, a panel, a dark
- * card). Until 2.565.0 it was `surface-inset`, a fixed colour that vanished on
- * a panel surface. `even:` sorts before `hover:` in Tailwind's variant order,
- * so a clickable striped row still shows its hover fill.
- */
-export const STRIPE_FILL_CLASS = 'bg-row-stripe';
-const STRIPE_ROW_CLASS = 'even:bg-row-stripe';
 // A row that sets its own background (selected, blocked, highlighted) owns
 // its fill; the stripe must never paint over a state colour.
 const OWN_BACKGROUND = /(?:^|\s)bg-/;
