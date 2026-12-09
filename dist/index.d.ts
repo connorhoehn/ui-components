@@ -8809,7 +8809,7 @@ export declare function dataAccentProps(accent: DataAccent | undefined): {
 
 export declare type DataAccentSlot = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
-export declare function DataTable<T>({ rowHeight, columnGroups, stickyFirstColumn, data: dataProp, columns: columnsProp, keyField, onRowClick, rowTestId, rowClassName, rowActions, rowActionsHeader, rowActionsHeaderHidden, searchable, searchPlaceholder, pageSize, emptyMessage, loading, loadingRows, frameless, size, striped, narrow, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, selectedKey, revealSelection, isRowSelected, headerCase, responsiveColumns, hiddenColumnsControl, className, 'data-testid': testId, staticRows, rowChildren, expandedKeys, onExpandedChange, defaultExpanded, childColumns, }: DataTableProps<T>): JSX.Element;
+export declare function DataTable<T>({ rowHeight, columnGroups, stickyFirstColumn, data: dataProp, columns: columnsProp, keyField, onRowClick, rowTestId, rowClassName, rowActions, rowActionsHeader, rowActionsHeaderHidden, searchable, searchPlaceholder, pageSize, emptyMessage, loading, loadingRows, frameless, size, striped, narrow, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, selectedKey, revealSelection, isRowSelected, headerCase, responsiveColumns, resizableColumns, hiddenColumnsControl, className, 'data-testid': testId, staticRows, rowChildren, expandedKeys, onExpandedChange, defaultExpanded, childColumns, }: DataTableProps<T>): JSX.Element;
 
 /** A column's form in a child row of an expandable `DataTable` (`childColumns`). */
 export declare interface DataTableChildColumn<T> {
@@ -9094,6 +9094,16 @@ export declare interface DataTableProps<T> {
      * a column hidden for wide content returns when the content narrows.
      */
     responsiveColumns?: boolean;
+    /**
+     * Column widths the person sets (since 2.568.0): each header carries a
+     * drag handle on its right edge; dragging sets that column's width (48px at
+     * least), a double click on the handle gives the column back its own width.
+     * A string is also the key the widths are kept under in `localStorage`, so
+     * the table opens as it was left; `true` keeps them for the visit only.
+     * `data-resizable-columns` on the root, `data-column-resize="<key>"` on a
+     * handle. Default `false`.
+     */
+    resizableColumns?: boolean | string;
     /**
      * Where the hidden columns of `responsiveColumns` are reached (since
      * 2.519.0). `row` (default, unchanged): every row carries a "+N columns"

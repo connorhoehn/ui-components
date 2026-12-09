@@ -311,6 +311,16 @@ export interface DataTableProps<T> {
    */
   responsiveColumns?: boolean;
   /**
+   * Column widths the person sets (since 2.568.0): each header carries a
+   * drag handle on its right edge; dragging sets that column's width (48px at
+   * least), a double click on the handle gives the column back its own width.
+   * A string is also the key the widths are kept under in `localStorage`, so
+   * the table opens as it was left; `true` keeps them for the visit only.
+   * `data-resizable-columns` on the root, `data-column-resize="<key>"` on a
+   * handle. Default `false`.
+   */
+  resizableColumns?: boolean | string;
+  /**
    * Where the hidden columns of `responsiveColumns` are reached (since
    * 2.519.0). `row` (default, unchanged): every row carries a "+N columns"
    * button. `header`: ONE control in the "More" header lists the hidden
@@ -812,6 +822,7 @@ export function DataTable<T>({
   isRowSelected,
   headerCase = 'upper',
   responsiveColumns = false,
+  resizableColumns = false,
   hiddenColumnsControl = 'row',
   className,
   'data-testid': testId,
@@ -950,8 +961,43 @@ export function DataTable<T>({
   const stickyMark = (key: string) => (sticky && key === firstKey ? { 'data-sticky-column': '' } : {});
   const grouped = columns.some((c) => c.group != null);
   const minWidthColumns = !stacked && columns.some((c) => c.minWidth != null);
-  const headerStyle = (col: DataTableColumn<T>): CSSProperties | undefined =>
-    col.width || col.minWidth ? { ...(col.width ? { width: col.width } : {}), ...(col.minWidth && !stacked ? { minWidth: col.minWidth } : {}) } : undefined;
+  const widthsKey = typeof resizableColumns === 'string' ? `datatable-widths:${resizableColumns}` : null;
+  const [setWidths, setSetWidths] = useState<Record<string, number>>(() => {
+    if (!widthsKey || typeof localStorage === 'undefined') return {};
+    try {
+      const saved = JSON.parse(localStorage.getItem(widthsKey) || '{}') as Record<string, unknown>;
+      return Object.fromEntries(Object.entries(saved).filter(([, v]) => typeof v === 'number' && v >= 48)) as Record<string, number>;
+    } catch { return {}; }
+  });
+  const keepWidths = (next: Record<string, number>) => {
+    setSetWidths(next);
+    if (widthsKey && typeof localStorage !== 'undefined') try { localStorage.setItem(widthsKey, JSON.stringify(next)); } catch { /* storage is optional */ }
+  };
+  const startResize = (key: string) => (event: React.PointerEvent<HTMLSpanElement>) => {
+    const th = event.currentTarget.closest('th');
+    if (!th) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const from = event.clientX, width = th.getBoundingClientRect().width;
+    let latest = setWidths;
+    const move = (e: PointerEvent) => {
+      latest = { ...latest, [key]: Math.max(48, Math.round(width + e.clientX - from)) };
+      setSetWidths(latest);
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      keepWidths(latest);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  const resetWidth = (key: string) => keepWidths(Object.fromEntries(Object.entries(setWidths).filter(([k]) => k !== key)));
+  const headerStyle = (col: DataTableColumn<T>): CSSProperties | undefined => {
+    const set = resizableColumns && !stacked ? setWidths[col.key] : undefined;
+    if (set != null) return { width: set, minWidth: set, maxWidth: set };
+    return col.width || col.minWidth ? { ...(col.width ? { width: col.width } : {}), ...(col.minWidth && !stacked ? { minWidth: col.minWidth } : {}) } : undefined;
+  };
 
   useEffect(() => {
     const root = rootRef.current;
@@ -1040,7 +1086,7 @@ export function DataTable<T>({
                   style={headerStyle(col)}
                   {...(col.minWidth && !stacked ? { 'data-min-width': col.minWidth } : {})}
                   numeric={col.numeric}
-                  className={cn(sentenceHeaders && SENTENCE_HEADER, alignClass(col.align), col.className, hidden.has(col.key) && HIDDEN_COLUMN, stickyCell(col.key, true))}
+                  className={cn(sentenceHeaders && SENTENCE_HEADER, alignClass(col.align), col.className, hidden.has(col.key) && HIDDEN_COLUMN, stickyCell(col.key, true), resizableColumns && !stickyCell(col.key, true) && 'relative')}
                   {...stickyMark(col.key)}
                   onClick={col.sortable ? () => toggleSort(col.key) : undefined}
                   data-testid={col.sortable ? `datatable-header-${col.key}` : undefined}
@@ -1048,6 +1094,19 @@ export function DataTable<T>({
                   {...(hidden.has(col.key) ? { 'data-column-hidden': '' } : {})}
                 >
                   {col.header}
+                  {resizableColumns && !stacked && (
+                    <span
+                      role="separator"
+                      aria-orientation="vertical"
+                      aria-label={`Resize the ${columnLabel(col)} column`}
+                      title="Drag to resize; double-click to reset"
+                      data-column-resize={col.key}
+                      onPointerDown={startResize(col.key)}
+                      onClick={(e) => e.stopPropagation()}
+                      onDoubleClick={(e) => { e.stopPropagation(); resetWidth(col.key); }}
+                      className="absolute inset-y-1 right-0 w-1.5 cursor-col-resize touch-none select-none rounded-full hover:bg-border-strong active:bg-primary"
+                    />
+                  )}
                 </TableTh>
               );
             })}

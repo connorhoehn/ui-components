@@ -1,3 +1,9 @@
+## 2.568.0
+
+A person can set a table's column widths.
+
+- **`DataTable` `resizableColumns`**: a drag handle on each header's right edge sets that column's width (48px at least); a double click gives the column back its own width. A string value is the key the widths are kept under in `localStorage`.
+
 ## 2.567.0
 
 A thumbnail can say it stands for a video.
