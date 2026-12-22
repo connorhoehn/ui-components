@@ -37,6 +37,7 @@
 import { useEffect, useState } from 'react';
 import { PresenceAvatars } from '../shared/PresenceAvatars';
 import { cn } from '../../lib/cn';
+import { formatClock } from '../../lib/formatClock';
 
 /** How an invite that never became a call ended. */
 export type CallOutcome = 'cancelled' | 'declined' | 'no-answer';
@@ -180,15 +181,7 @@ export function describeNotRecorded(reason: string | undefined, lobbyName?: stri
 }
 
 /** "3:12", "1:02:03" — a clock, because this one is running. */
-export function formatElapsed(ms: number): string {
-  if (!Number.isFinite(ms) || ms < 0) return '0:00';
-  const total = Math.floor(ms / 1000);
-  const h = Math.floor(total / 3600);
-  const m = Math.floor((total % 3600) / 60);
-  const s = total % 60;
-  const mm = h > 0 ? String(m).padStart(2, '0') : String(m);
-  return `${h > 0 ? `${h}:` : ''}${mm}:${String(s).padStart(2, '0')}`;
-}
+export const formatElapsed = formatClock;
 
 function toEpochMs(value: string | number | undefined): number | null {
   if (typeof value === 'number') return Number.isFinite(value) ? value : null;

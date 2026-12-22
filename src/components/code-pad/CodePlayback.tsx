@@ -15,6 +15,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
+import { formatClock } from '../../lib/formatClock';
 import { Slider } from '../forms/Slider';
 import { Inline, Stack } from '../ui/Stack';
 import { T } from '../shared/Text';
@@ -58,14 +59,6 @@ export interface CodePlaybackProps {
   emptyMessage?: ReactNode;
   className?: string;
   'data-testid'?: string;
-}
-
-function defaultFormatTime(ms: number): string {
-  const total = Math.max(0, Math.floor((Number.isFinite(ms) ? ms : 0) / 1000));
-  const h = Math.floor(total / 3600);
-  const m = Math.floor((total % 3600) / 60);
-  const s = String(total % 60).padStart(2, '0');
-  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
 }
 
 /** Index of the last item at or before `t` (items sorted by `atMs`), or -1. */
@@ -160,7 +153,7 @@ export function CodePlayback({
   onTimeChange,
   language = 'python',
   languages,
-  formatTime = defaultFormatTime,
+  formatTime = formatClock,
   emptyMessage = 'No code was written.',
   className,
   'data-testid': testId = 'code-playback',
