@@ -286,7 +286,8 @@ describe('entry points and their transitive optional peers', () => {
       // `d3-force` (2.400.0): OrgGraph's animated layout and RecordGraph's
       // stopped simulation — a real dependency, externalised.
       graph: { static: ['@xyflow/react', 'd3-force'], dynamic: ['@xterm/addon-fit', '@xterm/xterm'] },
-      agents: { static: ['@xyflow/react'], dynamic: [] },
+      // MarkdownView draws what the agent says in StreamingChatPanel (2.572.1): real dependencies, as in `shared`.
+      agents: { static: ['@xyflow/react', 'react-markdown', 'remark-gfm'], dynamic: [] },
       // The collaborative code editor. Every peer here is optional and needed
       // by this entry alone; the languages are static so a language switch
       // never waits on a fetch.
