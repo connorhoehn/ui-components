@@ -15285,22 +15285,31 @@ function Yf({ title: e, summary: t, operations: n, state: r = "waiting", onApply
 //#endregion
 //#region src/components/session/usePendingKeys.ts
 function Xf() {
-	let [e, t] = Y(/* @__PURE__ */ new Set()), n = J(!0);
-	return G(() => (n.current = !0, () => {
-		n.current = !1;
+	let [e, t] = Y(/* @__PURE__ */ new Set()), [n, r] = Y(null), i = J(!0);
+	return G(() => (i.current = !0, () => {
+		i.current = !1;
 	}), []), {
 		pending: e,
-		run: W((e, r) => {
-			let i = r();
-			if (!i || typeof i.then != "function") return;
+		refused: n,
+		run: W((e, n) => {
+			r(null);
+			let a = n();
+			if (!a || typeof a.then != "function") return;
 			t((t) => new Set(t).add(e));
-			let a = () => {
-				n.current && t((t) => {
+			let o = () => {
+				i.current && t((t) => {
 					let n = new Set(t);
 					return n.delete(e), n;
 				});
 			};
-			i.then(a, a);
+			a.then(o, (t) => {
+				o();
+				let n = t instanceof Error ? t.message.trim() : "";
+				i.current && n && r({
+					key: e,
+					sentence: n
+				});
+			});
 		}, [])
 	};
 }
@@ -15344,13 +15353,13 @@ function ep(e, t) {
 	].join(" ").toLowerCase();
 	return n.every((e) => r.includes(e));
 }
-function tp({ events: e, facts: t = [], state: n = "running", elapsedMs: r, totalMs: a, pace: o = 1, visibleEvents: c = 4, onFire: l, onHold: u, onRelease: d, onSkip: f, onHoldAll: p, onReleaseAll: m, onSayFact: h, "aria-label": g = "Scenario controls", className: _, "data-testid": v = "scenario-controls" }) {
-	let y = Zf(r, n === "running", o), b = a - y, x = n === "held", S = n === "ended", { pending: C, run: T } = Xf(), [E, D] = Y(!1), O = J(null), k = q(() => $f(e), [e]), A = E ? k : k.slice(0, c), j = e.filter((e) => e.status === "fired").length, M = e.filter((e) => e.status === "skipped").length, N = k.find((e) => e.status === "due"), P = [j && `${j} done`, M && `${M} skipped`].filter(Boolean).join(", "), F = x ? m : p;
+function tp({ events: e, facts: t = [], state: n = "running", elapsedMs: r, totalMs: a, pace: o = 1, visibleEvents: c = 4, onFire: l, onHold: u, onRelease: d, onSkip: f, onHoldAll: p, onReleaseAll: m, onSayFact: h, onDeflect: g, "aria-label": _ = "Scenario controls", className: v, "data-testid": y = "scenario-controls" }) {
+	let b = Zf(r, n === "running", o), x = a - b, S = n === "held", C = n === "ended", { pending: T, refused: E, run: D } = Xf(), O = (e) => E?.key === e ? E.sentence : void 0, [k, A] = Y(!1), j = J(null), M = q(() => $f(e), [e]), N = k ? M : M.slice(0, c), P = e.filter((e) => e.status === "fired").length, F = e.filter((e) => e.status === "skipped").length, I = M.find((e) => e.status === "due"), L = [P && `${P} done`, F && `${F} skipped`].filter(Boolean).join(", "), ee = S ? m : p;
 	return /* @__PURE__ */ Q("section", {
-		"aria-label": g,
-		"data-testid": v,
+		"aria-label": _,
+		"data-testid": y,
 		"data-state": n,
-		className: i("flex h-full min-h-0 min-w-0 flex-col bg-surface text-text-primary", _),
+		className: i("flex h-full min-h-0 min-w-0 flex-col bg-surface text-text-primary", v),
 		children: [
 			/* @__PURE__ */ Q("div", {
 				className: "flex shrink-0 items-center gap-2 border-b border-border px-3 py-2",
@@ -15358,131 +15367,148 @@ function tp({ events: e, facts: t = [], state: n = "running", elapsedMs: r, tota
 					/* @__PURE__ */ Q("div", {
 						role: "timer",
 						className: "flex min-w-0 flex-1 items-baseline gap-2",
-						"data-testid": `${v}-clock`,
+						"data-testid": `${y}-clock`,
 						children: [/* @__PURE__ */ Z(w, {
 							size: "sm",
 							weight: "semibold",
 							tabular: !0,
-							children: xn(y)
+							children: xn(b)
 						}), /* @__PURE__ */ Z(w, {
 							size: "xs",
-							tone: b < 0 && !S ? "warning" : "secondary",
+							tone: x < 0 && !C ? "warning" : "secondary",
 							tabular: !0,
 							truncate: !0,
-							children: S ? "Ended" : b < 0 ? `${xn(-b)} over` : `${xn(b)} left`
+							children: C ? "Ended" : x < 0 ? `${xn(-x)} over` : `${xn(x)} left`
 						})]
 					}),
-					x && /* @__PURE__ */ Z(w, {
+					S && /* @__PURE__ */ Z(w, {
 						size: "xs",
 						weight: "medium",
 						tone: "warning",
 						children: "On hold"
 					}),
-					!S && F && /* @__PURE__ */ Z(s, {
+					!C && ee && /* @__PURE__ */ Z(s, {
 						size: "sm",
-						variant: x ? "primary" : "secondary",
-						disabled: C.has("all"),
-						onClick: () => T("all", F),
-						"data-testid": `${v}-hold-all`,
-						children: x ? "Release all" : "Hold all"
+						variant: S ? "primary" : "secondary",
+						disabled: T.has("all"),
+						onClick: () => D("all", ee),
+						"data-testid": `${y}-hold-all`,
+						children: S ? "Release all" : "Hold all"
 					})
 				]
+			}),
+			/* @__PURE__ */ Z(ap, {
+				sentence: O("all"),
+				className: "px-3 pt-2"
 			}),
 			/* @__PURE__ */ Q("div", {
 				className: "max-h-1/2 shrink-0 overflow-y-auto",
 				children: [
 					/* @__PURE__ */ Z("ol", {
-						ref: O,
+						ref: j,
 						tabIndex: -1,
 						"aria-label": "Coming events",
 						className: "m-0 list-none divide-y divide-border-subtle p-0 outline-none",
-						children: A.map((e) => /* @__PURE__ */ Z(ip, {
+						children: N.map((e) => /* @__PURE__ */ Z(op, {
 							event: e,
-							clock: y,
-							busy: C.has(e.id),
-							...S ? {} : {
-								onFire: l && (() => T(e.id, () => l(e.id))),
-								onHold: u && (() => T(e.id, () => u(e.id))),
-								onRelease: d && (() => T(e.id, () => d(e.id))),
+							clock: b,
+							busy: T.has(e.id),
+							refusal: O(e.id),
+							...C ? {} : {
+								onFire: l && (() => D(e.id, () => l(e.id))),
+								onHold: u && (() => D(e.id, () => u(e.id))),
+								onRelease: d && (() => D(e.id, () => d(e.id))),
 								onSkip: f && ((t) => {
-									O.current?.focus(), T(e.id, () => f(e.id, t));
+									j.current?.focus(), D(e.id, () => f(e.id, t));
 								})
 							},
-							testId: `${v}-event-${e.id}`
+							testId: `${y}-event-${e.id}`
 						}, e.id))
 					}),
-					k.length === 0 && /* @__PURE__ */ Z(w, {
+					M.length === 0 && /* @__PURE__ */ Z(w, {
 						as: "p",
 						size: "sm",
 						tone: "secondary",
 						className: "px-3 py-3",
 						children: "Nothing left to come."
 					}),
-					(P || k.length > c) && /* @__PURE__ */ Q("div", {
+					(L || M.length > c) && /* @__PURE__ */ Q("div", {
 						className: "flex items-center justify-between gap-2 px-3 py-1.5",
 						children: [/* @__PURE__ */ Z(w, {
 							size: "xs",
 							tone: "tertiary",
-							"data-testid": `${v}-settled`,
-							children: P
-						}), k.length > c && /* @__PURE__ */ Z(s, {
+							"data-testid": `${y}-settled`,
+							children: L
+						}), M.length > c && /* @__PURE__ */ Z(s, {
 							size: "sm",
 							variant: "link",
-							"aria-expanded": E,
-							onClick: () => D((e) => !e),
-							"data-testid": `${v}-more`,
-							children: E ? "Show fewer" : `Show ${k.length - c} more`
+							"aria-expanded": k,
+							onClick: () => A((e) => !e),
+							"data-testid": `${y}-more`,
+							children: k ? "Show fewer" : `Show ${M.length - c} more`
 						})]
 					})
 				]
 			}),
-			t.length > 0 && /* @__PURE__ */ Z(op, {
+			t.length > 0 && /* @__PURE__ */ Z(cp, {
 				facts: t,
-				pending: C,
-				onSay: S || !h ? void 0 : (e) => T(rp(e), () => h(e)),
-				testId: v
+				pending: T,
+				onSay: C || !h ? void 0 : (e) => D(rp(e), () => h(e)),
+				onDeflect: C || !g ? void 0 : (e) => D(ip(e), () => g(e)),
+				refusalOf: O,
+				testId: y
 			}),
-			/* @__PURE__ */ Z(Ft, { message: N && !S ? `${np(N)}: ${N.who ? `${N.who}, ` : ""}${N.what}` : "" })
+			/* @__PURE__ */ Z(Ft, { message: I && !C ? `${np(I)}: ${I.who ? `${I.who}, ` : ""}${I.what}` : "" })
 		]
 	});
 }
-var np = (e) => e.cue ? "Your cue" : "Now", rp = (e) => `fact:${e}`;
-function ip({ event: e, clock: t, busy: n, onFire: r, onHold: a, onRelease: o, onSkip: c, testId: l }) {
-	let [u, d] = Y(!1), f = J(null), p = J(!1);
+var np = (e) => e.cue ? "Your cue" : "Now", rp = (e) => `fact:${e}`, ip = (e) => `deflect:${e}`;
+function ap({ sentence: e, className: t }) {
+	return e ? /* @__PURE__ */ Z(w, {
+		as: "p",
+		role: "alert",
+		size: "xs",
+		tone: "danger",
+		className: t,
+		children: e
+	}) : null;
+}
+function op({ event: e, clock: t, busy: n, refusal: r, onFire: a, onHold: o, onRelease: c, onSkip: l, testId: u }) {
+	let [d, f] = Y(!1), p = J(null), m = J(!1);
 	G(() => {
-		u || !p.current || (p.current = !1, f.current?.focus());
-	}, [u]);
-	let m = e.status === "due", h = e.status === "held", g = m ? np(e) : h ? "Held" : e.atMs == null ? "Later" : `in ${xn(Math.max(0, e.atMs - t))}`, _ = [
+		d || !m.current || (m.current = !1, p.current?.focus());
+	}, [d]);
+	let h = e.status === "due", g = e.status === "held", _ = h ? np(e) : g ? "Held" : e.atMs == null ? "Later" : `in ${xn(Math.max(0, e.atMs - t))}`, v = [
 		{
 			key: "fire",
 			label: "Fire now",
 			icon: /* @__PURE__ */ Z(be, {}),
-			act: r
+			act: a
 		},
 		{
 			key: "hold",
 			label: "Hold",
 			icon: /* @__PURE__ */ Z(te, {}),
-			act: h ? void 0 : a
+			act: g ? void 0 : o
 		},
 		{
 			key: "skip",
 			label: "Skip",
 			icon: /* @__PURE__ */ Z(Te, {}),
-			act: c && (() => d(!0))
+			act: l && (() => f(!0))
 		}
-	].filter((e) => e.act), v = (t) => `${t}: ${e.what}`;
+	].filter((e) => e.act), y = (t) => `${t}: ${e.what}`;
 	return /* @__PURE__ */ Q("li", {
 		"data-status": e.status,
-		"data-testid": l,
-		className: i("group/event grid grid-cols-[3.75rem_minmax(0,1fr)] gap-x-2 px-3 py-2", m && "bg-primary-bg"),
+		"data-testid": u,
+		className: i("group/event grid grid-cols-[3.75rem_minmax(0,1fr)] gap-x-2 px-3 py-2", h && "bg-primary-bg"),
 		children: [/* @__PURE__ */ Z(w, {
 			size: "xs",
-			weight: m || h ? "semibold" : "normal",
-			tone: h ? "warning" : m ? "inherit" : "secondary",
+			weight: h || g ? "semibold" : "normal",
+			tone: g ? "warning" : h ? "inherit" : "secondary",
 			tabular: !0,
-			className: i("h-7 whitespace-nowrap", m && "text-primary-fg"),
-			children: g
+			className: i("h-7 whitespace-nowrap", h && "text-primary-fg"),
+			children: _
 		}), /* @__PURE__ */ Q("div", {
 			className: "min-w-0",
 			children: [
@@ -15497,27 +15523,27 @@ function ip({ event: e, clock: t, busy: n, onFire: r, onHold: a, onRelease: o, o
 							className: "flex-1",
 							children: e.who ?? "Scenario"
 						}),
-						h && !u && o && /* @__PURE__ */ Z(s, {
+						g && !d && c && /* @__PURE__ */ Z(s, {
 							size: "sm",
 							variant: "secondary",
-							"aria-label": v("Release"),
+							"aria-label": y("Release"),
 							disabled: n,
-							onClick: o,
-							"data-testid": `${l}-release`,
+							onClick: c,
+							"data-testid": `${u}-release`,
 							children: "Release"
 						}),
-						!m && !u && /* @__PURE__ */ Z("div", {
+						!h && !d && /* @__PURE__ */ Z("div", {
 							className: "flex items-center opacity-60 transition-opacity focus-within:opacity-100 group-hover/event:opacity-100",
-							children: _.map((e) => /* @__PURE__ */ Z(Fe, {
+							children: v.map((e) => /* @__PURE__ */ Z(Fe, {
 								content: e.label,
 								children: /* @__PURE__ */ Z(B, {
-									...e.key === "skip" ? { ref: f } : {},
+									...e.key === "skip" ? { ref: p } : {},
 									size: "sm",
-									"aria-label": v(e.label),
+									"aria-label": y(e.label),
 									icon: e.icon,
 									disabled: n,
 									onClick: e.act,
-									"data-testid": `${l}-${e.key}`
+									"data-testid": `${u}-${e.key}`
 								})
 							}, e.key))
 						})
@@ -15526,46 +15552,50 @@ function ip({ event: e, clock: t, busy: n, onFire: r, onHold: a, onRelease: o, o
 				/* @__PURE__ */ Z(w, {
 					as: "p",
 					size: "sm",
-					weight: m ? "medium" : "normal",
-					clamp: m ? 3 : 2,
+					weight: h ? "medium" : "normal",
+					clamp: h ? 3 : 2,
 					children: e.what
 				}),
-				e.waitsFor && !m && /* @__PURE__ */ Z(w, {
+				e.waitsFor && !h && /* @__PURE__ */ Z(w, {
 					as: "p",
 					size: "xs",
 					tone: "tertiary",
 					className: "mt-0.5",
 					children: e.waitsFor
 				}),
-				m && !u && _.length > 0 && /* @__PURE__ */ Z("div", {
+				h && !d && v.length > 0 && /* @__PURE__ */ Z("div", {
 					className: "mt-2 flex flex-wrap gap-1.5",
-					children: _.map((e) => /* @__PURE__ */ Z(s, {
-						...e.key === "skip" ? { ref: f } : {},
+					children: v.map((e) => /* @__PURE__ */ Z(s, {
+						...e.key === "skip" ? { ref: p } : {},
 						size: "sm",
 						variant: e.key === "fire" ? "primary" : "secondary",
-						"aria-label": v(e.label),
+						"aria-label": y(e.label),
 						disabled: n,
 						onClick: e.act,
-						"data-testid": `${l}-${e.key}`,
+						"data-testid": `${u}-${e.key}`,
 						children: e.label
 					}, e.key))
 				}),
-				u && c && /* @__PURE__ */ Z(ap, {
+				d && l && /* @__PURE__ */ Z(sp, {
 					what: e.what,
 					required: e.required ?? !1,
 					onSkip: (e) => {
-						d(!1), c(e);
+						f(!1), l(e);
 					},
 					onCancel: () => {
-						p.current = !0, d(!1);
+						m.current = !0, f(!1);
 					},
-					testId: l
+					testId: u
+				}),
+				/* @__PURE__ */ Z(ap, {
+					sentence: r,
+					className: "mt-1"
 				})
 			]
 		})]
 	});
 }
-function ap({ what: e, required: t, onSkip: n, onCancel: r, testId: i }) {
+function sp({ what: e, required: t, onSkip: n, onCancel: r, testId: i }) {
 	let [a, o] = Y(""), c = K();
 	return /* @__PURE__ */ Q("form", {
 		className: "mt-2 flex flex-col gap-1.5",
@@ -15611,11 +15641,11 @@ function ap({ what: e, required: t, onSkip: n, onCancel: r, testId: i }) {
 		]
 	});
 }
-function op({ facts: e, pending: t, onSay: n, testId: r }) {
-	let [i, a] = Y(""), o = K(), s = q(() => {
+function cp({ facts: e, pending: t, onSay: n, onDeflect: r, refusalOf: i, testId: a }) {
+	let [o, c] = Y(""), l = K(), u = q(() => {
 		let t = /* @__PURE__ */ new Map();
 		for (let n of e) {
-			if (!ep(n, i)) continue;
+			if (!ep(n, o)) continue;
 			let e = t.get(n.holder.id);
 			e ? e.facts.push(n) : t.set(n.holder.id, {
 				holder: n.holder,
@@ -15623,16 +15653,16 @@ function op({ facts: e, pending: t, onSay: n, testId: r }) {
 			});
 		}
 		return [...t.values()];
-	}, [e, i]), c = e.filter((e) => e.said).length;
+	}, [e, o]), d = e.filter((e) => e.said).length;
 	return /* @__PURE__ */ Q("section", {
-		"aria-labelledby": o,
+		"aria-labelledby": l,
 		className: "flex min-h-0 flex-1 flex-col border-t border-border",
 		children: [/* @__PURE__ */ Q("div", {
 			className: "flex shrink-0 flex-col gap-1.5 px-3 pb-2 pt-2.5",
 			children: [/* @__PURE__ */ Q("div", {
 				className: "flex items-baseline justify-between gap-2",
 				children: [/* @__PURE__ */ Z("span", {
-					id: o,
+					id: l,
 					children: /* @__PURE__ */ Z(Ie, {
 						case: "sentence",
 						children: "If they ask"
@@ -15641,96 +15671,121 @@ function op({ facts: e, pending: t, onSay: n, testId: r }) {
 					size: "xs",
 					tone: "tertiary",
 					tabular: !0,
-					children: `${c} of ${e.length} said`
+					children: `${d} of ${e.length} said`
 				})]
 			}), /* @__PURE__ */ Z(Je, {
-				value: i,
-				onChange: a,
+				value: o,
+				onChange: c,
 				placeholder: "Search what people know",
-				"data-testid": `${r}-fact-search`
+				"data-testid": `${a}-fact-search`
 			})]
 		}), /* @__PURE__ */ Q("div", {
 			className: "min-h-0 flex-1 overflow-y-auto pb-2",
-			children: [s.length === 0 && /* @__PURE__ */ Z(w, {
+			children: [u.length === 0 && /* @__PURE__ */ Z(w, {
 				as: "p",
 				size: "sm",
 				tone: "secondary",
 				className: "px-3 py-2",
-				children: `Nobody knows anything about “${i.trim()}”.`
-			}), s.map(({ holder: e, facts: i }) => /* @__PURE__ */ Q("section", {
+				children: `Nobody knows anything about “${o.trim()}”.`
+			}), u.map(({ holder: e, facts: o }) => /* @__PURE__ */ Q("section", {
 				"aria-label": e.name,
 				className: "px-3 pt-2",
-				children: [/* @__PURE__ */ Q(w, {
-					as: "p",
-					size: "xs",
-					weight: "semibold",
-					truncate: !0,
-					children: [e.name, e.role && /* @__PURE__ */ Z("span", {
-						className: "font-normal text-text-tertiary",
-						children: `, ${e.role}`
-					})]
-				}), /* @__PURE__ */ Z("ul", {
-					className: "m-0 list-none divide-y divide-border-subtle p-0",
-					children: i.map((e) => /* @__PURE__ */ Z(sp, {
-						fact: e,
-						busy: t.has(rp(e.id)),
-						onSay: n && (() => n(e.id)),
-						testId: `${r}-fact-${e.id}`
-					}, e.id))
-				})]
+				children: [
+					/* @__PURE__ */ Q("div", {
+						className: "flex min-h-7 items-center gap-2",
+						children: [/* @__PURE__ */ Q(w, {
+							as: "p",
+							size: "xs",
+							weight: "semibold",
+							truncate: !0,
+							className: "min-w-0 flex-1",
+							children: [e.name, e.role && /* @__PURE__ */ Z("span", {
+								className: "font-normal text-text-tertiary",
+								children: `, ${e.role}`
+							})]
+						}), r && /* @__PURE__ */ Z(s, {
+							size: "sm",
+							variant: "ghost",
+							className: "shrink-0",
+							disabled: t.has(ip(e.id)),
+							"aria-label": `${e.name} doesn’t know`,
+							onClick: () => r(e.id),
+							"data-testid": `${a}-deflect-${e.id}`,
+							children: "Doesn’t know"
+						})]
+					}),
+					/* @__PURE__ */ Z(ap, { sentence: i(ip(e.id)) }),
+					/* @__PURE__ */ Z("ul", {
+						className: "m-0 list-none divide-y divide-border-subtle p-0",
+						children: o.map((e) => /* @__PURE__ */ Z(lp, {
+							fact: e,
+							busy: t.has(rp(e.id)),
+							refusal: i(rp(e.id)),
+							onSay: n && (() => n(e.id)),
+							testId: `${a}-fact-${e.id}`
+						}, e.id))
+					})
+				]
 			}, e.id))]
 		})]
 	});
 }
-function sp({ fact: e, busy: t, onSay: n, testId: r }) {
+function lp({ fact: e, busy: t, refusal: n, onSay: r, testId: i }) {
 	return /* @__PURE__ */ Q("li", {
 		className: "flex items-start gap-2 py-1.5",
 		"data-said": e.said ? "true" : void 0,
-		"data-testid": r,
+		"data-testid": i,
 		children: [/* @__PURE__ */ Q("div", {
 			className: "min-w-0 flex-1",
-			children: [(e.said || (e.topics?.length ?? 0) > 0) && /* @__PURE__ */ Q("div", {
-				className: "flex min-w-0 items-center gap-1.5",
-				children: [e.said && /* @__PURE__ */ Q("span", {
-					className: "inline-flex shrink-0 items-center gap-0.5 text-success-fg",
-					children: [/* @__PURE__ */ Z(_e, { size: 12 }), /* @__PURE__ */ Z(w, {
+			children: [
+				(e.said || (e.topics?.length ?? 0) > 0) && /* @__PURE__ */ Q("div", {
+					className: "flex min-w-0 items-center gap-1.5",
+					children: [e.said && /* @__PURE__ */ Q("span", {
+						className: "inline-flex shrink-0 items-center gap-0.5 text-success-fg",
+						children: [/* @__PURE__ */ Z(_e, { size: 12 }), /* @__PURE__ */ Z(w, {
+							size: "xs",
+							weight: "medium",
+							tone: "inherit",
+							children: "Said"
+						})]
+					}), /* @__PURE__ */ Z(w, {
 						size: "xs",
-						weight: "medium",
-						tone: "inherit",
-						children: "Said"
+						tone: "tertiary",
+						truncate: !0,
+						children: e.topics?.join(", ")
 					})]
-				}), /* @__PURE__ */ Z(w, {
-					size: "xs",
-					tone: "tertiary",
-					truncate: !0,
-					children: e.topics?.join(", ")
-				})]
-			}), /* @__PURE__ */ Z(w, {
-				as: "p",
-				size: "sm",
-				tone: e.said ? "secondary" : "primary",
-				clamp: 3,
-				children: e.text
-			})]
-		}), n && /* @__PURE__ */ Z(s, {
+				}),
+				/* @__PURE__ */ Z(w, {
+					as: "p",
+					size: "sm",
+					tone: e.said ? "secondary" : "primary",
+					clamp: 3,
+					children: e.text
+				}),
+				/* @__PURE__ */ Z(ap, {
+					sentence: n,
+					className: "mt-1"
+				})
+			]
+		}), r && /* @__PURE__ */ Z(s, {
 			size: "sm",
 			variant: e.said ? "ghost" : "secondary",
 			className: "shrink-0",
 			disabled: t,
 			"aria-label": `${e.said ? "Say again" : "Say it"}: ${e.text}`,
-			onClick: n,
-			"data-testid": `${r}-say`,
+			onClick: r,
+			"data-testid": `${i}-say`,
 			children: e.said ? "Say again" : "Say it"
 		})]
 	});
 }
 //#endregion
 //#region src/components/session/sessionTimelineModel.ts
-var cp = 3, lp = 12e4;
-function up(e, t) {
+var up = 3, dp = 12e4;
+function fp(e, t) {
 	return Object.hasOwn(e, t) ? e[t] : { label: t };
 }
-function dp(e, t) {
+function pp(e, t) {
 	let n = 0, r = e.length - 1, i = -1;
 	for (; n <= r;) {
 		let a = n + r >> 1;
@@ -15738,19 +15793,19 @@ function dp(e, t) {
 	}
 	return i;
 }
-function fp(e, t) {
+function mp(e, t) {
 	let n = [];
 	for (let r of e) {
 		let e = n.at(-1), i = e?.at(-1);
-		i !== void 0 && up(t, r.kind).plural !== void 0 && i.kind === r.kind && i.actorId === r.actorId && r.at - i.at <= lp ? e.push(r) : n.push([r]);
+		i !== void 0 && fp(t, r.kind).plural !== void 0 && i.kind === r.kind && i.actorId === r.actorId && r.at - i.at <= dp ? e.push(r) : n.push([r]);
 	}
 	return n;
 }
-function pp({ entries: e, phases: t, kinds: n, openRuns: r, endAt: i }) {
+function hp({ entries: e, phases: t, kinds: n, openRuns: r, endAt: i }) {
 	let a = [], o = (e) => {
-		for (let t of fp(e, n)) {
+		for (let t of mp(e, n)) {
 			let e = t[0];
-			if (t.length < cp) {
+			if (t.length < up) {
 				for (let e of t) a.push({
 					type: "entry",
 					key: e.id,
@@ -15792,12 +15847,12 @@ function pp({ entries: e, phases: t, kinds: n, openRuns: r, endAt: i }) {
 		}), o(s);
 	}), a;
 }
-function mp(e, t, n, r, i) {
+function gp(e, t, n, r, i) {
 	let a = Math.max(1, r - n), o = /* @__PURE__ */ new Map(), s = 0;
 	for (let r of e) {
 		let e = Math.min(i - 1, Math.max(0, Math.floor((r.at - n) / a * i))), c = o.get(e) ?? /* @__PURE__ */ new Map();
 		o.set(e, c);
-		let l = g(up(t, r.kind).tone ?? "neutral");
+		let l = g(fp(t, r.kind).tone ?? "neutral");
 		c.set(l, (c.get(l) ?? 0) + 1);
 		let u = 0;
 		for (let e of c.values()) u += e;
@@ -15819,14 +15874,14 @@ function mp(e, t, n, r, i) {
 }
 //#endregion
 //#region src/components/session/SessionOverviewBand.tsx
-var hp = 160, gp = 28;
-function _p({ entries: e, phases: t, kinds: n, startAt: r, endAt: a, currentAt: o, label: s, onPick: c, "data-testid": l }) {
-	let u = Math.max(1, a - r), d = q(() => mp(e, n, r, a, hp), [
+var _p = 160, vp = 28;
+function yp({ entries: e, phases: t, kinds: n, startAt: r, endAt: a, currentAt: o, label: s, onPick: c, "data-testid": l }) {
+	let u = Math.max(1, a - r), d = q(() => gp(e, n, r, a, _p), [
 		e,
 		n,
 		r,
 		a
-	]), f = (e) => Math.min(hp, Math.max(0, (e - r) / u * hp));
+	]), f = (e) => Math.min(_p, Math.max(0, (e - r) / u * _p));
 	return /* @__PURE__ */ Z("div", {
 		role: "img",
 		"aria-label": s,
@@ -15838,7 +15893,7 @@ function _p({ entries: e, phases: t, kinds: n, startAt: r, endAt: a, currentAt: 
 		className: i("relative h-7 w-full cursor-pointer overflow-hidden rounded bg-surface-inset"),
 		children: /* @__PURE__ */ Q("svg", {
 			className: "block h-full w-full",
-			viewBox: `0 0 ${hp} ${gp}`,
+			viewBox: `0 0 ${_p} ${vp}`,
 			preserveAspectRatio: "none",
 			"aria-hidden": "true",
 			children: [
@@ -15846,12 +15901,12 @@ function _p({ entries: e, phases: t, kinds: n, startAt: r, endAt: a, currentAt: 
 					x1: f(e.startAt),
 					x2: f(e.startAt),
 					y1: 0,
-					y2: gp,
+					y2: vp,
 					stroke: "var(--color-border-emphasis)",
 					vectorEffect: "non-scaling-stroke"
 				}, e.id)),
 				d.map(({ bin: e, parts: t }) => {
-					let n = gp;
+					let n = vp;
 					return t.map(({ tone: t, height: r }) => {
 						let i = r * 24;
 						return n -= i, /* @__PURE__ */ Z("rect", {
@@ -15867,7 +15922,7 @@ function _p({ entries: e, phases: t, kinds: n, startAt: r, endAt: a, currentAt: 
 					x1: f(o),
 					x2: f(o),
 					y1: 0,
-					y2: gp,
+					y2: vp,
 					stroke: "var(--color-primary)",
 					strokeWidth: 2,
 					vectorEffect: "non-scaling-stroke",
@@ -15879,8 +15934,8 @@ function _p({ entries: e, phases: t, kinds: n, startAt: r, endAt: a, currentAt: 
 }
 //#endregion
 //#region src/components/session/useRowWindow.ts
-var vp = 10, yp = 480;
-function bp(e, t) {
+var bp = 10, xp = 480;
+function Sp(e, t) {
 	let n = 0, r = e.length - 1;
 	for (; n < r;) {
 		let i = n + r + 1 >> 1;
@@ -15888,10 +15943,10 @@ function bp(e, t) {
 	}
 	return n;
 }
-function xp(e) {
+function Cp(e) {
 	let t = J(null), [n, r] = Y({
 		top: 0,
-		height: yp
+		height: xp
 	}), { tops: i, total: a } = q(() => {
 		let t = 0;
 		return {
@@ -15906,7 +15961,7 @@ function xp(e) {
 		if (!e) return;
 		let n = {
 			top: e.scrollTop,
-			height: e.clientHeight || yp
+			height: e.clientHeight || xp
 		};
 		r((e) => e.top === n.top && e.height === n.height ? e : n);
 	}, []);
@@ -15920,7 +15975,7 @@ function xp(e) {
 	let s = W((n, r = "nearest") => {
 		let a = t.current, s = i[n];
 		if (!a || s === void 0) return;
-		let c = a.clientHeight || yp, l = s + e[n];
+		let c = a.clientHeight || xp, l = s + e[n];
 		r === "start" || s < a.scrollTop ? a.scrollTop = s : l > a.scrollTop + c && (a.scrollTop = l - c), o();
 	}, [
 		e,
@@ -15932,35 +15987,35 @@ function xp(e) {
 		onScroll: o,
 		tops: i,
 		total: a,
-		first: Math.max(0, bp(i, n.top) - vp),
-		last: Math.min(e.length - 1, bp(i, n.top + n.height) + vp),
+		first: Math.max(0, Sp(i, n.top) - bp),
+		last: Math.min(e.length - 1, Sp(i, n.top + n.height) + bp),
 		scrollToRow: s
 	};
 }
 //#endregion
 //#region src/components/session/SessionTimeline.tsx
-var Sp = {
+var wp = {
 	phase: 40,
 	run: 32,
 	entry: 32
-}, Cp = [], wp = /* @__PURE__ */ new Set();
-function Tp(e, t) {
+}, Tp = [], Ep = /* @__PURE__ */ new Set();
+function Dp(e, t) {
 	let n = new Set(e);
 	return n.delete(t) || n.add(t), n;
 }
-var Ep = (e) => e === 1 ? "1 entry" : `${e} entries`;
-function Dp(e, t) {
+var Op = (e) => e === 1 ? "1 entry" : `${e} entries`;
+function kp(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let r of e) n.set(r[t], (n.get(r[t]) ?? 0) + 1);
 	return [...n].sort((e, t) => t[1] - e[1]);
 }
-function Op({ entries: e, actors: t, kinds: n, phases: r = Cp, startAt: a, endAt: o, selectedId: c, onSelect: l, renderDetail: u, onSeek: d, currentAt: f, "aria-label": p = "Session timeline", className: m, "data-testid": h = "session-timeline" }) {
-	let [g, _] = Y(null), v = c === void 0 ? g : c, [y, b] = Y(wp), [x, S] = Y(wp), [C, T] = Y(wp), [D, O] = Y(null), k = q(() => [...e].sort((e, t) => e.at - t.at), [e]), A = o ?? k.at(-1)?.at ?? a, j = q(() => new Map(t.map((e) => [e.id, e.name])), [t]), M = q(() => Dp(k, "actorId"), [k]), N = q(() => Dp(k, "kind"), [k]), P = y.size + x.size, F = q(() => P === 0 ? k : k.filter((e) => (!y.size || y.has(e.actorId)) && (!x.size || x.has(e.kind))), [
+function Ap({ entries: e, actors: t, kinds: n, phases: r = Tp, startAt: a, endAt: o, selectedId: c, onSelect: l, renderDetail: u, onSeek: d, currentAt: f, "aria-label": p = "Session timeline", className: m, "data-testid": h = "session-timeline" }) {
+	let [g, _] = Y(null), v = c === void 0 ? g : c, [y, b] = Y(Ep), [x, S] = Y(Ep), [C, T] = Y(Ep), [D, O] = Y(null), k = q(() => [...e].sort((e, t) => e.at - t.at), [e]), A = o ?? k.at(-1)?.at ?? a, j = q(() => new Map(t.map((e) => [e.id, e.name])), [t]), M = q(() => kp(k, "actorId"), [k]), N = q(() => kp(k, "kind"), [k]), P = y.size + x.size, F = q(() => P === 0 ? k : k.filter((e) => (!y.size || y.has(e.actorId)) && (!x.size || x.has(e.kind))), [
 		k,
 		P,
 		y,
 		x
-	]), I = q(() => pp({
+	]), I = q(() => hp({
 		entries: F,
 		phases: r,
 		kinds: n,
@@ -15972,8 +16027,8 @@ function Op({ entries: e, actors: t, kinds: n, phases: r = Cp, startAt: a, endAt
 		n,
 		C,
 		A
-	]), { scrollerRef: L, onScroll: ee, tops: R, total: z, first: te, last: ne, scrollToRow: V } = xp(q(() => I.map((e) => Sp[e.type]), [I])), H = () => {
-		b(wp), S(wp);
+	]), { scrollerRef: L, onScroll: ee, tops: R, total: z, first: te, last: ne, scrollToRow: V } = Cp(q(() => I.map((e) => wp[e.type]), [I])), H = () => {
+		b(Ep), S(Ep);
 	}, re = J(null), ie = J(null);
 	An(() => {
 		ie.current !== v && (ie.current = v, re.current = v);
@@ -16023,16 +16078,16 @@ function Op({ entries: e, actors: t, kinds: n, phases: r = Cp, startAt: a, endAt
 		}[e.key];
 		n && (e.preventDefault(), n());
 	}, fe = E((e) => {
-		O(e), T((t) => Tp(t, e));
+		O(e), T((t) => Dp(t, e));
 	}), pe = E((e) => {
 		O(e.id), ae(e.id === v ? null : e);
 	}), me = E((e) => d?.(e)), he = (e) => {
 		let t = I.findIndex((t) => t.type !== "phase" && t.at >= e), n = t >= 0 ? t : ue(I.length, -1);
 		I[n] && (O(I[n].key), V(n, "start")), d?.(e);
-	}, ge = f === void 0 ? -1 : dp(I, f), _e = [];
+	}, ge = f === void 0 ? -1 : pp(I, f), _e = [];
 	for (let e = te; e <= ne; e += 1) _e.push(e);
 	se >= 0 && (se < te || se > ne) && _e.push(se);
-	let ye = u && v !== null ? k.find((e) => e.id === v) : void 0, xe = P ? `${F.length} of ${Ep(k.length)}` : Ep(k.length);
+	let ye = u && v !== null ? k.find((e) => e.id === v) : void 0, xe = P ? `${F.length} of ${Op(k.length)}` : Op(k.length);
 	return /* @__PURE__ */ Q("section", {
 		"aria-label": p,
 		"data-testid": h,
@@ -16054,21 +16109,21 @@ function Op({ entries: e, actors: t, kinds: n, phases: r = Cp, startAt: a, endAt
 						activeCount: P,
 						onClear: H,
 						"data-testid": `${h}-filter`,
-						children: [/* @__PURE__ */ Z(kp, {
+						children: [/* @__PURE__ */ Z(jp, {
 							title: "Who",
 							counts: M,
 							chosen: y,
 							onChange: b,
 							labelOf: (e) => j.get(e) ?? e
-						}), /* @__PURE__ */ Z(kp, {
+						}), /* @__PURE__ */ Z(jp, {
 							title: "What",
 							counts: N,
 							chosen: x,
 							onChange: S,
-							labelOf: (e) => up(n, e).label
+							labelOf: (e) => fp(n, e).label
 						})]
 					})]
-				}), /* @__PURE__ */ Z(_p, {
+				}), /* @__PURE__ */ Z(yp, {
 					entries: F,
 					phases: r,
 					kinds: n,
@@ -16097,7 +16152,7 @@ function Op({ entries: e, actors: t, kinds: n, phases: r = Cp, startAt: a, endAt
 					onKeyDown: de,
 					children: _e.map((e) => {
 						let t = I[e], r = t.type === "entry" ? t.entry.actorId : t.type === "run" ? t.entries[0].actorId : void 0;
-						return /* @__PURE__ */ Z(Np, {
+						return /* @__PURE__ */ Z(Fp, {
 							row: t,
 							top: R[e],
 							position: e + 1,
@@ -16124,7 +16179,7 @@ function Op({ entries: e, actors: t, kinds: n, phases: r = Cp, startAt: a, endAt
 					/* @__PURE__ */ Q("div", {
 						className: "flex items-center gap-2",
 						children: [
-							/* @__PURE__ */ Z(Ap, { kind: up(n, ye.kind) }),
+							/* @__PURE__ */ Z(Mp, { kind: fp(n, ye.kind) }),
 							/* @__PURE__ */ Z(w, {
 								size: "xs",
 								tone: "secondary",
@@ -16161,7 +16216,7 @@ function Op({ entries: e, actors: t, kinds: n, phases: r = Cp, startAt: a, endAt
 		]
 	});
 }
-function kp({ title: e, counts: t, chosen: n, onChange: r, labelOf: i }) {
+function jp({ title: e, counts: t, chosen: n, onChange: r, labelOf: i }) {
 	return /* @__PURE__ */ Q("div", {
 		role: "group",
 		"aria-label": e,
@@ -16173,13 +16228,13 @@ function kp({ title: e, counts: t, chosen: n, onChange: r, labelOf: i }) {
 			className: "flex flex-wrap gap-1.5",
 			children: t.map(([e, t]) => /* @__PURE__ */ Z(Mt, {
 				active: n.has(e),
-				onClick: () => r(Tp(n, e)),
+				onClick: () => r(Dp(n, e)),
 				children: `${i(e)} ${t}`
 			}, e))
 		})]
 	});
 }
-function Ap({ kind: e }) {
+function Mp({ kind: e }) {
 	let t = g(e.tone ?? "neutral");
 	return /* @__PURE__ */ Q("span", {
 		className: i("grid size-4 shrink-0 place-items-center [&_svg]:size-4", p[t]),
@@ -16187,11 +16242,11 @@ function Ap({ kind: e }) {
 		children: [e.icon ?? /* @__PURE__ */ Z("span", { className: i("size-1.5 rounded-full", f[t]) }), /* @__PURE__ */ Z(Nt, { children: `${e.label}:` })]
 	});
 }
-var jp = "flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-sm border-none bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary", Mp = "max-w-[40%] shrink-0 @[36rem]:w-36", Np = On(function({ row: e, top: t, position: n, size: r, actor: a, kinds: o, startAt: s, active: c, current: l, selected: u, onToggleRun: d, onChoose: f, onSeek: p, testId: m }) {
+var Np = "flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-sm border-none bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary", Pp = "max-w-[40%] shrink-0 @[36rem]:w-36", Fp = On(function({ row: e, top: t, position: n, size: r, actor: a, kinds: o, startAt: s, active: c, current: l, selected: u, onToggleRun: d, onChoose: f, onSeek: p, testId: m }) {
 	let h = {
 		style: {
 			top: t,
-			height: Sp[e.type]
+			height: wp[e.type]
 		},
 		"aria-setsize": r,
 		"aria-posinset": n
@@ -16226,11 +16281,11 @@ var jp = "flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-s
 				tone: "tertiary",
 				tabular: !0,
 				className: "ml-auto shrink-0",
-				children: Ep(e.count)
+				children: Op(e.count)
 			})
 		]
 	});
-	let g = xn(e.at - s), _ = c ? 0 : -1, v = up(o, e.type === "run" ? e.entries[0].kind : e.entry.kind);
+	let g = xn(e.at - s), _ = c ? 0 : -1, v = fp(o, e.type === "run" ? e.entries[0].kind : e.entry.kind);
 	return /* @__PURE__ */ Q("li", {
 		...h,
 		"data-active": c ? "true" : void 0,
@@ -16252,7 +16307,7 @@ var jp = "flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-s
 			tabular: !0,
 			className: "w-12 shrink-0",
 			children: g
-		}), e.type === "run" ? /* @__PURE__ */ Z(Pp, {
+		}), e.type === "run" ? /* @__PURE__ */ Z(Ip, {
 			row: e,
 			kind: v,
 			actor: a,
@@ -16265,14 +16320,14 @@ var jp = "flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-s
 			tabIndex: _,
 			"aria-pressed": u,
 			onClick: () => f(e.entry),
-			className: i(jp, e.runKey && "pl-4"),
+			className: i(Np, e.runKey && "pl-4"),
 			children: [
-				/* @__PURE__ */ Z(Ap, { kind: v }),
+				/* @__PURE__ */ Z(Mp, { kind: v }),
 				/* @__PURE__ */ Z(w, {
 					size: "sm",
 					weight: "medium",
 					truncate: !0,
-					className: Mp,
+					className: Pp,
 					children: a
 				}),
 				/* @__PURE__ */ Z(w, {
@@ -16286,7 +16341,7 @@ var jp = "flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-s
 		})]
 	});
 });
-function Pp({ row: e, kind: t, actor: n, tabIndex: r, onToggle: i }) {
+function Ip({ row: e, kind: t, actor: n, tabIndex: r, onToggle: i }) {
 	let a = `${e.entries.length} ${t.plural}`, o = `over ${on(e.entries.at(-1).at - e.at)}`;
 	return /* @__PURE__ */ Q("button", {
 		type: "button",
@@ -16296,14 +16351,14 @@ function Pp({ row: e, kind: t, actor: n, tabIndex: r, onToggle: i }) {
 		"aria-expanded": e.open,
 		"aria-label": `${a} by ${n} ${o}`,
 		onClick: i,
-		className: jp,
+		className: Np,
 		children: [
-			/* @__PURE__ */ Z(Ap, { kind: t }),
+			/* @__PURE__ */ Z(Mp, { kind: t }),
 			/* @__PURE__ */ Z(w, {
 				size: "sm",
 				weight: "medium",
 				truncate: !0,
-				className: Mp,
+				className: Pp,
 				children: n
 			}),
 			/* @__PURE__ */ Z(w, {
@@ -16321,7 +16376,7 @@ function Pp({ row: e, kind: t, actor: n, tabIndex: r, onToggle: i }) {
 }
 //#endregion
 //#region src/components/misc/errorCodes.ts
-var Fp = {
+var Lp = {
 	AUTH_TOKEN_MISSING: "No authentication token provided.",
 	AUTH_TOKEN_EXPIRED: "Your session token has expired. Please refresh your credentials.",
 	AUTH_TOKEN_INVALID: "The provided token is invalid or malformed.",
@@ -16345,9 +16400,9 @@ var Fp = {
 };
 //#endregion
 //#region src/components/misc/ErrorDisplay.tsx
-function Ip({ error: e }) {
+function Rp({ error: e }) {
 	if (!e) return null;
-	let t = Fp[e.code] ?? e.message;
+	let t = Lp[e.code] ?? e.message;
 	return /* @__PURE__ */ Q("div", {
 		className: "bg-danger-bg border border-danger-border rounded px-4 py-3 font-mono mt-2",
 		children: [
@@ -16373,7 +16428,7 @@ function Ip({ error: e }) {
 }
 //#endregion
 //#region src/components/misc/ErrorPanel.tsx
-function Lp({ errors: e }) {
+function zp({ errors: e }) {
 	return /* @__PURE__ */ Q("div", {
 		className: "border-t border-border pt-4 mt-4",
 		children: [/* @__PURE__ */ Q("h3", {
@@ -16409,7 +16464,7 @@ function Lp({ errors: e }) {
 					" ",
 					/* @__PURE__ */ Z("span", {
 						className: "text-text-primary",
-						children: Fp[e.code] ?? e.message
+						children: Lp[e.code] ?? e.message
 					}),
 					/* @__PURE__ */ Z("div", {
 						className: "text-text-tertiary text-[0.7rem]",
@@ -16422,7 +16477,7 @@ function Lp({ errors: e }) {
 }
 //#endregion
 //#region src/components/misc/EventLog.tsx
-function Rp({ entries: e }) {
+function Bp({ entries: e }) {
 	let t = J(null);
 	return G(() => {
 		t.current?.scrollIntoView({ behavior: "smooth" });
@@ -16471,14 +16526,14 @@ function Rp({ entries: e }) {
 }
 //#endregion
 //#region src/components/misc/TabbedEventLog.tsx
-var zp = [
+var Vp = [
 	"Chat",
 	"Presence",
 	"Cursors",
 	"Reactions",
 	"System"
 ];
-function Bp(e, t) {
+function Hp(e, t) {
 	return e.filter((e) => {
 		let n = e.message.type;
 		if (!n) return t === "System";
@@ -16492,14 +16547,14 @@ function Bp(e, t) {
 		}
 	});
 }
-function Vp({ entries: e }) {
+function Up({ entries: e }) {
 	let [t, n] = Y("Chat"), r = J(null);
 	G(() => {
 		r.current?.scrollIntoView({ behavior: "smooth" });
 	}, [e, t]);
 	let a = q(() => {
 		let t = {};
-		for (let n of zp) t[n] = Bp(e, n);
+		for (let n of Vp) t[n] = Hp(e, n);
 		return t;
 	}, [e]), o = a[t];
 	return /* @__PURE__ */ Q("div", {
@@ -16522,7 +16577,7 @@ function Vp({ entries: e }) {
 			}),
 			/* @__PURE__ */ Z("div", {
 				className: "flex gap-2 mb-4 border-b border-border pb-4 flex-wrap",
-				children: zp.map((e) => {
+				children: Vp.map((e) => {
 					let r = a[e].length;
 					return /* @__PURE__ */ Q("button", {
 						"data-ui-part": "",
@@ -16567,7 +16622,7 @@ function Vp({ entries: e }) {
 }
 //#endregion
 //#region src/components/misc/BigBrotherPanel.tsx
-function Hp(e) {
+function Wp(e) {
 	let t = e.detail;
 	switch (e.eventType) {
 		case "social.room.join": return {
@@ -16647,11 +16702,11 @@ function Hp(e) {
 		};
 	}
 }
-function Up(e) {
+function Gp(e) {
 	let t = Date.now() - new Date(e).getTime(), n = Math.floor(t / 1e3);
 	return n < 60 ? "just now" : n < 3600 ? `${Math.floor(n / 60)}m ago` : e.slice(0, 10);
 }
-function Wp({ rooms: e, presenceUsers: t, activityEvents: n, activityIsLive: r }) {
+function Kp({ rooms: e, presenceUsers: t, activityEvents: n, activityIsLive: r }) {
 	return /* @__PURE__ */ Q("div", {
 		className: "flex flex-col gap-4",
 		children: [/* @__PURE__ */ Q("div", {
@@ -16734,7 +16789,7 @@ function Wp({ rooms: e, presenceUsers: t, activityEvents: n, activityIsLive: r }
 				}) : /* @__PURE__ */ Z("div", {
 					className: "max-h-[400px] overflow-y-auto",
 					children: n.map((e, t) => {
-						let { icon: r, text: i } = Hp(e);
+						let { icon: r, text: i } = Wp(e);
 						return /* @__PURE__ */ Q("div", {
 							className: `flex items-center gap-2 py-2 ${t < n.length - 1 ? "border-b border-surface-hover" : ""}`,
 							children: [
@@ -16752,7 +16807,7 @@ function Wp({ rooms: e, presenceUsers: t, activityEvents: n, activityIsLive: r }
 								}),
 								/* @__PURE__ */ Z("span", {
 									className: "text-xs text-text-tertiary shrink-0",
-									children: Up(e.timestamp)
+									children: Gp(e.timestamp)
 								})
 							]
 						}, e.id);
@@ -16764,7 +16819,7 @@ function Wp({ rooms: e, presenceUsers: t, activityEvents: n, activityIsLive: r }
 }
 //#endregion
 //#region src/components/collaboration/CursorModeSelector.tsx
-var Gp = [
+var qp = [
 	{
 		mode: "freeform",
 		label: "Freeform"
@@ -16782,10 +16837,10 @@ var Gp = [
 		label: "Canvas"
 	}
 ];
-function Kp({ activeMode: e, onModeChange: t }) {
+function Jp({ activeMode: e, onModeChange: t }) {
 	return /* @__PURE__ */ Z("div", {
 		className: "flex gap-2 mb-4",
-		children: Gp.map(({ mode: n, label: r }) => /* @__PURE__ */ Z("button", {
+		children: qp.map(({ mode: n, label: r }) => /* @__PURE__ */ Z("button", {
 			"data-ui-part": "",
 			onClick: () => t(n),
 			className: i("px-4 py-2 border-2 rounded-md cursor-pointer text-sm font-mono", n === e ? "bg-info text-white border-info" : "bg-surface text-text-primary border-border-emphasis"),
@@ -16795,7 +16850,7 @@ function Kp({ activeMode: e, onModeChange: t }) {
 }
 //#endregion
 //#region src/components/collaboration/CursorCanvas.tsx
-function qp({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height: i = 300 }) {
+function Yp({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height: i = 300 }) {
 	function a(e) {
 		let t = e.currentTarget.getBoundingClientRect();
 		n(e.clientX - t.left, e.clientY - t.top);
@@ -16840,15 +16895,15 @@ function qp({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height
 }
 //#endregion
 //#region src/components/collaboration/TableCursorGrid.tsx
-var Jp = [
+var Xp = [
 	"A",
 	"B",
 	"C",
 	"D",
 	"E",
 	"F"
-], Yp = 10;
-function Xp({ cursors: e, localCursor: t, onCellClick: n }) {
+], Zp = 10;
+function Qp({ cursors: e, localCursor: t, onCellClick: n }) {
 	let r = null;
 	if (t && t.metadata.mode === "table") {
 		let e = t.position;
@@ -16866,13 +16921,13 @@ function Xp({ cursors: e, localCursor: t, onCellClick: n }) {
 		children: /* @__PURE__ */ Q("table", {
 			"data-ui-part": "",
 			className: "border-collapse w-full",
-			children: [/* @__PURE__ */ Z("thead", { children: /* @__PURE__ */ Q("tr", { children: [/* @__PURE__ */ Z("th", { className: "font-bold bg-surface-panel p-1.5 min-w-[40px] text-center border border-border" }), Jp.map((e) => /* @__PURE__ */ Z("th", {
+			children: [/* @__PURE__ */ Z("thead", { children: /* @__PURE__ */ Q("tr", { children: [/* @__PURE__ */ Z("th", { className: "font-bold bg-surface-panel p-1.5 min-w-[40px] text-center border border-border" }), Xp.map((e) => /* @__PURE__ */ Z("th", {
 				className: "font-bold bg-surface-panel p-1.5 min-w-[80px] text-center border border-border",
 				children: e
-			}, e))] }) }), /* @__PURE__ */ Z("tbody", { children: Array.from({ length: Yp }, (e, t) => /* @__PURE__ */ Q("tr", { children: [/* @__PURE__ */ Z("th", {
+			}, e))] }) }), /* @__PURE__ */ Z("tbody", { children: Array.from({ length: Zp }, (e, t) => /* @__PURE__ */ Q("tr", { children: [/* @__PURE__ */ Z("th", {
 				className: "font-bold bg-surface-panel p-1.5 min-w-[40px] text-center border border-border",
 				children: t + 1
-			}), Jp.map((e, a) => {
+			}), Xp.map((e, a) => {
 				let o = `${t},${a}`, s = i.get(o) ?? [];
 				return /* @__PURE__ */ Q("td", {
 					onClick: () => n(t, a),
@@ -16907,7 +16962,7 @@ function Xp({ cursors: e, localCursor: t, onCellClick: n }) {
 }
 //#endregion
 //#region src/components/collaboration/TextCursorEditor.tsx
-function Zp(e) {
+function $p(e) {
 	let t = window.getSelection();
 	if (!t || t.rangeCount === 0) return 0;
 	try {
@@ -16917,7 +16972,7 @@ function Zp(e) {
 		return 0;
 	}
 }
-function Qp(e) {
+function em(e) {
 	let t = window.getSelection();
 	if (!t || t.isCollapsed || t.rangeCount === 0) return null;
 	try {
@@ -16933,7 +16988,7 @@ function Qp(e) {
 		return null;
 	}
 }
-function $p(e, t) {
+function tm(e, t) {
 	let n = {
 		top: 0,
 		left: 0,
@@ -16960,15 +17015,15 @@ function $p(e, t) {
 		return n;
 	}
 }
-var em = "This is a shared document. Click here to set your cursor position. Select text to broadcast a selection range.";
-function tm({ cursors: e, localCursor: t, onPositionChange: n }) {
+var nm = "This is a shared document. Click here to set your cursor position. Select text to broadcast a selection range.";
+function rm({ cursors: e, localCursor: t, onPositionChange: n }) {
 	let r = J(null), [i, a] = Y(null), o = W((e) => {
 		a(e);
 	}, []);
 	function s() {
 		let e = i;
 		if (!e) return;
-		let t = Zp(e), r = Qp(e);
+		let t = $p(e), r = em(e);
 		n(t, r, !!r);
 	}
 	let c = [], l = [];
@@ -17001,10 +17056,10 @@ function tm({ cursors: e, localCursor: t, onPositionChange: n }) {
 				onClick: s,
 				onKeyUp: s,
 				className: "outline-none min-h-[80px] whitespace-pre-wrap break-words text-text-primary",
-				children: em
+				children: nm
 			}),
 			u && c.map(({ cursor: e, position: t, color: n, initials: r }) => {
-				let i = $p(u, t);
+				let i = tm(u, t);
 				return /* @__PURE__ */ Q("div", {
 					className: "pointer-events-none",
 					children: [/* @__PURE__ */ Z("div", {
@@ -17029,7 +17084,7 @@ function tm({ cursors: e, localCursor: t, onPositionChange: n }) {
 			u && t && t.metadata.mode === "text" && (() => {
 				let e = t.position;
 				if (e.position == null) return null;
-				let n = $p(u, e.position);
+				let n = tm(u, e.position);
 				return /* @__PURE__ */ Q("div", {
 					className: "pointer-events-none",
 					children: [/* @__PURE__ */ Z("div", {
@@ -17051,7 +17106,7 @@ function tm({ cursors: e, localCursor: t, onPositionChange: n }) {
 				});
 			})(),
 			u && l.map(({ cursor: e, start: t, end: n, color: r }) => {
-				let i = $p(u, t), a = $p(u, n), o = Math.min(i.top, a.top) + 12, s = i.left + 12, c = a.left + 12, l = Math.max(c - s, 4), d = Math.max(i.height, a.height);
+				let i = tm(u, t), a = tm(u, n), o = Math.min(i.top, a.top) + 12, s = i.left + 12, c = a.left + 12, l = Math.max(c - s, 4), d = Math.max(i.height, a.height);
 				return /* @__PURE__ */ Z("div", {
 					className: "absolute z-[5] pointer-events-none",
 					style: {
@@ -17068,7 +17123,7 @@ function tm({ cursors: e, localCursor: t, onPositionChange: n }) {
 }
 //#endregion
 //#region src/components/forms/ColorInput.tsx
-var nm = En(function({ value: e, onChange: t, disabled: n = !1, "aria-label": r, className: a, "data-testid": o }, s) {
+var im = En(function({ value: e, onChange: t, disabled: n = !1, "aria-label": r, className: a, "data-testid": o }, s) {
 	return /* @__PURE__ */ Z("input", {
 		"data-ui-part": "",
 		ref: s,
@@ -17084,7 +17139,7 @@ var nm = En(function({ value: e, onChange: t, disabled: n = !1, "aria-label": r,
 });
 //#endregion
 //#region src/components/collaboration/CanvasCursorBoard.tsx
-function rm(e, t, n, r, i, a, o) {
+function am(e, t, n, r, i, a, o) {
 	let s = e.current;
 	if (!s) return;
 	let c = document.createElement("div");
@@ -17107,20 +17162,20 @@ function rm(e, t, n, r, i, a, o) {
 	}, 1e3);
 	o?.add(u);
 }
-function im(e) {
+function om(e) {
 	e.forEach((e) => clearTimeout(e)), e.clear();
 }
-function am({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height: a = 300 }) {
+function sm({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height: a = 300 }) {
 	let [o, s] = Y("brush"), [c, l] = Y("#007bff"), [u, d] = Y(5), f = J(null), p = J(null), m = J(/* @__PURE__ */ new Set());
 	G(() => {
 		let e = m.current;
 		return () => {
-			im(e), p.current !== null && (clearTimeout(p.current), p.current = null);
+			om(e), p.current !== null && (clearTimeout(p.current), p.current = null);
 		};
 	}, []);
 	let h = W((e) => {
 		let t = e.currentTarget.getBoundingClientRect(), r = e.clientX - t.left, i = e.clientY - t.top;
-		rm(f, r, i, o, c, u, m.current), p.current === null && (n(r, i, o, c, u), p.current = setTimeout(() => {
+		am(f, r, i, o, c, u, m.current), p.current === null && (n(r, i, o, c, u), p.current = setTimeout(() => {
 			p.current = null;
 		}, 50));
 	}, [
@@ -17159,7 +17214,7 @@ function am({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height
 				children: [/* @__PURE__ */ Z("span", {
 					className: "text-[11px] text-neutral",
 					children: "Color:"
-				}), /* @__PURE__ */ Z(nm, {
+				}), /* @__PURE__ */ Z(im, {
 					value: c,
 					onChange: l,
 					"aria-label": "Cursor color"
@@ -17217,7 +17272,7 @@ function am({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height
 			})(),
 			v.map((e) => {
 				let t = e.position.x, n = e.position.y, r = nn(e.metadata.displayName ?? e.clientId), i = $t(e.metadata.displayName ?? e.clientId.slice(0, 2)), a = e.metadata.tool ?? "brush", o = e.metadata.size ?? 5;
-				return /* @__PURE__ */ Z(om, {
+				return /* @__PURE__ */ Z(cm, {
 					x: t,
 					y: n,
 					color: r,
@@ -17230,13 +17285,13 @@ function am({ cursors: e, localCursor: t, onMouseMove: n, width: r = 600, height
 		]
 	})] });
 }
-function om({ x: e, y: t, color: n, initials: r, tool: i, size: a, boardRef: o }) {
+function cm({ x: e, y: t, color: n, initials: r, tool: i, size: a, boardRef: o }) {
 	let s = J(/* @__PURE__ */ new Set());
 	return G(() => {
-		rm(o, e, t, i, n, a, s.current);
+		am(o, e, t, i, n, a, s.current);
 	}, [e, t]), G(() => {
 		let e = s.current;
-		return () => im(e);
+		return () => om(e);
 	}, []), /* @__PURE__ */ Q("div", {
 		className: "absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10 pointer-events-none select-none",
 		style: {
@@ -17261,7 +17316,7 @@ function om({ x: e, y: t, color: n, initials: r, tool: i, size: a, boardRef: o }
 }
 //#endregion
 //#region src/components/collaboration/SharedTextEditor.tsx
-var sm = [
+var lm = [
 	{
 		cmd: "bold",
 		label: "B",
@@ -17308,7 +17363,7 @@ var sm = [
 		title: "Align right"
 	}
 ];
-function cm({ content: e, applyLocalEdit: t, disabled: n = !1, hasConflict: r = !1, onDismissConflict: a }) {
+function um({ content: e, applyLocalEdit: t, disabled: n = !1, hasConflict: r = !1, onDismissConflict: a }) {
 	let o = J(null), s = J(!1);
 	G(() => {
 		!o.current || s.current || o.current.textContent !== e && (o.current.textContent = e);
@@ -17324,7 +17379,7 @@ function cm({ content: e, applyLocalEdit: t, disabled: n = !1, hasConflict: r = 
 		/* @__PURE__ */ Q("div", {
 			className: "flex gap-1 flex-wrap mb-2 items-center",
 			children: [
-				sm.map(({ cmd: e, label: t, title: r }) => /* @__PURE__ */ Z("button", {
+				lm.map(({ cmd: e, label: t, title: r }) => /* @__PURE__ */ Z("button", {
 					"data-ui-part": "",
 					onMouseDown: (t) => {
 						t.preventDefault(), c(e);
@@ -17393,7 +17448,7 @@ function cm({ content: e, applyLocalEdit: t, disabled: n = !1, hasConflict: r = 
 }
 //#endregion
 //#region src/components/collaboration/ReactionButtons.tsx
-var lm = [
+var dm = [
 	"❤️",
 	"😂",
 	"👍",
@@ -17407,10 +17462,10 @@ var lm = [
 	"💯",
 	"🚀"
 ];
-function um({ onReact: e, disabled: t = !1 }) {
+function fm({ onReact: e, disabled: t = !1 }) {
 	return /* @__PURE__ */ Z("div", {
 		className: "flex gap-1 flex-wrap",
-		children: lm.map((n) => /* @__PURE__ */ Z("button", {
+		children: dm.map((n) => /* @__PURE__ */ Z("button", {
 			"data-ui-part": "",
 			onClick: () => e(n),
 			disabled: t,
@@ -17422,7 +17477,7 @@ function um({ onReact: e, disabled: t = !1 }) {
 }
 //#endregion
 //#region src/components/misc/PanelsView.tsx
-function dm({ connectionState: e, onReact: t, chatMessages: n, onChatSend: r, cursors: i, localCursor: a, activeMode: o, onModeChange: s, onFreeformMove: c, onTableClick: l, onTextChange: u, onCanvasMove: d, crdtContent: f, applyLocalEdit: p, hasConflict: m, onDismissConflict: h, onTyping: g, typingUsers: _, idToken: v, sendMessage: y, onMessage: b }) {
+function pm({ connectionState: e, onReact: t, chatMessages: n, onChatSend: r, cursors: i, localCursor: a, activeMode: o, onModeChange: s, onFreeformMove: c, onTableClick: l, onTextChange: u, onCanvasMove: d, crdtContent: f, applyLocalEdit: p, hasConflict: m, onDismissConflict: h, onTyping: g, typingUsers: _, idToken: v, sendMessage: y, onMessage: b }) {
 	return /* @__PURE__ */ Q(X, { children: [
 		/* @__PURE__ */ Q("div", {
 			className: "bg-surface border border-border rounded-lg p-5",
@@ -17444,26 +17499,26 @@ function dm({ connectionState: e, onReact: t, chatMessages: n, onChatSend: r, cu
 					className: "text-xs font-semibold uppercase tracking-wide text-text-secondary m-0 mb-3",
 					children: "Cursors"
 				}),
-				/* @__PURE__ */ Z(Kp, {
+				/* @__PURE__ */ Z(Jp, {
 					activeMode: o,
 					onModeChange: s
 				}),
-				o === "freeform" && /* @__PURE__ */ Z(qp, {
+				o === "freeform" && /* @__PURE__ */ Z(Yp, {
 					cursors: i,
 					localCursor: a,
 					onMouseMove: c
 				}),
-				o === "table" && /* @__PURE__ */ Z(Xp, {
+				o === "table" && /* @__PURE__ */ Z(Qp, {
 					cursors: i,
 					localCursor: a,
 					onCellClick: l
 				}),
-				o === "text" && /* @__PURE__ */ Z(tm, {
+				o === "text" && /* @__PURE__ */ Z(rm, {
 					cursors: i,
 					localCursor: a,
 					onPositionChange: u
 				}),
-				o === "canvas" && /* @__PURE__ */ Z(am, {
+				o === "canvas" && /* @__PURE__ */ Z(sm, {
 					cursors: i,
 					localCursor: a,
 					onMouseMove: d
@@ -17475,7 +17530,7 @@ function dm({ connectionState: e, onReact: t, chatMessages: n, onChatSend: r, cu
 			children: [/* @__PURE__ */ Z("p", {
 				className: "text-xs font-semibold uppercase tracking-wide text-text-secondary m-0 mb-3",
 				children: "Reactions"
-			}), /* @__PURE__ */ Z(um, {
+			}), /* @__PURE__ */ Z(fm, {
 				onReact: t,
 				disabled: e !== "connected"
 			})]
@@ -17485,7 +17540,7 @@ function dm({ connectionState: e, onReact: t, chatMessages: n, onChatSend: r, cu
 			children: [/* @__PURE__ */ Z("p", {
 				className: "text-xs font-semibold uppercase tracking-wide text-text-secondary m-0 mb-3",
 				children: "Shared Document"
-			}), /* @__PURE__ */ Z(cm, {
+			}), /* @__PURE__ */ Z(um, {
 				content: f,
 				applyLocalEdit: p,
 				disabled: e !== "connected",
@@ -17506,7 +17561,7 @@ function dm({ connectionState: e, onReact: t, chatMessages: n, onChatSend: r, cu
 }
 //#endregion
 //#region src/components/misc/DisconnectReconnect.tsx
-function fm({ connectionState: e, onDisconnect: t, onReconnect: n }) {
+function mm({ connectionState: e, onDisconnect: t, onReconnect: n }) {
 	let r = e === "disconnected", a = e === "connected" || e === "connecting" || e === "reconnecting";
 	return /* @__PURE__ */ Q("div", {
 		className: "flex items-center gap-3 flex-wrap",
@@ -17534,16 +17589,16 @@ function fm({ connectionState: e, onDisconnect: t, onReconnect: n }) {
 }
 //#endregion
 //#region src/components/shared/AppBrand.tsx
-var pm = {
+var hm = {
 	md: "h-7 w-7 [&_img]:h-7 [&_img]:w-7 [&_svg]:h-5 [&_svg]:w-5",
 	sm: "h-6 w-6 [&_img]:h-6 [&_img]:w-6 [&_svg]:h-4 [&_svg]:w-4"
 };
-function mm({ mark: e, name: t, secondary: n, href: r, onClick: a, size: o = "md", "aria-label": s, className: c, "data-testid": l = "app-brand" }) {
+function gm({ mark: e, name: t, secondary: n, href: r, onClick: a, size: o = "md", "aria-label": s, className: c, "data-testid": l = "app-brand" }) {
 	let u = /* @__PURE__ */ Q(X, { children: [
 		e != null && /* @__PURE__ */ Z("span", {
 			"aria-hidden": "true",
 			"data-ui-part": "app-brand-mark",
-			className: i("grid flex-none place-items-center overflow-hidden rounded-md bg-primary/10 text-primary [&_img]:object-contain", pm[o]),
+			className: i("grid flex-none place-items-center overflow-hidden rounded-md bg-primary/10 text-primary [&_img]:object-contain", hm[o]),
 			children: e
 		}),
 		/* @__PURE__ */ Z(C, {
@@ -17583,7 +17638,7 @@ function mm({ mark: e, name: t, secondary: n, href: r, onClick: a, size: o = "md
 }
 //#endregion
 //#region src/components/shared/ThemeModeToggle.tsx
-function hm({ mode: e, onModeChange: t, size: n = "sm", disabled: r, className: i, "data-testid": a = "theme-mode-toggle" }) {
+function _m({ mode: e, onModeChange: t, size: n = "sm", disabled: r, className: i, "data-testid": a = "theme-mode-toggle" }) {
 	let o = e === "dark", s = o ? "Switch to light mode" : "Switch to dark mode";
 	return /* @__PURE__ */ Z(B, {
 		"aria-label": s,
@@ -17600,4 +17655,4 @@ function hm({ mode: e, onModeChange: t, size: n = "sm", disabled: r, className: 
 	});
 }
 //#endregion
-export { dd as $, Ja as $n, Vr as $r, Jc as $t, of as A, Jo as An, Vi as Ar, Wl as At, Ld as B, Io as Bn, wi as Br, yl as Bt, jf as C, Vn as Ci, ws as Cn, da as Cr, pu as Ct, Tf as D, ts as Dn, Ji as Dr, nu as Dt, pf as E, ls as En, ea as Er, iu as Et, Wd as F, Wo as Fn, Ni as Fr, Hl as Ft, Dd as G, Ua as Gn, ui as Gr, il as Gt, Ad as H, fo as Hn, Gr as Hr, pl as Ht, Hd as I, Vo as In, ki as Ir, Ul as It, vd as J, Qa as Jn, pi as Jr, tl as Jt, hd as K, Wa as Kn, fi as Kr, rl as Kt, Md as L, Bo as Ln, Oi as Lr, Al as Lt, af as M, qo as Mn, zi as Mr, zl as Mt, nf as N, Xo as Nn, Ri as Nr, Bl as Nt, ff as O, $o as On, Ki as Or, tu as Ot, tf as P, Go as Pn, Fi as Pr, Vl as Pt, md as Q, qa as Qn, Hr as Qr, Yc as Qt, Bd as R, Ro as Rn, Di as Rr, xl as Rt, Lf as S, Bn as Si, Es as Sn, pa as Sr, vu as St, Af as T, us as Tn, ia as Tr, au as Tt, Od as U, wo as Un, xi as Ur, sl as Ut, jd as V, _o as Vn, Kr as Vr, ml as Vt, Td as W, lo as Wn, ti as Wr, al as Wt, sd as X, Ka as Xn, ri as Xr, Zc as Xt, cd as Y, oo as Yn, Xr as Yr, Qc as Yt, ld as Z, Ga as Zn, ci as Zr, Xc as Zt, Uf as _, ar as _i, Gs as _n, Sa as _r, xu as _t, nm as a, Mr as ai, mc as an, Ha as ar, Ju as at, zf as b, Kn as bi, Rs as bn, ma as br, yu as bt, Rp as c, kr as ci, nc as cn, Ia as cr, Vu as ct, Fp as d, gr as di, $s as dn, Pa as dr, Au as dt, Wr as ei, Gc as en, to as er, ud as et, Op as f, wr as fi, Zs as fn, Ma as fr, ju as ft, Gf as g, yr as gi, Ks as gn, va as gr, Su as gt, qf as h, vr as hi, qs as hn, Ca as hr, Cu as ht, dm as i, Ir as ii, hc as in, io as ir, Yu as it, cf as j, Ko as jn, Bi as jr, Gl as jt, uf as k, es as kn, Wi as kr, eu as kt, Lp as l, _r as li, ec as ln, Fa as lr, zu as lt, Yf as m, hr as mi, Js as mn, ka as mr, wu as mt, mm as n, Rr as ni, Kc as nn, $a as nr, $u as nt, Wp as o, Ar as oi, uc as on, Ra as or, Uu as ot, tp as p, cr as pi, Xs as pn, ja as pr, Tu as pt, yd as q, eo as qn, _i as qr, nl as qt, fm as r, Nr as ri, Hc as rn, so as rr, Xu as rt, Vp as s, Or as si, ac as sn, La as sr, Hu as st, hm as t, Br as ti, Wc as tn, ro as tr, id as tt, Ip as u, sr as ui, tc as un, Na as ur, Mu as ut, Hf as v, qn as vi, Ws as vn, _a as vr, Du as vt, If as w, Rn as wi, hs as wn, la as wr, fu as wt, Bf as x, zn as xi, ks as xn, ua as xr, gu as xt, Vf as y, Un as yi, Us as yn, ha as yr, bu as yt, Vd as z, Po as zn, Ei as zr, Ol as zt };
+export { dd as $, Ja as $n, Vr as $r, Jc as $t, of as A, Jo as An, Vi as Ar, Wl as At, Ld as B, Io as Bn, wi as Br, yl as Bt, jf as C, Vn as Ci, ws as Cn, da as Cr, pu as Ct, Tf as D, ts as Dn, Ji as Dr, nu as Dt, pf as E, ls as En, ea as Er, iu as Et, Wd as F, Wo as Fn, Ni as Fr, Hl as Ft, Dd as G, Ua as Gn, ui as Gr, il as Gt, Ad as H, fo as Hn, Gr as Hr, pl as Ht, Hd as I, Vo as In, ki as Ir, Ul as It, vd as J, Qa as Jn, pi as Jr, tl as Jt, hd as K, Wa as Kn, fi as Kr, rl as Kt, Md as L, Bo as Ln, Oi as Lr, Al as Lt, af as M, qo as Mn, zi as Mr, zl as Mt, nf as N, Xo as Nn, Ri as Nr, Bl as Nt, ff as O, $o as On, Ki as Or, tu as Ot, tf as P, Go as Pn, Fi as Pr, Vl as Pt, md as Q, qa as Qn, Hr as Qr, Yc as Qt, Bd as R, Ro as Rn, Di as Rr, xl as Rt, Lf as S, Bn as Si, Es as Sn, pa as Sr, vu as St, Af as T, us as Tn, ia as Tr, au as Tt, Od as U, wo as Un, xi as Ur, sl as Ut, jd as V, _o as Vn, Kr as Vr, ml as Vt, Td as W, lo as Wn, ti as Wr, al as Wt, sd as X, Ka as Xn, ri as Xr, Zc as Xt, cd as Y, oo as Yn, Xr as Yr, Qc as Yt, ld as Z, Ga as Zn, ci as Zr, Xc as Zt, Uf as _, ar as _i, Gs as _n, Sa as _r, xu as _t, im as a, Mr as ai, mc as an, Ha as ar, Ju as at, zf as b, Kn as bi, Rs as bn, ma as br, yu as bt, Bp as c, kr as ci, nc as cn, Ia as cr, Vu as ct, Lp as d, gr as di, $s as dn, Pa as dr, Au as dt, Wr as ei, Gc as en, to as er, ud as et, Ap as f, wr as fi, Zs as fn, Ma as fr, ju as ft, Gf as g, yr as gi, Ks as gn, va as gr, Su as gt, qf as h, vr as hi, qs as hn, Ca as hr, Cu as ht, pm as i, Ir as ii, hc as in, io as ir, Yu as it, cf as j, Ko as jn, Bi as jr, Gl as jt, uf as k, es as kn, Wi as kr, eu as kt, zp as l, _r as li, ec as ln, Fa as lr, zu as lt, Yf as m, hr as mi, Js as mn, ka as mr, wu as mt, gm as n, Rr as ni, Kc as nn, $a as nr, $u as nt, Kp as o, Ar as oi, uc as on, Ra as or, Uu as ot, tp as p, cr as pi, Xs as pn, ja as pr, Tu as pt, yd as q, eo as qn, _i as qr, nl as qt, mm as r, Nr as ri, Hc as rn, so as rr, Xu as rt, Up as s, Or as si, ac as sn, La as sr, Hu as st, _m as t, Br as ti, Wc as tn, ro as tr, id as tt, Rp as u, sr as ui, tc as un, Na as ur, Mu as ut, Hf as v, qn as vi, Ws as vn, _a as vr, Du as vt, If as w, Rn as wi, hs as wn, la as wr, fu as wt, Bf as x, zn as xi, ks as xn, ua as xr, gu as xt, Vf as y, Un as yi, Us as yn, ha as yr, bu as yt, Vd as z, Po as zn, Ei as zr, Ol as zt };

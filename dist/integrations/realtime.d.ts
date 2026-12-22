@@ -988,6 +988,8 @@ export declare interface CallMediaOutletProps {
      * person a call assistant is listening to). Since 2.542.0.
      */
     highlightFor?: (userId: string) => TileHighlight | undefined;
+    /** Speakers who are not people, each a tile after them (ConversationCallDock `voices`). Since 2.570.0. */
+    voices?: readonly CallVoice[];
 }
 
 /** The media panel (the side pane's tile grid): open or collapsed. Opens by itself once per call. */
@@ -998,6 +1000,17 @@ export declare interface CallMediaPanelState {
 }
 
 export declare type CallPhase = 'idle' | 'calling' | 'ringing' | 'connecting' | 'live' | 'reconnecting' | 'ended' | 'failed';
+
+/** A speaker in a call who is not a person. The host plays the sound. */
+export declare interface CallVoice {
+    id: string;
+    name: string;
+    portraitUrl?: string;
+    /** Who they are here, under the name: "Program lead". */
+    roleLine?: string;
+    /** Heard now: the tile gets the speaker's ring. */
+    isSpeaking?: boolean;
+}
 
 /** Auth expiry is independent of whether a socket is open; the app adds its own mode rules. */
 export declare function canEditCanvasGrant(grant: {
@@ -2267,6 +2280,12 @@ export declare interface ConversationCallDockProps {
      */
     highlightFor?: (userId: string) => TileHighlight | undefined;
     /**
+     * Speakers who are not people: the characters of a scripted scenario. Each
+     * is a tile after the people, marked "Generated voice"; none has media, a
+     * seat or a place in the head count. Since 2.570.0.
+     */
+    voices?: readonly CallVoice[];
+    /**
      * Set while YOU may not publish (the host made you view-only): the dock's
      * microphone, camera and share controls are disabled with this as their
      * tooltip and accessible description. Absent: the controls are as the call
@@ -2492,7 +2511,7 @@ declare interface ConversationSurfaceProps {
 /** Bind the host to the installed realtime-modules call hooks. Call once, at module scope. */
 export declare function createCallBlockHost<M extends CallBlockModules>(rm: M): {
     CallHostProvider: ({ scopeKey, videoUrl, children, ...rest }: CallHostProviderProps) => JSX.Element;
-    CallMediaOutlet: ({ id, onOpenPeople, onOpenDocument, overlay, header, extras, notice, recordingConsent, dockTestId, highlightFor }: CallMediaOutletProps) => JSX.Element | null;
+    CallMediaOutlet: ({ id, onOpenPeople, onOpenDocument, overlay, header, extras, notice, recordingConsent, dockTestId, highlightFor, voices }: CallMediaOutletProps) => JSX.Element | null;
     CallBlock: ({ placement, compact, documents, fit, className }: CallBlockProps) => JSX.Element;
     PreJoinDialog: ({ kind, title, selfName, selfAvatarUrl, initial, onJoin, onCancel, callNoun: callNounProp }: {
         kind: PreJoinKind;

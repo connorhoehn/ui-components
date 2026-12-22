@@ -1201,6 +1201,8 @@ export declare type AgUiEventType = AgUiEvent['type'];
 export declare interface AgUiMessage {
     id: string;
     role: AgUiRole;
+    /** Who wrote it, when several people share one conversation. */
+    name?: string;
     content: string;
     isStreaming: boolean;
     toolCalls: AgUiToolCall[];
@@ -1350,6 +1352,8 @@ export declare interface AgUiTextMessageStartEvent extends AgUiEventBase {
     type: 'TEXT_MESSAGE_START';
     messageId: string;
     role: AgUiRole;
+    /** Who wrote it, when several people share one conversation. */
+    name?: string;
 }
 
 export declare interface AgUiToolCall {
@@ -24520,7 +24524,7 @@ export declare interface ScenarioControlFact {
     said?: boolean;
 }
 
-export declare function ScenarioControls({ events, facts, state, elapsedMs, totalMs, pace, visibleEvents, onFire, onHold, onRelease, onSkip, onHoldAll, onReleaseAll, onSayFact, 'aria-label': label, className, 'data-testid': testId, }: ScenarioControlsProps): JSX.Element;
+export declare function ScenarioControls({ events, facts, state, elapsedMs, totalMs, pace, visibleEvents, onFire, onHold, onRelease, onSkip, onHoldAll, onReleaseAll, onSayFact, onDeflect, 'aria-label': label, className, 'data-testid': testId, }: ScenarioControlsProps): JSX.Element;
 
 export declare interface ScenarioControlsProps {
     /** Every event, in any order: due first, then by time, then those that wait for something. */
@@ -24543,6 +24547,8 @@ export declare interface ScenarioControlsProps {
     onHoldAll?: () => Act;
     onReleaseAll?: () => Act;
     onSayFact?: (factId: string) => Act;
+    /** The person was asked for something that is no fact here, and says so. A "Doesn't know" beside each holder's name. */
+    onDeflect?: (holderId: string) => Act;
     /** Accessible name of the panel. Default "Scenario controls". */
     'aria-label'?: string;
     className?: string;

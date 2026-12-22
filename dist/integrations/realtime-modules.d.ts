@@ -613,6 +613,17 @@ declare interface CallDockProps {
 
 declare type CallDockTileSize = 'sm' | 'md' | 'lg';
 
+/** A speaker in a call who is not a person. The host plays the sound. */
+declare interface CallVoice {
+    id: string;
+    name: string;
+    portraitUrl?: string;
+    /** Who they are here, under the name: "Program lead". */
+    roleLine?: string;
+    /** Heard now: the tile gets the speaker's ring. */
+    isSpeaking?: boolean;
+}
+
 /** Auth expiry is independent of whether a socket is open; the app adds its own mode rules. */
 export declare function canEditCanvasGrant(grant: {
     canEdit: boolean;
@@ -1884,6 +1895,12 @@ export declare interface ConversationCallDockProps {
      * Since 2.542.0.
      */
     highlightFor?: (userId: string) => TileHighlight | undefined;
+    /**
+     * Speakers who are not people: the characters of a scripted scenario. Each
+     * is a tile after the people, marked "Generated voice"; none has media, a
+     * seat or a place in the head count. Since 2.570.0.
+     */
+    voices?: readonly CallVoice[];
     /**
      * Set while YOU may not publish (the host made you view-only): the dock's
      * microphone, camera and share controls are disabled with this as their

@@ -22,10 +22,10 @@ import { t as C } from "./InlineAlert-B5_UBjJE.js";
 import { nt as w, t as T, tt as E } from "./ChatPanel-CtDAjJtH.js";
 import { c as D, i as O, n as k, o as A, s as j, t as M } from "./SidebarRow-CUNfKWm-.js";
 import { t as N } from "./PresenceAvatars-Bart4N1g.js";
-import { t as P } from "./FileUploadDrop-BjFy8Nsa.js";
-import { t as F } from "./Badge-D70_PJFh.js";
-import { t as I } from "./ActivityFeed-mJrDbmUN.js";
-import { n as ee } from "./PopoverForm-CVTgk2w5.js";
+import { t as ee } from "./FileUploadDrop-BjFy8Nsa.js";
+import { t as P } from "./Badge-D70_PJFh.js";
+import { t as F } from "./ActivityFeed-mJrDbmUN.js";
+import { n as I } from "./PopoverForm-CVTgk2w5.js";
 import { t as L } from "./ReactionsOverlay-p6VZEr4D.js";
 import { d as te, n as ne, t as re, u as ie } from "./ConversationSurface-vCDVQC33.js";
 import { D as R, N as ae, O as oe, _ as se, et as z, i as B, it as ce, k as le, n as ue, nt as de, q as fe, s as pe, t as V, x as me, y as he } from "./BreakoutRoomsPanel-CpWrP6o5.js";
@@ -51,11 +51,11 @@ function Ee(e, { slug: t, name: n, participantId: r, occupancy: i, subscribeRoom
 		users: v,
 		maxVisible: 3,
 		size: 18
-	}), /* @__PURE__ */ Y(F, {
+	}), /* @__PURE__ */ Y(P, {
 		variant: "count",
 		value: m,
 		color: "muted"
-	})] }) : m === 1 && g ? y = /* @__PURE__ */ Y(F, {
+	})] }) : m === 1 && g ? y = /* @__PURE__ */ Y(P, {
 		variant: "pulse",
 		color: "accent",
 		"aria-label": "Just you in this room",
@@ -64,7 +64,7 @@ function Ee(e, { slug: t, name: n, participantId: r, occupancy: i, subscribeRoom
 		users: v,
 		maxVisible: 1,
 		size: 18
-	}), /* @__PURE__ */ Y(F, {
+	}), /* @__PURE__ */ Y(P, {
 		variant: "count",
 		value: 1,
 		color: "muted"
@@ -203,7 +203,7 @@ function je({ open: e, onClose: n, onCreate: r, onCreated: i, defaultVisibility:
 			children: E
 		})
 	] });
-	return c === "section" ? /* @__PURE__ */ Y(ee, {
+	return c === "section" ? /* @__PURE__ */ Y(I, {
 		open: e,
 		variant: "section",
 		title: o,
@@ -873,9 +873,9 @@ function ht(e) {
 			ws: k,
 			onMessage: k.onMessage,
 			onUnpersistedChanges: A.retain
-		}), M = e.useCanvasDocument({ ydoc: j.ydoc }), N = k.connectionState === "connected", F = u && p && j.synced && N, I = K(F);
-		I.current = F;
-		let [ee, L] = q(!1), [te, ne] = q(null), [re, ie] = q(!1), [R, ae] = q(!1), [oe, se] = q(null), z = K(null), B = G(() => ({
+		}), M = e.useCanvasDocument({ ydoc: j.ydoc }), N = k.connectionState === "connected", P = u && p && j.synced && N, F = K(P);
+		F.current = P;
+		let [I, L] = q(!1), [te, ne] = q(null), [re, ie] = q(!1), [R, ae] = q(!1), [oe, se] = q(null), z = K(null), B = G(() => ({
 			name: c,
 			color: l
 		}), [c, l]);
@@ -911,11 +911,11 @@ function ht(e) {
 		}), [k.onMessage, a]);
 		let ce = async (e) => {
 			let t = z.current;
-			if (!(!y || !t || t.isDestroyed || !I.current || R)) {
+			if (!(!y || !t || t.isDestroyed || !F.current || R)) {
 				ae(!0), se(null);
 				try {
 					let n = await y(e);
-					if (z.current !== t || t.isDestroyed || !I.current) throw Error("The document is no longer editable. The image was not inserted.");
+					if (z.current !== t || t.isDestroyed || !F.current) throw Error("The document is no longer editable. The image was not inserted.");
 					t.chain().focus().setImage({
 						src: n,
 						alt: e.name
@@ -927,7 +927,7 @@ function ht(e) {
 				}
 			}
 		}, le = ft(j.persistenceState, j.pendingUpdateCount, N, j.retryPersistence), ue = {
-			editable: F,
+			editable: P,
 			online: N,
 			synced: j.synced,
 			pendingUpdateCount: j.pendingUpdateCount,
@@ -988,7 +988,7 @@ function ht(e) {
 		] }), fe = j.synced && !!j.ydoc && !!M.body, pe = /* @__PURE__ */ X(J, { children: [
 			S,
 			/* @__PURE__ */ Y(f, {
-				open: ee,
+				open: I,
 				onCancel: () => L(!1),
 				title: "Recover earlier changes?",
 				tone: "caution",
@@ -1009,10 +1009,10 @@ function ht(e) {
 					children: [oe && /* @__PURE__ */ Y(C, {
 						tone: "error",
 						children: oe
-					}), /* @__PURE__ */ Y(P, {
+					}), /* @__PURE__ */ Y(ee, {
 						accept: "image/*",
 						maxSize: 10485760,
-						disabled: R || !F,
+						disabled: R || !P,
 						label: R ? "Uploading image…" : "Choose an image or drop it here",
 						onFiles: (e) => {
 							e[0] && ce(e[0]);
@@ -1045,9 +1045,9 @@ function ht(e) {
 				ydoc: j.ydoc,
 				provider: j.provider,
 				user: B,
-				editable: F,
+				editable: P,
 				extensions: m,
-				...y && F ? { onInsertImage: () => {
+				...y && P ? { onInsertImage: () => {
 					se(null), ie(!0);
 				} } : {},
 				...e ? { renderFrame: ({ toolbar: t, ruler: n, surface: r }) => e(t, n, r) } : {},
@@ -1113,78 +1113,96 @@ function bt(e, t, n, r) {
 	});
 	return i ? a : e;
 }
-function xt(e) {
+function xt(e, t) {
+	return t?.length ? [...e, ...t.map((e) => ({
+		id: `voice:${e.id}`,
+		userId: `voice:${e.id}`,
+		displayName: e.name,
+		...e.portraitUrl ? { portraitUrl: e.portraitUrl } : {},
+		...e.roleLine ? { roleLine: e.roleLine } : {},
+		generatedVoice: !0,
+		isSpeaking: e.isSpeaking ?? !1,
+		isLocal: !1,
+		isMuted: !1,
+		cameraOn: !1,
+		audioOn: !0,
+		screenSharing: !1,
+		presenting: !1,
+		connection: "connected"
+	}))] : e;
+}
+function St(e) {
 	let t = (e?.participants ?? []).filter((e) => !e.isLocal && e.stream && (e.state === "in-call" || e.state === "reconnecting")), n = t.map((e) => `${e.id}=${e.stream.id}`).join("|");
 	return G(() => t.map((e) => ({
 		participantId: e.id,
 		streams: [e.stream]
 	})), [n]);
 }
-function St(e, { call: t, title: n, onOpenPeople: r, peopleOpen: i, onOpenSettings: a, onPopOut: o, extras: s, cameraMenuItems: c, tile: l = _t, notice: u, metaAside: f, handFor: p, accessFor: m, highlightFor: h, publishDisabledReason: g, selfName: _, compact: v = !1, tileSize: y, documents: b, onOpenDocuments: x, documentsOpen: S, onDocumentClick: w, layout: T = "shelf", fit: E, className: D, "data-testid": O = "conversation-call-dock" }) {
-	let [k, A] = q(!1), j = t.media?.captureError ?? null, [M, N] = q(null);
+function Ct(e, { call: t, title: n, onOpenPeople: r, peopleOpen: i, onOpenSettings: a, onPopOut: o, extras: s, cameraMenuItems: c, tile: l = _t, notice: u, metaAside: f, handFor: p, accessFor: m, highlightFor: h, voices: g, publishDisabledReason: _, selfName: v, compact: y = !1, tileSize: b, documents: x, onOpenDocuments: S, documentsOpen: w, onDocumentClick: T, layout: E = "shelf", fit: D, className: O, "data-testid": k = "conversation-call-dock" }) {
+	let [A, j] = q(!1), M = t.media?.captureError ?? null, [N, ee] = q(null);
 	W(() => {
-		j || N(null);
-	}, [j]);
-	let P = e.useAudioVideoSettings({ preview: k }), { activeSpeakerId: F } = ge({ participants: xt(t.call) }), I = e.conversationCallDockProps(t, {
+		M || ee(null);
+	}, [M]);
+	let P = e.useAudioVideoSettings({ preview: A }), { activeSpeakerId: F } = ge({ participants: St(t.call) }), I = e.conversationCallDockProps(t, {
 		title: n,
 		onOpenPeople: r,
 		...i === void 0 ? {} : { peopleOpen: i },
-		onOpenSettings: a ?? (() => A(!0)),
+		onOpenSettings: a ?? (() => j(!0)),
 		...o ? { onPopOut: o } : {},
 		...s === void 0 ? {} : { extras: s },
 		...c ? { cameraMenuItems: c } : {},
 		tile: l,
 		activeSpeakerId: F ?? t.activeSpeakerId,
-		compact: v,
-		"data-testid": O
+		compact: y,
+		"data-testid": k
 	});
 	if (!I) return null;
-	let ee = {
+	let L = {
 		...I,
-		participants: bt(yt(I.participants, t.call?.participants ?? [], I.phase), p, m, h),
-		...g ? {
+		participants: xt(bt(yt(I.participants, t.call?.participants ?? [], I.phase), p, m, h), g),
+		..._ ? {
 			mic: {
 				...I.mic,
-				disabledReason: g
+				disabledReason: _
 			},
 			camera: {
 				...I.camera,
-				disabledReason: g
+				disabledReason: _
 			},
 			screenShare: {
 				...I.screenShare,
-				disabledReason: g
+				disabledReason: _
 			}
 		} : {},
-		layout: T,
-		...E ? { fit: E } : {},
-		...y ? { tileSize: y } : {},
-		...b ? { documents: b } : {},
-		...x ? { onOpenDocuments: x } : {},
-		...S === void 0 ? {} : { documentsOpen: S },
-		...w ? { onDocumentClick: w } : {},
-		...D ? { className: D } : {},
+		layout: E,
+		...D ? { fit: D } : {},
+		...b ? { tileSize: b } : {},
+		...x ? { documents: x } : {},
+		...S ? { onOpenDocuments: S } : {},
+		...w === void 0 ? {} : { documentsOpen: w },
+		...T ? { onDocumentClick: T } : {},
+		...O ? { className: O } : {},
 		...f == null ? {} : { metaAside: f }
 	};
 	return /* @__PURE__ */ X(J, { children: [
 		u ? /* @__PURE__ */ Y(C, {
 			tone: "info",
-			"data-testid": `${O}-notice`,
+			"data-testid": `${k}-notice`,
 			children: u
 		}) : null,
-		j && j !== M ? /* @__PURE__ */ X(C, {
+		M && M !== N ? /* @__PURE__ */ X(C, {
 			tone: "warning",
-			"data-testid": `${O}-capture-error`,
-			onDismiss: () => N(j),
-			children: [j, " You can keep listening. Check browser device access, then turn the device on to retry."]
+			"data-testid": `${k}-capture-error`,
+			onDismiss: () => ee(M),
+			children: [M, " You can keep listening. Check browser device access, then turn the device on to retry."]
 		}) : null,
-		/* @__PURE__ */ Y(me, { ...ee }),
+		/* @__PURE__ */ Y(me, { ...L }),
 		!a && /* @__PURE__ */ Y(d, {
-			open: k,
-			onClose: () => A(!1),
+			open: A,
+			onClose: () => j(!1),
 			title: "Call devices",
 			children: /* @__PURE__ */ Y(B, {
-				"data-testid": `${O}-settings`,
+				"data-testid": `${k}-settings`,
 				value: P.settings,
 				onChange: (e) => {
 					P.update(e), t.devices.set({
@@ -1207,23 +1225,23 @@ function St(e, { call: t, title: n, onOpenPeople: r, peopleOpen: i, onOpenSettin
 				onTestMic: P.testMic,
 				onTestSound: P.testSound,
 				testMicState: P.testMicState,
-				..._ === void 0 ? {} : { selfName: _ }
+				...v === void 0 ? {} : { selfName: v }
 			})
 		})
 	] });
 }
-function Ct(e) {
+function wt(e) {
 	function t(t) {
-		return St(e, t);
+		return Ct(e, t);
 	}
 	return t;
 }
 //#endregion
 //#region src/integrations/realtime/IncomingCallToast.tsx
-function wt(e) {
+function Tt(e) {
 	return e.kind === "knock" ? `${e.callerName} asks to join` : `${e.callerName} is calling`;
 }
-function Tt({ ring: e, onAccept: n, onDecline: i, corner: a = "top-right", width: o = 360, className: c, "data-testid": l = "incoming-call-toast" }) {
+function Et({ ring: e, onAccept: n, onDecline: i, corner: a = "top-right", width: o = 360, className: c, "data-testid": l = "incoming-call-toast" }) {
 	let d = e.kind === "knock";
 	return /* @__PURE__ */ Y(O, {
 		corner: a,
@@ -1234,7 +1252,7 @@ function Tt({ ring: e, onAccept: n, onDecline: i, corner: a = "top-right", width
 			variant: "info",
 			layout: "stacked",
 			icon: /* @__PURE__ */ Y(s, { size: 16 }),
-			title: wt(e),
+			title: Tt(e),
 			action: /* @__PURE__ */ X(r, {
 				gap: "sm",
 				children: [/* @__PURE__ */ Y(t, {
@@ -1260,7 +1278,7 @@ function Tt({ ring: e, onAccept: n, onDecline: i, corner: a = "top-right", width
 function $(e) {
 	return typeof e == "string" ? e : void 0;
 }
-function Et(e) {
+function Dt(e) {
 	if (!e || typeof e != "object") return null;
 	let t = e;
 	return typeof t.messageId != "string" || !t.messageId ? null : {
@@ -1270,10 +1288,10 @@ function Et(e) {
 		...$(t.timestamp) ? { timestamp: t.timestamp } : {}
 	};
 }
-function Dt(e) {
+function Ot(e) {
 	let t = e.metadata?.attachments, n = Array.isArray(t) ? t.filter((e) => !!e && typeof e == "object" && typeof e.url == "string" && typeof e.id == "string") : void 0, r;
 	if (e.metadata) {
-		let { replyTo: t, ...n } = e.metadata, i = { ...n }, a = Et(t);
+		let { replyTo: t, ...n } = e.metadata, i = { ...n }, a = Dt(t);
 		a && (i.replyTo = a), r = Object.keys(i).length > 0 ? i : void 0;
 	}
 	return {
@@ -1290,44 +1308,44 @@ function Dt(e) {
 		...e.deletedAt ? { deletedAt: e.deletedAt } : {}
 	};
 }
-function Ot(e) {
+function kt(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e) {
 		let e = $(n.metadata?.displayName);
 		n.userId && e && !n.deletedAt && t.set(n.userId, e);
 	}
 	return e.map((e) => {
-		let n = Dt(e);
+		let n = Ot(e);
 		return n.displayName || !e.deletedAt ? n : {
 			...n,
 			displayName: e.userId && t.get(e.userId) || "a removed member"
 		};
 	});
 }
-var kt = (e) => $(e.detail);
-function At(e) {
+var At = (e) => $(e.detail);
+function jt(e) {
 	return e === "away" ? { idle: !0 } : e === "busy" ? { busy: !0 } : {};
 }
-function jt(e, t = {}) {
-	let n = e.metadata ?? {}, r = $(n.userId), i = (t.detail ?? kt)(n, e.status);
+function Mt(e, t = {}) {
+	let n = e.metadata ?? {}, r = $(n.userId), i = (t.detail ?? At)(n, e.status);
 	return {
 		id: r || e.clientId,
 		name: $(n.displayName) ?? e.clientId.slice(0, 12),
 		avatarUrl: $(n.avatarUrl),
 		online: e.status !== "offline",
-		...At(e.status),
+		...jt(e.status),
 		...i ? { detail: i } : {},
 		status: e.status,
 		metadata: n
 	};
 }
-var Mt = {
+var Nt = {
 	busy: 3,
 	online: 2,
 	away: 1,
 	offline: 0
 };
-function Nt(e, t = {}) {
+function Pt(e, t = {}) {
 	let n = /* @__PURE__ */ new Map(), r = t.keepOffline ? e : e.filter((e) => e.status !== "offline");
 	for (let e of r) {
 		let t = e.metadata ?? {}, r = $(t.userId) || e.clientId, i = Number.isFinite(e.lastHeartbeat) ? e.lastHeartbeat : 0, a = n.get(r);
@@ -1343,12 +1361,12 @@ function Nt(e, t = {}) {
 			});
 			continue;
 		}
-		a.name ??= $(t.displayName), a.avatarUrl ??= $(t.avatarUrl), Mt[e.status] > Mt[a.status] && (a.status = e.status);
+		a.name ??= $(t.displayName), a.avatarUrl ??= $(t.avatarUrl), Nt[e.status] > Nt[a.status] && (a.status = e.status);
 		let o = i >= a.heartbeat;
 		for (let [e, n] of Object.entries(t)) n != null && n !== "" && (o || !(e in a.metadata)) && (a.metadata[e] = n);
 		a.heartbeat = Math.max(a.heartbeat, i);
 	}
-	let i = t.detail ?? kt;
+	let i = t.detail ?? At;
 	return [...n.values()].map((e) => {
 		let t = i(e.metadata, e.status);
 		return {
@@ -1356,14 +1374,14 @@ function Nt(e, t = {}) {
 			name: e.name ?? e.fallbackName,
 			avatarUrl: e.avatarUrl,
 			online: e.status !== "offline",
-			...At(e.status),
+			...jt(e.status),
 			...t ? { detail: t } : {},
 			status: e.status,
 			metadata: e.metadata
 		};
 	});
 }
-var Pt = [
+var Ft = [
 	15,
 	25,
 	35,
@@ -1372,15 +1390,15 @@ var Pt = [
 	65,
 	75,
 	85
-], Ft = [
+], It = [
 	20,
 	35,
 	50,
 	65,
 	80
 ];
-function It(e, t) {
-	let n = Pt[t % Pt.length] ?? 50, r = Ft[Math.floor(t / Pt.length) % Ft.length] ?? 50, i = e.position != null && typeof e.position == "object" ? e.position : null;
+function Lt(e, t) {
+	let n = Ft[t % Ft.length] ?? 50, r = It[Math.floor(t / Ft.length) % It.length] ?? 50, i = e.position != null && typeof e.position == "object" ? e.position : null;
 	return {
 		id: e.id,
 		emoji: e.emoji,
@@ -1389,17 +1407,17 @@ function It(e, t) {
 		timestamp: e.timestamp
 	};
 }
-function Lt(e) {
-	return e.map(It);
+function Rt(e) {
+	return e.map(Lt);
 }
-function Rt(e, t) {
+function zt(e, t) {
 	return (e.reactionsFor ? e.reactionsFor(t) : e.reactions.filter((e) => e.targetId === t)).map((e) => ({
 		emoji: e.emoji,
 		userId: e.userId ?? e.clientId,
 		displayName: e.displayName
 	}));
 }
-function zt(e) {
+function Bt(e) {
 	try {
 		let t = Date.now() - new Date(e).getTime(), n = Math.floor(t / 1e3);
 		return n < 60 ? "just now" : n < 3600 ? `${Math.floor(n / 60)}m ago` : n < 86400 ? `${Math.floor(n / 3600)}h ago` : e.slice(0, 10);
@@ -1407,7 +1425,7 @@ function zt(e) {
 		return "";
 	}
 }
-var Bt = {
+var Vt = {
 	"social.room.join": "joined",
 	"social.room.leave": "left",
 	"social.follow": "followed",
@@ -1421,11 +1439,11 @@ var Bt = {
 	"pipeline.run.failed": "failed",
 	"pipeline.approval.requested": "requested approval"
 };
-function Vt(e) {
+function Ht(e) {
 	let t = e.detail;
 	return typeof t.subject == "string" ? t.subject : typeof t.contentId == "string" ? t.contentId.slice(0, 12) : typeof t.roomId == "string" ? `room:${t.roomId.slice(0, 8)}` : typeof t.pipelineId == "string" ? `pipeline:${t.pipelineId}` : e.eventType;
 }
-function Ht(e, t) {
+function Ut(e, t) {
 	return [
 		e.eventType,
 		e.timestamp,
@@ -1433,31 +1451,31 @@ function Ht(e, t) {
 		t
 	].join("|");
 }
-function Ut(e) {
+function Wt(e) {
 	let t = e.detail?.text;
 	return typeof t == "string" && t.trim() ? t.trim() : void 0;
 }
-function Wt(e) {
-	let t = Ut(e);
+function Gt(e) {
+	let t = Wt(e);
 	return t ? {
-		id: Ht(e, t),
+		id: Ut(e, t),
 		actor: e.displayName,
 		action: "",
 		subject: t,
 		ticketId: typeof e.detail.ticketId == "string" ? e.detail.ticketId : void 0,
-		timeLabel: zt(e.timestamp),
+		timeLabel: Bt(e.timestamp),
 		kind: typeof e.detail.kind == "string" ? e.detail.kind : e.eventType.split(".")[0]
 	} : {
-		id: Ht(e, Vt(e)),
+		id: Ut(e, Ht(e)),
 		actor: e.displayName,
-		action: Bt[e.eventType] ?? e.eventType.split(".").pop() ?? "did",
-		subject: Vt(e),
+		action: Vt[e.eventType] ?? e.eventType.split(".").pop() ?? "did",
+		subject: Ht(e),
 		ticketId: typeof e.detail.ticketId == "string" ? e.detail.ticketId : void 0,
-		timeLabel: zt(e.timestamp),
+		timeLabel: Bt(e.timestamp),
 		kind: e.eventType.split(".")[0]
 	};
 }
-function Gt(e) {
+function Kt(e) {
 	let t = (e) => typeof e.detail?.seq == "number" ? e.detail.seq : 0;
 	return e.map((e, t) => ({
 		event: e,
@@ -1465,17 +1483,17 @@ function Gt(e) {
 		at: Date.parse(e.timestamp)
 	})).sort((e, n) => (Number.isNaN(n.at) ? 0 : n.at) - (Number.isNaN(e.at) ? 0 : e.at) || t(n.event) - t(e.event) || e.index - n.index).map(({ event: e }) => e);
 }
-function Kt(e) {
+function qt(e) {
 	let t = /* @__PURE__ */ new Map();
 	return e.map((e) => {
-		let n = Wt(e), r = t.get(n.id) ?? 0;
+		let n = Gt(e), r = t.get(n.id) ?? 0;
 		return t.set(n.id, r + 1), r === 0 ? n : {
 			...n,
 			id: `${n.id}#${r}`
 		};
 	});
 }
-function qt(e) {
+function Jt(e) {
 	return {
 		id: e.id,
 		filename: e.filename,
@@ -1487,10 +1505,10 @@ function qt(e) {
 		size: e.size
 	};
 }
-function Jt(e) {
-	return e.map(qt);
+function Yt(e) {
+	return e.map(Jt);
 }
-function Yt(e, t, n) {
+function Xt(e, t, n) {
 	return {
 		id: e.clientId,
 		displayName: e.displayName || e.clientId.slice(0, 12),
@@ -1500,10 +1518,10 @@ function Yt(e, t, n) {
 		...e.role === "viewer" ? { access: "view-only" } : {}
 	};
 }
-function Xt(e, t, n) {
-	return e.map((e) => Yt(e, t, n?.[e.clientId]));
+function Zt(e, t, n) {
+	return e.map((e) => Xt(e, t, n?.[e.clientId]));
 }
-function Zt(e) {
+function Qt(e) {
 	return {
 		id: e.id,
 		title: e.title,
@@ -1514,10 +1532,10 @@ function Zt(e) {
 		icon: typeof e.payload?.icon == "string" ? e.payload.icon : void 0
 	};
 }
-function Qt(e) {
-	return e.map(Zt);
-}
 function $t(e) {
+	return e.map(Qt);
+}
+function en(e) {
 	let t = [];
 	for (let n of e) {
 		let { x: e, y: r } = n.position;
@@ -1535,8 +1553,8 @@ function $t(e) {
 }
 //#endregion
 //#region src/integrations/realtime-modules/WrappedChatPanel.tsx
-function en({ chat: e, localMessages: t, presence: n, upload: r, reactions: i, pins: a, currentActor: o, currentUserId: s, displayName: c, avatarUrl: l, sendMetadata: u, publishTyping: d, attachmentSrc: f, onOpenAttachment: p, acceptFiles: m, maxFileSize: h, onFileError: g, disabled: _, typingUsers: v, tone: y, fill: b, flushComposer: x, contentAlign: S, showHeader: C, loadMoreHistory: w = !1, joinHistoryLimit: E = 20, historyPageSize: D = 50, onLoadMore: O, hasMore: k, loadingMore: A, composer: j, renderMessageReferences: M, renderSystemMessage: N, renderMessageBody: P, isAssistantMessage: F, assistantMark: I, transformMessages: ee, dock: L, emojis: te, onReply: ne, reply: re, onCancelReply: ie, readReceipts: R, readReceiptsEnabled: ae, unreadFrom: oe, threaded: se, postRhythm: z, onJumpToMessage: B, highlightedMessageId: ce, documentEditors: le, callParticipants: ue, onJoinCall: de, onOpenDocument: fe, wrapWithNetworkShim: pe, editable: V = !0, canEdit: me, canDelete: he, onForwardMessage: ge, canRemoveMessage: _e, onRemoveMessage: ve, removeReasonRequired: ye, moderationLabel: be, moderatorNames: xe, moderationReason: Se }) {
-	let U = G(() => Ot(e.messages), [e.messages]), Ce = G(() => {
+function tn({ chat: e, localMessages: t, presence: n, upload: r, reactions: i, pins: a, currentActor: o, currentUserId: s, displayName: c, avatarUrl: l, sendMetadata: u, publishTyping: d, attachmentSrc: f, onOpenAttachment: p, acceptFiles: m, maxFileSize: h, onFileError: g, disabled: _, typingUsers: v, tone: y, fill: b, flushComposer: x, contentAlign: S, showHeader: C, loadMoreHistory: w = !1, joinHistoryLimit: E = 20, historyPageSize: D = 50, onLoadMore: O, hasMore: k, loadingMore: A, composer: j, renderMessageReferences: M, renderSystemMessage: N, renderMessageBody: ee, isAssistantMessage: P, assistantMark: F, transformMessages: I, dock: L, emojis: te, onReply: ne, reply: re, onCancelReply: ie, readReceipts: R, readReceiptsEnabled: ae, unreadFrom: oe, threaded: se, postRhythm: z, onJumpToMessage: B, highlightedMessageId: ce, documentEditors: le, callParticipants: ue, onJoinCall: de, onOpenDocument: fe, wrapWithNetworkShim: pe, editable: V = !0, canEdit: me, canDelete: he, onForwardMessage: ge, canRemoveMessage: _e, onRemoveMessage: ve, removeReasonRequired: ye, moderationLabel: be, moderatorNames: xe, moderationReason: Se }) {
+	let U = G(() => kt(e.messages), [e.messages]), Ce = G(() => {
 		if (!t?.length) return [];
 		let e = new Set(U.flatMap((e) => e.id ? [e.id] : [])), n = /* @__PURE__ */ new Set(), r = [];
 		for (let i of t) if (i.body !== void 0) {
@@ -1593,14 +1611,14 @@ function en({ chat: e, localMessages: t, presence: n, upload: r, reactions: i, p
 		onLoadMore: Q,
 		hasMore: k ?? Z >= je,
 		loadingMore: A ?? Ne
-	} : {}, ze = G(() => i ? (e) => Rt(i, e) : void 0, [i]), Be = G(() => {
+	} : {}, ze = G(() => i ? (e) => zt(i, e) : void 0, [i]), Be = G(() => {
 		if (!i || !s) return;
 		let { toggle: e, react: t, unreact: n } = i;
 		return e ? (t, n) => e(n, {
 			targetId: t,
 			userId: s
 		}) : (e, r) => {
-			Rt(i, e).some((e) => e.emoji === r && e.userId === s) && n ? n(r, { targetId: e }) : t(r, { targetId: e });
+			zt(i, e).some((e) => e.emoji === r && e.userId === s) && n ? n(r, { targetId: e }) : t(r, { targetId: e });
 		};
 	}, [i, s]), Ve = H((e) => {
 		if (!a) return;
@@ -1618,7 +1636,7 @@ function en({ chat: e, localMessages: t, presence: n, upload: r, reactions: i, p
 	}, [He]), Ge = H((e) => {
 		e.id && Ue?.(e.id);
 	}, [Ue]), Ke = /* @__PURE__ */ Y(T, {
-		messages: ee ? ee(X) : X,
+		messages: I ? I(X) : X,
 		...Ce.length ? { localMessages: Ce } : {},
 		...L === void 0 ? {} : { dock: L },
 		onSend: Ee,
@@ -1679,9 +1697,9 @@ function en({ chat: e, localMessages: t, presence: n, upload: r, reactions: i, p
 		onOpenDocument: fe,
 		renderMessageReferences: M,
 		renderSystemMessage: N,
-		renderMessageBody: P,
-		isAssistantMessage: F,
-		assistantMark: I,
+		renderMessageBody: ee,
+		isAssistantMessage: P,
+		assistantMark: F,
 		attachmentSrc: f,
 		onOpenAttachment: p,
 		acceptFiles: m,
@@ -1692,17 +1710,17 @@ function en({ chat: e, localMessages: t, presence: n, upload: r, reactions: i, p
 }
 //#endregion
 //#region src/integrations/realtime-modules/WrappedPresencePanel.tsx
-var tn = {
+var nn = {
 	typing: 4,
 	online: 3,
 	away: 2,
 	busy: 1,
 	offline: 0
 };
-function nn(e) {
-	return tn[e] ?? 2.5;
+function rn(e) {
+	return nn[e] ?? 2.5;
 }
-function rn(e, t) {
+function an(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let t of e) {
 		let e = typeof t.metadata?.userId == "string" ? t.metadata.userId : void 0, r = e ? `u:${e}` : `c:${t.clientId}`, i = n.get(r);
@@ -1714,7 +1732,7 @@ function rn(e, t) {
 		for (let e of n) for (let [t, n] of Object.entries(e.metadata ?? {})) n != null && n !== "" && (i[t] = n);
 		i.isTyping = e.some((e) => e.metadata?.isTyping === !0);
 		let a = e.find((e) => e.clientId === t) ?? e.reduce((e, t) => {
-			let n = nn(t.status) - nn(e.status);
+			let n = rn(t.status) - rn(e.status);
 			return n === 0 ? t.lastHeartbeat > e.lastHeartbeat ? t : e : n > 0 ? t : e;
 		});
 		r.push({
@@ -1725,12 +1743,12 @@ function rn(e, t) {
 	}
 	return r;
 }
-function an({ presence: e, currentClientId: t, perConnection: n = !1, wrapWithNetworkShim: r }) {
+function on({ presence: e, currentClientId: t, perConnection: n = !1, wrapWithNetworkShim: r }) {
 	let i = G(() => n ? e.roster.map((e) => ({
 		clientId: e.clientId,
 		status: e.status,
 		metadata: e.metadata
-	})) : rn(e.roster, t), [
+	})) : an(e.roster, t), [
 		e.roster,
 		t,
 		n
@@ -1742,14 +1760,14 @@ function an({ presence: e, currentClientId: t, perConnection: n = !1, wrapWithNe
 }
 //#endregion
 //#region src/integrations/realtime-modules/WrappedActivityPanel.tsx
-var on = 50;
-function sn({ activity: e, mode: t = "ticker", lines: n = 50, visibleCount: r, rotateMs: i, staggerMs: a, kindColors: o, className: s, "data-testid": c }) {
-	let l = t === "history", u = Math.max(0, Math.floor(n)), d = G(() => Kt(l ? Gt(e.events).slice(0, u) : e.events), [
+var sn = 50;
+function cn({ activity: e, mode: t = "ticker", lines: n = 50, visibleCount: r, rotateMs: i, staggerMs: a, kindColors: o, className: s, "data-testid": c }) {
+	let l = t === "history", u = Math.max(0, Math.floor(n)), d = G(() => qt(l ? Kt(e.events).slice(0, u) : e.events), [
 		e.events,
 		l,
 		u
 	]);
-	return /* @__PURE__ */ Y(I, {
+	return /* @__PURE__ */ Y(F, {
 		items: d,
 		visibleCount: l ? Math.max(1, d.length) : r,
 		rotateMs: l ? 0 : i,
@@ -1762,7 +1780,7 @@ function sn({ activity: e, mode: t = "ticker", lines: n = 50, visibleCount: r, r
 }
 //#endregion
 //#region src/components/collaboration/CursorOverlay.tsx
-function cn({ cursors: t, coordinates: n = "pixels", onMove: r, children: i, className: a }) {
+function ln({ cursors: t, coordinates: n = "pixels", onMove: r, children: i, className: a }) {
 	let o = n === "fraction";
 	function s(e) {
 		if (!r) return;
@@ -1817,9 +1835,9 @@ function cn({ cursors: t, coordinates: n = "pixels", onMove: r, children: i, cla
 }
 //#endregion
 //#region src/integrations/realtime-modules/WrappedCursorOverlay.tsx
-function ln({ cursor: e, coordinates: t = "fraction", publish: n = !0, selfClientId: r, children: i, className: a }) {
-	let o = G(() => $t(e.cursors).filter((e) => e.clientId !== r), [e.cursors, r]), s = e.move;
-	return /* @__PURE__ */ Y(cn, {
+function un({ cursor: e, coordinates: t = "fraction", publish: n = !0, selfClientId: r, children: i, className: a }) {
+	let o = G(() => en(e.cursors).filter((e) => e.clientId !== r), [e.cursors, r]), s = e.move;
+	return /* @__PURE__ */ Y(ln, {
 		cursors: o,
 		coordinates: t,
 		onMove: n ? (e, t) => s({
@@ -1832,11 +1850,11 @@ function ln({ cursor: e, coordinates: t = "fraction", publish: n = !0, selfClien
 }
 //#endregion
 //#region src/integrations/realtime-modules/WrappedReactionsOverlay.tsx
-function un({ reactions: e, ttlMs: t = 2500 }) {
+function dn({ reactions: e, ttlMs: t = 2500 }) {
 	let [n, r] = q([]), i = e.reactions, a = K(/* @__PURE__ */ new Map());
 	return W(() => {
 		if (i.length === 0) return;
-		let e = i[i.length - 1], n = It(e, i.length - 1), o = a.current;
+		let e = i[i.length - 1], n = Lt(e, i.length - 1), o = a.current;
 		o.has(n.id) || (r((e) => e.some((e) => e.id === n.id) ? e : [...e, n]), o.set(n.id, setTimeout(() => {
 			o.delete(n.id), r((e) => e.filter((e) => e.id !== n.id));
 		}, t)));
@@ -1849,15 +1867,15 @@ function un({ reactions: e, ttlMs: t = 2500 }) {
 }
 //#endregion
 //#region src/integrations/realtime-modules/WrappedFileUploadDrop.tsx
-function dn({ fileUpload: e, accept: t, maxSize: n, multiple: r, disabled: i, label: a, className: o, uploadMetadata: s, onError: c }) {
-	let l = Jt(e.uploads);
+function fn({ fileUpload: e, accept: t, maxSize: n, multiple: r, disabled: i, label: a, className: o, uploadMetadata: s, onError: c }) {
+	let l = Yt(e.uploads);
 	function u(t) {
 		for (let n of t) e.upload(n, s ? { metadata: s } : void 0).catch((e) => {
 			let t = e instanceof Error ? e.message : "Upload failed";
 			c?.(t);
 		});
 	}
-	return /* @__PURE__ */ X("div", { children: [/* @__PURE__ */ Y(P, {
+	return /* @__PURE__ */ X("div", { children: [/* @__PURE__ */ Y(ee, {
 		accept: t,
 		maxSize: n,
 		multiple: r,
@@ -1866,12 +1884,12 @@ function dn({ fileUpload: e, accept: t, maxSize: n, multiple: r, disabled: i, la
 		className: o,
 		onFiles: u,
 		onError: c
-	}), l.length > 0 && /* @__PURE__ */ Y(fn, {
+	}), l.length > 0 && /* @__PURE__ */ Y(pn, {
 		summaries: l,
 		onDismiss: () => e.removeCompleted()
 	})] });
 }
-function fn({ summaries: e, onDismiss: t }) {
+function pn({ summaries: e, onDismiss: t }) {
 	return /* @__PURE__ */ Y("ul", {
 		className: "mt-2 p-0 list-none text-[13px]",
 		children: e.map((e) => /* @__PURE__ */ X("li", {
@@ -1882,7 +1900,7 @@ function fn({ summaries: e, onDismiss: t }) {
 					children: e.filename
 				}),
 				/* @__PURE__ */ Y("span", {
-					className: `text-xs font-semibold ${pn(e.status)}`,
+					className: `text-xs font-semibold ${mn(e.status)}`,
 					children: e.status === "uploading" ? `${e.progress}%` : e.status
 				}),
 				(e.status === "completed" || e.status === "clean") && e.downloadUrl && /* @__PURE__ */ Y("a", {
@@ -1903,7 +1921,7 @@ function fn({ summaries: e, onDismiss: t }) {
 		}, e.id))
 	});
 }
-function pn(e) {
+function mn(e) {
 	switch (e) {
 		case "completed":
 		case "clean": return "text-state-completed";
@@ -1916,8 +1934,8 @@ function pn(e) {
 }
 //#endregion
 //#region src/integrations/realtime-modules/WrappedHangoutLayout.tsx
-function mn({ hangout: e, localClientId: t, videoElements: n, mode: r, spotlightContent: i, activeSpeakerId: a, speakerHysteresisMs: o, onParticipantClick: s, className: c }) {
-	let l = Xt(e.participants, t), u = t == null ? null : l.find((e) => e.id === t) ?? null, d = t == null ? l : l.filter((e) => e.id !== t);
+function hn({ hangout: e, localClientId: t, videoElements: n, mode: r, spotlightContent: i, activeSpeakerId: a, speakerHysteresisMs: o, onParticipantClick: s, className: c }) {
+	let l = Zt(e.participants, t), u = t == null ? null : l.find((e) => e.id === t) ?? null, d = t == null ? l : l.filter((e) => e.id !== t);
 	function f(e) {
 		return n ? e.map((e) => ({
 			...e,
@@ -1937,8 +1955,8 @@ function mn({ hangout: e, localClientId: t, videoElements: n, mode: r, spotlight
 }
 //#endregion
 //#region src/integrations/realtime-modules/WrappedNotificationCenter.tsx
-function hn({ notifications: e, onItemClick: t, ...n }) {
-	let r = Qt(e.notifications);
+function gn({ notifications: e, onItemClick: t, ...n }) {
+	let r = $t(e.notifications);
 	return /* @__PURE__ */ Y(j, {
 		items: r,
 		onItemClick: (n) => {
@@ -1951,8 +1969,8 @@ function hn({ notifications: e, onItemClick: t, ...n }) {
 }
 //#endregion
 //#region src/integrations/realtime-modules/WrappedNotificationBell.tsx
-function gn({ notifications: e, onItemClick: t, unreadCount: n, ...r }) {
-	let i = Qt(e.notifications);
+function _n({ notifications: e, onItemClick: t, unreadCount: n, ...r }) {
+	let i = $t(e.notifications);
 	return /* @__PURE__ */ Y(A, {
 		items: i,
 		unreadCount: n ?? e.unreadCount,
@@ -1966,7 +1984,7 @@ function gn({ notifications: e, onItemClick: t, unreadCount: n, ...r }) {
 }
 //#endregion
 //#region src/integrations/realtime-modules/WrappedConnectionPill.tsx
-function _n({ socket: e, ...t }) {
+function vn({ socket: e, ...t }) {
 	return /* @__PURE__ */ Y(D, {
 		state: e.connectionState,
 		...t
@@ -1974,12 +1992,12 @@ function _n({ socket: e, ...t }) {
 }
 //#endregion
 //#region src/integrations/realtime-modules/CapabilityBoundary.tsx
-function vn({ capability: e, loading: t, fallback: n, children: r }) {
+function yn({ capability: e, loading: t, fallback: n, children: r }) {
 	return e.isLoading ? /* @__PURE__ */ Y(J, { children: t ?? null }) : e.enabled ? /* @__PURE__ */ Y(J, { children: r }) : /* @__PURE__ */ Y(J, { children: n ?? null });
 }
 //#endregion
 //#region src/integrations/realtime-modules/WrappedMediaEffectsTray.tsx
-function yn({ controller: e, ...t }) {
+function bn({ controller: e, ...t }) {
 	return /* @__PURE__ */ Y(he, {
 		filters: e.filters.map(({ id: e, label: t, cssFilter: n }) => ({
 			id: e,
@@ -2010,7 +2028,7 @@ function yn({ controller: e, ...t }) {
 }
 //#endregion
 //#region src/integrations/realtime-modules/WrappedMediaEffectsPreviewPanel.tsx
-function bn({ open: e, controller: t, onClose: n, onApplied: r, ...i }) {
+function xn({ open: e, controller: t, onClose: n, onApplied: r, ...i }) {
 	let a = K(t);
 	a.current = t;
 	let o = K(!1);
@@ -2074,7 +2092,7 @@ function bn({ open: e, controller: t, onClose: n, onApplied: r, ...i }) {
 		onSelectFaceSprite: (e) => t.setFaceSpriteId(e)
 	});
 }
-function xn(e) {
+function Sn(e) {
 	let t = e.draft;
 	if (!t) return 0;
 	let n = 0;
@@ -2082,7 +2100,7 @@ function xn(e) {
 }
 //#endregion
 //#region src/integrations/realtime-modules/WrappedCanvasDocument.tsx
-function Sn({ canvas: e, schema: t, legacyModel: n, beforeConvert: r, ...i }) {
+function Cn({ canvas: e, schema: t, legacyModel: n, beforeConvert: r, ...i }) {
 	let [a, o] = q([]), s = H(async () => {
 		if (!t) return "The editor is still loading — try again in a moment.";
 		try {
@@ -2111,7 +2129,7 @@ function Sn({ canvas: e, schema: t, legacyModel: n, beforeConvert: r, ...i }) {
 }
 //#endregion
 //#region src/integrations/realtime-modules/WrappedAudioVideoSettingsForm.tsx
-function Cn({ devices: e, settings: t, cameraOn: n, ...r }) {
+function wn({ devices: e, settings: t, cameraOn: n, ...r }) {
 	return /* @__PURE__ */ Y(B, {
 		...r,
 		value: t.settings,
@@ -2133,18 +2151,18 @@ function Cn({ devices: e, settings: t, cameraOn: n, ...r }) {
 }
 //#endregion
 //#region src/integrations/realtime/meeting.tsx
-function wn(e) {
+function Tn(e) {
 	return new Map(e.map((e, t) => [e.userId, t + 1]));
 }
-function Tn(e, t) {
-	let n = wn(t.hands);
+function En(e, t) {
+	let n = Tn(t.hands);
 	return e.map((e) => ({
 		...e,
 		handRaised: n.get(e.id)
 	}));
 }
-function En(e, t) {
-	let n = wn(e.hands);
+function Dn(e, t) {
+	let n = Tn(e.hands);
 	return {
 		participants: t.map((e) => ({
 			...e,
@@ -2155,8 +2173,8 @@ function En(e, t) {
 		onLowerAllHands: e.isOrganizer ? () => e.lowerAllHands() : void 0
 	};
 }
-function Dn(e, t, n = []) {
-	let r = new Map(t.map((e) => [e.userId, e])), i = wn(n), a = (e) => {
+function On(e, t, n = []) {
+	let r = new Map(t.map((e) => [e.userId, e])), i = Tn(n), a = (e) => {
 		let t = r.get(e);
 		return {
 			id: e,
@@ -2175,11 +2193,11 @@ function Dn(e, t, n = []) {
 		unassigned: t.filter((e) => !o.has(e.userId)).map((e) => a(e.userId))
 	};
 }
-function On(e) {
+function kn(e) {
 	return Array.from({ length: e }, (e, t) => ({ name: `Room ${t + 1}` }));
 }
-function kn({ meeting: e, people: t, roomNames: n, renderError: r, ...i }) {
-	let { rooms: a, unassigned: o } = Dn(e.breakout, t, e.hands), s = e.breakout;
+function An({ meeting: e, people: t, roomNames: n, renderError: r, ...i }) {
+	let { rooms: a, unassigned: o } = On(e.breakout, t, e.hands), s = e.breakout;
 	return /* @__PURE__ */ Y(V, {
 		...i,
 		rooms: a,
@@ -2195,7 +2213,7 @@ function kn({ meeting: e, people: t, roomNames: n, renderError: r, ...i }) {
 		onJoin: e.joinRoom,
 		onReturnToMain: e.returnToMain,
 		onCreateRooms: (t, r) => {
-			let i = n?.(t) ?? On(t).map((e) => e.name);
+			let i = n?.(t) ?? kn(t).map((e) => e.name);
 			e.configureBreakouts(i.map((e) => ({ name: e })), { mode: r });
 		},
 		onAutoAssign: () => {
@@ -2219,7 +2237,7 @@ function kn({ meeting: e, people: t, roomNames: n, renderError: r, ...i }) {
 		}) : null
 	});
 }
-function An({ meeting: e, className: t }) {
+function jn({ meeting: e, className: t }) {
 	if (!e.myRoom) return null;
 	let n = e.breakout;
 	return /* @__PURE__ */ Y(ue, {
@@ -2233,7 +2251,7 @@ function An({ meeting: e, className: t }) {
 		className: t
 	});
 }
-function jn(e, t) {
+function Mn(e, t) {
 	let n = e.myHandPosition !== null, r = t.onReact, { people: i, chat: a } = t;
 	return {
 		...a ? { chat: {
@@ -2287,10 +2305,10 @@ function jn(e, t) {
 		}
 	};
 }
-function Mn(e) {
+function Nn(e) {
 	return e.myRoom ? `${e.myRoom.name} chat` : "Meeting chat";
 }
-function Nn({ roomName: e }) {
+function Pn({ roomName: e }) {
 	return /* @__PURE__ */ X("div", {
 		className: "flex items-center gap-2 border-t border-border px-3 py-1.5",
 		role: "status",
@@ -2321,7 +2339,7 @@ function Nn({ roomName: e }) {
 		]
 	});
 }
-function Pn({ value: e, onChange: t }) {
+function Fn({ value: e, onChange: t }) {
 	return /* @__PURE__ */ X("div", {
 		className: "flex items-center gap-2 border-t border-border px-3 py-1.5",
 		"data-testid": "meeting-chat-target",
@@ -2352,8 +2370,8 @@ function Pn({ value: e, onChange: t }) {
 		]
 	});
 }
-var Fn = "meeting-announcement:";
-function In(e, t) {
+var In = "meeting-announcement:";
+function Ln(e, t) {
 	let [n, r] = q("chat"), [a, o] = q([]), s = e.breakout.announcement, c = e.breakout.announcements, l = (e) => `${e.at}|${e.fromUserId}`, u = [s ? l(s) : "", ...(c ?? []).map(l)].join(",");
 	W(() => {
 		let e = [...c ?? [], ...s ? [s] : []];
@@ -2363,14 +2381,14 @@ function In(e, t) {
 		});
 	}, [u]);
 	let d = e.ready && e.isOrganizer && e.breakout.phase === "open", f = d ? n : "chat", p = t.announcementNote ?? "Announcement to every room", m = G(() => a.map((e) => ({
-		id: `${Fn}${e.at}:${e.fromUserId}`,
+		id: `${In}${e.at}:${e.fromUserId}`,
 		clientId: "meeting",
 		userId: e.fromUserId,
 		displayName: e.fromDisplayName,
 		content: e.message,
 		timestamp: e.at
 	})), [a]), h = t.renderMessageReferences, g = G(() => a.map((e) => ({
-		id: `${Fn}${e.at}:${e.fromUserId}`,
+		id: `${In}${e.at}:${e.fromUserId}`,
 		timestamp: e.at,
 		displayName: e.fromDisplayName,
 		content: e.message,
@@ -2385,15 +2403,15 @@ function In(e, t) {
 		setTarget: r,
 		localMessages: g,
 		withAnnouncements: (e) => m.length === 0 ? [...e] : [...e, ...m].sort((e, t) => Date.parse(e.timestamp) - Date.parse(t.timestamp)),
-		renderMessageReferences: (e) => e.id?.startsWith(Fn) ? /* @__PURE__ */ Y(i, {
+		renderMessageReferences: (e) => e.id?.startsWith(In) ? /* @__PURE__ */ Y(i, {
 			as: "p",
 			size: "xs",
 			tone: "secondary",
 			"data-testid": "meeting-chat-announcement-note",
 			children: p
 		}) : h?.(e) ?? null,
-		title: Mn(e),
-		dock: e.myRoom || d ? /* @__PURE__ */ X(J, { children: [e.myRoom && /* @__PURE__ */ Y(Nn, { roomName: e.myRoom.name }), d && /* @__PURE__ */ Y(Pn, {
+		title: Nn(e),
+		dock: e.myRoom || d ? /* @__PURE__ */ X(J, { children: [e.myRoom && /* @__PURE__ */ Y(Pn, { roomName: e.myRoom.name }), d && /* @__PURE__ */ Y(Fn, {
 			value: f,
 			onChange: r
 		})] }) : null,
@@ -2410,4 +2428,4 @@ function In(e, t) {
 	};
 }
 //#endregion
-export { dt as $, Wt as A, Qt as B, dn as C, ke as Ct, sn as D, on as E, Jt as F, Gt as G, Nt as H, Yt as I, Ct as J, Tt as K, Xt as L, Dt as M, Ot as N, an as O, qt as P, ft as Q, Rt as R, mn as S, je as St, ln as T, It as U, jt as V, Lt as W, ht as X, gt as Y, pt as Z, yn as _, Ie as _t, Dn as a, st as at, gn as b, Pe as bt, wn as c, We as ct, In as d, Ke as dt, ct as et, Tn as f, Q as ft, xn as g, He as gt, bn as h, Be as ht, kn as i, nt as it, Kt as j, en as k, En as l, Je as lt, Sn as m, Re as mt, Pn as n, lt as nt, On as o, et as ot, Cn as p, Ue as pt, wt as q, An as r, ot as rt, Mn as s, Ze as st, Nn as t, ut as tt, jn as u, Ge as ut, vn as v, Fe as vt, un as w, Te as wt, hn as x, Me as xt, _n as y, Z as yt, Zt as z };
+export { dt as $, Gt as A, $t as B, fn as C, ke as Ct, cn as D, sn as E, Yt as F, Kt as G, Pt as H, Xt as I, wt as J, Et as K, Zt as L, Ot as M, kt as N, on as O, Jt as P, ft as Q, zt as R, hn as S, je as St, un as T, Lt as U, Mt as V, Rt as W, ht as X, gt as Y, pt as Z, bn as _, Ie as _t, On as a, st as at, _n as b, Pe as bt, Tn as c, We as ct, Ln as d, Ke as dt, ct as et, En as f, Q as ft, Sn as g, He as gt, xn as h, Be as ht, An as i, nt as it, qt as j, tn as k, Dn as l, Je as lt, Cn as m, Re as mt, Fn as n, lt as nt, kn as o, et as ot, wn as p, Ue as pt, Tt as q, jn as r, ot as rt, Nn as s, Ze as st, Pn as t, ut as tt, Mn as u, Ge as ut, yn as v, Fe as vt, dn as w, Te as wt, gn as x, Me as xt, vn as y, Z as yt, Qt as z };

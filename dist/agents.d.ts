@@ -260,6 +260,8 @@ export declare type AgUiEventType = AgUiEvent['type'];
 export declare interface AgUiMessage {
     id: string;
     role: AgUiRole;
+    /** Who wrote it, when several people share one conversation. */
+    name?: string;
     content: string;
     isStreaming: boolean;
     toolCalls: AgUiToolCall[];
@@ -412,6 +414,8 @@ declare interface AgUiTextMessageStartEvent extends AgUiEventBase {
     type: 'TEXT_MESSAGE_START';
     messageId: string;
     role: AgUiRole;
+    /** Who wrote it, when several people share one conversation. */
+    name?: string;
 }
 
 export declare interface AgUiToolCall {
@@ -562,7 +566,7 @@ export declare interface StreamingChatPanelProps {
     title?: string;
     /** Who is answering. Default "Agent". */
     agentName?: string;
-    /** Whose prompts these are. Default "You"; a watcher passes the other person's name. */
+    /** Whose prompts these are, for a message that carries no `name` of its own. Default "You"; a watcher passes the other person's name. */
     personName?: string;
     /** Take the height it is given, for a pane. Otherwise the conversation grows from 300 to 500 pixels. */
     fill?: boolean;

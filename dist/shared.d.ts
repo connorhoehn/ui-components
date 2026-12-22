@@ -10177,7 +10177,7 @@ export declare interface ScenarioControlFact {
     said?: boolean;
 }
 
-export declare function ScenarioControls({ events, facts, state, elapsedMs, totalMs, pace, visibleEvents, onFire, onHold, onRelease, onSkip, onHoldAll, onReleaseAll, onSayFact, 'aria-label': label, className, 'data-testid': testId, }: ScenarioControlsProps): JSX.Element;
+export declare function ScenarioControls({ events, facts, state, elapsedMs, totalMs, pace, visibleEvents, onFire, onHold, onRelease, onSkip, onHoldAll, onReleaseAll, onSayFact, onDeflect, 'aria-label': label, className, 'data-testid': testId, }: ScenarioControlsProps): JSX.Element;
 
 export declare interface ScenarioControlsProps {
     /** Every event, in any order: due first, then by time, then those that wait for something. */
@@ -10200,6 +10200,8 @@ export declare interface ScenarioControlsProps {
     onHoldAll?: () => Act;
     onReleaseAll?: () => Act;
     onSayFact?: (factId: string) => Act;
+    /** The person was asked for something that is no fact here, and says so. A "Doesn't know" beside each holder's name. */
+    onDeflect?: (holderId: string) => Act;
     /** Accessible name of the panel. Default "Scenario controls". */
     'aria-label'?: string;
     className?: string;

@@ -979,17 +979,18 @@ function ue(e, t) {
 		openMessageId: t.filter((e) => e.isStreaming).at(-1)?.id ?? null
 	};
 }
-function de(e, t, n) {
-	let r = e.messages.find((e) => e.id === t);
-	return r && (r.isStreaming || r.content !== "") ? e : {
+function de(e, t, n, r) {
+	let i = e.messages.find((e) => e.id === t);
+	return i && (i.isStreaming || i.content !== "") ? e : {
 		...e,
 		openMessageId: t,
-		messages: r ? e.messages.map((e) => e === r ? {
+		messages: i ? e.messages.map((e) => e === i ? {
 			...e,
 			isStreaming: !0
 		} : e) : [...e.messages, {
 			id: t,
 			role: n,
+			...r ? { name: r } : {},
 			content: "",
 			isStreaming: !0,
 			toolCalls: []
@@ -1046,7 +1047,7 @@ function me(e, t) {
 			...$(e, n),
 			error: t.message
 		};
-		case "TEXT_MESSAGE_START": return de(e, t.messageId ?? K(), t.role);
+		case "TEXT_MESSAGE_START": return de(e, t.messageId ?? K(), t.role, t.name);
 		case "TEXT_MESSAGE_CONTENT": return Q(e, Z(e, t.messageId), t.delta);
 		case "TEXT_MESSAGE_END": return le(e, Z(e, t.messageId));
 		case "TEXT_MESSAGE_CHUNK": {
@@ -1425,11 +1426,7 @@ function Te({ messages: n, isStreaming: r, streamingText: a = "", activeToolCall
 		tone: "accent",
 		size: Se,
 		showTitle: !1
-	}), I = /* @__PURE__ */ _(i, {
-		name: b,
-		size: Se,
-		showTitle: !1
-	}), L = (e) => /* @__PURE__ */ _("div", {
+	}), I = (e) => e.role === "user" ? e.name ?? b : y, L = (e) => /* @__PURE__ */ _("div", {
 		className: "mt-1.5 flex flex-col gap-1",
 		children: e.map((e) => /* @__PURE__ */ _(_e, {
 			toolCall: e,
@@ -1458,19 +1455,23 @@ function Te({ messages: n, isStreaming: r, streamingText: a = "", activeToolCall
 						className: "text-sm text-text-tertiary text-center mt-[60px]",
 						children: "Messages will appear here as you interact with the agent..."
 					}),
-					n.map((t, i) => {
-						let a = t.role === "user", o = i > 0 && n[i - 1].role === "user" === a;
+					n.map((t, a) => {
+						let o = t.role === "user", s = I(t), c = n[a - 1], l = !!c && c.role === "user" === o && I(c) === s;
 						return /* @__PURE__ */ v("div", {
-							className: e("flex gap-2.5", o && "-mt-2"),
+							className: e("flex gap-2.5", l && "-mt-2"),
 							children: [/* @__PURE__ */ _("div", {
 								className: "w-7 shrink-0",
-								children: !o && (a ? I : F)
+								children: !l && (o ? /* @__PURE__ */ _(i, {
+									name: s,
+									size: Se,
+									showTitle: !1
+								}) : F)
 							}), /* @__PURE__ */ v("div", {
 								className: "flex-1 min-w-0",
 								children: [
-									!o && /* @__PURE__ */ _("div", {
+									!l && /* @__PURE__ */ _("div", {
 										className: "font-semibold text-xs leading-7 text-text-primary",
-										children: a ? b : y
+										children: s
 									}),
 									t.role === "assistant" && t.reasoning && /* @__PURE__ */ _(xe, {
 										reasoning: t.reasoning,
@@ -1478,7 +1479,7 @@ function Te({ messages: n, isStreaming: r, streamingText: a = "", activeToolCall
 										defaultOpen: !1
 									}),
 									(t.content || t.isStreaming) && /* @__PURE__ */ v("div", {
-										className: e(Ce, o && "mt-0", a ? "bg-primary-bg rounded-[12px_4px_12px_12px]" : "bg-surface-hover rounded-[4px_12px_12px_12px]"),
+										className: e(Ce, l && "mt-0", o ? "bg-primary-bg rounded-[12px_4px_12px_12px]" : "bg-surface-hover rounded-[4px_12px_12px_12px]"),
 										children: [t.content, t.isStreaming && /* @__PURE__ */ _("span", {
 											className: "inline-block animate-pulse ml-0.5 text-info-fg",
 											children: "▊"

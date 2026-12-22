@@ -1,6 +1,6 @@
 {
   "name": "@connorhoehn/ui-components",
-  "version": "2.569.0",
+  "version": "2.570.0",
   "description": "React component library for real-time collaborative applications — chat, presence, video, collaborative documents, pipeline editing and identity flows.",
   "keywords": [
     "react",
@@ -505,7 +505,7 @@
   },
   "realtimeModulesRelease": {
     "//": "The realtime-modules release CI tests against (scripts/install-realtime-modules-release.mjs); local development links ../realtime-modules.",
-    "version": "0.163.0",
-    "commit": "8aab227b9e8d01a942208b29ce84b81ab4412ea3"
+    "version": "0.164.0",
+    "commit": "3fec0f69c2fedb3d9f9b7fc742354aa4cdf48e93"
   }
 }

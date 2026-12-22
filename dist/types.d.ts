@@ -184,6 +184,8 @@ export declare type AgUiEventType = AgUiEvent['type'];
 export declare interface AgUiMessage {
     id: string;
     role: AgUiRole;
+    /** Who wrote it, when several people share one conversation. */
+    name?: string;
     content: string;
     isStreaming: boolean;
     toolCalls: AgUiToolCall[];
@@ -333,6 +335,8 @@ export declare interface AgUiTextMessageStartEvent extends AgUiEventBase {
     type: 'TEXT_MESSAGE_START';
     messageId: string;
     role: AgUiRole;
+    /** Who wrote it, when several people share one conversation. */
+    name?: string;
 }
 
 export declare interface AgUiToolCall {

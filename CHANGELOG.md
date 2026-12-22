@@ -1,3 +1,11 @@
+## 2.570.0
+
+Voices that are not people in a call, and clearer controls for whoever runs a scenario.
+
+- **`voices` on `CallMediaOutlet` and `ConversationCallDock`** (`/integrations/realtime`, type `CallVoice`): each voice is a tile after the people, with its portrait, its role and "Generated voice". It has no media and no seat, and the head count leaves it out.
+- **`ScenarioControls`**: a callback whose promise is rejected with an `Error` has the error's message shown where the click was, until the next try. `onDeflect(holderId)` adds "Doesn't know" beside each person who holds facts.
+- **Agent conversations** (`/agents`): a message carries who wrote it (`AgUiMessage.name`, from AG-UI's optional `name` on `TEXT_MESSAGE_START`), and `StreamingChatPanel` shows each writer. `personName` names the messages that carry none.
+
 ## 2.569.0
 
 A shared spreadsheet, and the pieces for running and reviewing a scripted session.
