@@ -28,42 +28,39 @@ const MOOD: Record<VoiceWaveState, BubbleMood> = { listening: 'hear', thinking: 
 function paletteOf(element: Element): BubblePalette {
   const style = getComputedStyle(element);
   const token = (name: string) => style.getPropertyValue(name).trim() || style.color;
-  return { hues: [token('--uic-bubble-grey'), token('--uic-bubble-blue'), token('--uic-bubble-violet')], core: token('--uic-bubble-core') };
+  return { ground: token('--uic-voice-ground'), hues: [token('--uic-bubble-grey'), token('--uic-bubble-slate'), token('--uic-bubble-stone')], core: token('--uic-bubble-core') };
 }
 
 function Field({ state, level, textRef, still }: { state: VoiceWaveState; level: VoiceLevel | undefined; textRef: RefObject<HTMLElement | null>; still: boolean }) {
-  const groundRef = useRef<HTMLCanvasElement>(null);
   const fieldRef = useRef<BubbleField | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pictureRef = useRef<(() => void) | null>(null);
   const now = useRef({ state, level });
   now.current = { state, level };
   useEffect(() => {
     const canvas = canvasRef.current;
     const context = canvas?.getContext('2d');
-    const ground = groundRef.current?.getContext('2d');
-    if (!canvas || !context || !ground) return;
+    if (!canvas || !context) return;
     const field = new BubbleField();
     fieldRef.current = field;
     const palette = paletteOf(canvas);
-    const groundColor = getComputedStyle(canvas).getPropertyValue('--uic-voice-ground').trim() || 'gray';
     let ratio = 1;
     const measure = () => {
       ratio = Math.min(MAX_RATIO, globalThis.devicePixelRatio || 1);
       canvas.width = Math.max(1, Math.round(canvas.clientWidth * ratio));
       canvas.height = Math.max(1, Math.round(canvas.clientHeight * ratio));
       field.resize(canvas.clientWidth, canvas.clientHeight);
-      if (still) field.drawGround(ground, groundColor);
+      if (still) picture();
     };
+    const picture = () => { field.settle(); field.draw(context, ratio, palette); };
+    pictureRef.current = still ? picture : null;
     measure();
     const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
     sizes?.observe(canvas);
-    let frames = 0;
     const leave = still ? null : joinFrameLoop((time) => {
       field.mood = MOOD[now.current.state];
       field.advance(time, readLevel(now.current.level));
       field.draw(context, ratio, palette);
-      // The scrim breathes over seconds: every third frame is more than enough.
-      if (frames++ % 3 === 0) field.drawGround(ground, groundColor);
     });
     return () => { leave?.(); sizes?.disconnect(); };
   }, [still]);
@@ -72,13 +69,14 @@ function Field({ state, level, textRef, still }: { state: VoiceWaveState; level:
     const field = fieldRef.current;
     const band = canvasRef.current?.getBoundingClientRect();
     const text = textRef.current?.getBoundingClientRect();
-    if (field) field.words = band && text ? { left: text.left - band.left - 24, right: text.right - band.left + 24, top: band.bottom - text.top + 8, bottom: band.bottom - text.bottom - 6 } : null;
+    if (!field) return;
+    field.words = band && text ? { left: text.left - band.left, right: text.right - band.left, top: band.bottom - text.top } : null;
+    pictureRef.current?.();
   });
   return (
     <>
       <div aria-hidden="true" className="absolute inset-0 uic-voice-overlay-blur" />
-      <canvas ref={groundRef} aria-hidden="true" data-testid="voice-overlay-ground" className="absolute inset-0 block w-full h-full" />
-      <canvas ref={canvasRef} aria-hidden="true" data-testid="voice-overlay-bubbles" className="absolute inset-0 block w-full h-full" />
+      <canvas ref={canvasRef} aria-hidden="true" data-testid="voice-overlay-bubbles" className="absolute inset-0 block w-full h-full uic-voice-overlay-field" />
     </>
   );
 }
@@ -91,9 +89,9 @@ function Field({ state, level, textRef, still }: { state: VoiceWaveState; level:
  * left to right; the answer takes the words' place; then all of it fades. It
  * takes no room and no pointer.
  *
- * Make it the last child of a `relative` box. Its motion is two canvases of its
- * own that exist only while the band shows, so nothing under it is drawn
- * again. With reduced motion there is the scrim, standing still.
+ * Make it the last child of a `relative` box. Its motion is one canvas of its
+ * own that exists only while the band shows, so nothing under it is drawn
+ * again. With reduced motion it is a still picture.
  */
 export function VoiceOverlay({
   state, level, words = '', answer = null, height, className, 'data-testid': testId = 'voice-overlay',
