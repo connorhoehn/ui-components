@@ -35,7 +35,7 @@ import { t as ve } from "./MetaLine-DXvSUI51.js";
 import { t as ye } from "./Checkbox-d83oaTYq.js";
 import { n as be } from "./useComputeProjects-ZSazDRet.js";
 import { t as xe } from "./formatBytes-05ivRSJY.js";
-import { n as Se, r as Ce } from "./PaneStatusLine-BI0PlDOv.js";
+import { n as Se, r as Ce } from "./PaneStatusLine-BBCWpzyK.js";
 /* empty css               */
 import { n as we, t as Te } from "./WorkInspector-B7cERWZ7.js";
 import { t as Ee } from "./AnimatedEdge-R2YGdzVd.js";
@@ -3564,7 +3564,7 @@ function sr({ node: e, artifact: r, selection: i, onSelectionChange: a, onOpen: 
 }
 //#endregion
 //#region src/components/graph/work/WorkComputePane.tsx
-var cr = ke(() => import("./ChatLabTerminal-B78YRp90.js")), lr = {
+var cr = ke(() => import("./ChatLabTerminal-oOEi5MVQ.js")), lr = {
 	planning: {
 		label: "PLANNING",
 		pill: "info",

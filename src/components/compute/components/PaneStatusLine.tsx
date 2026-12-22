@@ -74,6 +74,8 @@ export interface PaneStatusLineProps {
    * status as a badge of its own and has no room for a meter.
    */
   variant?: 'full' | 'meta';
+  /** `meta`: false leaves out a model or cost nobody reported, in place of a dash. Default true. */
+  showUnknown?: boolean;
   /** Extra trailing fields for `meta` — an agent pane's elapsed time, say. */
   extra?: ReactNode;
   className?: string;
@@ -88,6 +90,7 @@ export function PaneStatusLine({
   broadcasting = false,
   mode,
   variant = 'full',
+  showUnknown = true,
   extra,
   className,
   'data-testid': testId,
@@ -95,9 +98,10 @@ export function PaneStatusLine({
   if (variant === 'meta') {
     const result = computer.lastResult;
     const cost = result?.costUsd ?? computer.spendUsd;
-    const fields: ReactNode[] = [
-      <span key="model">{shortModelName(computer.activeModel ?? modelId ?? null, models)}</span>,
-    ];
+    const model = computer.activeModel ?? modelId ?? null;
+    const fields: ReactNode[] = model || showUnknown
+      ? [<span key="model">{shortModelName(model, models)}</span>]
+      : [];
     if (computer.contextUsed != null) {
       fields.push(
         <span
@@ -111,7 +115,7 @@ export function PaneStatusLine({
     }
     // Absent stays absent: "$—" says "not reported", a confident $0 would
     // say "free".
-    fields.push(<span key="cost" className="tabular-nums">{cost != null ? `$${cost.toFixed(4)}` : '$—'}</span>);
+    if (cost != null || showUnknown) fields.push(<span key="cost" className="tabular-nums">{cost != null ? `$${cost.toFixed(4)}` : '$—'}</span>);
     if (computer.stopsInMs != null) {
       fields.push(
         <span key="stop" className="tabular-nums" title="Until the reaper stops this computer">

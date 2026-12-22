@@ -24,6 +24,7 @@ import {
 } from '../../ui/Icons';
 import { COMPUTE_STATUS, statusOf } from '../lib/status';
 import type { FleetSummary } from '../lib/fleetSummary';
+import type { AgentRunState } from '../lib/agentRun';
 import type { PaneKind } from '../lib/paneKinds';
 import type { PaneArrangement } from '../lib/paneTree';
 import type { Computer, ComputeModel, ComputeStatus } from '../types';
@@ -249,6 +250,15 @@ const BADGE: Record<ComputeStatus, { label: string; tone: 'warning' | 'info' | '
   stopped: { label: 'Stopped', tone: 'neutral' },
 };
 
+const RUN_BADGE: Record<AgentRunState, (typeof BADGE)[ComputeStatus]> = {
+  queued: { label: 'Queued', tone: 'neutral' },
+  running: BADGE.running,
+  waiting: BADGE.waiting,
+  done: { label: 'Done', tone: 'success' },
+  failed: { label: 'Failed', tone: 'danger' },
+  stopped: BADGE.stopped,
+};
+
 export interface WorkspacePaneProps {
   computer: Computer;
   kind: PaneKind;
@@ -263,16 +273,22 @@ export interface WorkspacePaneProps {
   onClose: () => void;
   onToggleZoom: () => void;
   moreSections: DropdownMenuSection[];
+  /** The state of a run's agent, worded as one ("Done", not "Idle"). Default: the computer's status. */
+  state?: AgentRunState | undefined;
+  /** False leaves out a model or cost nobody reported. Default true. */
+  showUnknown?: boolean;
+  /** The word for how the pane is attached (`watching`, `PTY`). Default: the kind's. Null leaves it out. */
+  mode?: string | null | undefined;
   children: ReactNode;
 }
 
 export function WorkspacePane({
   computer, kind, kinds, onSwitchKind, active, zoomed, broadcasting, models,
-  onFocus, onClose, onToggleZoom, moreSections, children,
+  onFocus, onClose, onToggleZoom, moreSections, state, showUnknown = true, mode, children,
 }: WorkspacePaneProps) {
   const status = statusOf(computer);
   const meta = COMPUTE_STATUS[status];
-  const badge = BADGE[status];
+  const badge = state ? RUN_BADGE[state] : BADGE[status];
   return (
     <section
       data-ui-part=""
@@ -312,7 +328,7 @@ export function WorkspacePane({
             }]}
           />
           <span aria-hidden="true" className="text-xs text-text-tertiary">·</span>
-          <StatusDot size="xs" color={meta.color} pulse={meta.pulse} aria-label={meta.label} />
+          <StatusDot size="xs" color={state === 'queued' ? 'var(--color-text-tertiary)' : meta.color} pulse={state !== 'queued' && meta.pulse} aria-label={state ? badge.label : meta.label} />
           <span className="min-w-[3rem] text-[12px] font-mono text-text-primary truncate" title={computer.project ?? computer.label}>
             {computer.label}
           </span>
@@ -356,7 +372,8 @@ export function WorkspacePane({
           computer={computer}
           models={models}
           broadcasting={broadcasting}
-          mode={kind.statusMode ?? kind.label}
+          showUnknown={showUnknown}
+          mode={mode === null ? '' : mode ?? kind.statusMode ?? kind.label}
           data-testid="lab-pane-meta"
         />
       </header>

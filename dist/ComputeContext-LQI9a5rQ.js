@@ -9,14 +9,14 @@ import { t as f } from "./InlineAlert-B5_UBjJE.js";
 import { t as p } from "./LogStream-D9wW0f7_.js";
 import { t as m } from "./RisingParticles-DwZukVgb.js";
 import { i as h, r as g } from "./useComputeProjects-ZSazDRet.js";
-import { a as _, s as v } from "./PaneStatusLine-BI0PlDOv.js";
+import { a as _, s as v } from "./PaneStatusLine-BBCWpzyK.js";
 import { createContext as y, forwardRef as b, useCallback as x, useContext as S, useEffect as C, useImperativeHandle as w, useLayoutEffect as T, useMemo as E, useRef as D, useState as O } from "react";
-import { Fragment as ee, jsx as k, jsxs as A } from "react/jsx-runtime";
-import { Terminal as te } from "@xterm/xterm";
-import { FitAddon as ne } from "@xterm/addon-fit";
+import { Fragment as k, jsx as A, jsxs as j } from "react/jsx-runtime";
+import { Terminal as M } from "@xterm/xterm";
+import { FitAddon as ee } from "@xterm/addon-fit";
 import "@xterm/xterm/css/xterm.css";
 //#region src/components/compute/lib/computeClient.ts
-async function j(e) {
+async function N(e) {
 	let t = `HTTP ${e.status}`;
 	try {
 		let n = await e.json();
@@ -24,7 +24,7 @@ async function j(e) {
 	} catch {}
 	return Error(t);
 }
-function M(e = {}) {
+function P(e = {}) {
 	let { baseUrl: t = "/api/devbox", headers: n = {}, credentials: r = "include", fetchImpl: i } = e, a = (e, t) => (i ?? globalThis.fetch)(e, t), o = async (e, i) => {
 		let o = await a(`${t}${e}`, {
 			credentials: r,
@@ -35,7 +35,7 @@ function M(e = {}) {
 				...i?.headers
 			}
 		});
-		if (!o.ok) throw await j(o);
+		if (!o.ok) throw await N(o);
 		return await o.json();
 	}, s = async (e, i) => {
 		let o = await a(`${t}${e}`, {
@@ -47,7 +47,7 @@ function M(e = {}) {
 				...i.headers
 			}
 		});
-		if (!o.ok) throw await j(o);
+		if (!o.ok) throw await N(o);
 	}, c = async (e, i, o, s) => {
 		let c = await a(`${t}${e}`, {
 			method: "POST",
@@ -60,7 +60,7 @@ function M(e = {}) {
 			body: JSON.stringify(i),
 			...s ? { signal: s } : {}
 		});
-		if (!c.ok) throw await j(c);
+		if (!c.ok) throw await N(c);
 		if (!c.body) throw Error("empty response body");
 		let l = c.body.getReader(), u = new TextDecoder(), d = "";
 		for (;;) {
@@ -116,39 +116,39 @@ function M(e = {}) {
 }
 //#endregion
 //#region src/components/compute/lib/storage.ts
-var N = "ui-components.computeDock.v1", P = "ui-components.computeFleet.v1", F = "ui-components.computerLab.v1", I = [
-	N,
-	P,
-	F
+var F = "ui-components.computeDock.v1", I = "ui-components.computeFleet.v1", L = "ui-components.computerLab.v1", R = [
+	F,
+	I,
+	L
 ];
-function L() {
-	for (let e of I) try {
+function z() {
+	for (let e of R) try {
 		globalThis.localStorage?.removeItem(e);
 	} catch {}
 }
 //#endregion
 //#region src/components/compute/hooks/useComputeFleet.ts
-function R() {
+function B() {
 	try {
-		let e = globalThis.localStorage?.getItem(P);
+		let e = globalThis.localStorage?.getItem(I);
 		return e ? JSON.parse(e) : [];
 	} catch {
 		return [];
 	}
 }
-function z(e) {
+function V(e) {
 	try {
-		globalThis.localStorage?.setItem(P, JSON.stringify(e));
+		globalThis.localStorage?.setItem(I, JSON.stringify(e));
 	} catch {}
 }
-function B({ client: e, pollIntervalMs: t = 5e3, computers: n, fixtures: r, enabled: i = !0, readopt: a = !0 }) {
-	let [o, s] = O(() => n ?? (R().length > 0 ? R() : r ?? [])), [c, l] = O(n ? "provided" : R().length > 0 ? "remote" : r?.length ? "fixture" : "remote"), [u, d] = O(!n), [f, p] = O(null), m = D(0), h = D(!1), g = x(async () => {
+function H({ client: e, pollIntervalMs: t = 5e3, computers: n, fixtures: r, enabled: i = !0, readopt: a = !0 }) {
+	let [o, s] = O(() => n ?? (B().length > 0 ? B() : r ?? [])), [c, l] = O(n ? "provided" : B().length > 0 ? "remote" : r?.length ? "fixture" : "remote"), [u, d] = O(!n), [f, p] = O(null), m = D(0), h = D(!1), g = x(async () => {
 		if (n || !i) return;
 		let t = ++m.current, r = () => m.current === t;
 		try {
 			let t = await e.listComputers();
 			if (a && t.length === 0) {
-				let n = R();
+				let n = B();
 				n.length > 0 && (await Promise.all(n.map((t) => e.adoptComputer({
 					sessionId: t.sessionId,
 					label: t.label,
@@ -156,7 +156,7 @@ function B({ client: e, pollIntervalMs: t = 5e3, computers: n, fixtures: r, enab
 				}).catch(() => {}))), t = await e.listComputers());
 			}
 			if (!r()) return;
-			s(t), l("remote"), p(null), z(t);
+			s(t), l("remote"), p(null), V(t);
 		} catch (e) {
 			r() && p(e instanceof Error ? e.message : "Failed to list computers");
 		} finally {
@@ -195,13 +195,13 @@ function B({ client: e, pollIntervalMs: t = 5e3, computers: n, fixtures: r, enab
 		refresh: g,
 		create: x(async (t) => {
 			let n = await e.createComputer(t);
-			return z([...R().filter((e) => e.id !== n.id), n]), await g(), n;
+			return V([...B().filter((e) => e.id !== n.id), n]), await g(), n;
 		}, [e, g]),
 		rename: x(async (t, n) => {
 			await e.renameComputer(t, n), await g();
 		}, [e, g]),
 		remove: x(async (t) => {
-			await e.removeComputer(t), z(R().filter((e) => e.id !== t)), await g();
+			await e.removeComputer(t), V(B().filter((e) => e.id !== t)), await g();
 		}, [e, g]),
 		stop: x(async (t) => {
 			await e.stopSession(t), await g();
@@ -210,22 +210,22 @@ function B({ client: e, pollIntervalMs: t = 5e3, computers: n, fixtures: r, enab
 }
 //#endregion
 //#region src/components/compute/lib/dockStore.ts
-var V = "output:", H = 8, U = {
+var U = "output:", W = 8, G = {
 	x: 120,
 	y: 120,
 	width: 860,
 	height: 480,
 	dockHeight: 360
 };
-function W() {
+function te() {
 	let e = {
 		mode: "hidden",
 		shells: [],
 		activeId: null,
-		geometry: U
+		geometry: G
 	};
 	try {
-		let t = globalThis.localStorage?.getItem(N);
+		let t = globalThis.localStorage?.getItem(F);
 		if (!t) return e;
 		let n = JSON.parse(t);
 		return {
@@ -237,7 +237,7 @@ function W() {
 			})).slice(0, 8),
 			activeId: n.activeId ?? null,
 			geometry: {
-				...U,
+				...G,
 				...n.geometry ?? {}
 			}
 		};
@@ -245,45 +245,45 @@ function W() {
 		return e;
 	}
 }
-var G = W(), K = /* @__PURE__ */ new Set();
-function re() {
+var K = te(), q = /* @__PURE__ */ new Set();
+function ne() {
 	try {
-		globalThis.localStorage?.setItem(N, JSON.stringify({
-			shells: G.shells.filter((e) => e.kind !== "output"),
-			activeId: G.activeId,
-			geometry: G.geometry
+		globalThis.localStorage?.setItem(F, JSON.stringify({
+			shells: K.shells.filter((e) => e.kind !== "output"),
+			activeId: K.activeId,
+			geometry: K.geometry
 		}));
 	} catch {}
-	for (let e of K) e();
+	for (let e of q) e();
 }
-function q(e) {
-	G = {
-		...G,
+function J(e) {
+	K = {
+		...K,
 		...e
-	}, re();
+	}, ne();
 }
-function ie(e) {
-	return K.add(e), () => {
-		K.delete(e);
+function re(e) {
+	return q.add(e), () => {
+		q.delete(e);
 	};
 }
-function ae() {
-	return G;
+function ie() {
+	return K;
 }
-function oe(e) {
-	let t = new Set(e), n = G.shells.filter((e) => e.kind === "output" || t.has(e.sessionId));
-	n.length !== G.shells.length && q({
+function ae(e) {
+	let t = new Set(e), n = K.shells.filter((e) => e.kind === "output" || t.has(e.sessionId));
+	n.length !== K.shells.length && J({
 		shells: n,
-		activeId: n.some((e) => e.id === G.activeId) ? G.activeId : n[n.length - 1]?.id ?? null,
-		mode: n.length === 0 ? "hidden" : G.mode
+		activeId: n.some((e) => e.id === K.activeId) ? K.activeId : n[n.length - 1]?.id ?? null,
+		mode: n.length === 0 ? "hidden" : K.mode
 	});
 }
-function se(e) {
-	let t = G.shells.find((t) => t.kind !== "output" && t.sessionId === e.sessionId);
-	if (t) return q({
+function oe(e) {
+	let t = K.shells.find((t) => t.kind !== "output" && t.sessionId === e.sessionId);
+	if (t) return J({
 		activeId: t.id,
-		mode: G.mode === "hidden" ? "docked" : G.mode,
-		...e.cwd && e.cwd !== t.cwd ? { shells: G.shells.map((n) => n.kind !== "output" && n.id === t.id ? {
+		mode: K.mode === "hidden" ? "docked" : K.mode,
+		...e.cwd && e.cwd !== t.cwd ? { shells: K.shells.map((n) => n.kind !== "output" && n.id === t.id ? {
 			...n,
 			cwd: e.cwd
 		} : n) } : {}
@@ -291,7 +291,7 @@ function se(e) {
 		ok: !0,
 		id: t.id
 	};
-	if (G.shells.length >= 8) return q({ mode: G.mode === "hidden" ? "docked" : G.mode }), {
+	if (K.shells.length >= 8) return J({ mode: K.mode === "hidden" ? "docked" : K.mode }), {
 		ok: !1,
 		reason: "at-capacity"
 	};
@@ -303,27 +303,27 @@ function se(e) {
 		status: "connecting",
 		unread: !1
 	};
-	return q({
-		shells: [...G.shells, n],
+	return J({
+		shells: [...K.shells, n],
 		activeId: n.id,
-		mode: G.mode === "hidden" ? "docked" : G.mode
+		mode: K.mode === "hidden" ? "docked" : K.mode
 	}), {
 		ok: !0,
 		id: n.id
 	};
 }
-function ce(e) {
-	let t = e.id.startsWith("output:") ? e.id : `${V}${e.id}`, n = {
+function se(e) {
+	let t = e.id.startsWith("output:") ? e.id : `${U}${e.id}`, n = {
 		command: e.command,
 		lines: e.lines,
 		running: e.running ?? !1,
 		...e.exitCode === void 0 ? {} : { exitCode: e.exitCode },
 		...e.onOpenShell ? { onOpenShell: e.onOpenShell } : {}
-	}, r = G.mode === "hidden" ? "docked" : G.mode, i = G.shells.find((e) => e.kind === "output" && e.id === t);
-	if (i) return q({
+	}, r = K.mode === "hidden" ? "docked" : K.mode, i = K.shells.find((e) => e.kind === "output" && e.id === t);
+	if (i) return J({
 		activeId: i.id,
 		mode: r,
-		shells: G.shells.map((t) => t.kind === "output" && t.id === i.id ? {
+		shells: K.shells.map((t) => t.kind === "output" && t.id === i.id ? {
 			...t,
 			label: e.label,
 			output: n,
@@ -334,7 +334,7 @@ function ce(e) {
 		ok: !0,
 		id: i.id
 	};
-	if (G.shells.length >= 8) return q({ mode: r }), {
+	if (K.shells.length >= 8) return J({ mode: r }), {
 		ok: !1,
 		reason: "at-capacity"
 	};
@@ -347,8 +347,8 @@ function ce(e) {
 		status: n.running ? "busy" : "ready",
 		unread: !1
 	};
-	return q({
-		shells: [...G.shells, a],
+	return J({
+		shells: [...K.shells, a],
 		activeId: a.id,
 		mode: r
 	}), {
@@ -356,78 +356,78 @@ function ce(e) {
 		id: a.id
 	};
 }
-function le(e) {
-	let t = G.shells.filter((t) => t.id !== e);
-	q({
+function ce(e) {
+	let t = K.shells.filter((t) => t.id !== e);
+	J({
 		shells: t,
-		activeId: G.activeId === e ? t[t.length - 1]?.id ?? null : G.activeId,
-		mode: t.length === 0 ? "hidden" : G.mode
+		activeId: K.activeId === e ? t[t.length - 1]?.id ?? null : K.activeId,
+		mode: t.length === 0 ? "hidden" : K.mode
 	});
 }
-function ue(e) {
-	q({
+function le(e) {
+	J({
 		activeId: e,
-		shells: G.shells.map((t) => t.id === e ? {
+		shells: K.shells.map((t) => t.id === e ? {
 			...t,
 			unread: !1
 		} : t)
 	});
 }
-function de(e, t, n = !1) {
-	let r = !1, i = G.shells.map((i) => {
+function ue(e, t, n = !1) {
+	let r = !1, i = K.shells.map((i) => {
 		if (i.kind === "output" || i.id !== e) return i;
-		let a = n && G.activeId !== e ? !0 : i.unread;
+		let a = n && K.activeId !== e ? !0 : i.unread;
 		return i.status === t && i.unread === a ? i : (r = !0, {
 			...i,
 			status: t,
 			unread: a
 		});
 	});
-	r && q({ shells: i });
+	r && J({ shells: i });
+}
+function de(e) {
+	if (K.shells.length < 2) return;
+	let t = K.shells.findIndex((e) => e.id === K.activeId), n = K.shells[(t + e + K.shells.length) % K.shells.length];
+	n && le(n.id);
 }
 function fe(e) {
-	if (G.shells.length < 2) return;
-	let t = G.shells.findIndex((e) => e.id === G.activeId), n = G.shells[(t + e + G.shells.length) % G.shells.length];
-	n && ue(n.id);
+	let t = K.shells[e];
+	t && le(t.id);
 }
 function pe(e) {
-	let t = G.shells[e];
-	t && ue(t.id);
+	J({ mode: e });
 }
 function me(e) {
-	q({ mode: e });
+	J({ mode: e ? K.mode === "hidden" ? "docked" : K.mode : "hidden" });
 }
-function he(e) {
-	q({ mode: e ? G.mode === "hidden" ? "docked" : G.mode : "hidden" });
+function he() {
+	J({ mode: K.mode === "floating" ? "docked" : "floating" });
 }
 function ge() {
-	q({ mode: G.mode === "floating" ? "docked" : "floating" });
-}
-function _e() {
 	let e = [
 		"docked",
 		"grid",
 		"stack",
 		"floating"
 	];
-	q({ mode: e[(e.indexOf(G.mode) + 1) % e.length] ?? "docked" });
+	J({ mode: e[(e.indexOf(K.mode) + 1) % e.length] ?? "docked" });
 }
-function ve(e) {
+function _e(e) {
 	return e === "grid" || e === "stack";
 }
-function ye(e) {
-	q({ geometry: {
-		...G.geometry,
+function ve(e) {
+	J({ geometry: {
+		...K.geometry,
 		...e
 	} });
 }
 //#endregion
 //#region src/components/compute/fixtures/computeFixture.ts
-var J = (e) => `demo-session-${e}-0000000000000000`.slice(0, 40), be = [
+var Y = (e) => `demo-session-${e}-0000000000000000`.slice(0, 40), ye = [
 	{
 		id: "demo-1",
 		label: "demo-alpha",
-		sessionId: J("alpha"),
+		sessionId: Y("alpha"),
 		createdAt: "2026-08-26T14:02:00.000Z",
 		status: "running",
 		projectId: "proj-auth",
@@ -441,7 +441,7 @@ var J = (e) => `demo-session-${e}-0000000000000000`.slice(0, 40), be = [
 	{
 		id: "demo-2",
 		label: "demo-bravo",
-		sessionId: J("bravo"),
+		sessionId: Y("bravo"),
 		createdAt: "2026-08-26T13:10:00.000Z",
 		status: "waiting",
 		projectId: "proj-auth",
@@ -461,7 +461,7 @@ var J = (e) => `demo-session-${e}-0000000000000000`.slice(0, 40), be = [
 	{
 		id: "demo-3",
 		label: "demo-charlie",
-		sessionId: J("charlie"),
+		sessionId: Y("charlie"),
 		createdAt: "2026-08-26T09:44:00.000Z",
 		status: "idle",
 		projectId: "proj-search",
@@ -480,11 +480,11 @@ var J = (e) => `demo-session-${e}-0000000000000000`.slice(0, 40), be = [
 	{
 		id: "demo-4",
 		label: "demo-delta",
-		sessionId: J("delta"),
+		sessionId: Y("delta"),
 		createdAt: "2026-08-25T18:20:00.000Z",
 		status: "stopped"
 	}
-], xe = {
+], be = {
 	deployed: !0,
 	runtimeName: "demo-devbox",
 	runtimeArn: null,
@@ -503,7 +503,7 @@ var J = (e) => `demo-session-${e}-0000000000000000`.slice(0, 40), be = [
 		"us.anthropic.claude-sonnet-5",
 		"us.anthropic.claude-opus-4-8"
 	]
-}, Se = [
+}, xe = [
 	{
 		id: "us.anthropic.claude-haiku-4-5-20251001-v1:0",
 		label: "Haiku",
@@ -519,13 +519,13 @@ var J = (e) => `demo-session-${e}-0000000000000000`.slice(0, 40), be = [
 		label: "Opus",
 		hint: "the expensive one — reach for it deliberately"
 	}
-], Ce = [{
+], Se = [{
 	id: "demo-machine-1",
 	label: "demo-macbook",
 	status: "connected",
 	platform: "darwin/arm64",
 	sessions: [{
-		id: J("local-a"),
+		id: Y("local-a"),
 		harness: "claude-code",
 		projectId: "proj-auth",
 		projectName: "Auth migration",
@@ -540,7 +540,7 @@ var J = (e) => `demo-session-${e}-0000000000000000`.slice(0, 40), be = [
 			pullCursorAgeS: 12
 		}
 	}, {
-		id: J("local-b"),
+		id: Y("local-b"),
 		harness: "claude-code",
 		projectId: "proj-search",
 		projectName: "Search relevance",
@@ -560,7 +560,7 @@ var J = (e) => `demo-session-${e}-0000000000000000`.slice(0, 40), be = [
 	status: "stale",
 	platform: "linux/x86_64",
 	sessions: [{
-		id: J("local-c"),
+		id: Y("local-c"),
 		harness: "claude-code",
 		projectName: "Platform upkeep",
 		branch: "main",
@@ -572,7 +572,7 @@ var J = (e) => `demo-session-${e}-0000000000000000`.slice(0, 40), be = [
 			pendingOps: 203
 		}
 	}]
-}], we = {
+}], Ce = {
 	truncated: !1,
 	git: [
 		"a1b2c3d scaffold service",
@@ -634,12 +634,12 @@ var J = (e) => `demo-session-${e}-0000000000000000`.slice(0, 40), be = [
 			children: []
 		}
 	]
-}, Te = /* @__PURE__ */ new Set([
+}, we = /* @__PURE__ */ new Set([
 	"pending",
 	"in_progress",
 	"completed"
 ]);
-function Ee(e) {
+function Te(e) {
 	let t = e.todos;
 	if (!Array.isArray(t)) return null;
 	let n = [];
@@ -647,7 +647,7 @@ function Ee(e) {
 		if (!e || typeof e != "object") continue;
 		let t = e, r = typeof t.content == "string" ? t.content.trim() : "";
 		if (!r) continue;
-		let i = Te.has(t.status) ? t.status : "pending", a = typeof t.activeForm == "string" && t.activeForm.trim() ? t.activeForm.trim() : void 0;
+		let i = we.has(t.status) ? t.status : "pending", a = typeof t.activeForm == "string" && t.activeForm.trim() ? t.activeForm.trim() : void 0;
 		n.push({
 			content: r,
 			status: i,
@@ -656,9 +656,9 @@ function Ee(e) {
 	}
 	return n;
 }
-function De(e, t) {
+function Ee(e, t) {
 	if (e === "TodoWrite") {
-		let n = Ee(t);
+		let n = Te(t);
 		if (n) return {
 			kind: "tool",
 			tool: e,
@@ -669,17 +669,17 @@ function De(e, t) {
 	return {
 		kind: "tool",
 		tool: e,
-		text: Ae(e, t)
+		text: ke(e, t)
 	};
 }
-var Y = (e) => typeof e == "string" && e.trim() ? e.trim() : void 0;
-function Oe(e) {
+var X = (e) => typeof e == "string" && e.trim() ? e.trim() : void 0;
+function De(e) {
 	let t = {
-		gate: Y(e.gate) ?? "budget",
-		error: Y(e.error) ?? "the dispatch was refused",
-		...Y(e.confirmFlag) ? { confirmFlag: Y(e.confirmFlag) } : {},
-		...Y(e.workItemId) ? { workItemId: Y(e.workItemId) } : {},
-		...Y(e.workItemTitle) ? { workItemTitle: Y(e.workItemTitle) } : {}
+		gate: X(e.gate) ?? "budget",
+		error: X(e.error) ?? "the dispatch was refused",
+		...X(e.confirmFlag) ? { confirmFlag: X(e.confirmFlag) } : {},
+		...X(e.workItemId) ? { workItemId: X(e.workItemId) } : {},
+		...X(e.workItemTitle) ? { workItemTitle: X(e.workItemTitle) } : {}
 	}, n = [`Held at the ${t.gate} gate`, t.error];
 	return t.confirmFlag && n.push(`needs ${t.confirmFlag}`), {
 		kind: "gate",
@@ -687,15 +687,15 @@ function Oe(e) {
 		gate: t
 	};
 }
-function ke(e) {
+function Oe(e) {
 	let t = typeof e.prNumber == "number" && Number.isFinite(e.prNumber) ? e.prNumber : void 0, n = {
-		title: Y(e.title) ?? "Change captured",
-		...Y(e.workItemId) ? { workItemId: Y(e.workItemId) } : {},
-		...Y(e.branch) ? { branch: Y(e.branch) } : {},
-		...Y(e.commitSha) ? { commitSha: Y(e.commitSha) } : {},
-		...Y(e.prUrl) ? { prUrl: Y(e.prUrl) } : {},
+		title: X(e.title) ?? "Change captured",
+		...X(e.workItemId) ? { workItemId: X(e.workItemId) } : {},
+		...X(e.branch) ? { branch: X(e.branch) } : {},
+		...X(e.commitSha) ? { commitSha: X(e.commitSha) } : {},
+		...X(e.prUrl) ? { prUrl: X(e.prUrl) } : {},
 		...t === void 0 ? {} : { prNumber: t },
-		...Y(e.captureId) ? { captureId: Y(e.captureId) } : {}
+		...X(e.captureId) ? { captureId: X(e.captureId) } : {}
 	}, r = ["Change posted for review", n.title];
 	return n.commitSha && r.push(n.commitSha.slice(0, 7)), n.prNumber === void 0 ? n.prUrl && r.push(n.prUrl) : r.push(`PR #${n.prNumber}`), {
 		kind: "delivery",
@@ -703,7 +703,7 @@ function ke(e) {
 		delivery: n
 	};
 }
-function Ae(e, t) {
+function ke(e, t) {
 	let n = (...e) => {
 		for (let n of e) {
 			let e = t[n];
@@ -713,7 +713,7 @@ function Ae(e, t) {
 	}, r = (n("file_path", "path", "notebook_path", "command", "pattern", "url", "query", "prompt") ?? n("description") ?? "").replace(/\s+/g, " ").trim();
 	return r ? r.length > 96 ? `${r.slice(0, 95)}…` : r : e;
 }
-function je({ client: e, maxSteps: t = 400, onEvent: n }) {
+function Ae({ client: e, maxSteps: t = 400, onEvent: n }) {
 	let [r, i] = O([]), [a, o] = O(!1), [s, c] = O(0), [l, u] = O(null), [d, f] = O(null), p = D(null), m = D(n);
 	m.current = n;
 	let h = x((e) => {
@@ -751,7 +751,7 @@ function je({ client: e, maxSteps: t = 400, onEvent: n }) {
 						let t = e.message?.content ?? [];
 						for (let e of t) if (e.type === "tool_use") {
 							let t = String(e.name ?? "tool");
-							h(De(t, e.input ?? {})), c((e) => e + 1);
+							h(Ee(t, e.input ?? {})), c((e) => e + 1);
 						} else if (e.type === "text") {
 							let t = String(e.text ?? "").trim();
 							t && h({
@@ -834,7 +834,7 @@ function je({ client: e, maxSteps: t = 400, onEvent: n }) {
 }
 //#endregion
 //#region src/components/compute/hooks/useComputeTail.ts
-function Me(e) {
+function je(e) {
 	let t = e.type;
 	if (t === "job_started") {
 		let t = String(e.title ?? "job started"), n = e.kind;
@@ -879,7 +879,7 @@ function Me(e) {
 		let t = e.message?.content ?? [], n = [];
 		for (let e of t) if (e.type === "tool_use") {
 			let t = String(e.name ?? "tool");
-			n.push(De(t, e.input ?? {}));
+			n.push(Ee(t, e.input ?? {}));
 		} else if (e.type === "text") {
 			let t = String(e.text ?? "").trim();
 			t && n.push({
@@ -900,10 +900,10 @@ function Me(e) {
 		}] : [] };
 	}
 	if (t === "gate_refused") return {
-		steps: [Oe(e)],
+		steps: [De(e)],
 		running: !1
 	};
-	if (t === "delivery") return { steps: [ke(e)] };
+	if (t === "delivery") return { steps: [Oe(e)] };
 	if (t === "devbox_error") {
 		let t = String(e.error ?? "the box reported an error");
 		return {
@@ -954,55 +954,183 @@ function Me(e) {
 			running: !1
 		};
 	}
+	if (t === "agent_state") {
+		let t = String(e.state ?? "");
+		return t === "failed" ? {
+			steps: [{
+				kind: "error",
+				text: "failed"
+			}],
+			running: !1
+		} : t === "stopped" ? {
+			steps: [{
+				kind: "meta",
+				text: "stopped"
+			}],
+			running: !1
+		} : {
+			steps: [],
+			running: t === "running"
+		};
+	}
 	return { steps: [] };
 }
-function X({ client: e, boxId: t, maxSteps: n = 300, enabled: r = !0 }) {
-	let [i, a] = O([]), [o, s] = O(!1), [c, l] = O(!1), [u, d] = O(null), [f, p] = O(null), m = D(n);
-	return m.current = n, C(() => {
-		if (!r || !t) {
-			s(!1);
+var Me = 2e4, Ne = (e) => e.length > Me ? `${e.slice(0, Me)}\n…` : e;
+function Pe(e) {
+	return typeof e == "string" ? e : Array.isArray(e) ? e.map((e) => typeof e?.text == "string" ? e.text : "").filter(Boolean).join("\n") : "";
+}
+var Fe = (e) => {
+	let t = e.message?.content;
+	return Array.isArray(t) ? t : [];
+};
+function Ie(e) {
+	for (let t of [
+		"file_path",
+		"path",
+		"notebook_path",
+		"command",
+		"pattern",
+		"url",
+		"query",
+		"prompt",
+		"description"
+	]) {
+		let n = e[t];
+		if (typeof n == "string" && n.trim()) return Ne(n.trim());
+	}
+	return "";
+}
+function Le(e, t, n) {
+	if (t.type === "user") {
+		let r = null;
+		for (let i of Fe(t)) {
+			if (i.type !== "tool_result") continue;
+			let t = i.tool_use_id, a = i.tool_name, o = r ?? [...e], s = (e) => e.kind === "tool" && !e.outcome, c = typeof t == "string" ? o.findIndex((e) => s(e) && e.callId === t) : -1;
+			c < 0 && typeof t != "string" && (c = o.findIndex((e) => s(e) && (typeof a != "string" || e.tool === a))), !(c < 0) && (o[c] = {
+				...o[c],
+				outcome: {
+					ok: i.is_error !== !0,
+					text: Ne(Pe(i.content).trim()),
+					at: n
+				}
+			}, r = o);
+		}
+		return r ?? [...e];
+	}
+	let r = je(t).steps.map((e) => ({
+		...e,
+		at: n
+	}));
+	if (t.type === "assistant") {
+		let e = Fe(t).filter((e) => e.type === "tool_use"), n = 0;
+		for (let t of r) {
+			if (t.kind !== "tool") continue;
+			let r = e[n++], i = Ie(r?.input ?? {});
+			i && (t.full = i), typeof r?.id == "string" && (t.callId = r.id);
+		}
+	}
+	for (let e of r) e.kind !== "result" || !e.result || typeof t.total_cost_usd == "number" || (e.text = `${e.result.turns} turns · ${(e.result.durationMs / 1e3).toFixed(0)}s`);
+	return [...e, ...r];
+}
+function Re({ client: e, boxId: t, maxSteps: n = 300, enabled: r = !0, source: i, results: a = !1 }) {
+	let [o, s] = O([]), [c, l] = O(!1), [u, d] = O(!1), [f, p] = O(null), [m, h] = O(null), g = D(n);
+	g.current = n;
+	let _ = D(i);
+	_.current = i;
+	let v = i?.id ?? null;
+	return C(() => {
+		if (!r || !t && v == null) {
+			l(!1);
 			return;
 		}
-		a([]), d(null), p(null), l(!1);
-		let n = e.tail(t);
+		s([]), p(null), h(null), d(!1);
+		let n = (e) => e.length > g.current ? e.slice(e.length - g.current) : e, i = (e) => {
+			let t = Date.parse(String(e.ts ?? ""));
+			return Number.isFinite(t) ? t : Date.now();
+		}, o = (e) => {
+			let t = e.map((e) => ({
+				frame: e,
+				at: i(e),
+				reduced: je(e)
+			}));
+			a ? s((e) => n(t.reduce((e, t) => Le(e, t.frame, t.at), e))) : t.some((e) => e.reduced.steps.length > 0) && s((e) => n([...e, ...t.flatMap((e) => e.reduced.steps.map((t) => ({
+				...t,
+				at: e.at
+			})))]));
+			for (let { reduced: e } of t) e.running !== void 0 && d(e.running), e.result && p(e.result), e.error && h(e.error);
+		}, c = _.current;
+		if (c) {
+			let e = !0, t = c.subscribe({
+				connected: (t) => {
+					e && l(t);
+				},
+				frames: (t) => {
+					e && o(t);
+				},
+				error: (t) => {
+					e && h(t);
+				}
+			});
+			return () => {
+				e = !1, t(), l(!1);
+			};
+		}
+		let u = e.tail(t);
 		if (typeof EventSource != "function") {
-			p("live tail unavailable in this environment");
+			h("live tail unavailable in this environment");
 			return;
 		}
-		let i = new EventSource(n.url, { withCredentials: n.withCredentials });
-		return i.onopen = () => s(!0), i.onmessage = (e) => {
+		let f = new EventSource(u.url, { withCredentials: u.withCredentials });
+		return f.onopen = () => l(!0), f.onmessage = (e) => {
 			let t;
 			try {
 				t = JSON.parse(e.data);
 			} catch {
 				return;
 			}
-			let n = Me(t);
-			n.steps.length > 0 && a((e) => {
-				let r = Date.parse(String(t.ts ?? "")), i = Number.isFinite(r) ? r : Date.now(), a = [...e, ...n.steps.map((e) => ({
-					...e,
-					at: i
-				}))];
-				return a.length > m.current ? a.slice(a.length - m.current) : a;
-			}), n.running !== void 0 && l(n.running), n.result && d(n.result), n.error && p(n.error);
-		}, i.onerror = () => s(!1), () => {
-			i.close(), s(!1);
+			o([t]);
+		}, f.onerror = () => l(!1), () => {
+			f.close(), l(!1);
 		};
 	}, [
 		e,
 		t,
-		r
+		r,
+		v,
+		a
 	]), {
-		steps: i,
-		connected: o,
-		running: c,
-		result: u,
-		error: f
+		steps: o,
+		connected: c,
+		running: u,
+		result: f,
+		error: m
 	};
 }
 //#endregion
+//#region src/components/compute/lib/outputLines.ts
+var ze = (e) => e.replace(/\u001b\[[0-9;?]*[a-zA-Z]/g, "").replace(/\r\n?/g, "\n");
+function Be(e) {
+	return ze(e.text).split("\n").map((e) => e.trimEnd()).filter((e) => e.trim());
+}
+function Ve(e, t, n) {
+	return e.length <= n ? e : t ? e.slice(-n) : e.slice(0, n);
+}
+var He = 8;
+function Ue(e) {
+	return e.some((e) => e.outcome?.text) ? e.flatMap((e) => {
+		if (!e.outcome?.text) return [e];
+		let { ok: t, at: n } = e.outcome, r = Be(e.outcome), i = Ve(r, !t, He), a = r.length > i.length ? [`… ${r.length - i.length} more lines`] : [];
+		return [e, {
+			kind: "text",
+			text: (t ? [...i, ...a] : [...a, ...i]).join("\n"),
+			at: n,
+			output: t ? "ok" : "failed"
+		}];
+	}) : e;
+}
+//#endregion
 //#region src/components/compute/components/TailPane.tsx
-var Ne = {
+var We = {
 	meta: "text-code-blue",
 	text: "text-code-subtle",
 	tool: "text-code-green",
@@ -1012,7 +1140,7 @@ var Ne = {
 	job_end: "text-code-green",
 	gate: "text-code-peach",
 	delivery: "text-code-green"
-}, Pe = {
+}, Ge = {
 	meta: "›",
 	text: "·",
 	tool: "⚙",
@@ -1022,67 +1150,72 @@ var Ne = {
 	job_end: "✓",
 	gate: "⚠",
 	delivery: "⇪"
-}, Fe = 200;
-function Ie(e) {
+}, Ke = 200;
+function qe(e) {
 	let t = 2166136261;
 	for (let n = 0; n < e.length; n += 1) t ^= e.charCodeAt(n), t = Math.imul(t, 16777619);
 	return t >>> 0;
 }
-function Le({ computer: t, registerPane: r, className: i }) {
-	let { client: a } = $(), o = X({
-		client: a,
-		boxId: t.id
-	}), s = D(null), c = D(!0), l = D(0), [d, f] = O(!0), [p, h] = O(0);
-	function g() {
-		let e = s.current;
-		e && (e.scrollTop = e.scrollHeight), c.current = !0, f(!0), h(0);
+function Je({ computer: t, registerPane: r, events: i, log: a = "steps", className: o }) {
+	let { client: s } = $(), c = Re({
+		client: s,
+		boxId: t.id,
+		source: i,
+		results: a === "results"
+	}), l = E(() => Ue(c.steps), [c.steps]), d = {
+		...c,
+		steps: l
+	}, f = D(null), p = D(!0), h = D(0), [g, _] = O(!0), [y, b] = O(0);
+	function x() {
+		let e = f.current;
+		e && (e.scrollTop = e.scrollHeight), p.current = !0, _(!0), b(0);
 	}
 	C(() => {
-		if (r) return r({ focus: () => s.current?.focus() }), () => r(null);
+		if (r) return r({ focus: () => f.current?.focus() }), () => r(null);
 	}, [r]), T(() => {
-		let e = s.current, t = o.steps.length - l.current;
-		l.current = o.steps.length, e && (c.current ? (e.scrollTop = e.scrollHeight, p !== 0 && h(0)) : t > 0 && h((e) => e + t));
-	}, [o.steps]);
-	let _ = Math.max(0, o.steps.length - Fe), y = _ > 0 ? o.steps.slice(-200) : o.steps, b = v(t) === "running";
-	return /* @__PURE__ */ A(m, {
-		active: b,
+		let e = f.current, t = d.steps.length - h.current;
+		h.current = d.steps.length, e && (p.current ? (e.scrollTop = e.scrollHeight, y !== 0 && b(0)) : t > 0 && b((e) => e + t));
+	}, [d.steps]);
+	let S = Math.max(0, d.steps.length - Ke), w = S > 0 ? d.steps.slice(-200) : d.steps, k = v(t) === "running";
+	return /* @__PURE__ */ j(m, {
+		active: k,
 		intensity: "low",
-		seed: Ie(t.id),
-		className: e("flex flex-col h-full min-h-0 bg-code-bg", i),
+		seed: qe(t.id),
+		className: e("flex flex-col h-full min-h-0 bg-code-bg", o),
 		"data-testid": "tail-pane-particles",
-		children: [/* @__PURE__ */ A("div", {
+		children: [/* @__PURE__ */ j("div", {
 			className: "shrink-0 flex items-center gap-2 px-2 py-1 border-b border-code-border",
 			children: [
-				/* @__PURE__ */ k(n, {
+				/* @__PURE__ */ A(n, {
 					size: "xs",
 					mono: !0,
-					tone: o.connected ? "success" : "neutral",
+					tone: d.connected ? "success" : "neutral",
 					dot: "static",
-					children: o.connected ? "tailing" : "not connected"
+					children: d.connected ? "tailing" : "not connected"
 				}),
-				o.running && /* @__PURE__ */ k(n, {
+				d.running && /* @__PURE__ */ A(n, {
 					size: "xs",
 					mono: !0,
 					tone: "info",
 					dot: "pulse",
 					children: "running"
 				}),
-				/* @__PURE__ */ k("span", { className: "flex-1" }),
-				/* @__PURE__ */ k("span", {
+				/* @__PURE__ */ A("span", { className: "flex-1" }),
+				/* @__PURE__ */ A("span", {
 					className: "text-[10px] font-mono text-code-raised",
 					children: "read-only"
 				})
 			]
-		}), /* @__PURE__ */ A("div", {
+		}), /* @__PURE__ */ j("div", {
 			className: "relative flex-1 min-h-0",
-			children: [/* @__PURE__ */ A("div", {
-				ref: s,
+			children: [/* @__PURE__ */ j("div", {
+				ref: f,
 				onScroll: (e) => {
 					let t = e.currentTarget, n = t.scrollHeight - t.scrollTop - t.clientHeight < 32;
-					c.current = n, f(n);
+					p.current = n, _(n);
 				},
 				onKeyDown: (e) => {
-					e.key === "End" && (e.preventDefault(), g());
+					e.key === "End" && (e.preventDefault(), x());
 				},
 				tabIndex: 0,
 				role: "log",
@@ -1090,37 +1223,37 @@ function Le({ computer: t, registerPane: r, className: i }) {
 				"data-testid": "tail-pane-log",
 				className: "h-full overflow-y-auto px-2 py-1.5 font-mono text-[11px] leading-[1.5] flex flex-col gap-0.5 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset",
 				children: [
-					_ > 0 && /* @__PURE__ */ A("div", {
+					S > 0 && /* @__PURE__ */ j("div", {
 						"data-testid": "tail-pane-trimmed",
 						className: "text-center text-code-raised py-0.5",
 						children: [
 							"· earlier steps trimmed (",
-							_,
+							S,
 							") ·"
 						]
 					}),
-					o.error && /* @__PURE__ */ k("div", {
+					d.error && /* @__PURE__ */ A("div", {
 						className: "text-code-red",
-						children: o.error
+						children: d.error
 					}),
-					o.steps.length === 0 && !o.error ? /* @__PURE__ */ k("div", {
+					d.steps.length === 0 && !d.error ? /* @__PURE__ */ A("div", {
 						className: "text-code-raised",
 						children: t.currentTask ? `waiting for output · ${t.currentTask}` : "nothing running on this box — open a terminal pane to start something"
-					}) : y.map((t, r) => {
-						if (t.kind === "job") return /* @__PURE__ */ A("div", {
+					}) : w.map((t, r) => {
+						if (t.kind === "job") return /* @__PURE__ */ j("div", {
 							"data-testid": "tail-banner-job",
 							className: "my-0.5 flex items-center gap-2 rounded border border-code-blue/40 bg-code-blue/10 px-2 py-1",
 							children: [
-								/* @__PURE__ */ k("span", {
+								/* @__PURE__ */ A("span", {
 									"aria-hidden": "true",
 									className: "text-code-blue",
 									children: "▶"
 								}),
-								/* @__PURE__ */ k("span", {
+								/* @__PURE__ */ A("span", {
 									className: "font-semibold text-code-blue break-words min-w-0",
 									children: t.text
 								}),
-								t.jobKind && /* @__PURE__ */ k("span", {
+								t.jobKind && /* @__PURE__ */ A("span", {
 									className: "ml-auto shrink-0 text-code-comment",
 									children: t.jobKind
 								})
@@ -1128,39 +1261,39 @@ function Le({ computer: t, registerPane: r, className: i }) {
 						}, r);
 						if (t.kind === "job_end") {
 							let n = t.jobOk !== !1;
-							return /* @__PURE__ */ A("div", {
+							return /* @__PURE__ */ j("div", {
 								"data-testid": "tail-banner-job-end",
 								"data-ok": n,
 								className: e("my-0.5 flex items-center gap-2 rounded border px-2 py-1 font-semibold", n ? "border-code-green/40 bg-code-green/10 text-code-green" : "border-code-red/40 bg-code-red/10 text-code-red"),
-								children: [/* @__PURE__ */ k("span", {
+								children: [/* @__PURE__ */ A("span", {
 									"aria-hidden": "true",
 									children: n ? "✓" : "✗"
-								}), /* @__PURE__ */ k("span", { children: t.text })]
+								}), /* @__PURE__ */ A("span", { children: t.text })]
 							}, r);
 						}
-						if (t.kind === "error") return /* @__PURE__ */ A("div", {
+						if (t.kind === "error") return /* @__PURE__ */ j("div", {
 							"data-testid": "tail-banner-error",
 							className: "my-0.5 flex items-start gap-2 rounded border border-code-red/50 bg-code-red/15 px-2 py-1",
-							children: [/* @__PURE__ */ k("span", {
+							children: [/* @__PURE__ */ A("span", {
 								"aria-hidden": "true",
 								className: "shrink-0 text-code-red",
 								children: "✗"
-							}), /* @__PURE__ */ k("span", {
+							}), /* @__PURE__ */ A("span", {
 								className: "min-w-0 break-words font-semibold text-code-red",
 								children: t.text
 							})]
 						}, r);
-						if (t.kind === "gate" && t.gate) return /* @__PURE__ */ A("div", {
+						if (t.kind === "gate" && t.gate) return /* @__PURE__ */ j("div", {
 							"data-testid": "tail-banner-gate",
 							className: "my-0.5 flex items-start gap-2 rounded border border-code-peach/50 bg-code-peach/10 px-2 py-1",
-							children: [/* @__PURE__ */ k("span", {
+							children: [/* @__PURE__ */ A("span", {
 								"aria-hidden": "true",
 								className: "shrink-0 text-code-peach",
-								children: Pe.gate
-							}), /* @__PURE__ */ A("span", {
+								children: Ge.gate
+							}), /* @__PURE__ */ j("span", {
 								className: "min-w-0 break-words text-code-peach",
 								children: [
-									/* @__PURE__ */ A("span", {
+									/* @__PURE__ */ j("span", {
 										className: "font-semibold",
 										children: [
 											"Held at the ",
@@ -1168,15 +1301,15 @@ function Le({ computer: t, registerPane: r, className: i }) {
 											" gate"
 										]
 									}),
-									t.gate.workItemTitle && /* @__PURE__ */ A("span", {
+									t.gate.workItemTitle && /* @__PURE__ */ j("span", {
 										className: "text-code-subtle",
 										children: [" · ", t.gate.workItemTitle]
 									}),
-									/* @__PURE__ */ k("span", {
+									/* @__PURE__ */ A("span", {
 										className: "block text-code-subtle",
 										children: t.gate.error
 									}),
-									t.gate.confirmFlag && /* @__PURE__ */ A("span", {
+									t.gate.confirmFlag && /* @__PURE__ */ j("span", {
 										className: "block text-code-comment",
 										children: ["needs ", t.gate.confirmFlag]
 									})
@@ -1185,36 +1318,36 @@ function Le({ computer: t, registerPane: r, className: i }) {
 						}, r);
 						if (t.kind === "delivery" && t.delivery) {
 							let e = t.delivery;
-							return /* @__PURE__ */ A("div", {
+							return /* @__PURE__ */ j("div", {
 								"data-testid": "tail-banner-delivery",
 								className: "my-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 rounded border border-code-green/40 bg-code-green/10 px-2 py-1",
 								children: [
-									/* @__PURE__ */ k("span", {
+									/* @__PURE__ */ A("span", {
 										"aria-hidden": "true",
 										className: "shrink-0 text-code-green",
-										children: Pe.delivery
+										children: Ge.delivery
 									}),
-									/* @__PURE__ */ k("span", {
+									/* @__PURE__ */ A("span", {
 										className: "font-semibold text-code-green",
 										children: "Change posted for review"
 									}),
-									/* @__PURE__ */ k("span", {
+									/* @__PURE__ */ A("span", {
 										className: "min-w-0 break-words text-code-subtle",
 										children: e.title
 									}),
-									e.commitSha && /* @__PURE__ */ k(n, {
+									e.commitSha && /* @__PURE__ */ A(n, {
 										size: "xs",
 										mono: !0,
 										palette: "code",
 										tone: "neutral",
 										children: e.commitSha.slice(0, 7)
 									}),
-									e.prUrl ? /* @__PURE__ */ k(u, {
+									e.prUrl ? /* @__PURE__ */ A(u, {
 										href: e.prUrl,
 										external: !0,
 										className: "text-code-blue",
 										children: e.prNumber === void 0 ? "Open PR" : `PR #${e.prNumber}`
-									}) : e.prNumber === void 0 ? null : /* @__PURE__ */ A("span", {
+									}) : e.prNumber === void 0 ? null : /* @__PURE__ */ j("span", {
 										className: "text-code-comment",
 										children: ["PR #", e.prNumber]
 									})
@@ -1222,17 +1355,17 @@ function Le({ computer: t, registerPane: r, className: i }) {
 							}, r);
 						}
 						if (t.kind === "result" && t.result) {
-							let { turns: i, durationMs: a, costUsd: o } = t.result;
-							return /* @__PURE__ */ A("div", {
+							let { turns: i, durationMs: o, costUsd: s } = t.result;
+							return /* @__PURE__ */ j("div", {
 								"data-testid": "tail-result-chips",
 								className: "my-0.5 flex flex-wrap items-center gap-1.5",
 								children: [
-									/* @__PURE__ */ k("span", {
+									/* @__PURE__ */ A("span", {
 										"aria-hidden": "true",
-										className: e("shrink-0 w-3", Ne.result),
-										children: Pe.result
+										className: e("shrink-0 w-3", We.result),
+										children: Ge.result
 									}),
-									/* @__PURE__ */ A(n, {
+									/* @__PURE__ */ j(n, {
 										size: "xs",
 										mono: !0,
 										palette: "code",
@@ -1244,76 +1377,76 @@ function Le({ computer: t, registerPane: r, className: i }) {
 											i === 1 ? "" : "s"
 										]
 									}),
-									/* @__PURE__ */ A(n, {
+									/* @__PURE__ */ j(n, {
 										size: "xs",
 										mono: !0,
 										palette: "code",
 										tone: "neutral",
 										className: "tabular-nums",
-										children: [(a / 1e3).toFixed(0), "s"]
+										children: [(o / 1e3).toFixed(0), "s"]
 									}),
-									/* @__PURE__ */ A(n, {
+									(a !== "results" || s > 0) && /* @__PURE__ */ j(n, {
 										size: "xs",
 										mono: !0,
 										palette: "code",
 										tone: "accent",
 										className: "tabular-nums",
-										children: ["$", o.toFixed(4)]
+										children: ["$", s.toFixed(4)]
 									})
 								]
 							}, r);
 						}
-						return /* @__PURE__ */ A("div", {
+						return /* @__PURE__ */ j("div", {
 							className: "flex gap-1.5 min-w-0",
 							children: [
-								/* @__PURE__ */ k("span", {
+								/* @__PURE__ */ A("span", {
 									"aria-hidden": "true",
-									className: e("shrink-0 w-3", Ne[t.kind]),
-									children: Pe[t.kind]
+									className: e("shrink-0 w-3", We[t.kind]),
+									children: Ge[t.kind]
 								}),
-								t.tool && /* @__PURE__ */ k("span", {
+								t.tool && /* @__PURE__ */ A("span", {
 									className: "shrink-0 text-code-comment",
 									children: t.tool
 								}),
-								/* @__PURE__ */ k("span", {
-									className: e("min-w-0 break-words", Ne[t.kind]),
+								/* @__PURE__ */ A("span", {
+									className: e("min-w-0 break-words", t.output && "whitespace-pre-wrap", t.output === "failed" ? "text-code-red" : We[t.kind]),
 									children: t.text
 								})
 							]
 						}, r);
 					})
 				]
-			}), d ? /* @__PURE__ */ k("div", {
+			}), g ? /* @__PURE__ */ A("div", {
 				"aria-hidden": "true",
 				"data-testid": "tail-pane-following",
 				className: "pointer-events-none absolute bottom-1.5 right-2 text-[10px] font-mono text-code-raised",
 				children: "following"
-			}) : p > 0 ? /* @__PURE__ */ A("button", {
+			}) : y > 0 ? /* @__PURE__ */ j("button", {
 				"data-ui-part": "",
 				type: "button",
 				"data-testid": "tail-pane-jump",
-				onClick: g,
+				onClick: x,
 				className: "absolute bottom-1.5 left-1/2 -translate-x-1/2 rounded-full border border-code-blue/40 bg-code-blue/20 px-2.5 py-1 text-[10px] font-mono text-code-blue shadow-sm hover:bg-code-blue/30",
-				children: [p, " new ↓"]
+				children: [y, " new ↓"]
 			}) : null]
 		})]
 	});
 }
 //#endregion
 //#region src/components/compute/lib/fleetSummary.ts
-var Re = [
+var Ye = [
 	"running",
 	"waiting",
 	"error"
 ];
-function ze(e) {
-	return Re.includes(v(e));
+function Xe(e) {
+	return Ye.includes(v(e));
 }
-function Be(e) {
+function Ze(e) {
 	let t = 0, n = 0, r = 0, i = 0, a = 0;
 	for (let o of e) {
 		let e = v(o);
-		ze(o) && (t += 1), e === "waiting" ? n += 1 : e === "running" ? r += 1 : e === "error" ? i += 1 : e === "provisioning" && (a += 1);
+		Xe(o) && (t += 1), e === "waiting" ? n += 1 : e === "running" ? r += 1 : e === "error" ? i += 1 : e === "provisioning" && (a += 1);
 	}
 	return {
 		computers: e.length,
@@ -1324,7 +1457,7 @@ function Be(e) {
 		provisioning: a
 	};
 }
-var Ve = {
+var Qe = {
 	waiting: 0,
 	error: 1,
 	running: 2,
@@ -1332,10 +1465,10 @@ var Ve = {
 	idle: 4,
 	stopped: 5
 };
-function He(e, t) {
-	return Ve[v(e)] - Ve[v(t)];
+function $e(e, t) {
+	return Qe[v(e)] - Qe[v(t)];
 }
-function Ue(e, t) {
+function et(e, t) {
 	let n = t.toLowerCase().split(/\s+/).filter(Boolean);
 	if (n.length === 0) return !0;
 	let r = [
@@ -1346,13 +1479,13 @@ function Ue(e, t) {
 	].filter(Boolean).join(" ").toLowerCase();
 	return n.every((e) => r.includes(e));
 }
-function We(e) {
+function tt(e) {
 	return e.kind === "local";
 }
 //#endregion
 //#region src/components/compute/context/LabInstructContext.ts
-async function Ge(e, t, n, r = 1500) {
-	let i = n.filter((e) => !We(e)), a = n.length - i.length, o = (await Promise.all(i.map((n) => {
+async function nt(e, t, n, r = 1500) {
+	let i = n.filter((e) => !tt(e)), a = n.length - i.length, o = (await Promise.all(i.map((n) => {
 		let i = e.runTask(n.sessionId, {
 			prompt: t,
 			resume: !0
@@ -1366,27 +1499,238 @@ async function Ge(e, t, n, r = 1500) {
 		...s.length ? { detail: s.join(" · ") } : {}
 	};
 }
-var Ke = y(null);
-function qe() {
-	return S(Ke);
+var rt = y(null);
+function it() {
+	return S(rt);
+}
+//#endregion
+//#region src/components/compute/lib/agentRun.ts
+function at(e) {
+	let t = e.at, n = e.callId;
+	switch (e.kind) {
+		case "tool": {
+			let r = typeof e.input == "string" ? { command: e.input } : e.input ?? {};
+			return {
+				ts: t,
+				type: "assistant",
+				message: { content: [{
+					type: "tool_use",
+					...n ? { id: n } : {},
+					name: e.tool ?? "tool",
+					input: r
+				}] }
+			};
+		}
+		case "result": return {
+			ts: t,
+			type: "user",
+			message: { content: [{
+				type: "tool_result",
+				...n ? { tool_use_id: n } : {},
+				...e.tool ? { tool_name: e.tool } : {},
+				content: e.text ?? "",
+				is_error: e.ok === !1
+			}] }
+		};
+		case "state": return {
+			ts: t,
+			type: "agent_state",
+			state: e.text ?? ""
+		};
+		default: return {
+			ts: t,
+			type: "assistant",
+			message: { content: [{
+				type: "text",
+				text: e.text ?? ""
+			}] }
+		};
+	}
+}
+function ot(e, t) {
+	return {
+		id: e,
+		subscribe: (e) => {
+			let n = -Infinity;
+			return t({
+				connected: e.connected,
+				error: (t) => e.error?.(t),
+				events: (t) => {
+					let r = [];
+					for (let e of [...t].sort((e, t) => e.seq - t.seq)) e.seq <= n || (n = e.seq, r.push(at(e)));
+					r.length && e.frames(r);
+				}
+			});
+		}
+	};
+}
+var st = {
+	queued: "provisioning",
+	running: "running",
+	waiting: "waiting",
+	done: "idle",
+	failed: "error",
+	stopped: "stopped"
+};
+function ct(e, t) {
+	let n = new Set(e.map((e) => e.id)), r = /* @__PURE__ */ new Map();
+	for (let t of e) {
+		let e = t.parentId != null && t.parentId !== t.id && n.has(t.parentId) ? t.parentId : null, i = r.get(e);
+		i ? i.push(t) : r.set(e, [t]);
+	}
+	let i = [], a = /* @__PURE__ */ new Set(), o = (e, n, s) => {
+		let c = (r.get(e) ?? []).filter((e) => !a.has(e.id));
+		c.forEach((e, l) => {
+			a.add(e.id);
+			let u = l === c.length - 1, d = (r.get(e.id)?.length ?? 0) > 0;
+			if (i.push({
+				node: e,
+				depth: n,
+				lines: s,
+				last: u,
+				hasChildren: d
+			}), d && !t?.has(e.id)) o(e.id, n + 1, n === 0 ? [] : [...s, !u]);
+			else if (d) for (let t of lt(e.id, r)) a.add(t);
+		});
+	};
+	o(null, 0, []);
+	for (let t of e) a.has(t.id) || i.push({
+		node: t,
+		depth: 0,
+		lines: [],
+		last: !0,
+		hasChildren: !1
+	});
+	return i;
+}
+function lt(e, t) {
+	let n = /* @__PURE__ */ new Set(), r = [e];
+	for (; r.length;) for (let e of t.get(r.pop()) ?? []) n.has(e.id) || (n.add(e.id), r.push(e.id));
+	return n;
+}
+function ut(e) {
+	let t = Math.max(0, Math.floor(e / 1e3)), n = (e) => String(e).padStart(2, "0");
+	return t < 60 ? `${t}s` : t < 3600 ? `${Math.floor(t / 60)}m ${n(t % 60)}s` : `${Math.floor(t / 3600)}h ${n(Math.floor(t % 3600 / 60))}m`;
+}
+function dt(e) {
+	return e >= 999950 ? `${(e / 1e6).toFixed(2)}M` : e >= 1e3 ? `${(e / 1e3).toFixed(1)}k` : String(Math.round(e));
+}
+function ft(e, t) {
+	let n = Date.parse(e.startedAt ?? "");
+	if (!Number.isFinite(n)) return null;
+	let r = Date.parse(e.endedAt ?? "");
+	return Number.isFinite(r) ? Math.max(0, r - n) : e.state === "done" || e.state === "failed" || e.state === "stopped" ? null : Math.max(0, t - n);
+}
+//#endregion
+//#region src/components/compute/components/AgentLogRow.tsx
+var pt = 4, mt = {
+	running: {
+		glyph: "◌",
+		className: "text-code-blue animate-pulse motion-reduce:animate-none",
+		word: "running"
+	},
+	done: {
+		glyph: "✓",
+		className: "text-code-green",
+		word: "done"
+	},
+	failed: {
+		glyph: "✗",
+		className: "text-code-red",
+		word: "failed"
+	},
+	unknown: {
+		glyph: "·",
+		className: "text-code-muted",
+		word: "no result"
+	}
+}, ht = "shrink-0 text-code-muted tabular-nums";
+function gt({ step: t, state: n, time: r }) {
+	let [i, a] = O(!1), o = mt[n], s = t.full ?? t.text, c = s.replace(/\s+/g, " "), l = t.outcome ? Be(t.outcome) : [], u = n === "failed", d = Math.max(0, l.length - pt), f = i ? l : Ve(l, u, pt), p = d > 0 && !i && /* @__PURE__ */ j("span", {
+		className: "text-code-muted",
+		children: [
+			"… ",
+			d,
+			" more ",
+			d === 1 ? "line" : "lines"
+		]
+	});
+	return /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ j("button", {
+		"data-ui-part": "",
+		type: "button",
+		"aria-expanded": i,
+		onClick: () => {
+			globalThis.getSelection?.()?.toString() || a((e) => !e);
+		},
+		className: "flex gap-2 w-full min-w-0 p-0 m-0 bg-transparent border-none text-left font-[inherit] text-[length:inherit] leading-[inherit] cursor-pointer select-text rounded-sm hover:bg-code-surface/50 focus-visible:outline-1 focus-visible:outline-code-blue",
+		children: [
+			/* @__PURE__ */ A("span", {
+				className: ht,
+				children: r(t.at)
+			}),
+			/* @__PURE__ */ A("span", {
+				"aria-hidden": "true",
+				className: e("shrink-0 w-3", o.className),
+				children: o.glyph
+			}),
+			/* @__PURE__ */ j("span", {
+				className: "sr-only",
+				children: [o.word, ": "]
+			}),
+			/* @__PURE__ */ A("span", {
+				className: "shrink-0 text-code-text",
+				children: t.tool
+			}),
+			/* @__PURE__ */ A("span", {
+				className: e("min-w-0 text-code-subtle", i ? "whitespace-pre-wrap break-words" : "truncate"),
+				children: i ? s : c
+			})
+		]
+	}), t.outcome && f.length > 0 && /* @__PURE__ */ j("div", {
+		"data-testid": "agent-log-output",
+		"data-ok": t.outcome.ok,
+		className: "flex gap-2 min-w-0 pt-1",
+		children: [
+			/* @__PURE__ */ A("span", {
+				className: ht,
+				children: r(t.outcome.at)
+			}),
+			/* @__PURE__ */ A("span", {
+				"aria-hidden": "true",
+				className: "shrink-0 w-3 text-code-muted",
+				children: "·"
+			}),
+			/* @__PURE__ */ j("div", {
+				className: e("min-w-0 flex-1 flex flex-col gap-0.5", u ? "text-code-red" : "text-code-subtle"),
+				children: [
+					u && p,
+					f.map((e, t) => /* @__PURE__ */ A("span", {
+						className: i ? "whitespace-pre-wrap break-words" : "truncate whitespace-pre",
+						children: e
+					}, t)),
+					!u && p
+				]
+			})
+		]
+	})] });
 }
 //#endregion
 //#region src/components/compute/components/WorkspacePanes.tsx
-function Je(e) {
+function _t(e) {
 	let t = new Date(e), n = (e) => String(e).padStart(2, "0");
 	return `${n(t.getHours())}:${n(t.getMinutes())}:${n(t.getSeconds())}`;
 }
-function Ye(e) {
+function vt(e) {
 	let t = Math.max(0, Math.floor(e / 1e3)), n = Math.floor(t / 3600), r = Math.floor(t % 3600 / 60), i = t % 60, a = (e) => String(e).padStart(2, "0");
 	return n > 0 ? `${n}:${a(r)}:${a(i)}` : `${r}:${a(i)}`;
 }
-function Xe(e) {
-	return e.kind === "error" ? "error" : e.kind === "job_end" ? e.jobOk === !1 ? "error" : "info" : e.kind === "meta" ? "debug" : e.kind === "gate" || e.kind === "text" && /\b(warn|warning|retry|retrying|timed out|slow)\b/i.test(e.text) ? "warn" : "info";
+function yt(e) {
+	return e.kind === "error" || e.output === "failed" ? "error" : e.kind === "job_end" ? e.jobOk === !1 ? "error" : "info" : e.kind === "meta" ? "debug" : e.kind === "gate" || e.kind === "text" && /\b(warn|warning|retry|retrying|timed out|slow)\b/i.test(e.text) ? "warn" : "info";
 }
-function Ze(e) {
+function bt(e) {
 	return e.kind === "tool" ? e.tool ?? "tool" : e.kind === "job" || e.kind === "job_end" ? e.jobKind ?? "dispatcher" : e.kind === "meta" ? "runtime" : e.kind === "result" ? "result" : e.kind === "error" ? "error" : e.kind === "gate" ? "gate" : e.kind === "delivery" ? "delivery" : "agent";
 }
-function Qe(e, t, n = 1e4) {
+function xt(e, t, n = 1e4) {
 	let r = 0;
 	for (let i = e.length - 1; i >= 0; --i) {
 		let a = e[i];
@@ -1395,10 +1739,10 @@ function Qe(e, t, n = 1e4) {
 	}
 	return r / (n / 1e3);
 }
-function $e(e) {
+function St(e) {
 	return e >= 1024 ? `${(e / 1024).toFixed(1)} KB/s` : `${Math.round(e)} B/s`;
 }
-function et(e, t = 1e3) {
+function Ct(e, t = 1e3) {
 	let [n, r] = O(() => Date.now());
 	return C(() => {
 		if (!e) return;
@@ -1407,141 +1751,146 @@ function et(e, t = 1e3) {
 		return () => clearInterval(n);
 	}, [e, t]), n;
 }
-var tt = "";
-function nt({ computer: t, registerPane: n, className: r }) {
-	let { client: i } = $(), o = X({
-		client: i,
-		boxId: t.id
-	}), [s, u] = O(!1), [f, m] = O(null), [h, g] = O(tt), [_, v] = O(""), [y, b] = O(!1), x = D(null), S = et(o.connected && !s);
+var wt = "";
+function Tt({ computer: t, registerPane: n, events: r, log: i = "steps", className: o }) {
+	let { client: s } = $(), u = Re({
+		client: s,
+		boxId: t.id,
+		source: r,
+		results: i === "results"
+	}), f = E(() => ({
+		...u,
+		steps: Ue(u.steps)
+	}), [u]), [m, h] = O(!1), [g, _] = O(null), [v, y] = O(wt), [b, x] = O(""), [S, w] = O(!1), T = D(null), k = Ct(f.connected && !m);
 	C(() => {
-		if (n) return n({ focus: () => x.current?.querySelector("[role=\"log\"]")?.focus() }), () => n(null);
+		if (n) return n({ focus: () => T.current?.querySelector("[role=\"log\"]")?.focus() }), () => n(null);
 	}, [n]);
-	let w = f == null ? o.steps : o.steps.slice(0, f), T = f == null ? 0 : o.steps.length - f, ee = E(() => [...new Set(o.steps.map(Ze))].sort(), [o.steps]), te = E(() => {
-		let e = _.trim().toLowerCase();
-		return w.map((e, t) => ({
+	let M = g == null ? f.steps : f.steps.slice(0, g), ee = g == null ? 0 : f.steps.length - g, N = E(() => [...new Set(f.steps.map(bt))].sort(), [f.steps]), P = E(() => {
+		let e = b.trim().toLowerCase();
+		return M.map((e, t) => ({
 			step: e,
 			index: t
-		})).filter(({ step: e }) => !h || Ze(e) === h).filter(({ step: t }) => !e || `${t.tool ?? ""} ${t.text}`.toLowerCase().includes(e)).map(({ step: e, index: t }) => ({
+		})).filter(({ step: e }) => !v || bt(e) === v).filter(({ step: t }) => !e || `${t.tool ?? ""} ${t.text}`.toLowerCase().includes(e)).map(({ step: e, index: t }) => ({
 			id: `${t}`,
-			timestamp: Je(e.at),
-			level: Xe(e),
-			source: Ze(e),
+			timestamp: _t(e.at),
+			level: yt(e),
+			source: bt(e),
 			message: e.text
 		}));
 	}, [
-		w,
-		h,
-		_
-	]), ne = () => {
-		s ? (u(!1), m(null)) : (u(!0), m(o.steps.length));
-	}, j = Qe(o.steps, S);
-	return /* @__PURE__ */ A("div", {
-		ref: x,
+		M,
+		v,
+		b
+	]), F = () => {
+		m ? (h(!1), _(null)) : (h(!0), _(f.steps.length));
+	}, I = xt(f.steps, k);
+	return /* @__PURE__ */ j("div", {
+		ref: T,
 		"data-testid": "logs-pane",
-		className: e("@container flex flex-col h-full min-h-0 bg-code-bg", r),
+		className: e("@container flex flex-col h-full min-h-0 bg-code-bg", o),
 		children: [
-			/* @__PURE__ */ A("div", {
+			/* @__PURE__ */ j("div", {
 				className: "shrink-0 flex items-center gap-2 px-2 py-1 border-b border-code-border text-[11px] font-mono",
 				children: [
-					/* @__PURE__ */ k(l, {
-						trigger: /* @__PURE__ */ A("span", {
+					/* @__PURE__ */ A(l, {
+						trigger: /* @__PURE__ */ j("span", {
 							className: "text-[11px] font-mono whitespace-nowrap",
-							children: [h || "all sources", " ▾"]
+							children: [v || "all sources", " ▾"]
 						}),
 						triggerLabel: "Log source",
 						triggerVariant: "link",
 						sections: [{ items: [{
 							label: "All sources",
-							active: !h,
-							onSelect: () => g(tt)
-						}, ...ee.map((e) => ({
+							active: !v,
+							onSelect: () => y(wt)
+						}, ...N.map((e) => ({
 							label: e,
-							active: e === h,
-							onSelect: () => g(e)
+							active: e === v,
+							onSelect: () => y(e)
 						}))] }]
 					}),
-					y ? /* @__PURE__ */ k(c, {
-						value: _,
-						onChange: v,
+					S ? /* @__PURE__ */ A(c, {
+						value: b,
+						onChange: x,
 						onClear: () => {
-							v(""), b(!1);
+							x(""), w(!1);
 						},
 						placeholder: "Filter lines…",
 						className: "w-40"
-					}) : /* @__PURE__ */ k("button", {
+					}) : /* @__PURE__ */ A("button", {
 						"data-ui-part": "",
 						type: "button",
-						onClick: () => b(!0),
+						onClick: () => w(!0),
 						"aria-label": "Search the log",
 						title: "Search the log",
 						className: "inline-flex bg-transparent border-none cursor-pointer text-code-muted hover:text-code-text p-0",
-						children: /* @__PURE__ */ k(a, { size: 13 })
+						children: /* @__PURE__ */ A(a, { size: 13 })
 					}),
-					/* @__PURE__ */ k("span", { className: "flex-1" }),
-					/* @__PURE__ */ A("span", {
+					/* @__PURE__ */ A("span", { className: "flex-1" }),
+					/* @__PURE__ */ j("span", {
 						"data-testid": "logs-pane-following",
 						className: "hidden @[16rem]:inline-flex items-center gap-1 text-code-muted whitespace-nowrap",
-						children: [/* @__PURE__ */ k(d, {
+						children: [/* @__PURE__ */ A(d, {
 							size: "xs",
-							color: s ? "var(--color-text-tertiary)" : "var(--color-success)",
-							pulse: !s && o.running
-						}), s ? `Paused${T > 0 ? ` · ${T} new` : ""}` : o.connected ? "Following live" : "Not connected"]
+							color: m ? "var(--color-text-tertiary)" : "var(--color-success)",
+							pulse: !m && f.running
+						}), m ? `Paused${ee > 0 ? ` · ${ee} new` : ""}` : f.connected ? "Following live" : "Not connected"]
 					})
 				]
 			}),
-			/* @__PURE__ */ k(p, {
-				lines: te,
-				follow: !s,
+			/* @__PURE__ */ A(p, {
+				lines: P,
+				follow: !m,
 				title: null,
 				tone: "transparent",
 				showSource: !0,
 				className: "flex-1 min-h-0 rounded-none border-0 shadow-none",
-				emptyMessage: o.error ?? (t.currentTask ? `waiting for output · ${t.currentTask}` : "Nothing has been logged on this computer yet."),
+				emptyMessage: f.error ?? (t.currentTask ? `waiting for output · ${t.currentTask}` : "Nothing has been logged on this computer yet."),
 				"data-testid": "logs-pane-stream"
 			}),
-			/* @__PURE__ */ A("div", {
+			/* @__PURE__ */ j("div", {
 				className: "shrink-0 flex items-center gap-2 px-2 py-1 border-t border-code-border text-[11px] font-mono text-code-muted",
 				children: [
-					/* @__PURE__ */ k(d, {
+					/* @__PURE__ */ A(d, {
 						size: "xs",
-						color: s ? "var(--color-text-tertiary)" : "var(--color-success)"
+						color: m ? "var(--color-text-tertiary)" : "var(--color-success)"
 					}),
-					/* @__PURE__ */ A("span", {
+					/* @__PURE__ */ j("span", {
 						"data-testid": "logs-pane-rate",
 						className: "tabular-nums",
 						children: [
-							s ? "Paused" : "Following",
+							m ? "Paused" : "Following",
 							" · ",
-							$e(j)
+							St(I)
 						]
 					}),
-					/* @__PURE__ */ k("span", { className: "flex-1" }),
-					/* @__PURE__ */ k("button", {
+					/* @__PURE__ */ A("span", { className: "flex-1" }),
+					/* @__PURE__ */ A("button", {
 						"data-ui-part": "",
 						type: "button",
-						onClick: ne,
-						"aria-pressed": s,
+						onClick: F,
+						"aria-pressed": m,
 						"data-testid": "logs-pane-pause",
 						className: "bg-transparent border border-code-border rounded px-1.5 py-0.5 cursor-pointer text-code-text hover:bg-code-surface",
-						children: s ? "▶ Resume" : "⏸ Pause"
+						children: m ? "▶ Resume" : "⏸ Pause"
 					})
 				]
 			})
 		]
 	});
 }
-function rt(e) {
+function Et(e) {
 	for (let t = e.length - 1; t >= 0; --t) if (e[t].kind === "job") return e.slice(t);
 	return [...e];
 }
-function it(e) {
+function Dt(e) {
 	for (let t = e.length - 1; t >= 0; --t) {
 		let n = e[t].plan;
 		if (n) return n;
 	}
 	return null;
 }
-function at(e) {
+function Ot(e) {
 	for (let t = e.length - 1; t >= 0; --t) {
 		let n = e[t];
 		if (n.kind === "result" && n.summary) return n.summary;
@@ -1550,7 +1899,7 @@ function at(e) {
 	}
 	return null;
 }
-var ot = {
+var kt = {
 	tool: "✓",
 	result: "✓",
 	job_end: "✓",
@@ -1560,7 +1909,7 @@ var ot = {
 	text: "·",
 	gate: "⚠",
 	delivery: "⇪"
-}, st = {
+}, At = {
 	completed: {
 		glyph: "✓",
 		className: "text-code-green",
@@ -1577,19 +1926,19 @@ var ot = {
 		word: "pending"
 	}
 };
-function ct({ plan: t }) {
+function jt({ plan: t }) {
 	let n = t.filter((e) => e.status === "completed").length;
-	return /* @__PURE__ */ A("section", {
+	return /* @__PURE__ */ j("section", {
 		"data-ui-part": "",
 		"data-testid": "agent-pane-plan",
 		"aria-label": "Plan",
 		className: "shrink-0 px-3 py-2 border-b border-code-border",
-		children: [/* @__PURE__ */ A("div", {
+		children: [/* @__PURE__ */ j("div", {
 			className: "flex items-center gap-2 text-[11px] text-code-muted",
-			children: [/* @__PURE__ */ k("span", {
+			children: [/* @__PURE__ */ A("span", {
 				className: "font-semibold text-code-text",
 				children: "Plan"
-			}), /* @__PURE__ */ A("span", {
+			}), /* @__PURE__ */ j("span", {
 				"data-testid": "agent-pane-plan-tally",
 				className: "tabular-nums",
 				children: [
@@ -1599,24 +1948,24 @@ function ct({ plan: t }) {
 					" done"
 				]
 			})]
-		}), /* @__PURE__ */ k("ol", {
+		}), /* @__PURE__ */ A("ol", {
 			className: "m-0 mt-1 p-0 list-none flex flex-col gap-0.5",
 			children: t.map((t, n) => {
-				let r = st[t.status];
-				return /* @__PURE__ */ A("li", {
+				let r = At[t.status];
+				return /* @__PURE__ */ j("li", {
 					"data-plan-status": t.status,
 					className: "flex gap-2 min-w-0",
 					children: [
-						/* @__PURE__ */ k("span", {
+						/* @__PURE__ */ A("span", {
 							"aria-hidden": "true",
 							className: e("shrink-0 w-3", r.className),
 							children: r.glyph
 						}),
-						/* @__PURE__ */ A("span", {
+						/* @__PURE__ */ j("span", {
 							className: "sr-only",
 							children: [r.word, ": "]
 						}),
-						/* @__PURE__ */ k("span", {
+						/* @__PURE__ */ A("span", {
 							className: e("min-w-0 break-words", t.status === "completed" ? "text-code-muted line-through" : t.status === "in_progress" ? "text-code-text" : "text-code-subtle"),
 							children: t.status === "in_progress" && t.activeForm ? t.activeForm : t.content
 						})
@@ -1626,87 +1975,87 @@ function ct({ plan: t }) {
 		})]
 	});
 }
-function lt({ computer: e, question: n }) {
-	let { client: r, notify: i } = $(), a = qe(), [o, s] = O(""), [c, l] = O(!1), [u, d] = O(null), p = We(e), m = async (t) => {
+function Mt({ computer: e, question: n, paneId: r, viaHost: i = !1 }) {
+	let { client: a, notify: o } = $(), s = it(), [c, l] = O(""), [u, d] = O(!1), [p, m] = O(null), h = tt(e) && !(i && s), g = async (t) => {
 		t?.preventDefault();
-		let n = o.trim();
-		if (!(!n || c || p)) {
-			l(!0), d(null);
+		let n = c.trim();
+		if (!(!n || u || h)) {
+			d(!0), m(null);
 			try {
-				let t = a ? await a(n, [e]) : await Ge(r, n, [e]);
-				(t?.delivered ?? 1) > 0 ? (s(""), i({
+				let t = s ? await (i && r ? s(n, [e], r) : s(n, [e])) : await nt(a, n, [e]);
+				(t?.delivered ?? 1) > 0 ? (l(""), o({
 					tone: "success",
 					title: `Reply sent to ${e.label}`
-				})) : d(t?.detail ?? `${e.label} did not take the reply.`);
+				})) : m(t?.detail ?? `${e.label} did not take the reply.`);
 			} catch (e) {
-				d(e instanceof Error ? e.message : "The reply was not sent.");
+				m(e instanceof Error ? e.message : "The reply was not sent.");
 			} finally {
-				l(!1);
+				d(!1);
 			}
 		}
 	};
-	return /* @__PURE__ */ A("div", {
+	return /* @__PURE__ */ j("div", {
 		"data-testid": "agent-pane-question",
 		className: "shrink-0 px-3 py-2 border-t border-code-border flex flex-col gap-1.5",
 		children: [
-			/* @__PURE__ */ A(f, {
+			/* @__PURE__ */ j(f, {
 				tone: "warning",
 				palette: "code",
 				className: "text-[12px]",
-				children: [/* @__PURE__ */ k("span", {
+				children: [/* @__PURE__ */ A("span", {
 					className: "block font-semibold",
 					children: "Needs you"
-				}), /* @__PURE__ */ k("span", {
+				}), /* @__PURE__ */ A("span", {
 					"data-testid": "agent-pane-question-text",
 					className: "block break-words text-code-text",
 					children: n
 				})]
 			}),
-			p ? /* @__PURE__ */ k("span", {
+			h ? /* @__PURE__ */ A("span", {
 				className: "text-[11px] text-code-muted",
 				children: "This laptop has no runtime session to resume — answer it from its own terminal."
-			}) : /* @__PURE__ */ A("form", {
-				onSubmit: (e) => void m(e),
+			}) : /* @__PURE__ */ j("form", {
+				onSubmit: (e) => void g(e),
 				className: "flex items-end gap-2",
-				children: [/* @__PURE__ */ k("textarea", {
+				children: [/* @__PURE__ */ A("textarea", {
 					"data-ui-part": "",
 					"data-testid": "agent-pane-reply",
 					"aria-label": `Reply to ${e.label}`,
 					rows: 2,
-					value: o,
-					disabled: c,
-					onChange: (e) => s(e.target.value),
+					value: c,
+					disabled: u,
+					onChange: (e) => l(e.target.value),
 					onKeyDown: (e) => {
-						e.key === "Enter" && !e.shiftKey && (e.preventDefault(), m());
+						e.key === "Enter" && !e.shiftKey && (e.preventDefault(), g());
 					},
 					placeholder: "Answer the agent — ⏎ to send",
 					className: "flex-1 min-w-0 resize-none rounded border border-code-border bg-code-surface px-2 py-1 text-[12px] text-code-text caret-code-blue placeholder:text-code-raised outline-none focus-visible:ring-1 focus-visible:ring-code-blue disabled:opacity-60"
-				}), /* @__PURE__ */ k(t, {
+				}), /* @__PURE__ */ A(t, {
 					type: "submit",
 					size: "sm",
 					tone: "code",
 					variant: "primary",
-					disabled: c || !o.trim(),
+					disabled: u || !c.trim(),
 					"data-testid": "agent-pane-reply-send",
-					children: c ? "Sending…" : "Reply"
+					children: u ? "Sending…" : "Reply"
 				})]
 			}),
-			u && /* @__PURE__ */ k(f, {
+			p && /* @__PURE__ */ A(f, {
 				tone: "error",
 				palette: "code",
 				className: "text-[12px]",
 				"data-testid": "agent-pane-reply-error",
-				children: u
+				children: p
 			})
 		]
 	});
 }
-function ut({ step: e }) {
+function Nt({ step: e }) {
 	let t = e.gate;
-	return /* @__PURE__ */ A("div", {
+	return /* @__PURE__ */ j("div", {
 		className: "min-w-0 flex-1 rounded border border-code-peach/50 bg-code-peach/10 px-2 py-1 text-code-peach",
 		children: [
-			/* @__PURE__ */ A("span", {
+			/* @__PURE__ */ j("span", {
 				className: "font-semibold",
 				children: [
 					"Held at the ",
@@ -1714,105 +2063,136 @@ function ut({ step: e }) {
 					" gate"
 				]
 			}),
-			t.workItemTitle && /* @__PURE__ */ A("span", {
+			t.workItemTitle && /* @__PURE__ */ j("span", {
 				className: "text-code-subtle",
 				children: [" · ", t.workItemTitle]
 			}),
-			/* @__PURE__ */ k("span", {
+			/* @__PURE__ */ A("span", {
 				className: "block break-words text-code-subtle",
 				children: t.error
 			}),
-			t.confirmFlag && /* @__PURE__ */ A("span", {
+			t.confirmFlag && /* @__PURE__ */ j("span", {
 				className: "block text-code-muted",
 				children: ["needs ", t.confirmFlag]
 			})
 		]
 	});
 }
-function dt({ step: e }) {
+function Pt({ step: e }) {
 	let t = e.delivery;
-	return /* @__PURE__ */ A("div", {
+	return /* @__PURE__ */ j("div", {
 		className: "min-w-0 flex-1 flex flex-wrap items-center gap-x-2 gap-y-1 rounded border border-code-green/40 bg-code-green/10 px-2 py-1",
 		children: [
-			/* @__PURE__ */ k("span", {
+			/* @__PURE__ */ A("span", {
 				className: "font-semibold text-code-green",
 				children: "Change posted for review"
 			}),
-			/* @__PURE__ */ k("span", {
+			/* @__PURE__ */ A("span", {
 				className: "min-w-0 break-words text-code-subtle",
 				children: t.title
 			}),
-			t.commitSha && /* @__PURE__ */ k(n, {
+			t.commitSha && /* @__PURE__ */ A(n, {
 				size: "xs",
 				mono: !0,
 				palette: "code",
 				tone: "neutral",
 				children: t.commitSha.slice(0, 7)
 			}),
-			t.prUrl ? /* @__PURE__ */ k(u, {
+			t.prUrl ? /* @__PURE__ */ A(u, {
 				href: t.prUrl,
 				external: !0,
 				className: "text-code-blue",
 				"data-testid": "agent-pane-pr-link",
 				children: t.prNumber === void 0 ? "Open PR" : `PR #${t.prNumber}`
-			}) : t.prNumber === void 0 ? null : /* @__PURE__ */ A("span", {
+			}) : t.prNumber === void 0 ? null : /* @__PURE__ */ j("span", {
 				className: "text-code-muted",
 				children: ["PR #", t.prNumber]
 			})
 		]
 	});
 }
-function ft({ computer: t, registerPane: n, className: r }) {
-	let { client: i } = $(), a = X({
-		client: i,
-		boxId: t.id
-	}), o = D(null), s = v(t), c = a.running || s === "running", l = et(c);
+function Ft({ computer: t, registerPane: n, events: r, log: i = "steps", subject: a, paneId: o, className: s }) {
+	let { client: c } = $(), l = i === "results", u = Re({
+		client: c,
+		boxId: t.id,
+		source: r,
+		results: l,
+		...l ? { maxSteps: 600 } : {}
+	}), d = D(null), f = v(t), p = a?.state ? a.state === "running" : u.running || f === "running", m = Ct(p || a?.state === "waiting"), h = D(!0);
 	C(() => {
-		if (n) return n({ focus: () => o.current?.focus() }), () => n(null);
+		if (n) return n({ focus: () => d.current?.focus() }), () => n(null);
 	}, [n]);
-	let u = rt(a.steps), d = it(u), f = u.filter((e) => !e.plan);
+	let g = Et(u.steps), _ = Dt(g), y = g.filter((e) => !e.plan);
 	C(() => {
-		let e = o.current;
-		e && (e.scrollTop = e.scrollHeight);
-	}, [f.length]);
-	let p = f.filter((e) => e.kind === "tool"), m = c ? f.map((e) => e.kind).lastIndexOf("tool") : -1, h = u[0]?.at ?? null, g = u.some((e) => e.kind === "error"), _ = u.some((e) => e.kind === "gate"), y = s === "waiting" ? at(a.steps) ?? t.currentTask ?? null : null;
-	return /* @__PURE__ */ A("div", {
+		let e = d.current;
+		e && (!l || h.current) && (e.scrollTop = e.scrollHeight);
+	}, [
+		y.length,
+		l,
+		l ? u.steps : null
+	]);
+	let b = y.filter((e) => e.kind === "tool"), x = p ? y.map((e) => e.kind).lastIndexOf("tool") : -1, S = l && y.some((e) => e.outcome), w = (e, t) => e.outcome ? e.outcome.ok ? "done" : "failed" : p && (S || t === x) ? "running" : S ? "unknown" : "done", T = S ? b.filter((e) => !e.outcome).length * +!!p : +(x >= 0), E = Math.max(b.length, a?.toolCalls ?? 0), O = ((e) => {
+		let t = Date.parse(e ?? "");
+		return Number.isFinite(t) ? t : null;
+	})(a?.startedAt) ?? g[0]?.at ?? null, M = g.reduce((e, t) => Math.max(e, t.outcome?.at ?? t.at), 0), ee = a?.state ? ft({
+		state: a.state,
+		startedAt: a.startedAt ?? null,
+		endedAt: a.endedAt ?? null
+	}, m) : null, N = g.some((e) => e.kind === "error"), P = g.some((e) => e.kind === "gate"), F = f === "waiting" ? Ot(u.steps) ?? t.currentTask ?? null : null;
+	return /* @__PURE__ */ j("div", {
 		"data-testid": "agent-pane",
-		className: e("flex flex-col h-full min-h-0 bg-code-bg font-mono text-[12px]", r),
+		className: e("flex flex-col h-full min-h-0 bg-code-bg font-mono text-[12px]", s),
 		children: [
-			t.currentTask && /* @__PURE__ */ k("div", {
+			t.currentTask && /* @__PURE__ */ A("div", {
 				className: "shrink-0 px-3 py-1.5 border-b border-code-border text-code-subtle truncate",
 				title: t.currentTask,
 				children: t.currentTask
 			}),
-			d && d.length > 0 && /* @__PURE__ */ k(ct, { plan: d }),
-			/* @__PURE__ */ A("ol", {
-				ref: o,
+			_ && _.length > 0 && /* @__PURE__ */ A(jt, { plan: _ }),
+			/* @__PURE__ */ j("ol", {
+				ref: d,
 				tabIndex: 0,
+				...l ? { onScroll: (e) => {
+					let t = e.currentTarget;
+					h.current = t.scrollHeight - t.scrollTop - t.clientHeight < 32;
+				} } : {},
 				"aria-label": `Agent steps on ${t.label}`,
 				className: "flex-1 min-h-0 overflow-y-auto m-0 px-3 py-2 list-none flex flex-col gap-1 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset",
-				children: [f.length === 0 && /* @__PURE__ */ k("li", {
+				children: [y.length === 0 && /* @__PURE__ */ A("li", {
 					className: "text-code-muted",
-					children: a.error ?? (s === "provisioning" ? "Starting the computer — the agent’s steps appear once it is up." : t.currentTask ? "Waiting for the agent’s first step…" : "No agent run on this computer yet.")
-				}), f.map((t, n) => {
-					let r = n === m;
-					return /* @__PURE__ */ A("li", {
+					children: u.error ?? (a ? a.state === "queued" ? "Not started yet." : "Nothing recorded yet." : f === "provisioning" ? "Starting the computer — the agent’s steps appear once it is up." : t.currentTask ? "Waiting for the agent’s first step…" : "No agent run on this computer yet.")
+				}), y.map((t, n) => {
+					if (l && t.kind === "tool") {
+						let e = w(t, n);
+						return /* @__PURE__ */ A("li", {
+							"data-step-kind": "tool",
+							"data-call-state": e,
+							className: "min-w-0",
+							children: /* @__PURE__ */ A(gt, {
+								step: t,
+								state: e,
+								time: _t
+							})
+						}, t.callId ?? `${t.at}-${n}`);
+					}
+					let r = n === x;
+					return /* @__PURE__ */ j("li", {
 						"data-step-kind": t.kind,
 						className: "flex gap-2 min-w-0",
 						children: [
-							/* @__PURE__ */ k("span", {
+							/* @__PURE__ */ A("span", {
 								className: "shrink-0 text-code-muted tabular-nums",
-								children: Je(t.at)
+								children: _t(t.at)
 							}),
-							/* @__PURE__ */ k("span", {
+							/* @__PURE__ */ A("span", {
 								"aria-hidden": "true",
 								className: e("shrink-0 w-3", r ? "text-code-blue animate-pulse" : t.kind === "error" ? "text-code-red" : t.kind === "gate" ? "text-code-peach" : t.kind === "tool" || t.kind === "result" || t.kind === "delivery" ? "text-code-green" : "text-code-muted"),
-								children: r ? "◌" : ot[t.kind] ?? "·"
+								children: r ? "◌" : kt[t.kind] ?? "·"
 							}),
-							t.kind === "gate" && t.gate ? /* @__PURE__ */ k(ut, { step: t }) : t.kind === "delivery" && t.delivery ? /* @__PURE__ */ k(dt, { step: t }) : /* @__PURE__ */ A(ee, { children: [t.tool && /* @__PURE__ */ k("span", {
+							t.kind === "gate" && t.gate ? /* @__PURE__ */ A(Nt, { step: t }) : t.kind === "delivery" && t.delivery ? /* @__PURE__ */ A(Pt, { step: t }) : /* @__PURE__ */ j(k, { children: [t.tool && /* @__PURE__ */ A("span", {
 								className: "shrink-0 text-code-text",
 								children: t.tool
-							}), /* @__PURE__ */ k("span", {
+							}), /* @__PURE__ */ A("span", {
 								className: e("min-w-0 break-words", t.kind === "error" ? "text-code-red" : "text-code-subtle"),
 								children: t.text
 							})] })
@@ -1820,29 +2200,31 @@ function ft({ computer: t, registerPane: n, className: r }) {
 					}, `${t.at}-${n}`);
 				})]
 			}),
-			y && /* @__PURE__ */ k(lt, {
+			F && /* @__PURE__ */ A(Mt, {
 				computer: t,
-				question: y
+				question: F,
+				paneId: o,
+				viaHost: !!a
 			}),
-			/* @__PURE__ */ A("div", {
+			/* @__PURE__ */ j("div", {
 				className: "shrink-0 flex items-center gap-2 px-3 py-1 border-t border-code-border text-[11px] text-code-muted",
 				children: [
-					/* @__PURE__ */ A("span", {
+					/* @__PURE__ */ j("span", {
 						"data-testid": "agent-pane-tally",
 						className: "tabular-nums",
 						children: [
-							p.length - +(m >= 0),
+							E - T,
 							" done",
-							m >= 0 && " · 1 running",
-							_ && " · held at a gate",
-							g && " · failed"
+							T > 0 && ` · ${T} running`,
+							P && " · held at a gate",
+							N && " · failed"
 						]
 					}),
-					/* @__PURE__ */ k("span", { className: "flex-1" }),
-					h != null && /* @__PURE__ */ A("span", {
+					/* @__PURE__ */ A("span", { className: "flex-1" }),
+					O != null && /* @__PURE__ */ j("span", {
 						className: "tabular-nums",
 						title: "Since this run's first step",
-						children: [c ? "⟳ " : "", Ye((c ? l : u[u.length - 1].at) - h)]
+						children: [p ? "⟳ " : "", vt(ee ?? (p ? m : M) - O)]
 					})
 				]
 			})
@@ -1859,18 +2241,18 @@ var Z = {
 	RESIZE: 4,
 	HEARTBEAT: 5,
 	CLOSE: 255
-}, pt = 65536, mt = 29, ht = 3e4, gt = 5;
+}, It = 65536, Lt = 29, Rt = 3e4, zt = 5;
 function Q(e, t) {
 	let n = t ?? /* @__PURE__ */ new Uint8Array(), r = new Uint8Array(n.length + 1);
 	return r[0] = e, r.set(n, 1), r;
 }
-function _t(e, t) {
+function Bt(e, t) {
 	return Q(Z.RESIZE, new TextEncoder().encode(JSON.stringify({
 		width: e,
 		height: t
 	})));
 }
-function vt(e) {
+function Vt(e) {
 	switch (e) {
 		case 1e3: return {
 			retry: !1,
@@ -1910,10 +2292,10 @@ function vt(e) {
 		};
 	}
 }
-function yt(e, t) {
+function Ht(e, t) {
 	return e === 1006 && t >= 5 ? "could not connect — the runtime may already hold 10 shells; close one and retry" : null;
 }
-function bt(e) {
+function Ut(e) {
 	let t = (e.details?.causes ?? []).find((e) => e.reason === "ExitCode")?.message;
 	if (t == null) return null;
 	let n = Number.parseInt(t, 10);
@@ -1921,15 +2303,15 @@ function bt(e) {
 }
 //#endregion
 //#region src/components/compute/components/ShellTerminal.tsx
-function xt(e) {
+function Wt(e) {
 	let t = 2166136261;
 	for (let n = 0; n < e.length; n += 1) t ^= e.charCodeAt(n), t = Math.imul(t, 16777619);
 	return t >>> 0;
 }
-function St(e) {
+function Gt(e) {
 	e && (e.onopen = null, e.onmessage = null, e.onclose = null, e.onerror = null, e.close());
 }
-function Ct(e, t) {
+function Kt(e, t) {
 	let n = {
 		background: "#1e1e2e",
 		foreground: "#cdd6f4",
@@ -1948,12 +2330,12 @@ function Ct(e, t) {
 		selectionBackground: i("--color-terminal-selection", n.selectionBackground)
 	};
 }
-var wt = b(function({ sessionId: t, shellId: n, label: r, cwd: i, onExit: a, height: o = 460, chrome: s = !0, fillHeight: c = !1, autoConnect: l = !1, onStatus: u, background: d, className: f }, p) {
+var qt = b(function({ sessionId: t, shellId: n, label: r, cwd: i, onExit: a, height: o = 460, chrome: s = !0, fillHeight: c = !1, autoConnect: l = !1, onStatus: u, background: d, className: f }, p) {
 	let { client: h, computers: g } = $(), y = D(null);
 	C(() => {
 		let e = () => b.current, t = () => {
 			let t = e();
-			t && (t.options.theme = Ct(d, y.current));
+			t && (t.options.theme = Kt(d, y.current));
 		}, n = typeof MutationObserver == "function" ? new MutationObserver(t) : null;
 		n?.observe(document.documentElement, {
 			attributes: !0,
@@ -1964,35 +2346,35 @@ var wt = b(function({ sessionId: t, shellId: n, label: r, cwd: i, onExit: a, hei
 			n?.disconnect(), r?.removeEventListener?.("change", t);
 		};
 	}, [d]);
-	let b = D(null), S = D(null), T = D(null), E = D(n), j = D(a);
-	j.current = a;
-	let M = D(u);
-	M.current = u;
-	let N = D(null), P = D(0), F = D(!1), I = D(null), L = D(!1), [R, z] = O("idle"), [B, V] = O(""), H = x(async () => {
+	let b = D(null), S = D(null), T = D(null), E = D(n), N = D(a);
+	N.current = a;
+	let P = D(u);
+	P.current = u;
+	let F = D(null), I = D(0), L = D(!1), R = D(null), z = D(!1), [B, V] = O("idle"), [H, U] = O(""), W = x(async () => {
 		let e = b.current;
-		if (!e || L.current) return;
-		I.current &&= (clearTimeout(I.current), null), z("connecting"), V(""), M.current?.("connecting");
+		if (!e || z.current) return;
+		R.current &&= (clearTimeout(R.current), null), V("connecting"), U(""), P.current?.("connecting");
 		let n;
 		try {
 			let e = await h.getShellUrl(t, E.current);
 			n = e.url, e.shellId && (E.current = e.shellId);
 		} catch (e) {
-			z("error"), V(e instanceof Error ? e.message : "could not mint a shell URL"), M.current?.("error");
+			V("error"), U(e instanceof Error ? e.message : "could not mint a shell URL"), P.current?.("error");
 			return;
 		}
-		if (L.current) return;
-		St(T.current), T.current = null;
+		if (z.current) return;
+		Gt(T.current), T.current = null;
 		let r = new WebSocket(n);
 		r.binaryType = "arraybuffer", T.current = r, r.onopen = () => {
-			P.current = 0, F.current = !1, z("live"), M.current?.("ready");
+			I.current = 0, L.current = !1, V("live"), P.current?.("ready");
 			let t = S.current;
-			t && (t.fit(), r.send(_t(e.cols, e.rows))), i && r.send(Q(Z.STDIN, new TextEncoder().encode(`cd ${i} 2>/dev/null || true\n`))), e.focus();
+			t && (t.fit(), r.send(Bt(e.cols, e.rows))), i && r.send(Q(Z.STDIN, new TextEncoder().encode(`cd ${i} 2>/dev/null || true\n`))), e.focus();
 		}, r.onmessage = (t) => {
 			let n = new Uint8Array(t.data);
 			if (n.length === 0) return;
 			let i = n[0], a = n.subarray(1);
 			if (i === Z.STDOUT || i === Z.STDERR) {
-				e.write(a), M.current?.("busy", !0), N.current && clearTimeout(N.current), N.current = setTimeout(() => M.current?.("ready"), 700);
+				e.write(a), P.current?.("busy", !0), F.current && clearTimeout(F.current), F.current = setTimeout(() => P.current?.("ready"), 700);
 				return;
 			}
 			if (i === Z.STATUS) {
@@ -2001,27 +2383,27 @@ var wt = b(function({ sessionId: t, shellId: n, label: r, cwd: i, onExit: a, hei
 					if (e.metadata?.shellId) {
 						E.current = e.metadata.shellId;
 						let t = e.metadata.bytesDropped;
-						V(e.metadata.reconnected ? `reattached${t ? ` · ${t} bytes lost while away` : ""}` : "new shell");
+						U(e.metadata.reconnected ? `reattached${t ? ` · ${t} bytes lost while away` : ""}` : "new shell");
 						return;
 					}
-					j.current?.(bt(e));
+					N.current?.(Ut(e));
 				} catch {}
 				return;
 			}
 			i === Z.CLOSE && r.close();
 		}, r.onclose = (e) => {
-			if (T.current = null, F.current) {
-				z("detached"), V("detached — shell still running"), M.current?.("detached");
+			if (T.current = null, L.current) {
+				V("detached"), U("detached — shell still running"), P.current?.("detached");
 				return;
 			}
-			let t = vt(e.code);
-			if (V(t.text), t.retry && P.current < 5 && !L.current) {
-				P.current += 1, z("connecting"), I.current = setTimeout(() => void H(), Math.min(500 * 2 ** P.current, 8e3));
+			let t = Vt(e.code);
+			if (U(t.text), t.retry && I.current < 5 && !z.current) {
+				I.current += 1, V("connecting"), R.current = setTimeout(() => void W(), Math.min(500 * 2 ** I.current, 8e3));
 				return;
 			}
-			z(e.code === 1e3 ? "closed" : "error"), M.current?.(e.code === 1e3 ? "detached" : "error");
-			let n = yt(e.code, P.current);
-			n && V(n);
+			V(e.code === 1e3 ? "closed" : "error"), P.current?.(e.code === 1e3 ? "detached" : "error");
+			let n = Ht(e.code, I.current);
+			n && U(n);
 		}, r.onerror = () => {};
 	}, [
 		h,
@@ -2030,22 +2412,22 @@ var wt = b(function({ sessionId: t, shellId: n, label: r, cwd: i, onExit: a, hei
 	]);
 	C(() => {
 		if (!y.current) return;
-		L.current = !1;
-		let e = new te({
+		z.current = !1;
+		let e = new M({
 			convertEol: !1,
 			cursorBlink: !0,
 			fontSize: 12,
 			fontFamily: "\"Fira Code\", ui-monospace, SFMono-Regular, Menlo, monospace",
-			theme: Ct(d, y.current),
+			theme: Kt(d, y.current),
 			scrollback: 5e3
-		}), t = new ne();
+		}), t = new ee();
 		e.loadAddon(t), e.open(y.current), t.fit(), b.current = e, S.current = t;
 		let n = e.onData((t) => {
 			let n = T.current;
 			if (!n || n.readyState !== WebSocket.OPEN) return;
 			let r = new TextEncoder().encode(t);
 			if (r.length === 1 && r[0] === 29) {
-				F.current = !0, n.close();
+				L.current = !0, n.close();
 				return;
 			}
 			if (r.length > 65536) {
@@ -2055,7 +2437,7 @@ var wt = b(function({ sessionId: t, shellId: n, label: r, cwd: i, onExit: a, hei
 			n.send(Q(Z.STDIN, r));
 		}), r = e.onResize(({ cols: e, rows: t }) => {
 			let n = T.current;
-			n?.readyState === WebSocket.OPEN && n.send(_t(e, t));
+			n?.readyState === WebSocket.OPEN && n.send(Bt(e, t));
 		}), i = () => t.fit();
 		globalThis.addEventListener("resize", i);
 		let a = typeof ResizeObserver == "function" ? new ResizeObserver(() => t.fit()) : null;
@@ -2063,20 +2445,20 @@ var wt = b(function({ sessionId: t, shellId: n, label: r, cwd: i, onExit: a, hei
 		let o = setInterval(() => {
 			let e = T.current;
 			e?.readyState === WebSocket.OPEN && e.send(Q(Z.HEARTBEAT));
-		}, ht);
+		}, Rt);
 		return () => {
-			L.current = !0, I.current && clearTimeout(I.current), N.current && clearTimeout(N.current), clearInterval(o), globalThis.removeEventListener("resize", i), a?.disconnect(), n.dispose(), r.dispose(), St(T.current), T.current = null, e.dispose(), b.current = null;
+			z.current = !0, R.current && clearTimeout(R.current), F.current && clearTimeout(F.current), clearInterval(o), globalThis.removeEventListener("resize", i), a?.disconnect(), n.dispose(), r.dispose(), Gt(T.current), T.current = null, e.dispose(), b.current = null;
 		};
 	}, []), C(() => {
-		l && R === "idle" && H();
+		l && B === "idle" && W();
 	}, [
 		l,
-		R,
-		H
+		B,
+		W
 	]);
-	let U = x(() => {
-		F.current = !0, T.current?.close();
-	}, []), W = x(() => {
+	let G = x(() => {
+		L.current = !0, T.current?.close();
+	}, []), te = x(() => {
 		let e = T.current;
 		e?.readyState === WebSocket.OPEN && e.send(Q(Z.CLOSE));
 	}, []);
@@ -2087,80 +2469,80 @@ var wt = b(function({ sessionId: t, shellId: n, label: r, cwd: i, onExit: a, hei
 			let n = new TextEncoder().encode(e);
 			return n.length > 65536 ? !1 : (t.send(Q(Z.STDIN, n)), !0);
 		},
-		detach: U,
-		kill: W,
+		detach: G,
+		kill: te,
 		focus: () => b.current?.focus(),
 		refit: () => S.current?.fit(),
-		connect: () => void H()
+		connect: () => void W()
 	}), [
-		H,
-		U,
-		W
+		W,
+		G,
+		te
 	]);
-	let G = R === "live", K = v(g.find((e) => e.sessionId === t)) === "running" && !!g.find((e) => e.sessionId === t), re = _[G ? "ready" : R === "error" ? "error" : R === "detached" || R === "closed" ? "detached" : "connecting"];
-	return /* @__PURE__ */ A("div", {
+	let K = B === "live", q = v(g.find((e) => e.sessionId === t)) === "running" && !!g.find((e) => e.sessionId === t), ne = _[K ? "ready" : B === "error" ? "error" : B === "detached" || B === "closed" ? "detached" : "connecting"];
+	return /* @__PURE__ */ j("div", {
 		style: d ? { background: d } : void 0,
 		className: e("flex flex-col", d ? "" : "bg-terminal-bg", c ? "h-full min-h-0" : "rounded-lg overflow-hidden border border-code-border", f),
 		children: [
-			s && /* @__PURE__ */ A(m, {
-				active: K,
+			s && /* @__PURE__ */ j(m, {
+				active: q,
 				intensity: "low",
-				seed: xt(t),
+				seed: Wt(t),
 				className: "flex items-center gap-2 px-3 py-2 border-b border-code-border shrink-0",
 				"data-testid": "shell-terminal-particles",
 				children: [
-					/* @__PURE__ */ k("span", {
+					/* @__PURE__ */ A("span", {
 						className: "text-[11px] font-semibold text-code-text",
 						children: r ?? "terminal"
 					}),
-					/* @__PURE__ */ A("span", {
-						className: e("text-[10px]", G ? "text-code-green" : R === "error" ? "text-code-red" : "text-code-muted"),
-						title: re.help,
-						children: [R, B ? ` · ${B}` : ""]
+					/* @__PURE__ */ j("span", {
+						className: e("text-[10px]", K ? "text-code-green" : B === "error" ? "text-code-red" : "text-code-muted"),
+						title: ne.help,
+						children: [B, H ? ` · ${H}` : ""]
 					}),
-					/* @__PURE__ */ k("span", { className: "flex-1" }),
-					E.current && /* @__PURE__ */ k("span", {
+					/* @__PURE__ */ A("span", { className: "flex-1" }),
+					E.current && /* @__PURE__ */ A("span", {
 						className: "text-[9.5px] text-code-muted font-mono hidden md:inline",
 						children: E.current
 					}),
-					G ? /* @__PURE__ */ A(ee, { children: [/* @__PURE__ */ k("button", {
+					K ? /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A("button", {
 						"data-ui-part": "",
 						type: "button",
-						onClick: U,
+						onClick: G,
 						title: "Leave the shell running (Ctrl-])",
 						className: "text-[10px] px-2 py-0.5 rounded border border-code-border text-code-muted hover:text-code-text cursor-pointer bg-transparent",
 						children: "detach"
-					}), /* @__PURE__ */ k("button", {
+					}), /* @__PURE__ */ A("button", {
 						"data-ui-part": "",
 						type: "button",
-						onClick: W,
+						onClick: te,
 						title: "Kill the shell — it cannot be reattached",
 						className: "text-[10px] px-2 py-0.5 rounded border border-code-border text-code-muted hover:text-code-red cursor-pointer bg-transparent",
 						children: "kill"
-					})] }) : /* @__PURE__ */ k("button", {
+					})] }) : /* @__PURE__ */ A("button", {
 						"data-ui-part": "",
 						type: "button",
-						onClick: () => void H(),
-						disabled: R === "connecting",
+						onClick: () => void W(),
+						disabled: B === "connecting",
 						className: "text-[10px] px-2 py-0.5 rounded border border-code-border text-code-green hover:bg-code-panel cursor-pointer bg-transparent disabled:cursor-not-allowed disabled:opacity-50",
-						children: R === "connecting" ? "connecting" : R === "detached" || R === "closed" ? "reattach" : "connect"
+						children: B === "connecting" ? "connecting" : B === "detached" || B === "closed" ? "reattach" : "connect"
 					})
 				]
 			}),
-			!s && R !== "live" && /* @__PURE__ */ A("div", {
+			!s && B !== "live" && /* @__PURE__ */ j("div", {
 				className: "px-3 py-1 text-[10px] border-b border-code-border flex items-center gap-2 shrink-0",
-				children: [/* @__PURE__ */ A("span", {
-					className: R === "error" ? "text-code-red" : "text-code-subtle",
-					children: [R, B ? ` · ${B}` : ""]
-				}), R !== "connecting" && /* @__PURE__ */ k("button", {
+				children: [/* @__PURE__ */ j("span", {
+					className: B === "error" ? "text-code-red" : "text-code-subtle",
+					children: [B, H ? ` · ${H}` : ""]
+				}), B !== "connecting" && /* @__PURE__ */ A("button", {
 					"data-ui-part": "",
 					type: "button",
-					onClick: () => void H(),
+					onClick: () => void W(),
 					className: "text-code-green bg-transparent border-none cursor-pointer p-0 hover:underline",
-					children: R === "idle" ? "connect" : "reattach"
+					children: B === "idle" ? "connect" : "reattach"
 				})]
 			}),
-			/* @__PURE__ */ k("div", {
+			/* @__PURE__ */ A("div", {
 				ref: y,
 				"data-ui-code-surface": "terminal",
 				style: c ? void 0 : { height: o },
@@ -2168,62 +2550,70 @@ var wt = b(function({ sessionId: t, shellId: n, label: r, cwd: i, onExit: a, hei
 			})
 		]
 	});
-}), Tt = {
+}), Jt = {
 	id: "shell",
 	label: "shell",
 	description: "A real terminal on this computer.",
 	quota: "shell",
 	inputSuffix: "\n",
 	statusMode: "pty",
-	icon: /* @__PURE__ */ k(i, { size: 14 }),
+	icon: /* @__PURE__ */ A(i, { size: 14 }),
 	title: "Shell",
-	appliesTo: (e) => !We(e),
-	render: (e) => /* @__PURE__ */ k(At, { ...e })
-}, Et = {
+	appliesTo: (e) => !tt(e),
+	render: (e) => /* @__PURE__ */ A($t, { ...e })
+}, Yt = {
 	id: "tail",
 	label: "tail",
 	description: "Watch what is running here, including runs started elsewhere. Costs no shell slot.",
 	statusMode: "read-only",
-	icon: /* @__PURE__ */ k(s, { size: 14 }),
+	icon: /* @__PURE__ */ A(s, { size: 14 }),
 	title: "Activity",
-	render: ({ computer: e, registerPane: t }) => /* @__PURE__ */ k(Le, {
+	render: ({ computer: e, registerPane: t, events: n, log: r }) => /* @__PURE__ */ A(Je, {
 		computer: e,
-		registerPane: t
+		registerPane: t,
+		events: n,
+		log: r
 	})
-}, Dt = {
+}, Xt = {
 	id: "logs",
 	label: "logs",
 	title: "Bot logs",
 	description: "Follow this computer’s output as log lines. Pause, filter and search. Costs no shell slot.",
 	statusMode: "read-only",
-	icon: /* @__PURE__ */ k(r, { size: 14 }),
-	render: ({ computer: e, registerPane: t }) => /* @__PURE__ */ k(nt, {
+	icon: /* @__PURE__ */ A(r, { size: 14 }),
+	render: ({ computer: e, registerPane: t, events: n, log: r }) => /* @__PURE__ */ A(Tt, {
 		computer: e,
-		registerPane: t
+		registerPane: t,
+		events: n,
+		log: r
 	})
-}, Ot = {
+}, Zt = {
 	id: "agent",
 	label: "agent",
 	title: "Agent",
 	description: "Watch the agent’s current run step by step. Costs no shell slot.",
 	statusMode: "watching",
-	icon: /* @__PURE__ */ k(o, { size: 14 }),
-	render: ({ computer: e, registerPane: t }) => /* @__PURE__ */ k(ft, {
+	icon: /* @__PURE__ */ A(o, { size: 14 }),
+	render: ({ computer: e, registerPane: t, events: n, log: r, subject: i, paneId: a }) => /* @__PURE__ */ A(Ft, {
 		computer: e,
-		registerPane: t
+		registerPane: t,
+		events: n,
+		log: r,
+		subject: i,
+		paneId: a
 	})
-}, kt = [
-	Tt,
-	Et,
-	Dt,
-	Ot
+}, Qt = [
+	Jt,
+	Yt,
+	Xt,
+	Zt
 ];
-function At({ computer: e, paneId: t, registerPane: n }) {
+function $t({ computer: e, paneId: t, registerPane: n }) {
 	let r = D(null);
 	return C(() => (n({
 		send: (e) => r.current?.send(e) ?? !1,
 		focus: () => r.current?.focus()
-	}), () => n(null)), [n]), /* @__PURE__ */ k(wt, {
+	}), () => n(null)), [n]), /* @__PURE__ */ A(qt, {
 		ref: r,
 		sessionId: e.sessionId,
 		shellId: t,
@@ -2235,14 +2625,14 @@ function At({ computer: e, paneId: t, registerPane: n }) {
 }
 //#endregion
 //#region src/components/compute/context/ComputeContext.tsx
-var jt = y(null);
-function Mt({ children: e, client: t, clientOptions: n, computers: r, useFixtures: i = !0, pollIntervalMs: a = 5e3, canManage: o = !1, enabled: s = !0, models: c, projects: l, paneKinds: u = kt, onNotify: d }) {
-	let f = E(() => t ?? M(n), [t, n]), p = B({
+var en = y(null);
+function tn({ children: e, client: t, clientOptions: n, computers: r, useFixtures: i = !0, pollIntervalMs: a = 5e3, canManage: o = !1, enabled: s = !0, models: c, projects: l, paneKinds: u = Qt, onNotify: d }) {
+	let f = E(() => t ?? P(n), [t, n]), p = H({
 		client: f,
 		pollIntervalMs: s ? a : 0,
 		enabled: s,
 		...r ? { computers: r } : {},
-		...i ? { fixtures: be } : {}
+		...i ? { fixtures: ye } : {}
 	}), m = h({
 		client: f,
 		enabled: s,
@@ -2257,7 +2647,7 @@ function Mt({ children: e, client: t, clientOptions: n, computers: r, useFixture
 		return f.getStatus().then((t) => {
 			e || (y(t), x(null));
 		}).catch((t) => {
-			e || (x(t instanceof Error ? t.message : "Runtime status unavailable"), i && y(xe));
+			e || (x(t instanceof Error ? t.message : "Runtime status unavailable"), i && y(be));
 		}), () => {
 			e = !0;
 		};
@@ -2266,13 +2656,13 @@ function Mt({ children: e, client: t, clientOptions: n, computers: r, useFixture
 		i,
 		s
 	]), C(() => {
-		p.source === "fixture" || p.isLoading || oe(p.computers.map((e) => e.sessionId));
+		p.source === "fixture" || p.isLoading || ae(p.computers.map((e) => e.sessionId));
 	}, [
 		p.computers,
 		p.source,
 		p.isLoading
 	]);
-	let S = c ?? Se, w = E(() => {
+	let S = c ?? xe, w = E(() => {
 		let e = v?.allowedModels;
 		return !e || e.length === 0 ? S : S.filter((t) => e.includes(t.id));
 	}, [S, v?.allowedModels]), T = E(() => ({
@@ -2306,18 +2696,18 @@ function Mt({ children: e, client: t, clientOptions: n, computers: r, useFixture
 		u,
 		d
 	]);
-	return /* @__PURE__ */ k(jt.Provider, {
+	return /* @__PURE__ */ A(en.Provider, {
 		value: T,
 		children: e
 	});
 }
 function $() {
-	let e = S(jt);
+	let e = S(en);
 	if (!e) throw Error("useCompute must be used within a ComputeProvider");
 	return e;
 }
-function Nt() {
-	return S(jt);
+function nn() {
+	return S(en);
 }
 //#endregion
-export { xe as $, Ze as A, Be as B, Je as C, L as Ct, it as D, $e as E, Ve as F, Oe as G, Me as H, He as I, De as J, Ee as K, ze as L, Ge as M, qe as N, at as O, Re as P, Se as Q, We as R, Qe as S, F as St, Ye as T, X as U, Le as V, ke as W, be as X, je as Y, Ce as Z, _t as _, ge as _t, kt as a, ue as at, ft as b, N as bt, Et as c, se as ct, ht as d, pe as dt, we as et, pt as f, he as ft, Q as g, ie as gt, vt as h, ve as ht, Ot as i, fe as it, Ke as j, Xe as k, wt as l, oe as lt, Z as m, me as mt, $ as n, le as nt, Dt as o, ae as ot, gt as p, ye as pt, Ae as q, Nt as r, _e as rt, Tt as s, ce as st, Mt as t, H as tt, mt as u, de as ut, yt as v, B as vt, rt as w, M as wt, nt as x, P as xt, bt as y, I as yt, Ue as z };
+export { De as $, bt as A, L as At, it as B, _t as C, _e as Ct, Dt as D, R as Dt, St as E, H as Et, ct as F, tt as G, Qe as H, ut as I, Je as J, et as K, dt as L, ft as M, P as Mt, ot as N, Ot as O, F as Ot, at as P, Oe as Q, rt as R, xt as S, pe as St, vt as T, he as Tt, $e as U, Ye as V, Xe as W, je as X, Le as Y, Re as Z, Bt as _, ae as _t, Qt as a, Se as at, Ft as b, me as bt, Yt as c, Ce as ct, Rt as d, ge as dt, Te as et, It as f, de as ft, Q as g, oe as gt, Vt as h, se as ht, Zt as i, ye as it, st as j, z as jt, yt as k, I as kt, qt as l, W as lt, Z as m, ie as mt, $ as n, Ee as nt, Xt as o, xe as ot, zt as p, le as pt, Ze as q, nn as r, Ae as rt, Jt as s, be as st, tn as t, ke as tt, Lt as u, ce as ut, Ht as v, ue as vt, Et as w, re as wt, Tt as x, ve as xt, Ut as y, fe as yt, nt as z };

@@ -1,5 +1,12 @@
 import { JSX } from 'react';
 
+/**
+ * A believable loudness of someone talking at `ms`: syllables inside phrases,
+ * with a breath between them. The same time always gives the same level, so a
+ * story and a picture can use it in place of a microphone.
+ */
+export declare function simulateVoiceLevel(ms: number): number;
+
 /** Most candidates a choice card shows. */
 export declare const VOICE_CHOICE_MAX = 10;
 
@@ -13,6 +20,8 @@ export declare const VOICE_PHASES: readonly VoicePhase[];
 
 /** The window width under which `cardPresentation="auto"` opens a sheet. */
 export declare const VOICE_SHEET_QUERY = "(max-width: 39.99rem)";
+
+export declare const VOICE_WAVE_STATES: readonly VoiceWaveState[];
 
 export declare function VoiceActivityRing({ level, outputLevel, phase, size, label, className, 'data-testid': testId, }: VoiceActivityRingProps): JSX.Element;
 
@@ -223,6 +232,56 @@ export declare interface VoiceDockProps {
 
 export declare type VoiceDockSize = 'footer' | 'panel';
 
+/**
+ * Hold to talk, with the living wave in it. Hold it with the pointer, or with
+ * Space or Enter while it has the focus; Escape drops what was said. An
+ * activation that is neither (a screen reader's "click") starts talking and
+ * the next one ends it.
+ */
+export declare function VoiceHoldButton({ state, level, onHoldStart, onHoldEnd, label, showLabel, size, simulate, disabled, disabledReason, className, 'data-testid': testId, }: VoiceHoldButtonProps): JSX.Element;
+
+export declare interface VoiceHoldButtonProps {
+    /**
+     * What the voice is doing. While the button is held it shows `listening`
+     * whatever this says. Default `rest`.
+     */
+    state?: VoiceWaveState;
+    /** Loudness 0 to 1, a value or a function read per frame. See `VoiceWave`. */
+    level?: VoiceLevel;
+    /** The person began to talk. */
+    onHoldStart?: (source: VoiceHoldSource) => void;
+    /** The person let go. */
+    onHoldEnd?: (end: VoiceHoldEnd) => void;
+    /** What the button does, as its name. Default `Hold to talk`. */
+    label?: string;
+    /** Shows the name of the state beside the wave. Default false: the wave alone. */
+    showLabel?: boolean;
+    /** `sm` is 26px high, for an instruction line; `md` 32px; `lg` 44px. Default `sm`. */
+    size?: VoiceHoldButtonSize;
+    /** No microphone: a made-up voice moves the wave, and letting go plays a short think and answer. For stories, demos and pictures. */
+    simulate?: boolean;
+    disabled?: boolean;
+    /** Why it is disabled, as its tooltip. */
+    disabledReason?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
+export declare type VoiceHoldButtonSize = 'sm' | 'md' | 'lg';
+
+export declare interface VoiceHoldEnd {
+    /** True for Escape, a lost pointer, a lost focus or a button that went away: do not send. */
+    cancelled: boolean;
+    /** How long it was held. A host may treat a very short hold as a slip. */
+    heldMs: number;
+    source: VoiceHoldSource;
+}
+
+export declare type VoiceHoldSource = 'pointer' | 'keyboard' | 'click';
+
+/** A loudness, or a function read once per frame, so a meter need not re-render React. */
+export declare type VoiceLevel = number | (() => number);
+
 export declare interface VoiceLine {
     role: 'you' | 'assistant';
     text: string;
@@ -369,6 +428,46 @@ export declare interface VoiceTurnStripProps {
 }
 
 export declare type VoiceTurnStripSize = 'footer' | 'panel';
+
+/**
+ * The living mark of a voice: soft dots along a moving wave that fades out
+ * along its length. It drifts at rest, follows the sound level while listening
+ * and speaking, and sends a bright knot to and fro while thinking. From a 20px
+ * glyph in a button to a 200px strip.
+ *
+ * All waves share one frame loop; one that is off screen, in a hidden tab or
+ * `off` takes no part in it. Under `prefers-reduced-motion` each state is one
+ * still picture.
+ */
+export declare function VoiceWave({ state, level, width, height, tone, label, className, 'data-testid': testId, }: VoiceWaveProps): JSX.Element;
+
+export declare interface VoiceWaveProps {
+    /** Default `rest`, a quiet drift. */
+    state?: VoiceWaveState;
+    /**
+     * Loudness 0 to 1, followed while `listening` and `speaking`. A function is
+     * read once per frame, so a microphone meter need not re-render React.
+     */
+    level?: VoiceLevel;
+    /** Size in CSS px (a number) or any CSS length. Absent, the wave fills its parent. */
+    width?: number | string;
+    height?: number | string;
+    /**
+     * `theme` (default) draws in the host's primary and info colours; `current`
+     * in the text colour around it, for a wave on a filled button.
+     */
+    tone?: 'theme' | 'current';
+    /** Names the wave for a screen reader. Absent, it is decoration and hidden from one. */
+    label?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
+/** What the wave says: at rest, hearing you, working, talking, or switched off. */
+export declare type VoiceWaveState = 'off' | 'rest' | 'listening' | 'thinking' | 'speaking';
+
+/** The wave for a voice session's phase. */
+export declare function voiceWaveState(phase: VoicePhase): VoiceWaveState;
 
 export { }
 

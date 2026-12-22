@@ -2081,6 +2081,18 @@
   opacity: 0.55;
 }
 
+/* In a lab dressed as the host, a pane's text is the host's ink. On a light
+   page the night sky under it made that ink unreadable, so there the ground is
+   the pane's own and the stars are drawn as faint ink. */
+[data-lab-chrome="app"] .uic-rising-particles {
+  background: none;
+  filter: invert(1) opacity(0.28);
+}
+[data-theme="dark"] [data-lab-chrome="app"] .uic-rising-particles {
+  background: radial-gradient(ellipse at bottom, rgb(17, 29, 43) 0%, rgb(9, 10, 15) 100%);
+  filter: none;
+}
+
 .uic-particles-in {
   animation: uic-particles-fade 250ms ease-out;
 }

@@ -28,7 +28,7 @@ import { COMPUTE_STATUS, statusOf } from '../lib/status';
 import { MAX_SHELLS } from '../lib/dockStore';
 import {
   defaultKindFor, kindsFor, nextKind, quotaUsage, resolveKind,
-  type PaneHandle, type PaneKind, type PaneKindRegistry,
+  type AgentLogDetail, type PaneHandle, type PaneKind, type PaneKindContext, type PaneKindRegistry,
 } from '../lib/paneKinds';
 import { summarizeFleet } from '../lib/fleetSummary';
 import {
@@ -44,6 +44,9 @@ import {
 } from '../lib/keymap';
 import { chromeVarsFor, type ChromeTone } from '../lib/chromeTokens';
 import type { Direction, PaneLeaf } from '../lib/paneTree';
+import { viewRows, type LabPaneSpec, type LabView, type LabViewChange } from '../lib/labView';
+import { AGENT_RUN_STATUS } from '../lib/agentRun';
+import { PaneField } from './PaneField';
 import { LabRail } from './LabRail';
 import { LabChooser } from './LabChooser';
 import { PaneTreeView } from './PaneTreeView';
@@ -59,6 +62,17 @@ export interface LabInstruction {
   /** The computers in scope, laptops included — the host decides what reaches them. */
   computers: Computer[];
   scope: LabInstructionScope;
+  /** The focused pane, when the host holds the layout (`view`): who the words are for where several agents share a computer. */
+  pane?: LabPaneSpec;
+  /** Set when the instruction line points at something with no pane (`instructionTarget`). */
+  target?: LabInstructionTarget;
+}
+
+/** Something an instruction can be for that has no pane: a run's coordinator. */
+export interface LabInstructionTarget {
+  id: string;
+  /** Reads after "Instruction for". */
+  label: string;
 }
 
 // Defined beside the shared route so the Nudge bar and the Agent pane's reply
@@ -165,6 +179,48 @@ export interface ComputerLabProps {
    * `ComputerWorkspace` is this with its own height. Default false.
    */
   single?: boolean;
+  /**
+   * The layout, held by the host (`workspace` appearance): which panes are
+   * open, what each shows, which has the focus, which is expanded, and the
+   * arrangement. The lab draws it and reports every change a person makes
+   * through `onViewChange`; pass the new view back. Nothing is read from or
+   * written to the saved layout, there is one window, panes stay mounted when
+   * others open and close, and past two rows the field scrolls. A focus that
+   * the host sets moves the border and leaves the keyboard where it is, so a
+   * tree beside the lab can be walked with the arrow keys.
+   *
+   * A pane's identity is its `id`, not its computer: several panes may run on
+   * one computer, each with its own `events` and `subject` (see `agentRunPane`).
+   */
+  view?: LabView;
+  onViewChange?: (view: LabView, change: LabViewChange) => void;
+  /** With `view`: what to show when no pane is open. */
+  emptyPanes?: ReactNode;
+  /**
+   * `results` keeps what each tool call printed: a failed one in the error
+   * colour, a finished one shown finished, each command one line that opens
+   * whole on a click. `steps` (default) lists the calls alone.
+   */
+  agentLog?: AgentLogDetail;
+  /** Workspace panes: false leaves out a model or cost nobody reported, in place of `$—`. Default true. */
+  showUnknownFacts?: boolean;
+  /**
+   * Workspace panes: false leaves out the word on how a pane is attached
+   * (`watching`, `read-only`). A terminal still says `PTY`, since it holds one
+   * of the shells. Default true.
+   */
+  showPaneMode?: boolean;
+  /** Workspace instruction line: a control before Send, such as a `VoiceHoldButton`. */
+  instructionAccessory?: ReactNode;
+  /** The instruction line's words, held by the host: spoken words appear here as they are heard. Absent, the lab holds them. */
+  instructionText?: string;
+  onInstructionTextChange?: (text: string) => void;
+  /**
+   * Point the instruction line at something with no pane. The line names it,
+   * `onInstruct` gets it as `target` with no computers, and no pane wears the
+   * focus border. Clear it when `onViewChange` reports a `focus`.
+   */
+  instructionTarget?: LabInstructionTarget | null;
   className?: string;
 }
 
@@ -182,6 +238,16 @@ export function ComputerLab({
   headerActions,
   onInstruct,
   single = false,
+  view: hostView,
+  onViewChange,
+  emptyPanes,
+  agentLog = 'steps',
+  showUnknownFacts = true,
+  showPaneMode = true,
+  instructionAccessory,
+  instructionText,
+  onInstructionTextChange,
+  instructionTarget = null,
   className,
 }: ComputerLabProps) {
   const { client, computers, canManage, create, models, notify, refresh, paneKinds, projects } = useCompute();
@@ -191,8 +257,10 @@ export function ComputerLab({
     (computer: Computer | null | undefined) => defaultKindFor(paneKinds, computer)?.id ?? defaultKindId,
     [paneKinds, defaultKindId],
   );
-  const layout = useLabLayout();
   const workspace = appearance === 'workspace';
+  // The classic lab draws only what its own saved layout can say.
+  const view = workspace ? hostView : undefined;
+  const layout = useLabLayout(view ? { view, onViewChange } : undefined);
   const [statusFilter, setStatusFilter] = useState<ComputeStatus | null>(null);
   const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(() => new Set());
   const [instructMode, setInstructMode] = useState<'nudge' | 'type'>('nudge');
@@ -200,7 +268,12 @@ export function ComputerLab({
   const [instructing, setInstructing] = useState(false);
 
   const [broadcast, setBroadcast] = useState(false);
-  const [broadcastText, setBroadcastText] = useState('');
+  const [ownText, setOwnText] = useState('');
+  const broadcastText = instructionText ?? ownText;
+  const setBroadcastText = useCallback((text: string) => {
+    setOwnText(text);
+    onInstructionTextChange?.(text);
+  }, [onInstructionTextChange]);
   const [showAllActivity, setShowAllActivity] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const [showChooser, setShowChooser] = useState(false);
@@ -210,15 +283,51 @@ export function ComputerLab({
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  /** With a host's `view`: the next change of focus came from a lab command, so the keyboard follows it. */
+  const movedHere = useRef(false);
 
   const byId = useMemo(() => new Map(computers.map((c) => [c.id, c])), [computers]);
   const activePane = layout.panes.find((p) => p.id === layout.activePaneId) ?? layout.panes[0] ?? null;
-  const activeComputer = activePane ? (byId.get(activePane.computerId) ?? null) : null;
+
+  /**
+   * The computer a pane is drawn as. A pane about an agent takes its name,
+   * state and numbers from the agent: the computer's own (its last result,
+   * its spend) belong to everything that ran there.
+   */
+  const specs = useMemo(() => new Map((view?.panes ?? []).map((p) => [p.id, p])), [view]);
+  const paneComputer = useCallback((pane: PaneLeaf): Computer | null => {
+    const box = byId.get(pane.computerId) ?? null;
+    const subject = specs.get(pane.id)?.subject;
+    if (!subject) return box;
+    return {
+      id: box?.id ?? pane.id,
+      sessionId: box?.sessionId ?? '',
+      createdAt: subject.startedAt ?? box?.createdAt ?? '',
+      // Without a computer there is no shell to offer, as on a laptop.
+      kind: box ? box.kind ?? 'microvm' : 'local',
+      label: subject.name,
+      status: subject.state ? AGENT_RUN_STATUS[subject.state] : box ? statusOf(box) : 'idle',
+      ...(subject.model ? { activeModel: subject.model } : {}),
+      ...(subject.costUsd != null ? { spendUsd: subject.costUsd } : {}),
+      ...(subject.task ? { currentTask: subject.task } : {}),
+    };
+  }, [byId, specs]);
+  const activeComputer = activePane ? paneComputer(activePane) : null;
+  /** The real machines behind a pane, for whoever routes an instruction. */
+  const activeBox = activePane ? (byId.get(activePane.computerId) ?? null) : null;
 
   // Shells are the scarce resource: each holds a real PTY against the
   // runtime's quota. Which kinds cost one is declared by the kind itself, so
   // a host-registered kind is metered without this file knowing about it.
-  const shellPanes = quotaUsage(paneKinds, layout.panes.map((p) => p.kindId), 'shell');
+  const paneKindOf = (pane: PaneLeaf): PaneKind | null => {
+    const computer = paneComputer(pane);
+    const resolved = view && !pane.kindId ? defaultKindFor(paneKinds, computer) : resolveKind(paneKinds, pane.kindId);
+    if (resolved && computer && resolved.appliesTo && !resolved.appliesTo(computer)) {
+      return defaultKindFor(paneKinds, computer);
+    }
+    return resolved;
+  };
+  const shellPanes = quotaUsage(paneKinds, layout.panes.map((p) => (view ? paneKindOf(p)?.id ?? p.kindId : p.kindId)), 'shell');
 
   // Seed once the fleet is actually known. Keyed on `open` alone this fired
   // before the first fetch resolved, seeded with null, and never ran again —
@@ -231,9 +340,9 @@ export function ComputerLab({
   const firstComputerId = linked ?? computers[0]?.id ?? null;
   const firstKindId = kindIdFor(firstComputerId ? byId.get(firstComputerId) : null);
   useEffect(() => {
-    if (!open || hasWindows || !firstComputerId) return;
+    if (!open || view || hasWindows || !firstComputerId) return;
     layout.ensureSeeded(firstComputerId, firstKindId);
-  }, [open, hasWindows, firstComputerId, firstKindId, layout.ensureSeeded]);
+  }, [open, view, hasWindows, firstComputerId, firstKindId, layout.ensureSeeded]);
 
   // Land a deep link. Fires per distinct id — following one link, moving away,
   // then following the same link again re-lands you, which is what a link
@@ -241,14 +350,14 @@ export function ComputerLab({
   const landedRef = useRef<string | null>(null);
   const { focusPane, setPaneComputer, panes: layoutPanes, activePaneId } = layout;
   useEffect(() => {
-    if (!open || !linked) return;
+    if (!open || view || !linked) return;
     if (landedRef.current === linked) return;
     const existing = layoutPanes.find((p) => p.computerId === linked);
     if (existing) focusPane(existing.id);
     else if (activePaneId) setPaneComputer(activePaneId, linked);
     else return;   // nothing to land in yet — try again once a pane exists
     landedRef.current = linked;
-  }, [open, linked, layoutPanes, activePaneId, focusPane, setPaneComputer]);
+  }, [open, view, linked, layoutPanes, activePaneId, focusPane, setPaneComputer]);
 
   // Closing the lab forgets where a link put you, so reopening from the same
   // link lands again rather than silently doing nothing.
@@ -327,7 +436,7 @@ export function ComputerLab({
         detail: 'The rest were not connected.',
       });
     }
-  }, [broadcastText, targets, notify, deliverToPanes]);
+  }, [broadcastText, setBroadcastText, targets, notify, deliverToPanes]);
 
   // ── Workspace instruction bar ───────────────────────────────────────────
   // The same composer, aimed by scope rather than by a broadcast toggle. Two
@@ -338,8 +447,9 @@ export function ComputerLab({
   const scopedComputers = useMemo(() => {
     if (scope === 'all') return computers;
     if (scope === 'selected') return computers.filter((c) => selectedIds.has(c.id));
-    return activeComputer ? [activeComputer] : [];
-  }, [scope, computers, selectedIds, activeComputer]);
+    if (instructionTarget) return [];
+    return activeBox ? [activeBox] : [];
+  }, [scope, computers, selectedIds, activeBox, instructionTarget]);
 
   const scopedPanes = useMemo(() => {
     if (scope === 'focused') return activePane ? [activePane] : [];
@@ -358,16 +468,26 @@ export function ComputerLab({
    * at that pane's computer alone.
    */
   const paneInstruct = useCallback<LabInstructRoute>(
-    (text, targetComputers) => (onInstruct
-      ? onInstruct({ text, computers: [...targetComputers], scope: 'focused' })
-      : runAsTasks(text, targetComputers)),
-    [onInstruct, runAsTasks],
+    (text, targetComputers, paneId) => {
+      if (!onInstruct) return runAsTasks(text, targetComputers);
+      const pane = paneId ? specs.get(paneId) : undefined;
+      const box = pane ? byId.get(pane.computerId ?? '') : undefined;
+      return onInstruct({
+        text, computers: pane ? (box ? [box] : []) : [...targetComputers], scope: 'focused', ...(pane ? { pane } : {}),
+      });
+    },
+    [onInstruct, runAsTasks, specs, byId],
   );
+
+  // Words for a target or for one agent's pane go to that, not to a computer.
+  const focusedSpec = scope === 'focused' && activePane ? specs.get(activePane.id) : undefined;
+  const addressee = scope !== 'focused' ? null : instructionTarget?.label ?? focusedSpec?.subject?.name ?? null;
+  const typing = instructMode === 'type' && !(scope === 'focused' && instructionTarget);
 
   const sendInstruction = useCallback(async () => {
     const text = broadcastText.trim();
     if (!text || instructing) return;
-    if (instructMode === 'type') {
+    if (typing) {
       if (scopedPanes.length === 0) {
         notify({ tone: 'info', title: 'No open pane to type into', detail: 'Open a pane on one of these computers first.' });
         return;
@@ -383,17 +503,24 @@ export function ComputerLab({
       }
       return;
     }
-    if (scopedComputers.length === 0) return;
+    if (scopedComputers.length === 0 && addressee == null) return;
     setInstructing(true);
     try {
       const outcome = onInstruct
-        ? await onInstruct({ text, computers: scopedComputers, scope })
+        ? await onInstruct({
+          text,
+          computers: scopedComputers,
+          scope,
+          ...(scope === 'focused' && instructionTarget ? { target: instructionTarget } : focusedSpec ? { pane: focusedSpec } : {}),
+        })
         : await runAsTasks(text, scopedComputers);
-      const delivered = outcome?.delivered ?? scopedComputers.length;
+      const delivered = outcome?.delivered ?? (addressee == null ? scopedComputers.length : 1);
       if (delivered > 0) setBroadcastText('');
       notify({
         tone: delivered > 0 ? 'success' : 'error',
-        title: delivered > 0
+        title: addressee != null
+          ? delivered > 0 ? `Sent to ${addressee}` : `${addressee} did not take that`
+          : delivered > 0
           ? `Sent to ${delivered} of ${scopedComputers.length} ${scopedComputers.length === 1 ? 'computer' : 'computers'}`
           : 'No computer took that',
         ...(outcome?.detail ? { detail: outcome.detail } : {}),
@@ -406,8 +533,8 @@ export function ComputerLab({
       setInstructing(false);
     }
   }, [
-    broadcastText, instructing, instructMode, scopedPanes, scopedComputers, scope, onInstruct, runAsTasks,
-    deliverToPanes, notify,
+    broadcastText, setBroadcastText, instructing, typing, scopedPanes, scopedComputers, scope, onInstruct, runAsTasks,
+    deliverToPanes, notify, addressee, instructionTarget, focusedSpec,
   ]);
 
   const splitWith = useCallback(
@@ -475,6 +602,10 @@ export function ComputerLab({
     // A dialog owns the keyboard while it is up; stealing it back would make
     // the chooser impossible to type in.
     if (showChooser || showHelp) return;
+    // A focus the host set is a border, not a grab: the person may be in the
+    // tree beside the lab, or speaking.
+    if (view && !movedHere.current) return;
+    movedHere.current = false;
     const paneId = layout.activePaneId;
     const frame = requestAnimationFrame(() => panesRef.current.get(paneId)?.handle.focus?.());
     return () => cancelAnimationFrame(frame);
@@ -482,6 +613,7 @@ export function ComputerLab({
 
   const run = useCallback(
     (command: LabCommand) => {
+      movedHere.current = true;
       const moves: Partial<Record<LabCommand, Direction>> = {
         'focus-left': 'left', 'focus-right': 'right', 'focus-up': 'up', 'focus-down': 'down',
       };
@@ -618,10 +750,10 @@ export function ComputerLab({
 
   // One composer element serves both bars: a second textarea would be a
   // second focus target for the `focus-composer` / `leave-pane` commands.
-  const instructionPlaceholder = instructMode === 'type'
+  const instructionPlaceholder = typing
     ? `Type into ${scopedPanes.length} ${scopedPanes.length === 1 ? 'pane' : 'panes'} — ⏎ to send`
     : scope === 'focused'
-      ? `Instruction for ${activeComputer?.label ?? 'the focused computer'} — ⏎ to send`
+      ? `Instruction for ${addressee ?? activeComputer?.label ?? 'the focused computer'} — ⏎ to send`
       : `Instruction for ${scopedComputers.length} ${scopedComputers.length === 1 ? 'computer' : 'computers'} — ⏎ to send`;
   const composer = (
     <textarea
@@ -660,17 +792,8 @@ export function ComputerLab({
 
   if (workspace) {
     const summary = summarizeFleet(computers);
-    const paneComputer = (pane: PaneLeaf) => byId.get(pane.computerId) ?? null;
-    const paneKindOf = (pane: PaneLeaf): PaneKind | null => {
-      const computer = paneComputer(pane);
-      const resolved = resolveKind(paneKinds, pane.kindId);
-      if (resolved && computer && resolved.appliesTo && !resolved.appliesTo(computer)) {
-        return defaultKindFor(paneKinds, computer);
-      }
-      return resolved;
-    };
     const windowSections: DropdownMenuSection[] = [
-      {
+      ...(view ? [] : [{
         label: 'Windows',
         items: [
           ...layout.windows.map((w, i) => ({
@@ -686,9 +809,10 @@ export function ComputerLab({
             },
           },
         ],
-      },
+      }]),
       {
         items: [
+          ...(view && layout.panes.length > 1 ? [{ label: 'Arrange as a grid', onSelect: () => layout.arrange('grid') }] : []),
           ...(single ? [] : [{ label: 'Jump to a computer…', trailing: chord('jump') ?? undefined, onSelect: () => setShowChooser(true) }]),
           { label: 'Arrange side by side', onSelect: () => layout.arrange('columns') },
           { label: 'Keyboard shortcuts', trailing: chord('help') ?? undefined, onSelect: () => setShowHelp(true) },
@@ -705,8 +829,69 @@ export function ComputerLab({
       selected: selectedIds.size,
       all: computers.length,
     };
-    const targetCount = instructMode === 'type' ? scopedPanes.length : scopedComputers.length;
+    const targetCount = typing ? scopedPanes.length : addressee != null ? 1 : scopedComputers.length;
     const scopedIds = new Set(scopedComputers.map((c) => c.id));
+
+    const renderPane = (pane: PaneLeaf) => {
+      const computer = paneComputer(pane);
+      const kind = paneKindOf(pane);
+      const isActive = pane.id === layout.activePaneId && !(scope === 'focused' && instructionTarget);
+      const spec = specs.get(pane.id);
+      if (!computer || !kind) {
+        return (
+          <div className="flex-1 flex items-center justify-center rounded-lg border border-border bg-surface text-[12px] text-text-tertiary">
+            {computer ? 'No pane kind is registered.' : 'This computer is gone.'}
+          </div>
+        );
+      }
+      return (
+        <WorkspacePane
+          key={pane.id}
+          computer={computer}
+          kind={kind}
+          kinds={kindsFor(paneKinds, computer)}
+          onSwitchKind={(target) => {
+            if (layout.activePaneId !== pane.id) layout.focusPane(pane.id);
+            switchKind(pane.id, kind.id, target);
+          }}
+          active={isActive}
+          zoomed={layout.zoomedPaneId === pane.id}
+          broadcasting={scope !== 'focused' && scopedIds.has(computer.id)}
+          models={models}
+          onFocus={() => { if (!isActive) layout.focusPane(pane.id); }}
+          onClose={() => {
+            if (layout.activePaneId !== pane.id) layout.focusPane(pane.id);
+            layout.closeActivePane();
+          }}
+          onToggleZoom={() => {
+            if (layout.activePaneId !== pane.id) layout.focusPane(pane.id);
+            layout.toggleZoom();
+          }}
+          moreSections={[{
+            items: [
+              { label: 'Split right', onSelect: () => layout.split('row', pane.computerId, kind.id) },
+              { label: 'Split down', onSelect: () => layout.split('column', pane.computerId, kind.id) },
+              ...(view ? [] : [{ label: 'Open in a new window', onSelect: () => layout.newWindow(pane.computerId, kind.id) }]),
+            ],
+          }]}
+          state={spec?.subject?.state}
+          showUnknown={showUnknownFacts}
+          mode={showPaneMode || kind.quota ? undefined : null}
+        >
+          <WorkspacePaneBody
+            kind={kind}
+            paneId={pane.id}
+            computer={computer}
+            active={isActive}
+            onRegisterPane={registerPane}
+            onSettled={() => void refresh()}
+            events={spec?.events}
+            subject={spec?.subject}
+            log={agentLog}
+          />
+        </WorkspacePane>
+      );
+    };
 
     return (
       <LabInstructContext.Provider value={paneInstruct}>
@@ -717,6 +902,7 @@ export function ComputerLab({
           : { role: 'region' as const })}
         aria-label="Computer Lab"
         data-appearance="workspace"
+        data-lab-chrome={chromeTone}
         {...(single ? { 'data-single': '' } : {})}
         style={chromeVars}
         className={cn(
@@ -789,12 +975,15 @@ export function ComputerLab({
             <LabPaneToolbar
               panes={layout.panes.map((p) => ({
                 id: p.id,
-                label: byId.get(p.computerId)?.label ?? 'gone',
+                label: paneComputer(p)?.label ?? 'gone',
                 kind: paneKindOf(p)?.title ?? paneKindOf(p)?.label ?? p.kindId,
                 active: p.id === layout.activePaneId,
               }))}
               onFocusPane={layout.focusPane}
-              onAddPane={() => splitWith(layout.panes.length % 2 === 1 ? 'row' : 'column')}
+              onAddPane={() => {
+                if (view && activePane) layout.newWindow(activePane.computerId, activePane.kindId);
+                else splitWith(layout.panes.length % 2 === 1 ? 'row' : 'column');
+              }}
               canAddPane={!!activePane}
               shellsOpen={shellPanes}
               maxShells={MAX_SHELLS}
@@ -805,7 +994,16 @@ export function ComputerLab({
             />
 
             <div className="flex-1 min-h-0 flex px-2 pb-2">
-              {layout.activeWindow && activePane ? (
+              {layout.activeWindow && activePane ? (view ? (
+                <PaneField
+                  className="flex-1 h-full"
+                  node={layout.activeWindow.root}
+                  expandedPaneId={layout.zoomedPaneId}
+                  rows={viewRows(view.arrangement ?? 'grid', layout.panes.length)}
+                  onRatioChange={layout.resize}
+                  renderLeaf={renderPane}
+                />
+              ) : (
                 <PaneTreeView
                   className="flex-1 h-full"
                   gutter="roomy"
@@ -813,65 +1011,15 @@ export function ComputerLab({
                   activePaneId={layout.activePaneId}
                   zoomedPaneId={layout.zoomedPaneId}
                   onRatioChange={layout.resize}
-                  renderLeaf={(pane) => {
-                    const computer = paneComputer(pane);
-                    const kind = paneKindOf(pane);
-                    const isActive = pane.id === layout.activePaneId;
-                    if (!computer || !kind) {
-                      return (
-                        <div className="flex-1 flex items-center justify-center rounded-lg border border-border bg-surface text-[12px] text-text-tertiary">
-                          {computer ? 'No pane kind is registered.' : 'This computer is gone.'}
-                        </div>
-                      );
-                    }
-                    return (
-                      <WorkspacePane
-                        key={pane.id}
-                        computer={computer}
-                        kind={kind}
-                        kinds={kindsFor(paneKinds, computer)}
-                        onSwitchKind={(target) => {
-                          layout.focusPane(pane.id);
-                          switchKind(pane.id, kind.id, target);
-                        }}
-                        active={isActive}
-                        zoomed={layout.zoomedPaneId === pane.id}
-                        broadcasting={scope !== 'focused' && scopedIds.has(computer.id)}
-                        models={models}
-                        onFocus={() => { if (!isActive) layout.focusPane(pane.id); }}
-                        onClose={() => {
-                          layout.focusPane(pane.id);
-                          layout.closeActivePane();
-                        }}
-                        onToggleZoom={() => {
-                          layout.focusPane(pane.id);
-                          layout.toggleZoom();
-                        }}
-                        moreSections={[{
-                          items: [
-                            { label: 'Split right', onSelect: () => layout.split('row', computer.id, kind.id) },
-                            { label: 'Split down', onSelect: () => layout.split('column', computer.id, kind.id) },
-                            { label: 'Open in a new window', onSelect: () => layout.newWindow(computer.id, kind.id) },
-                          ],
-                        }]}
-                      >
-                        <WorkspacePaneBody
-                          kind={kind}
-                          paneId={pane.id}
-                          computer={computer}
-                          active={isActive}
-                          onRegisterPane={registerPane}
-                          onSettled={() => void refresh()}
-                        />
-                      </WorkspacePane>
-                    );
-                  }}
+                  renderLeaf={renderPane}
                 />
-              ) : (
+              )) : view && emptyPanes != null ? emptyPanes : (
                 <div className="flex-1 flex flex-col items-center justify-center gap-3 text-center rounded-lg border border-dashed border-border">
-                  <div className="text-[14px] font-semibold text-text-primary">No computers in the lab</div>
+                  <div className="text-[14px] font-semibold text-text-primary">{view ? 'No pane open' : 'No computers in the lab'}</div>
                   <div className="text-[12px] text-text-secondary max-w-sm">
-                    {canManage
+                    {view
+                      ? 'What you open appears here.'
+                      : canManage
                       ? 'Start a computer and it opens here in a pane.'
                       : 'Nothing in the fleet is shared with you yet.'}
                   </div>
@@ -930,6 +1078,7 @@ export function ComputerLab({
                 </>}
                 <span aria-hidden="true" className="font-mono text-[12px] text-text-tertiary pl-1">&gt;</span>
                 {composer}
+                {instructionAccessory}
                 <button
                   data-ui-part=""
                   type="button"
@@ -943,7 +1092,7 @@ export function ComputerLab({
                 </button>
               </div>
               <div data-testid="lab-instruction-caption" className="px-1 pt-0.5 text-xs text-text-tertiary tabular-nums">
-                {instructMode === 'type' ? 'Shell input' : 'Agent instruction'} · {targetCount} {targetCount === 1 ? 'target' : 'targets'}
+                {typing ? 'Shell input' : 'Agent instruction'} · {targetCount} {targetCount === 1 ? 'target' : 'targets'}
                 {instructing && ' · sending…'}
               </div>
             </div>
@@ -983,6 +1132,7 @@ export function ComputerLab({
         ? { role: 'dialog' as const, 'aria-modal': true }
         : { role: 'region' as const })}
       aria-label="Computer Lab"
+      data-lab-chrome={chromeTone}
       // In app tone the remap sits on the ROOT and inherits everywhere —
       // panes included. That is the point now, not a hazard: the terminal
       // follows day and night with the app (an explicit product decision
@@ -1481,8 +1631,8 @@ function LabPane({
 
 /** A kind's body, publishing its handle under the kind it was rendered as. */
 function WorkspacePaneBody({
-  kind, paneId, computer, active, onRegisterPane, onSettled,
-}: {
+  kind, paneId, computer, active, onRegisterPane, onSettled, events, subject, log,
+}: Pick<PaneKindContext, 'events' | 'subject' | 'log'> & {
   kind: PaneKind;
   paneId: string;
   computer: Computer;
@@ -1494,7 +1644,7 @@ function WorkspacePaneBody({
     (handle: PaneHandle | null) => onRegisterPane(paneId, kind, handle),
     [onRegisterPane, paneId, kind],
   );
-  return <>{kind.render({ computer, paneId, active, registerPane, onSettled })}</>;
+  return <>{kind.render({ computer, paneId, active, registerPane, onSettled, events, subject, log })}</>;
 }
 
 // ── Key reference ───────────────────────────────────────────────────────────

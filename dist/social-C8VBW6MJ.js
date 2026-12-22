@@ -39,7 +39,7 @@ import "./QuoteBlock-BsQl79Me.js";
 import { t as Oe } from "./rovingFocus-Bj5Y6kwY.js";
 import { d as ke } from "./ConversationSurface-vCDVQC33.js";
 import { i as Ae, r as je } from "./composerSendError-D7ge9ZwC.js";
-import { r as Me } from "./PaneStatusLine-BI0PlDOv.js";
+import { r as Me } from "./PaneStatusLine-BBCWpzyK.js";
 import { Suspense as Ne, createContext as Pe, lazy as Fe, useCallback as K, useContext as Ie, useEffect as q, useId as Le, useMemo as J, useRef as Y, useState as X } from "react";
 import { Fragment as Z, jsx as Q, jsxs as $ } from "react/jsx-runtime";
 //#region src/components/social/SocialPanel.tsx
@@ -3147,7 +3147,7 @@ function Kt(e, t = {}) {
 }
 //#endregion
 //#region src/components/social/ChatLabShell.tsx
-var qt = Fe(() => import("./ChatLabTerminal-B78YRp90.js")), Jt = {
+var qt = Fe(() => import("./ChatLabTerminal-oOEi5MVQ.js")), Jt = {
 	planning: {
 		label: "Planning",
 		dot: "bg-code-mauve",

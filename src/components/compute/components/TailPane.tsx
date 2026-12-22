@@ -10,15 +10,17 @@
 // started: a cron bot, the job dispatcher, another operator. It costs no
 // shell slot, so you can keep six of them open and watch the fleet.
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { cn } from '../../../lib/cn';
 import Chip from '../../shared/Chip';
 import { Link } from '../../shared/Link';
 import RisingParticles from '../../shared/RisingParticles';
 import { useCompute } from '../context/ComputeContext';
 import { useComputeTail } from '../hooks/useComputeTail';
+import { withOutputLines } from '../lib/outputLines';
 import type { TaskStep } from '../hooks/useComputeTask';
-import type { PaneKindContext } from '../lib/paneKinds';
+import type { AgentLogDetail, PaneKindContext } from '../lib/paneKinds';
+import type { PaneEventSource } from '../lib/agentRun';
 import { statusOf } from '../lib/status';
 import type { Computer } from '../types';
 
@@ -70,12 +72,18 @@ export interface TailPaneProps {
   computer: Computer;
   /** Publish a handle so the lab can put the keyboard here. */
   registerPane?: PaneKindContext['registerPane'];
+  /** The pane's own events, in place of the computer's `/tail`. */
+  events?: PaneEventSource | undefined;
+  /** `results` keeps what each tool call printed and whether it failed. Default `steps`. */
+  log?: AgentLogDetail | undefined;
   className?: string;
 }
 
-export function TailPane({ computer, registerPane, className }: TailPaneProps) {
+export function TailPane({ computer, registerPane, events, log = 'steps', className }: TailPaneProps) {
   const { client } = useCompute();
-  const tail = useComputeTail({ client, boxId: computer.id });
+  const heard = useComputeTail({ client, boxId: computer.id, source: events, results: log === 'results' });
+  const steps = useMemo(() => withOutputLines(heard.steps), [heard.steps]);
+  const tail = { ...heard, steps };
   const logRef = useRef<HTMLDivElement>(null);
   const pinnedRef = useRef(true);
   const prevLenRef = useRef(0);
@@ -318,9 +326,11 @@ export function TailPane({ computer, registerPane, className }: TailPaneProps) {
                     <Chip size="xs" mono palette="code" tone="neutral" className="tabular-nums">
                       {(durationMs / 1000).toFixed(0)}s
                     </Chip>
-                    <Chip size="xs" mono palette="code" tone="accent" className="tabular-nums">
-                      ${costUsd.toFixed(4)}
-                    </Chip>
+                    {(log !== 'results' || costUsd > 0) && (
+                      <Chip size="xs" mono palette="code" tone="accent" className="tabular-nums">
+                        ${costUsd.toFixed(4)}
+                      </Chip>
+                    )}
                   </div>
                 );
               }
@@ -331,7 +341,7 @@ export function TailPane({ computer, registerPane, className }: TailPaneProps) {
                     {STEP_GLYPH[step.kind]}
                   </span>
                   {step.tool && <span className="shrink-0 text-code-comment">{step.tool}</span>}
-                  <span className={cn('min-w-0 break-words', STEP_TONE[step.kind])}>{step.text}</span>
+                  <span className={cn('min-w-0 break-words', step.output && 'whitespace-pre-wrap', step.output === 'failed' ? 'text-code-red' : STEP_TONE[step.kind])}>{step.text}</span>
                 </div>
               );
             })

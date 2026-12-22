@@ -1,3 +1,17 @@
+## 2.571.0
+
+The pieces for a page that shows a crew of agents at work, and a wave that follows a voice.
+
+- **`VoiceWave`** (`/voice`): soft dots along a moving wave that fade along its length, from a 20px glyph to a wide strip. `state` is `rest`, `listening`, `thinking`, `speaking` or `off`; `level` (0 to 1, a value or a function read per frame) moves it. Canvas in the theme's colours; all waves share one frame loop, nothing is drawn while hidden, and it is still under reduced motion.
+- **`VoiceHoldButton`** (`/voice`): hold to talk, by pointer or by Space and Enter, with the wave in it. `simulate` plays a made-up voice for stories.
+- **`AgentRunTree`** (`/compute`): an agent run as a tree with lines: state, name, task, elapsed (ticking from `startedAt`) and tokens. Selected and open rows, `narrow`, tree keys. A number nobody knows is left out.
+- **`ComputerLab` `view` and `onViewChange`**: the host holds which panes are open, their kinds, the focus and the arrangement. A pane has its own id, name and events, so several agents of one computer each have one (`agentRunPane`, `agentRunEventSource`). Panes stay mounted while others open and close. `emptyPanes` is what shows when none is open.
+- **`ComputerLab` `agentLog="results"`**: the Agent, Logs and Activity panes keep what each tool call printed, a failure in the error colour. In the Agent pane a finished call shows as finished and a long command is cut at the end and opens whole.
+- **`ComputerLab` instruction line**: `instructionAccessory` beside Send, `instructionText` with `onInstructionTextChange`, and `instructionTarget` for someone with no pane. `showUnknownFacts={false}` leaves out a cost nobody knows, `showPaneMode={false}` the word "watching".
+- **Activity pane in the light theme**: in the workspace appearance its ground was dark under dark text; it is now the theme's.
+
+Everything new is a prop with the old behaviour as its default.
+
 ## 2.570.0
 
 Voices that are not people in a call, and clearer controls for whoever runs a scenario.

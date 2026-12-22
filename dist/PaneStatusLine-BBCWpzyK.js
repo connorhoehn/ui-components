@@ -105,10 +105,10 @@ function p(e) {
 	let t = Math.round(e / 6e4);
 	return t < 60 ? `${t}m` : `${Math.floor(t / 60)}h ${t % 60}m`;
 }
-function m({ computer: c, modelId: m, models: h = [], idleWindowMs: g = d, broadcasting: _ = !1, mode: v, variant: y = "full", extra: b, className: x, "data-testid": S }) {
+function m({ computer: c, modelId: m, models: h = [], idleWindowMs: g = d, broadcasting: _ = !1, mode: v, variant: y = "full", showUnknown: b = !0, extra: x, className: S, "data-testid": C }) {
 	if (y === "meta") {
-		let t = c.lastResult?.costUsd ?? c.spendUsd, n = [/* @__PURE__ */ a("span", { children: f(c.activeModel ?? m ?? null, h) }, "model")];
-		return c.contextUsed != null && n.push(/* @__PURE__ */ o("span", {
+		let t = c.lastResult?.costUsd ?? c.spendUsd, n = c.activeModel ?? m ?? null, i = n || b ? [/* @__PURE__ */ a("span", { children: f(n, h) }, "model")] : [];
+		return c.contextUsed != null && i.push(/* @__PURE__ */ o("span", {
 			title: "Share of the agent's context window in use",
 			className: e("tabular-nums", c.contextUsed > .85 && "text-warning"),
 			children: [
@@ -116,35 +116,35 @@ function m({ computer: c, modelId: m, models: h = [], idleWindowMs: g = d, broad
 				Math.round(c.contextUsed * 100),
 				"%"
 			]
-		}, "ctx")), n.push(/* @__PURE__ */ a("span", {
+		}, "ctx")), (t != null || b) && i.push(/* @__PURE__ */ a("span", {
 			className: "tabular-nums",
 			children: t == null ? "$—" : `$${t.toFixed(4)}`
-		}, "cost")), c.stopsInMs != null && n.push(/* @__PURE__ */ o("span", {
+		}, "cost")), c.stopsInMs != null && i.push(/* @__PURE__ */ o("span", {
 			className: "tabular-nums",
 			title: "Until the reaper stops this computer",
 			children: ["auto-stop ", p(c.stopsInMs)]
-		}, "stop")), b && n.push(/* @__PURE__ */ a("span", {
+		}, "stop")), x && i.push(/* @__PURE__ */ a("span", {
 			className: "tabular-nums",
-			children: b
-		}, "extra")), _ && n.push(/* @__PURE__ */ a("span", {
+			children: x
+		}, "extra")), _ && i.push(/* @__PURE__ */ a("span", {
 			className: "text-warning",
 			children: "broadcast"
-		}, "bc")), v && n.push(/* @__PURE__ */ a("span", {
+		}, "bc")), v && i.push(/* @__PURE__ */ a("span", {
 			className: "uppercase",
 			children: v
 		}, "mode")), /* @__PURE__ */ a("span", {
-			"data-testid": S,
-			className: e("inline-flex items-center gap-1.5 min-w-0 text-xs text-text-tertiary truncate", x),
-			children: n.map((e, t) => /* @__PURE__ */ o(r, { children: [t > 0 && /* @__PURE__ */ a("span", {
+			"data-testid": C,
+			className: e("inline-flex items-center gap-1.5 min-w-0 text-xs text-text-tertiary truncate", S),
+			children: i.map((e, t) => /* @__PURE__ */ o(r, { children: [t > 0 && /* @__PURE__ */ a("span", {
 				"aria-hidden": "true",
 				children: "·"
 			}), e] }, t))
 		});
 	}
-	let C = s[l(c)], w = c.lastResult, T = c.stopsInMs == null ? null : u(c.stopsInMs, g);
+	let w = s[l(c)], T = c.lastResult, E = c.stopsInMs == null ? null : u(c.stopsInMs, g);
 	return /* @__PURE__ */ o("div", {
-		"data-testid": S,
-		className: e("flex flex-col gap-0.5 px-2 py-1 border-t border-code-border bg-code-panel font-mono select-none shrink-0", x),
+		"data-testid": C,
+		className: e("flex flex-col gap-0.5 px-2 py-1 border-t border-code-border bg-code-panel font-mono select-none shrink-0", S),
 		children: [
 			/* @__PURE__ */ o("div", {
 				className: "flex items-center gap-2 text-[10px] leading-none min-w-0",
@@ -173,7 +173,7 @@ function m({ computer: c, modelId: m, models: h = [], idleWindowMs: g = d, broad
 					}),
 					/* @__PURE__ */ a("span", {
 						className: "text-code-subtle shrink-0 tabular-nums",
-						children: w ? `$${w.costUsd.toFixed(4)}` : "$—"
+						children: T ? `$${T.costUsd.toFixed(4)}` : "$—"
 					}),
 					/* @__PURE__ */ a("span", { className: "flex-1 min-w-0" }),
 					c.project ? /* @__PURE__ */ a("span", {
@@ -186,9 +186,9 @@ function m({ computer: c, modelId: m, models: h = [], idleWindowMs: g = d, broad
 					})
 				]
 			}),
-			T && /* @__PURE__ */ a(n, {
+			E && /* @__PURE__ */ a(n, {
 				label: "expires",
-				value: 1 - T.fraction,
+				value: 1 - E.fraction,
 				note: c.stopsInMs == null ? void 0 : `⟳ stops in ${p(c.stopsInMs)}`,
 				warnAbove: .9,
 				tone: "code"
@@ -200,10 +200,10 @@ function m({ computer: c, modelId: m, models: h = [], idleWindowMs: g = d, broad
 						size: "xs",
 						mono: !0,
 						uppercase: !0,
-						tone: C.tone,
-						title: C.help,
+						tone: w.tone,
+						title: w.help,
 						className: "bg-transparent px-0 shrink-0",
-						children: C.label
+						children: w.label
 					}),
 					_ && /* @__PURE__ */ a(t, {
 						size: "xs",

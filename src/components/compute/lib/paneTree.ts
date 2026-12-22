@@ -149,6 +149,25 @@ export function layoutRects(
   ];
 }
 
+/** A split's own frame in unit space, for whoever draws its divider. */
+export interface SplitRect extends PaneRect { direction: SplitDirection; ratio: number }
+
+/** Every split's rectangle, outermost first. */
+export function splitRects(
+  node: PaneNode,
+  frame: { x: number; y: number; width: number; height: number } = { x: 0, y: 0, width: 1, height: 1 },
+): SplitRect[] {
+  if (node.kind === 'leaf') return [];
+  const { direction, ratio } = node;
+  const row = direction === 'row';
+  const share = (row ? frame.width : frame.height) * ratio;
+  const a = row ? { ...frame, width: share } : { ...frame, height: share };
+  const b = row
+    ? { ...frame, x: frame.x + share, width: frame.width - share }
+    : { ...frame, y: frame.y + share, height: frame.height - share };
+  return [{ id: node.id, direction, ratio, ...frame }, ...splitRects(node.a, a), ...splitRects(node.b, b)];
+}
+
 export type Direction = 'left' | 'right' | 'up' | 'down';
 
 /**
@@ -236,12 +255,13 @@ export function ratioOf(root: PaneNode, splitId: string): number | null {
  * `rows` stacks them (a list you read top to bottom), `columns` puts them side
  * by side, and `main` gives the first pane the left half and stacks the rest
  * on the right — the editor-and-two-watchers shape a multiplexer settles into
- * most often, and the one the workspace lab's split toggle means.
+ * most often, and the one the workspace lab's split toggle means. `grid` is
+ * two across, as many rows as it takes, an odd last one full width.
  */
-export type PaneArrangement = 'rows' | 'columns' | 'main';
+export type PaneArrangement = 'rows' | 'columns' | 'main' | 'grid';
 
 /** An evenly divided chain of panes along one axis. */
-function chain(leaves: PaneLeaf[], direction: SplitDirection, nextSplitId: () => string): PaneNode {
+function chain(leaves: PaneNode[], direction: SplitDirection, nextSplitId: () => string): PaneNode {
   const [first, ...rest] = leaves;
   if (!first) throw new Error('chain() needs at least one pane');
   if (rest.length === 0) return first;
@@ -267,6 +287,11 @@ export function arrangePanes(
   if (leaves.length < 2) return root;
   if (arrangement === 'rows') return chain(leaves, 'column', nextSplitId);
   if (arrangement === 'columns') return chain(leaves, 'row', nextSplitId);
+  if (arrangement === 'grid') {
+    const rows: PaneNode[] = [];
+    for (let i = 0; i < leaves.length; i += 2) rows.push(chain(leaves.slice(i, i + 2), 'row', nextSplitId));
+    return chain(rows, 'column', nextSplitId);
+  }
   const [main, ...rest] = leaves;
   return {
     kind: 'split',

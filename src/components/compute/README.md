@@ -207,6 +207,34 @@ import { ComputerLab } from '@connorhoehn/ui-components/compute';
 <ComputerLab open variant="inline" appearance="workspace" title={null} onClose={() => {}} />
 ```
 
+## A lab the host controls
+
+With `view`, the page holds which panes are open, and the lab reports what a
+person does in it through `onViewChange(next, { reason, paneId })`. Nothing is
+read from or written to the saved layout. A pane is a `LabPaneSpec`: its own
+`id`, a computer (or none), a kind, a `subject` (name, state, model, times) and
+its own `events`. So several agents of one machine each get a pane.
+
+```tsx
+import { AgentRunTree, ComputerLab, agentRunPane } from '@connorhoehn/ui-components/compute';
+
+<AgentRunTree nodes={nodes} openIds={view.panes.map((p) => p.id)} selectedId={view.focusedPaneId}
+  onSelect={(node) => setView({ panes: [agentRunPane(node, { events: eventsOf(node.id) })] })} />
+<ComputerLab open variant="inline" appearance="workspace" single onClose={() => {}}
+  view={view} onViewChange={setView} agentLog="results" showUnknownFacts={false} showPaneMode={false} />
+```
+
+- Panes stay mounted while others open, close or cover them, so a terminal
+  keeps its connection. More than two rows scroll. A focus set by the host does
+  not take the keyboard.
+- `events` is read again only when its `id` changes. `agentRunEventSource(id, start)`
+  makes one from `AgentRunEvent`s and drops repeats by `seq`.
+- `agentLog="results"` keeps what each call printed: a failure in the error
+  colour, a finished call shown finished, a command on one line that opens whole.
+- `instructionAccessory`, `instructionText` with `onInstructionTextChange`, and
+  `instructionTarget` (someone with no pane, such as a coordinator) shape the
+  instruction line. `onInstruct` receives the `pane` or the `target`.
+
 ## Exports
 
 ### Components
@@ -214,6 +242,7 @@ import { ComputerLab } from '@connorhoehn/ui-components/compute';
 | Export | Description |
 |--------|-------------|
 | `ComputerLab` | The multiplexer: rail, windows, split panes, broadcast, keyboard |
+| `AgentRunTree` | An agent run as a tree: state, name, task, elapsed, tokens; `narrow` leaves out task and tokens |
 | `LabRail` | The two-section fleet rail (`computers` over `agents`) |
 | `LabChooser` | Fuzzy jump across on-screen panes and the rest of the fleet |
 | `PaneTreeView` | Renders a `PaneNode` tree with draggable, keyboard-nudgeable dividers |

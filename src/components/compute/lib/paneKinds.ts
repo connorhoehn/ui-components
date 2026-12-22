@@ -16,6 +16,11 @@
 
 import type { ReactNode } from 'react';
 import type { Computer } from '../types';
+import type { PaneEventSource } from './agentRun';
+import type { PaneSubject } from './labView';
+
+/** How much of an agent's log a pane keeps. See `ComputerLabProps.agentLog`. */
+export type AgentLogDetail = 'steps' | 'results';
 
 /**
  * A pane's input sink, published by the kind so broadcast can reach it.
@@ -68,6 +73,12 @@ export interface PaneKindContext {
   registerPane: (handle: PaneHandle | null) => void;
   /** Tell the surface something finished, so the fleet can be re-read. */
   onSettled: () => void;
+  /** The pane's own events, to read in place of the computer's `/tail`. */
+  events?: PaneEventSource | undefined;
+  /** Who the pane is about, when that is not simply its computer. */
+  subject?: PaneSubject | undefined;
+  /** Default `steps`. */
+  log?: AgentLogDetail | undefined;
 }
 
 /**

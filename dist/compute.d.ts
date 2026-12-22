@@ -13,13 +13,158 @@ export declare const AGENT_PANE_KIND: PaneKind;
 /** Statuses a person reads as "an agent is in play here". */
 export declare const AGENT_STATUSES: readonly ComputeStatus[];
 
-export declare function AgentPane({ computer, registerPane, className }: AgentPaneProps): JSX.Element;
+/** Milliseconds a node has run by `now`, or null when it never started. */
+export declare function agentElapsedMs(node: Pick<AgentRunNode, 'startedAt' | 'endedAt' | 'state'>, now: number): number | null;
+
+/** How much of an agent's log a pane keeps. See `ComputerLabProps.agentLog`. */
+export declare type AgentLogDetail = 'steps' | 'results';
+
+export declare function AgentPane({ computer, registerPane, events, log, subject, paneId, className }: AgentPaneProps): JSX.Element;
 
 export declare interface AgentPaneProps {
     computer: Computer;
     registerPane?: PaneKindContext['registerPane'];
+    /** The pane's own events, in place of the computer's `/tail`. */
+    events?: PaneEventSource | undefined;
+    /**
+     * `results`: one line per tool call, whole on a click, with what it printed under it
+     * (red when it failed), and the view stays put while someone reads further up.
+     * Default `steps`.
+     */
+    log?: AgentLogDetail | undefined;
+    /** The agent of a run this pane is about; its state and times win over the computer's. */
+    subject?: PaneSubject | undefined;
+    /** Sent with a reply, so a host knows which pane it came from. */
+    paneId?: string | undefined;
     className?: string;
 }
+
+/** One thing a node did. */
+export declare interface AgentRunEvent {
+    nodeId: string;
+    /** Rising within a node; a repeat is dropped. */
+    seq: number;
+    /** ISO timestamp. */
+    at: string;
+    kind: 'tool' | 'result' | 'text' | 'state';
+    tool?: string;
+    /** The tool's input: its argument object, or just the command or path. */
+    input?: string | Record<string, unknown>;
+    /**
+     * Ties a `result` to its `tool` when several calls run at once. Absent, a
+     * result closes the oldest open call of the same `tool`.
+     */
+    callId?: string;
+    /** `result`: false when the call failed. */
+    ok?: boolean;
+    /** `result`: what it printed. `text`: what the agent said. `state`: the new state. */
+    text?: string;
+}
+
+export declare interface AgentRunEventSink {
+    events: (events: readonly AgentRunEvent[]) => void;
+    connected: (connected: boolean) => void;
+    error: (message: string | null) => void;
+}
+
+/**
+ * A pane's source over agent-run events. `start` loads and follows a node's
+ * events and returns how to stop; events already seen (by `seq`) are dropped,
+ * so a reconnect may replay from anywhere.
+ */
+export declare function agentRunEventSource(id: string, start: (sink: AgentRunEventSink) => () => void): PaneEventSource;
+
+/** One agent-run event as a `/tail` frame. */
+export declare function agentRunFrame(event: AgentRunEvent): StreamEvent;
+
+/** One agent of a run. A number nobody knows is null, and is not drawn. */
+export declare interface AgentRunNode {
+    id: string;
+    parentId: string | null;
+    kind: AgentRunNodeKind;
+    name: string;
+    /** What it was sent to do, in a few words. */
+    task?: string | null;
+    state: AgentRunState;
+    /** ISO timestamp. */
+    startedAt?: string | null;
+    endedAt?: string | null;
+    tokens?: number | null;
+    toolCalls?: number | null;
+    model?: string | null;
+    /** The computer it runs on, when the fleet has one for it. */
+    machineId?: string | null;
+    costUsd?: number | null;
+}
+
+export declare type AgentRunNodeKind = 'coordinator' | 'agent' | 'step';
+
+/** A pane for one node of an agent run. The pane's id is the node's, so opening it twice is one pane. */
+export declare function agentRunPane(node: AgentRunNode, options?: {
+    events?: PaneEventSource;
+    kindId?: string;
+}): LabPaneSpec;
+
+export declare interface AgentRunRow {
+    node: AgentRunNode;
+    depth: number; /** For each level above, whether its line goes on below this row. */
+    lines: boolean[];
+    last: boolean;
+    hasChildren: boolean;
+}
+
+/**
+ * A run's nodes in tree order, each parent before its children and siblings as
+ * given. A node whose parent is missing stands at the top; a loop is cut.
+ */
+export declare function agentRunRows(nodes: readonly AgentRunNode[], collapsed?: ReadonlySet<string>): AgentRunRow[];
+
+export declare type AgentRunState = 'queued' | 'running' | 'waiting' | 'done' | 'failed' | 'stopped';
+
+/**
+ * The agents of a run as a tree: who sent whom, what state each is in, what it
+ * was sent to do, for how long and with how many tokens. One line per agent,
+ * no table and no headings; a number nobody knows is left out.
+ *
+ * Arrow keys walk the rows (Left and Right fold a branch or step between
+ * parent and child), Home and End jump, Enter or Space picks, and ⌘ or Ctrl
+ * with a pick asks for the row beside what is already open (`toggle`).
+ */
+export declare function AgentRunTree({ nodes, selectedId, openIds, onSelect, density, now: fixedNow, rowActions, label, className, 'data-testid': testId, }: AgentRunTreeProps): JSX.Element;
+
+export declare interface AgentRunTreeProps {
+    /** The run's nodes; `parentId` makes the tree. Siblings keep this order. */
+    nodes: readonly AgentRunNode[];
+    /** The row whose agent has the focus. */
+    selectedId?: string | null;
+    /** Nodes with a pane open beside the tree; each row wears a mark. */
+    openIds?: readonly string[];
+    /** A row picked by click, Enter or Space. */
+    onSelect?: (node: AgentRunNode, how: {
+        toggle: boolean;
+    }) => void;
+    /**
+     * `narrow` is glyph, name, open mark and elapsed. `auto` (default) is that
+     * below 32rem of the tree's own width, and adds the task and the tokens
+     * above it.
+     */
+    density?: 'auto' | 'full' | 'narrow';
+    /** Fixes the clock, for a recording or a picture. Default: now, ticking while anything runs. */
+    now?: number;
+    /** Buttons at a row's end, shown on hover and focus. */
+    rowActions?: (node: AgentRunNode) => ReactNode;
+    /** Default `Agents`. */
+    label?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
+/**
+ * Add one frame to the steps, keeping tool results: a call carries its whole
+ * input, and the result that answers it lands on the call itself. Everything
+ * else is `reduceTailFrame`.
+ */
+export declare function appendTailFrame(steps: readonly TaskStep[], event: StreamEvent, at: number): TaskStep[];
 
 /**
  * Rebuild a tree from its own leaves in a named arrangement.
@@ -435,7 +580,7 @@ export declare interface Computer {
 /** See `Computer.kind`. */
 export declare type ComputerKind = 'microvm' | 'local';
 
-export declare function ComputerLab({ open, onClose, focusComputerId, variant, chrome: chromeTone, keymap, leader, idleWindowMs, appearance, title, headerActions, onInstruct, single, className, }: ComputerLabProps): JSX.Element | null;
+export declare function ComputerLab({ open, onClose, focusComputerId, variant, chrome: chromeTone, keymap, leader, idleWindowMs, appearance, title, headerActions, onInstruct, single, view: hostView, onViewChange, emptyPanes, agentLog, showUnknownFacts, showPaneMode, instructionAccessory, instructionText, onInstructionTextChange, instructionTarget, className, }: ComputerLabProps): JSX.Element | null;
 
 export declare interface ComputerLabProps {
     open: boolean;
@@ -537,6 +682,48 @@ export declare interface ComputerLabProps {
      * `ComputerWorkspace` is this with its own height. Default false.
      */
     single?: boolean;
+    /**
+     * The layout, held by the host (`workspace` appearance): which panes are
+     * open, what each shows, which has the focus, which is expanded, and the
+     * arrangement. The lab draws it and reports every change a person makes
+     * through `onViewChange`; pass the new view back. Nothing is read from or
+     * written to the saved layout, there is one window, panes stay mounted when
+     * others open and close, and past two rows the field scrolls. A focus that
+     * the host sets moves the border and leaves the keyboard where it is, so a
+     * tree beside the lab can be walked with the arrow keys.
+     *
+     * A pane's identity is its `id`, not its computer: several panes may run on
+     * one computer, each with its own `events` and `subject` (see `agentRunPane`).
+     */
+    view?: LabView;
+    onViewChange?: (view: LabView, change: LabViewChange) => void;
+    /** With `view`: what to show when no pane is open. */
+    emptyPanes?: ReactNode;
+    /**
+     * `results` keeps what each tool call printed: a failed one in the error
+     * colour, a finished one shown finished, each command one line that opens
+     * whole on a click. `steps` (default) lists the calls alone.
+     */
+    agentLog?: AgentLogDetail;
+    /** Workspace panes: false leaves out a model or cost nobody reported, in place of `$—`. Default true. */
+    showUnknownFacts?: boolean;
+    /**
+     * Workspace panes: false leaves out the word on how a pane is attached
+     * (`watching`, `read-only`). A terminal still says `PTY`, since it holds one
+     * of the shells. Default true.
+     */
+    showPaneMode?: boolean;
+    /** Workspace instruction line: a control before Send, such as a `VoiceHoldButton`. */
+    instructionAccessory?: ReactNode;
+    /** The instruction line's words, held by the host: spoken words appear here as they are heard. Absent, the lab holds them. */
+    instructionText?: string;
+    onInstructionTextChange?: (text: string) => void;
+    /**
+     * Point the instruction line at something with no pane. The line names it,
+     * `onInstruct` gets it as `target` with no computers, and no pane wears the
+     * focus border. Clear it when `onViewChange` reports a `focus`.
+     */
+    instructionTarget?: LabInstructionTarget | null;
     className?: string;
 }
 
@@ -919,6 +1106,12 @@ export declare interface FleetSummary {
 
 export declare function focusShell(id: string): void;
 
+/** `45s`, `22m 19s`, `1h 26m`. */
+export declare function formatAgentElapsed(ms: number): string;
+
+/** `940`, `407.2k`, `1.24M`. */
+export declare function formatAgentTokens(tokens: number): string;
+
 export declare function formatRate(bytesPerSecond: number): string;
 
 /** `84.2k`, `1.3M` — a token count is scale, not an exact figure. */
@@ -1036,6 +1229,9 @@ export declare function kindsFor(registry: PaneKindRegistry, computer: Computer 
 /** Lab windows and their pane trees. */
 export declare const LAB_LAYOUT_STORAGE_KEY = "ui-components.computerLab.v1";
 
+/** `custom` is the person's own splits; the others are laid out from the list of panes. */
+export declare type LabArrangement = PaneArrangement | 'custom';
+
 export declare function LabChooser({ open, onClose, computers, panes, onJumpToPane, onRetarget, onOpenInSplit, projects, onSelectProject, chrome: chromeTone, }: LabChooserProps): JSX.Element | null;
 
 export declare interface LabChooserProps {
@@ -1128,6 +1324,10 @@ export declare interface LabInstruction {
     /** The computers in scope, laptops included — the host decides what reaches them. */
     computers: Computer[];
     scope: LabInstructionScope;
+    /** The focused pane, when the host holds the layout (`view`): who the words are for where several agents share a computer. */
+    pane?: LabPaneSpec;
+    /** Set when the instruction line points at something with no pane (`instructionTarget`). */
+    target?: LabInstructionTarget;
 }
 
 /** The host's answer: how many computers took the instruction, and why the rest did not. */
@@ -1140,8 +1340,37 @@ export declare interface LabInstructionOutcome {
 /** Which computers an instruction reaches. */
 export declare type LabInstructionScope = 'focused' | 'selected' | 'all';
 
+/** Something an instruction can be for that has no pane: a run's coordinator. */
+export declare interface LabInstructionTarget {
+    id: string;
+    /** Reads after "Instruction for". */
+    label: string;
+}
+
 /** Deliver one instruction to these computers. Rejects on a refusal the caller should report. */
-export declare type LabInstructRoute = (text: string, computers: readonly Computer[]) => Promise<LabInstructionOutcome | void>;
+export declare type LabInstructRoute = (text: string, computers: readonly Computer[], 
+/** The pane it was written in, for a host whose panes are not one per computer. */
+paneId?: string) => Promise<LabInstructionOutcome | void>;
+
+/** The layout held by a host: `ComputerLab`'s `view` and `onViewChange`. */
+export declare interface LabLayoutControl {
+    view: LabView;
+    onViewChange?: ((view: LabView, change: LabViewChange) => void) | undefined;
+}
+
+/** One open pane. */
+export declare interface LabPaneSpec {
+    /** The pane's identity, and its shell's: keep it stable and a terminal reattaches. */
+    id: string;
+    /** The computer it runs on. Several panes may name the same one; null when there is none, which leaves out the shell. */
+    computerId?: string | null;
+    /** A registered pane kind. Default: the first one that applies. */
+    kindId?: string;
+    /** Default: the computer. */
+    subject?: PaneSubject;
+    /** The pane's own events. Default: the computer's `/tail`. */
+    events?: PaneEventSource;
+}
 
 export declare function LabPaneToolbar({ panes, onFocusPane, onAddPane, canAddPane, shellsOpen, maxShells, onArrange, zoomed, onToggleZoom, moreSections, }: LabPaneToolbarProps): JSX.Element;
 
@@ -1194,6 +1423,23 @@ export declare interface LabRailProps {
     canManage?: boolean;
     models?: ComputeModel[];
     className?: string;
+}
+
+/** The lab as a host controls it. */
+export declare interface LabView {
+    panes: readonly LabPaneSpec[];
+    /** Default: the first pane. */
+    focusedPaneId?: string | null;
+    /** The one pane drawn over the whole field. */
+    expandedPaneId?: string | null;
+    /** Default `grid`: two across. */
+    arrangement?: LabArrangement;
+}
+
+export declare interface LabViewChange {
+    reason: 'focus' | 'close' | 'add' | 'kind' | 'computer' | 'arrange' | 'expand';
+    /** The pane it happened to: the closed one, the new one, the one focused. */
+    paneId: string | null;
 }
 
 export declare interface LabWindow {
@@ -1258,11 +1504,15 @@ declare interface LogLine {
  */
 export declare const LOGS_PANE_KIND: PaneKind;
 
-export declare function LogsPane({ computer, registerPane, className }: LogsPaneProps): JSX.Element;
+export declare function LogsPane({ computer, registerPane, events, log, className }: LogsPaneProps): JSX.Element;
 
 export declare interface LogsPaneProps {
     computer: Computer;
     registerPane?: PaneKindContext['registerPane'];
+    /** The pane's own events, in place of the computer's `/tail`. */
+    events?: PaneEventSource | undefined;
+    /** `results` keeps what each tool call printed and whether it failed. Default `steps`. */
+    log?: AgentLogDetail | undefined;
     className?: string;
 }
 
@@ -1510,9 +1760,31 @@ export declare type OpenShellOutcome = {
  * `rows` stacks them (a list you read top to bottom), `columns` puts them side
  * by side, and `main` gives the first pane the left half and stacks the rest
  * on the right — the editor-and-two-watchers shape a multiplexer settles into
- * most often, and the one the workspace lab's split toggle means.
+ * most often, and the one the workspace lab's split toggle means. `grid` is
+ * two across, as many rows as it takes, an odd last one full width.
  */
-export declare type PaneArrangement = 'rows' | 'columns' | 'main';
+export declare type PaneArrangement = 'rows' | 'columns' | 'main' | 'grid';
+
+/** Where a pane sends what it hears from its source. */
+export declare interface PaneEventSink {
+    /** The connection is up, or lost. */
+    connected: (connected: boolean) => void;
+    /** Frames in the vocabulary of a computer's `/tail`, oldest first. */
+    frames: (frames: readonly StreamEvent[]) => void;
+    /** One line in place of the empty pane: why there is nothing to show. */
+    error?: (message: string | null) => void;
+}
+
+/**
+ * A pane's own events, in place of its computer's `/tail`. `subscribe` replays
+ * what already happened, then stays live until the returned function is called.
+ * A pane subscribes again only when `id` changes, so the object may be rebuilt
+ * on every render.
+ */
+export declare interface PaneEventSource {
+    id: string;
+    subscribe: (sink: PaneEventSink) => () => void;
+}
 
 /**
  * What a pane exposes back to the lab.
@@ -1606,6 +1878,12 @@ export declare interface PaneKindContext {
     registerPane: (handle: PaneHandle | null) => void;
     /** Tell the surface something finished, so the fleet can be re-read. */
     onSettled: () => void;
+    /** The pane's own events, to read in place of the computer's `/tail`. */
+    events?: PaneEventSource | undefined;
+    /** Who the pane is about, when that is not simply its computer. */
+    subject?: PaneSubject | undefined;
+    /** Default `steps`. */
+    log?: AgentLogDetail | undefined;
 }
 
 export declare type PaneKindRegistry = readonly PaneKind[];
@@ -1657,7 +1935,7 @@ export declare interface PaneSplit {
     b: PaneNode;
 }
 
-export declare function PaneStatusLine({ computer, modelId, models, idleWindowMs, broadcasting, mode, variant, extra, className, 'data-testid': testId, }: PaneStatusLineProps): JSX.Element;
+export declare function PaneStatusLine({ computer, modelId, models, idleWindowMs, broadcasting, mode, variant, showUnknown, extra, className, 'data-testid': testId, }: PaneStatusLineProps): JSX.Element;
 
 export declare interface PaneStatusLineProps {
     computer: Computer;
@@ -1677,10 +1955,27 @@ export declare interface PaneStatusLineProps {
      * status as a badge of its own and has no room for a meter.
      */
     variant?: 'full' | 'meta';
+    /** `meta`: false leaves out a model or cost nobody reported, in place of a dash. Default true. */
+    showUnknown?: boolean;
     /** Extra trailing fields for `meta` — an agent pane's elapsed time, say. */
     extra?: ReactNode;
     className?: string;
     'data-testid'?: string;
+}
+
+/** Who a pane is about, when that is not simply its computer. */
+export declare interface PaneSubject {
+    /** The name in the pane's header. */
+    name: string;
+    state?: AgentRunState;
+    /** Drawn as a line over the agent's log. Leave out where the page already says it. */
+    task?: string | null;
+    model?: string | null;
+    costUsd?: number | null;
+    startedAt?: string | null;
+    endedAt?: string | null;
+    /** The run's tool calls so far; the pane itself keeps only the latest. */
+    toolCalls?: number | null;
 }
 
 export declare function PaneTreeView({ node, activePaneId, zoomedPaneId, renderLeaf, onRatioChange, gutter, className, }: PaneTreeViewProps): JSX.Element;
@@ -2000,12 +2295,16 @@ export declare function summarizeTool(name: string, input: Record<string, unknow
  */
 export declare const TAIL_PANE_KIND: PaneKind;
 
-export declare function TailPane({ computer, registerPane, className }: TailPaneProps): JSX.Element;
+export declare function TailPane({ computer, registerPane, events, log, className }: TailPaneProps): JSX.Element;
 
 export declare interface TailPaneProps {
     computer: Computer;
     /** Publish a handle so the lab can put the keyboard here. */
     registerPane?: PaneKindContext['registerPane'];
+    /** The pane's own events, in place of the computer's `/tail`. */
+    events?: PaneEventSource | undefined;
+    /** `results` keeps what each tool call printed and whether it failed. Default `steps`. */
+    log?: AgentLogDetail | undefined;
     className?: string;
 }
 
@@ -2036,6 +2335,14 @@ export declare interface TaskStep {
     gate?: GateRefusal;
     /** `delivery` only. */
     delivery?: RunDelivery;
+    /** `tool` only, where results are kept: the call's id, when the stream gave one. */
+    callId?: string;
+    /** `tool` only, where results are kept: the whole command, `text` being its short form. */
+    full?: string;
+    /** `text` only, in a flat listing: this is what a call printed, and whether it failed. */
+    output?: 'ok' | 'failed';
+    /** `tool` only, where results are kept: how the call ended. Absent while it runs. */
+    outcome?: ToolOutcome;
     at: number;
 }
 
@@ -2049,6 +2356,14 @@ export declare function toggleFloating(): void;
 declare type Tone = (typeof TONES)[number];
 
 declare const TONES: readonly ["neutral", "success", "warning", "danger", "info", "caution", "accent"];
+
+/** How a tool call ended. */
+export declare interface ToolOutcome {
+    ok: boolean;
+    /** What it printed. */
+    text: string;
+    at: number;
+}
 
 /**
  * One `tool_use` block as a step. A `TodoWrite` carries its plan; its line
@@ -2122,7 +2437,7 @@ export declare interface UseComputeProjectsResult {
     refresh: () => Promise<void>;
 }
 
-export declare function useComputeTail({ client, boxId, maxSteps, enabled, }: UseComputeTailOptions): UseComputeTailResult;
+export declare function useComputeTail({ client, boxId, maxSteps, enabled, source, results, }: UseComputeTailOptions): UseComputeTailResult;
 
 export declare interface UseComputeTailOptions {
     client: ComputeClient;
@@ -2131,6 +2446,10 @@ export declare interface UseComputeTailOptions {
     /** Retained steps. Older ones drop — this is a live view, not a log store. */
     maxSteps?: number;
     enabled?: boolean;
+    /** Read these events in place of the box's `/tail`. Followed anew when its `id` changes. */
+    source?: PaneEventSource | null | undefined;
+    /** Keep what each tool call printed and whether it failed, on the call's own step (`outcome`). Default false. */
+    results?: boolean;
 }
 
 export declare interface UseComputeTailResult {
@@ -2173,7 +2492,7 @@ export declare interface UseComputeTaskResult {
 /** The enclosing lab's instruction route, or null outside a lab. */
 export declare function useLabInstruct(): LabInstructRoute | null;
 
-export declare function useLabLayout(): UseLabLayoutResult;
+export declare function useLabLayout(control?: LabLayoutControl): UseLabLayoutResult;
 
 export declare interface UseLabLayoutResult {
     windows: LabWindow[];
@@ -2184,6 +2503,7 @@ export declare interface UseLabLayoutResult {
     panes: ReturnType<typeof listLeaves>;
     /** Every computer bound to a pane in the active window. */
     openComputerIds: string[];
+    /** Every one of these also reaches the host when it holds the layout, as `onViewChange`. */
     focusPane: (paneId: string) => void;
     split: (direction: SplitDirection, computerId: string, kindId: string) => void;
     closeActivePane: () => void;
@@ -2248,7 +2568,7 @@ export declare interface WorkspaceNode {
     children: WorkspaceNode[];
 }
 
-export declare function WorkspacePane({ computer, kind, kinds, onSwitchKind, active, zoomed, broadcasting, models, onFocus, onClose, onToggleZoom, moreSections, children, }: WorkspacePaneProps): JSX.Element;
+export declare function WorkspacePane({ computer, kind, kinds, onSwitchKind, active, zoomed, broadcasting, models, onFocus, onClose, onToggleZoom, moreSections, state, showUnknown, mode, children, }: WorkspacePaneProps): JSX.Element;
 
 export declare interface WorkspacePaneProps {
     computer: Computer;
@@ -2264,6 +2584,12 @@ export declare interface WorkspacePaneProps {
     onClose: () => void;
     onToggleZoom: () => void;
     moreSections: DropdownMenuSection[];
+    /** The state of a run's agent, worded as one ("Done", not "Idle"). Default: the computer's status. */
+    state?: AgentRunState | undefined;
+    /** False leaves out a model or cost nobody reported. Default true. */
+    showUnknown?: boolean;
+    /** The word for how the pane is attached (`watching`, `PTY`). Default: the kind's. Null leaves it out. */
+    mode?: string | null | undefined;
     children: ReactNode;
 }
 

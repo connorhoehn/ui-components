@@ -20,7 +20,12 @@ export interface LabInstructionOutcome {
 }
 
 /** Deliver one instruction to these computers. Rejects on a refusal the caller should report. */
-export type LabInstructRoute = (text: string, computers: readonly Computer[]) => Promise<LabInstructionOutcome | void>;
+export type LabInstructRoute = (
+  text: string,
+  computers: readonly Computer[],
+  /** The pane it was written in, for a host whose panes are not one per computer. */
+  paneId?: string,
+) => Promise<LabInstructionOutcome | void>;
 
 /**
  * The default Nudge route: a resumed agent task on each targeted microVM.
