@@ -58,6 +58,13 @@ describe('ReleaseControl', () => {
 });
 
 describe('CheckpointList', () => {
+  it('gives a point one line, and the whole of it to whoever points at it', () => {
+    render(<VisitorCard visitor={{ ...arun, state: 'in' }} points={[{ id: 'a', text: 'One lost email', detail: 'Read out one real email that it threw away.', made: false }, { id: 'b', text: 'What happened?', made: true }]} />);
+    expect(screen.getByText('One lost email')).toHaveAttribute('title', 'Read out one real email that it threw away.');
+    expect(screen.getByText('One lost email')).toHaveClass('truncate');
+    expect(screen.getByText('What happened?')).toHaveAttribute('title', 'What happened?');
+  });
+
   it('opens a checkpoint to its points and the answers, which lead to their moments', () => {
     const onOpen = vi.fn();
     render(<CheckpointList answeredBy="Sam" checkpoints={[{ id: 'c', title: 'Testing', visitor: arun, time: '14:02', points: [{ id: 'a', text: 'Ran it', made: true }, { id: 'b', text: 'The lost email', made: false }],

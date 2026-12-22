@@ -24,7 +24,10 @@ export interface Visitor {
 /** Something a visitor has to say or ask before they go. */
 export interface VisitPoint {
   id: string;
+  /** A few words: it gets one line. */
   text: string;
+  /** The whole of it, for whoever points at the line. Default `text`. */
+  detail?: string;
   made: boolean;
 }
 
@@ -34,10 +37,10 @@ export function VisitPoints({ points, label, className, 'data-testid': testId = 
   return (
     <ul aria-label={label} className={cn('m-0 flex list-none flex-col gap-1.5 p-0', className)} data-testid={testId}>
       {points.map((point) => (
-        <li key={point.id} className="flex min-w-0 items-start gap-2" data-point={point.id} data-made={point.made ? 'true' : 'false'}>
-          <CheckMark state={point.made ? 'passed' : 'waiting'} className="mt-0.5" />
+        <li key={point.id} className="flex min-w-0 items-center gap-2" data-point={point.id} data-made={point.made ? 'true' : 'false'}>
+          <CheckMark state={point.made ? 'passed' : 'waiting'} />
           <VisuallyHidden>{point.made ? 'Raised:' : 'Still to raise:'}</VisuallyHidden>
-          <T size="sm" tone={point.made ? 'secondary' : 'primary'} clamp={2} title={point.text}>{point.text}</T>
+          <T size="sm" tone={point.made ? 'secondary' : 'primary'} truncate title={point.detail ?? point.text}>{point.text}</T>
         </li>
       ))}
     </ul>
