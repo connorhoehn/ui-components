@@ -353,6 +353,13 @@ export interface DataTableProps<T> {
    * `colSpan` so one child cell can run across the columns after it.
    */
   childColumns?: Record<string, DataTableChildColumn<T>>;
+  /**
+   * Where a child row's first cell starts (since 2.568.1). `step` (default):
+   * one step in from its parent's. `none`: in line with its parent's, for a
+   * group row over rows of the same kind, where the open chevron already says
+   * what belongs to it and a step in only costs width.
+   */
+  childIndent?: 'step' | 'none';
   className?: string;
   'data-testid'?: string;
 }
@@ -832,6 +839,7 @@ export function DataTable<T>({
   onExpandedChange,
   defaultExpanded,
   childColumns,
+  childIndent = 'step',
 }: DataTableProps<T>) {
   const expandable = !!rowChildren;
   const [innerExpanded, setInnerExpanded] = useState<readonly string[]>(() => defaultExpanded ?? []);
@@ -1264,7 +1272,7 @@ export function DataTable<T>({
                         {...(fullText ? { 'data-full-text': fullText } : {})}
                         {...(prose ? { 'data-wrap': 'prose' } : {})}
                       >
-                        {indent ? <span className={CHILD_INDENT} data-row-indent="">{cell}</span> : cell}
+                        {indent && childIndent === 'step' ? <span className={CHILD_INDENT} data-row-indent="">{cell}</span> : cell}
                       </TableTd>
                       );
                     })}

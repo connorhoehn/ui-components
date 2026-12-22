@@ -1,3 +1,9 @@
+## 2.568.1
+
+A table's child rows can stand in line with their parent.
+
+- **`DataTable` `childIndent="none"`**: the rows under an open row start where their parent's first cell starts, not one step in. For a group row over rows of the same kind (a crew over its agents). Default `step`, unchanged.
+
 ## 2.568.0
 
 A person can set a table's column widths.

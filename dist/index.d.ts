@@ -8809,7 +8809,7 @@ export declare function dataAccentProps(accent: DataAccent | undefined): {
 
 export declare type DataAccentSlot = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
-export declare function DataTable<T>({ rowHeight, columnGroups, stickyFirstColumn, data: dataProp, columns: columnsProp, keyField, onRowClick, rowTestId, rowClassName, rowActions, rowActionsHeader, rowActionsHeaderHidden, searchable, searchPlaceholder, pageSize, emptyMessage, loading, loadingRows, frameless, size, striped, narrow, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, selectedKey, revealSelection, isRowSelected, headerCase, responsiveColumns, resizableColumns, hiddenColumnsControl, className, 'data-testid': testId, staticRows, rowChildren, expandedKeys, onExpandedChange, defaultExpanded, childColumns, }: DataTableProps<T>): JSX.Element;
+export declare function DataTable<T>({ rowHeight, columnGroups, stickyFirstColumn, data: dataProp, columns: columnsProp, keyField, onRowClick, rowTestId, rowClassName, rowActions, rowActionsHeader, rowActionsHeaderHidden, searchable, searchPlaceholder, pageSize, emptyMessage, loading, loadingRows, frameless, size, striped, narrow, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, selectedKey, revealSelection, isRowSelected, headerCase, responsiveColumns, resizableColumns, hiddenColumnsControl, className, 'data-testid': testId, staticRows, rowChildren, expandedKeys, onExpandedChange, defaultExpanded, childColumns, childIndent, }: DataTableProps<T>): JSX.Element;
 
 /** A column's form in a child row of an expandable `DataTable` (`childColumns`). */
 export declare interface DataTableChildColumn<T> {
@@ -9137,6 +9137,13 @@ export declare interface DataTableProps<T> {
      * `colSpan` so one child cell can run across the columns after it.
      */
     childColumns?: Record<string, DataTableChildColumn<T>>;
+    /**
+     * Where a child row's first cell starts (since 2.568.1). `step` (default):
+     * one step in from its parent's. `none`: in line with its parent's, for a
+     * group row over rows of the same kind, where the open chevron already says
+     * what belongs to it and a step in only costs width.
+     */
+    childIndent?: 'step' | 'none';
     className?: string;
     'data-testid'?: string;
 }

@@ -54,6 +54,13 @@ describe('DataTable expandable rows (rowChildren)', () => {
     expect(screen.getByTestId('datatable-expand-dot')).toHaveAccessibleName('Hide the rows under Dot');
   });
 
+  it('childIndent="none" starts the children in line with their parent', () => {
+    render(<DataTable data={data} columns={columns} keyField={(r) => r.id} rowChildren={(r) => r.children} defaultExpanded={['dot']} childIndent="none" />);
+    expect(names()).toEqual(['Dot', 'Take 2a', 'Take 2b', 'Gus', 'Amy']);
+    expect(bodyRows()[1]).toHaveAttribute('aria-level', '2');
+    expect(document.querySelector('[data-row-indent]')).toBeNull();
+  });
+
   it('stripes every drawn row, children included', () => {
     render(<DataTable data={data} columns={columns} keyField={(r) => r.id} rowChildren={(r) => r.children} defaultExpanded={['dot']} />);
     const banded = bodyRows().map((r) => r.className.includes('bg-row-stripe'));
