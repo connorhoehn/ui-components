@@ -107,6 +107,21 @@ describe('SharedSheet', () => {
   });
 });
 
+it('tells its host where this person is, and the others still see it', async () => {
+  const [ana, ben] = twoSeats();
+  const onActiveCellChange = vi.fn();
+  render(
+    <>
+      <SharedSheet aria-label="Ana's" {...ana} actor={{ id: 'ana', name: 'Ana Souza', color: '#db2777' }} onActiveCellChange={onActiveCellChange} />
+      <SharedSheet aria-label="Ben's" {...ben} actor={{ id: 'ben', name: 'Ben Hartley', color: '#2563eb' }} />
+    </>,
+  );
+  const cell = (label: string) => screen.getByRole('grid', { name: label }).querySelector<HTMLElement>(`[role="gridcell"][data-row="1"][data-col="${DAYS}"]`)!;
+  await userEvent.setup().click(cell("Ana's"));
+  expect(onActiveCellChange).toHaveBeenLastCalledWith({ rowId: expect.any(String), colId: expect.any(String), editing: false });
+  await waitFor(() => expect(cell("Ben's")).toHaveTextContent('Ana Souza'));
+});
+
 it('the grid’s types are the model’s types', () => {
   expectTypeOf<Grid.SheetColumn>().toEqualTypeOf<SheetColumn>();
   expectTypeOf<Grid.SheetValue>().toEqualTypeOf<SheetValue>();

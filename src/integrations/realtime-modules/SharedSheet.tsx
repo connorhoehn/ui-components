@@ -11,7 +11,7 @@ import { useSharedSheet, type UseSharedSheetOptions } from '@connorhoehn/realtim
 import { SheetGrid, type SheetEvaluate, type SheetGridProps } from '../../components/sheet';
 
 export interface SharedSheetProps
-  extends UseSharedSheetOptions, Pick<SheetGridProps, 'readOnly' | 'aria-label' | 'className' | 'data-testid'> {}
+  extends UseSharedSheetOptions, Pick<SheetGridProps, 'readOnly' | 'onActiveCellChange' | 'aria-label' | 'className' | 'data-testid'> {}
 
 /**
  * A spreadsheet people fill in together, from a Y.Doc and its awareness.
@@ -19,11 +19,17 @@ export interface SharedSheetProps
  *   const { ydoc, provider } = useYjsDoc({ documentId, ws, onMessage });
  *   <SharedSheet aria-label="Team tracker" ydoc={ydoc} awareness={provider?.awareness} actor={{ id, name, color }} />
  *
+ * `onActiveCellChange` tells the host where this person is; the others are told by itself.
  * Give it a container with a height. Keep `actor` steady: its id is written on every cell changed.
  */
-export function SharedSheet({ ydoc, awareness, name, actor, ...grid }: SharedSheetProps) {
+export function SharedSheet({ ydoc, awareness, name, actor, onActiveCellChange, ...grid }: SharedSheetProps) {
   const { snapshot, view, ...sheet } = useSharedSheet({ ydoc, awareness, name, actor });
   const rowIds = useMemo(() => viewRows(snapshot, view), [snapshot, view]);
+  const { setActiveCell } = sheet;
+  const moveTo = useCallback<NonNullable<SheetGridProps['onActiveCellChange']>>((cell) => {
+    setActiveCell(cell);
+    onActiveCellChange?.(cell);
+  }, [setActiveCell, onActiveCellChange]);
   const resultOf = useCallback<SheetEvaluate>((rowId, colId) => evaluate(snapshot, rowId, colId), [snapshot]);
   return (
     <SheetGrid
@@ -38,7 +44,7 @@ export function SharedSheet({ ydoc, awareness, name, actor, ...grid }: SharedShe
       onRedo={sheet.redo}
       onApplyForEveryone={sheet.applyViewForEveryone}
       peers={sheet.peers}
-      onActiveCellChange={sheet.setActiveCell}
+      onActiveCellChange={moveTo}
       changedCells={sheet.changedCells}
     />
   );
