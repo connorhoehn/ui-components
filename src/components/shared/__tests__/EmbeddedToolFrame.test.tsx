@@ -24,6 +24,15 @@ describe('EmbeddedToolFrame', () => {
     expect(frame()).toHaveAttribute('allow', 'clipboard-write; fullscreen');
   });
 
+  it('leaves the title row out of sight when the page names the tool, and still hands the keyboard back to it', () => {
+    setup({ titleRow: false });
+    const row = screen.getByTestId('embedded-tool-title-row');
+    expect(row).toHaveClass('absolute', 'not-focus-within:sr-only');
+    fireEvent.load(frame());
+    act(() => { window.dispatchEvent(new MessageEvent('message', { data: { type: EMBEDDED_TOOL_LEAVE }, source: frame().contentWindow })); });
+    expect(row).toContainElement(document.activeElement as HTMLElement);
+  });
+
   it('draws no frame and no link for an address that is not a web address', () => {
     setup({ src: 'javascript:alert(1)' });
     expect(screen.queryByTestId('embedded-tool-frame')).toBeNull();

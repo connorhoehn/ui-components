@@ -57,6 +57,11 @@ export interface EmbeddedToolFrameProps {
   actions?: ReactNode;
   /** Where "Open in its own tab" goes. Default: `src`. `false` leaves the link out. */
   openHref?: string | false;
+  /**
+   * `false` where the page already names the tool (a tab, a header) and the tool needs the height. The row is then
+   * out of sight and takes no room; it shows itself over the tool while the keyboard is on it (EMBEDDED_TOOL_LEAVE).
+   */
+  titleRow?: boolean;
   /** Sandbox tokens. Default `EMBEDDED_TOOL_SANDBOX`. */
   sandbox?: readonly string[];
   /** Browser features the tool may use: `['clipboard-write', 'fullscreen']`. Default none. */
@@ -82,6 +87,7 @@ export function EmbeddedToolFrame({
   onStart,
   actions,
   openHref,
+  titleRow = true,
   sandbox = EMBEDDED_TOOL_SANDBOX,
   allow = [],
   className,
@@ -144,9 +150,13 @@ export function EmbeddedToolFrame({
       aria-label={title}
       data-testid={testId}
       data-status={status}
-      className={cn('flex h-full min-h-0 min-w-0 flex-col bg-surface text-text-primary', className)}
+      className={cn('relative flex h-full min-h-0 min-w-0 flex-col bg-surface text-text-primary', className)}
     >
-      <div className="flex h-10 shrink-0 items-center gap-2 border-b border-border px-3">
+      <div
+        className={cn('flex h-10 shrink-0 items-center gap-2 border-b border-border px-3',
+          !titleRow && 'absolute inset-x-0 top-0 z-10 bg-surface not-focus-within:sr-only')}
+        data-testid={`${testId}-title-row`}
+      >
         <div ref={titleRef} tabIndex={-1} className="min-w-0 flex-1 rounded-sm focus-visible:outline-2 focus-visible:outline-primary">
           <T size="sm" weight="semibold" truncate>{title}</T>
         </div>
