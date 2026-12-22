@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ChecklistIcon } from '../ui/Icons';
+import { BookOpenIcon } from '../ui/Icons';
 import { IconButton } from '../ui/IconButton';
 import { SplitPane } from '../layout/SplitPane';
 import { VoiceOverlay } from '../voice/VoiceOverlay';
@@ -125,7 +125,7 @@ const COMPUTERS = [BOX];
 /** What every pane of this run belongs to. */
 const CONTEXT = ['managed-nosql-store', 'coordinator'];
 const brief = (node: AgentRunNode) => (
-  <IconButton size="sm" aria-label={`Open the criterion of ${node.name}`} title="Criterion"><ChecklistIcon size={14} /></IconButton>
+  <IconButton size="sm" aria-label={`Open the criterion of ${node.name}`} title="Criterion"><BookOpenIcon size={14} /></IconButton>
 );
 
 interface PageProps {
@@ -149,7 +149,7 @@ const Run = memo(function Run({ open, everyMs = 0, stuck, news, shell }: Pick<Pa
   const [uninstall] = useState(() => installMockShellSocket());
   useEffect(() => uninstall, [uninstall]);
   const [nodes, setNodes] = useState(NODES);
-  const paneOf = useCallback((node: AgentRunNode, kindId = 'agent') => agentRunPane(node, { events: sourceOf(node.id, node.state === 'running' ? everyMs : 0), kindId, context: CONTEXT, headerActions: brief(node) }), [everyMs]);
+  const paneOf = useCallback((node: AgentRunNode, kindId = 'agent') => agentRunPane(node, { events: sourceOf(node.id, node.state === 'running' ? everyMs : 0), kindId, context: CONTEXT }), [everyMs]);
   const [held, setHeld] = useState<LabView>(() => ({
     panes: open.map((id, i) => paneOf(NODES.find((n) => n.id === id)!, shell && i === 0 ? 'shell' : 'agent')), focusedPaneId: open[1] ?? open[0] ?? null,
   }));
@@ -190,6 +190,7 @@ const Run = memo(function Run({ open, everyMs = 0, stuck, news, shell }: Pick<Pa
         view={view} onViewChange={setHeld} agentLog="results"
         paneHeader="compact" terminalTone="graphite" instructionBar={false} panePulse={pulse}
         onInstruct={async () => ({ delivered: 1 })}
+        paneActions={(pane) => { const node = nodes.find((n) => n.id === pane.id); return node && brief(node); }}
         onDecide={(pane) => setNodes((all) => all.map((n) => (n.id === pane.id ? { ...n, state: 'running', waiting: null } : n)))}
         className="rounded-none border-0"
       />

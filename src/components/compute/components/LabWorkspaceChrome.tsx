@@ -303,7 +303,7 @@ export interface WorkspacePaneProps {
   /** Compact: what the pane belongs to, after the state. */
   context?: readonly string[] | undefined;
   /** Compact: the host's own action, left of the clock. */
-  headerActions?: ReactNode;
+  actions?: ReactNode;
   /** Compact: the clock at the right. Without a start there is none. */
   startedAt?: string | null | undefined;
   endedAt?: string | null | undefined;
@@ -334,10 +334,27 @@ function PaneClock({ state, startedAt, endedAt }: { state: AgentRunState; starte
   return ms == null ? null : <span data-testid="lab-pane-time" className="tabular-nums text-code-subtle">{formatAgentElapsed(ms)}</span>;
 }
 
+/**
+ * What a pane belongs to, after small dots. Each part stands beside a box that
+ * holds all the later ones and drops to an unseen second row when less than
+ * 5rem is left for it: so the last part is cut and goes before the one ahead
+ * of it is cut at all.
+ */
+function ContextParts({ parts }: { parts: readonly string[] }) {
+  const [first, ...later] = parts;
+  if (first === undefined) return null;
+  return (
+    <span className="grow basis-20 min-w-0 h-7 flex flex-wrap content-start overflow-hidden text-code-comment">
+      <span data-testid="lab-pane-context" className="min-w-0 max-w-full truncate"><span aria-hidden="true" className="px-2">·</span>{first}</span>
+      <ContextParts parts={later} />
+    </span>
+  );
+}
+
 /** Number, name, state, what it belongs to, time and close; the other actions when they are wanted: 28px, never two rows. */
 function CompactPaneHeader({
-  computer, kind, kinds, onSwitchKind, active, zoomed, onClose, onToggleZoom, moreSections, state, badge, number, context = [], headerActions, startedAt, endedAt, stuck = false,
-}: Pick<WorkspacePaneProps, 'computer' | 'kind' | 'kinds' | 'onSwitchKind' | 'active' | 'zoomed' | 'onClose' | 'onToggleZoom' | 'moreSections' | 'number' | 'context' | 'headerActions' | 'startedAt' | 'endedAt' | 'stuck'> & {
+  computer, kind, kinds, onSwitchKind, active, zoomed, onClose, onToggleZoom, moreSections, state, badge, number, context = [], actions, startedAt, endedAt, stuck = false,
+}: Pick<WorkspacePaneProps, 'computer' | 'kind' | 'kinds' | 'onSwitchKind' | 'active' | 'zoomed' | 'onClose' | 'onToggleZoom' | 'moreSections' | 'number' | 'context' | 'actions' | 'startedAt' | 'endedAt' | 'stuck'> & {
   state: AgentRunState; badge: string;
 }) {
   const word = stuck ? 'Stuck' : badge;
@@ -351,20 +368,12 @@ function CompactPaneHeader({
       <span className="min-w-0 truncate leading-5 mx-2 font-semibold text-code-text">{computer.label}</span>
       <span aria-hidden="true" className={cn('shrink-0 h-1.5 w-1.5 rounded-full bg-current', ink, state === 'running' && !stuck && 'animate-pulse motion-reduce:animate-none')} />
       {/* One row high and wrapping: what has no room falls to a second row nobody
-          sees, the last part first. A part starts at its least width and grows
-          to its text, the first long before the next, so the last is cut first. */}
+          sees, the last part first. */}
       <span className="flex-1 min-w-0 h-7 flex flex-wrap content-start overflow-hidden leading-7">
         {/* Holds the first row, so that the state word can fall off it too. */}
         <span aria-hidden="true" className="w-0 h-7" />
         <span data-testid="lab-pane-status" className={cn('shrink-0 pl-1.5', ink)}>{word}</span>
-        {context.map((part, i) => (
-          <span
-            key={part} data-testid="lab-pane-context"
-            className={cn('basis-20 max-w-max truncate text-code-comment', i === 0 ? 'grow-[1000]' : i === 1 ? 'grow-[30]' : 'grow')}
-          >
-            <span aria-hidden="true" className="px-2">·</span>{part}
-          </span>
-        ))}
+        <ContextParts parts={context} />
       </span>
       <span className="relative shrink-0 inline-flex items-center pl-2">
         <span
@@ -395,7 +404,7 @@ function CompactPaneHeader({
             ]}
           />
         </span>
-        {headerActions != null && <span className="inline-flex items-center pr-1.5 text-code-comment [&_button]:h-6 [&_button]:w-6 [&_button]:min-h-0 [&_svg]:size-3.5">{headerActions}</span>}
+        {actions != null && actions !== false && <span className="inline-flex items-center pr-1.5 text-code-comment [&_button]:h-6 [&_button]:w-6 [&_button]:min-h-0 [&_svg]:size-3.5">{actions}</span>}
         {startedAt && <PaneClock state={state} startedAt={startedAt} endedAt={endedAt ?? null} />}
       </span>
       <button data-ui-part="" type="button" onClick={onClose} className={cn(HEAD_BUTTON, 'shrink-0 ml-1')} aria-label={`Close ${computer.label}`} title={`Close ${computer.label}`}>
@@ -453,7 +462,7 @@ function CornerMark({ children }: { children: ReactNode }) {
 export function WorkspacePane({
   computer, kind, kinds, onSwitchKind, active, zoomed, broadcasting, models,
   onFocus, onClose, onToggleZoom, moreSections, state, showUnknown = true, mode,
-  compact = false, graphite = false, number, context, headerActions, startedAt, endedAt, stuck, overlay, pulse, waiting, onDecide, children,
+  compact = false, graphite = false, number, context, actions, startedAt, endedAt, stuck, overlay, pulse, waiting, onDecide, children,
 }: WorkspacePaneProps) {
   const status = statusOf(computer);
   const meta = COMPUTE_STATUS[status];
@@ -478,7 +487,7 @@ export function WorkspacePane({
     >
       {compact ? (
         <CompactPaneHeader
-          {...{ computer, kind, kinds, onSwitchKind, active, zoomed, onClose, onToggleZoom, moreSections, number, context, headerActions, startedAt, endedAt, stuck }}
+          {...{ computer, kind, kinds, onSwitchKind, active, zoomed, onClose, onToggleZoom, moreSections, number, context, actions, startedAt, endedAt, stuck }}
           state={state ?? STATUS_STATE[status]} badge={badge.label}
         />
       ) : <header className="shrink-0 flex flex-col gap-0.5 px-2.5 py-1.5 border-b border-border">

@@ -112,4 +112,13 @@ describe('ChecklistSection', () => {
     expect(screen.getByText('Seen it').className).not.toContain('line-through');
     expect(screen.getByText(/1 of 1/)).toBeTruthy();
   });
+
+  it('draws a note under the text, a lead before it, and marks the row asked for; the box keeps its name', () => {
+    render(<ChecklistSection items={[{ id: 'a', text: 'Pages never repeat', done: false, note: 'In progress', lead: <b>2</b>, marked: true }, { id: 'b', text: 'Plain', done: false }]} />);
+    const row = screen.getByTestId('checklist-item-a');
+    expect(row).toHaveAttribute('data-marked', 'true');
+    expect(row).toHaveTextContent('2Pages never repeatIn progress');
+    expect(screen.getByRole('checkbox', { name: 'Pages never repeat' })).toBeInTheDocument();
+    expect(screen.getByTestId('checklist-item-b')).not.toHaveAttribute('data-marked');
+  });
 });

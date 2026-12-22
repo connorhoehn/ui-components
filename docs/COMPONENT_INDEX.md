@@ -912,7 +912,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `AgentFlowPage` | `@connorhoehn/ui-components/agents` | — |  |  |
 | `AgentInvokePage` | `@connorhoehn/ui-components/agents` | — |  |  |
 | `AgentPane` | `@connorhoehn/ui-components/compute` | — | `compute-agentpane` |  |
-| `AgentRunProgress` | `@connorhoehn/ui-components/compute` | How far a run is, in one line: criteria met, and the four steps. |  |  |
+| `AgentRunProgress` | `@connorhoehn/ui-components/compute` | How far a run is, in one line: the criteria met, and a thin grey bar. |  |  |
 | `AgentRunTree` | `@connorhoehn/ui-components/compute` | The agents of a run as a tree: who sent whom, what state each is in, what it was sent to do, for how long and with how many tokens. |  |  |
 | `AgentsDashboardPage` | `@connorhoehn/ui-components/agents` | — |  |  |
 | `AgentsLayout` | `@connorhoehn/ui-components/agents` | — |  |  |

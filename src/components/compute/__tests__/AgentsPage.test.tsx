@@ -33,22 +33,67 @@ const CRITERIA: AgentCriterion[] = [
 ];
 
 describe('AgentRunTree with criteria', () => {
-  it('puts each agent under its criterion, with its number, and the rest under the coordinator', () => {
+  const rows = () => screen.getAllByRole('treeitem');
+  it('is two levels: the coordinator, then a row per criterion with its agent folded in', () => {
     render(<AgentRunTree nodes={NODES} criteria={CRITERIA} />);
-    const rows = screen.getAllByRole('treeitem');
-    expect(rows.map((r) => [r.getAttribute('aria-level'), r.getAttribute('aria-label')?.split(',').slice(0, 2).join()])).toEqual([
-      ['1', 'top, running'], ['2', 'Pages never repeat, met'], ['3', '1, pages'], ['2', 'Compaction keeps items, in progress'],
-      ['3', '2, compact'], ['2', 'Backups restore, not started'], ['2', '3, helper'],
+    expect(rows().map((r) => [r.getAttribute('aria-level'), r.getAttribute('aria-label')?.split(',').slice(0, 3).join()])).toEqual([
+      ['1', 'top, running'], ['2', '1, Pages never repeat, done'], ['2', '2, Compaction keeps items, needs you'],
+      ['2', 'Backups restore, not started'], ['2', '3, helper, running'],
     ]);
-    expect(rows[4]).toHaveTextContent('approve');
+    // Met: the check says it. Waiting: what it waits for. Nobody on it: no number.
+    expect(within(rows()[1]!).queryByTestId('agent-row-now')).toBeNull();
+    expect(within(rows()[2]!).getByTestId('agent-row-now')).toHaveTextContent('wants to run compact.mjs --drop');
+    expect(within(rows()[3]!).queryByTestId('agent-number')).toBeNull();
+    expect(screen.queryByText('compact')).toBeNull();
   });
 
-  it('picks the agent on a criterion, and nothing where there is none', () => {
+  it('opens the selected row on its steps, one row at a time, by the keyboard too', () => {
+    const steps: AgentCriterion['steps'] = [
+      { id: 'design', label: 'Design', detail: 'read the log format', state: 'done', startedAt: '2026-01-05T09:00:00Z', endedAt: '2026-01-05T09:08:00Z' },
+      { id: 'test', label: 'Test', detail: '17 of 18 passing', state: 'current' }, { id: 'finish', label: 'Finish', detail: 'merge', state: 'todo' },
+    ];
+    const criteria = CRITERIA.map((c) => (c.id === 'c2' ? { ...c, steps } : c));
+    render(<AgentRunTree nodes={NODES} criteria={criteria} selectedId="compact" />);
+    const row = rows()[2]!;
+    expect(row).toHaveAttribute('aria-expanded', 'true');
+    const lines = within(row).getAllByRole('listitem');
+    expect(lines.map((l) => l.textContent)).toEqual(['Designread the log format8m', 'Test17 of 18 passing', 'Finish']);
+    expect(within(row).getByTestId('agent-row-who')).toHaveTextContent('compact · sonnet-5');
+    expect(within(row).queryByTestId('agent-row-now')).toBeNull();
+    fireEvent.keyDown(row, { key: 'ArrowUp' });
+    fireEvent.keyDown(rows()[1]!, { key: 'ArrowRight' });
+    expect(rows().map((r) => r.getAttribute('aria-expanded'))).toEqual([null, 'true', 'false', null, null]);
+    fireEvent.keyDown(rows()[1]!, { key: 'ArrowLeft' });
+    expect(screen.queryByTestId('agent-row-steps')).toBeNull();
+  });
+
+  it('is red only for what has ended failed, and says a live failure as a fact', () => {
+    const failed = CRITERIA.map((c) => (c.id === 'c1' ? { ...c, state: 'failed' as const, step: 'test' as const } : c));
+    const nodes = (state: AgentRunNode['state']) => NODES.map((n) => (n.id === 'pages' ? { ...n, state, fact: '1 failing' } : n));
+    const { rerender } = render(<AgentRunTree nodes={nodes('running')} criteria={failed} />);
+    expect(rows()[1]).toHaveAttribute('data-state', 'running');
+    expect(within(rows()[1]!).getByTestId('agent-row-now')).toHaveTextContent('Test · 1 failing');
+    rerender(<AgentRunTree nodes={nodes('failed')} criteria={failed} />);
+    expect(rows()[1]).toHaveAttribute('data-state', 'failed');
+  });
+
+  it('lists the agents of a criterion that has several, and picks each', () => {
     const onSelect = vi.fn();
-    render(<AgentRunTree nodes={NODES} criteria={CRITERIA} onSelect={onSelect} />);
+    const nodes = NODES.map((n) => (n.id === 'helper' ? { ...n, criterionId: 'c2' } : n));
+    render(<AgentRunTree nodes={nodes} criteria={CRITERIA} selectedId="compact" onSelect={onSelect} />);
+    fireEvent.click(within(screen.getByRole('group', { name: 'Agents' })).getByRole('button', { name: /helper/ }));
+    expect(onSelect.mock.calls.map(([n]) => n.id)).toEqual(['helper']);
+  });
+
+  it('picks the agent on a criterion, and nothing where there is none; actions are there for both', () => {
+    const onSelect = vi.fn();
+    render(<AgentRunTree nodes={NODES} criteria={CRITERIA} onSelect={onSelect}
+      rowActions={(n) => <button type="button">Read {n.name}</button>} criterionActions={(c) => <button type="button">Read {c.id}</button>} />);
     fireEvent.click(screen.getByText('Compaction keeps items'));
     expect(onSelect.mock.lastCall?.[0]).toMatchObject({ id: 'compact' });
     fireEvent.click(screen.getByText('Backups restore'));
+    fireEvent.click(screen.getByText('Read top'));
+    fireEvent.click(screen.getByText('Read c3'));
     expect(onSelect).toHaveBeenCalledTimes(1);
   });
 
@@ -71,7 +116,7 @@ describe('AgentRunTree with criteria', () => {
   });
 
   it('counts the criteria that are met', () => {
-    render(<AgentRunProgress criteria={CRITERIA} step="develop" />);
+    render(<AgentRunProgress criteria={CRITERIA} />);
     expect(screen.getByTestId('agent-run-progress')).toHaveTextContent('1 of 3 criteria met');
   });
 });

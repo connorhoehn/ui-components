@@ -131,6 +131,15 @@ export function HistoryIcon({ size = 16, ...rest }: GlyphProps) {
 }
 
 /** A page with a folded corner: a document, a file. */
+/** An open book: read this. */
+export function BookOpenIcon({ size = 16, ...rest }: GlyphProps) {
+  return (
+    <svg {...base(size, rest)}>
+      <path d="M8 4.5C6.6 3.4 4.7 3 2 3v9.2c2.7 0 4.6.4 6 1.5 1.4-1.1 3.3-1.5 6-1.5V3c-2.7 0-4.6.4-6 1.5zM8 4.5v9.2" />
+    </svg>
+  );
+}
+
 export function DocumentIcon({ size = 16, ...rest }: GlyphProps) {
   return (
     <svg {...base(size, rest)}>

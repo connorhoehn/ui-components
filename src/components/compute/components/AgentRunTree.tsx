@@ -25,7 +25,7 @@ export interface AgentRunTreeProps {
   density?: 'auto' | 'full' | 'narrow';
   /** Fixes the clock, for a recording or a picture. Default: now, ticking while anything runs. */
   now?: number;
-  /** Buttons at a row's end, shown on hover and focus. */
+  /** Buttons at a row's end, shown on hover and focus; with `criteria`, always on the selected row. */
   rowActions?: (node: AgentRunNode) => ReactNode;
   /**
    * The work item's acceptance criteria. The tree is then two levels: the
@@ -33,6 +33,8 @@ export interface AgentRunTreeProps {
    * folded in. The selected row is open and shows the criterion's steps.
    */
   criteria?: readonly AgentCriterion[];
+  /** With `criteria`: what `rowActions` is to an agent, for a criterion nobody has yet. */
+  criterionActions?: (criterion: AgentCriterion) => ReactNode;
   /** By node id: flashes the row once, or slowly for as long as it is `stuck`. */
   pulse?: Readonly<Record<string, AgentPulse | undefined>>;
   /** Default `Agents`. */

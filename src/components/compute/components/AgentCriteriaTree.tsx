@@ -17,15 +17,15 @@ const MARK_WORD: Record<NonNullable<Mark>, string> = {
 /** Grey, but for two things: amber waits for a person, red has ended failed. */
 function RowMark({ mark }: { mark: Mark }) {
   if (!mark) return null;
-  if (mark === 'done') return <CheckIcon size={14} aria-hidden="true" className="text-text-tertiary" />;
-  if (mark === 'running') return <span aria-hidden="true" className="uic-agent-breath h-1.5 w-1.5 m-1 rounded-full bg-text-tertiary" />;
-  const ink = mark === 'waiting' || mark === 'stuck' ? 'text-warning-fg' : mark === 'failed' ? 'text-danger-fg' : 'text-text-tertiary';
+  if (mark === 'done') return <CheckIcon size={14} aria-hidden="true" className="text-text-secondary" />;
+  if (mark === 'running') return <span aria-hidden="true" className="uic-agent-breath h-1.5 w-1.5 m-1 rounded-full bg-text-secondary" />;
+  const ink = mark === 'waiting' || mark === 'stuck' ? 'text-warning-fg' : mark === 'failed' ? 'text-danger-fg' : 'text-text-secondary';
   return <span className={cn('text-xs font-medium whitespace-nowrap', ink)}>{MARK_WORD[mark]}</span>;
 }
 
 /** For hover, the keyboard and touch. */
 const ON_HOVER = 'hidden group-hover:inline-flex group-focus-within:inline-flex [@media(hover:none)]:inline-flex';
-const TIME = 'w-14 shrink-0 text-right whitespace-nowrap tabular-nums text-text-tertiary';
+const TIME = 'w-14 shrink-0 text-right whitespace-nowrap tabular-nums text-text-secondary';
 
 interface Row {
   id: string;
@@ -57,11 +57,14 @@ function markOf(agent: AgentRunNode | undefined, criterion: AgentCriterion | nul
   return agent?.state === 'stopped' ? 'stopped' : null;
 }
 
+/** `node scripts/compact.mjs --drop` as `compact.mjs --drop`: the pane has it whole. */
+const shortCommand = (command: string) => command.replace(/^(?:node|npx|bash|sh|python3?)\s+/, '').replace(/^\S*\//, '');
+
 /** What goes on right now, in one line; null when the mark says it all. */
 function nowLine(row: Row, agent: AgentRunNode | undefined, mark: Mark): string | null {
   if (mark === 'done') return null;
   if (!agent) return 'not started';
-  if (agent.waiting) return agent.waiting.kind === 'approval' ? `wants to run ${agent.waiting.text}` : agent.waiting.text;
+  if (agent.waiting) return agent.waiting.kind === 'approval' ? `wants to run ${shortCommand(agent.waiting.text)}` : agent.waiting.text;
   const step = row.steps.find((s) => s.state === 'current' || s.state === 'failed');
   const line = [step?.label, agent.fact ?? step?.detail].filter(Boolean).join(' · ');
   return line || agent.task || (agent.state === 'queued' ? 'not started' : null);
@@ -72,7 +75,7 @@ function nowLine(row: Row, agent: AgentRunNode | undefined, mark: Mark): string 
  * the agent on it folded in; one row at a time is open and shows its steps.
  */
 export function AgentCriteriaTree({
-  nodes, criteria, pulse, selectedId = null, openIds, onSelect, now: fixedNow, rowActions, label = 'Agents',
+  nodes, criteria, pulse, selectedId = null, openIds, onSelect, now: fixedNow, rowActions, criterionActions, label = 'Agents',
   className, 'data-testid': testId = 'agent-run-tree',
 }: AgentRunTreeProps & { criteria: readonly AgentCriterion[] }) {
   const top = nodes.find((n) => n.kind === 'coordinator');
@@ -128,7 +131,7 @@ export function AgentCriteriaTree({
     onKeyDown: (e: KeyboardEvent) => onKeyDown(e, key, row),
     className: cn(
       'group relative px-2 rounded-md cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-field',
-      key === selectedKey ? 'bg-text-primary/6' : 'hover:bg-text-primary/3',
+      key === selectedKey ? 'bg-text-primary/5' : 'hover:bg-text-primary/3',
     ),
   });
   const timeOf = (node: AgentRunNode | undefined) => {
@@ -145,6 +148,7 @@ export function AgentCriteriaTree({
           <PulseGround pulse={pulse?.[top.id]} className="uic-agent-pulse-quiet" />
           <span className="flex items-center h-8">
             <span className="flex-1 min-w-0 truncate text-text-secondary">{top.name}</span>
+            <RowActions always={selectedKey === top.id}>{rowActions?.(top)}</RowActions>
             {topMark !== 'running' && <RowMark mark={topMark} />}
             <span className={TIME}>{timeOf(top)}</span>
           </span>
@@ -171,20 +175,15 @@ export function AgentCriteriaTree({
             onClick={(e) => pick(row, e.metaKey || e.ctrlKey)}
           >
             <PulseGround pulse={news} className="uic-agent-pulse-quiet" />
-            {/* 32px, or 48 with a second line. */}
-            <span className={cn('flex', open || !line ? 'h-8 items-center' : 'h-12 items-start pt-1.5')}>
+            {/* 32px, or 48 with a second line; the open one has its title whole. */}
+            <span className={cn('flex', open ? 'min-h-8 py-1.5 items-start' : line ? 'h-7 items-start pt-1.5' : 'h-8 items-center')}>
               <span className="w-7 shrink-0 h-5 inline-flex items-center">{number != null && <AgentNumber value={number} active={row.id === selectedKey} />}</span>
               <span className="flex-1 min-w-0">
-                <span className="block truncate leading-5 text-text-primary">{title}</span>
-                {line && !open && <span data-testid="agent-row-now" className="block truncate leading-4 text-xs text-text-tertiary">{line}</span>}
+                <span className={cn('leading-5 text-text-primary', open ? 'line-clamp-3' : 'block truncate')}>{title}</span>
               </span>
               {/* They take their room from the title: the mark and the time stay where they are. */}
-              {agent && rowActions && (
-                <span onClick={stopHere} className={cn('items-center h-5 pl-2 text-text-tertiary [&_button]:h-6 [&_button]:w-6 [&_button]:min-h-0 [&_svg]:size-3.5', row.id === selectedKey ? 'inline-flex' : ON_HOVER)}>
-                  {rowActions(agent)}
-                </span>
-              )}
-              <span className={cn('items-center gap-1 h-5 pl-1.5 text-text-tertiary', ON_HOVER)}>
+              <RowActions always={row.id === selectedKey}>{agent ? rowActions?.(agent) : row.criterion && criterionActions?.(row.criterion)}</RowActions>
+              <span className={cn('items-center gap-1 h-5 pl-1.5 text-text-secondary', ON_HOVER)}>
                 {isBeside && <span aria-hidden="true" title="Open beside"><SplitViewIcon size={13} /></span>}
                 {canOpen(row) && (
                   <button
@@ -199,6 +198,7 @@ export function AgentCriteriaTree({
               <span className="h-5 pl-1.5 inline-flex items-center"><RowMark mark={mark} /></span>
               <span className={cn(TIME, 'leading-5')}>{time}</span>
             </span>
+            {line && !open && <span data-testid="agent-row-now" className="block truncate h-5 pl-7 pr-1 leading-4 text-xs text-text-secondary">{line}</span>}
             {open && <Opened row={row} now={now} several={several} selectedId={selectedId} onSelect={onSelect} timeOf={timeOf} />}
           </div>
         );
@@ -207,10 +207,19 @@ export function AgentCriteriaTree({
   );
 }
 
+function RowActions({ always, children }: { always: boolean; children: ReactNode }) {
+  if (children == null || children === false) return null;
+  return (
+    <span onClick={stopHere} className={cn('items-center h-5 pl-2 text-text-secondary [&_button]:h-6 [&_button]:w-6 [&_button]:min-h-0 [&_svg]:size-3.5', always ? 'inline-flex' : ON_HOVER)}>
+      {children}
+    </span>
+  );
+}
+
 const stopHere = (e: MouseEvent) => e.stopPropagation();
 
 const STEP_INK: Record<AgentCriterionStep['state'], string> = {
-  done: 'text-text-tertiary', current: 'text-text-primary', failed: 'text-text-primary', todo: 'text-text-tertiary opacity-70',
+  done: 'text-text-secondary', current: 'text-text-primary', failed: 'text-text-primary', todo: 'text-text-secondary opacity-85',
 };
 
 /** What was done in each step, and at the foot who does it. */
@@ -251,7 +260,7 @@ function Opened({ row, now, several, selectedId, onSelect, timeOf }: {
           ))}
         </div>
       ) : agent && (
-        <p data-testid="agent-row-who" className="m-0 pt-1 truncate leading-5 text-[11px] text-text-tertiary">
+        <p data-testid="agent-row-who" className="m-0 pt-1 truncate leading-5 text-[11px] text-text-secondary">
           {[agent.name, agent.model && shortModelName(agent.model).replace(/^claude-/, '')].filter(Boolean).join(' · ')}
         </p>
       )}

@@ -242,6 +242,8 @@ export interface ComputerLabProps {
   instructionBar?: boolean;
   /** Workspace, by pane id: flashes the pane's ground once, or slowly for as long as it is `stuck`. */
   panePulse?: Readonly<Record<string, AgentPulse | undefined>>;
+  /** With `paneHeader="compact"`: the host's own icon button in a pane's header, always there, left of the time. */
+  paneActions?: (pane: LabPaneSpec) => ReactNode;
   /** Workspace: puts Approve and Reject beside a command a pane waits with (`PaneSubject.waiting`). */
   onDecide?: (pane: LabPaneSpec, decision: 'approve' | 'reject') => void | Promise<void>;
   className?: string;
@@ -276,6 +278,7 @@ export function ComputerLab({
   instructionBar = true,
   panePulse,
   onDecide,
+  paneActions,
   className,
 }: ComputerLabProps) {
   const { client, computers, canManage, create, models, notify, refresh, paneKinds, projects } = useCompute();
@@ -937,7 +940,7 @@ export function ComputerLab({
           // Nothing to answer, yet it stands still: a word says so, not the colour alone.
           stuck={panePulse?.[pane.id]?.kind === 'stuck' && !spec?.subject?.waiting}
           context={spec?.context}
-          headerActions={spec?.headerActions}
+          actions={spec && paneActions?.(spec)}
           startedAt={spec?.subject?.startedAt}
           endedAt={spec?.subject?.endedAt}
           showUnknown={showUnknownFacts}

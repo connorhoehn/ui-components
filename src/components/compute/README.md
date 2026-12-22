@@ -212,9 +212,10 @@ import { ComputerLab } from '@connorhoehn/ui-components/compute';
 `AgentsPage.stories.tsx` is the whole page. `AgentRunProgress` over
 `AgentRunTree criteria={...}` on one side; on the other a lab with
 `paneHeader="compact"`, `terminalTone="graphite"` and `instructionBar={false}`;
-`VoiceOverlay` (`/voice`, `ground="terminal"`) as the last child of the `relative` box around both.
+`VoiceOverlay` (`/voice`) as the last child of the `relative` box around both.
 Pass `context` (`['orders-store', 'coordinator']`) to `agentRunPane` and each pane
-says what it belongs to after its state.
+says what it belongs to after its state. A criterion's `steps` are what its row
+shows when it is open, and a node's `fact` is what its row says now.
 An agent's `number` is in the tree and on its pane; keep it for the whole run.
 `pulse` and `panePulse` take the same record. An agent that waits carries
 `waiting`, and `onDecide` puts Approve and Reject beside its command.

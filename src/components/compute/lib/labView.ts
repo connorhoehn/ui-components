@@ -50,8 +50,6 @@ export interface LabPaneSpec {
    * Default: the subject's model. Null leaves it out.
    */
   overlay?: ReactNode;
-  /** Compact header: the host's own icon button, always there, left of the time. */
-  headerActions?: ReactNode;
 }
 
 /** `custom` is the person's own splits; the others are laid out from the list of panes. */
@@ -77,7 +75,7 @@ export interface LabViewChange {
 /** A pane for one node of an agent run. The pane's id is the node's, so opening it twice is one pane. */
 export function agentRunPane(
   node: AgentRunNode,
-  options: { events?: PaneEventSource; kindId?: string; context?: readonly string[]; headerActions?: ReactNode } = {},
+  options: { events?: PaneEventSource; kindId?: string; context?: readonly string[] } = {},
 ): LabPaneSpec {
   return {
     id: node.id,
@@ -95,7 +93,6 @@ export function agentRunPane(
     },
     ...(node.number != null ? { number: node.number } : {}),
     ...(options.context?.length ? { context: options.context } : {}),
-    ...(options.headerActions != null ? { headerActions: options.headerActions } : {}),
     ...(options.events ? { events: options.events } : {}),
   };
 }
