@@ -100,12 +100,8 @@ function BriefAndFiles({ arrived }: { arrived: number }) {
   );
 }
 
-const meta = {
-  title: 'Session/Brief and files',
-  component: GroupedList,
-  tags: ['autodocs'],
-  args: { groups: [], rows: [] },
-} satisfies Meta<typeof GroupedList>;
+// No `component`: the component index would list this as GroupedList's own story.
+const meta = { title: 'Session/Brief and files' } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

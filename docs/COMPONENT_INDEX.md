@@ -5,7 +5,7 @@
 
 Every component-shaped (PascalCase, runtime) export of `@connorhoehn/ui-components`, grouped by job. Before writing any page or hand-rolling markup, find the component here. Import paths are the ones to use: each names a subpath where one exports the component, because a root import pulls the whole library into a consumer bundle. `AppShell` and `ThemeProvider` are on `/shared`; other layout components (`AppLayout`, `CollapsibleSidebar`) are root-only; there is no `/layout` subpath.
 
-1049 components across 23 entry points; 903 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
+1054 components across 23 entry points; 909 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
 
 Also read: [`docs/consumer-adoption.md`](consumer-adoption.md) (decision tree and refactors), [`patterns/`](../patterns/README.md), [`skills/ui-page-build/SKILL.md`](../skills/ui-page-build/SKILL.md) (building a page) and [`skills/ui-dom-audit/SKILL.md`](../skills/ui-dom-audit/SKILL.md) (auditing one).
 
@@ -45,13 +45,17 @@ One component per common job. Reach for these first; the "don't use for" column 
 | Empty / error / loading | `EmptyState` | `@connorhoehn/ui-components/shared` | `EmptyState`, `ErrorState` and `LoadingState` for whole-region states. | Don't write "No items" paragraphs or spinners by hand. |
 | Form controls | `Input` | `@connorhoehn/ui-components/shared` | Every control comes from `forms/`: `Input`, `Select`, `Textarea`, `NumberInput`, `RadioGroup`, `Checkbox`, `Slider`, `ColorInput`, `Switch`, wrapped in `FormField` for label/help/error. | Never a raw `<input>`/`<select>`. |
 | Chat | `ChatPanel` | `@connorhoehn/ui-components/social` | Message list + composer. With realtime-modules, use `WrappedChatPanel` from `/integrations/realtime-modules`. | Don't hand-roll a message list. |
+| A conversation with an agent | `StreamingChatPanel` | `@connorhoehn/ui-components/agents` | Use this when a person asks an agent and watches it work: streamed text, tool calls with their results, refused and failed calls with the reason, a prompt box. `fill` for a pane; `describeToolCall` words the calls; `aboveComposer` holds what is still needed; without `onSend` it is for someone watching. Feed it from `useAgUiStream`, or `applyAgUiEvent` for a stream or recording of your own. | Not for people talking to each other (use `ChatPanel`). |
 | Who is here | `PresenceAvatars` | `@connorhoehn/ui-components/shared` | Stacked avatars for the people in a room or document. | Don't draw avatar circles by hand (single avatar: `Avatar`). |
+| A scripted scenario, run by a person | `ScenarioControls` | `@connorhoehn/ui-components/shared` | Use this when a facilitator runs planned events live: the next few in order with who, what and when, hold, fire and skip (with a reason, in place), hold all, the clock, and facts by the person who holds them, each with "Say it". Reads well at 360px beside a call. | Not for a checklist of steps with no clock (use `ProcedureSteps`). |
+| What happened in a session | `SessionTimeline` | `@connorhoehn/ui-components/shared` | Use this when a meeting, run or rehearsal left a log: phases with time spent, one line per entry, stretches of the same thing folded, filters by person and kind, an overview band, `onSeek` to move a recording. The host's `kinds` say how each kind looks. Quick with 2,000 entries; give it a height. | Not for raw log lines (use `LogStream`), nor a feed of recent activity. |
+| Another application in a pane | `EmbeddedToolFrame` | `@connorhoehn/ui-components/shared` | Use this when a tool on its own host name (a notebook server, an editor) belongs inside your page: starting, ready, lost connection, stopped; a title row with your actions and "Open in its own tab"; a small default `sandbox`; one frame that a re-render never reloads; keyboard in and out. | Not for a page on your own origin that needs your session (draw it as a component). |
 | A video element a hook drives | `VideoSurface` | `@connorhoehn/ui-components/video` | The framed `<video>` for a hook that owns the element: pass `videoRef` and no `stream`, and the surface never touches `srcObject`/`src` (a publisher assigning its camera, hls.js attaching a playlist); pass `stream` and it binds it. Four corner slots and `center` for overlays (`VideoOverlayChip` for stat or phase readouts, `NetworkQualityBadge` for signal bars), `state` for loading / empty / error, `fit`, `mirrored`, `aspect`. | Not for a call participant (use `ParticipantTile` / `HangoutLayout`), a broadcast stage that picks WHEP or HLS itself (use `StreamStage`), or a file clip (use `VideoPlayer`). Don't wrap a bare `<video>` in hand-rolled overlay `<div>`s. |
 
 ## Contents
 
 - [Page templates](#page-templates) (10)
-- [Shells & layouts](#shells--layouts) (42)
+- [Shells & layouts](#shells--layouts) (43)
 - [Page structure, sections & dividers](#page-structure-sections--dividers) (62)
 - [Tables & lists](#tables--lists) (34)
 - [Forms](#forms) (33)
@@ -59,6 +63,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 - [Feedback & states](#feedback--states) (27)
 - [Chat & social](#chat--social) (112)
 - [Video](#video) (115)
+- [Live sessions](#live-sessions) (2)
 - [Docs & editor](#docs--editor) (163)
 - [Diagram, graph & pipelines](#diagram-graph--pipelines) (142)
 - [Agents & compute](#agents--compute) (37)
@@ -66,7 +71,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 - [Observability](#observability) (12)
 - [Charts & data display](#charts--data-display) (10)
 - [Other](#other) (87)
-- [Icons](#icons) (116)
+- [Icons](#icons) (118)
 
 ## Page templates
 
@@ -104,6 +109,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `DocsShell` | `@connorhoehn/ui-components/shared` | — | `layout-docsshell` |  |
 | `DocsSidebar` | `@connorhoehn/ui-components/shared` | Documentation-shell sidebar. |  |  |
 | `DocsTopNav` | `@connorhoehn/ui-components/shared` | Documentation shell's sticky top nav. |  |  |
+| `EmbeddedToolFrame` | `@connorhoehn/ui-components/shared` | Another application inside a pane: a notebook server, an editor, a dashboard, served from its own host name through a gateway the host trusts to decide who gets in. | `shared-embeddedtoolframe` |  |
 | `ExplorerLayout` | `@connorhoehn/ui-components/shared` | The three-pane document explorer frame: a left rail, a main pane, an optional right-hand aside. | `layout-explorerlayout` |  |
 | `FloatingCard` | `@connorhoehn/ui-components/shared` | A small card pinned to a corner of the viewport — a table of contents, a mini-map. |  |  |
 | `ListRailLayout` | `@connorhoehn/ui-components/shared` | ListRailLayout (2.438.0) — a page whose list is a flush rail beside the section rail, then the content column: the pane header (the trail, the title), the record, an optional aside and a docked footer. |  |  |
@@ -567,6 +573,13 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `WrappedMediaEffectsTray` | `@connorhoehn/ui-components/integrations/realtime-modules` | MediaEffectsTray wired directly to a useMediaEffects() controller from @connorhoehn/realtime-modules/client/media-effects. |  |  |
 | `WrappedStreamStage` | `@connorhoehn/ui-components/integrations/realtime-modules` | WrappedStreamStage bound to the canonical `@connorhoehn/realtime-modules` install. |  |  |
 
+## Live sessions
+
+| Component | Import | Description | Story | Deprecated |
+|---|---|---|---|---|
+| `ScenarioControls` | `@connorhoehn/ui-components/shared` | What a facilitator sees while a scripted scenario runs: the clock, the next few events with who, what and when, and the facts the people in the scene can be asked for. | `session-scenariocontrols` |  |
+| `SessionTimeline` | `@connorhoehn/ui-components/shared` | A session's log as something a person can read: phases with the time spent in each, one line per entry (when, who, what), and stretches of the same thing by the same person folded into one line, "14 edits by Sam over… | `session-sessiontimeline` |  |
+
 ## Docs & editor
 
 | Component | Import | Description | Story | Deprecated |
@@ -918,7 +931,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `PolicyDecisionLog` | `@connorhoehn/ui-components/agents` | — |  |  |
 | `ProjectSummary` | `@connorhoehn/ui-components/compute` | A project's cost centre in one line. | `compute-projectsummary` |  |
 | `ShellTerminal` | `@connorhoehn/ui-components/compute` | A real terminal into a computer. |  |  |
-| `StreamingChatPanel` | `@connorhoehn/ui-components/agents` | — |  |  |
+| `StreamingChatPanel` | `@connorhoehn/ui-components/agents` | A person's conversation with an agent: prompts, streamed answers, and each tool call with its result, its failure or why it was refused. | `agents-streamingchatpanel` |  |
 | `TailPane` | `@connorhoehn/ui-components/compute` | Watch a box without owning it. | `compute-tailpane` |  |
 | `ToolCallRenderer` | `@connorhoehn/ui-components/agents` | — |  |  |
 | `TraceTimeline` | `@connorhoehn/ui-components/agents` | — |  |  |
@@ -1083,6 +1096,6 @@ One component per common job. Reach for these first; the "don't use for" column 
 
 ## Icons
 
-From `@connorhoehn/ui-components/shared`: `ActivityIcon`, `ArrowRightIcon`, `ArrowUpIcon`, `AtIcon`, `BellIcon`, `BellMutedIcon`, `BotIcon`, `BranchIcon`, `BulletListIcon`, `ChartIcon`, `ChatIcon`, `CheckIcon`, `ChecklistIcon`, `ChevronIcon`, `CloseIcon`, `CloudIcon`, `CodeIcon`, `CommentIcon`, `CopyIcon`, `DesktopIcon`, `DocumentAddIcon`, `DocumentIcon`, `DownloadIcon`, `EditIcon`, `ExternalLinkIcon`, `EyeIcon`, `EyeOffIcon`, `FilterIcon`, `FolderIcon`, `ForwardIcon`, `GraphIcon`, `GripIcon`, `HighlighterIcon`, `HistoryIcon`, `ImageIcon`, `InfoIcon`, `ItalicIcon`, `KeyboardIcon`, `LaptopIcon`, `LinkIcon`, `ListIcon`, `ListStyleIcon`, `LockIcon`, `MaximizeIcon`, `MenuIcon`, `MinimizeIcon`, `MinusIcon`, `MonitorIcon`, `MoonIcon`, `MoreIcon`, `MusicIcon`, `NumberedListIcon`, `PaperclipIcon`, `PauseCircleIcon`, `PeopleIcon`, `PersonIcon`, `PhoneIcon`, `PinIcon`, `PlayCircleIcon`, `PlusCircleIcon`, `PlusIcon`, `PopOutIcon`, `PrinterIcon`, `PuzzleIcon`, `QuoteIcon`, `RailCaretIcon`, `RedoIcon`, `RelaunchIcon`, `RepeatIcon`, `ReplyIcon`, `SearchIcon`, `SendIcon`, `ShareIcon`, `SlidersIcon`, `SmileyIcon`, `SparkleIcon`, `SplitViewIcon`, `StopCircleIcon`, `SunIcon`, `TemplateIcon`, `TranscribeIcon`, `TrashIcon`, `UndoIcon`, `UploadIcon`, `VideoCallIcon`, `WarningIcon`, `WhiteboardIcon`
+From `@connorhoehn/ui-components/shared`: `ActivityIcon`, `ArrowRightIcon`, `ArrowUpIcon`, `AtIcon`, `BellIcon`, `BellMutedIcon`, `BotIcon`, `BranchIcon`, `BulletListIcon`, `ChartIcon`, `ChatIcon`, `CheckIcon`, `ChecklistIcon`, `ChevronIcon`, `CloseIcon`, `CloudIcon`, `CodeIcon`, `CommentIcon`, `CopyIcon`, `DesktopIcon`, `DocumentAddIcon`, `DocumentIcon`, `DownloadIcon`, `EditIcon`, `ExternalLinkIcon`, `EyeIcon`, `EyeOffIcon`, `FilterIcon`, `FolderIcon`, `ForwardIcon`, `GraphIcon`, `GripIcon`, `HighlighterIcon`, `HistoryIcon`, `ImageIcon`, `InfoIcon`, `ItalicIcon`, `KeyboardIcon`, `LaptopIcon`, `LinkIcon`, `ListIcon`, `ListStyleIcon`, `LockIcon`, `MaximizeIcon`, `MenuIcon`, `MinimizeIcon`, `MinusIcon`, `MonitorIcon`, `MoonIcon`, `MoreIcon`, `MusicIcon`, `NumberedListIcon`, `PaperclipIcon`, `PauseCircleIcon`, `PeopleIcon`, `PersonIcon`, `PhoneIcon`, `PinIcon`, `PlayCircleIcon`, `PlusCircleIcon`, `PlusIcon`, `PopOutIcon`, `PrinterIcon`, `PuzzleIcon`, `QuoteIcon`, `RailCaretIcon`, `RedoIcon`, `RelaunchIcon`, `RepeatIcon`, `ReplyIcon`, `SearchIcon`, `SendIcon`, `ShareIcon`, `SkipIcon`, `SlidersIcon`, `SmileyIcon`, `SparkleIcon`, `SplitViewIcon`, `StopCircleIcon`, `SunIcon`, `TemplateIcon`, `TranscribeIcon`, `TrashIcon`, `UndoIcon`, `UploadIcon`, `VideoCallIcon`, `WarningIcon`, `WaveformIcon`, `WhiteboardIcon`
 
 From `@connorhoehn/ui-components/video`: `CaptionsIcon`, `ChatBubbleIcon`, `ExpandIcon`, `MeetingAppsIcon`, `MeetingHandIcon`, `MeetingNotesIcon`, `MeetingReactIcon`, `MeetingRecordingIcon`, `MeetingRoomsIcon`, `MeetingShareIcon`, `MeetingShieldIcon`, `MeetingViewIcon`, `MicIcon`, `MicOffIcon`, `MoreHorizontalIcon`, `PauseIcon`, `PhoneCallIcon`, `PhoneOffIcon`, `PlayIcon`, `PopOutIcon`, `ScreenShareIcon`, `ScreenShareOffIcon`, `SettingsGearIcon`, `SparklesIcon`, `SpeakerIcon`, `UserPlusIcon`, `UsersIcon`, `VideoIcon`, `VideoOffIcon`

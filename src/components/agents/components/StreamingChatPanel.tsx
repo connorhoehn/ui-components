@@ -37,6 +37,7 @@ const BUBBLE = 'mt-1 py-2 px-3 text-sm text-text-primary leading-normal whitespa
 /** How far from the end still counts as reading along. */
 const FOLLOW_WITHIN = 48;
 
+/** A person's conversation with an agent: prompts, streamed answers, and each tool call with its result, its failure or why it was refused. */
 export function StreamingChatPanel({
   messages,
   isStreaming,

@@ -339,6 +339,7 @@ export const GROUPS = [
   'Feedback & states',
   'Chat & social',
   'Video',
+  'Live sessions',
   'Docs & editor',
   'Diagram, graph & pipelines',
   'Agents & compute',
@@ -375,6 +376,7 @@ const CANONICAL_GROUP = {
   Chip: 'Feedback & states', TreeView: 'Tables & lists', KeyValue: 'Page structure, sections & dividers',
   SectionLabel: 'Page structure, sections & dividers', TitledFrame: 'Page structure, sections & dividers',
   Inline: 'Page structure, sections & dividers', MetaLine: 'Page structure, sections & dividers',
+  EmbeddedToolFrame: 'Shells & layouts',
   // 2.515.0
   SubjectFrame: 'Page structure, sections & dividers', SubjectHero: 'Page structure, sections & dividers',
   SelectionBar: 'Buttons & actions', RunProgressPanel: 'Feedback & states',
@@ -390,6 +392,7 @@ const DIR_GROUP = [
   [/^(components\/(video|hangout|voice)\/|video(-ivs)?\.ts$)/, 'Video'],
   [/^components\/(doc-editor|doc-types|doc-macros|change-review|code-pad|pdf-viewer)\//, 'Docs & editor'],
   [/^components\/(diagram|graph|pipelines)\//, 'Diagram, graph & pipelines'],
+  [/^components\/session\//, 'Live sessions'],
   [/^components\/(agents|compute)\//, 'Agents & compute'],
   [/^components\/identity\//, 'Identity'],
   [/^components\/observability\//, 'Observability'],
@@ -454,7 +457,11 @@ const CANONICAL = [
   ['Empty / error / loading', 'EmptyState', '`EmptyState`, `ErrorState` and `LoadingState` for whole-region states.', 'Don\'t write "No items" paragraphs or spinners by hand.'],
   ['Form controls', 'Input', 'Every control comes from `forms/`: `Input`, `Select`, `Textarea`, `NumberInput`, `RadioGroup`, `Checkbox`, `Slider`, `ColorInput`, `Switch`, wrapped in `FormField` for label/help/error.', 'Never a raw `<input>`/`<select>`.'],
   ['Chat', 'ChatPanel', 'Message list + composer. With realtime-modules, use `WrappedChatPanel` from `/integrations/realtime-modules`.', 'Don\'t hand-roll a message list.'],
+  ['A conversation with an agent', 'StreamingChatPanel', 'Use this when a person asks an agent and watches it work: streamed text, tool calls with their results, refused and failed calls with the reason, a prompt box. `fill` for a pane; `describeToolCall` words the calls; `aboveComposer` holds what is still needed; without `onSend` it is for someone watching. Feed it from `useAgUiStream`, or `applyAgUiEvent` for a stream or recording of your own.', 'Not for people talking to each other (use `ChatPanel`).'],
   ['Who is here', 'PresenceAvatars', 'Stacked avatars for the people in a room or document.', 'Don\'t draw avatar circles by hand (single avatar: `Avatar`).'],
+  ['A scripted scenario, run by a person', 'ScenarioControls', 'Use this when a facilitator runs planned events live: the next few in order with who, what and when, hold, fire and skip (with a reason, in place), hold all, the clock, and facts by the person who holds them, each with "Say it". Reads well at 360px beside a call.', 'Not for a checklist of steps with no clock (use `ProcedureSteps`).'],
+  ['What happened in a session', 'SessionTimeline', 'Use this when a meeting, run or rehearsal left a log: phases with time spent, one line per entry, stretches of the same thing folded, filters by person and kind, an overview band, `onSeek` to move a recording. The host\'s `kinds` say how each kind looks. Quick with 2,000 entries; give it a height.', 'Not for raw log lines (use `LogStream`), nor a feed of recent activity.'],
+  ['Another application in a pane', 'EmbeddedToolFrame', 'Use this when a tool on its own host name (a notebook server, an editor) belongs inside your page: starting, ready, lost connection, stopped; a title row with your actions and "Open in its own tab"; a small default `sandbox`; one frame that a re-render never reloads; keyboard in and out.', 'Not for a page on your own origin that needs your session (draw it as a component).'],
   ['A video element a hook drives', 'VideoSurface', 'The framed `<video>` for a hook that owns the element: pass `videoRef` and no `stream`, and the surface never touches `srcObject`/`src` (a publisher assigning its camera, hls.js attaching a playlist); pass `stream` and it binds it. Four corner slots and `center` for overlays (`VideoOverlayChip` for stat or phase readouts, `NetworkQualityBadge` for signal bars), `state` for loading / empty / error, `fit`, `mirrored`, `aspect`.', 'Not for a call participant (use `ParticipantTile` / `HangoutLayout`), a broadcast stage that picks WHEP or HLS itself (use `StreamStage`), or a file clip (use `VideoPlayer`). Don\'t wrap a bare `<video>` in hand-rolled overlay `<div>`s.'],
 ];
 

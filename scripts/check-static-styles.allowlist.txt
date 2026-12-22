@@ -147,3 +147,4 @@ src/components/shared/ActivityTicker.tsx # floating toolbar left/bottom measured
 src/components/doc-editor/presentation/DeckReader.tsx  # slide frame width follows the measured viewport and the zoom step
 src/components/forms/Select.tsx
 src/components/video/VideoPlayer.tsx                # chapter and marker ticks: left = a share of the clip's length (G154-1)
+src/components/session/SessionTimeline.tsx # windowed rows: each row's top/height and the list's total height are sums over the entries
