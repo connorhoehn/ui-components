@@ -57,12 +57,16 @@ const DAY_FIRST = (() => {
   return order.indexOf('day') < order.indexOf('month');
 })();
 
-/** "1,250", "$40", "12%" and "1e3" as numbers; null when the text is not one. */
+/**
+ * "1,250", "$40", "12%", "1e3" and a ledger's "(30)" as numbers; null when the
+ * text is not one. A comma only counts between thousands: "3,5" is three and a
+ * half to half the world, so it stays text rather than becoming 35.
+ */
 export function readNumber(text: string): number | null {
-  const compact = text.trim().replace(/[\s,\u00a0]/g, '');
-  const match = /^([-+]?)[$€£¥]?([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)(%?)$/i.exec(compact);
+  const bare = text.trim().replace(/[\s\u00a0]/g, '').replace(/^([-+]?[$€£¥]?)\((.+)\)$/, '$1-$2');
+  const match = /^([-+]?)[$€£¥]?([-+]?(?:\d{1,3}(?:,\d{3})+(?:\.\d*)?|\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)(%?)$/i.exec(bare);
   if (!match) return null;
-  const value = Number(`${match[1]}${match[2]}`);
+  const value = Number(`${match[1]}${match[2].replaceAll(',', '')}`);
   if (!Number.isFinite(value)) return null;
   return match[3] ? value / 100 : value;
 }

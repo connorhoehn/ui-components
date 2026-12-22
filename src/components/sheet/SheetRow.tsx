@@ -83,7 +83,13 @@ function SheetRowView({
         )}
       >
         <span className="min-w-0 flex-1 text-right">{row + 1}</span>
-        <span className="flex w-5 shrink-0 justify-center" onMouseDown={(event) => event.preventDefault()}>
+        <span
+          className="flex w-5 shrink-0 justify-center"
+          onMouseDown={(event) => event.preventDefault()}
+          // A press on the row's number selects that one row; the menu is for every selected row.
+          onPointerDown={(event) => event.stopPropagation()}
+          onClick={(event) => event.stopPropagation()}
+        >
           {menu && (
             <DropdownMenu
               trigger={<MoreIcon size={14} className="rotate-90" />}
