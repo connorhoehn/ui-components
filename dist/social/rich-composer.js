@@ -5,13 +5,13 @@ import { n as o } from "../Text-CNzUNZwm.js";
 import { t as s } from "../Select-BaRPIyTU.js";
 import { t as c } from "../FormField-CvTPNYK_.js";
 import { t as l } from "../Textarea-6NQcyoDM.js";
-import { t as u } from "../DecisionPath-BBNx4C3d.js";
-import { a as d, c as f, i as p, l as m, n as h, r as g, t as _ } from "../composerSendError-D7ge9ZwC.js";
+import { t as u } from "../DecisionPath-De7MR2MO.js";
+import { a as d, c as f, i as p, l as m, n as h, r as g, t as _ } from "../composerSendError-SAFwQ4Ay.js";
 import { a as ee, i as v, n as y, r as b, t as x } from "../composerContext-BLn1-Nao.js";
 import { a as S, i as C, n as te, o as ne, r as w, s as T, t as re } from "../ConversationInputs-DkwGo5U9.js";
-import { a as E, c as D, d as ie, i as O, l as k, n as ae, o as A, r as j, s as M, t as oe, u as se } from "../RichChatComposer-BJJR5fBW.js";
-import { t as ce } from "../ContextComposer-CHHWNDZe.js";
-import { t as N } from "../AgentComposerDock-uEaksBMA.js";
+import { a as E, c as D, d as ie, i as O, l as k, n as ae, o as A, r as j, s as M, t as oe, u as se } from "../RichChatComposer-CvtVr29f.js";
+import { t as ce } from "../ContextComposer-DJcdSMCY.js";
+import { t as N } from "../AgentComposerDock-DjCBrJYm.js";
 import { useCallback as P, useContext as le, useEffect as F, useId as ue, useMemo as I, useRef as L, useState as R } from "react";
 import { jsx as z, jsxs as B } from "react/jsx-runtime";
 //#region src/components/social/ComposerConfirmFlow.tsx

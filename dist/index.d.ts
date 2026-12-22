@@ -2624,6 +2624,10 @@ export declare interface BoardColumnProps {
     'data-testid'?: string;
 }
 
+/** A page with a folded corner: a document, a file. */
+/** An open book: read this. */
+export declare function BookOpenIcon({ size, ...rest }: GlyphProps): JSX.Element;
+
 export declare function BooleanEditorRenderer(props: SectionRendererProps): JSX.Element;
 
 export declare const booleanFieldType: FieldTypeDefinition;
@@ -5880,6 +5884,12 @@ export declare interface ChecklistItem {
     text: string;
     done: boolean;
     pending?: boolean;
+    /** A quiet second line: its state, how it is checked. */
+    note?: ReactNode;
+    /** Between the box and the text: a number, a button. */
+    lead?: ReactNode;
+    /** The row somebody asked for, on a quiet ground. */
+    marked?: boolean;
 }
 
 export declare function ChecklistReaderRenderer({ section, fragment, ydoc, provider, onUpdateItem, onNavigateToEditor, extensions, editorComponent, }: SectionRendererProps): JSX.Element;
@@ -10575,7 +10585,6 @@ export declare interface DocumentData {
     sections: Section[];
 }
 
-/** A page with a folded corner: a document, a file. */
 export declare function DocumentIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
 declare interface DocumentInfo {

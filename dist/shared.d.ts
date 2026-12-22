@@ -1124,6 +1124,10 @@ export declare interface BoardColumnProps {
     'data-testid'?: string;
 }
 
+/** A page with a folded corner: a document, a file. */
+/** An open book: read this. */
+export declare function BookOpenIcon({ size, ...rest }: GlyphProps): JSX.Element;
+
 /** A robot head: an agent at work on a computer. Since 2.411.0. */
 export declare function BotIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
@@ -2039,6 +2043,12 @@ export declare interface ChecklistItem {
     text: string;
     done: boolean;
     pending?: boolean;
+    /** A quiet second line: its state, how it is checked. */
+    note?: ReactNode;
+    /** Between the box and the text: a number, a button. */
+    lead?: ReactNode;
+    /** The row somebody asked for, on a quiet ground. */
+    marked?: boolean;
 }
 
 export declare function ChecklistSection({ title, items, onToggle, onAdd, onEdit, onRemove, onMove, readOnlyReason, emptyLabel, addPlaceholder, first, as, variant, strikeDone, className, 'data-testid': testId, }: ChecklistSectionProps): JSX.Element;
@@ -4095,7 +4105,6 @@ export declare function DocumentAddIcon({ size, ...rest }: GlyphProps): JSX.Elem
 /** "just now", "15m ago", "2h ago", "Yesterday", "3d ago", "Sep 12". */
 export declare function documentAgeLabel(value: string | number | Date | null | undefined, now?: number): string | null;
 
-/** A page with a folded corner: a document, a file. */
 export declare function DocumentIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
 declare interface DocumentInfo {

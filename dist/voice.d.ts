@@ -287,6 +287,35 @@ export declare interface VoiceLine {
     text: string;
 }
 
+/**
+ * A voice over the page: a scrim in the page's own ground colour rises from the
+ * foot of its container, low in the middle and higher at the side walls, with
+ * soft grey bubbles going slowly up through it and the words in the middle as a
+ * line of a shell. A voice makes it swell; while it thinks a slow light goes
+ * left to right; the answer takes the words' place; then all of it fades. It
+ * takes no room and no pointer.
+ *
+ * Make it the last child of a `relative` box. Its motion is one canvas of its
+ * own that exists only while the band shows, so nothing under it is drawn
+ * again. With reduced motion it is a still picture.
+ */
+export declare function VoiceOverlay({ state, level, words, answer, height, className, 'data-testid': testId, }: VoiceOverlayProps): JSX.Element | null;
+
+export declare interface VoiceOverlayProps {
+    /** `listening`, `thinking` and `speaking` show the band; `rest` and `off` let it fade, with the text it last held. */
+    state: VoiceWaveState;
+    /** Loudness 0 to 1. Pass a function: it is read once per frame and React does nothing. */
+    level?: VoiceLevel;
+    /** What was heard so far. */
+    words?: string;
+    /** The short reply. It takes the place of the words. */
+    answer?: string | null;
+    /** The most the band may climb at the side walls, in CSS px. By itself a third of the container, up to 26rem. */
+    height?: number;
+    className?: string;
+    'data-testid'?: string;
+}
+
 export declare interface VoicePending {
     title: string;
     /**
