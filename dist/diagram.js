@@ -14,7 +14,7 @@ import { Extension as w } from "@tiptap/core";
 import { NodeSelection as ae, Plugin as oe, PluginKey as se, TextSelection as ce } from "@tiptap/pm/state";
 import { createRoot as le } from "react-dom/client";
 //#region src/components/diagram/CollaborativeExcalidraw.tsx
-var ue = y(() => import("./ExcalidrawCanvas-DhuYiK4I.js"));
+var ue = y(() => import("./ExcalidrawCanvas-CTlc0XRI.js"));
 function de({ label: e }) {
 	return /* @__PURE__ */ S("div", {
 		"data-testid": "diagram-loading",

@@ -720,6 +720,47 @@ export declare interface DiagramSceneRect {
     height: number;
 }
 
+/** What `traffic` on the canvas draws. */
+export declare interface DiagramTraffic {
+    nodes: readonly DiagramTrafficNode[];
+    flows: readonly DiagramTrafficFlow[];
+}
+
+/** The traffic of one kind along one arrow. */
+export declare interface DiagramTrafficFlow {
+    id: string;
+    /** The arrow's line in scene units, from its start to its end. Two points or more. */
+    points: ReadonlyArray<readonly [number, number]>;
+    kind: 'read' | 'write';
+    /** 0 to 1: how busy this line is beside the busiest one. 0 draws nothing. */
+    rate: number;
+    /** 0 to 1: the share of this traffic that fails at the far end. */
+    failing: number;
+}
+
+/** One part of the drawing under load. */
+export declare interface DiagramTrafficNode {
+    id: string;
+    /** The part's box in scene units, its label included. */
+    box: {
+        x: number;
+        y: number;
+        width: number;
+        height: number;
+    };
+    /**
+     * Demand over limit: 0.4 is 40 percent, 3.1 is over three times the limit.
+     * Null for a part with no limit (a client), which gets no load bar.
+     */
+    load: number | null;
+    state: DiagramTrafficState;
+    /** One short line drawn under the part: "3,100 of 1,000/s". */
+    text: string;
+}
+
+/** How a part is coping: within its limit, near it, past it, or not serving. */
+export declare type DiagramTrafficState = 'ok' | 'busy' | 'over' | 'down';
+
 export declare interface DiagramUser {
     /** Stable identity (Cognito sub). Used to label your cursor for peers. */
     userId?: string;
@@ -1950,6 +1991,19 @@ export declare interface SharedDiagramProps {
     onExcalidrawAPI?: (api: unknown) => void;
     /** Social actions for the people on the presence bar. See DiagramPresenceActions. */
     presenceActions?: DiagramPresenceActions;
+    /**
+     * Simulated traffic drawn over the board: dots moving along the arrows, and
+     * each part's state, load and one line of text. The caller works out the
+     * numbers; this only draws them.
+     *
+     * It is a picture over the canvas, never part of the drawing: no element is
+     * added, no pointer event is taken, and it follows this canvas's camera on
+     * every frame. It is hidden from assistive technology, so say the same
+     * thing in words nearby. With `prefers-reduced-motion` the dots are dashed
+     * lines instead. May change several times a second: dots already on their
+     * way carry on. Null or absent draws nothing and costs nothing.
+     */
+    traffic?: DiagramTraffic | null;
 }
 
 /** The status a tick sets, and the one un-ticking restores. */

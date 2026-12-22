@@ -1,4 +1,4 @@
-## 2.572.0
+## 2.573.0
 
 The pieces for a page that shows a crew of agents at work, and a wave that follows a voice.
 
@@ -12,6 +12,17 @@ The pieces for a page that shows a crew of agents at work, and a wave that follo
 - **`ComputerLab` with `view`**: five or six panes in the grid share the height, so all are seen whole; the field scrolls from the seventh on, or in a window too low for three rows. Hidden text in a log no longer makes the field around it scroll.
 
 Everything new is a prop with the old behaviour as its default.
+
+## 2.572.1
+
+- **`StreamingChatPanel`** (`/agents`): what the agent says is drawn as Markdown, while it arrives too. Before, a list or bold text showed its marks. A person's prompt is still shown as they typed it.
+
+## 2.572.0
+
+A whiteboard can show traffic moving through what is drawn on it.
+
+- **`traffic` on `CollaborativeExcalidraw`** (`/diagram`, types `DiagramTraffic`, `DiagramTrafficNode`, `DiagramTrafficFlow`, `DiagramTrafficState`): simulated traffic drawn over the board. Dots move along the arrows (reads round and blue, writes square and purple, the failing share red almost from the start of the arrow and gone before its end), and each part shows its state, a load bar and one line of text. It follows the canvas's camera on every frame, takes no pointer event and adds nothing to the drawing. It is hidden from assistive technology, so the host says the same in words. With reduced motion the dots are dashed lines. Null or absent draws nothing.
+- The board no longer renders Excalidraw again when the host re-renders with new `onSceneChange` or `onExcalidrawAPI` functions.
 
 ## 2.571.0
 

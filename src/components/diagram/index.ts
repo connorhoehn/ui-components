@@ -51,5 +51,9 @@ export type {
     CollaborativeExcalidrawHostedProps,
     CollaborativeExcalidrawBootstrapProps,
     ExcalidrawCanvasProps,
+    DiagramTraffic,
+    DiagramTrafficFlow,
+    DiagramTrafficNode,
+    DiagramTrafficState,
 } from './types';
 export type { DiagramPresenceActions, DiagramPresencePerson } from './types';

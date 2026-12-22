@@ -58,6 +58,16 @@ describe('StreamingChatPanel', () => {
     expect(screen.getByText('Hey!')).toBeInTheDocument();
   });
 
+  it('draws what the agent says as Markdown, and a prompt as it was typed', () => {
+    const said = '**Done.** I changed:\n\n- `clean.py`\n- the chart';
+    const { rerender } = render(<StreamingChatPanel {...BASE_PROPS} messages={[makeMsg({ id: 'p', role: 'user', content: 'Fix **all** of it' }), makeMsg({ content: said })]} />);
+    expect(screen.getByText('Done.').tagName).toBe('STRONG');
+    expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual(['clean.py', 'the chart']);
+    expect(screen.getByText('Fix **all** of it')).toBeInTheDocument();
+    rerender(<StreamingChatPanel {...BASE_PROPS} isStreaming streamingText={'Reading `teams.csv`'} />);
+    expect(screen.getByText('teams.csv').tagName).toBe('CODE');
+  });
+
   it('calls onSend with trimmed text when Send is clicked', () => {
     render(<StreamingChatPanel {...BASE_PROPS} />);
     const input = screen.getByRole('textbox');
