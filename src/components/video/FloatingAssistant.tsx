@@ -80,6 +80,15 @@ export function FloatingAssistant({
   const under = open && (button.current?.getBoundingClientRect().top ?? POPOVER_ROOM) < POPOVER_ROOM;
   // A talk that is on keeps the popover: its button is what ends it.
   const close = () => { if (!holding) setOpen(false); };
+  const closing = useRef(close);
+  closing.current = close;
+  // A press inside a frame in the page (a notebook) never reaches the page: what the page sees is that the frame has the focus.
+  useEffect(() => {
+    if (!open) return;
+    const onBlur = () => setTimeout(() => { if (document.activeElement?.tagName === 'IFRAME') closing.current(); }, 0);
+    window.addEventListener('blur', onBlur);
+    return () => window.removeEventListener('blur', onBlur);
+  }, [open]);
 
   return (
     <>

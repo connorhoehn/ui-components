@@ -15,6 +15,9 @@ describe('SpeechBubble (2.573.0)', () => {
 
   it('stands over a button at the foot of the page, and under it where there is no room', () => {
     expect(speechBubblePlace({ left: 1384, top: 800, right: 1424, bottom: 840 }, 'above', 90, view)).toMatchObject({ left: 1104, top: 700, tip: { left: 294, bottom: -6 } });
+    // Beside an open pane, in line with the button rather than over the pane.
+    expect(speechBubblePlace({ left: 1044, top: 800, right: 1084, bottom: 840 }, 'above', 90, view)).toMatchObject({ left: 764, tip: { left: 294 } });
+    expect(speechBubblePlace({ left: 40, top: 800, right: 80, bottom: 840 }, 'above', 90, view)).toMatchObject({ left: 40, tip: { left: 14 } });
     expect(speechBubblePlace({ left: 1384, top: 60, right: 1424, bottom: 100 }, 'above', 90, view)).toMatchObject({ top: 110, tip: { top: -6 } });
   });
 

@@ -5,7 +5,7 @@
 
 Every component-shaped (PascalCase, runtime) export of `@connorhoehn/ui-components`, grouped by job. Before writing any page or hand-rolling markup, find the component here. Import paths are the ones to use: each names a subpath where one exports the component, because a root import pulls the whole library into a consumer bundle. `AppShell` and `ThemeProvider` are on `/shared`; other layout components (`AppLayout`, `CollapsibleSidebar`) are root-only; there is no `/layout` subpath.
 
-1060 components across 24 entry points; 915 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
+1062 components across 24 entry points; 917 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
 
 Also read: [`docs/consumer-adoption.md`](consumer-adoption.md) (decision tree and refactors), [`patterns/`](../patterns/README.md), [`skills/ui-page-build/SKILL.md`](../skills/ui-page-build/SKILL.md) (building a page) and [`skills/ui-dom-audit/SKILL.md`](../skills/ui-dom-audit/SKILL.md) (auditing one).
 
@@ -72,8 +72,8 @@ One component per common job. Reach for these first; the "don't use for" column 
 - [Identity](#identity) (28)
 - [Observability](#observability) (12)
 - [Charts & data display](#charts--data-display) (10)
-- [Other](#other) (87)
-- [Icons](#icons) (118)
+- [Other](#other) (88)
+- [Icons](#icons) (119)
 
 ## Page templates
 
@@ -1021,6 +1021,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `AssetGallery` | `@connorhoehn/ui-components/shared` | Borderless collection: fixed thumbnail ratio, concise captions, shared Avatar identity. | `shared-assetgallery` |  |
 | `CanvasDocumentPane` | `@connorhoehn/ui-components/integrations/realtime-modules` | The shared canvas-document assembly bound to the canonical `@connorhoehn/realtime-modules` hooks. |  |  |
 | `CapabilityGate` | `@connorhoehn/ui-components/integrations/realtime-modules` | — |  |  |
+| `CheckResults` | `@connorhoehn/ui-components/shared` | How a set of checks stands, read the way a test runner's report is: a line that counts them, a thin bar in the same proportions, then one line for each check with its mark, its name and what was measured. |  |  |
 | `ChoiceOption` | `@connorhoehn/ui-components/shared` | One target inside an open disclosure: indented under the row's glyph. |  |  |
 | `CodeBlock` | `@connorhoehn/ui-components/shared` | — | `shared-codeblock` |  |
 | `ColorSchemeProvider` | `@connorhoehn/ui-components` | — |  |  |
@@ -1104,6 +1105,6 @@ One component per common job. Reach for these first; the "don't use for" column 
 
 ## Icons
 
-From `@connorhoehn/ui-components/shared`: `ActivityIcon`, `ArrowRightIcon`, `ArrowUpIcon`, `AtIcon`, `BellIcon`, `BellMutedIcon`, `BotIcon`, `BranchIcon`, `BulletListIcon`, `ChartIcon`, `ChatIcon`, `CheckIcon`, `ChecklistIcon`, `ChevronIcon`, `CloseIcon`, `CloudIcon`, `CodeIcon`, `CommentIcon`, `CopyIcon`, `DesktopIcon`, `DocumentAddIcon`, `DocumentIcon`, `DownloadIcon`, `EditIcon`, `ExternalLinkIcon`, `EyeIcon`, `EyeOffIcon`, `FilterIcon`, `FolderIcon`, `ForwardIcon`, `GraphIcon`, `GripIcon`, `HighlighterIcon`, `HistoryIcon`, `ImageIcon`, `InfoIcon`, `ItalicIcon`, `KeyboardIcon`, `LaptopIcon`, `LinkIcon`, `ListIcon`, `ListStyleIcon`, `LockIcon`, `MaximizeIcon`, `MenuIcon`, `MinimizeIcon`, `MinusIcon`, `MonitorIcon`, `MoonIcon`, `MoreIcon`, `MusicIcon`, `NumberedListIcon`, `PaperclipIcon`, `PauseCircleIcon`, `PeopleIcon`, `PersonIcon`, `PhoneIcon`, `PinIcon`, `PlayCircleIcon`, `PlusCircleIcon`, `PlusIcon`, `PopOutIcon`, `PrinterIcon`, `PuzzleIcon`, `QuoteIcon`, `RailCaretIcon`, `RedoIcon`, `RelaunchIcon`, `RepeatIcon`, `ReplyIcon`, `SearchIcon`, `SendIcon`, `ShareIcon`, `SkipIcon`, `SlidersIcon`, `SmileyIcon`, `SparkleIcon`, `SplitViewIcon`, `StopCircleIcon`, `SunIcon`, `TemplateIcon`, `TranscribeIcon`, `TrashIcon`, `UndoIcon`, `UploadIcon`, `VideoCallIcon`, `WarningIcon`, `WaveformIcon`, `WhiteboardIcon`
+From `@connorhoehn/ui-components/shared`: `ActivityIcon`, `ArrowRightIcon`, `ArrowUpIcon`, `AtIcon`, `BellIcon`, `BellMutedIcon`, `BotIcon`, `BranchIcon`, `BulletListIcon`, `ChartIcon`, `ChatIcon`, `CheckIcon`, `ChecklistIcon`, `ChevronIcon`, `CloseIcon`, `CloudIcon`, `CodeIcon`, `CommentIcon`, `CopyIcon`, `DesktopIcon`, `DocumentAddIcon`, `DocumentIcon`, `DownloadIcon`, `EditIcon`, `ExternalLinkIcon`, `EyeIcon`, `EyeOffIcon`, `FilterIcon`, `FolderIcon`, `ForwardIcon`, `GraphIcon`, `GripIcon`, `HighlighterIcon`, `HistoryIcon`, `ImageIcon`, `InfoIcon`, `ItalicIcon`, `KeyboardIcon`, `LaptopIcon`, `LinkIcon`, `ListIcon`, `ListStyleIcon`, `LockIcon`, `MaximizeIcon`, `MenuIcon`, `MinimizeIcon`, `MinusIcon`, `MonitorIcon`, `MoonIcon`, `MoreIcon`, `MusicIcon`, `NumberedListIcon`, `PaperclipIcon`, `PauseCircleIcon`, `PeopleIcon`, `PersonIcon`, `PhoneIcon`, `PinIcon`, `PlayCircleIcon`, `PlusCircleIcon`, `PlusIcon`, `PopOutIcon`, `PrinterIcon`, `PuzzleIcon`, `QuoteIcon`, `RailCaretIcon`, `RedoIcon`, `RelaunchIcon`, `RepeatIcon`, `ReplyIcon`, `SearchIcon`, `SendIcon`, `ShareIcon`, `SkipIcon`, `SlidersIcon`, `SmileyIcon`, `SparkleIcon`, `SplitViewIcon`, `StopCircleIcon`, `SunIcon`, `SystemPartIcon`, `TemplateIcon`, `TranscribeIcon`, `TrashIcon`, `UndoIcon`, `UploadIcon`, `VideoCallIcon`, `WarningIcon`, `WaveformIcon`, `WhiteboardIcon`
 
 From `@connorhoehn/ui-components/video`: `CaptionsIcon`, `ChatBubbleIcon`, `ExpandIcon`, `MeetingAppsIcon`, `MeetingHandIcon`, `MeetingNotesIcon`, `MeetingReactIcon`, `MeetingRecordingIcon`, `MeetingRoomsIcon`, `MeetingShareIcon`, `MeetingShieldIcon`, `MeetingViewIcon`, `MicIcon`, `MicOffIcon`, `MoreHorizontalIcon`, `PauseIcon`, `PhoneCallIcon`, `PhoneOffIcon`, `PlayIcon`, `PopOutIcon`, `ScreenShareIcon`, `ScreenShareOffIcon`, `SettingsGearIcon`, `SparklesIcon`, `SpeakerIcon`, `UserPlusIcon`, `UsersIcon`, `VideoIcon`, `VideoOffIcon`

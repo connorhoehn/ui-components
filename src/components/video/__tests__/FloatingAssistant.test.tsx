@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { FloatingAssistant } from '../FloatingAssistant';
 
@@ -91,6 +91,19 @@ describe('FloatingAssistant (2.573.0)', () => {
     fireEvent.keyDown(screen.getByTestId('floating-assistant-hold'), { key: 'Enter' });
     expect(h.onEnd).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('closes on a press inside a frame in the page, and stays when only the window loses the focus', async () => {
+    const frame = document.body.appendChild(document.createElement('iframe'));
+    render(<FloatingAssistant assistantName="Milo" options={[option()]} />);
+    fireEvent.click(button());
+    fireEvent.blur(window);
+    await new Promise((r) => setTimeout(r, 5));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    frame.focus();
+    fireEvent.blur(window);
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    frame.remove();
   });
 
   it('the hold control waits while somebody else has the ear', () => {

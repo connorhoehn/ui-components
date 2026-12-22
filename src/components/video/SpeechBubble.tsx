@@ -61,7 +61,9 @@ export function speechBubblePlace(at: { left: number; top: number; right: number
     return { left: left ? at.left - GAP - width : between(at.right + GAP, EDGE, view.width - width - EDGE), top, tip: left ? { right: -TIP / 2, top: tipTop } : { left: -TIP / 2, top: tipTop } };
   }
   const middle = (at.left + at.right) / 2;
-  const left = between(middle - width / 2, EDGE, view.width - width - EDGE);
+  // Over a button in a corner of something, its edge in line with the button's: the words stay over what the button stands on.
+  const wanted = side === 'above' ? (middle > view.width / 2 ? at.right - width : at.left) : middle - width / 2;
+  const left = between(wanted, EDGE, view.width - width - EDGE);
   const tip = { left: between(middle - left - TIP / 2, TIP, width - 2 * TIP) };
   const over = at.top - GAP - height;
   if (side === 'above' && over >= EDGE) return { left, top: over, tip: { ...tip, bottom: -TIP / 2 } };

@@ -68,7 +68,8 @@ export interface FloatingPanelProps {
   topInset?: number;
   /**
    * The part of the page the panel lives in: its anchors are that element's corners, and it is never dragged out of it (over a
-   * footer, a pane beside it). Followed as it changes size. Default: the window. Since 2.573.0.
+   * footer, a pane beside it). Followed as it changes size, and looked up again when the function is another one, so keep it
+   * stable. Default: the window. Since 2.573.0.
    */
   within?: () => Element | null;
   /**
@@ -450,7 +451,8 @@ export function FloatingPanel({
     const area = areaRef.current?.();
     if (area) grown?.observe(area);
     return () => { window.removeEventListener('resize', onResize); grown?.disconnect(); };
-  }, [open, place, bare]);
+    // Another `within`: another part of the page to follow.
+  }, [open, place, bare, within]);
 
   const handleHeaderPointerDown = useCallback((e: React.PointerEvent) => {
     // Left button only for mice; touch/pen always drag.
