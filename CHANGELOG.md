@@ -1,3 +1,10 @@
+## 2.572.0
+
+A whiteboard can show traffic moving through what is drawn on it.
+
+- **`traffic` on `CollaborativeExcalidraw`** (`/diagram`, types `DiagramTraffic`, `DiagramTrafficNode`, `DiagramTrafficFlow`, `DiagramTrafficState`): simulated traffic drawn over the board. Dots move along the arrows (reads round and blue, writes square and purple, the failing share red almost from the start of the arrow and gone before its end), and each part shows its state, a load bar and one line of text. It follows the canvas's camera on every frame, takes no pointer event and adds nothing to the drawing. It is hidden from assistive technology, so the host says the same in words. With reduced motion the dots are dashed lines. Null or absent draws nothing.
+- The board no longer renders Excalidraw again when the host re-renders with new `onSceneChange` or `onExcalidrawAPI` functions.
+
 ## 2.571.0
 
 - **`SharedSheet`** (`/integrations/realtime-modules`): `onActiveCellChange` tells the host which cell this person is in, and null when they leave. The other people are told as before.
