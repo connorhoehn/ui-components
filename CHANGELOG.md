@@ -1,3 +1,9 @@
+## 2.571.0
+
+- **`SharedSheet`** (`/integrations/realtime-modules`): `onActiveCellChange` tells the host which cell this person is in, and null when they leave. The other people are told as before.
+- **`DetailSection`** (`variant="heading"`): a title that wraps makes its row taller. Before, its second line covered the text under it on a narrow page. A hover action that is taller than the row still never moves the body.
+- CI runs against realtime-modules 0.166.0.
+
 ## 2.570.0
 
 Voices that are not people in a call, and clearer controls for whoever runs a scenario.

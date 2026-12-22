@@ -4254,11 +4254,12 @@ declare interface RosterParticipant {
  *   const { ydoc, provider } = useYjsDoc({ documentId, ws, onMessage });
  *   <SharedSheet aria-label="Team tracker" ydoc={ydoc} awareness={provider?.awareness} actor={{ id, name, color }} />
  *
+ * `onActiveCellChange` tells the host where this person is; the others are told by itself.
  * Give it a container with a height. Keep `actor` steady: its id is written on every cell changed.
  */
-export declare function SharedSheet({ ydoc, awareness, name, actor, ...grid }: SharedSheetProps): JSX.Element;
+export declare function SharedSheet({ ydoc, awareness, name, actor, onActiveCellChange, ...grid }: SharedSheetProps): JSX.Element;
 
-export declare interface SharedSheetProps extends UseSharedSheetOptions, Pick<SheetGridProps, 'readOnly' | 'aria-label' | 'className' | 'data-testid'> {
+export declare interface SharedSheetProps extends UseSharedSheetOptions, Pick<SheetGridProps, 'readOnly' | 'onActiveCellChange' | 'aria-label' | 'className' | 'data-testid'> {
 }
 
 /** What came of a list of ops. */

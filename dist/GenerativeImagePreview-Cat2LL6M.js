@@ -86,7 +86,7 @@ function B({ title: e, as: t = "h3", hint: r, actions: i, actionsVisibility: o =
 			children: [
 				!s && /* @__PURE__ */ j(z, { spacing: "md" }),
 				/* @__PURE__ */ M("div", {
-					className: n("flex items-center gap-2", a ? "h-7" : "h-6", a ? l ? "mb-0" : "mb-2" : "mb-1"),
+					className: n("flex items-center gap-2", a ? "min-h-7" : "min-h-6", a ? l ? "mb-0" : "mb-2" : "mb-1"),
 					"data-detail-section-title-row": "",
 					children: [
 						/* @__PURE__ */ j(t, {
@@ -98,7 +98,7 @@ function B({ title: e, as: t = "h3", hint: r, actions: i, actionsVisibility: o =
 							children: r
 						}),
 						i != null && /* @__PURE__ */ M(A, { children: [/* @__PURE__ */ j("span", { className: "flex-1" }), /* @__PURE__ */ j("span", {
-							className: n("flex items-center gap-1", o === "hover" && "opacity-0 transition-opacity focus-within:opacity-100 group-hover/section:opacity-100 [@media(hover:none)]:opacity-100"),
+							className: n("flex items-center gap-1", a ? "max-h-7" : "max-h-6", o === "hover" && "opacity-0 transition-opacity focus-within:opacity-100 group-hover/section:opacity-100 [@media(hover:none)]:opacity-100"),
 							"data-actions-visibility": o,
 							children: i
 						})] })

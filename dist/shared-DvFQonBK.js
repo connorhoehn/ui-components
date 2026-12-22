@@ -10,7 +10,7 @@ import { n as C, t as w } from "./Text-CNzUNZwm.js";
 import { n as T } from "./safeHref-dF2rw8EK.js";
 import { t as E } from "./useEventCallback-Cwx9QVSi.js";
 import { c as D } from "./usePromptContext-CUNhKC01.js";
-import { N as O, O as k, P as A, R as j } from "./GenerativeImagePreview-CzI6N0GG.js";
+import { N as O, O as k, P as A, R as j } from "./GenerativeImagePreview-Cat2LL6M.js";
 import { t as M } from "./Card-BIPp59Bx.js";
 import { a as N, i as P, n as F, o as I, r as L, t as ee } from "./Table-C9cMfoeP.js";
 import { n as R, t as z } from "./PageSection-BwIG6X4b.js";
