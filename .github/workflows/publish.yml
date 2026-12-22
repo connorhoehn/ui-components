@@ -29,13 +29,8 @@ concurrency:
 # ("realtimeModulesRelease") into node_modules from the public release archive,
 # with the release's runtime dependencies (.github/actions/realtime-modules).
 #
-# Tokens: npm ci needs none (every direct dependency is on the public npm
-# registry). The realtime-modules step needs GH_PACKAGES_TOKEN, a token with
-# read access to the private distributed-core and service-runtime repositories
-# (prefer a fine-grained token with Contents: read on those repositories only);
-# it is in the git config for that step alone, with install scripts off, and is
-# removed after. The publish job's GITHUB_TOKEN (packages: write) is given to
-# the npm publish step alone.
+# Tokens: the installs need none; every dependency is public. The publish job's
+# GITHUB_TOKEN (packages: write) is given to the npm publish step alone.
 jobs:
   lint:
     name: Lint and typecheck
@@ -54,8 +49,6 @@ jobs:
         env:
           npm_config_ignore_scripts: "true"
       - uses: ./.github/actions/realtime-modules
-        with:
-          packages-token: ${{ secrets.GH_PACKAGES_TOKEN }}
       - name: Lint and typecheck (link sinks, library and demo)
         run: npm run lint
       - name: README imports resolve
@@ -93,8 +86,6 @@ jobs:
         env:
           npm_config_ignore_scripts: "true"
       - uses: ./.github/actions/realtime-modules
-        with:
-          packages-token: ${{ secrets.GH_PACKAGES_TOKEN }}
       - name: Test
         run: npx vitest run --shard=${{ matrix.shard }}/3
 
@@ -121,8 +112,6 @@ jobs:
         env:
           npm_config_ignore_scripts: "true"
       - uses: ./.github/actions/realtime-modules
-        with:
-          packages-token: ${{ secrets.GH_PACKAGES_TOKEN }}
       - name: Build
         run: npm run build
       - name: Committed dist matches the build

@@ -15,9 +15,8 @@
 // alias the peer's TypeScript source) into node_modules/@connorhoehn/realtime-modules,
 // and installs the release's own runtime dependencies there from its lockfile
 // (`npm ci --omit=dev --omit=peer`, install scripts off), as a consumer's
-// install would. Its client entry imports distributed-core, a github:
-// dependency in a private repository, so that step needs git credentials for
-// github.com (CI: .github/actions/realtime-modules). Peers (react, yjs,
+// install would. Its github: dependencies are public, so no credentials are
+// needed. Peers (react, yjs,
 // y-protocols, tiptap) are left out so they resolve from this package's
 // node_modules: one React, one Yjs.
 //
