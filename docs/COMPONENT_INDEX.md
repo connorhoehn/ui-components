@@ -5,7 +5,7 @@
 
 Every component-shaped (PascalCase, runtime) export of `@connorhoehn/ui-components`, grouped by job. Before writing any page or hand-rolling markup, find the component here. Import paths are the ones to use: each names a subpath where one exports the component, because a root import pulls the whole library into a consumer bundle. `AppShell` and `ThemeProvider` are on `/shared`; other layout components (`AppLayout`, `CollapsibleSidebar`) are root-only; there is no `/layout` subpath.
 
-1061 components across 24 entry points; 915 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
+1059 components across 24 entry points; 914 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
 
 Also read: [`docs/consumer-adoption.md`](consumer-adoption.md) (decision tree and refactors), [`patterns/`](../patterns/README.md), [`skills/ui-page-build/SKILL.md`](../skills/ui-page-build/SKILL.md) (building a page) and [`skills/ui-dom-audit/SKILL.md`](../skills/ui-dom-audit/SKILL.md) (auditing one).
 
@@ -63,7 +63,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 - [Buttons & actions](#buttons--actions) (19)
 - [Feedback & states](#feedback--states) (27)
 - [Chat & social](#chat--social) (112)
-- [Video](#video) (119)
+- [Video](#video) (117)
 - [Live sessions](#live-sessions) (2)
 - [Docs & editor](#docs--editor) (163)
 - [Diagram, graph & pipelines](#diagram-graph--pipelines) (142)
@@ -487,7 +487,6 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `CallSidePanelToggles` | `@connorhoehn/ui-components/video` | Icon toggles for the dock's destinations. |  |  |
 | `CallStartedBanner` | `@connorhoehn/ui-components/video` | Slack-Huddles-style "someone started a hangout" banner. | `video-callstartedbanner` |  |
 | `CallStatsOverlay` | `@connorhoehn/ui-components/video` | Floating diagnostics overlay for an in-progress call. | `video-callstatsoverlay` |  |
-| `CallStrip` | `@connorhoehn/ui-components/video` | The call as a narrow column beside the work: small tiles one under the other, then whatever the page puts under them (`SpokenLines`). |  |  |
 | `CallTileRow` | `@connorhoehn/ui-components/video` | The call as a ROW: every participant's tile side by side, one strip, with the call's controls at its end. | `video-calltilerow` |  |
 | `CallWidget` | `@connorhoehn/ui-components/video` | Floating call widget for audio/video calls. | `video-callwidget` |  |
 | `CircularIconToggle` | `@connorhoehn/ui-components/video` | Round on/off button used by the hangout pre-join shell and the upcoming MediaControlsBar. | `video-circularicontoggle` |  |
@@ -543,9 +542,8 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `ResumeCallDialog` | `@connorhoehn/ui-components/shared` | "you were in a call, want to rejoin?" prompt. | `hangout-resumecalldialog` |  |
 | `ReviewDocumentList` | `@connorhoehn/ui-components/video` | The documents a call is about. |  |  |
 | `RosterPanel` | `@connorhoehn/ui-components/video` | Collapsible roster shown alongside HangoutLayout when N≥5. | `video-rosterpanel` |  |
+| `SpeechBubble` | `@connorhoehn/ui-components/video` | What somebody is saying now, in a small bubble over the page beside their picture (a `CallFaces` face, a call tile): the name, then the words on up to four lines, and Open when they sent a file. |  |  |
 | `SpokenCaption` | `@connorhoehn/ui-components/video` | One spoken line shown in a call: who said it, a mark (an AssistantMark or an avatar), the words, and optional "Question" / "Speaking" chips. | `video-spokencaption` |  |
-| `SpokenLine` | `@connorhoehn/ui-components/video` | — |  |  |
-| `SpokenLines` | `@connorhoehn/ui-components/video` | What was said in a call, for a page that gives its room to the work. |  |  |
 | `StartCallDrawer` | `@connorhoehn/ui-components/video` | "Start a call" from a document: a docked, non-modal drawer in the page's right column (the editor beside it keeps taking input). | `video-document-calls-startcalldrawer` |  |
 | `StatsCard` | `@connorhoehn/ui-components/video` | — | `video-statscard` |  |
 | `StatusStrip` | `@connorhoehn/ui-components/video` | — | `video-statusstrip` |  |

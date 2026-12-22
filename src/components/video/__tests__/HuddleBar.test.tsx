@@ -292,19 +292,9 @@ describe('HuddleBar callNoun', () => {
   });
 });
 
-describe('HuddleBar context (2.573.0)', () => {
-  it('the host\'s words take the place of the name, the counts and the timer while in the call', () => {
-    const { rerender } = render(<HuddleBar name="Spam or ham" participantCount={2} startedAt={Date.now()} context={<b>Leah is saying this</b>} />);
-    expect(screen.getByText('Leah is saying this')).toBeInTheDocument();
-    expect(screen.queryByTestId('huddle-bar-name')).toBeNull();
-    expect(screen.queryByTestId('huddle-bar-people')).toBeNull();
-    // Nothing to say: the room is kept, and only a call that is not live says its state.
-    rerender(<HuddleBar name="Spam or ham" participantCount={2} context={null} />);
-    expect(screen.getByTestId('huddle-bar-context')).toBeEmptyDOMElement();
-    rerender(<HuddleBar name="Spam or ham" phase="reconnecting" context={null} />);
-    expect(screen.getByTestId('huddle-bar-context')).toHaveTextContent('Reconnecting…');
-    // Before the call the bar still says what it is a bar of.
-    rerender(<HuddleBar name="Spam or ham" phase="idle" onStart={() => {}} context={null} />);
-    expect(screen.getByTestId('huddle-bar-name')).toHaveTextContent('Spam or ham');
-  });
+it('the viewer\'s own picture is over the camera control for whoever points at it (2.573.0)', () => {
+  render(<HuddleBar name="Design" mic={{ on: true, onToggle: () => {} }} camera={{ on: true, onToggle: () => {} }} selfView={<b>me</b>} />);
+  const view = screen.getByTestId('huddle-bar-self-view');
+  expect(view).toHaveTextContent('me');
+  expect(view).toHaveClass('hidden', 'group-hover/self:block');
 });

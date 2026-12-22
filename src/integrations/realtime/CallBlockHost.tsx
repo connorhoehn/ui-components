@@ -57,6 +57,7 @@ import { DeviceToggleSelect } from '../../components/video/DeviceToggleSelect';
 import { SparklesIcon } from '../../components/video/MediaIcons';
 import { CallNounProvider, useCallNoun } from '../../components/video/callNoun';
 import { DropdownMenu } from '../../components/shared/DropdownMenu';
+import { NO_SLOTS } from '../../components/video/callSlots';
 import { CallFaces as Faces, type CallFacesProps } from '../../components/video/CallFaces';
 import { StreamVideo } from '../../components/video/StreamVideo';
 import type { TileHighlight } from '../../components/video/HangoutLayoutTypes';
@@ -391,6 +392,7 @@ const UNBOUND = '__unbound__';
 const noToken = (): string => '';
 const noSubscribe = () => () => {};
 const noTarget = () => null;
+const noSeats = () => NO_SLOTS;
 const noPlacement = (): CallBlockPlacement => 'footer';
 const noFalse = () => false;
 const NO_DOCUMENTS: readonly CallBlockDocument[] = [];
@@ -919,6 +921,7 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
   function CallMediaOutlet({ id, onOpenPeople, onOpenDocument, overlay, header, extras, notice, recordingConsent, dockTestId, highlightFor, voices }: CallMediaOutletProps) {
     const host = useContext(HostContext);
     const claims = useContext(ClaimsContext);
+    const seats = useClaimsSnapshot((c) => c.seats, noSeats);
     const target = useClaimsSnapshot((c) => c.current, noTarget);
     const placement = useClaimsSnapshot((c) => c.placement, noPlacement);
     const holderCompact = useClaimsSnapshot((c) => c.compact, noFalse);
@@ -960,8 +963,8 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
         onDocumentClick: (docId: string) => { const doc = documents.find((d) => d.id === docId); if (doc) onOpenDocument?.(doc); },
       } : {})}
       layout={layout}
-      {...(claims ? { onSpeaker: claims.setSpeaker } : {})}
-      {...(contain || (target && layout === 'grid' && holderFit === 'column') ? { fit: holderFit } : {})}
+      {...(claims ? { onHeard: claims.hear } : {})}
+      {...(contain || (target && layout === 'grid' && holderFit === 'column') ? { fit: holderFit, ...(holderFit === 'column' ? { shownIds: seats.shown } : {}) } : {})}
       {...(handFor ? { handFor } : {})}
       {...(highlightFor ? { highlightFor } : {})}
       {...(voices ? { voices } : {})}
@@ -978,36 +981,44 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
 
   /**
    * The people of the call as small round live pictures (`CallFaces`), for a
-   * page that keeps the call in one line. A second, muted view of the call: the
-   * one sink stays with whoever claims it, and who is speaking is what the sink
-   * hears. Draws nothing while there is no call. Since 2.573.0.
+   * page that keeps the call in one line: the same few as its tiles show
+   * (`seatCall`), then a `+N`, never the viewer. A second, muted view of the
+   * call: the one sink stays with whoever claims it. Draws nothing while there
+   * is no call. Since 2.573.0.
    */
-  function CallFaces({ voices, highlightFor, ...faces }: Omit<CallFacesProps, 'people'> & Pick<CallMediaOutletProps, 'voices' | 'highlightFor'>) {
+  function CallFaces({ voices, highlightFor, ...faces }: Omit<CallFacesProps, 'people' | 'rest'> & Pick<CallMediaOutletProps, 'voices' | 'highlightFor'>) {
     const host = useContext(HostContext);
-    const heard = useClaimsSnapshot((c) => c.speaker, noTarget);
+    const { shown, speaking } = useClaimsSnapshot((c) => c.seats, noSeats);
     if (!host?.lobby || !callDrawn(host.call.phase, true)) return null;
     const dock = rm.conversationCallDockProps(host.call as unknown as Parameters<typeof rm.conversationCallDockProps>[0], {
-      title: host.lobby.title, onOpenPeople: () => undefined, onOpenSettings: () => undefined, activeSpeakerId: heard,
+      title: host.lobby.title, onOpenPeople: () => undefined, onOpenSettings: () => undefined,
       tile: (p) => (p.stream ? <StreamVideo stream={p.stream} muted /> : undefined),
     });
     if (!dock) return null;
-    const all = withVoices(dock.participants as Parameters<typeof withVoices>[0], voices);
-    // The others first: the viewer knows their own face, and it is the one to go into `+N`.
-    const people = [...all.filter((p) => !p.isLocal), ...all.filter((p) => p.isLocal)].map((p) => ({
+    const others = withVoices(dock.participants as Parameters<typeof withVoices>[0], voices).filter((p) => !p.isLocal);
+    const people = shown.flatMap((id) => others.filter((p) => p.userId === id).slice(0, 1)).map((p) => ({
       id: p.userId,
-      name: p.isLocal ? 'You' : p.displayName,
+      name: p.displayName,
       ...(p.cameraOn && p.videoElement ? { video: p.videoElement } : {}),
       ...(p.portraitUrl ?? p.avatarUrl ? { pictureUrl: p.portraitUrl ?? p.avatarUrl } : {}),
-      speaking: p.isSpeaking === true || (dock.activeSpeakerId != null && p.userId === dock.activeSpeakerId),
+      speaking: speaking.includes(p.userId),
       ...(highlightFor?.(p.userId) ? { highlight: highlightFor(p.userId)! } : {}),
     }));
-    return <Faces people={people} {...faces} />;
+    return <Faces people={people} rest={others.filter((p) => !shown.includes(p.userId)).map((p) => p.displayName)} {...faces} />;
+  }
+
+  /** The viewer's own camera, muted, or null while it is off (`HuddleBar` `selfView`). Since 2.573.0. */
+  function useCallSelfView(): ReactNode {
+    const call = useContext(HostContext)?.call as { call?: { participants: Array<{ isLocal: boolean; cameraOn?: boolean; stream?: MediaStream | null }> } | null } | undefined;
+    const me = call?.call?.participants.find((p) => p.isLocal);
+    return me?.cameraOn && me.stream ? <StreamVideo stream={me.stream} muted /> : null;
   }
 
   return {
     CallHostProvider,
     CallMediaOutlet,
     CallFaces,
+    useCallSelfView,
     CallBlock,
     PreJoinDialog,
     ConversationCallDock,

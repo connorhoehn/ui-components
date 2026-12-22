@@ -38,7 +38,7 @@ export interface PeopleGridProps {
 
 export function PeopleGrid({ people, size = 64, 'aria-label': ariaLabel = 'People', className, 'data-testid': testId = 'people-grid' }: PeopleGridProps) {
   return (
-    <ul aria-label={ariaLabel} className={cn('m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,9rem),1fr))] gap-x-6 gap-y-7 p-0', className)} data-testid={testId}>
+    <ul aria-label={ariaLabel} className={cn('m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,7.5rem),1fr))] gap-x-6 gap-y-7 p-0', className)} data-testid={testId}>
       {people.map((p) => (
         <li key={p.id} className="flex min-w-0 flex-col items-start" data-testid={`${testId}-person`} data-person={p.id}>
           {p.mark ?? <Avatar name={p.name} {...(p.src ? { src: p.src } : {})} size={size} showTitle={false} />}

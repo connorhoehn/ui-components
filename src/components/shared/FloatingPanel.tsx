@@ -54,8 +54,18 @@ export const FLOATING_PANEL_ANCHORS: readonly FloatingPanelAnchor[] = [
 
 export interface FloatingPanelProps {
   open: boolean;
-  onClose: () => void;
+  /** Called by the × of the header; a `bare` panel has none. */
+  onClose?: () => void;
   title: string;
+  /**
+   * The content on its own over the page: no header, no surface, no border, no
+   * snapping. The whole of it is the handle (drag it, or move it with the arrow
+   * keys), and `minimized` hides it without a pill, still mounted, so media in
+   * it keeps playing: the host shows the way back. Since 2.573.0.
+   */
+  bare?: boolean;
+  /** What the page keeps for itself at its top, in px: no panel stands or is dragged over it. Since 2.573.0. */
+  topInset?: number;
   children: ReactNode;
   /** Viewport-relative initial anchor when no persisted position exists.
    *  Accepts any of the six named anchors or an explicit point. */
@@ -113,6 +123,8 @@ export interface FloatingPanelProps {
 
 const STORAGE_VERSION = 2;
 const MARGIN = 16;
+/** Between the page's own top rows and a panel that stands under them. */
+const BARE_GAP = 8;
 const DEFAULT_SNAP_THRESHOLD = 24;
 const SNAP_TRANSITION_MS = 180;
 const KEYBOARD_NUDGE_PX = 12;
@@ -189,14 +201,15 @@ export function resolveAnchorPosition(
   anchor: FloatingPanelAnchor,
   width: number,
   height: number,
+  top = MARGIN,
 ): { x: number; y: number } {
-  if (typeof window === 'undefined') return { x: MARGIN, y: MARGIN };
+  if (typeof window === 'undefined') return { x: MARGIN, y: top };
   const right = Math.max(MARGIN, window.innerWidth - width - MARGIN);
   const bottom = Math.max(MARGIN, window.innerHeight - height - MARGIN);
   const middle = Math.max(MARGIN, Math.round((window.innerHeight - height) / 2));
   switch (anchor) {
-    case 'top-left': return { x: MARGIN, y: MARGIN };
-    case 'top-right': return { x: right, y: MARGIN };
+    case 'top-left': return { x: MARGIN, y: top };
+    case 'top-right': return { x: right, y: top };
     case 'left-center': return { x: MARGIN, y: middle };
     case 'right-center': return { x: right, y: middle };
     case 'bottom-left': return { x: MARGIN, y: bottom };
@@ -206,12 +219,12 @@ export function resolveAnchorPosition(
 }
 
 /** Clamp a top-left corner so the panel stays inside the viewport. */
-function clampToViewport(x: number, y: number, width: number, height: number): { x: number; y: number } {
+function clampToViewport(x: number, y: number, width: number, height: number, top = MARGIN): { x: number; y: number } {
   const maxX = Math.max(MARGIN, window.innerWidth - width - MARGIN);
-  const maxY = Math.max(MARGIN, window.innerHeight - height - MARGIN);
+  const maxY = Math.max(top, window.innerHeight - height - MARGIN);
   return {
     x: Math.min(Math.max(x, MARGIN), maxX),
-    y: Math.min(Math.max(y, MARGIN), maxY),
+    y: Math.min(Math.max(y, top), maxY),
   };
 }
 
@@ -273,7 +286,12 @@ export function FloatingPanel({
   onMinimizedChange,
   minimizedLabel,
   minimizedContent,
+  bare = false,
+  topInset = 0,
 }: FloatingPanelProps) {
+  const top = topInset > 0 ? topInset + BARE_GAP : MARGIN;
+  const topRef = useRef(top);
+  topRef.current = top;
   const dark = tone === 'dark';
   const rootRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
@@ -310,14 +328,14 @@ export function FloatingPanel({
   const persistKeyRef = useRef(persistKey);
   persistKeyRef.current = persistKey;
   const snapConfigRef = useRef({ snapEnabled, snapThreshold, snapAnchors, onSnap });
-  snapConfigRef.current = { snapEnabled, snapThreshold, snapAnchors, onSnap };
+  snapConfigRef.current = { snapEnabled: snapEnabled && !bare, snapThreshold, snapAnchors, onSnap };
 
   /** Persist `pos` as (anchor, offset) — never as raw viewport pixels. */
   const persistPosition = useCallback((x: number, y: number, width: number, height: number) => {
     const key = persistKeyRef.current;
     if (!key) return;
     const anchor = nearestAnchor(x, y, width, height, FLOATING_PANEL_ANCHORS) ?? 'top-left';
-    const at = resolveAnchorPosition(anchor, width, height);
+    const at = resolveAnchorPosition(anchor, width, height, topRef.current);
     writeStoredPlacement(key, anchor, x - at.x, y - at.y);
   }, []);
 
@@ -338,13 +356,13 @@ export function FloatingPanel({
     const stored = key ? readStoredPlacement(key) : null;
     if (stored) {
       if (stored.kind === 'anchor') {
-        const at = resolveAnchorPosition(stored.anchor, width, height);
-        setPos(clampToViewport(at.x + stored.dx, at.y + stored.dy, width, height));
+        const at = resolveAnchorPosition(stored.anchor, width, height, topRef.current);
+        setPos(clampToViewport(at.x + stored.dx, at.y + stored.dy, width, height, topRef.current));
         return;
       }
       // v1 → v2 migration: clamp the raw point into today's viewport,
       // then rewrite it as the nearest anchor plus the leftover offset.
-      const migrated = clampToViewport(stored.x, stored.y, width, height);
+      const migrated = clampToViewport(stored.x, stored.y, width, height, topRef.current);
       setPos(migrated);
       persistPosition(migrated.x, migrated.y, width, height);
       return;
@@ -352,10 +370,10 @@ export function FloatingPanel({
 
     const anchor = defaultPositionRef.current;
     if (typeof anchor === 'object') {
-      setPos(clampToViewport(anchor.x, anchor.y, width, height));
+      setPos(clampToViewport(anchor.x, anchor.y, width, height, topRef.current));
       return;
     }
-    setPos(resolveAnchorPosition(anchor, width, height));
+    setPos(resolveAnchorPosition(anchor, width, height, topRef.current));
   }, [persistPosition]);
 
   useLayoutEffect(() => {
@@ -376,12 +394,15 @@ export function FloatingPanel({
       if (!el) return;
       const { width, height } = el.getBoundingClientRect();
       const p = posRef.current;
-      if (movedRef.current && p) setPos(clampToViewport(p.x, p.y, width, height));
+      if (movedRef.current && p) setPos(clampToViewport(p.x, p.y, width, height, topRef.current));
       else place(width, height);
     };
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, [open, place]);
+    // A bare panel is as large as its content, and that changes while it is up (somebody joins the call).
+    const grown = bare && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null;
+    if (rootRef.current) grown?.observe(rootRef.current);
+    return () => { window.removeEventListener('resize', onResize); grown?.disconnect(); };
+  }, [open, place, bare]);
 
   const handleHeaderPointerDown = useCallback((e: React.PointerEvent) => {
     // Left button only for mice; touch/pen always drag.
@@ -401,6 +422,8 @@ export function FloatingPanel({
     setIsSnapping(false);
     movedRef.current = true;
     setIsDragging(true);
+    // Over a frame in the page the pointer's moves would otherwise go to the frame.
+    e.currentTarget.setPointerCapture?.(e.pointerId);
     e.preventDefault();
   }, []);
 
@@ -417,6 +440,7 @@ export function FloatingPanel({
         s.baseY + (e.clientY - s.pointerY),
         s.width,
         s.height,
+        topRef.current,
       );
       setPos(next);
       const { snapEnabled: enabled, snapThreshold: threshold, snapAnchors: anchors } = snapConfigRef.current;
@@ -438,7 +462,7 @@ export function FloatingPanel({
       const height = s?.height ?? 0;
 
       if (armed && s) {
-        const at = resolveAnchorPosition(armed, width, height);
+        const at = resolveAnchorPosition(armed, width, height, topRef.current);
         setPos(at);
         setIsSnapping(true);
         if (snapTimerRef.current) clearTimeout(snapTimerRef.current);
@@ -483,6 +507,7 @@ export function FloatingPanel({
       p.y + delta[1]! * step,
       rect.width,
       rect.height,
+      topRef.current,
     );
     setPos(next);
     persistPosition(next.x, next.y, rect.width, rect.height);
@@ -501,6 +526,33 @@ export function FloatingPanel({
 
   // The pill sits flush in the corner the panel is nearest, so a gallery
   // parked bottom-right minimises to a pill bottom-right.
+  if (bare) {
+    return createPortal(
+      <div
+        ref={rootRef}
+        data-ui-part=""
+        role="group"
+        tabIndex={minimized ? -1 : 0}
+        aria-label={`${title}. Drag it, or move it with the arrow keys`}
+        aria-hidden={minimized || undefined}
+        data-testid={testId}
+        data-minimized={minimized ? 'true' : undefined}
+        onPointerDown={handleHeaderPointerDown}
+        onKeyDown={handleHeaderKeyDown}
+        className={cn(
+          'fixed select-none touch-none rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+          isDragging ? 'cursor-grabbing' : 'cursor-grab',
+          minimized && 'invisible pointer-events-none',
+          widthClassName, zIndexClassName, className,
+        )}
+        style={pos ? { left: pos.x, top: pos.y } : { left: -9999, top: -9999 }}
+      >
+        {children}
+      </div>,
+      document.body,
+    );
+  }
+
   const pill = (() => {
     if (!minimized) return null;
     const el = rootRef.current;

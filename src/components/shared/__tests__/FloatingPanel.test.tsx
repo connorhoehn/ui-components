@@ -632,3 +632,23 @@ describe('FloatingPanel — header actions and minimise (2.541.0)', () => {
     expect(screen.queryByTestId('floating-panel-pill')).toBeNull();
   });
 });
+
+describe('FloatingPanel bare (2.573.0)', () => {
+  it('is only its content under the page\'s top row, moves by itself, and hidden stays mounted without a pill', () => {
+    const { rerender } = render(<FloatingPanel open bare topInset={44} defaultPosition="top-right" title="The call"><i data-testid="panel-child" /></FloatingPanel>);
+    const panel = screen.getByRole('group', { name: /^The call/ });
+    expect(screen.queryByTestId('floating-panel-header')).toBeNull();
+    expect([panel.style.left, panel.style.top]).toEqual(['1008px', '52px']);
+    fireEvent.pointerDown(panel, { clientX: 500, clientY: 300, pointerType: 'mouse', button: 0 });
+    fireEvent.pointerMove(document, { clientX: 300, clientY: 0 });
+    fireEvent.pointerUp(document, { clientX: 300, clientY: 0 });
+    expect([panel.style.left, panel.style.top]).toEqual(['808px', '52px']);
+    fireEvent.keyDown(panel, { key: 'ArrowDown' });
+    expect(panel.style.top).toBe('64px');
+    const child = screen.getByTestId('panel-child');
+    rerender(<FloatingPanel open bare topInset={44} minimized defaultPosition="top-right" title="The call"><i data-testid="panel-child" /></FloatingPanel>);
+    expect(screen.getByTestId('panel-child')).toBe(child);
+    expect(panel).toHaveClass('invisible');
+    expect(screen.queryByTestId('floating-panel-pill')).toBeNull();
+  });
+});

@@ -385,9 +385,7 @@ export type { AssistantBarProps, AssistantBarFloor, AssistantBarHold } from './A
 
 export { SpokenCaption } from './SpokenCaption';
 export type { SpokenCaptionProps } from './SpokenCaption';
-export { SpokenLine, SpokenLines } from './SpokenLines';
-export type { SpokenLineItem, SpokenLineProps, SpokenLinesProps } from './SpokenLines';
+export { SpeechBubble } from './SpeechBubble';
+export type { SpeechBubbleProps } from './SpeechBubble';
 export { CallFaces } from './CallFaces';
 export type { CallFace, CallFacesProps } from './CallFaces';
-export { CallStrip } from './CallStrip';
-export type { CallStripProps } from './CallStrip';
