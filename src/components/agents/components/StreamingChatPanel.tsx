@@ -3,6 +3,7 @@ import { cn } from '../../../lib/cn';
 import type { AgUiMessage, AgUiToolCall } from '../../../types/agents';
 import { Avatar } from '../../shared/Avatar';
 import { ChatComposer } from '../../shared/ChatComposer';
+import { MarkdownView } from '../../shared/MarkdownView';
 import { BotIcon } from '../../ui/Icons';
 import { ToolCallRenderer } from './ToolCallRenderer';
 import { AgUiReasoningBlock } from './AgUiReasoningBlock';
@@ -33,7 +34,14 @@ export interface StreamingChatPanelProps {
 }
 
 const AVATAR_SIZE = 28;
-const BUBBLE = 'mt-1 py-2 px-3 text-sm text-text-primary leading-normal whitespace-pre-wrap break-words';
+const BUBBLE = 'mt-1 py-2 px-3 text-sm text-text-primary leading-normal break-words';
+/** What the agent says, which is Markdown; the mark at its end while more is coming. A person's prompt is shown as they typed it. */
+const Said = ({ text, more }: { text: string; more: boolean }) => (
+  <>
+    <MarkdownView scale="sm" className={cn('[&>*:last-child]:mb-0', more && 'inline [&>p:last-child]:inline')} markdown={text} />
+    {more && <span className="inline-block animate-pulse ml-0.5 text-info-fg">▊</span>}
+  </>
+);
 /** How far from the end still counts as reading along. */
 const FOLLOW_WITHIN = 48;
 
@@ -151,11 +159,8 @@ export function StreamingChatPanel({
                 )}
                 {/* A message that only holds tool calls has nothing to say, so it has no bubble. */}
                 {(msg.content || msg.isStreaming) && (
-                  <div className={cn(BUBBLE, continues && 'mt-0', isPerson ? 'bg-primary-bg rounded-[12px_4px_12px_12px]' : 'bg-surface-hover rounded-[4px_12px_12px_12px]')}>
-                    {msg.content}
-                    {msg.isStreaming && (
-                      <span className="inline-block animate-pulse ml-0.5 text-info-fg">▊</span>
-                    )}
+                  <div className={cn(BUBBLE, continues && 'mt-0', isPerson ? 'whitespace-pre-wrap bg-primary-bg rounded-[12px_4px_12px_12px]' : 'bg-surface-hover rounded-[4px_12px_12px_12px]')}>
+                    {isPerson ? msg.content : <Said text={msg.content} more={!!msg.isStreaming} />}
                   </div>
                 )}
                 {msg.toolCalls.length > 0 && toolCalls(msg.toolCalls)}
@@ -177,8 +182,7 @@ export function StreamingChatPanel({
           <div className="flex gap-2.5">
             {agentAvatar}
             <div className={cn(BUBBLE, 'flex-1 bg-surface-hover rounded-[4px_12px_12px_12px]')}>
-              {streamingText}
-              <span className="inline-block animate-pulse ml-0.5 text-info-fg">▊</span>
+              <Said text={streamingText} more />
             </div>
           </div>
         )}

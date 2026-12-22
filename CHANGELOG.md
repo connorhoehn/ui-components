@@ -1,3 +1,7 @@
+## 2.572.1
+
+- **`StreamingChatPanel`** (`/agents`): what the agent says is drawn as Markdown, while it arrives too. Before, a list or bold text showed its marks. A person's prompt is still shown as they typed it.
+
 ## 2.572.0
 
 A whiteboard can show traffic moving through what is drawn on it.
