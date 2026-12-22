@@ -362,6 +362,7 @@ const CANONICAL_GROUP = {
   Breadcrumbs: 'Page structure, sections & dividers', Tabs: 'Page structure, sections & dividers',
   DataTable: 'Tables & lists', Table: 'Tables & lists', EntityTable: 'Tables & lists',
   CollectionToolbar: 'Tables & lists', FilterBand: 'Tables & lists', RowActions: 'Tables & lists',
+  SharedSheet: 'Tables & lists',
   TitleCard: 'Page structure, sections & dividers',
   Button: 'Buttons & actions', IconButton: 'Buttons & actions',
   EmptyState: 'Feedback & states', ErrorState: 'Feedback & states', LoadingState: 'Feedback & states',

@@ -5,7 +5,7 @@
 
 Every component-shaped (PascalCase, runtime) export of `@connorhoehn/ui-components`, grouped by job. Before writing any page or hand-rolling markup, find the component here. Import paths are the ones to use: each names a subpath where one exports the component, because a root import pulls the whole library into a consumer bundle. `AppShell` and `ThemeProvider` are on `/shared`; other layout components (`AppLayout`, `CollapsibleSidebar`) are root-only; there is no `/layout` subpath.
 
-1050 components across 24 entry points; 904 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
+1051 components across 24 entry points; 905 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
 
 Also read: [`docs/consumer-adoption.md`](consumer-adoption.md) (decision tree and refactors), [`patterns/`](../patterns/README.md), [`skills/ui-page-build/SKILL.md`](../skills/ui-page-build/SKILL.md) (building a page) and [`skills/ui-dom-audit/SKILL.md`](../skills/ui-dom-audit/SKILL.md) (auditing one).
 
@@ -54,7 +54,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 - [Page templates](#page-templates) (10)
 - [Shells & layouts](#shells--layouts) (42)
 - [Page structure, sections & dividers](#page-structure-sections--dividers) (62)
-- [Tables & lists](#tables--lists) (35)
+- [Tables & lists](#tables--lists) (36)
 - [Forms](#forms) (33)
 - [Buttons & actions](#buttons--actions) (19)
 - [Feedback & states](#feedback--states) (27)
@@ -224,6 +224,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `RecordResultList` | `@connorhoehn/ui-components` | A search workspace's Results tab: typed org records (people, initiatives, work, decisions, knowledge, agent-library assets, run reports, runbook proposals, bots) grouped by type, each group headed "People 3" with a tr… | `search-recordresultlist` |  |
 | `RovingToolbar` | `@connorhoehn/ui-components/shared` | A group of related controls that costs ONE tab stop. |  |  |
 | `RowActions` | `@connorhoehn/ui-components/shared` | A table row's end: icon buttons for the usual actions, then a "…" menu. | `shared-rowactions` |  |
+| `SharedSheet` | `@connorhoehn/ui-components/integrations/realtime-modules` | A spreadsheet people fill in together, from a Y.Doc and its awareness. |  |  |
 | `SheetGrid` | `@connorhoehn/ui-components/sheet` | A spreadsheet: free cells in typed columns, edited in place with the keyboard and the copy and paste of Excel and Google Sheets. | `sheet-sheetgrid` |  |
 | `SourceList` | `@connorhoehn/ui-components/shared` | — |  |  |
 | `SuggestionRow` | `@connorhoehn/ui-components/shared` | One option in an inline autocomplete list: a primary line and a muted second line, as a full-width row. | `shared-suggestionrow` |  |

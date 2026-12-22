@@ -3470,6 +3470,7 @@ const exportSurfaceSnapshot: Record<string, string[]> = {
     "RealtimeCapabilityProvider",
     "RealtimeIntegrationsProvider",
     "ReconnectingShim",
+    "SharedSheet",
     "WrappedActivityPanel",
     "WrappedAudioVideoSettingsForm",
     "WrappedBreakoutRoomBanner",
