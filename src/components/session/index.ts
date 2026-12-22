@@ -7,3 +7,11 @@ export type {
   ScenarioControlFact,
   ScenarioEventStatus,
 } from './ScenarioControls';
+export { SessionTimeline } from './SessionTimeline';
+export type {
+  SessionTimelineProps,
+  SessionTimelineEntry,
+  SessionTimelineActor,
+  SessionTimelineKind,
+  SessionTimelinePhase,
+} from './SessionTimeline';
