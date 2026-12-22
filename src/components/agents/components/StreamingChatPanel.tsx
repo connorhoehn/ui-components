@@ -1,23 +1,41 @@
-import { useState, useRef, useEffect, useMemo } from 'react';
+import { useState, useRef, useEffect, useMemo, type ReactNode } from 'react';
 import { cn } from '../../../lib/cn';
-import { Input } from '../../forms/Input';
 import type { AgUiMessage, AgUiToolCall } from '../../../types/agents';
+import { Avatar } from '../../shared/Avatar';
+import { ChatComposer } from '../../shared/ChatComposer';
+import { BotIcon } from '../../ui/Icons';
 import { ToolCallRenderer } from './ToolCallRenderer';
 import { AgUiReasoningBlock } from './AgUiReasoningBlock';
 
-interface StreamingChatPanelProps {
+export interface StreamingChatPanelProps {
   messages: AgUiMessage[];
   isStreaming: boolean;
   streamingText?: string;
   activeToolCalls?: AgUiToolCall[];
   error: string | null;
-  onSend: (content: string) => void;
+  /** Send a prompt. Leave out for someone who only watches: there is then no prompt box. */
+  onSend?: (content: string) => void;
   onCancel?: () => void;
   placeholder?: string;
+  /** Default "Agent Chat". */
+  title?: string;
+  /** Who is answering. Default "Agent". */
+  agentName?: string;
+  /** Whose prompts these are. Default "You"; a watcher passes the other person's name. */
+  personName?: string;
+  /** Take the height it is given, for a pane. Otherwise the conversation grows from 300 to 500 pixels. */
+  fill?: boolean;
+  /** Between the conversation and the prompt box: a list of what is still needed, a notice. */
+  aboveComposer?: ReactNode;
+  /** One plain line for a call, "Read teams.csv". Return undefined to show the tool's name. */
+  describeToolCall?: (call: AgUiToolCall) => string | undefined;
   className?: string;
 }
 
-const AI_AVATAR = 'w-8 h-8 rounded-full bg-success flex items-center justify-center text-white text-[11px] font-bold shrink-0';
+const AVATAR_SIZE = 28;
+const BUBBLE = 'mt-1 py-2 px-3 text-sm text-text-primary leading-normal whitespace-pre-wrap break-words';
+/** How far from the end still counts as reading along. */
+const FOLLOW_WITHIN = 48;
 
 export function StreamingChatPanel({
   messages,
@@ -28,18 +46,22 @@ export function StreamingChatPanel({
   onSend,
   onCancel,
   placeholder = 'Send a message to the agent...',
+  title = 'Agent Chat',
+  agentName = 'Agent',
+  personName = 'You',
+  fill = false,
+  aboveComposer,
+  describeToolCall,
   className,
 }: StreamingChatPanelProps) {
   const [input, setInput] = useState('');
   const scrollRef = useRef<HTMLDivElement>(null);
+  const composerRef = useRef<HTMLDivElement>(null);
 
-  // `useAgUiStream` puts a tool call in BOTH `activeToolCalls` and the open
-  // message's `toolCalls` — TOOL_CALL_START pushes to each — and only removes
-  // it from the active list on TOOL_CALL_END. Rendering both lists verbatim
-  // therefore drew the same running call twice, once under the assistant
-  // bubble and once in the standalone block below it. The orphan block is
-  // still needed for calls that start before any TEXT_MESSAGE_START, so it
-  // renders only the calls no message has claimed.
+  // `useAgUiStream` puts every running call under a message, and also lists it
+  // in `activeToolCalls`. Drawing both lists as given would show it twice, so
+  // the block at the end takes only the calls no message has: a host with its
+  // own stream may pass some.
   const attachedToolCallIds = useMemo(
     () => new Set(messages.flatMap((m) => m.toolCalls.map((tc) => tc.id))),
     [messages],
@@ -49,24 +71,49 @@ export function StreamingChatPanel({
     [activeToolCalls, attachedToolCallIds],
   );
 
+  // Follow the end while the reader is there, and leave them be once they have scrolled up.
+  const following = useRef(true);
+  const onScroll = () => {
+    const el = scrollRef.current;
+    if (el) following.current = el.scrollHeight - el.scrollTop - el.clientHeight < FOLLOW_WITHIN;
+  };
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
+    if (scrollRef.current && following.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
   }, [messages, activeToolCalls, streamingText]);
+
+  // The field is disabled while the agent answers, which drops the caret; it
+  // comes back afterwards unless the person has moved on.
+  const resumeTyping = useRef(false);
+  useEffect(() => {
+    if (isStreaming || !resumeTyping.current) return;
+    resumeTyping.current = false;
+    if (document.activeElement === document.body) composerRef.current?.querySelector('textarea')?.focus();
+  }, [isStreaming]);
 
   function handleSend() {
     const content = input.trim();
-    if (!content || isStreaming) return;
+    if (!content || isStreaming || !onSend) return;
+    following.current = true;
+    resumeTyping.current = true;
     onSend(content);
     setInput('');
   }
 
+  const agentAvatar = <Avatar name={agentName} icon={<BotIcon />} tone="accent" size={AVATAR_SIZE} showTitle={false} />;
+  const personAvatar = <Avatar name={personName} size={AVATAR_SIZE} showTitle={false} />;
+  const toolCalls = (calls: AgUiToolCall[]) => (
+    <div className="mt-1.5 flex flex-col gap-1">
+      {calls.map((tc) => (
+        <ToolCallRenderer key={tc.id} toolCall={tc} summary={describeToolCall?.(tc)} />
+      ))}
+    </div>
+  );
+
   return (
-    <div className={cn('flex flex-col border border-border rounded-lg bg-surface overflow-hidden', className)}>
+    <div className={cn('flex flex-col border border-border rounded-lg bg-surface overflow-hidden', fill && 'h-full min-h-0', className)}>
       {/* Header */}
       <div className="px-4 py-3 border-b border-border flex items-center justify-between">
-        <span className="font-semibold text-sm text-text-primary">Agent Chat</span>
+        <span className="font-semibold text-sm text-text-primary">{title}</span>
         {isStreaming && (
           <span className="flex items-center gap-1.5 text-xs text-info-fg">
             <span className="w-1.5 h-1.5 rounded-full bg-info animate-pulse" />
@@ -76,82 +123,57 @@ export function StreamingChatPanel({
       </div>
 
       {/* Messages */}
-      <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 min-h-[300px] max-h-[500px] flex flex-col gap-4">
+      <div ref={scrollRef} onScroll={onScroll} className={cn('flex-1 overflow-y-auto p-4 flex flex-col gap-4', fill ? 'min-h-0' : 'min-h-[300px] max-h-[500px]')}>
         {messages.length === 0 && !isStreaming && (
           <div className="text-sm text-text-tertiary text-center mt-[60px]">
             Messages will appear here as you interact with the agent...
           </div>
         )}
 
-        {messages.map((msg) => (
-          <div key={msg.id} className="flex gap-2.5">
-            {/* Avatar */}
-            <div
-              className={cn(
-                'w-8 h-8 rounded-full flex items-center justify-center text-white text-[11px] font-bold shrink-0',
-                msg.role === 'user' ? 'bg-primary' : 'bg-success',
-              )}
-            >
-              {msg.role === 'user' ? 'U' : 'AI'}
-            </div>
-
-            {/* Content */}
-            <div className="flex-1 min-w-0">
-              <div className="flex items-baseline gap-2">
-                <span className="font-semibold text-[13px] text-text-primary">
-                  {msg.role === 'user' ? 'You' : 'Agent'}
-                </span>
-              </div>
-              {msg.role === 'assistant' && msg.reasoning && (
-                <AgUiReasoningBlock
-                  reasoning={msg.reasoning}
-                  isStreaming={msg.isStreaming && isStreaming}
-                  defaultOpen={false}
-                />
-              )}
-              <div
-                className={cn(
-                  'mt-1 py-2 px-3 text-[14px] text-text-primary leading-[1.5] shadow-[0_1px_2px_rgba(0,0,0,0.04)] whitespace-pre-wrap break-words',
-                  msg.role === 'user'
-                    ? 'bg-primary-bg rounded-[12px_4px_12px_12px]'
-                    : 'bg-surface-hover rounded-[4px_12px_12px_12px]',
+        {messages.map((msg, index) => {
+          const isPerson = msg.role === 'user';
+          // One name and picture for a stretch by the same speaker.
+          const continues = index > 0 && (messages[index - 1]!.role === 'user') === isPerson;
+          return (
+            <div key={msg.id} className={cn('flex gap-2.5', continues && '-mt-2')}>
+              <div className="w-7 shrink-0">{!continues && (isPerson ? personAvatar : agentAvatar)}</div>
+              <div className="flex-1 min-w-0">
+                {!continues && <div className="font-semibold text-xs leading-7 text-text-primary">{isPerson ? personName : agentName}</div>}
+                {msg.role === 'assistant' && msg.reasoning && (
+                  <AgUiReasoningBlock
+                    reasoning={msg.reasoning}
+                    isStreaming={msg.isStreaming && isStreaming}
+                    defaultOpen={false}
+                  />
                 )}
-              >
-                {msg.content}
-                {msg.isStreaming && (
-                  <span className="inline-block animate-pulse ml-0.5 text-info-fg">▊</span>
+                {/* A message that only holds tool calls has nothing to say, so it has no bubble. */}
+                {(msg.content || msg.isStreaming) && (
+                  <div className={cn(BUBBLE, continues && 'mt-0', isPerson ? 'bg-primary-bg rounded-[12px_4px_12px_12px]' : 'bg-surface-hover rounded-[4px_12px_12px_12px]')}>
+                    {msg.content}
+                    {msg.isStreaming && (
+                      <span className="inline-block animate-pulse ml-0.5 text-info-fg">▊</span>
+                    )}
+                  </div>
                 )}
+                {msg.toolCalls.length > 0 && toolCalls(msg.toolCalls)}
               </div>
-
-              {/* Tool calls */}
-              {msg.toolCalls.length > 0 && (
-                <div className="mt-1.5 flex flex-col gap-1">
-                  {msg.toolCalls.map((tc) => (
-                    <ToolCallRenderer key={tc.id} toolCall={tc} />
-                  ))}
-                </div>
-              )}
             </div>
-          </div>
-        ))}
+          );
+        })}
 
         {/* Active tool calls not already shown under a message */}
         {orphanToolCalls.length > 0 && (
           <div className="flex gap-2.5">
-            <div className={AI_AVATAR}>AI</div>
-            <div className="flex-1 flex flex-col gap-1">
-              {orphanToolCalls.map((tc) => (
-                <ToolCallRenderer key={tc.id} toolCall={tc} />
-              ))}
-            </div>
+            {agentAvatar}
+            <div className="flex-1 min-w-0">{toolCalls(orphanToolCalls)}</div>
           </div>
         )}
 
         {/* Live streaming text (in-progress assistant turn, not yet in messages) */}
         {streamingText && !messages.some((m) => m.isStreaming) && (
           <div className="flex gap-2.5">
-            <div className={AI_AVATAR}>AI</div>
-            <div className="flex-1 mt-1 py-2 px-3 bg-surface-hover rounded-[4px_12px_12px_12px] text-[14px] text-text-primary leading-[1.5] whitespace-pre-wrap break-words">
+            {agentAvatar}
+            <div className={cn(BUBBLE, 'flex-1 bg-surface-hover rounded-[4px_12px_12px_12px]')}>
               {streamingText}
               <span className="inline-block animate-pulse ml-0.5 text-info-fg">▊</span>
             </div>
@@ -166,7 +188,7 @@ export function StreamingChatPanel({
               <span className="w-1.5 h-1.5 rounded-full bg-surface-emphasis animate-bounce [animation-delay:150ms]" />
               <span className="w-1.5 h-1.5 rounded-full bg-surface-emphasis animate-bounce [animation-delay:300ms]" />
             </div>
-            <span className="text-[12px] text-neutral">Agent is thinking...</span>
+            <span className="text-xs text-text-secondary">{`${agentName} is thinking...`}</span>
           </div>
         )}
       </div>
@@ -181,47 +203,24 @@ export function StreamingChatPanel({
         </div>
       )}
 
-      {/* Input */}
-      <div className="flex items-center gap-2 p-3 border-t border-border bg-surface-panel/50">
-        {/* Named only by a placeholder, which is swapped to "Waiting for
-            response..." while streaming — so the field's accessible name
-            changed under the user, and vanished entirely once they typed. */}
-        <Input
-          aria-label="Message"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-          disabled={isStreaming}
-          placeholder={isStreaming ? 'Waiting for response...' : placeholder}
-          className={cn(
-            'flex-1 rounded-lg',
-            isStreaming && 'bg-surface-panel text-text-tertiary',
-          )}
-        />
-        {isStreaming && onCancel ? (
-          <button
-            data-ui-part=""
-            onClick={onCancel}
-            className="text-sm px-4 py-2.5 bg-danger text-white rounded-lg hover:bg-danger transition-colors font-medium"
-          >
-            Stop
-          </button>
-        ) : (
-          <button
-            data-ui-part=""
-            onClick={handleSend}
-            disabled={!input.trim() || isStreaming}
-            className={cn(
-              'text-sm px-4 py-2.5 rounded-lg transition-colors font-medium',
-              !input.trim() || isStreaming
-                ? 'bg-surface-hover text-text-tertiary cursor-default'
-                : 'bg-info text-white hover:bg-info cursor-pointer',
-            )}
-          >
-            Send
-          </button>
-        )}
-      </div>
+      {aboveComposer != null && <div className="border-t border-border px-4 py-2.5">{aboveComposer}</div>}
+
+      {onSend && (
+        <div ref={composerRef}>
+          {/* Named "Message", not by its placeholder: that changes while the
+              agent answers and is gone once the person types. */}
+          <ChatComposer
+            multiline
+            value={input}
+            onChange={setInput}
+            onSubmit={handleSend}
+            onStop={isStreaming ? onCancel : undefined}
+            disabled={isStreaming}
+            placeholder={isStreaming ? 'Waiting for response...' : placeholder}
+            submitLabel="Send"
+          />
+        </div>
+      )}
     </div>
   );
 }

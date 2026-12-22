@@ -193,4 +193,72 @@ describe('StreamingChatPanel', () => {
 
     expect(screen.getAllByText('fetch_docs')).toHaveLength(1);
   });
+
+  it('writes a new line on Shift+Enter instead of sending', () => {
+    render(<StreamingChatPanel {...BASE_PROPS} />);
+    const input = screen.getByRole('textbox');
+    fireEvent.change(input, { target: { value: 'first line' } });
+    fireEvent.keyDown(input, { key: 'Enter', shiftKey: true });
+    expect(BASE_PROPS.onSend).not.toHaveBeenCalled();
+  });
+
+  it('gives the caret back when the answer is done, unless the person has moved on', () => {
+    const { rerender } = render(<><StreamingChatPanel {...BASE_PROPS} /><button>Elsewhere</button></>);
+    const ask = () => {
+      const input = screen.getByRole('textbox');
+      input.focus();
+      fireEvent.change(input, { target: { value: 'go' } });
+      fireEvent.keyDown(input, { key: 'Enter' });
+      rerender(<><StreamingChatPanel {...BASE_PROPS} isStreaming /><button>Elsewhere</button></>);
+      input.blur(); // A browser drops focus from a field that becomes disabled; jsdom does not.
+    };
+    ask();
+    rerender(<><StreamingChatPanel {...BASE_PROPS} /><button>Elsewhere</button></>);
+    expect(screen.getByRole('textbox')).toHaveFocus();
+    ask();
+    screen.getByText('Elsewhere').focus();
+    rerender(<><StreamingChatPanel {...BASE_PROPS} /><button>Elsewhere</button></>);
+    expect(screen.getByText('Elsewhere')).toHaveFocus();
+  });
+
+  it('follows the end only while the reader is there', () => {
+    const message = (id: string) => ({ id, role: 'assistant' as const, content: id, isStreaming: false, toolCalls: [] });
+    const { container, rerender } = render(<StreamingChatPanel {...BASE_PROPS} messages={[message('a')]} />);
+    const list = container.querySelector<HTMLElement>('.overflow-y-auto')!;
+    Object.defineProperties(list, { scrollHeight: { value: 900 }, clientHeight: { value: 300 } });
+    rerender(<StreamingChatPanel {...BASE_PROPS} messages={[message('a'), message('b')]} />);
+    expect(list.scrollTop).toBe(900);
+    list.scrollTop = 100;
+    fireEvent.scroll(list);
+    rerender(<StreamingChatPanel {...BASE_PROPS} messages={[message('a'), message('b'), message('c')]} />);
+    expect(list.scrollTop).toBe(100);
+  });
+
+  it('serves a watcher: the other person by name, and no prompt box', () => {
+    render(
+      <StreamingChatPanel
+        messages={[{ id: 'a', role: 'user', content: 'Hello', isStreaming: false, toolCalls: [] }]}
+        isStreaming={false}
+        error={null}
+        personName="Sam Okoro"
+      />,
+    );
+    expect(screen.getByText('Sam Okoro')).toBeInTheDocument();
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+  });
+
+  it('draws no empty bubble for a message that only holds calls, and words each call as the host does', () => {
+    const call = { id: 't', name: 'read_file', args: '{}', status: 'completed' as const, startedAt: 0 };
+    const { container } = render(
+      <StreamingChatPanel
+        {...BASE_PROPS}
+        messages={[{ id: 'a', role: 'assistant', content: '', isStreaming: false, toolCalls: [call] }]}
+        describeToolCall={(tc) => (tc.name === 'read_file' ? 'Read the brief' : undefined)}
+        aboveComposer={<p>Two files still needed</p>}
+      />,
+    );
+    expect(screen.getByRole('button', { name: /Read the brief/ })).toBeInTheDocument();
+    expect(container.querySelector('.whitespace-pre-wrap')).toBeNull();
+    expect(screen.getByText('Two files still needed')).toBeInTheDocument();
+  });
 });

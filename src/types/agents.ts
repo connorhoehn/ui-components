@@ -278,6 +278,10 @@ export interface AgUiToolCall {
   args: string;          // accumulated from TOOL_CALL_ARGS deltas
   result?: unknown;      // set when TOOL_CALL_RESULT arrives
   status: 'streaming' | 'completed' | 'error';
+  /** Why the call was not allowed, when its result was `{ refused: "…" }`. The status is then 'error'. */
+  refusal?: string;
+  /** What went wrong, when its result was `{ error: "…" }`. The status is then 'error'. */
+  failure?: string;
   startedAt: number;     // Date.now() at TOOL_CALL_START
   endedAt?: number;      // Date.now() at TOOL_CALL_END
   parentMessageId?: string;

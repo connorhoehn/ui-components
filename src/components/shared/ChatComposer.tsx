@@ -1,10 +1,16 @@
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { cn } from '../../lib/cn';
+import { Button } from '../ui/Button';
 
 export interface ChatComposerProps {
   value: string;
   onChange: (value: string) => void;
   onSubmit: () => void;
+  /**
+   * While a reply is being written: the send button becomes "Stop" and calls
+   * this. It works while the field is `disabled`.
+   */
+  onStop?: () => void;
   disabled?: boolean;
   /** false: single-line input, true: textarea (default false) */
   multiline?: boolean;
@@ -46,6 +52,7 @@ export function ChatComposer({
   value,
   onChange,
   onSubmit,
+  onStop,
   disabled = false,
   multiline = false,
   placeholder,
@@ -125,21 +132,25 @@ export function ChatComposer({
           autoFocus={autoFocus}
         />
       )}
-      <button
-        data-ui-part=""
-        type="button"
-        aria-label={submitName}
-        onClick={handleSubmit}
-        disabled={!canSubmit}
-        className={cn(
-          'px-3 py-2 rounded-lg text-sm font-semibold transition-colors flex-shrink-0',
-          canSubmit
-            ? 'bg-[var(--color-primary)] text-white hover:opacity-90'
-            : 'bg-[var(--color-surface-hover)] text-[var(--color-text-tertiary)] cursor-not-allowed',
-        )}
-      >
-        {submitLabel}
-      </button>
+      {onStop ? (
+        <Button variant="danger" onClick={onStop}>Stop</Button>
+      ) : (
+        <button
+          data-ui-part=""
+          type="button"
+          aria-label={submitName}
+          onClick={handleSubmit}
+          disabled={!canSubmit}
+          className={cn(
+            'px-3 py-2 rounded-lg text-sm font-semibold transition-colors flex-shrink-0',
+            canSubmit
+              ? 'bg-[var(--color-primary)] text-white hover:opacity-90'
+              : 'bg-[var(--color-surface-hover)] text-[var(--color-text-tertiary)] cursor-not-allowed',
+          )}
+        >
+          {submitLabel}
+        </button>
+      )}
     </div>
   );
 }

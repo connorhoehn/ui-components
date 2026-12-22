@@ -68,6 +68,7 @@ The hook connects via `POST` with `Accept: text/event-stream` and streams SSE-en
 | Export | Description |
 |--------|-------------|
 | `useAgUiStream` | Core hook — POST + SSE stream consumer, full AG-UI event dispatch |
+| `applyAgUiEvent` | The hook's pure step, `(conversation, event) => conversation`, for a stream or recording of your own; starts from `EMPTY_AG_UI_CONVERSATION` |
 | `useAgentRegistry` | Polls/subscribes to agent registry; returns `AgentDefinition[]` |
 | `useAgentMetrics` | Returns `AgentMetrics` (latency, invocation counts) for an agent |
 | `useA2ASession` | Manages an A2A multi-agent session object |
@@ -111,9 +112,15 @@ interface StreamingChatPanelProps {
   streamingText?: string;         // Partial text accumulator for the current assistant turn
   activeToolCalls?: AgUiToolCall[]; // Tool calls still in-flight (status: 'streaming')
   error: string | null;           // Non-null when the stream errored
-  onSend: (content: string) => void;  // Called when the user submits input
+  onSend?: (content: string) => void; // Called when the user submits input; without it there is no prompt box (someone watching)
   onCancel?: () => void;          // Called when the user clicks Stop; triggers AbortController
   placeholder?: string;           // Input placeholder (default: 'Send a message to the agent...')
+  title?: string;                 // Heading (default 'Agent Chat')
+  agentName?: string;             // Who answers (default 'Agent')
+  personName?: string;            // Whose prompts these are (default 'You'); a watcher passes the other person's name
+  fill?: boolean;                 // Take the height given, for a pane (default: grows from 300 to 500 pixels)
+  aboveComposer?: ReactNode;      // Between the conversation and the prompt box, e.g. a read-only ChecklistSection of what is still needed
+  describeToolCall?: (call: AgUiToolCall) => string | undefined; // A call in words: 'Read teams.csv'
   className?: string;             // Extra class for the outer wrapper
 }
 ```
@@ -123,6 +130,7 @@ interface StreamingChatPanelProps {
 ```ts
 interface ToolCallRendererProps {
   toolCall: AgUiToolCall;   // Single tool call object from messages[n].toolCalls or activeToolCalls
+  summary?: string;         // The call in words; the tool's name then moves to the details
   className?: string;       // Extra class for the pill wrapper
 }
 ```
@@ -132,10 +140,11 @@ interface ToolCallRendererProps {
 | Field | Shown as |
 |-------|----------|
 | `name` | Pill label |
-| `status` | Icon: `⏳` streaming · `✓` completed · `✗` error |
+| `status` | Icon: `⏳` streaming · `✓` completed · `✗` error · `⊘` not allowed |
+| `refusal` / `failure` | The sentence that says why, always visible |
 | `args` | Collapsed JSON (pretty-printed on expand) |
 | `result` | Collapsed result value (pretty-printed on expand) |
-| `startedAt` / `endedAt` | Duration in ms (visible when both are present) |
+| `startedAt` / `endedAt` | Duration (visible when both are present) |
 
 ### `AgUiReasoningBlock`
 
@@ -208,6 +217,29 @@ useEffect(() => {
   }
 }, [savedSession]);
 ```
+
+---
+
+### Watch a run, or play one back
+
+`useAgUiStream` sends a prompt and reads its own answer. For events that come another way (a second person watching the same run, a recording) use the step behind the hook, and leave out `onSend`:
+
+```tsx
+const [conversation, apply] = useReducer(applyAgUiEvent, EMPTY_AG_UI_CONVERSATION);
+// call apply(event) for each event of your own stream
+
+<StreamingChatPanel
+  fill
+  personName="Sam Okoro"
+  messages={conversation.messages}
+  isStreaming={conversation.isStreaming}
+  streamingText={streamingTextOf(conversation)}
+  activeToolCalls={runningToolCallsOf(conversation)}
+  error={conversation.error}
+/>
+```
+
+A message or call delivered twice is drawn once. A stream that resumes in the middle of a message should begin with a `MESSAGES_SNAPSHOT`.
 
 ---
 
@@ -290,11 +322,22 @@ Three events make up a complete assistant turn:
 
 | Event | Required fields | Optional fields | Notes |
 |-------|-----------------|-----------------|-------|
-| `TOOL_CALL_START` | **`toolCallId`**, **`toolCallName`** | `parentMessageId` | Creates `AgUiToolCall` with `status: 'streaming'`; attaches to current message |
+| `TOOL_CALL_START` | **`toolCallId`**, **`toolCallName`** | `parentMessageId` | Creates `AgUiToolCall` with `status: 'streaming'`; attaches to the parent it names, the message being written, or the assistant's last; a call before any text gets a message of its own |
 | `TOOL_CALL_ARGS` | **`toolCallId`**, **`delta`** | — | Appends `delta` to `toolCall.args` |
-| `TOOL_CALL_END` | **`toolCallId`** | — | Sets `status: 'completed'`; moves from `activeToolCalls` to message |
-| `TOOL_CALL_RESULT` | **`messageId`**, **`toolCallId`**, **`content`** | `role` | Sets `toolCall.result`; arrives after `TOOL_CALL_END` |
+| `TOOL_CALL_END` | **`toolCallId`** | — | Sets `status: 'completed'`; leaves `activeToolCalls` |
+| `TOOL_CALL_RESULT` | **`messageId`**, **`toolCallId`**, **`content`** | `role` | Sets `toolCall.result`; arrives after `TOOL_CALL_END`. See [refused and failed calls](#refused-and-failed-tool-calls) |
 | `TOOL_CALL_CHUNK` | — | `toolCallId`, `toolCallName`, `parentMessageId`, `delta` | Compact form; lazy-creates tool call on first chunk |
+
+#### Refused and failed tool calls
+
+A call that was not allowed, or that went wrong, says so in its result with one sentence for the reader. The content may be the object or its JSON text:
+
+```json
+{ "type": "TOOL_CALL_RESULT", "messageId": "r1", "toolCallId": "t1", "content": { "refused": "Messages can only be sent by a person here." } }
+{ "type": "TOOL_CALL_RESULT", "messageId": "r2", "toolCallId": "t2", "content": { "error": "teams.csv has no column 'region'." } }
+```
+
+The call then has `status: 'error'` with the sentence in `refusal` or `failure`, and `ToolCallRenderer` draws a refusal as a limit, not a fault.
 
 ### State management
 

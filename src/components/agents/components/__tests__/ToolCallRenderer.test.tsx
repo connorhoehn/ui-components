@@ -123,4 +123,32 @@ describe('ToolCallRenderer', () => {
     );
     expect(container.firstChild).toHaveClass('extra-cls');
   });
+
+  it('says why a refused call did not happen, without opening it, and not as a failure', () => {
+    render(<ToolCallRenderer toolCall={makeToolCall({ status: 'error', refusal: 'Only a person may send messages.' })} />);
+    expect(screen.getByRole('img', { name: 'Not allowed' })).toHaveClass('text-warning-fg');
+    expect(screen.getByText('Only a person may send messages.')).toBeInTheDocument();
+    expect(screen.queryByText('args')).not.toBeInTheDocument();
+  });
+
+  it('says what went wrong with a failed call', () => {
+    render(<ToolCallRenderer toolCall={makeToolCall({ status: 'error', failure: 'No such file.' })} />);
+    expect(screen.getByRole('img', { name: 'Failed' })).toBeInTheDocument();
+    expect(screen.getByText('No such file.')).toBeInTheDocument();
+  });
+
+  it('leads with the host\'s words and keeps the tool\'s name in the details', () => {
+    render(<ToolCallRenderer toolCall={makeToolCall()} summary="Searched the handbook" />);
+    const toggle = screen.getByRole('button', { name: /Searched the handbook/ });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText('search_kb')).not.toBeInTheDocument();
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('search_kb')).toBeInTheDocument();
+  });
+
+  it('gives a long call its time in seconds', () => {
+    render(<ToolCallRenderer toolCall={makeToolCall({ status: 'completed', startedAt: 0, endedAt: 12_400 })} />);
+    expect(screen.getByText('12 s')).toBeInTheDocument();
+  });
 });

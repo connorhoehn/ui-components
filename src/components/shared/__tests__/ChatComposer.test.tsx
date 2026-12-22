@@ -47,4 +47,12 @@ describe('ChatComposer', () => {
     render(<ChatComposer value="" onChange={() => {}} onSubmit={() => {}} submitLabel="Send" />);
     expect(screen.getByRole('button', { name: 'Send' })).toBeInTheDocument();
   });
+
+  it('turns the send button into Stop while a reply is written, and Stop works with the field disabled', () => {
+    const onStop = vi.fn();
+    render(<ChatComposer value="next" onChange={() => {}} onSubmit={() => {}} onStop={onStop} disabled submitLabel="Send" />);
+    expect(screen.queryByRole('button', { name: 'Send' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+    expect(onStop).toHaveBeenCalledTimes(1);
+  });
 });

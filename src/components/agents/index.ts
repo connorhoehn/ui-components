@@ -16,6 +16,10 @@ export type { AgentsSource } from './context/AgentsContext';
 
 // Hooks
 export { useAgUiStream } from './hooks/useAgUiStream';
+// The step behind the hook, for a host with a stream of its own: a second
+// person watching a run, or a recording.
+export { applyAgUiEvent, EMPTY_AG_UI_CONVERSATION, runningToolCallsOf, streamingTextOf } from './agUiConversation';
+export type { AgUiConversation } from './agUiConversation';
 export { useAgentRegistry } from './hooks/useAgentRegistry';
 export type { AgentRegistrySource } from './hooks/useAgentRegistry';
 export { useAgentMetrics } from './hooks/useAgentMetrics';
@@ -35,6 +39,7 @@ export type { ConversationHistoryProps } from './components/ConversationHistory'
 export { AgUiReasoningBlock } from './components/AgUiReasoningBlock';
 export type { AgUiReasoningBlockProps } from './components/AgUiReasoningBlock';
 export { StreamingChatPanel } from './components/StreamingChatPanel';
+export type { StreamingChatPanelProps } from './components/StreamingChatPanel';
 export { ToolCallRenderer } from './components/ToolCallRenderer';
 export { TraceTimeline } from './components/TraceTimeline';
 export type { TraceTimelineProps, TraceScale } from './components/TraceTimeline';
