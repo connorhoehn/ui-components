@@ -6,6 +6,7 @@ import {
     laneSides,
     measureLine,
     placeAlong,
+    partEdge,
     planDots,
     sliceLine,
     startDots,
@@ -85,6 +86,27 @@ describe('planDots', () => {
 
     it('draws nothing for a line with no length or a rate that is not a number', () => {
         expect(planDots([{ length: 0, rate: 1 }, { length: 10, rate: NaN }]).map((p) => p.perSecond)).toEqual([0, 0]);
+    });
+});
+
+describe('partEdge', () => {
+    const box = { x: 10, y: 20, width: 140, height: 116 };
+    const drawn = { ...box, type: 'rectangle', roughness: 0, roundness: { type: 3, value: 14 } };
+
+    it('lies on a clean shape’s own edge, with that shape’s corners', () => {
+        expect(partEdge([drawn], box)).toEqual({ shape: 'rectangle', radius: 14, gap: 0 });
+        // Excalidraw's own rounding: a quarter of the short side up to 32, and none without roundness.
+        expect(partEdge([{ ...drawn, roundness: { type: 3 } }], box).radius).toBe(29);
+        expect(partEdge([{ ...drawn, roundness: null }], box).radius).toBe(0);
+        expect(partEdge([{ ...drawn, type: 'ellipse' }], box)).toMatchObject({ shape: 'ellipse', gap: 0 });
+    });
+
+    it('runs outside a hand-drawn shape, and round a part made of several', () => {
+        expect(partEdge([{ ...drawn, roughness: 1 }], box)).toEqual({ shape: 'rectangle', radius: 21, gap: 7 });
+        expect(partEdge([{ ...drawn, type: 'diamond' }], box).gap).toBe(7);
+        const several = { shape: 'rectangle', radius: 14, gap: 8 };
+        expect(partEdge([{ ...drawn, height: 60 }], box)).toEqual(several);
+        expect(partEdge([{ ...drawn, isDeleted: true }], box)).toEqual(several);
     });
 });
 

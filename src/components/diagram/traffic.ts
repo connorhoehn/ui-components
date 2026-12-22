@@ -11,7 +11,7 @@
 // move, and every dot already on the line carries on from where it is.
 
 import type { DiagramCamera } from './camera';
-import type { DiagramTrafficFlow } from './types';
+import type { DiagramTrafficFlow, DiagramTrafficNode } from './types';
 
 /** Most dots on the board at once, over every arrow. */
 export const TRAFFIC_DOT_CAP = 480;
@@ -209,4 +209,52 @@ export function advanceDots(
 export function dotSize(dot: TrafficDot): number {
     if (!dot.fails || dot.at <= FAIL_SHRINK_FROM) return 1;
     return share((FAIL_GONE - dot.at) / (FAIL_GONE - FAIL_SHRINK_FROM));
+}
+
+/** What a part's outline follows: the shape it is drawn as, how round its corners are, and how far outside it to run (scene units). */
+export interface PartEdge {
+    shape: 'rectangle' | 'ellipse' | 'diamond';
+    radius: number;
+    gap: number;
+}
+
+/** The fields of an element on the board that an outline needs. */
+export interface EdgeElement {
+    type?: string;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    isDeleted?: boolean;
+    roughness?: number;
+    roundness?: { type: number; value?: number } | null;
+}
+
+/** Excalidraw's own rule for a rectangle's corners: a quarter of its short side, up to a fixed size when it has one (type 3). */
+function cornerOf({ width, height, roundness }: EdgeElement): number {
+    if (!roundness) return 0;
+    const quarter = Math.min(Math.abs(width), Math.abs(height)) / 4;
+    return roundness.type === 3 ? Math.min(quarter, roundness.value ?? 32) : quarter;
+}
+
+/**
+ * The edge a part's outline follows. A part whose box is one clean shape is
+ * outlined on that shape's own edge, so the state takes the place of its line.
+ * One drawn with a wobble, a diamond with its points rounded off, or a part made
+ * of several shapes is outlined a little way outside, clear of what is there.
+ */
+export function partEdge(elements: readonly EdgeElement[], box: DiagramTrafficNode['box']): PartEdge {
+    const same = (a: number, b: number) => Math.abs(a - b) < 1;
+    const own = elements.find(
+        (el) =>
+            !el.isDeleted &&
+            (el.type === 'rectangle' || el.type === 'ellipse' || el.type === 'diamond') &&
+            same(el.x, box.x) &&
+            same(el.y, box.y) &&
+            same(el.width, box.width) &&
+            same(el.height, box.height),
+    );
+    if (!own) return { shape: 'rectangle', radius: 14, gap: 8 };
+    const gap = own.roughness || (own.type === 'diamond' && own.roundness) ? 7 : 0;
+    return { shape: own.type as PartEdge['shape'], radius: cornerOf(own) + gap, gap };
 }

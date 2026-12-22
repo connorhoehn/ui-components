@@ -110,6 +110,17 @@ export interface SharedDiagramProps {
      * removes the button (the "?" key still opens the help dialog).
      */
     helpButton?: 'corner' | 'start' | 'hidden';
+    /**
+     * What a person's new shapes start with. `'sketch'` (the default) is
+     * Excalidraw's own: wobbling lines and a handwritten font. `'clean'` is
+     * straight thin lines, rounded corners, a small solid arrowhead and a plain
+     * sans font.
+     *
+     * Only a start: read once, when the canvas mounts. It changes no element
+     * already on the board, and the style panel still offers everything, so
+     * what a person picks there is what they get from then on.
+     */
+    drawingStyle?: DiagramDrawingStyle;
     /** Receives Excalidraw's imperative API once the editor has mounted. */
     onExcalidrawAPI?: (api: unknown) => void;
     /** Social actions for the people on the presence bar. See DiagramPresenceActions. */
@@ -128,6 +139,9 @@ export interface SharedDiagramProps {
      */
     traffic?: DiagramTraffic | null;
 }
+
+/** The look a person's new shapes start with. See `drawingStyle`. */
+export type DiagramDrawingStyle = 'sketch' | 'clean';
 
 /** How a part is coping: within its limit, near it, past it, or not serving. */
 export type DiagramTrafficState = 'ok' | 'busy' | 'over' | 'down';

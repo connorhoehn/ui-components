@@ -55,5 +55,6 @@ export type {
     DiagramTrafficFlow,
     DiagramTrafficNode,
     DiagramTrafficState,
+    DiagramDrawingStyle,
 } from './types';
 export type { DiagramPresenceActions, DiagramPresencePerson } from './types';

@@ -8,19 +8,23 @@ import type { ReactNode } from 'react';
 const updateScene = vi.fn();
 let appState: Record<string, unknown> = {};
 let sceneElements: Array<Record<string, unknown>> = [];
+let initialData: unknown;
 let onChange: ((els: unknown[], state: Record<string, unknown>) => void) | undefined;
 
 vi.mock('@excalidraw/excalidraw', () => ({
     Excalidraw: ({
         excalidrawAPI,
+        initialData: start,
         onChange: change,
         children,
     }: {
         excalidrawAPI?: (api: unknown) => void;
+        initialData?: unknown;
         onChange?: typeof onChange;
         children?: ReactNode;
     }) => {
         onChange = change;
+        initialData = start;
         excalidrawAPI?.({
             updateScene,
             getSceneElementsIncludingDeleted: () => sceneElements,
@@ -178,6 +182,35 @@ describe('fit (on demand)', () => {
         } finally {
             vi.useRealTimers();
         }
+    });
+});
+
+describe('drawingStyle', () => {
+    it('leaves Excalidraw’s own start alone by default', () => {
+        renderCanvas();
+        expect(initialData).toBeUndefined();
+    });
+
+    it('clean starts new shapes straight, thin and in a plain font, and touches no element', () => {
+        renderCanvas({ drawingStyle: 'clean' });
+        expect(initialData).toEqual({
+            appState: {
+                currentItemRoughness: 0,
+                currentItemStrokeWidth: 1,
+                currentItemRoundness: 'round',
+                currentItemEndArrowhead: 'triangle',
+                currentItemFontFamily: 2,
+            },
+        });
+    });
+
+    it('is read once: a later render never puts the person’s own choice back', () => {
+        const props = { ydoc: {} as never, awareness: null, user: { displayName: 'Al', color: '#00f' } };
+        const { rerender } = render(<ExcalidrawCanvas {...props} drawingStyle="clean" />);
+        const first = initialData;
+        rerender(<ExcalidrawCanvas {...props} drawingStyle="sketch" editable={false} />);
+        expect(initialData).toBe(first);
+        expect(updateScene.mock.calls.filter(([arg]) => 'currentItemRoughness' in ((arg as { appState?: object }).appState ?? {}))).toEqual([]);
     });
 });
 

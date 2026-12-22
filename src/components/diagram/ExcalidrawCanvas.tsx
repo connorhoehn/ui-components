@@ -26,6 +26,24 @@ import { DiagramTrafficLayer } from './DiagramTrafficLayer';
 import type { DiagramFitOptions, DiagramFitRequest, ExcalidrawCanvasProps } from './types';
 import { cameraToContain, sceneBounds, visibleSceneArea } from './camera';
 import type { DiagramCamera, DiagramCanvasSize } from './camera';
+import type { EdgeElement } from './traffic';
+
+const NO_ELEMENTS: readonly AnyElement[] = [];
+
+/**
+ * `drawingStyle="clean"`: the style panel's first choices. Excalidraw names them
+ * by number: roughness 0 is no wobble, width 1 the thin line, font 2 the plain
+ * sans one the browser has, so nothing is downloaded for it.
+ */
+const CLEAN_START = {
+    appState: {
+        currentItemRoughness: 0,
+        currentItemStrokeWidth: 1,
+        currentItemRoundness: 'round',
+        currentItemEndArrowhead: 'triangle',
+        currentItemFontFamily: 2,
+    },
+} as const;
 
 /** A published camera, with the canvas size it was taken on (absent from older peers). */
 type PublishedViewport = DiagramCamera & Partial<DiagramCanvasSize>;
@@ -75,6 +93,7 @@ export default function ExcalidrawCanvas({
     fitOnOpen = false,
     fit = null,
     helpButton = 'corner',
+    drawingStyle = 'sketch',
     onExcalidrawAPI,
     presenceActions,
     traffic = null,
@@ -99,6 +118,8 @@ export default function ExcalidrawCanvas({
     /** True only while a followed peer's viewport is being written in. */
     const applyingFollowRef = useRef(false);
     const [apiReady, setApiReady] = useState(false);
+    /** From the first render only: Excalidraw reads it once, and a later choice is the person's. */
+    const [startWith] = useState(() => (drawingStyle === 'clean' ? CLEAN_START : undefined));
 
     // Excalidraw resolves its hand-drawn fonts against this global. Left
     // unset it falls back to a public CDN, which is both a network dependency
@@ -469,6 +490,12 @@ export default function ExcalidrawCanvas({
         return { scrollX: state.scrollX ?? 0, scrollY: state.scrollY ?? 0, zoom: state.zoom.value };
     }, []);
 
+    const readElements = useCallback(
+        // The scene's own array, the same one until the drawing changes.
+        () => (apiRef.current?.getSceneElementsIncludingDeleted() ?? NO_ELEMENTS) as readonly EdgeElement[],
+        [],
+    );
+
     // Kept as one element so that a prop this canvas handles itself does not
     // render the editor again. `traffic` changes several times a second, and
     // Excalidraw re-renders whole whenever one of its callbacks is a new
@@ -477,6 +504,7 @@ export default function ExcalidrawCanvas({
         () => (
             <Excalidraw
                 theme={theme}
+                initialData={startWith}
                 viewModeEnabled={!editable}
                 isCollaborating
                 excalidrawAPI={(api) => {
@@ -508,7 +536,7 @@ export default function ExcalidrawCanvas({
                 )}
             </Excalidraw>
         ),
-        [theme, editable, helpButton, handleChange, handlePointerUpdate],
+        [theme, editable, helpButton, startWith, handleChange, handlePointerUpdate],
     );
 
     return (
@@ -541,7 +569,7 @@ export default function ExcalidrawCanvas({
             {/* Before the editor in the DOM, at the level just above its
                 canvases: toolbars, the text box being typed in and dialogs
                 stay on top. */}
-            {traffic && <DiagramTrafficLayer traffic={traffic} readCamera={readCamera} theme={theme} />}
+            {traffic && <DiagramTrafficLayer traffic={traffic} readCamera={readCamera} readElements={readElements} theme={theme} />}
 
             {editor}
         </div>

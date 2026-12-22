@@ -6,9 +6,10 @@
 // floor however far out the board is zoomed.
 
 import type { DiagramCamera, DiagramCanvasSize } from './camera';
+import type { ResolvedTheme } from './useResolvedTheme';
 import type { DiagramTrafficFlow, DiagramTrafficNode, DiagramTrafficState } from './types';
 import { dotSize, placeAlong, share, sliceLine, toScreen } from './traffic';
-import type { MeasuredLine, TrafficDot } from './traffic';
+import type { MeasuredLine, PartEdge, TrafficDot } from './traffic';
 
 /** The colours and font a frame is drawn in, read from the design tokens. */
 export interface TrafficPalette {
@@ -21,8 +22,12 @@ export interface TrafficPalette {
     font: string;
 }
 
-/** Reads the tokens as `host` sees them, so a themed subtree gets its own. */
-export function readPalette(host: Element): TrafficPalette {
+/**
+ * Reads the tokens as `host` sees them, so a themed subtree gets its own. The
+ * surface is the board's, not the app's: Excalidraw's white canvas, which its
+ * dark theme filters to a near black that no token holds.
+ */
+export function readPalette(host: Element, theme: ResolvedTheme): TrafficPalette {
     const style = getComputedStyle(host);
     // `currentColor` is a colour a canvas understands: it is the canvas's own.
     const token = (name: string) => style.getPropertyValue(name).trim() || 'currentColor';
@@ -33,7 +38,7 @@ export function readPalette(host: Element): TrafficPalette {
         failing: danger,
         state: { ok: token('--color-success'), busy: token('--color-warning'), over: danger, down: danger },
         ink: { ok: token('--color-text-primary'), busy: token('--color-warning-fg'), over: dangerInk, down: dangerInk },
-        surface: token('--color-surface'),
+        surface: theme === 'dark' ? 'rgb(18 18 18)' : 'white',
         track: token('--color-border-emphasis'),
         font: style.fontFamily || 'sans-serif',
     };
@@ -126,8 +131,13 @@ export function paintStillFlow(
     ctx.setLineDash([]);
 }
 
-interface NodeFrame {
+/** A part ready to draw, with the edge its outline follows. */
+export interface PaintedNode {
     node: DiagramTrafficNode;
+    edge: PartEdge;
+}
+
+interface NodeFrame extends PaintedNode {
     x: number;
     y: number;
     width: number;
@@ -140,18 +150,19 @@ export function paintNodes(
     camera: DiagramCamera,
     canvas: DiagramCanvasSize,
     palette: TrafficPalette,
-    nodes: readonly DiagramTrafficNode[],
+    nodes: readonly PaintedNode[],
 ): void {
-    const pad = clamp(8 * camera.zoom, 3, 9);
     const frames = nodes
-        .map((node): NodeFrame => {
+        .map(({ node, edge }): NodeFrame => {
             const [x, y] = toScreen(camera, node.box.x, node.box.y);
+            const gap = edge.gap === 0 ? 0 : clamp(edge.gap * camera.zoom, 3, 9);
             return {
                 node,
-                x: x - pad,
-                y: y - pad,
-                width: node.box.width * camera.zoom + pad * 2,
-                height: node.box.height * camera.zoom + pad * 2,
+                edge,
+                x: x - gap,
+                y: y - gap,
+                width: node.box.width * camera.zoom + gap * 2,
+                height: node.box.height * camera.zoom + gap * 2,
             };
         })
         // The margin is room for the bar and the text, which stick out.
@@ -161,13 +172,41 @@ export function paintNodes(
     for (const frame of frames) paintText(ctx, camera, palette, frame);
 }
 
-/** How strongly each state is outlined: `ok` is there to be seen when looked for. */
+/** How strongly each state is outlined: `ok` is a thin line that still covers the part's own edge. */
 const OUTLINE: Record<DiagramTrafficState, { width: number; alpha: number; glow: number }> = {
-    ok: { width: 1.25, alpha: 0.6, glow: 0.1 },
+    ok: { width: 1.5, alpha: 1, glow: 0.12 },
     busy: { width: 2, alpha: 1, glow: 0.22 },
     over: { width: 2.5, alpha: 1, glow: 0.28 },
     down: { width: 2.5, alpha: 1, glow: 0.28 },
 };
+
+/** The path of a part's edge. Its corners are the curve Excalidraw rounds a rectangle with, so the two lie on each other. */
+function traceEdge(ctx: CanvasRenderingContext2D, { edge, x, y, width, height }: NodeFrame, zoom: number): void {
+    ctx.beginPath();
+    if (edge.shape === 'ellipse') {
+        ctx.ellipse(x + width / 2, y + height / 2, width / 2, height / 2, 0, 0, Math.PI * 2);
+        return;
+    }
+    if (edge.shape === 'diamond') {
+        ctx.moveTo(x + width / 2, y);
+        ctx.lineTo(x + width, y + height / 2);
+        ctx.lineTo(x + width / 2, y + height);
+        ctx.lineTo(x, y + height / 2);
+        ctx.closePath();
+        return;
+    }
+    const r = Math.min(edge.radius * zoom, width / 2, height / 2);
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + width - r, y);
+    ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+    ctx.lineTo(x + width, y + height - r);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+    ctx.lineTo(x + r, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+}
 
 const barHeight = (zoom: number) => clamp(6 * zoom, 4, 7);
 
@@ -175,20 +214,20 @@ function paintMarks(
     ctx: CanvasRenderingContext2D,
     camera: DiagramCamera,
     palette: TrafficPalette,
-    { node, x, y, width, height }: NodeFrame,
+    frame: NodeFrame,
 ): void {
+    const { node, x, y, width, height } = frame;
     const color = palette.state[node.state];
-    const radius = Math.min(clamp(12 * camera.zoom, 5, 14), width / 2, height / 2);
 
     if (node.state === 'down') {
         ctx.save();
-        ctx.beginPath();
-        ctx.roundRect(x, y, width, height, radius);
+        traceEdge(ctx, frame, camera.zoom);
         ctx.clip();
-        ctx.globalAlpha = 0.55;
+        // Light enough that a name inside the part can still be read.
+        ctx.globalAlpha = 0.3;
         ctx.fillStyle = palette.surface;
         ctx.fillRect(x, y, width, height);
-        ctx.globalAlpha = 0.35;
+        ctx.globalAlpha = 0.22;
         ctx.strokeStyle = color;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
@@ -203,8 +242,7 @@ function paintMarks(
 
     const outline = OUTLINE[node.state];
     ctx.strokeStyle = color;
-    ctx.beginPath();
-    ctx.roundRect(x, y, width, height, radius);
+    traceEdge(ctx, frame, camera.zoom);
     ctx.globalAlpha = outline.glow;
     ctx.lineWidth = outline.width + 6;
     ctx.stroke();

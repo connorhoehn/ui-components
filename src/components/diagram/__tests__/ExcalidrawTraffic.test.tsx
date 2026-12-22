@@ -8,13 +8,16 @@ import type { DiagramTraffic } from '../types';
 // renders the editor again.
 
 const editorRendered = vi.fn();
+/** The one shape on the board: the part the traffic is about. */
+const CARD = { id: 'c', type: 'rectangle', x: 0, y: 0, width: 200, height: 80, roughness: 0, roundness: { type: 3, value: 14 } };
+let scene: unknown[] = [CARD];
 
 vi.mock('@excalidraw/excalidraw', () => ({
     Excalidraw: ({ excalidrawAPI }: { excalidrawAPI?: (api: unknown) => void }) => {
         editorRendered();
         excalidrawAPI?.({
             updateScene: () => {},
-            getSceneElementsIncludingDeleted: () => [],
+            getSceneElementsIncludingDeleted: () => scene,
             getAppState: () => ({ scrollX: 100, scrollY: 20, zoom: { value: 0.5 }, width: 800, height: 400 }),
             scrollToContent: () => {},
         });
@@ -63,7 +66,7 @@ const traffic = (load: number, rate = 1): DiagramTraffic => ({
 
 let frames: Map<number, FrameRequestCallback>;
 let clock: number;
-const paint = { arc: vi.fn(), fillText: vi.fn(), roundRect: vi.fn(), setLineDash: vi.fn() };
+const paint = { arc: vi.fn(), fillText: vi.fn(), quadraticCurveTo: vi.fn(), setLineDash: vi.fn() };
 
 /** Runs the frames that are due, as the browser would. */
 function nextFrames(count: number) {
@@ -78,6 +81,7 @@ function nextFrames(count: number) {
 }
 
 beforeEach(() => {
+    scene = [CARD];
     frames = new Map();
     clock = 0;
     let id = 0;
@@ -120,9 +124,25 @@ describe('traffic', () => {
     it('draws a part and its text through the canvas’s own camera', () => {
         render(board(traffic(3.1)));
         nextFrames(1);
-        // The box from (100, 20) scrolled, at half size, less the outline's 4px.
-        expect(paint.roundRect.mock.calls[0].slice(0, 4)).toEqual([46, 6, 108, 48]);
+        // On the shape's own edge: the box from (100, 20) scrolled, at half size, its corners at half size too.
+        expect(paint.quadraticCurveTo.mock.calls.slice(0, 4)).toEqual([
+            [150, 10, 150, 17],
+            [150, 50, 143, 50],
+            [50, 50, 50, 43],
+            [50, 10, 57, 10],
+        ]);
         expect(paint.fillText.mock.calls[0].slice(0, 2)).toEqual(['3.1x', 100]);
+    });
+
+    it('finds the shape when the board loads after the traffic', () => {
+        scene = [];
+        render(board(traffic(0.4)));
+        nextFrames(1);
+        expect(paint.quadraticCurveTo.mock.calls[0]).toEqual([154, 6, 154, 13]);
+        scene = [CARD];
+        paint.quadraticCurveTo.mockClear();
+        nextFrames(1);
+        expect(paint.quadraticCurveTo.mock.calls[0]).toEqual([150, 10, 150, 17]);
     });
 
     it('takes new traffic without a second loop, without restarting the dots or rendering the editor', () => {
