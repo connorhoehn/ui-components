@@ -16,10 +16,13 @@
 // (image), `workflow` (branch) — and a `plain` variant: the glyph alone in the
 // secondary text colour, no tinted box, for a dense list where twelve coloured
 // squares would out-shout the titles.
+//
+// `sheet` (a table of data) and `notebook` (code and its results) are there
+// for a list of working files.
 
 import type { SVGProps } from 'react';
 import { cn } from '../../lib/cn';
-import { BranchIcon, ChatIcon, DocumentIcon, FolderIcon, PhoneIcon, TranscribeIcon, VideoCallIcon, WhiteboardIcon } from '../ui/Icons';
+import { BranchIcon, ChatIcon, CodeIcon, DocumentIcon, FolderIcon, PhoneIcon, TranscribeIcon, VideoCallIcon, WhiteboardIcon } from '../ui/Icons';
 
 export type FileKind =
   | 'page'
@@ -33,7 +36,9 @@ export type FileKind =
   | 'call'
   | 'conversation'
   | 'media'
-  | 'workflow';
+  | 'workflow'
+  | 'sheet'
+  | 'notebook';
 
 /** `outline` (since 2.386.5): the glyph alone, in the kind's colour, no box fill — an editor's title mark. */
 export type FileKindMarkVariant = 'tinted' | 'plain' | 'glyph' | 'outline' | 'app';
@@ -80,6 +85,8 @@ export const FILE_KIND_LABELS: Record<FileKind, string> = {
   conversation: 'Conversation',
   media: 'Media',
   workflow: 'Workflow',
+  sheet: 'Sheet',
+  notebook: 'Notebook',
 };
 
 const TONE: Record<FileKind, string> = {
@@ -95,6 +102,8 @@ const TONE: Record<FileKind, string> = {
   conversation: 'bg-info-bg text-info-fg',
   media: 'bg-accent-bg text-accent-fg',
   workflow: 'bg-surface-hover text-text-secondary',
+  sheet: 'bg-success-bg text-success-fg',
+  notebook: 'bg-warning-bg text-warning-fg',
 };
 
 const PLAIN = 'bg-transparent text-text-secondary';
@@ -137,6 +146,16 @@ function SparkleGlyph({ size }: GlyphProps) {
     <svg {...svgProps(size)}>
       <path d="M7 2.5c.4 2.6 1.6 3.8 4.2 4.2-2.6.4-3.8 1.6-4.2 4.2-.4-2.6-1.6-3.8-4.2-4.2C5.4 6.3 6.6 5.1 7 2.5Z" />
       <path d="M12.5 10.5c.2 1.2.8 1.8 2 2-1.2.2-1.8.8-2 2-.2-1.2-.8-1.8-2-2 1.2-.2 1.8-.8 2-2Z" />
+    </svg>
+  );
+}
+
+/** Rows and columns under a header row. */
+function SheetGlyph({ size, ...rest }: GlyphProps) {
+  return (
+    <svg {...svgProps(size)} {...rest}>
+      <rect x="2" y="2.5" width="12" height="11" rx="1.5" />
+      <path d="M2 6h12M2 9.75h12M6.25 6v7.5" />
     </svg>
   );
 }
@@ -232,6 +251,8 @@ export function FileKindMark({ kind, size = 'md', variant = 'tinted', label, cla
     conversation: <ChatIcon size={px} {...thin} />,
     media: <ImageGlyph size={px} {...thin} />,
     workflow: <BranchIcon size={px} {...thin} />,
+    sheet: <SheetGlyph size={px} {...thin} />,
+    notebook: <CodeIcon size={px} {...thin} />,
   }[kind];
   return (
     <span
