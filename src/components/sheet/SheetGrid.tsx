@@ -101,6 +101,15 @@ const CHANGED_MS = 1600;
 
 const NO_PEERS: readonly SheetPeer[] = [];
 
+/**
+ * A spreadsheet: free cells in typed columns, edited in place with the keyboard and the copy and paste of Excel and Google Sheets.
+ *
+ *   <SheetGrid aria-label="Team tracker" snapshot={snapshot} rowIds={rowIds} evaluate={evaluate}
+ *     view={view} onViewChange={setView} onOps={(ops) => sheet.apply(ops)} />
+ *
+ * Give it a container with a height. `SharedSheet` in
+ * `/integrations/realtime-modules` fills these props from a shared document.
+ */
 export function SheetGrid({
   snapshot,
   rowIds,

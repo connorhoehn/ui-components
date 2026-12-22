@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useMemo, useState, type ReactElement } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { T } from '../shared/Text';
 import { applyOps, evaluatorOf, rowsOf, sheetState, snapshotOf, useEvery, useLocalSheet } from './__fixtures__/localSheet';
@@ -25,7 +25,7 @@ function LocalSheet({ sheet, view = EMPTY_SHEET_VIEW, className, ...props }: { s
   );
 }
 
-const story = (render: () => React.ReactNode): Story => ({ args: {} as SheetGridProps, render });
+const story = (render: () => ReactElement): Story => ({ args: {} as SheetGridProps, render });
 
 /** Type, paste from Excel, sort, filter, fill down: everything works here. */
 export const TeamTracker = story(() => <LocalSheet sheet={teamSheet()} />);
@@ -40,10 +40,10 @@ export const CellStates = story(() => <LocalSheet sheet={teamSheet()} peers={PEE
 
 function ChangedNow() {
   const [changedCells, setChangedCells] = useState<SheetCellRef[]>([]);
-  useEvery(2500, useCallback((count) => setChangedCells([
+  useEvery(2500, (count) => setChangedCells([
     { rowId: `row-${(count % 8) + 1}`, colId: 'days' },
     { rowId: `row-${(count % 8) + 1}`, colId: 'notes' },
-  ]), []));
+  ]));
   return <LocalSheet sheet={teamSheet()} changedCells={changedCells} />;
 }
 
@@ -100,18 +100,18 @@ function TwoPeopleDemo() {
   const evaluate = useMemo(() => evaluatorOf(snapshot), [snapshot]);
 
   /** One person's change reaches everyone; the others see it marked. */
-  const change = useCallback((by: string, ops: SheetOp[]) => {
+  const change = (by: string, ops: SheetOp[]) => {
     const next = applyOps(state, ops);
     setState(next.state);
     setChanges((was) => ({ ...was, ...Object.fromEntries(['ana', 'ben'].filter((id) => id !== by).map((id) => [id, next.changed])) }));
     return next.result;
-  }, [state]);
+  };
 
-  useEvery(1800, useCallback((count) => {
+  useEvery(1800, (count) => {
     const { at, ops } = CHIDI_DOES[count % CHIDI_DOES.length];
     setPlaces((was) => ({ ...was, chidi: { ...at, editing: ops !== undefined } }));
     if (ops) change('chidi', ops);
-  }, [change]));
+  });
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">

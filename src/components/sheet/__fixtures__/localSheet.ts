@@ -3,14 +3,15 @@
 // other people, is `@connorhoehn/realtime-modules/sheet`.
 
 import { useEffect, useMemo, useState } from 'react';
+import { useEventCallback } from '../../../hooks/useEventCallback';
 import { COLUMN_KINDS, valueToText } from '../columnKinds';
 import { cellKey } from '../SheetRow';
 import { isSheetError, type SheetApplyResult, type SheetCell, type SheetCellRef, type SheetColumn, type SheetEvaluate, type SheetFilter, type SheetOp, type SheetSnapshot, type SheetValue, type SheetView } from '../sheetTypes';
 
 type Cells = ReadonlyMap<string, SheetValue>;
-interface State { columns: SheetColumn[]; rowIds: string[]; cells: Cells }
+export interface LocalSheetState { columns: SheetColumn[]; rowIds: string[]; cells: Cells }
 
-export function snapshotOf({ columns, rowIds, cells }: State): SheetSnapshot {
+export function snapshotOf({ columns, rowIds, cells }: LocalSheetState): SheetSnapshot {
   const read = (rowId: string, colId: string): SheetCell | undefined => {
     const raw = cells.get(cellKey(rowId, colId));
     if (raw === undefined || raw === null) return undefined;
@@ -79,7 +80,7 @@ export function rowsOf(snapshot: SheetSnapshot, evaluate: SheetEvaluate, view: S
 
 let made = 0;
 
-export function applyOps(state: State, ops: readonly SheetOp[]): { state: State; result: SheetApplyResult; changed: SheetCellRef[] } {
+export function applyOps(state: LocalSheetState, ops: readonly SheetOp[]): { state: LocalSheetState; result: SheetApplyResult; changed: SheetCellRef[] } {
   let { columns, rowIds } = state;
   const cells = new Map(state.cells);
   const inserted: string[] = [];
@@ -108,7 +109,7 @@ export function applyOps(state: State, ops: readonly SheetOp[]): { state: State;
 }
 
 /** Rows of values, one per column, as a sheet's state. Row ids are `row-1` and up. */
-export function sheetState(columns: SheetColumn[], rows: readonly (readonly SheetValue[])[]): State {
+export function sheetState(columns: SheetColumn[], rows: readonly (readonly SheetValue[])[]): LocalSheetState {
   const cells = new Map<string, SheetValue>();
   const rowIds = rows.map((values, at) => {
     const rowId = `row-${at + 1}`;
@@ -119,8 +120,8 @@ export function sheetState(columns: SheetColumn[], rows: readonly (readonly Shee
 }
 
 /** The state and handlers a `SheetGrid` takes, for one person at one in-memory sheet with undo. */
-export function useLocalSheet(initial: State, initialView: SheetView) {
-  const [history, setHistory] = useState({ past: [] as State[], now: initial, future: [] as State[] });
+export function useLocalSheet(initial: LocalSheetState, initialView: SheetView) {
+  const [history, setHistory] = useState({ past: [] as LocalSheetState[], now: initial, future: [] as LocalSheetState[] });
   const [view, setView] = useState(initialView);
   const [latest] = useState({ now: initial });
   const snapshot = useMemo(() => snapshotOf(history.now), [history.now]);
@@ -149,9 +150,10 @@ export function useLocalSheet(initial: State, initialView: SheetView) {
 
 /** Runs `step` every `ms`, with a count, for the stories' simulated colleague. */
 export function useEvery(ms: number, step: (count: number) => void) {
+  const latest = useEventCallback(step);
   useEffect(() => {
     let count = 0;
-    const timer = window.setInterval(() => step(count++), ms);
+    const timer = window.setInterval(() => latest(count++), ms);
     return () => window.clearInterval(timer);
-  }, [ms, step]);
+  }, [ms, latest]);
 }

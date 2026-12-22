@@ -29,6 +29,12 @@ const ROW_COUNT = 10;
 // Component
 // ---------------------------------------------------------------------------
 
+/**
+ * A fixed 10 by 6 grid that shows which cell each person clicked.
+ *
+ * @deprecated Use `SheetGrid` from `/sheet`: any rows and columns, cells that
+ * can be edited, and the same cursors through `peers`. Kept working.
+ */
 export function TableCursorGrid({ cursors, localCursor, onCellClick }: TableCursorGridProps) {
   // Determine local cursor cell position.
   let localCursorKey: string | null = null;

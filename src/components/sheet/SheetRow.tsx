@@ -12,7 +12,7 @@ import { cn } from '../../lib/cn';
 import { kindOf } from './columnKinds';
 import { SheetCellEditor } from './SheetCellEditor';
 import { SheetPeerMark } from './SheetPeerMark';
-import { cellProblem, cellResult } from './sheetEdits';
+import { cellProblem, cellResult, errorMark } from './sheetEdits';
 import { sheetPart } from './sheetParts';
 import { isInRows, type SheetRect } from './sheetRange';
 import { isSheetError, type SheetEvaluate, type SheetPeer, type SheetSnapshot } from './sheetTypes';
@@ -102,7 +102,7 @@ function SheetRowView({
         const result = cellResult({ snapshot, evaluate }, rowId, column.id);
         const problem = cellProblem(result, column);
         const kind = kindOf(column);
-        const text = isSheetError(result) ? `#${result.error}` : kind.format(result);
+        const text = isSheetError(result) ? errorMark(result) : kind.format(result);
         const isSelected = selected !== null && col >= selected.left && col <= selected.right;
         const isFilling = !isSelected && filling !== null && col >= filling.left && col <= filling.right;
         const band = isSelected ? selected : isFilling ? filling : null;
@@ -161,13 +161,17 @@ function SheetRowView({
               />
             )}
             {isActive && <span aria-hidden="true" data-sheet-active="" className="pointer-events-none absolute inset-0 border-2 border-primary" />}
-            {here && here.length > 0 && <SheetPeerMark peers={here} inside={row === 0} />}
+            {here && here.length > 0 && <SheetPeerMark peers={here} inside={row === 0} corner={kind.align === 'left' ? 'right' : 'left'} />}
             {col === handleCol && !editing && (
               <span
                 aria-hidden="true"
                 title="Drag down to fill"
                 {...sheetPart('fill')}
-                className="absolute bottom-0 right-0 z-[1] size-2 cursor-crosshair touch-none border-l border-t border-surface bg-primary pointer-coarse:size-4 pointer-coarse:rounded-tl"
+                className={cn(
+                  'absolute bottom-0 right-0 z-[1] size-2 cursor-crosshair touch-none border-l border-t border-surface bg-primary',
+                  // A finger gets room round it; drawn that big it would cover the value.
+                  'pointer-coarse:size-2.5 pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 pointer-coarse:after:content-[""]',
+                )}
               />
             )}
             {editing?.origin === 'cell' && (

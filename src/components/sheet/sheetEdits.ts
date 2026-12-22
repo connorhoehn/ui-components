@@ -45,6 +45,9 @@ export function cellProblem(result: SheetValue | SheetError, column: SheetColumn
   return isSheetError(result) ? result.message : kindOf(column).problem(result, column);
 }
 
+/** What stands in a cell whose formula failed: "#DIVIDE". */
+export const errorMark = (error: SheetError) => `#${error.error.toUpperCase()}`;
+
 /** The block as text, twice: the results another program should get, and the sources a paste back into a sheet should. */
 export function readBlock(surface: SheetSurface, rect: SheetRect): { results: string[][]; sources: string[][] } {
   const results: string[][] = [];
@@ -54,7 +57,7 @@ export function readBlock(surface: SheetSurface, rect: SheetRect): { results: st
     const rowId = surface.rowIds[row];
     results.push(columns.map((column) => {
       const result = cellResult(surface, rowId, column.id);
-      return isSheetError(result) ? `#${result.error.toUpperCase()}` : valueToText(result);
+      return isSheetError(result) ? errorMark(result) : valueToText(result);
     }));
     sources.push(columns.map((column) => cellSource(surface, rowId, column.id)));
   }

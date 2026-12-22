@@ -87,15 +87,22 @@ export function SheetHeader({
                 <span className="sr-only">, filtered</span>
               </span>
             )}
-            <span className="ml-auto flex shrink-0" onMouseDown={(event) => event.preventDefault()} onPointerDown={(event) => event.stopPropagation()} onClick={(event) => event.stopPropagation()}>
+            <span
+              // Over the title's end while the header is pointed at, so a title has the whole width the rest of the time.
+              className={cn(
+                'absolute right-1.5 flex rounded bg-surface-hover opacity-0 group-hover:opacity-100 has-[[aria-expanded=true]]:opacity-100',
+                'pointer-coarse:static pointer-coarse:ml-auto pointer-coarse:bg-transparent pointer-coarse:opacity-100',
+                isActive && 'opacity-100',
+              )}
+              onMouseDown={(event) => event.preventDefault()}
+              onPointerDown={(event) => event.stopPropagation()}
+              onClick={(event) => event.stopPropagation()}
+            >
               <DropdownMenu
                 trigger={<ChevronIcon size={14} />}
                 triggerLabel={`${column.title} column menu`}
                 triggerVariant="link"
-                triggerClassName={cn(
-                  'h-5 w-5 p-0 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100 pointer-coarse:opacity-100',
-                  (isActive || filtered || sort) && 'opacity-100',
-                )}
+                triggerClassName="h-5 w-5 p-0"
                 triggerTabIndex={-1}
                 triggerAttributes={{ 'data-sheet-column-menu': String(col) }}
                 sections={menuFor(column)}

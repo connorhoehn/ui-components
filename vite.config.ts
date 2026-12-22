@@ -43,6 +43,9 @@ export default defineConfig({
         'code-pad': resolve(import.meta.dirname, 'src/components/code-pad/index.ts'),
         // pdf.js is an optional peer of this entry alone, loaded on first mount.
         'pdf-viewer': resolve(import.meta.dirname, 'src/components/pdf-viewer/index.ts'),
+        // The spreadsheet. Needs nothing beyond React; its own entry so an app
+        // without a sheet does not carry one.
+        sheet: resolve(import.meta.dirname, 'src/components/sheet/index.ts'),
         social: resolve(import.meta.dirname, 'src/components/social/index.ts'),
         graph: resolve(import.meta.dirname, 'src/components/graph/index.ts'),
         // Separate entry so the tiptap optional peers stay OUT of the plain

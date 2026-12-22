@@ -65,6 +65,11 @@
       "import": "./dist/code-pad.js",
       "require": "./dist/code-pad.cjs"
     },
+    "./sheet": {
+      "types": "./dist/sheet.d.ts",
+      "import": "./dist/sheet.js",
+      "require": "./dist/sheet.cjs"
+    },
     "./social": {
       "types": "./dist/social.d.ts",
       "import": "./dist/social.js",
