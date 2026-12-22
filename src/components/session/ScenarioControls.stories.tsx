@@ -47,6 +47,7 @@ function Rehearsal(props: Partial<ScenarioControlsProps>) {
         onSkip={(id) => set(id, 'skipped')}
         onHoldAll={() => setHeld(true)}
         onReleaseAll={() => setHeld(false)}
+        onDeflect={() => undefined}
         onSayFact={(id) => setFacts((all) => all.map((f) => (f.id === id ? { ...f, said: true } : f)))}
         {...props}
         state={props.state === 'ended' ? 'ended' : held ? 'held' : 'running'}
@@ -60,7 +61,7 @@ const meta = {
   component: ScenarioControls,
   tags: ['autodocs'],
   args: { events: EVENTS, facts: FACTS, elapsedMs: 12 * MIN, totalMs: 60 * MIN },
-  render: (args) => <Rehearsal state={args.state} />,
+  render: (args) => <Rehearsal state={args.state} {...(args.onFire ? { onFire: args.onFire } : {})} />,
 } satisfies Meta<typeof ScenarioControls>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -71,6 +72,8 @@ export const Running: Story = {};
 export const OnHold: Story = { args: { state: 'held' } };
 /** Past the planned end, and over: the list stays readable, the controls are gone. */
 export const Ended: Story = { args: { state: 'ended' } };
+/** The host turns an act down: its sentence stands where the click was. Press "Fire now". */
+export const TurnedDown: Story = { args: { onFire: () => Promise.reject(new Error('It has already happened.')) } };
 /** No callbacks: the same view for someone who may watch but not steer. */
 export const ReadOnly: Story = {
   render: (args) => (

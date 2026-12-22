@@ -1,11 +1,16 @@
 // Which controls are waiting for the host. Sending a cue twice makes someone
 // say their line twice, so a control whose callback returned a promise stays
-// disabled until that promise settles, whichever way it settles.
+// disabled until that promise settles, whichever way it settles. When it is
+// rejected, the reason is kept beside the control until the next try.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+/** The last act that was turned down, and why, in the host's words. */
+export interface Refusal { key: string; sentence: string }
+
 export function usePendingKeys() {
   const [pending, setPending] = useState<ReadonlySet<string>>(new Set());
+  const [refused, setRefused] = useState<Refusal | null>(null);
   const mounted = useRef(true);
   useEffect(() => {
     mounted.current = true;
@@ -13,6 +18,7 @@ export function usePendingKeys() {
   }, []);
 
   const run = useCallback((key: string, act: () => void | Promise<unknown>) => {
+    setRefused(null);
     const result: unknown = act();
     if (!result || typeof (result as Promise<unknown>).then !== 'function') return;
     setPending((keys) => new Set(keys).add(key));
@@ -24,9 +30,12 @@ export function usePendingKeys() {
         return rest;
       });
     };
-    // The host reports its own failures; here a rejection only frees the control.
-    void (result as Promise<unknown>).then(settle, settle);
+    void (result as Promise<unknown>).then(settle, (reason: unknown) => {
+      settle();
+      const sentence = reason instanceof Error ? reason.message.trim() : '';
+      if (mounted.current && sentence) setRefused({ key, sentence });
+    });
   }, []);
 
-  return { pending, run };
+  return { pending, refused, run };
 }

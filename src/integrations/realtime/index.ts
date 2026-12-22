@@ -108,6 +108,7 @@ export type {
 // `useAudioVideoSettings`; the ring toast is props-driven.
 export { createConversationCallDock } from './ConversationCallDock';
 export type {
+  CallVoice,
   ConversationCallDockProps,
   ConversationCallDockModules,
   ConversationCallDockComponent,

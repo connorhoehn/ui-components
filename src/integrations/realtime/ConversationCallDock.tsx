@@ -85,6 +85,12 @@ export interface ConversationCallDockProps {
    */
   highlightFor?: (userId: string) => TileHighlight | undefined;
   /**
+   * Speakers who are not people: the characters of a scripted scenario. Each
+   * is a tile after the people, marked "Generated voice"; none has media, a
+   * seat or a place in the head count. Since 2.570.0.
+   */
+  voices?: readonly CallVoice[];
+  /**
    * Set while YOU may not publish (the host made you view-only): the dock's
    * microphone, camera and share controls are disabled with this as their
    * tooltip and accessible description. Absent: the controls are as the call
@@ -121,6 +127,17 @@ export interface ConversationCallDockProps {
   className?: string;
   /** The dock's test id; the notice is `<id>-notice`, the settings dialog `<id>-settings`. Default `conversation-call-dock`. */
   'data-testid'?: string;
+}
+
+/** A speaker in a call who is not a person. The host plays the sound. */
+export interface CallVoice {
+  id: string;
+  name: string;
+  portraitUrl?: string;
+  /** Who they are here, under the name: "Program lead". */
+  roleLine?: string;
+  /** Heard now: the tile gets the speaker's ring. */
+  isSpeaking?: boolean;
 }
 
 export type ConversationCallDockComponent = (props: ConversationCallDockProps) => React.JSX.Element | null;
@@ -187,6 +204,27 @@ function withHandsAndAccess(
   return changed ? next : participants;
 }
 
+/** The voices as tiles after the people. The prefix keeps a voice from sharing an id with a person. */
+function withVoices(participants: CallDockProps['participants'], voices: readonly CallVoice[] | undefined): CallDockProps['participants'] {
+  if (!voices?.length) return participants;
+  return [...participants, ...voices.map((v) => ({
+    id: `voice:${v.id}`,
+    userId: `voice:${v.id}`,
+    displayName: v.name,
+    ...(v.portraitUrl ? { portraitUrl: v.portraitUrl } : {}),
+    ...(v.roleLine ? { roleLine: v.roleLine } : {}),
+    generatedVoice: true,
+    isSpeaking: v.isSpeaking ?? false,
+    isLocal: false,
+    isMuted: false,
+    cameraOn: false,
+    audioOn: true,
+    screenSharing: false,
+    presenting: false,
+    connection: 'connected' as const,
+  }))];
+}
+
 /** Remote in-call streams, keyed so the analyser set is rebuilt only when a stream changes. */
 function useSpeakerStreams(call: RMConversationCallSource['call']) {
   const remote = (call?.participants ?? []).filter(
@@ -213,6 +251,7 @@ function ConversationCallDockImpl(
     handFor,
     accessFor,
     highlightFor,
+    voices,
     publishDisabledReason,
     selfName,
     compact = false,
@@ -254,7 +293,10 @@ function ConversationCallDockImpl(
   if (!dock) return null;
   const dockProps: CallDockProps = {
     ...dock,
-    participants: withHandsAndAccess(withRingingInvitees(dock.participants as CallDockProps['participants'], call.call?.participants ?? [], dock.phase), handFor, accessFor, highlightFor),
+    participants: withVoices(
+      withHandsAndAccess(withRingingInvitees(dock.participants as CallDockProps['participants'], call.call?.participants ?? [], dock.phase), handFor, accessFor, highlightFor),
+      voices,
+    ),
     ...(publishDisabledReason
       ? {
           mic: { ...dock.mic, disabledReason: publishDisabledReason },

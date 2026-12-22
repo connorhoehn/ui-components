@@ -293,3 +293,25 @@ describe('ConversationCallDock — publish access', () => {
     expect(screen.getByTestId('call-dock-camera')).not.toBeDisabled();
   });
 });
+
+describe('ConversationCallDock — voices that are not people (2.570.0)', () => {
+  it('draws each voice as a marked tile after the people, and leaves it out of the head count', () => {
+    const { Dock } = bind();
+    render(
+      <Dock call={fakeCall()} title="Auth Migration" onOpenPeople={() => {}}
+        voices={[{ id: 'dana', name: 'Dana Whitlock', roleLine: 'Program lead', portraitUrl: '/dana.jpg', isSpeaking: true }]} />,
+    );
+    const tiles = [...screen.getByTestId('call-dock-tile-row').querySelectorAll('[data-peer-id]')];
+    expect(tiles.map((t) => t.getAttribute('data-peer-id')).at(-1)).toBe('voice:dana');
+    expect(tiles).toHaveLength(3);
+    expect(tiles.at(-1)).toHaveTextContent('Program lead');
+    expect(tiles.at(-1)!.getAttribute('aria-label')).toMatch(/generated voice/i);
+    expect(screen.getByTestId('call-dock-meta')).toHaveTextContent('2 people');
+  });
+
+  it('without voices there are only the people', () => {
+    const { Dock } = bind();
+    render(<Dock call={fakeCall()} title="Auth Migration" onOpenPeople={() => {}} />);
+    expect(screen.getByTestId('call-dock-tile-row').querySelector('[data-peer-id^="voice:"]')).toBeNull();
+  });
+});

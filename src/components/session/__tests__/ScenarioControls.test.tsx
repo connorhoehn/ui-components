@@ -101,6 +101,32 @@ describe('ScenarioControls events', () => {
     expect(fire).toBeEnabled();
   });
 
+  it('says why an act was turned down where the click was, until the next try', async () => {
+    let answer: Promise<unknown> = Promise.reject(new Error('It has already happened.'));
+    setup({ events: [event('a'), event('b')], facts: FACTS, onFire: () => answer, onDeflect: () => Promise.reject(new Error('Omar has nothing left to say.')) });
+    const row = screen.getByTestId('scenario-controls-event-a');
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Fire now: What a is' })); });
+    expect(within(row).getByRole('alert')).toHaveTextContent('It has already happened.');
+    expect(screen.getAllByRole('alert')).toHaveLength(1);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Omar Reyes doesn’t know' })); });
+    expect(within(row).queryByRole('alert')).toBeNull();
+    expect(within(screen.getByRole('region', { name: 'Omar Reyes' })).getByRole('alert')).toHaveTextContent('Omar has nothing left to say.');
+    answer = Promise.resolve();
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Fire now: What a is' })); });
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('a person can say they do not know, and only where the host allows it', () => {
+    const onDeflect = vi.fn();
+    const { update } = setup({ facts: FACTS, onDeflect });
+    fireEvent.click(screen.getByRole('button', { name: 'Dana Whitlock doesn’t know' }));
+    expect(onDeflect).toHaveBeenCalledWith('dana');
+    update({ onDeflect: undefined });
+    expect(screen.queryByRole('button', { name: /doesn’t know/ })).toBeNull();
+    update({ state: 'ended' });
+    expect(screen.queryByRole('button', { name: /doesn’t know/ })).toBeNull();
+  });
+
   it('has no controls when it is given no callbacks, or when the scenario has ended', () => {
     const { unmount } = render(<ScenarioControls events={[event('a')]} facts={FACTS} elapsedMs={0} totalMs={MIN} />);
     expect(screen.queryAllByRole('button')).toHaveLength(0);

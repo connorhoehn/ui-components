@@ -12,7 +12,8 @@
 // Controlled: the host keeps the scenario's state and passes it down. Nothing
 // is moved, removed or marked here until new props say so. A callback that
 // returns a promise holds its control until the promise settles, so a cue is
-// never sent twice. A callback left out removes its control, which makes the
+// never sent twice; one that is rejected with an Error has its message shown
+// where the click was, until the next one. A callback left out removes its control, which makes the
 // same component a read-only view for everyone else.
 //
 // The events keep to the top half when the host gives the panel a height, so
@@ -84,6 +85,8 @@ export interface ScenarioControlsProps {
   onHoldAll?: () => Act;
   onReleaseAll?: () => Act;
   onSayFact?: (factId: string) => Act;
+  /** The person was asked for something that is no fact here, and says so. A "Doesn't know" beside each holder's name. */
+  onDeflect?: (holderId: string) => Act;
   /** Accessible name of the panel. Default "Scenario controls". */
   'aria-label'?: string;
   className?: string;
@@ -138,6 +141,7 @@ export function ScenarioControls({
   onHoldAll,
   onReleaseAll,
   onSayFact,
+  onDeflect,
   'aria-label': label = 'Scenario controls',
   className,
   'data-testid': testId = 'scenario-controls',
@@ -146,7 +150,8 @@ export function ScenarioControls({
   const left = totalMs - clock;
   const held = state === 'held';
   const ended = state === 'ended';
-  const { pending, run } = usePendingKeys();
+  const { pending, refused, run } = usePendingKeys();
+  const refusalOf = (key: string) => (refused?.key === key ? refused.sentence : undefined);
   const [showAll, setShowAll] = useState(false);
   const listRef = useRef<HTMLOListElement>(null);
 
@@ -185,6 +190,7 @@ export function ScenarioControls({
           </Button>
         )}
       </div>
+      <Refused sentence={refusalOf('all')} className="px-3 pt-2" />
 
       <div className="max-h-1/2 shrink-0 overflow-y-auto">
         <ol ref={listRef} tabIndex={-1} aria-label="Coming events" className="m-0 list-none divide-y divide-border-subtle p-0 outline-none">
@@ -194,6 +200,7 @@ export function ScenarioControls({
               event={event}
               clock={clock}
               busy={pending.has(event.id)}
+              refusal={refusalOf(event.id)}
               {...(ended ? {} : {
                 onFire: onFire && (() => run(event.id, () => onFire(event.id))),
                 onHold: onHold && (() => run(event.id, () => onHold(event.id))),
@@ -226,6 +233,8 @@ export function ScenarioControls({
           facts={facts}
           pending={pending}
           onSay={ended || !onSayFact ? undefined : (id) => run(factKey(id), () => onSayFact(id))}
+          onDeflect={ended || !onDeflect ? undefined : (id) => run(deflectKey(id), () => onDeflect(id))}
+          refusalOf={refusalOf}
           testId={testId}
         />
       )}
@@ -237,11 +246,18 @@ export function ScenarioControls({
 const dueWord = (event: ScenarioControlEvent) => (event.cue ? 'Your cue' : 'Now');
 /** Facts and events share one pending set, and the host's ids may collide across the two. */
 const factKey = (id: string) => `fact:${id}`;
+const deflectKey = (id: string) => `deflect:${id}`;
+
+/** Why the last act was turned down, on the spot it was tried. */
+function Refused({ sentence, className }: { sentence?: string; className?: string }) {
+  return sentence ? <T as="p" role="alert" size="xs" tone="danger" className={className}>{sentence}</T> : null;
+}
 
 interface EventRowProps {
   event: ScenarioControlEvent;
   clock: number;
   busy: boolean;
+  refusal?: string;
   onFire?: () => void;
   onHold?: () => void;
   onRelease?: () => void;
@@ -249,7 +265,7 @@ interface EventRowProps {
   testId: string;
 }
 
-function EventRow({ event, clock, busy, onFire, onHold, onRelease, onSkip, testId }: EventRowProps) {
+function EventRow({ event, clock, busy, refusal, onFire, onHold, onRelease, onSkip, testId }: EventRowProps) {
   const [asking, setAsking] = useState(false);
   const skipRef = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef(false);
@@ -343,6 +359,7 @@ function EventRow({ event, clock, busy, onFire, onHold, onRelease, onSkip, testI
             testId={testId}
           />
         )}
+        <Refused sentence={refusal} className="mt-1" />
       </div>
     </li>
   );
@@ -387,10 +404,12 @@ function SkipReason({ what, required, onSkip, onCancel, testId }: {
   );
 }
 
-function FactList({ facts, pending, onSay, testId }: {
+function FactList({ facts, pending, onSay, onDeflect, refusalOf, testId }: {
   facts: readonly ScenarioControlFact[];
   pending: ReadonlySet<string>;
   onSay?: (factId: string) => void;
+  onDeflect?: (holderId: string) => void;
+  refusalOf: (key: string) => string | undefined;
   testId: string;
 }) {
   const [query, setQuery] = useState('');
@@ -420,16 +439,33 @@ function FactList({ facts, pending, onSay, testId }: {
         {groups.length === 0 && <T as="p" size="sm" tone="secondary" className="px-3 py-2">{`Nobody knows anything about “${query.trim()}”.`}</T>}
         {groups.map(({ holder, facts: held }) => (
           <section key={holder.id} aria-label={holder.name} className="px-3 pt-2">
-            <T as="p" size="xs" weight="semibold" truncate>
-              {holder.name}
-              {holder.role && <span className="font-normal text-text-tertiary">{`, ${holder.role}`}</span>}
-            </T>
+            <div className="flex min-h-7 items-center gap-2">
+              <T as="p" size="xs" weight="semibold" truncate className="min-w-0 flex-1">
+                {holder.name}
+                {holder.role && <span className="font-normal text-text-tertiary">{`, ${holder.role}`}</span>}
+              </T>
+              {onDeflect && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="shrink-0"
+                  disabled={pending.has(deflectKey(holder.id))}
+                  aria-label={`${holder.name} doesn’t know`}
+                  onClick={() => onDeflect(holder.id)}
+                  data-testid={`${testId}-deflect-${holder.id}`}
+                >
+                  Doesn’t know
+                </Button>
+              )}
+            </div>
+            <Refused sentence={refusalOf(deflectKey(holder.id))} />
             <ul className="m-0 list-none divide-y divide-border-subtle p-0">
               {held.map((fact) => (
                 <FactRow
                   key={fact.id}
                   fact={fact}
                   busy={pending.has(factKey(fact.id))}
+                  refusal={refusalOf(factKey(fact.id))}
                   onSay={onSay && (() => onSay(fact.id))}
                   testId={`${testId}-fact-${fact.id}`}
                 />
@@ -442,7 +478,7 @@ function FactList({ facts, pending, onSay, testId }: {
   );
 }
 
-function FactRow({ fact, busy, onSay, testId }: { fact: ScenarioControlFact; busy: boolean; onSay?: () => void; testId: string }) {
+function FactRow({ fact, busy, refusal, onSay, testId }: { fact: ScenarioControlFact; busy: boolean; refusal?: string; onSay?: () => void; testId: string }) {
   return (
     <li className="flex items-start gap-2 py-1.5" data-said={fact.said ? 'true' : undefined} data-testid={testId}>
       <div className="min-w-0 flex-1">
@@ -458,6 +494,7 @@ function FactRow({ fact, busy, onSay, testId }: { fact: ScenarioControlFact; bus
           </div>
         )}
         <T as="p" size="sm" tone={fact.said ? 'secondary' : 'primary'} clamp={3}>{fact.text}</T>
+        <Refused sentence={refusal} className="mt-1" />
       </div>
       {onSay && (
         <Button
