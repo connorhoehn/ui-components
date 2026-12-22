@@ -8,19 +8,23 @@ import type { ReactNode } from 'react';
 const updateScene = vi.fn();
 let appState: Record<string, unknown> = {};
 let sceneElements: Array<Record<string, unknown>> = [];
+let initialData: unknown;
 let onChange: ((els: unknown[], state: Record<string, unknown>) => void) | undefined;
 
 vi.mock('@excalidraw/excalidraw', () => ({
     Excalidraw: ({
         excalidrawAPI,
+        initialData: start,
         onChange: change,
         children,
     }: {
         excalidrawAPI?: (api: unknown) => void;
+        initialData?: unknown;
         onChange?: typeof onChange;
         children?: ReactNode;
     }) => {
         onChange = change;
+        initialData = start;
         excalidrawAPI?.({
             updateScene,
             getSceneElementsIncludingDeleted: () => sceneElements,
@@ -31,7 +35,7 @@ vi.mock('@excalidraw/excalidraw', () => ({
     },
     Footer: ({ children }: { children?: ReactNode }) => <div data-testid="excalidraw-footer">{children}</div>,
     reconcileElements: (els: unknown) => els,
-    CaptureUpdateAction: { NEVER: 'never' },
+    CaptureUpdateAction: { NEVER: 'never', IMMEDIATELY: 'immediately' },
 }));
 
 vi.mock('@excalidraw/excalidraw/index.css', () => ({}));
@@ -94,6 +98,23 @@ describe('followFit', () => {
         expect(last.zoom.value).toBeLessThan(0.7);
         // Their right edge (scene x = -46 + 1280 / 0.7) is on this canvas.
         expect(-last.scrollX + 1188 / last.zoom.value).toBeGreaterThanOrEqual(-46 + 1280 / 0.7 - 0.01);
+    });
+
+    it('contain fits the followed view again when this canvas has another size', () => {
+        participants = [lead];
+        vi.useFakeTimers();
+        renderCanvas({ followUserId: 'cand', followFit: 'contain' });
+        act(() => void vi.advanceTimersByTime(100));
+        const own = { scrollX: 0, scrollY: 0, zoom: { value: 1 }, height: 498 };
+        for (const width of [1188, 600]) {
+            appState = { ...own, width };
+            act(() => onChange?.([], appState));
+        }
+        updateScene.mockClear();
+        act(() => void vi.advanceTimersByTime(400));
+        vi.useRealTimers();
+        const last = cameraWrites().at(-1)!;
+        expect(-last.scrollX + 600 / last.zoom.value).toBeGreaterThanOrEqual(-46 + 1280 / 0.7 - 0.01);
     });
 
     it('mirrors a peer that publishes no canvas size', () => {
@@ -181,6 +202,37 @@ describe('fit (on demand)', () => {
     });
 });
 
+describe('drawingStyle', () => {
+    it('leaves Excalidraw’s own start alone by default', () => {
+        renderCanvas();
+        expect(initialData).toBeUndefined();
+    });
+
+    it('clean starts new shapes straight, thin and in a plain font, and touches no element', () => {
+        renderCanvas({ drawingStyle: 'clean' });
+        expect(initialData).toEqual({
+            appState: {
+                currentItemRoughness: 0,
+                currentItemStrokeWidth: 1,
+                currentItemRoundness: 'round',
+                currentItemEndArrowhead: 'triangle',
+                currentItemFontFamily: 2,
+                currentItemFontSize: 16,
+                currentItemStrokeColor: '#334155',
+            },
+        });
+    });
+
+    it('is read once: a later render never puts the person’s own choice back', () => {
+        const props = { ydoc: {} as never, awareness: null, user: { displayName: 'Al', color: '#00f' } };
+        const { rerender } = render(<ExcalidrawCanvas {...props} drawingStyle="clean" />);
+        const first = initialData;
+        rerender(<ExcalidrawCanvas {...props} drawingStyle="sketch" editable={false} />);
+        expect(initialData).toBe(first);
+        expect(updateScene.mock.calls.filter(([arg]) => 'currentItemRoughness' in ((arg as { appState?: object }).appState ?? {}))).toEqual([]);
+    });
+});
+
 describe('helpButton', () => {
     it('leaves Excalidraw’s corner button alone by default', () => {
         renderCanvas();
@@ -199,4 +251,116 @@ describe('helpButton', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Help' }));
         expect(updateScene).toHaveBeenCalledWith({ appState: { openDialog: { name: 'help' } } });
     });
+});
+
+describe('toolbar', () => {
+    it('floats the host’s toolbar at the bottom right, and takes no input beside it', () => {
+        renderCanvas({ toolbar: <button type="button">Peak</button> });
+        expect(screen.getByRole('button', { name: 'Peak' })).toBeInTheDocument();
+        expect(screen.getByTestId('diagram-toolbar')).toHaveClass('pointer-events-none', 'bottom-0');
+    });
+});
+
+describe('place', () => {
+    const shapes = [
+        { id: 'k-card', type: 'rectangle', x: 0, y: 0, width: 64, height: 84, groupIds: ['k'] },
+        { id: 'k-name', type: 'text', x: -40, y: 62, width: 144, height: 18, groupIds: ['k'] },
+    ];
+    const placed = () => updateScene.mock.calls.map(([arg]) => arg).filter((arg) => arg.elements && arg.captureUpdate === 'immediately');
+
+    beforeEach(() => {
+        appState = { width: 1188, height: 498, scrollX: 0, scrollY: 0, zoom: { value: 1 } };
+    });
+
+    it('puts the shapes near the middle, together, selected, as an edit that can be undone', () => {
+        renderCanvas({ place: { key: 1, elements: shapes } });
+        expect(placed()).toHaveLength(1);
+        const [{ elements, appState: state }] = placed();
+        const [card, name] = elements;
+        expect(name.x - card.x).toBe(-40);
+        expect(card.x + 32).toBeCloseTo(1188 / 2, 0);
+        expect(state).toMatchObject({ selectedElementIds: { 'k-card': true, 'k-name': true }, selectedGroupIds: { k: true } });
+    });
+
+    it('places once for each key, and never on a board that is only shown', () => {
+        const { rerender } = renderCanvas({ place: { key: 1, elements: shapes } });
+        const again = (place: Props['place'], editable = true) =>
+            rerender(<ExcalidrawCanvas ydoc={{} as never} awareness={null} user={{ displayName: 'Al', color: '#00f' }} place={place} editable={editable} />);
+        again({ key: 1, elements: shapes });
+        expect(placed()).toHaveLength(1);
+        again({ key: 2, elements: shapes });
+        expect(placed()).toHaveLength(2);
+        again({ key: 3, elements: shapes }, false);
+        expect(placed()).toHaveLength(2);
+    });
+});
+
+describe('keepInView', () => {
+    const wide = { scrollX: 0, scrollY: 0, zoom: { value: 1 }, width: 1188, height: 498 };
+    const drawing = [{ id: 'a', type: 'rectangle', x: 100, y: 100, width: 900, height: 200 }];
+    /** The canvas as it is, then narrower by a pane, and the wait until that is done. */
+    const narrow = (state: Record<string, unknown> = {}) => {
+        vi.useFakeTimers();
+        sceneElements = drawing;
+        appState = { ...wide };
+        act(() => onChange?.([], appState));
+        updateScene.mockClear();
+        appState = { ...wide, width: 800, ...state };
+        act(() => onChange?.([], appState));
+        act(() => void vi.advanceTimersByTime(400));
+        vi.useRealTimers();
+        return cameraWrites();
+    };
+
+    it('brings a drawing that no longer fits back into view, once', () => {
+        renderCanvas({ keepInView: true });
+        const [camera, ...more] = narrow();
+        expect(more).toHaveLength(0);
+        expect((100 + camera.scrollX) * camera.zoom.value).toBeGreaterThanOrEqual(0);
+        expect((1000 + camera.scrollX) * camera.zoom.value).toBeLessThanOrEqual(800);
+    });
+
+    it('gives the view from before back once there is room, unless the person has moved since', () => {
+        renderCanvas({ keepInView: true });
+        const [took] = narrow();
+        vi.useFakeTimers();
+        const at = (state: Record<string, unknown>) => {
+            appState = state;
+            act(() => onChange?.([], appState));
+        };
+        const grown = (camera: typeof took) => {
+            at({ ...camera, width: 800, height: 498 });
+            updateScene.mockClear();
+            at({ ...camera, width: 1188, height: 498 });
+            act(() => void vi.advanceTimersByTime(400));
+            return cameraWrites();
+        };
+        expect(grown(took)).toEqual([{ scrollX: 0, scrollY: 0, zoom: { value: 1 } }]);
+        expect(grown({ ...took, scrollX: took.scrollX + 5 })).toEqual([]);
+        vi.useRealTimers();
+    });
+
+    it('leaves the view alone while the person has a hand on the board, and where it was not asked for', () => {
+        renderCanvas({ keepInView: true });
+        expect(narrow({ cursorButton: 'down' })).toEqual([]);
+    });
+
+    it('does nothing where the host did not ask', () => {
+        renderCanvas();
+        expect(narrow()).toEqual([]);
+    });
+});
+
+it('topRight: false leaves the corner to the canvas', () => {
+    renderCanvas({ topRight: false });
+    expect(screen.getByTestId('excalidraw-canvas').className).toContain('[&_.UserList]:hidden!');
+});
+
+it('offers no strokes and fills for a part, whose shape nobody sees', () => {
+    renderCanvas();
+    const pick = (el: Record<string, unknown>) => act(() => onChange?.([{ id: 'a', type: 'rectangle', ...el }], { ...appState, selectedElementIds: { a: true } }));
+    pick({ strokeColor: 'transparent' });
+    expect(screen.getByTestId('excalidraw-canvas')).toHaveAttribute('data-part-selected');
+    pick({ strokeColor: '#1e1e1e' });
+    expect(screen.getByTestId('excalidraw-canvas')).not.toHaveAttribute('data-part-selected');
 });

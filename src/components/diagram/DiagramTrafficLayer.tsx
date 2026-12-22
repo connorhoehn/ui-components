@@ -12,12 +12,14 @@
 import { useEffect, useRef } from 'react';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import type { DiagramCamera } from './camera';
-import type { DiagramTraffic } from './types';
+import type { DiagramTraffic, DiagramTrafficNode } from './types';
 import type { ResolvedTheme } from './useResolvedTheme';
-import { paintDots, paintNodes, paintStillFlow, readPalette } from './paintTraffic';
+import { keepOffLabels, paintDots, paintNodes, paintStillFlow, readPalette } from './paintTraffic';
 import type { PaintedFlow, TrafficPalette } from './paintTraffic';
-import { TRAFFIC_DOT_CAP, advanceDots, laneSides, measureLine, planDots, startDots } from './traffic';
-import type { DotPlan, FlowDots } from './traffic';
+import {
+    TRAFFIC_DOT_CAP, advanceDots, arrowLabels, glowOf, laneSides, measureLine, nextPulse, partForm, planDots, pulseMoves, startDots,
+} from './traffic';
+import type { DotPlan, EdgeElement, FlowDots, PartForm, PartPulse, SceneBox } from './traffic';
 
 /** Longest step the dots take at once, in seconds: a stall is not a leap. */
 const LONGEST_STEP = 0.1;
@@ -26,6 +28,8 @@ export interface DiagramTrafficLayerProps {
     traffic: DiagramTraffic;
     /** The canvas's camera now; null until Excalidraw has one. */
     readCamera: () => DiagramCamera | null;
+    /** The elements on the board now, for the forms the parts' states follow and the words the traffic passes under. */
+    readElements: () => readonly EdgeElement[];
     /** The theme in force. A change re-reads the colours. */
     theme: ResolvedTheme;
 }
@@ -50,7 +54,7 @@ function prepare(traffic: DiagramTraffic): PreparedFlow[] {
     }));
 }
 
-export function DiagramTrafficLayer({ traffic, readCamera, theme }: DiagramTrafficLayerProps) {
+export function DiagramTrafficLayer({ traffic, readCamera, readElements, theme }: DiagramTrafficLayerProps) {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const still = usePrefersReducedMotion();
     const trafficRef = useRef(traffic);
@@ -60,7 +64,7 @@ export function DiagramTrafficLayer({ traffic, readCamera, theme }: DiagramTraff
     // Declared before the loop, so the first frame has its colours.
     useEffect(() => {
         const host = canvasRef.current?.parentElement;
-        if (host) paletteRef.current = readPalette(host);
+        if (host) paletteRef.current = readPalette(host, theme);
     }, [theme]);
 
     useEffect(() => {
@@ -77,6 +81,16 @@ export function DiagramTrafficLayer({ traffic, readCamera, theme }: DiagramTraff
 
         const dotsByFlow = new Map<string, FlowDots>();
         let prepared: PreparedFlow[] = [];
+        let parts: Array<{ node: DiagramTrafficNode; form: PartForm }> = [];
+        let labels: SceneBox[] = [];
+        /** Each part's state and since when, by its id: what its pulse is worked out from. */
+        let pulses = new Map<string, PartPulse>();
+        let byId: ReadonlyMap<string, EdgeElement> = new Map();
+        const wide = (text: string, fontSize: number) => {
+            ctx.font = `${fontSize}px sans-serif`;
+            return ctx.measureText(text).width;
+        };
+        let elementsFrom: readonly EdgeElement[] | null = null;
         let preparedFrom: DiagramTraffic | null = null;
         let frame = 0;
         let last: number | null = null;
@@ -89,6 +103,17 @@ export function DiagramTrafficLayer({ traffic, readCamera, theme }: DiagramTraff
             last = now;
 
             const current = trafficRef.current;
+            const elements = readElements();
+            // Also when only the drawing changed: a board that loads after the traffic, a shape given another look.
+            if (current !== preparedFrom || elements !== elementsFrom) {
+                if (elements !== elementsFrom) {
+                    byId = new Map(elements.map((el, i) => [el.id ?? String(i), el]));
+                    labels = arrowLabels(byId);
+                }
+                parts = current.nodes.map((node) => ({ node, form: partForm(byId, node, wide) }));
+                pulses = new Map(current.nodes.map((node) => [node.id, nextPulse(pulses.get(node.id), node.state, now)]));
+                elementsFrom = elements;
+            }
             if (current !== preparedFrom) {
                 prepared = prepare(current);
                 preparedFrom = current;
@@ -118,13 +143,14 @@ export function DiagramTrafficLayer({ traffic, readCamera, theme }: DiagramTraff
                     total += dots.dots.length - before;
                     if (plan.perSecond > 0) moving = true;
                 });
+                for (const pulse of pulses.values()) if (pulseMoves(pulse, now)) moving = true;
             }
 
             const camera = readCamera();
             const palette = paletteRef.current;
             if (!camera || !palette || size.width === 0 || size.height === 0) return;
             const ratio = window.devicePixelRatio || 1;
-            const from = [current, palette, camera.scrollX, camera.scrollY, camera.zoom, size.width, size.height, ratio];
+            const from = [current, parts, palette, camera.scrollX, camera.scrollY, camera.zoom, size.width, size.height, ratio];
             if (!moving && from.every((value, i) => value === drawn[i])) return;
             drawn = from;
 
@@ -134,11 +160,17 @@ export function DiagramTrafficLayer({ traffic, readCamera, theme }: DiagramTraff
             if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
             ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
             ctx.clearRect(0, 0, size.width, size.height);
+            ctx.save();
+            keepOffLabels(ctx, camera, size, [...labels, ...parts.flatMap(({ form }) => form.words)]);
             for (const flow of prepared) {
                 if (still) paintStillFlow(ctx, camera, palette, flow);
                 else paintDots(ctx, camera, palette, flow, dotsByFlow.get(flow.key)?.dots ?? []);
             }
-            paintNodes(ctx, camera, size, palette, current.nodes);
+            ctx.restore();
+            paintNodes(ctx, camera, size, palette, parts.map((part) => {
+                const pulse = pulses.get(part.node.id);
+                return { ...part, glow: pulse ? glowOf(pulse, now, still) : 0 };
+            }));
         };
 
         const run = () => {
@@ -154,7 +186,7 @@ export function DiagramTrafficLayer({ traffic, readCamera, theme }: DiagramTraff
             document.removeEventListener('visibilitychange', run);
             resized.disconnect();
         };
-    }, [still, readCamera]);
+    }, [still, readCamera, readElements]);
 
     return (
         <canvas

@@ -47,6 +47,7 @@ export type {
     SharedDiagramProps,
     DiagramFitOptions,
     DiagramFitRequest,
+    DiagramPlaceRequest,
     CollaborativeExcalidrawProps,
     CollaborativeExcalidrawHostedProps,
     CollaborativeExcalidrawBootstrapProps,
@@ -55,5 +56,6 @@ export type {
     DiagramTrafficFlow,
     DiagramTrafficNode,
     DiagramTrafficState,
+    DiagramDrawingStyle,
 } from './types';
 export type { DiagramPresenceActions, DiagramPresencePerson } from './types';

@@ -67,6 +67,11 @@ export interface CanvasPaneLayoutProps extends CanvasPaneGeometryOptions {
   expandKey?: unknown;
   /** What the pane holds, for the fold/unfold buttons: "Hide details" / "Show details". Default "details". */
   paneLabel?: string;
+  /**
+   * False when the pane has a close of its own: the layout then draws no fold
+   * control, and the pane's edge is one line. Default true.
+   */
+  foldable?: boolean;
   /** Fixed width for tests/stories (jsdom never measures). */
   width?: number;
   className?: string;
@@ -80,6 +85,7 @@ export function CanvasPaneLayout({
   onCollapsedChange,
   expandKey,
   paneLabel = 'details',
+  foldable = true,
   width: fixedWidth,
   className,
   'data-testid': testId = 'canvas-pane-layout',
@@ -158,22 +164,24 @@ export function CanvasPaneLayout({
               used to float half over the canvas (realtime-examples NFR #211),
               where it sat on top of any card drawn at the canvas's right edge;
               here it is outside the canvas, so no card is ever under it. */}
-          <div
-            data-testid={`${testId}-handle`}
-            className="flex w-4 shrink-0 items-center justify-center border-l border-border bg-surface-panel"
-          >
-            <IconButton
-              aria-label={hide}
-              title={hide}
-              variant="ghost"
-              size="sm"
-              icon={<ChevronIcon dir="right" size={12} />}
-              onClick={() => setCollapsed(true)}
-              className="h-8 w-4 min-w-0 rounded-none p-0"
-              data-testid={`${testId}-collapse`}
-            />
-          </div>
-          <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">{pane}</div>
+          {foldable && (
+            <div
+              data-testid={`${testId}-handle`}
+              className="flex w-4 shrink-0 items-center justify-center border-l border-border bg-surface-panel"
+            >
+              <IconButton
+                aria-label={hide}
+                title={hide}
+                variant="ghost"
+                size="sm"
+                icon={<ChevronIcon dir="right" size={12} />}
+                onClick={() => setCollapsed(true)}
+                className="h-8 w-4 min-w-0 rounded-none p-0"
+                data-testid={`${testId}-collapse`}
+              />
+            </div>
+          )}
+          <div className={cn('flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden', !foldable && 'border-l border-border')}>{pane}</div>
         </div>
       )}
     </div>

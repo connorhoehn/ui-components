@@ -77,9 +77,21 @@ export function cameraToContain(rect: DiagramSceneRect, canvas: DiagramCanvasSiz
     return { scrollX: canvas.width / (2 * zoom) - cx, scrollY: canvas.height / (2 * zoom) - cy, zoom };
 }
 
+/** Whether all of `rect` is within `area`. */
+export function isWithin(rect: DiagramSceneRect, area: DiagramSceneRect): boolean {
+    return (
+        rect.x >= area.x &&
+        rect.y >= area.y &&
+        rect.x + rect.width <= area.x + area.width &&
+        rect.y + rect.height <= area.y + area.height
+    );
+}
+
 /** The bounding rectangle of some scene elements, or null when there are none. */
 export function sceneBounds(
-    elements: ReadonlyArray<{ x: number; y: number; width: number; height: number; isDeleted?: boolean }>,
+    elements: ReadonlyArray<{
+        x: number; y: number; width: number; height: number; isDeleted?: boolean; points?: ReadonlyArray<readonly [number, number]>;
+    }>,
 ): DiagramSceneRect | null {
     let minX = Infinity;
     let minY = Infinity;
@@ -87,11 +99,11 @@ export function sceneBounds(
     let maxY = -Infinity;
     for (const el of elements) {
         if (el.isDeleted) continue;
-        // Lines and arrows can carry a negative width/height (drawn leftwards).
-        const x0 = Math.min(el.x, el.x + el.width);
-        const y0 = Math.min(el.y, el.y + el.height);
-        const x1 = Math.max(el.x, el.x + el.width);
-        const y1 = Math.max(el.y, el.y + el.height);
+        // A line's (x, y) is where it starts, which may be any side of its box, so it goes by its points.
+        const xs = el.points?.length ? el.points.map(([x]) => el.x + x) : [el.x, el.x + el.width];
+        const ys = el.points?.length ? el.points.map(([, y]) => el.y + y) : [el.y, el.y + el.height];
+        const [x0, x1] = [Math.min(...xs), Math.max(...xs)];
+        const [y0, y1] = [Math.min(...ys), Math.max(...ys)];
         minX = Math.min(minX, x0);
         minY = Math.min(minY, y0);
         maxX = Math.max(maxX, x1);
