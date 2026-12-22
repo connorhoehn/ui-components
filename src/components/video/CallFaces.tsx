@@ -10,10 +10,14 @@
 // mounted; a face's `video` is a second, muted view of the same stream
 // (`createCallBlockHost` returns this bound to the call as `CallFaces`).
 
-import type { ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { cn } from '../../lib/cn';
 import { Avatar } from '../shared/Avatar';
+import { T } from '../shared/Text';
 import { Tooltip } from '../shared/Tooltip';
+import { WaveformIcon } from '../ui/Icons';
+import { SIMULATED_LABEL } from './GeneratedVoiceMark';
 
 export interface CallFace {
   id: string;
@@ -23,6 +27,13 @@ export interface CallFace {
   /** The picture without a camera. Absent: the initials. */
   pictureUrl?: string;
   speaking?: boolean;
+  /** What they are here: in the tooltip, and beside the name while they arrive. Since 2.573.0. */
+  role?: string;
+  /**
+   * They are played, and come and go: a small mark on the picture, "Simulated" in the name, and for a few seconds after one of them comes
+   * in their name and role under the picture. Since 2.573.0.
+   */
+  simulated?: boolean;
   /** A blue ring and what it means ("Talking to Milo"), over the speaking ring. */
   highlight?: { label: string };
 }
@@ -45,14 +56,15 @@ export interface CallFacesProps {
 export function CallFaces({
   people, rest = [], size = 28, onOpen, openLabel = 'Show the call', className, 'data-testid': testId = 'call-faces',
 }: CallFacesProps) {
+  const arrived = useArrival(people);
   if (people.length === 0) return null;
-  const names = [...people.map((p) => p.name), ...rest].join(', ');
+  const names = [...people.map((p) => (p.simulated ? `${p.name} (${SIMULATED_LABEL.toLowerCase()})` : p.name)), ...rest].join(', ');
   const faces = (
     <>
       {people.map((p) => (
         <span
           key={p.id}
-          title={p.highlight ? `${p.name}: ${p.highlight.label}` : p.name}
+          title={p.highlight ? `${p.name}: ${p.highlight.label}` : [[p.name, p.role].filter(Boolean).join(', '), p.simulated && SIMULATED_LABEL].filter(Boolean).join(' · ')}
           className={cn(
             'relative inline-flex shrink-0 rounded-full ring-offset-1 ring-offset-surface transition-shadow',
             p.highlight ? 'ring-2 ring-info' : p.speaking && 'ring-2 ring-success',
@@ -60,11 +72,18 @@ export function CallFaces({
           data-testid={`${testId}-face`}
           data-person={p.id}
           data-speaking={p.speaking ? 'true' : 'false'}
+          data-simulated={p.simulated ? 'true' : undefined}
           data-track-kind={p.video ? 'camera' : p.pictureUrl ? 'portrait' : 'avatar'}
         >
           {p.video
             ? <span className="block overflow-hidden rounded-full bg-video-tile [&_video]:h-full [&_video]:w-full [&_video]:object-cover" style={{ width: size, height: size }}>{p.video}</span>
             : <Avatar name={p.name} {...(p.pictureUrl ? { src: p.pictureUrl } : {})} size={size} showTitle={false} />}
+          {p.simulated && (
+            <span aria-hidden="true" className="absolute -bottom-0.5 -right-1 grid h-3.5 w-3.5 place-items-center rounded-full bg-text-primary text-surface ring-1 ring-surface" data-testid={`${testId}-simulated`}>
+              <WaveformIcon size={9} />
+            </span>
+          )}
+          {arrived === p.id && <Arrival name={p.name} role={p.role} testId={`${testId}-arrival`} />}
         </span>
       ))}
       {rest.length > 0 && (
@@ -92,6 +111,58 @@ export function CallFaces({
         {faces}
       </button>
     </Tooltip>
+  );
+}
+
+const ARRIVAL_MS = 5_000;
+
+/** The simulated person who came in while this was up, for a few seconds. Several at once are an introduction, and say who they are themselves. */
+function useArrival(people: readonly CallFace[]): string | null {
+  const known = useRef<ReadonlySet<string> | null>(null);
+  const [arrived, setArrived] = useState<string | null>(null);
+  const ids = people.filter((p) => p.simulated).map((p) => p.id).join('\n');
+  useEffect(() => {
+    const now = new Set(ids ? ids.split('\n') : []);
+    const fresh = known.current ? [...now].filter((id) => !known.current!.has(id)) : [];
+    known.current = now;
+    if (fresh.length === 1) setArrived(fresh[0]!);
+  }, [ids]);
+  useEffect(() => {
+    if (!arrived) return undefined;
+    const timer = setTimeout(() => setArrived(null), ARRIVAL_MS);
+    return () => clearTimeout(timer);
+  }, [arrived]);
+  return arrived;
+}
+
+/** Who came in, under their picture and over the page: the row keeps its width. */
+function Arrival({ name, role, testId }: { name: string; role?: string; testId: string }) {
+  const from = useRef<HTMLSpanElement>(null);
+  const note = useRef<HTMLDivElement>(null);
+  const [at, setAt] = useState<{ left: number; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const face = from.current?.parentElement;
+    if (!face) return undefined;
+    const put = () => {
+      const r = face.getBoundingClientRect();
+      const width = note.current?.offsetWidth ?? 0;
+      setAt({ left: Math.max(8, Math.min((r.left + r.right - width) / 2, window.innerWidth - width - 8)), top: r.bottom + 8 });
+    };
+    put();
+    window.addEventListener('resize', put);
+    return () => window.removeEventListener('resize', put);
+  }, []);
+  return (
+    <>
+      <span ref={from} hidden />
+      {createPortal(
+        <div ref={note} style={at ?? { left: -9999, top: -9999 }} className="pointer-events-none fixed z-[10005] rounded-lg border border-border bg-surface px-3 py-1.5 text-center shadow-lg" data-testid={testId}>
+          <T as="p" size="sm" weight="semibold" className="whitespace-nowrap">{name}</T>
+          <T as="p" size="xs" tone="secondary" className="whitespace-nowrap">{[role, SIMULATED_LABEL].filter(Boolean).join(' · ')}</T>
+        </div>,
+        document.body,
+      )}
+    </>
   );
 }
 

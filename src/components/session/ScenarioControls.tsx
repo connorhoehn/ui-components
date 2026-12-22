@@ -19,10 +19,9 @@
 // The events keep to the top half when the host gives the panel a height, so
 // the due event stays in sight while the facilitator looks for a fact.
 
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { cn } from '../../lib/cn';
 import { formatClock } from '../../lib/formatClock';
-import { Input } from '../forms/Input';
 import { Button } from '../ui/Button';
 import { IconButton } from '../ui/IconButton';
 import { CheckIcon, PauseCircleIcon, PlayCircleIcon, SkipIcon } from '../ui/Icons';
@@ -31,6 +30,7 @@ import { SearchInput } from '../shared/SearchInput';
 import { SectionLabel } from '../shared/SectionLabel';
 import { T } from '../shared/Text';
 import { Tooltip } from '../shared/Tooltip';
+import { Refused, ScenarioClockBar, SkipReason, useScenarioClock, type Act, type ScenarioClockProps } from './scenarioParts';
 import { usePendingKeys } from './usePendingKeys';
 
 export type ScenarioEventStatus = 'pending' | 'due' | 'held' | 'fired' | 'skipped';
@@ -62,20 +62,10 @@ export interface ScenarioControlFact {
   said?: boolean;
 }
 
-type Act = void | Promise<unknown>;
-
-export interface ScenarioControlsProps {
+export interface ScenarioControlsProps extends ScenarioClockProps {
   /** Every event, in any order: due first, then by time, then those that wait for something. */
   events: readonly ScenarioControlEvent[];
   facts?: readonly ScenarioControlFact[];
-  /** `held`: everything is on hold and the clock stands still. `ended`: nothing more can be sent. Default `running`. */
-  state?: 'running' | 'held' | 'ended';
-  /** Time on the scenario's clock as these props were made; the panel counts on from it while `running`. */
-  elapsedMs: number;
-  /** How long the scenario is meant to take. */
-  totalMs: number;
-  /** Scenario time per real time, for a rehearsal at double speed. Default 1. */
-  pace?: number;
   /** How many coming events show before "Show more". Default 4. */
   visibleEvents?: number;
   onFire?: (eventId: string) => Act;
@@ -91,23 +81,6 @@ export interface ScenarioControlsProps {
   'aria-label'?: string;
   className?: string;
   'data-testid'?: string;
-}
-
-/** Scenario time now: counts on from the last value the host gave, at the scenario's pace. */
-function useScenarioClock(elapsedMs: number, running: boolean, pace: number): number {
-  const [anchor, setAnchor] = useState(() => ({ elapsedMs, running, pace, at: Date.now() }));
-  const [now, setNow] = useState(anchor.at);
-  if (anchor.elapsedMs !== elapsedMs || anchor.running !== running || anchor.pace !== pace) {
-    const at = Date.now();
-    setAnchor({ elapsedMs, running, pace, at });
-    setNow(at);
-  }
-  useEffect(() => {
-    if (!running) return undefined;
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, [running]);
-  return running ? elapsedMs + Math.max(0, now - anchor.at) * pace : elapsedMs;
 }
 
 const isSettled = (e: ScenarioControlEvent) => e.status === 'fired' || e.status === 'skipped';
@@ -147,7 +120,6 @@ export function ScenarioControls({
   'data-testid': testId = 'scenario-controls',
 }: ScenarioControlsProps) {
   const clock = useScenarioClock(elapsedMs, state === 'running', pace);
-  const left = totalMs - clock;
   const held = state === 'held';
   const ended = state === 'ended';
   const { pending, refused, run } = usePendingKeys();
@@ -170,27 +142,10 @@ export function ScenarioControls({
       data-state={state}
       className={cn('flex h-full min-h-0 min-w-0 flex-col bg-surface text-text-primary', className)}
     >
-      <div className="flex shrink-0 items-center gap-2 border-b border-border px-3 py-2">
-        <div role="timer" className="flex min-w-0 flex-1 items-baseline gap-2" data-testid={`${testId}-clock`}>
-          <T size="sm" weight="semibold" tabular>{formatClock(clock)}</T>
-          <T size="xs" tone={left < 0 && !ended ? 'warning' : 'secondary'} tabular truncate>
-            {ended ? 'Ended' : left < 0 ? `${formatClock(-left)} over` : `${formatClock(left)} left`}
-          </T>
-        </div>
-        {held && <T size="xs" weight="medium" tone="warning">On hold</T>}
-        {!ended && toggleAll && (
-          <Button
-            size="sm"
-            variant={held ? 'primary' : 'secondary'}
-            disabled={pending.has('all')}
-            onClick={() => run('all', toggleAll)}
-            data-testid={`${testId}-hold-all`}
-          >
-            {held ? 'Release all' : 'Hold all'}
-          </Button>
-        )}
-      </div>
-      <Refused sentence={refusalOf('all')} className="px-3 pt-2" />
+      <ScenarioClockBar
+        clock={clock} totalMs={totalMs} state={state} busy={pending.has('all')} refusal={refusalOf('all')}
+        onToggle={toggleAll && (() => run('all', toggleAll))} testId={testId}
+      />
 
       <div className="max-h-1/2 shrink-0 overflow-y-auto">
         <ol ref={listRef} tabIndex={-1} aria-label="Coming events" className="m-0 list-none divide-y divide-border-subtle p-0 outline-none">
@@ -247,11 +202,6 @@ const dueWord = (event: ScenarioControlEvent) => (event.cue ? 'Your cue' : 'Now'
 /** Facts and events share one pending set, and the host's ids may collide across the two. */
 const factKey = (id: string) => `fact:${id}`;
 const deflectKey = (id: string) => `deflect:${id}`;
-
-/** Why the last act was turned down, on the spot it was tried. */
-function Refused({ sentence, className }: { sentence?: string; className?: string }) {
-  return sentence ? <T as="p" role="alert" size="xs" tone="danger" className={className}>{sentence}</T> : null;
-}
 
 interface EventRowProps {
   event: ScenarioControlEvent;
@@ -362,45 +312,6 @@ function EventRow({ event, clock, busy, refusal, onFire, onHold, onRelease, onSk
         <Refused sentence={refusal} className="mt-1" />
       </div>
     </li>
-  );
-}
-
-/** The reason for a skip, asked on the row: Enter skips, Escape keeps the event. */
-function SkipReason({ what, required, onSkip, onCancel, testId }: {
-  what: string;
-  required: boolean;
-  onSkip: (reason: string) => void;
-  onCancel: () => void;
-  testId: string;
-}) {
-  const [reason, setReason] = useState('');
-  const noteId = useId();
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    if (reason.trim()) onSkip(reason.trim());
-  };
-  const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key !== 'Escape') return;
-    event.stopPropagation();
-    onCancel();
-  };
-  return (
-    <form className="mt-2 flex flex-col gap-1.5" onSubmit={submit} onKeyDown={onKeyDown} data-testid={`${testId}-skip-reason`}>
-      <Input
-        autoFocus
-        size="sm"
-        value={reason}
-        onChange={(e) => setReason(e.target.value)}
-        placeholder="Why skip it?"
-        aria-label={`Why skip: ${what}`}
-        aria-describedby={required ? noteId : undefined}
-      />
-      {required && <T as="p" id={noteId} size="xs" tone="secondary">The scenario counts on this one. The record will show it was skipped.</T>}
-      <div className="flex gap-1.5">
-        <Button type="submit" size="sm" variant="primary" disabled={!reason.trim()}>Skip it</Button>
-        <Button size="sm" variant="ghost" onClick={onCancel}>Keep it</Button>
-      </div>
-    </form>
   );
 }
 

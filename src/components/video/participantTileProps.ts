@@ -18,6 +18,7 @@ export function participantTileProps(p: HangoutLayoutParticipant, activeSpeakerI
     portraitUrl: p.portraitUrl,
     roleLine: p.roleLine,
     generatedVoice: p.generatedVoice,
+    simulated: p.simulated,
     isSpeaking: isParticipantSpeaking(p, activeSpeakerId),
     isMuted: p.isMuted,
     handRaised: p.handRaised,

@@ -1002,6 +1002,8 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
       ...(p.cameraOn && p.videoElement ? { video: p.videoElement } : {}),
       ...(p.portraitUrl ?? p.avatarUrl ? { pictureUrl: p.portraitUrl ?? p.avatarUrl } : {}),
       speaking: speaking.includes(p.userId),
+      ...(p.roleLine ? { role: p.roleLine } : {}),
+      ...(p.simulated ? { simulated: true } : {}),
       ...(highlightFor?.(p.userId) ? { highlight: highlightFor(p.userId)! } : {}),
     }));
     return <Faces people={people} rest={others.filter((p) => !shown.includes(p.userId)).map((p) => p.displayName)} {...faces} />;

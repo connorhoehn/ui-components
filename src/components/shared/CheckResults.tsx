@@ -8,9 +8,10 @@
 
 import type { ReactNode } from 'react';
 import { cn } from '../../lib/cn';
+import { CheckMark, type CheckState } from './CheckMark';
 import VisuallyHidden from './VisuallyHidden';
 
-export type CheckState = 'passed' | 'failed' | 'running' | 'waiting';
+export type { CheckState };
 
 export interface CheckResult {
   id: string;
@@ -36,24 +37,9 @@ export interface CheckResultsProps {
 }
 
 const SAID: Record<CheckState, string> = { passed: 'Passed', failed: 'Failed', running: 'Running', waiting: 'Not run yet' };
-const INK: Record<CheckState, string> = { passed: 'text-success', failed: 'text-danger', running: 'text-text-tertiary', waiting: 'text-text-tertiary' };
 const BAR: Record<CheckState, string> = { failed: 'bg-danger', passed: 'bg-success', running: 'bg-border-emphasis', waiting: 'bg-border-emphasis' };
 /** The bar's: a piece for each check, the failed ones first. */
 const ORDER: readonly CheckState[] = ['failed', 'passed', 'running', 'waiting'];
-
-function Mark({ state }: { state: CheckState }) {
-  return (
-    <svg
-      width={16} height={16} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden
-      className={cn('shrink-0', INK[state], state === 'running' && 'animate-spin motion-reduce:animate-none')}
-    >
-      {state === 'passed' && <path d="M3.5 8.5l3 3 6-7" />}
-      {state === 'failed' && <path d="M4.25 4.25l7.5 7.5M11.75 4.25l-7.5 7.5" />}
-      {state === 'waiting' && <circle cx="8" cy="8" r="4.25" strokeWidth={1.5} />}
-      {state === 'running' && <path d="M8 3a5 5 0 1 1-5 5" strokeWidth={1.5} />}
-    </svg>
-  );
-}
 
 /** "2 failed, 3 passed, 1 not run": the worst first, and nothing said of what there is none of. */
 function counted(checks: readonly CheckResult[]): Array<{ text: string; ink: string }> {
@@ -85,7 +71,7 @@ export function CheckResults({ checks, label, allPassed, className, 'data-testid
         {checks.map(({ id, state, name, value, mark, note }) => (
           <li key={id} className="flex flex-col py-1.5" data-testid={`${testId}-check`} data-check={id} data-state={state}>
             <span className="flex items-center gap-2">
-              <Mark state={state} />
+              <CheckMark state={state} />
               <VisuallyHidden>{SAID[state]}:</VisuallyHidden>
               <span className={cn('min-w-0 truncate', state === 'waiting' || state === 'running' ? 'text-text-secondary' : 'text-text-primary')} title={typeof name === 'string' ? name : undefined}>{name}</span>
               {mark && <span className="flex shrink-0 text-text-tertiary">{mark}</span>}

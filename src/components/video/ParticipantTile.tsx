@@ -2,7 +2,7 @@ import type { TileHighlight } from './HangoutLayoutTypes';
 import type { CSSProperties, ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { ParticipantAccessBadge, type ParticipantAccess } from './ParticipantAccessBadge';
-import { GeneratedVoiceMark } from './GeneratedVoiceMark';
+import { GeneratedVoiceMark, SimulatedMark } from './GeneratedVoiceMark';
 import { RaisedHandBadge } from './RaisedHandBadge';
 
 export interface ParticipantTileProps {
@@ -18,6 +18,8 @@ export interface ParticipantTileProps {
   roleLine?: string;
   /** The voice is made by software: a "Generated voice" mark in the name badge. */
   generatedVoice?: boolean;
+  /** A simulated person: "Simulated" in the tile's corner, in place of the voice's mark. Since 2.573.0. */
+  simulated?: boolean;
   /** Whether to render with a speaking-indicator green border + corner dot. */
   isSpeaking?: boolean;
   /** Whether to overlay a muted-mic glyph in the badge. */
@@ -64,6 +66,7 @@ export function ParticipantTile({
   portraitUrl,
   roleLine,
   generatedVoice = false,
+  simulated = false,
   isSpeaking = false,
   isMuted = false,
   handRaised,
@@ -144,12 +147,14 @@ export function ParticipantTile({
         </div>
       ))}
 
+      {simulated && <SimulatedMark className="absolute left-1.5 top-1.5" data-testid="tile-simulated" />}
+
       {/* Bottom name badge — opaque-ish background + drop-shadow text so the
        * label stays legible against either the colored Avatar backdrop or
        * a noisy video frame. */}
       <div className={cn('absolute bottom-1 left-1 right-1 flex items-center gap-1 bg-black/70 rounded-[3px] px-1.5 py-0.5 text-[11px] text-white overflow-hidden drop-shadow')}>
         {roleLine ? <span className="flex min-w-0 flex-col">{nameLine}<span className="truncate text-white/80" data-testid="tile-role">{roleLine}</span></span> : nameLine}
-        {generatedVoice && <GeneratedVoiceMark className="ml-auto" data-testid="tile-generated-voice" />}
+        {generatedVoice && !simulated && <GeneratedVoiceMark className="ml-auto" data-testid="tile-generated-voice" />}
         <ParticipantAccessBadge access={access} tone="overlay" iconOnly data-testid="tile-access" />
         <RaisedHandBadge raised={handRaised} tone="overlay" data-testid="tile-raised-hand" />
         {isMuted && (

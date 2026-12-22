@@ -11,6 +11,8 @@ import { T } from '../shared/Text';
 
 /** The words of the mark, for a tile's accessible name. */
 export const GENERATED_VOICE_LABEL = 'Generated voice';
+/** The mark of somebody who is played: not only the voice is made by software, there is nobody. */
+export const SIMULATED_LABEL = 'Simulated';
 
 export interface GeneratedVoiceMarkProps {
   /**
@@ -38,6 +40,13 @@ export function GeneratedVoiceMark({ words = 'auto', className, 'data-testid': t
         </T>
       )}
     </span>
+  );
+}
+
+/** "Simulated", in the corner of a tile: small enough for a tile 144 px wide, and never cut. */
+export function SimulatedMark({ className, 'data-testid': testId = 'simulated-mark' }: { className?: string; 'data-testid'?: string }) {
+  return (
+    <T as="span" size="xs" weight="medium" tone="inherit" className={cn('rounded bg-black/65 px-1.5 leading-[18px] text-white', className)} data-testid={testId}>{SIMULATED_LABEL}</T>
   );
 }
 

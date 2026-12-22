@@ -24,6 +24,14 @@ describe('a scripted speaker in the call tiles', () => {
     expect(tile).toHaveAttribute('data-speaking', 'true');
   });
 
+  it('says "Simulated" in the corner of somebody who is played, in place of the voice', () => {
+    render(<CallTileRow variant="grid" participants={[{ ...dana, simulated: true }]} />);
+    const tile = tileOf('dana');
+    expect(tile).toHaveAccessibleName('Dana Whitlock, Program lead, simulated');
+    expect(within(tile).getByTestId('call-tile-dana-simulated')).toHaveTextContent('Simulated');
+    expect(within(tile).queryByTestId('call-tile-dana-generated-voice')).toBeNull();
+  });
+
   it('leaves a person without these fields as they were', () => {
     render(<CallTileRow variant="grid" participants={[sam]} />);
     const tile = tileOf('sam');

@@ -1,5 +1,5 @@
-import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PeopleGrid } from '../PeopleGrid';
 import { RailNavList } from '../RailNavList';
 import { AppShell } from '../../layout/AppShell';
@@ -16,6 +16,14 @@ describe('PeopleGrid', () => {
     expect(screen.getByRole('list', { name: 'The people' })).toBeInTheDocument();
     expect(people[0]).toHaveTextContent('Leah BoatengProduct managerAsk her what the team needs.');
     expect(people[1]).toContainElement(screen.getByTestId('mark'));
+  });
+
+  it('lights up whoever is heard, and has one thing to do with a person', () => {
+    const onPress = vi.fn();
+    render(<PeopleGrid people={[{ id: 'arun', name: 'Arun Pillai', speaking: true, action: { label: 'Ask Arun', onPress } }, { id: 'kath', name: 'Kath Brennan' }]} />);
+    expect(screen.getAllByTestId('people-grid-person').map((p) => p.dataset.speaking)).toEqual(['true', undefined]);
+    fireEvent.click(screen.getByRole('button', { name: 'Ask Arun' }));
+    expect(onPress).toHaveBeenCalled();
   });
 });
 

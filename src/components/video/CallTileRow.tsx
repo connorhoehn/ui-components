@@ -22,7 +22,7 @@ import { cn } from '../../lib/cn';
 import { noteCallDockRender } from './callDockRenderProbe';
 import { ParticipantTile } from './ParticipantTile';
 import { isParticipantSpeaking, participantTileProps } from './participantTileProps';
-import { GENERATED_VOICE_LABEL, GeneratedVoiceMark } from './GeneratedVoiceMark';
+import { GENERATED_VOICE_LABEL, GeneratedVoiceMark, SIMULATED_LABEL, SimulatedMark } from './GeneratedVoiceMark';
 import { RaisedHandBadge, raisedHandLabel } from './RaisedHandBadge';
 import { gridCols } from './HangoutGrid';
 import { gridFit } from './gridFit';
@@ -692,6 +692,7 @@ function DockTileImpl({
           />
         </div>
       ))}
+      {p.simulated && <SimulatedMark className="absolute left-1.5 top-1.5" data-testid={`${testId}-simulated`} />}
       {p.reconnecting && (
         <div className="absolute inset-0 bg-surface-inverse/40" data-testid={`${testId}-reconnecting`} aria-hidden="true" />
       )}
@@ -702,7 +703,7 @@ function DockTileImpl({
         {p.roleLine ? (
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate font-medium">{name}</span>
-            <span className="hidden truncate text-white/80 @[10.5rem]:block" data-testid={`${testId}-role`}>{p.roleLine}</span>
+            <span className={cn('hidden truncate text-white/80', p.simulated ? '@[8rem]:block' : '@[10.5rem]:block')} data-testid={`${testId}-role`}>{p.roleLine}</span>
           </span>
         ) : (
           <span className="min-w-0 flex-1 truncate font-medium">{name}</span>
@@ -714,7 +715,7 @@ function DockTileImpl({
             <ParticipantAccessBadge access={p.access} tone="overlay" iconOnly data-testid={`${testId}-access`} />
             <RaisedHandBadge raised={p.handRaised} tone="overlay" data-testid={`${testId}-hand`} />
             {p.screenSharing && <ScreenShareIcon size={13} className="shrink-0" />}
-            {p.generatedVoice ? (
+            {p.simulated ? null : p.generatedVoice ? (
               <GeneratedVoiceMark data-testid={`${testId}-generated-voice`} />
             ) : p.isMuted ? (
               <MicOffIcon size={14} className="shrink-0" />
@@ -788,8 +789,9 @@ function AvatarBubble({ participant: p, speaking, onClick }: { participant: Hang
 }
 
 /** ", Program lead, generated voice": who this is and what their voice is, for a tile's accessible name. */
-function voiceSuffix(p: Pick<HangoutLayoutParticipant, 'roleLine' | 'generatedVoice'>): string {
-  return `${p.roleLine ? `, ${p.roleLine}` : ''}${p.generatedVoice ? `, ${GENERATED_VOICE_LABEL.toLowerCase()}` : ''}`;
+function voiceSuffix(p: Pick<HangoutLayoutParticipant, 'roleLine' | 'generatedVoice' | 'simulated'>): string {
+  const mark = p.simulated ? SIMULATED_LABEL : p.generatedVoice ? GENERATED_VOICE_LABEL : null;
+  return `${p.roleLine ? `, ${p.roleLine}` : ''}${mark ? `, ${mark.toLowerCase()}` : ''}`;
 }
 
 /** ", view only" for a tile's accessible name, or "" with full access. */

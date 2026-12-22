@@ -11,6 +11,7 @@
 
 import type { ReactNode } from 'react';
 import { cn } from '../../lib/cn';
+import { Button } from '../ui/Button';
 import { Avatar } from './Avatar';
 import { T } from './Text';
 
@@ -25,6 +26,10 @@ export interface PeopleGridPerson {
   src?: string;
   /** Drawn in place of the picture (an `AssistantMark`). */
   mark?: ReactNode;
+  /** Heard now: a ring round the picture, for as long as they introduce themselves. Since 2.573.0. */
+  speaking?: boolean;
+  /** One thing to do with them, under their name: "Ask Arun". Since 2.573.0. */
+  action?: { label: string; onPress: () => void; disabled?: boolean; title?: string };
 }
 
 export interface PeopleGridProps {
@@ -40,11 +45,14 @@ export function PeopleGrid({ people, size = 64, 'aria-label': ariaLabel = 'Peopl
   return (
     <ul aria-label={ariaLabel} className={cn('m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,7.5rem),1fr))] gap-x-6 gap-y-7 p-0', className)} data-testid={testId}>
       {people.map((p) => (
-        <li key={p.id} className="flex min-w-0 flex-col items-start" data-testid={`${testId}-person`} data-person={p.id}>
-          {p.mark ?? <Avatar name={p.name} {...(p.src ? { src: p.src } : {})} size={size} showTitle={false} />}
+        <li key={p.id} className="flex min-w-0 flex-col items-start" data-testid={`${testId}-person`} data-person={p.id} data-speaking={p.speaking ? 'true' : undefined}>
+          <span className={cn('inline-flex rounded-full ring-offset-2 ring-offset-surface transition-shadow', p.speaking && 'ring-2 ring-success')}>
+            {p.mark ?? <Avatar name={p.name} {...(p.src ? { src: p.src } : {})} size={size} showTitle={false} />}
+          </span>
           <T as="p" size="sm" weight="semibold" wrap className="mt-3">{p.name}</T>
           {p.role != null && <T as="p" size="sm" tone="secondary" wrap>{p.role}</T>}
           {p.line != null && <T as="p" size="sm" wrap className="mt-1.5">{p.line}</T>}
+          {p.action && <Button variant="link" size="sm" className="mt-1" disabled={p.action.disabled} title={p.action.title} onClick={p.action.onPress} data-testid={`${testId}-ask`}>{p.action.label}</Button>}
         </li>
       ))}
     </ul>

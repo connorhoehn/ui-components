@@ -140,6 +140,8 @@ export interface CallVoice {
   portraitUrl?: string;
   /** Who they are here, under the name: "Program lead". */
   roleLine?: string;
+  /** They are played, and come and go as the round needs them: "Simulated" on the tile, on the face and in their name. Since 2.573.0. */
+  simulated?: boolean;
   /** Heard now: the tile gets the speaker's ring. */
   isSpeaking?: boolean;
 }
@@ -227,6 +229,7 @@ export function withVoices(participants: CallDockProps['participants'], voices: 
     ...(v.portraitUrl ? { portraitUrl: v.portraitUrl } : {}),
     ...(v.roleLine ? { roleLine: v.roleLine } : {}),
     generatedVoice: true,
+    ...(v.simulated ? { simulated: true } : {}),
     isSpeaking: v.isSpeaking ?? false,
     isLocal: false,
     isMuted: false,
