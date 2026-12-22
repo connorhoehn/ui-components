@@ -154,6 +154,7 @@
     "docs/integrations/document-workspace.md",
     "docs/chat-draft-continuity.md",
     "docs/bundle-side-effects.md",
+    "src/components/doc-editor/suggestions/vendor/LICENSE",
     "src/components/shared/README.md",
     "src/components/layout/README.md",
     "docs/integrations-realtime-modules.md",
