@@ -11,6 +11,7 @@ import { Tooltip } from './Tooltip';
 import { PauseIcon, PlayIcon } from '../video/MediaIcons';
 import { readActivityTickerPreferences, activityTickerRotationAllowed, type ActivityTickerPreferences } from './activityTickerModel';
 import './activityTicker.css';
+import { useMediaQuery } from '../../lib/useMediaQuery';
 export type { ActivityTickerPreferences } from './activityTickerModel';
 export interface ActivityTickerItem { category: string; label: string; summary: string; detail: ReactNode; icon?: ReactNode }
 export interface ActivityTickerProps {
@@ -31,15 +32,6 @@ export interface ActivityTickerProps {
   preferencesHint?: ReactNode;
   renderActions?: (item: ActivityTickerItem | undefined, close: () => void) => ReactNode;
   'data-testid'?: string;
-}
-function useMediaQuery(query: string) {
-  const [matches, setMatches] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
-  useEffect(() => {
-    const media = window.matchMedia(query), update = () => setMatches(media.matches);
-    update(); media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
-  }, [query]);
-  return matches;
 }
 function load(key: string | null, categories: readonly string[]) {
   try { return readActivityTickerPreferences(key ? localStorage.getItem(key) : null, categories); }
