@@ -11,8 +11,10 @@
   --uic-voice-answer: #4b515a;
   --uic-voice-caret: #2c3036;
 }
-/* The theme is an attribute here: there is no `.dark` class. */
-[data-theme="dark"] .uic-voice-overlay {
+/* The theme is an attribute here: there is no `.dark` class. `^=`, since this
+   file is built in ahead of the dark token block, which is looked up as the
+   first `[data-theme=dark]` of the stylesheet. */
+[data-theme^="dark"] .uic-voice-overlay {
   --uic-voice-ground: #161b22;
   --uic-bubble-grey: #87909c;
   --uic-bubble-slate: #7b8a9e;
