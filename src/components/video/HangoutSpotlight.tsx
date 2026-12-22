@@ -23,6 +23,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { ParticipantTile } from './ParticipantTile';
+import { participantTileProps } from './participantTileProps';
 import type { HangoutLayoutParticipant } from './HangoutLayoutTypes';
 
 export interface HangoutSpotlightProps {
@@ -134,17 +135,9 @@ export function HangoutSpotlight({
     spotlightUser = cameraTileSource.displayName;
     spotlightSlot = (
       <ParticipantTile
-        id={cameraTileSource.id}
-        displayName={cameraTileSource.displayName}
-        avatarUrl={cameraTileSource.avatarUrl}
-        isMuted={cameraTileSource.isMuted}
-        handRaised={cameraTileSource.handRaised}
-        highlight={cameraTileSource.highlight}
-        access={cameraTileSource.access}
-        isLocal={cameraTileSource.isLocal}
+        {...participantTileProps(cameraTileSource)}
         isSpotlight
         fillParent
-        videoElement={cameraTileSource.videoElement}
         className="w-full h-full"
       />
     );
@@ -185,15 +178,7 @@ export function HangoutSpotlight({
               style={{ width: filmstripTileWidth }}
             >
               <ParticipantTile
-                id={p.id}
-                displayName={p.displayName}
-                avatarUrl={p.avatarUrl}
-                isMuted={p.isMuted}
-                handRaised={p.handRaised}
-                highlight={p.highlight}
-                access={p.access}
-                isLocal={p.isLocal}
-                videoElement={p.videoElement}
+                {...participantTileProps(p)}
                 onClick={onParticipantClick ? () => onParticipantClick(p.id) : undefined}
               />
             </div>

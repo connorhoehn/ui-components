@@ -358,6 +358,25 @@ export function TranscribeIcon({ size = 16, ...rest }: GlyphProps) {
   );
 }
 
+/** Sound as bars: a voice made or drawn by software, where a microphone would say "a person". */
+export function WaveformIcon({ size = 16, ...rest }: GlyphProps) {
+  return (
+    <svg {...base(size, rest)}>
+      <path d="M2.5 7v2M5.25 4.75v6.5M8 2.5v11M10.75 5.5v5M13.5 7v2" />
+    </svg>
+  );
+}
+
+/** Forward to a bar: leave this one out and go on to the next. */
+export function SkipIcon({ size = 16, ...rest }: GlyphProps) {
+  return (
+    <svg {...base(size, rest)}>
+      <path d="M4 3.75v8.5L10.5 8 4 3.75Z" />
+      <path d="M12.5 3.75v8.5" />
+    </svg>
+  );
+}
+
 /** A trunk with a branch leaving it: a flow that splits — a pipeline, a branch. */
 export function BranchIcon({ size = 16, ...rest }: GlyphProps) {
   return (

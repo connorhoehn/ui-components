@@ -14,6 +14,7 @@ import { useMemo } from 'react';
 import type { CSSProperties } from 'react';
 import { cn } from '../../lib/cn';
 import { ParticipantTile } from './ParticipantTile';
+import { participantTileProps } from './participantTileProps';
 import type { HangoutLayoutParticipant } from './HangoutLayoutTypes';
 
 export interface HangoutGridProps {
@@ -79,16 +80,7 @@ export function HangoutGrid({
       {inlineParticipants.map((p) => (
         <ParticipantTile
           key={p.id}
-          id={p.id}
-          displayName={p.displayName}
-          avatarUrl={p.avatarUrl}
-          isSpeaking={p.id === activeSpeakerId}
-          isMuted={p.isMuted}
-          handRaised={p.handRaised}
-          highlight={p.highlight}
-          access={p.access}
-          isLocal={p.isLocal}
-          videoElement={p.videoElement}
+          {...participantTileProps(p, activeSpeakerId)}
           fillParent={fillParent}
           onClick={onParticipantClick ? () => onParticipantClick(p.id) : undefined}
         />
@@ -108,17 +100,7 @@ export function HangoutGrid({
           className="absolute bottom-2 right-2 aspect-video rounded overflow-hidden border border-white/20 shadow-lg z-10"
           style={{ width: pipWidth }}
         >
-          <ParticipantTile
-            id={localParticipant.id}
-            displayName={localParticipant.displayName}
-            avatarUrl={localParticipant.avatarUrl}
-            isMuted={localParticipant.isMuted}
-            handRaised={localParticipant.handRaised}
-            highlight={localParticipant.highlight}
-            access={localParticipant.access}
-            isLocal
-            videoElement={localParticipant.videoElement}
-          />
+          <ParticipantTile {...participantTileProps(localParticipant)} isLocal />
         </div>
       )}
     </div>

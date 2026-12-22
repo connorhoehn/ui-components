@@ -92,3 +92,32 @@ function EdgeRings() {
 }
 export const DockHighlightAtRowEdges: Story = { render: () => <EdgeRings />, decorators: [themed('light')] };
 export const DockHighlightAtRowEdgesDark: Story = { render: () => <EdgeRings />, decorators: [themed('dark')] };
+
+/** A head and shoulders drawn in SVG: stands in for a portrait picture without a network request. */
+function drawnPortrait(hue: number): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="hsl(${hue},28%,34%)"/><circle cx="160" cy="74" r="34" fill="hsl(${hue},34%,72%)"/><path d="M88 180c0-44 32-64 72-64s72 20 72 64Z" fill="hsl(${hue},30%,56%)"/></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+const SCRIPTED: CallTileParticipant[] = [
+  { id: 'dana', displayName: 'Dana Whitlock', roleLine: 'Program lead', portraitUrl: drawnPortrait(205), generatedVoice: true, isSpeaking: true },
+  { id: 'omar', displayName: 'Omar Reyes', roleLine: 'Data analyst', portraitUrl: drawnPortrait(28), generatedVoice: true },
+  tile('alice'),
+];
+
+/**
+ * Scripted speakers beside people: a portrait fills the tile, a role line sits
+ * under the name, and "Generated voice" stands where a person has their
+ * microphone. The host sets `isSpeaking` while it plays a line.
+ */
+export const ScriptedSpeakers: Story = {
+  render: (args) => (
+    <div className="flex flex-col gap-4 p-4">
+      <div className="w-[640px]"><CallTileRow {...args} variant="grid" participants={SCRIPTED} /></div>
+      <CallTileRow {...args} variant="dock" participants={SCRIPTED} tileWidth={132} tileHeight={74} />
+      <CallTileRow {...args} variant="floating" participants={SCRIPTED} />
+    </div>
+  ),
+  decorators: [themed('light')],
+};
+export const ScriptedSpeakersDark: Story = { ...ScriptedSpeakers, decorators: [themed('dark')] };

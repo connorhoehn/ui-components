@@ -21,6 +21,8 @@ import { memo, useLayoutEffect, useRef, useState, type CSSProperties, type React
 import { cn } from '../../lib/cn';
 import { noteCallDockRender } from './callDockRenderProbe';
 import { ParticipantTile } from './ParticipantTile';
+import { isParticipantSpeaking, participantTileProps } from './participantTileProps';
+import { GENERATED_VOICE_LABEL, GeneratedVoiceMark } from './GeneratedVoiceMark';
 import { RaisedHandBadge, raisedHandLabel } from './RaisedHandBadge';
 import { gridCols } from './HangoutGrid';
 import { gridFit } from './gridFit';
@@ -188,7 +190,7 @@ export function CallTileRow({
             width={0}
             height={0}
             fluid
-            speaking={p.id === activeSpeakerId}
+            speaking={isParticipantSpeaking(p, activeSpeakerId)}
             highlighted={p.id === highlightedId}
             testId={`${tileTestIdPrefix}-${p.id}`}
             {...(onParticipantClick ? { onParticipantClick } : {})}
@@ -241,16 +243,7 @@ export function CallTileRow({
   const tileNodes = tiles.map((p) => (
     <ParticipantTile
       key={tileKey(p)}
-      id={p.id}
-      displayName={p.displayName}
-      {...(p.avatarUrl ? { avatarUrl: p.avatarUrl } : {})}
-      isMuted={p.isMuted}
-      handRaised={p.handRaised}
-      highlight={p.highlight}
-      access={p.access}
-      isLocal={p.isLocal}
-      isSpeaking={p.id === activeSpeakerId}
-      videoElement={p.videoElement}
+      {...participantTileProps(p, activeSpeakerId)}
       {...(onParticipantClick ? { onClick: () => onParticipantClick(p.id) } : {})}
       className={cn(
         'shrink-0',
@@ -275,19 +268,10 @@ export function CallTileRow({
       >
         <div className="flex max-w-full items-end gap-2 bg-transparent" data-testid={`${testId}-tiles`}>
           {tiles.map((p) =>
-            p.videoElement ? (
+            p.videoElement || p.portraitUrl ? (
               <ParticipantTile
                 key={tileKey(p)}
-                id={p.id}
-                displayName={p.displayName}
-                {...(p.avatarUrl ? { avatarUrl: p.avatarUrl } : {})}
-                isMuted={p.isMuted}
-                handRaised={p.handRaised}
-                highlight={p.highlight}
-                access={p.access}
-                isLocal={p.isLocal}
-                isSpeaking={p.id === activeSpeakerId}
-                videoElement={p.videoElement}
+                {...participantTileProps(p, activeSpeakerId)}
                 {...(onParticipantClick ? { onClick: () => onParticipantClick(p.id) } : {})}
                 // Every card the same: one rounded frame, one shadow, the
                 // media filling it edge to edge. The speaking state is the
@@ -295,7 +279,7 @@ export function CallTileRow({
                 // row must look like two of the same thing.
                 className={cn(
                   'shrink-0 rounded-xl !border-0 shadow-lg ring-2 [&_video]:h-full [&_video]:w-full [&_video]:object-cover [&>*:first-child]:h-full [&>*:first-child]:w-full',
-                  p.id === highlightedId ? 'ring-primary' : p.id === activeSpeakerId ? 'ring-success' : 'ring-white/80',
+                  p.id === highlightedId ? 'ring-primary' : isParticipantSpeaking(p, activeSpeakerId) ? 'ring-success' : 'ring-white/80',
                 )}
                 style={{ width: tileWidth }}
               />
@@ -303,7 +287,7 @@ export function CallTileRow({
               <AvatarBubble
                 key={tileKey(p)}
                 participant={p}
-                speaking={p.id === activeSpeakerId}
+                speaking={isParticipantSpeaking(p, activeSpeakerId)}
                 {...(onParticipantClick ? { onClick: () => onParticipantClick(p.id) } : {})}
               />
             ),
@@ -447,7 +431,7 @@ function DockRow({ all, activeSpeakerId, highlightedId, tileWidth, tileHeight, o
             participant={p}
             width={tileWidth}
             height={tileHeight}
-            speaking={p.id === activeSpeakerId}
+            speaking={isParticipantSpeaking(p, activeSpeakerId)}
             highlighted={p.id === highlightedId}
             testId={`${tileTestIdPrefix}-${p.id}`}
             {...(onParticipantClick ? { onParticipantClick } : {})}
@@ -520,7 +504,7 @@ function DockGallery({ all, activeSpeakerId, highlightedId, tileWidth, tileHeigh
             participant={p}
             width={tileWidth}
             height={tileHeight}
-            speaking={p.id === activeSpeakerId}
+            speaking={isParticipantSpeaking(p, activeSpeakerId)}
             highlighted={p.id === highlightedId}
             testId={`${tileTestIdPrefix}-${p.id}`}
             {...(onParticipantClick ? { onParticipantClick } : {})}
@@ -613,11 +597,13 @@ function DockTileImpl({
   const name = p.isLocal ? 'You' : p.displayName;
   const label = p.ringing
     ? `${p.displayName}, ringing`
-    : `${p.isLocal ? 'You' : p.displayName}${accessSuffix(p.access)}${p.handRaised ? `, ${raisedHandLabel(p.handRaised)!.toLowerCase()}` : ''}${p.highlight ? `, ${p.highlight.label.toLowerCase()}` : ''}${p.isMuted ? ', muted' : ''}${p.screenSharing ? ', sharing screen' : ''}`;
+    : `${p.isLocal ? 'You' : p.displayName}${voiceSuffix(p)}${accessSuffix(p.access)}${p.handRaised ? `, ${raisedHandLabel(p.handRaised)!.toLowerCase()}` : ''}${p.highlight ? `, ${p.highlight.label.toLowerCase()}` : ''}${p.isMuted ? ', muted' : ''}${p.screenSharing ? ', sharing screen' : ''}`;
   return (
     <div
       className={cn(
         'relative shrink-0 overflow-hidden rounded-md text-white',
+        // The generated-voice mark shows its words by the tile's width.
+        p.generatedVoice && '@container',
         fluid && 'aspect-video w-full',
         // Camera off: the soft grey tile with initials (mockup 02), the raised
         // dark surface in dark mode; a live frame sits on the dark video tile.
@@ -641,7 +627,8 @@ function DockTileImpl({
       data-is-muted={p.isMuted ? 'true' : 'false'}
       data-highlighted={highlighted ? 'true' : 'false'}
       data-speaking={speaking ? 'true' : 'false'}
-      data-track-kind={p.videoElement && !p.cameraOff ? 'camera' : 'avatar'}
+      data-track-kind={p.videoElement && !p.cameraOff ? 'camera' : p.portraitUrl ? 'portrait' : 'avatar'}
+      data-generated-voice={p.generatedVoice ? 'true' : undefined}
       data-ringing={p.ringing ? 'true' : undefined}
       data-hand-raised={p.handRaised ? 'true' : undefined}
       data-highlight={p.highlight?.label}
@@ -659,7 +646,9 @@ function DockTileImpl({
           {p.audioElement}
         </div>
       )}
-      {(!p.videoElement || p.cameraOff) && (
+      {(!p.videoElement || p.cameraOff) && (p.portraitUrl ? (
+        <img src={p.portraitUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      ) : (
         <div className="absolute inset-0 flex items-center justify-center">
           <Avatar
             name={p.displayName}
@@ -670,7 +659,7 @@ function DockTileImpl({
             {...(p.ringing ? { className: 'animate-pulse' } : {})}
           />
         </div>
-      )}
+      ))}
       {p.reconnecting && (
         <div className="absolute inset-0 bg-surface-inverse/40" data-testid={`${testId}-reconnecting`} aria-hidden="true" />
       )}
@@ -678,7 +667,14 @@ function DockTileImpl({
           only above it, so the white name clears WCAG AA (4.5:1) over any
           frame: a white video, the light camera-off grey, the dark one. */}
       <div className="absolute inset-x-0 bottom-0 flex items-center gap-1 bg-gradient-to-t from-black/75 from-65% to-transparent px-1.5 pb-1 pt-3 text-xs" data-tile-label="">
-        <span className="min-w-0 flex-1 truncate font-medium">{name}</span>
+        {p.roleLine ? (
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="truncate font-medium">{name}</span>
+            <span className="truncate text-white/80" data-testid={`${testId}-role`}>{p.roleLine}</span>
+          </span>
+        ) : (
+          <span className="min-w-0 flex-1 truncate font-medium">{name}</span>
+        )}
         {p.ringing ? (
           <span className="shrink-0 text-white/80" data-testid={`${testId}-ringing`}>Ringing…</span>
         ) : (
@@ -686,7 +682,13 @@ function DockTileImpl({
             <ParticipantAccessBadge access={p.access} tone="overlay" iconOnly data-testid={`${testId}-access`} />
             <RaisedHandBadge raised={p.handRaised} tone="overlay" data-testid={`${testId}-hand`} />
             {p.screenSharing && <ScreenShareIcon size={13} className="shrink-0" />}
-            {p.isMuted ? <MicOffIcon size={14} className="shrink-0" /> : <MicIcon size={14} className="shrink-0" />}
+            {p.generatedVoice ? (
+              <GeneratedVoiceMark data-testid={`${testId}-generated-voice`} />
+            ) : p.isMuted ? (
+              <MicOffIcon size={14} className="shrink-0" />
+            ) : (
+              <MicIcon size={14} className="shrink-0" />
+            )}
           </>
         )}
       </div>
@@ -719,7 +721,7 @@ function DockTileImpl({
  * wider than the circle.
  */
 function AvatarBubble({ participant: p, speaking, onClick }: { participant: HangoutLayoutParticipant; speaking: boolean; onClick?: () => void }) {
-  const label = `${p.displayName}${p.isLocal ? ' (you)' : ''}${accessSuffix(p.access)}${p.handRaised ? `, ${raisedHandLabel(p.handRaised)!.toLowerCase()}` : ''}${p.highlight ? `, ${p.highlight.label.toLowerCase()}` : ''}${p.isMuted ? ', muted' : ''}`;
+  const label = `${p.displayName}${p.isLocal ? ' (you)' : ''}${voiceSuffix(p)}${accessSuffix(p.access)}${p.handRaised ? `, ${raisedHandLabel(p.handRaised)!.toLowerCase()}` : ''}${p.highlight ? `, ${p.highlight.label.toLowerCase()}` : ''}${p.isMuted ? ', muted' : ''}`;
   return (
     <div
       className={cn(
@@ -751,6 +753,11 @@ function AvatarBubble({ participant: p, speaking, onClick }: { participant: Hang
       )}
     </div>
   );
+}
+
+/** ", Program lead, generated voice": who this is and what their voice is, for a tile's accessible name. */
+function voiceSuffix(p: Pick<HangoutLayoutParticipant, 'roleLine' | 'generatedVoice'>): string {
+  return `${p.roleLine ? `, ${p.roleLine}` : ''}${p.generatedVoice ? `, ${GENERATED_VOICE_LABEL.toLowerCase()}` : ''}`;
 }
 
 /** ", view only" for a tile's accessible name, or "" with full access. */
