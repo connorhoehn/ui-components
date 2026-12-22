@@ -240,7 +240,7 @@ export interface ComputerLabProps {
    * it sends as the bar does. Default true.
    */
   instructionBar?: boolean;
-  /** Workspace, by pane id: flashes the pane's ground once, or slowly for as long as it is `stuck`. */
+  /** Workspace, by pane id: flashes the pane's ground once; `stuck` also keeps an amber edge. */
   panePulse?: Readonly<Record<string, AgentPulse | undefined>>;
   /** With `paneHeader="compact"`: the host's own icon button in a pane's header, always there, left of the time. */
   paneActions?: (pane: LabPaneSpec) => ReactNode;

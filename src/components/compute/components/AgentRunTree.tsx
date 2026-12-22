@@ -35,7 +35,7 @@ export interface AgentRunTreeProps {
   criteria?: readonly AgentCriterion[];
   /** With `criteria`: what `rowActions` is to an agent, for a criterion nobody has yet. */
   criterionActions?: (criterion: AgentCriterion) => ReactNode;
-  /** By node id: flashes the row once, or slowly for as long as it is `stuck`. */
+  /** By node id: flashes the row once; `stuck` also keeps an amber edge. */
   pulse?: Readonly<Record<string, AgentPulse | undefined>>;
   /** Default `Agents`. */
   label?: string;

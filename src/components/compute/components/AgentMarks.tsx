@@ -28,7 +28,7 @@ const PULSE_GAP_MS = 1_000;
 const PULSE_FRESH_MS = 3_000;
 
 /**
- * One soft flash of the ground it lies on, or a slow glow while `stuck`. It
+ * One soft flash of the ground it lies on, or, while `stuck`, a thin edge that stays. It
  * only animates opacity, over the content and out of the pointer's way, so
  * nothing under it is drawn again.
  */
@@ -50,7 +50,7 @@ export function PulseGround({ pulse, className }: { pulse?: AgentPulse | null | 
   if (!shown) return null;
   return (
     <span
-      // A new element starts the animation again; the slow one keeps its rhythm.
+      // A new element starts the animation again; the edge just stays.
       key={shown.kind === 'stuck' ? 'stuck' : `${shown.kind}-${shown.at}`}
       aria-hidden="true"
       data-testid="agent-pulse"

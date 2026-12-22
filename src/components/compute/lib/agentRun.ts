@@ -45,7 +45,7 @@ export interface AgentCriterionStep {
 
 /** A nudge for the eye. A new `at` plays it again. */
 export interface AgentPulse {
-  /** A message arrived; something happened after a quiet spell; or it waits for a person, which repeats until it is taken away. */
+  /** A message arrived; something happened after a quiet spell; or it waits for a person, which keeps an amber edge until it is taken away. */
   kind: 'message' | 'activity' | 'stuck';
   /** When it happened, as `Date.now()`. */
   at: number;
