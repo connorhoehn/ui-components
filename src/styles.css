@@ -2404,7 +2404,6 @@
   box-sizing: border-box;
   --doc-margin: clamp(1rem, 3cqi, 2rem);
   padding: 24px max(var(--doc-margin), (100cqi - var(--doc-column, 60rem)) / 2) 0;
-  line-height: 1.6;
 }
 /* The document reaches the bottom of its view however little is written, and scrolls on past its last line. `cqb` is the
    workspace's own height. A document as tall as its text (`fitHeight="content"`) has nothing to scroll past. */
@@ -2414,19 +2413,16 @@
 }
 [data-fit-height='content'] .doc-page--pageless .ProseMirror { padding-bottom: 24px; }
 
-.doc-page--pageless .ProseMirror p { margin-bottom: 10px; }
-/* Close steps over the 12pt body: the weight says heading, so the size does not have to, and three to four times as much space
-   above one as under it says which text it belongs to. */
-.doc-page--pageless .ProseMirror h1 { font-size: 18pt; line-height: 32px; margin: 30px 0 8px; }
-.doc-page--pageless .ProseMirror h2 { font-size: 14pt; line-height: 26px; margin: 26px 0 6px; }
-.doc-page--pageless .ProseMirror h3 { font-size: 12pt; line-height: 1.6; margin: 20px 0 4px; }
+/* Body text, lists and quotes keep the page's own 12pt on 24px. The headings are close steps over it: the weight says heading,
+   so the size does not have to, and four times as much space above one as under it says which text it belongs to. */
+.doc-page--pageless .ProseMirror h1 { font-size: 18pt; line-height: 32px; margin: 28px 0 8px; }
+.doc-page--pageless .ProseMirror h2 { font-size: 14pt; line-height: 24px; margin: 24px 0 6px; }
+.doc-page--pageless .ProseMirror h3 { font-size: 12pt; line-height: 24px; margin: 18px 0 4px; }
 /* What follows the title is the first thing somebody wrote, not a byline. */
-.doc-page--pageless .ProseMirror > h1:first-child + p { font-size: 16px; color: inherit; margin-bottom: 10px; }
-.doc-page--pageless .ProseMirror :is(ul, ol, blockquote, pre) { margin-bottom: 10px; }
-.doc-page--pageless .ProseMirror ul[data-type='taskList'] li > label { height: 1.6em; }
+.doc-page--pageless .ProseMirror > h1:first-child + p { font-size: 16px; color: inherit; }
 
 /* Light rules and close rows: a table is read across, and the header is told by its weight and one firmer line. */
-.doc-page--pageless .ProseMirror .tableWrapper { margin: 14px 0 18px; }
+.doc-page--pageless .ProseMirror .tableWrapper { margin: 12px 0 16px; }
 .doc-page--pageless .ProseMirror :is(th, td) { padding: 4px 10px; }
 .doc-page--pageless .ProseMirror th { background: none; border-bottom-color: var(--color-paper-ink-subtle); }
 
