@@ -1705,6 +1705,22 @@
 .uic-audio-bar { animation: uic-audio-bar 900ms ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .uic-audio-bar { animation: none; } }
 
+/* FloatingAssistant — two rings that spread from the button while the assistant speaks. With reduced motion there is one, and it stands still. */
+@keyframes uic-assistant-wave {
+  from { transform: scale(1); opacity: 0.55; }
+  to   { transform: scale(1.7); opacity: 0; }
+}
+.uic-assistant-wave {
+  position: absolute; inset: 0; border-radius: 9999px; pointer-events: none;
+  border: 2px solid var(--color-success);
+  animation: uic-assistant-wave 1800ms ease-out infinite;
+}
+.uic-assistant-wave--late { animation-delay: 900ms; }
+@media (prefers-reduced-motion: reduce) {
+  .uic-assistant-wave { animation: none; transform: scale(1.4); opacity: 0.35; }
+  .uic-assistant-wave--late { display: none; }
+}
+
 /* ===========================================================================
    BEGIN: print — the document, on paper
 
