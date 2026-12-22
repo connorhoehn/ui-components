@@ -85,7 +85,7 @@ export interface SheetGridProps {
   /** Cmd or Ctrl with Z, and the toolbar's button. */
   onUndo?: () => void;
   onRedo?: () => void;
-  /** Offers "Apply for everyone" while the view is sorted or filtered. */
+  /** Offers "Apply for everyone" while the view is sorted: this person's order becomes the sheet's. */
   onApplyForEveryone?: () => void;
   /** Nothing can be changed. Sorting, filtering and finding stay, since they are the reader's own view. */
   readOnly?: boolean;

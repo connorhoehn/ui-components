@@ -55,8 +55,3 @@ export function withFilter(filters: readonly SheetFilter[], next: SheetFilter): 
 export function withoutColumnFilters(filters: readonly SheetFilter[], colId: string): SheetFilter[] {
   return filters.filter((filter) => filter.colId !== colId);
 }
-
-/** Whether the view differs from the sheet's own order and rows, the Find text aside. */
-export function isArranged(view: SheetView): boolean {
-  return view.sort.length > 0 || view.filters.length > 0;
-}

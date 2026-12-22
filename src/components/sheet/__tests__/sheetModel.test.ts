@@ -3,7 +3,7 @@ import { evaluatorOf, sheetState, snapshotOf } from '../__fixtures__/localSheet'
 import { kindOf, readDate, readInput, readNumber } from '../columnKinds';
 import { fromTsv, toTsv } from '../sheetClipboard';
 import { cellSource, choicesFrom, clearBlock, fillDown, newColumnTitle, pasteBlock, readBlock, totalsOf } from '../sheetEdits';
-import { filterLabel, isArranged, withFilter } from '../sheetFilters';
+import { filterLabel, withFilter } from '../sheetFilters';
 import { cellAt, geometryOf, scrollToShow } from '../sheetGeometry';
 import { jumpFrom, stepInRect } from '../sheetRange';
 import type { SheetColumn, SheetValue } from '../sheetTypes';
@@ -121,11 +121,6 @@ describe('filters', () => {
 
   it('says a filter in words', () => {
     expect(filterLabel(rate, { colId: 'rate', op: 'gt', value: 100 })).toBe('Day rate is more than 100');
-  });
-
-  it('finding alone arranges nothing that could be applied for everyone', () => {
-    expect(isArranged({ sort: [], filters: [], query: 'x' })).toBe(false);
-    expect(isArranged({ sort: [{ colId: 'rate', dir: 'asc' }], filters: [], query: '' })).toBe(true);
   });
 });
 

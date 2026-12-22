@@ -218,6 +218,8 @@ describe('SheetGrid view', () => {
     await user.type(within(form).getByRole('textbox', { name: 'Value' }), '4{Enter}');
     expect(names()).not.toContain('Chidi Okafor');
     expect(screen.getByTestId('sheet-row-count')).toHaveTextContent(/^\d+ of 12 rows$/);
+    // Hiding rows is this person's own business; only an order can be given to everyone.
+    expect(screen.queryByTestId('sheet-apply')).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Remove: Days a week is more than 4' }));
     expect(names()).toHaveLength(12);
   });

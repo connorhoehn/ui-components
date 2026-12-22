@@ -10,7 +10,7 @@ import { IconButton } from '../ui/IconButton';
 import { RedoIcon, UndoIcon } from '../ui/Icons';
 import Chip from '../shared/Chip';
 import { SearchInput } from '../shared/SearchInput';
-import { filterLabel, isArranged, sortLabel } from './sheetFilters';
+import { filterLabel, sortLabel } from './sheetFilters';
 import type { SheetColumn, SheetView } from './sheetTypes';
 
 export interface SheetToolbarProps {
@@ -57,7 +57,8 @@ export function SheetToolbar({ ref, columns, view, onViewChange, onLeaveFind, on
           </Chip>
         ))}
       </div>
-      {onApplyForEveryone && isArranged(view) && (
+      {/* An order can become the sheet's own; rows left out by a filter are only hidden from this person. */}
+      {onApplyForEveryone && view.sort.length > 0 && (
         <Button size="sm" variant="secondary" className="shrink-0" onClick={onApplyForEveryone} data-testid="sheet-apply">Apply for everyone</Button>
       )}
       {onUndo && <IconButton size="sm" variant="ghost" aria-label="Undo" title="Undo" icon={<UndoIcon size={16} />} onClick={onUndo} />}
