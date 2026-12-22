@@ -289,7 +289,7 @@ function paintOnEdge(ctx: CanvasRenderingContext2D, camera: DiagramCamera, palet
     ctx.stroke();
 }
 
-/** A part that is an icon and a name: the icon's own lines take the state's colour, with a light round them and the words. */
+/** A part that is an icon and a name: the icon's own lines take the state's colour, with a light round them. The words have none: behind two lines it would be a box. */
 function paintOnForm(ctx: CanvasRenderingContext2D, camera: DiagramCamera, palette: TrafficPalette, frame: NodeFrame): void {
     const { node, form, glow } = frame;
     const { zoom } = camera;
@@ -308,17 +308,7 @@ function paintOnForm(ctx: CanvasRenderingContext2D, camera: DiagramCamera, palet
         }
     };
     ctx.strokeStyle = color;
-    if (glow > 0) {
-        light(ctx, color, { spread: 12 * zoom, blur: 18 * zoom, alpha: glow }, icon);
-        for (const words of form.words) {
-            const [x, y] = toScreen(camera, words.x, words.y + words.height / 2);
-            light(ctx, color, { spread: words.height * 0.7 * zoom, blur: 12 * zoom, alpha: glow * 0.45 }, () => {
-                ctx.beginPath();
-                ctx.moveTo(x, y);
-                ctx.lineTo(x + words.width * zoom, y);
-            });
-        }
-    }
+    if (glow > 0) light(ctx, color, { spread: 12 * zoom, blur: 18 * zoom, alpha: glow }, icon);
     if (node.state === 'down') {
         ctx.beginPath();
         for (const line of form.lines) if (line.closed) trace(line.points);

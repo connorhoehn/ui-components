@@ -127,6 +127,8 @@ export interface SharedDiagramProps {
      * corner in the look of the editor's own. It stays clear of the zoom
      * buttons and, on a narrow canvas, of the editor's bottom bar. Give the
      * help button another place than that corner (`helpButton`).
+     * `--diagram-toolbar-end` is how far it stays from the right edge, for a
+     * page with something of its own in that corner; 1rem by default.
      */
     toolbar?: ReactNode;
     /**

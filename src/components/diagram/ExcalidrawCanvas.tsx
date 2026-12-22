@@ -772,7 +772,7 @@ export default function ExcalidrawCanvas({
             {toolbar && (
                 <div className="@container pointer-events-none absolute inset-x-0 bottom-0 z-[5]" data-testid="diagram-toolbar">
                     {/* Excalidraw has a bar of its own along the bottom of a canvas narrower than 730 px. */}
-                    <div className="flex justify-end px-4 pb-20 @min-[730px]:pb-4">
+                    <div className="flex justify-end ps-4 pe-[var(--diagram-toolbar-end,1rem)] pb-20 @min-[730px]:pb-4">
                         <div className="pointer-events-auto min-w-0 max-w-full rounded-lg bg-surface shadow-[0_0_1px_rgb(0_0_0/0.2),0_0_4px_rgb(0_0_0/0.08),0_6px_14px_rgb(0_0_0/0.06)] dark:ring-1 dark:ring-border-subtle">
                             {toolbar}
                         </div>

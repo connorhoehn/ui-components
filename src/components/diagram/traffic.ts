@@ -274,14 +274,14 @@ export type SceneBox = DiagramTrafficNode['box'];
 
 /**
  * What a part's state is drawn on. A part that is an icon with a name has no
- * edge anyone sees, so the state follows the icon's own lines and the words;
- * any other part has it on its edge (`partEdge`).
+ * edge anyone sees, so the state follows the icon's own lines; any
+ * other part has it on its edge (`partEdge`).
  */
 export interface PartForm {
     edge: PartEdge | null;
     /** The icon's lines, in scene units; `closed` for one that ends where it began. */
     lines: ReadonlyArray<{ points: ReadonlyArray<readonly [number, number]>; closed: boolean; width: number }>;
-    /** Where the words are, by their own width and not their element's. */
+    /** Where the words are, by their own width and not their element's: traffic passes under them. */
     words: readonly SceneBox[];
 }
 
