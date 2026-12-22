@@ -34,6 +34,8 @@ export interface SheetRowProps {
   rowId: string;
   row: number;
   height: number;
+  /** How many columns stay while the rest scrolls. */
+  frozen: number;
   snapshot: SheetSnapshot;
   evaluate?: SheetEvaluate;
   readOnly: boolean;
@@ -63,10 +65,14 @@ export function bandOf(rect: SheetRect | null, row: number): SheetBand | null {
 export const cellId = (uid: string, row: number, col: number) => `${uid}-${row}-${col}`;
 export const cellKey = (rowId: string, colId: string) => `${rowId}\n${colId}`;
 
+const FROZEN_LEFT = ['left-(--sheet-gutter)', 'left-(--sheet-left-1)', 'left-(--sheet-left-2)'] as const;
+/** A column that stays in place, and the line after the last of them. */
+export const frozenColumn = (col: number, frozen: number) => cn('sticky z-[2]', FROZEN_LEFT[col], col === frozen - 1 && 'border-r-border-emphasis');
+
 const ALIGN = { left: 'justify-start', right: 'justify-end text-right tabular-nums', center: 'justify-center' } as const;
 
 function SheetRowView({
-  uid, rowId, row, height, snapshot, evaluate, readOnly, activeCol, selected, filling, handleCol, edit, peers, changed, query, menu, commands, onText,
+  uid, rowId, row, height, frozen, snapshot, evaluate, readOnly, activeCol, selected, filling, handleCol, edit, peers, changed, query, menu, commands, onText,
 }: SheetRowProps) {
   const place: CSSProperties = { top: row * height, height };
   return (
@@ -137,7 +143,7 @@ function SheetRowView({
             {...sheetPart('cell')}
             className={cn(
               'group/cell relative min-w-0 cursor-cell select-none border-b border-r border-border-subtle bg-surface text-sm text-text-primary hover:bg-surface-hover',
-              col === 0 && 'sticky left-(--sheet-gutter) z-[2] border-r-border-emphasis font-medium',
+              col < frozen && cn(frozenColumn(col, frozen), 'font-medium'),
               column.readOnly && 'bg-surface-inset text-text-secondary',
               found && 'bg-warning-bg hover:bg-warning-bg',
               problem !== null && 'bg-danger-callout text-danger-fg hover:bg-danger-callout',

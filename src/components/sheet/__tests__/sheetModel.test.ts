@@ -147,4 +147,13 @@ describe('ranges and places', () => {
     expect(scrollToShow(geometry, scroll, { row: 12, col: 0 })).toEqual({ top: 320, left: 200 });
     expect(scrollToShow(geometry, scroll, { row: 2, col: 0 }).top).toBe(64);
   });
+
+  it('keeps the columns it is asked to keep, and only the first where they would take too much of the grid (2.573.0)', () => {
+    const wide = geometryOf(TEAM_COLUMNS, { ownWidths: {}, touch: false, gridWidth: 1400, frozenColumns: 2 });
+    expect(wide.frozenCount).toBe(2);
+    expect(wide.frozen).toBe(wide.edges[2]);
+    expect(cellAt(wide, { top: 0, left: 300, width: 1400, height: 400 }, wide.edges[1] + 5, wide.rowHeight + 5, 100).col).toBe(1);
+    expect(scrollToShow(wide, { top: 0, left: 300, width: 1400, height: 400 }, { row: 0, col: 1 }).left).toBe(300);
+    expect(geometryOf(TEAM_COLUMNS, { ownWidths: {}, touch: true, gridWidth: 360, frozenColumns: 2 }).frozenCount).toBe(1);
+  });
 });

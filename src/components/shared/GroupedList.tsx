@@ -153,6 +153,11 @@ export interface GroupedListGroup {
   defaultOpen?: boolean;
   /** What an open group with no rows says. Default "Nothing here". */
   emptyLabel?: string;
+  /**
+   * No heading row: the rows stand right under the page's own section heading,
+   * always open, and `title` names the list for a screen reader. Since 2.573.0.
+   */
+  hideTitle?: boolean;
 }
 
 export interface GroupedListRow {
@@ -427,8 +432,8 @@ export function GroupedList({
   });
 
   const isOpen = useCallback(
-    (groupId: string) => (isControlled ? openGroups!.includes(groupId) : !collapsed.has(groupId)),
-    [isControlled, openGroups, collapsed],
+    (groupId: string) => (groups.some((g) => g.id === groupId && g.hideTitle) || (isControlled ? openGroups!.includes(groupId) : !collapsed.has(groupId))),
+    [groups, isControlled, openGroups, collapsed],
   );
 
   const setOpen = useCallback(
@@ -466,7 +471,7 @@ export function GroupedList({
   const focusOrder = useMemo<FocusKey[]>(() => {
     const out: FocusKey[] = [];
     visibleGroups.forEach((g) => {
-      out.push(`g:${g.id}`);
+      if (!g.hideTitle) out.push(`g:${g.id}`);
       if (isOpen(g.id)) rowsByGroup.get(g.id)?.forEach((r) => out.push(`r:${r.id}`));
     });
     return out;
@@ -693,13 +698,13 @@ export function GroupedList({
           <section
             data-ui-part=""
             key={group.id}
-            aria-labelledby={headerId}
+            {...(group.hideTitle ? { 'aria-label': group.title } : { 'aria-labelledby': headerId })}
             data-testid={`${testId}-group-${group.id}`}
             data-group-id={group.id}
             data-open={open}
             className={columns ? 'col-span-full grid grid-cols-subgrid' : 'flex flex-col'}
           >
-            <h3
+            {!group.hideTitle && <h3
               // The heading wrapper carries its button's step (or the rail label's), so the
               // element itself never measures the document's 16px beside the rail captions.
               className={cn('m-0 rounded-md', columns && 'col-span-full', labelHeading ? RAIL_GROUP_LABEL : 'text-sm font-semibold', overGroup === group.id && 'bg-primary/8')}
@@ -755,7 +760,7 @@ export function GroupedList({
                   </Chip>
                 )}
               </button>
-            </h3>
+            </h3>}
             <ul
               id={listId}
               data-testid={listId}

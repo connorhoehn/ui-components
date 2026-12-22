@@ -19,6 +19,8 @@ export const RESIZE_STEP = 16;
 // The frozen first column may take this much of the grid's width. On a phone
 // a 260px name column would otherwise leave nothing to scroll.
 const FROZEN_SHARE = 0.4;
+/** The most columns that stay: each needs a class of its own (`sheetFrozen`). */
+export const MAX_FROZEN = 3;
 
 export interface SheetGeometry {
   rowHeight: number;
@@ -28,7 +30,9 @@ export interface SheetGeometry {
   widths: readonly number[];
   /** Each column's left edge in the content, and after the last one the content's width. */
   edges: readonly number[];
-  /** What the gutter and the first column cover while the rest scrolls under them. */
+  /** How many columns stay while the rest scrolls: what was asked for, fewer when they would take more than their share. */
+  frozenCount: number;
+  /** What the gutter and those columns cover. */
   frozen: number;
   /** The CSS `grid-template-columns` every row is drawn with. */
   template: string;
@@ -36,7 +40,7 @@ export interface SheetGeometry {
 
 export function geometryOf(
   columns: readonly SheetColumn[],
-  { ownWidths, touch, gridWidth }: { ownWidths: Readonly<Record<string, number>>; touch: boolean; gridWidth: number },
+  { ownWidths, touch, gridWidth, frozenColumns = 1 }: { ownWidths: Readonly<Record<string, number>>; touch: boolean; gridWidth: number; frozenColumns?: number },
 ): SheetGeometry {
   const gutter = touch ? 48 : 52;
   const widths = columns.map((column, at) => {
@@ -45,13 +49,16 @@ export function geometryOf(
   });
   const edges = [gutter];
   for (const width of widths) edges.push(edges[edges.length - 1] + width);
+  let frozenCount = clamp(frozenColumns, 1, Math.max(1, Math.min(MAX_FROZEN, widths.length)));
+  while (frozenCount > 1 && gridWidth > 0 && edges[frozenCount] > gridWidth * FROZEN_SHARE) frozenCount -= 1;
   return {
     rowHeight: rowHeightFor(touch),
     headerHeight: rowHeightFor(touch),
     gutter,
     widths,
     edges,
-    frozen: gutter + (widths[0] ?? 0),
+    frozenCount,
+    frozen: edges[Math.min(frozenCount, widths.length)],
     template: [gutter, ...widths].map((width) => `${width}px`).join(' '),
   };
 }
@@ -75,7 +82,7 @@ export function scrollToShow(geometry: SheetGeometry, scroll: SheetScroll, { row
     if (cellTop < top) top = cellTop;
     else if (cellTop + geometry.rowHeight > top + shown) top = cellTop + geometry.rowHeight - shown;
   }
-  if (col > 0) {
+  if (col >= geometry.frozenCount) {
     if (geometry.edges[col] - geometry.frozen < left) left = geometry.edges[col] - geometry.frozen;
     else if (geometry.edges[col + 1] > left + scroll.width) {
       left = Math.min(geometry.edges[col + 1] - scroll.width, geometry.edges[col] - geometry.frozen);

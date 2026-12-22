@@ -89,6 +89,13 @@ export interface SheetGridProps {
   onApplyForEveryone?: () => void;
   /** Nothing can be changed. Sorting, filtering and finding stay, since they are the reader's own view. */
   readOnly?: boolean;
+  /**
+   * How many columns stay while the rest scrolls sideways (1 to 3, default 1),
+   * or how to tell from the columns: an id alone does not say which row it is,
+   * so a sheet that starts with one keeps the name beside it too. Fewer stay
+   * where they would take more than 40% of the grid (a phone). Since 2.573.0.
+   */
+  frozenColumns?: number | ((columns: readonly SheetColumn[]) => number);
   /** Names the sheet. */
   'aria-label': string;
   /** The grid fills its container's height; give the container (or this) one. */
@@ -123,6 +130,7 @@ export function SheetGrid({
   onUndo,
   onRedo,
   onApplyForEveryone,
+  frozenColumns = 1,
   readOnly = false,
   'aria-label': label,
   className,
@@ -145,8 +153,8 @@ export function SheetGrid({
   const rowHeight = rowHeightFor(touch);
   const viewport = useSheetViewport(scroller, rowIds.length, rowHeight);
   const geometry = useMemo(
-    () => geometryOf(columns, { ownWidths, touch, gridWidth: viewport.size.width }),
-    [columns, ownWidths, touch, viewport.size.width],
+    () => geometryOf(columns, { ownWidths, touch, gridWidth: viewport.size.width, frozenColumns: typeof frozenColumns === 'function' ? frozenColumns(columns) : frozenColumns }),
+    [columns, ownWidths, touch, viewport.size.width, frozenColumns],
   );
   const selection = useSheetSelection(columns, rowIds);
   const { active, rect } = selection;
@@ -351,6 +359,8 @@ export function SheetGrid({
   const frame = {
     '--sheet-columns': geometry.template,
     '--sheet-gutter': `${geometry.gutter}px`,
+    '--sheet-left-1': `${geometry.edges[1] ?? 0}px`,
+    '--sheet-left-2': `${geometry.edges[2] ?? 0}px`,
   } as CSSProperties;
 
   const onContextMenu = (event: ReactMouseEvent<HTMLElement>) => {
@@ -420,6 +430,7 @@ export function SheetGrid({
           <SheetHeader
             uid={uid}
             columns={columns}
+            frozen={geometry.frozenCount}
             height={geometry.headerHeight}
             view={view}
             readOnly={readOnly}
@@ -443,6 +454,7 @@ export function SheetGrid({
                 rowId={rowId}
                 row={row}
                 height={geometry.rowHeight}
+                frozen={geometry.frozenCount}
                 snapshot={snapshot}
                 evaluate={evaluate}
                 readOnly={readOnly}

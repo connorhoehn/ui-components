@@ -11,7 +11,7 @@ import { useSharedSheet, type UseSharedSheetOptions } from '@connorhoehn/realtim
 import { SheetGrid, type SheetEvaluate, type SheetGridProps } from '../../components/sheet';
 
 export interface SharedSheetProps
-  extends UseSharedSheetOptions, Pick<SheetGridProps, 'readOnly' | 'onActiveCellChange' | 'aria-label' | 'className' | 'data-testid'> {}
+  extends UseSharedSheetOptions, Pick<SheetGridProps, 'readOnly' | 'frozenColumns' | 'onActiveCellChange' | 'aria-label' | 'className' | 'data-testid'> {}
 
 /**
  * A spreadsheet people fill in together, from a Y.Doc and its awareness.

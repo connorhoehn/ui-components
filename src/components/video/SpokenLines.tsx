@@ -38,7 +38,7 @@ export interface SpokenLineItem {
   /** It is being said now. */
   speaking?: boolean;
   /** A file that came with it, or instead of words. */
-  file?: { title: string; onOpen: () => void; /** Nobody has opened it yet. */ isNew?: boolean };
+  file?: { title: string; onOpen: () => void; /** Nobody has opened it yet. */ isNew?: boolean; /** `data-testid` of its button. Default `<testId>-file`. */ testId?: string };
   /** `data-testid` of the line. Default `<testId>-line`. */
   testId?: string;
 }
@@ -77,7 +77,7 @@ export function SpokenLine({ line, onOpen, openLabel = 'Show everything that was
       {onOpen
         ? <button data-ui-part="" type="button" onClick={onOpen} title={openLabel} className={cn(row, 'cursor-pointer rounded-md border-0 bg-transparent px-1 py-0.5 hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-primary')} data-testid={`${testId}-open`}>{body}</button>
         : <div className={cn(row, 'px-1')}>{body}</div>}
-      {line.file && <Button variant="secondary" size="sm" onClick={line.file.onOpen} aria-label={`${openFileLabel} ${line.file.title}`} className="shrink-0" data-testid={`${testId}-file`}>{openFileLabel}</Button>}
+      {line.file && <Button variant="secondary" size="sm" onClick={line.file.onOpen} aria-label={`${openFileLabel} ${line.file.title}`} className="shrink-0" data-testid={line.file.testId ?? `${testId}-file`}>{openFileLabel}</Button>}
     </div>
   );
 }
@@ -110,7 +110,7 @@ export function SpokenLines({ lines, emptyText, 'aria-label': ariaLabel = 'What 
             <span className="flex min-w-0 flex-col items-start gap-1.5">
               <T size="xs" weight="medium" wrap>{line.file.title}</T>
               <span className="flex items-center gap-2">
-                <Button variant="secondary" size="sm" onClick={line.file.onOpen} aria-label={`${openFileLabel} ${line.file.title}`} data-testid={`${testId}-file`}>{openFileLabel}</Button>
+                <Button variant="secondary" size="sm" onClick={line.file.onOpen} aria-label={`${openFileLabel} ${line.file.title}`} data-testid={line.file.testId ?? `${testId}-file`}>{openFileLabel}</Button>
                 {line.file.isNew && <Chip size="xs" tone="accent">New</Chip>}
               </span>
             </span>
