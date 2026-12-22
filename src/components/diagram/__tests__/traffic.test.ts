@@ -6,6 +6,12 @@ import {
     laneSides,
     measureLine,
     placeAlong,
+    arrowLabels,
+    glowOf,
+    nextPulse,
+    partEdge,
+    partForm,
+    pulseMoves,
     planDots,
     sliceLine,
     startDots,
@@ -88,6 +94,27 @@ describe('planDots', () => {
     });
 });
 
+describe('partEdge', () => {
+    const box = { x: 10, y: 20, width: 140, height: 116 };
+    const drawn = { ...box, type: 'rectangle', roughness: 0, roundness: { type: 3, value: 14 } };
+
+    it('lies on a clean shape’s own edge, with that shape’s corners', () => {
+        expect(partEdge([drawn], box)).toEqual({ shape: 'rectangle', radius: 14, gap: 0 });
+        // Excalidraw's own rounding: a quarter of the short side up to 32, and none without roundness.
+        expect(partEdge([{ ...drawn, roundness: { type: 3 } }], box).radius).toBe(29);
+        expect(partEdge([{ ...drawn, roundness: null }], box).radius).toBe(0);
+        expect(partEdge([{ ...drawn, type: 'ellipse' }], box)).toMatchObject({ shape: 'ellipse', gap: 0 });
+    });
+
+    it('runs outside a hand-drawn shape, and round a part made of several', () => {
+        expect(partEdge([{ ...drawn, roughness: 1 }], box)).toEqual({ shape: 'rectangle', radius: 21, gap: 7 });
+        expect(partEdge([{ ...drawn, type: 'diamond' }], box).gap).toBe(7);
+        const several = { shape: 'rectangle', radius: 14, gap: 8 };
+        expect(partEdge([{ ...drawn, height: 60 }], box)).toEqual(several);
+        expect(partEdge([{ ...drawn, isDeleted: true }], box)).toEqual(several);
+    });
+});
+
 describe('advanceDots', () => {
     const line = { length: 400, failing: 0 };
     const [plan] = planDots([{ length: 400, rate: 0.5 }]);
@@ -136,5 +163,79 @@ describe('advanceDots', () => {
         expect(dots.dots).toHaveLength(3);
         advanceDots(dots, { speed: 0, perSecond: 0 }, line, 1 / 60, 3);
         expect(dots.dots).toEqual([]);
+    });
+});
+
+describe('partForm', () => {
+    const wide = (text: string) => text.length * 8;
+    const node = { id: 'p', box: { x: 0, y: 0, width: 144, height: 84 }, load: 0.4, state: 'ok' as const, text: '', elementIds: ['card', 'icon', 'name'] };
+    const card = { id: 'card', type: 'rectangle', x: 40, y: 0, width: 64, height: 84, strokeColor: 'transparent' };
+    const icon = { id: 'icon', type: 'line', x: 50, y: 10, width: 20, height: 20, strokeWidth: 2.5, points: [[0, 0], [20, 0], [20, 20], [0, 0]] as Array<[number, number]> };
+    const name = { id: 'name', type: 'text', x: 0, y: 62, width: 144, height: 18, text: 'Cache', textAlign: 'center' };
+    const on = (...els: Array<{ id: string }>) => new Map(els.map((el) => [el.id, el as never]));
+
+    it('is the icon’s lines and the words where nobody sees the shape', () => {
+        const form = partForm(on(card, icon, name), node, wide);
+        expect(form.edge).toBeNull();
+        expect(form.lines).toEqual([{ points: [[50, 10], [70, 10], [70, 30], [50, 10]], closed: true, width: 2.5 }]);
+        // As wide as the word and in the middle, not as wide as its element.
+        expect(form.words).toEqual([{ x: 52, y: 62, width: 40, height: 18 }]);
+    });
+
+    it('is the edge of a shape somebody drew, and of a part whose elements are not named', () => {
+        expect(partForm(on({ ...card, strokeColor: '#1e1e1e' } as never, icon, name), node, wide).edge).not.toBeNull();
+        expect(partForm(on(card, icon, name), { ...node, elementIds: undefined }, wide).edge).not.toBeNull();
+    });
+});
+
+it('arrowLabels finds the words on arrows and lines where Excalidraw draws them, and not those in a box', () => {
+    const text = (id: string, containerId: string) => ({ id, type: 'text', x: 500, y: 500, width: 40, height: 20, containerId });
+    const arrow = (id: string, points: Array<[number, number]>) => ({ id, type: 'arrow', x: 100, y: 0, width: 9, height: 9, points });
+    const board = [arrow('a', [[0, 0], [200, 100]]), arrow('c', [[0, 0], [50, 80], [200, 0]]), { id: 'b', type: 'rectangle', x: 0, y: 0, width: 9, height: 9 }, text('ta', 'a'), text('tc', 'c'), text('tb', 'b')];
+    // Where the arrow is now, not where the label was last written down.
+    expect(arrowLabels(new Map(board.map((el) => [el.id, el])))).toEqual([
+        { x: 180, y: 40, width: 40, height: 20 },
+        { x: 130, y: 70, width: 40, height: 20 },
+    ]);
+});
+
+describe('the pulse', () => {
+    const glow = (state: 'ok' | 'busy' | 'over' | 'down', from: 'ok' | 'busy' | 'over' | 'down' | null = null) =>
+        (now: number, still = false) => glowOf({ state, since: 0, from }, now, still);
+
+    it('of a part that is well comes once and goes, also when it recovers', () => {
+        for (const well of [glow('ok'), glow('ok', 'over'), glow('ok', 'down')]) {
+            expect(well(500)).toBeGreaterThan(0.6);
+            expect(well(2000)).toBe(0);
+        }
+        // Down from near its limit is not a recovery worth a mark.
+        expect(glow('ok', 'busy')(500)).toBe(0);
+    });
+
+    it('beats twice past the limit for each time near it, on one clock', () => {
+        const beats = (at: (now: number) => number) => {
+            const seen = Array.from({ length: 660 }, (_, i) => at(4400 + i * 10));
+            return seen.filter((v, i) => i > 0 && i < seen.length - 1 && v > seen[i - 1] && v >= seen[i + 1]).length;
+        };
+        expect([beats(glow('busy')), beats(glow('over'))]).toEqual([3, 6]);
+        // A part that came to it later is at the same place in the beat.
+        expect(glowOf({ state: 'over', since: 3000, from: 'ok' }, 9000, false)).toBe(glow('over')(9000));
+    });
+
+    it('flashes as a part goes down and then holds still', () => {
+        expect(glow('down', 'ok')(0)).toBe(1);
+        expect(glow('down', 'ok')(1000)).toBe(glow('down', 'ok')(5000));
+        expect(pulseMoves({ state: 'down', since: 0, from: 'ok' }, 5000)).toBe(false);
+    });
+
+    it('with reduced motion is a still mark on the parts in trouble only', () => {
+        expect(glow('ok')(500, true)).toBe(0);
+        expect(glow('over')(100, true)).toBe(glow('over')(700, true));
+    });
+
+    it('goes on through new numbers in the same state, and starts again with a new one', () => {
+        const first = nextPulse(undefined, 'busy', 10);
+        expect(nextPulse(first, 'busy', 500)).toBe(first);
+        expect(nextPulse(first, 'over', 500)).toEqual({ state: 'over', since: 500, from: 'busy' });
     });
 });

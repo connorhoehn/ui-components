@@ -54,6 +54,11 @@ describe('CanvasPaneLayout', () => {
 });
 
 describe('CanvasPaneLayout inset (NFR #173: pan the selected card out from under the pane)', () => {
+  it('draws no strip for a pane the host closes itself', () => {
+    render(<CanvasPaneLayout width={1000} foldable={false} pane={<p>pane</p>}><p>canvas</p></CanvasPaneLayout>);
+    expect(screen.queryByTestId('canvas-pane-layout-handle')).toBeNull();
+    expect(screen.getByText('pane')).toBeInTheDocument();
+  });
   it('tells the canvas how much an overlay covers', () => {
     render(<CanvasPaneLayout width={579} pane={<p>pane</p>}><Inset /></CanvasPaneLayout>);
     expect(screen.getByTestId('inset')).toHaveTextContent('280');
