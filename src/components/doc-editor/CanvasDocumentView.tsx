@@ -356,8 +356,8 @@ export interface CanvasDocumentViewProps {
    * pass `false`.
    */
   showRuler?: boolean;
-  /** Forwarded to the toolbar: `compact` for a document shown inside something else. */
-  toolbarDensity?: 'full' | 'compact';
+  /** Forwarded to the toolbar: `compact` for a document shown inside something else, `slim` for one 40px row (what `pageless` takes by itself). */
+  toolbarDensity?: 'full' | 'slim' | 'compact';
   /**
    * The word-count / zoom bar along the bottom. Off for an embedded pane, and
    * off on a page whose zoom lives in the toolbar's ⋯ overflow instead — with
@@ -478,6 +478,18 @@ export interface CanvasDocumentViewProps {
    */
   paginate?: boolean;
   /**
+   * The document without paper (since NEXT): one white surface to every edge, no sheet, shadow, page breaks or ruler, for a
+   * view that gives its whole room to the writing. The text is one centred column that takes the room there is up to 60rem
+   * (`--doc-column` to change it), all but small margins in a narrower view; tables and pictures may fill it. The empty space
+   * beside and below the text belongs to the document: a click there puts the caret at the nearest place, and the page scrolls
+   * past its last line. Headings, tables and spacing are set for writing (styles.css, "Pageless").
+   *
+   * It decides the page's own settings itself: `paginate`, `showRuler`, `pageMargin` and the zoom do nothing here. The toolbar
+   * is the `slim` one unless `toolbarDensity` says otherwise. The data is the same: a document written pageless opens on pages
+   * and the other way round.
+   */
+  pageless?: boolean;
+  /**
    * Flips `gutterVisible`. Its absence means no toggle is offered at all,
    * which is the right default for a read-only embed with no place to store
    * the answer.
@@ -535,7 +547,8 @@ export default function CanvasDocumentView({
   onHoverGutterItem,
   gutterVisible = true,
   showRuler: requestedRuler = true,
-  toolbarDensity = 'full',
+  pageless = false,
+  toolbarDensity = pageless ? 'slim' : 'full',
   showStatusBar = true,
   zoomMode = 'remembered',
   initialZoom,
@@ -553,10 +566,10 @@ export default function CanvasDocumentView({
   onEditorReady,
   'data-testid': testId = 'canvas-document',
 }: CanvasDocumentViewProps) {
-  const readingPane = !editable && readingPresentation === 'pane';
-  const paginate = requestedPagination && !readingPane;
+  const readingPane = !editable && !pageless && readingPresentation === 'pane';
+  const paginate = requestedPagination && !readingPane && !pageless;
   const showOutline = requestedOutline && !readingPane;
-  const showRuler = requestedRuler && !readingPane;
+  const showRuler = requestedRuler && !readingPane && !pageless;
   // Display scale of the sheet. CSS `zoom` rather than a transform: it scales
   // the LAYOUT box, so the workspace scrolls the right distance and the sheet
   // reserves the space it visually occupies. A transform would paint a larger
@@ -673,7 +686,7 @@ export default function CanvasDocumentView({
     // an 816px sheet in a 1576px workspace.
   }, [showGutter, showOutline, isCanvas, body]);
 
-  const zoom = readingPane ? 1 : zoomSetting === ZOOM_FIT ? fitZoom : zoomSetting;
+  const zoom = readingPane || pageless ? 1 : zoomSetting === ZOOM_FIT ? fitZoom : zoomSetting;
   const fitActive = zoomSetting === ZOOM_FIT;
 
   // The ruler measures the sheet by MEASURING it, not by predicting it.
@@ -918,10 +931,10 @@ export default function CanvasDocumentView({
   // `fit` mode has no choice to offer, so nothing is passed there.
   const zoomControl = useMemo<DocumentZoomControl | null>(
     () =>
-      showStatusBar || zoomMode === 'fit'
+      showStatusBar || zoomMode === 'fit' || pageless
         ? null
         : { zoom, fitActive, steps: ZOOM_STEPS, onZoomChange: setZoom, onFitWidth: setFitWidth },
-    [showStatusBar, zoomMode, zoom, fitActive, setZoom, setFitWidth],
+    [showStatusBar, zoomMode, pageless, zoom, fitActive, setZoom, setFitWidth],
   );
 
   // A ref, so a host passing an inline arrow does not re-fire this every render.
@@ -997,7 +1010,10 @@ export default function CanvasDocumentView({
               // edges are the composer card's. A fixed px-3 left the composer
               // 3px inside the toolbar on each side (visual audit
               // dock-aligned-with-toolbar, page editor and Folders).
-              className={framed
+              // Pageless, the row is part of the same white surface, whatever the host's own background is.
+              className={pageless
+                ? 'bg-paper'
+                : framed
                 ? undefined
                 : toolbarStyle === 'card'
                 ? 'bg-workspace px-[var(--dock-inset,1rem)] pb-2 pt-2'
@@ -1017,10 +1033,10 @@ export default function CanvasDocumentView({
                   Word processors put the toolbar across the whole chrome for
                   this reason — the sheet is centred beneath it, the controls are
                   not. */}
-              <div className={framed ? 'w-full' : toolbarStyle === 'card' ? 'w-full rounded-lg border border-border bg-surface shadow-sm' : 'w-full px-3'} data-toolbar-style={toolbarStyle}>
+              <div className={framed || pageless ? 'w-full' : toolbarStyle === 'card' ? 'w-full rounded-lg border border-border bg-surface shadow-sm' : 'w-full px-3'} data-toolbar-style={pageless ? 'bar' : toolbarStyle}>
                 <DocumentToolbar
                   density={toolbarDensity}
-                  {...(toolbarStyle === 'card' ? { extras: 'overflow' as const } : {})}
+                  {...(toolbarStyle === 'card' && !pageless ? { extras: 'overflow' as const } : {})}
                   editor={editor}
                   actions={toolbarActions}
                   // Passed even when the gutter is hidden — that is precisely
@@ -1042,7 +1058,7 @@ export default function CanvasDocumentView({
               // beside the card.
               <div
                 data-testid={`${testId}-find-row`}
-                className={framed ? 'flex justify-end pt-2' : 'flex justify-end bg-workspace px-[var(--dock-inset,1rem)] pb-2 pt-2'}
+                className={pageless ? 'flex justify-end border-b border-border bg-paper px-3 py-1.5' : framed ? 'flex justify-end pt-2' : 'flex justify-end bg-workspace px-[var(--dock-inset,1rem)] pb-2 pt-2'}
               >
                 <DocumentFindBar
                   editor={editor}
@@ -1181,7 +1197,7 @@ export default function CanvasDocumentView({
           // `overflow-x-auto`: a page zoomed past the width of the workspace
           // has to be scrollable to, not squeezed into it.
           data-reading-presentation={readingPane ? 'pane' : 'page'}
-          className={cn('@container rounded-lg bg-workspace overflow-x-auto', fitHeight === 'content' ? 'h-auto' : 'overflow-y-auto', fitHeight === 'parent' && 'min-h-0 flex-1')}
+          className={cn(pageless ? 'doc-workspace--pageless bg-paper overflow-x-hidden' : '@container rounded-lg bg-workspace overflow-x-auto', fitHeight === 'content' ? 'h-auto' : 'overflow-y-auto', fitHeight === 'parent' && 'min-h-0 flex-1')}
           style={fitHeight === 'parent' || fitHeight === 'content' || workspaceHeight === null ? undefined : { height: workspaceHeight }}
         >
           {/* Chrome, not paper: the toolbar is themed and goes dark, while the
@@ -1236,7 +1252,7 @@ export default function CanvasDocumentView({
               data-testid={`${testId}-below-ruler`}
               // Opaque workspace behind the bar so the page scrolling under
               // it does not show through the padding while it is pinned.
-              className="sticky top-[var(--uic-canvas-toolbar-h,0px)] z-10 bg-workspace px-2 pt-2 pb-1 sm:px-6"
+              className={cn('sticky top-[var(--uic-canvas-toolbar-h,0px)] z-10 px-2 pt-2 pb-1 sm:px-6', pageless ? 'bg-paper' : 'bg-workspace')}
             >
               {belowRuler}
             </div>
@@ -1260,7 +1276,7 @@ export default function CanvasDocumentView({
             // the toolbar above it; every word processor draws it a few pixels
             // clear of the paper's top edge. Bottom padding is untouched — the
             // page still needs room to end in.
-            className={cn(
+            className={pageless ? cn('flex', showOutline && 'pl-4', showGutter && 'pr-4') : cn(
               readingPane ? 'flex px-2 pb-4' : 'flex px-2 pb-4 sm:px-6 sm:pb-8',
               readingPane ? 'pt-3' : showRuler ? 'pt-2 sm:pt-3' : 'pt-4 sm:pt-8',
               (showGutter || showOutline) && 'gap-3 sm:gap-6',
@@ -1282,7 +1298,7 @@ export default function CanvasDocumentView({
               than a fixed width: on a window too narrow to afford it the
               spacer collapses instead of squeezing the page, which is the
               same priority the row's padding already follows. */}
-          {showGutter && !showOutline && (
+          {showGutter && !showOutline && !pageless && (
             <div aria-hidden data-testid={`${testId}-rail-spacer`} className="flex-1 max-w-[280px]" />
           )}
 
@@ -1345,13 +1361,14 @@ export default function CanvasDocumentView({
             // else inside a `zoom`ed box.
             style={canvasPaperStyle(zoom, paginate ? pageCount * PAGE_HEIGHT : null)}
             className={cn(
-              'doc-page @container mx-auto bg-paper text-paper-ink shadow-[0_1px_3px_rgba(60,64,67,0.15),0_4px_12px_rgba(60,64,67,0.15)]',
+              'doc-page @container bg-paper text-paper-ink',
+              pageless ? 'doc-page--pageless' : 'mx-auto shadow-[0_1px_3px_rgba(60,64,67,0.15),0_4px_12px_rgba(60,64,67,0.15)]',
               // Hand-authored in styles.css, NOT a utility class: it carries
               // the whole baseline grid, and the consuming app has no Tailwind
               // build to generate anything this package did not already ship.
               paginate && 'doc-page--paginated',
               readingNavigation && !editable && 'doc-page--reading',
-              !readingPane && 'min-h-[1056px]',
+              !readingPane && !pageless && 'min-h-[1056px]',
               // At 100% the sheet stays responsive: it gives way on a narrow
               // window rather than forcing a sideways scroll to read a
               // paragraph. Zoomed, it takes its true width and the workspace
@@ -1359,7 +1376,7 @@ export default function CanvasDocumentView({
               // it clamped the page to the space available and the text column
               // narrowed instead of the page growing. That is resizing a
               // window, not zooming a document.
-              readingPane ? 'w-full min-w-0' : zoom === 1 ? 'w-full max-w-[816px]' : 'w-[816px] shrink-0',
+              readingPane || pageless ? 'w-full min-w-0' : zoom === 1 ? 'w-full max-w-[816px]' : 'w-[816px] shrink-0',
             )}
           >
             {/* The margin lives one level IN, because `cqi` asks the nearest
@@ -1380,9 +1397,10 @@ export default function CanvasDocumentView({
               aria-label="Document content"
               className={cn(
                 'doc-page__body',
-                readingPane ? 'px-5 py-6' : 'py-8 sm:py-10 lg:py-12',
+                // Pageless, the margin is the editor's own padding, so a click in it is a click in the document.
+                pageless ? null : readingPane ? 'px-5 py-6' : 'py-8 sm:py-10 lg:py-12',
                 // 11.76cqi is 96px on an 816px sheet; 8.82cqi is 72px.
-                !readingPane && (pageMargin === 'narrow' ? 'px-[8.82cqi]' : 'px-[11.76cqi]'),
+                !readingPane && !pageless && (pageMargin === 'narrow' ? 'px-[8.82cqi]' : 'px-[11.76cqi]'),
               )}
             >
             <TiptapEditor
@@ -1396,6 +1414,7 @@ export default function CanvasDocumentView({
               // The page owns the surface: no widget border, no imposed ink.
               chrome="none"
               hideToolbar
+              pageless={pageless}
               onEditorReady={(e) => { setEditor(e); onEditorReady?.(e); }}
             />
             </div>
@@ -1412,7 +1431,7 @@ export default function CanvasDocumentView({
             {/* The same counterweight, mirrored: an outline on the left with
                 no gutter on the right pushes the page off-centre the other
                 way. */}
-            {showOutline && !showGutter && (
+            {showOutline && !showGutter && !pageless && (
               <div aria-hidden data-testid={`${testId}-rail-spacer`} className="flex-1 max-w-[280px]" />
             )}
           </div>
@@ -1424,7 +1443,7 @@ export default function CanvasDocumentView({
             className="sticky bottom-0 z-10"
             wordCount={wordCount}
             zoom={zoom}
-            onZoomChange={readingPane || zoomMode === 'fit' ? undefined : setZoom}
+            onZoomChange={readingPane || pageless || zoomMode === 'fit' ? undefined : setZoom}
             fitActive={fitActive}
             onFitWidth={setFitWidth}
             data-testid={`${testId}-status-bar`}

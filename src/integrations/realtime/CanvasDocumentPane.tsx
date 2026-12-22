@@ -130,6 +130,8 @@ export interface CanvasDocumentPaneProps {
   notices?: ReactNode;
   /** Rendered inside the image provider after the canvas — a context panel, say. */
   children?: ReactNode;
+  /** The document without paper: one white surface, a centred column, one slim toolbar row. See `CanvasDocumentView`'s `pageless`. */
+  pageless?: boolean;
   /** Pass-through to the view; overrides the pane's defaults. */
   viewProps?: Partial<Omit<CanvasDocumentViewProps, 'isCanvas' | 'body' | 'ydoc' | 'provider' | 'user' | 'editable' | 'extensions' | 'renderFrame'>>;
   onEditorReady?: (editor: unknown) => void;
@@ -151,7 +153,7 @@ export function createCanvasDocumentPane(rm: CanvasDocumentPaneModules): CanvasD
   return function CanvasDocumentPane(props: CanvasDocumentPaneProps) {
     const {
       documentId, tenant, userId, userName, userColor = 'teal', canEdit, editing = true, extensions,
-      loadImage, isProtectedImage, uploadImage, onPendingChange, notices, children, viewProps,
+      loadImage, isProtectedImage, uploadImage, onPendingChange, notices, children, pageless, viewProps,
       onEditorReady, loadingLabel = 'Loading collaborative document…', layout, keyPrefix,
     } = props;
     const gateway = rm.useGateway();
@@ -284,6 +286,7 @@ export function createCanvasDocumentPane(rm: CanvasDocumentPaneModules): CanvasD
       <DocumentImageProvider loadImage={loadImage} {...(isProtectedImage ? { requiresAuthentication: isProtectedImage } : {})}>
         <CanvasDocumentView
           {...VIEW_DEFAULTS}
+          {...(pageless ? { pageless } : {})}
           {...viewProps}
           key={doc.docVersion}
           isCanvas body={canvas.body} ydoc={doc.ydoc!} provider={doc.provider} user={user}

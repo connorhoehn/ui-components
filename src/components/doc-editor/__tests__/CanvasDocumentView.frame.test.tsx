@@ -151,3 +151,48 @@ describe('CanvasDocumentView — renderFrame', () => {
     expect(screen.queryByTestId('canvas-document-toolbar')).toBeNull();
   });
 });
+
+describe('CanvasDocumentView: pageless', () => {
+  const toolbarProps = () => (globalThis as unknown as { __canvasToolbarProps: Record<string, unknown> }).__canvasToolbarProps;
+
+  it('draws no sheet, ruler, page break or desk, whatever the page settings say', () => {
+    renderView({ pageless: true, showRuler: true, paginate: true, pageMargin: 'narrow', toolbarStyle: 'card' });
+    const paper = screen.getByTestId('canvas-document-paper');
+    expect(paper).toHaveClass('doc-page--pageless');
+    expect(paper.className).not.toMatch(/shadow|max-w-|min-h-\[1056px\]|doc-page--paginated/);
+    expect(paper).not.toHaveAttribute('data-page-count');
+    expect(screen.queryByTestId('canvas-document-ruler-row')).toBeNull();
+    const workspace = screen.getByTestId('canvas-document-workspace');
+    expect(workspace).toHaveClass('bg-paper');
+    expect(workspace.className).not.toContain('bg-workspace');
+  });
+
+  it('leaves the margin to the editor, so a click beside the text is a click in the document', () => {
+    renderView({ pageless: true });
+    expect(screen.getByTestId('canvas-document-page-row').className).not.toMatch(/\bp[xytb]?-/);
+    expect(screen.getByTestId('canvas-document-body').className).not.toMatch(/\bp[xytb]?-/);
+  });
+
+  it('takes the slim toolbar with no zoom, unless the host asks for another', () => {
+    renderView({ pageless: true, showStatusBar: false, toolbarStyle: 'card' });
+    expect(toolbarProps()).toMatchObject({ density: 'slim' });
+    expect(toolbarProps()).not.toHaveProperty('zoomControl');
+    expect(toolbarProps()).not.toHaveProperty('extras');
+    cleanup();
+    renderView({ pageless: true, toolbarDensity: 'compact' });
+    expect(toolbarProps()).toMatchObject({ density: 'compact' });
+  });
+
+  it('is read at its own size: a zoom remembered from a paged document is not used', () => {
+    window.localStorage.setItem('uic:canvas-document:zoom', '1.5');
+    renderView({ pageless: true });
+    expect(screen.getByTestId('canvas-document-paper').getAttribute('style') ?? '').not.toContain('zoom');
+  });
+
+  it('off by default: a paged document keeps its sheet and its toolbar', () => {
+    renderView();
+    expect(screen.getByTestId('canvas-document-paper')).not.toHaveClass('doc-page--pageless');
+    expect(screen.getByTestId('canvas-document-workspace')).toHaveClass('bg-workspace');
+    expect(toolbarProps()).toMatchObject({ density: 'full' });
+  });
+});

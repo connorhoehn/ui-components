@@ -37,7 +37,7 @@ import {
 import type { DocumentZoomControl } from './DocumentStatusBar';
 import {
   BulletListIcon, ChecklistIcon, ChevronIcon, CodeIcon, HighlighterIcon, ImageIcon, LinkIcon, ListStyleIcon,
-  ItalicIcon, MoreIcon, NumberedListIcon, RedoIcon, UndoIcon,
+  ItalicIcon, MinusIcon, MoreIcon, NumberedListIcon, RedoIcon, UndoIcon,
 } from '../ui/Icons';
 
 export interface DocumentToolbarProps {
@@ -92,8 +92,13 @@ export interface DocumentToolbarProps {
    * chat's side pane, a card. Undo/redo, the inline marks, lists and link;
    * no typefaces, colours, alignment, tables or images. Those still exist
    * (the full page has them), they are just not what a reading pane is for.
+   *
+   * `slim` (since NEXT) is the full bar on one 40px row, for a page that gives its height to the writing: the small control
+   * size, pickers with no box around them, and the hairline under the row is part of the 40px. Everything sits on the row while
+   * it fits, and what does not is behind ⋯. The font and size pickers show what the text at the caret is really set in
+   * ("Arial", "12") instead of "Default" and "Size".
    */
-  density?: 'full' | 'compact';
+  density?: 'full' | 'slim' | 'compact';
   /**
    * How much of the bar fits on ONE row. `auto` (the default) measures the
    * bar's own box and picks `wide` / `medium` / `narrow` — see
@@ -163,10 +168,17 @@ const SizeContext = createContext<DocumentToolbarSize>('wide');
  * editor's toolbar reads at. The compact bar in a chat pane keeps 28px.
  */
 const RoomyContext = createContext(false);
+/** True on a `slim` bar: 28px controls like the compact one, with 16px glyphs and a tint, not a fill, for what is on. */
+const SlimContext = createContext(false);
 const BTN_ROOMY = 'h-9 min-w-8 px-1.5 rounded-md text-sm';
 const BTN_COMPACT = 'h-7 min-w-7 px-1.5 rounded text-xs';
+const BTN_SLIM = 'h-7 min-w-7 px-1 rounded-md text-sm';
 /** Glyph size for a drawn icon in the bar. */
-const useGlyph = () => (useContext(RoomyContext) ? 18 : 14);
+const useGlyph = () => {
+  const roomy = useContext(RoomyContext);
+  const slim = useContext(SlimContext);
+  return roomy ? 18 : slim ? 16 : 14;
+};
 
 /**
  * The bar's current layout, for whatever a host renders into `actions`.
@@ -203,6 +215,8 @@ const TUCK_ORDER: readonly ToolbarGroup[] = ['clear', 'shape', 'insert', 'indent
 const ALWAYS_OVERFLOW: ReadonlySet<ToolbarGroup> = new Set(['indent', 'shape', 'insert', 'clear']);
 /** `extras="overflow"`: what folds as the row narrows, first to go first. */
 const OVERFLOW_TUCK_ORDER: readonly ToolbarGroup[] = ['image', 'colour', 'listsExtra', 'marksExtra', 'selects'];
+/** `density="slim"`: what folds as the row narrows. A table is part of writing a plan, so it goes after the colours. */
+const SLIM_TUCK_ORDER: readonly ToolbarGroup[] = ['clear', 'indent', 'shape', 'image', 'colour', 'listsExtra', 'marksExtra', 'insert', 'selects'];
 const INLINE_GROUPS: Record<DocumentToolbarSize, ReadonlySet<ToolbarGroup>> = {
   wide: new Set(EVERY_GROUP),
   medium: new Set(['selects']),
@@ -246,6 +260,51 @@ const BLOCK_OPTIONS = [
   { value: 'blockquote', label: 'Quote' },
   { value: 'codeBlock', label: 'Code block' },
 ];
+
+/** The first face of a CSS font stack, as a person would name it. */
+function faceName(stack: string): string {
+  const first = (stack.split(',')[0] ?? '').trim().replace(/^["']|["']$/g, '');
+  if (/^(ui-|system-ui|-apple-system|BlinkMacSystemFont|sans-serif$)/i.test(first)) return 'System font';
+  return first;
+}
+
+/** CSS pixels as the points a size picker counts in: 16px is 12. Empty when there is no size to read. */
+function pointsOf(size: string): string {
+  const px = Number.parseFloat(size);
+  return Number.isFinite(px) && px > 0 ? String(Number((px * 0.75).toFixed(1))) : '';
+}
+
+/**
+ * What the caret's block is set in when nobody chose anything: the page's own typography, read off the page. It is what
+ * "Default" stands for, and the slim bar says it. Null where there is no layout to read.
+ */
+function pageType(editor: Editor): { face: string; points: string } | null {
+  try {
+    const { node } = editor.view.domAtPos(editor.state.selection.from);
+    const el = node instanceof Element ? node : node.parentElement;
+    const block = el?.closest('p, h1, h2, h3, h4, h5, h6, pre, blockquote, li, td, th') ?? el;
+    if (!block) return null;
+    const css = getComputedStyle(block);
+    return { face: faceName(css.fontFamily), points: pointsOf(css.fontSize) };
+  } catch {
+    return null; // an editor whose view is not mounted yet
+  }
+}
+
+/**
+ * The picker's options with "nothing chosen" named by what it gives, in the place of the option that reads the same, and a
+ * choice the list does not have added to it.
+ */
+function realOptions(options: readonly { value: string; label: string }[], own: string, chosen: string, name: (value: string) => string) {
+  if (!own && !chosen) return [...options];
+  const rest = options.filter((o) => o.value !== '');
+  const none = own ? { value: '', label: own, description: 'Default' } : options[0]!;
+  const twin = rest.findIndex((o) => o.label === own && o.value !== chosen);
+  const listed = twin < 0 ? [none, ...rest] : rest.map((o, i) => (i === twin ? none : o));
+  return chosen && !rest.some((o) => o.value === chosen) ? [...listed, { value: chosen, label: name(chosen) }] : listed;
+}
+/** A size mark as the picker writes it: "18pt" is 18, "20px" is 15. */
+const sizeName = (size: string) => (/pt$/.test(size) ? String(Number.parseFloat(size)) : /px$/.test(size) ? pointsOf(size) : size);
 
 /** What the cursor is sitting in, as a BLOCK_OPTIONS value. */
 function currentBlock(editor: Editor): string {
@@ -296,6 +355,22 @@ function has(editor: Editor, command: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** The slim bar's drawings for what the older bars write as a character. */
+const Stroke = ({ size = 16, children }: { size?: number; children: ReactNode }) => (
+  <svg width={size} height={size} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{children}</svg>
+);
+const TableGlyph = ({ size }: { size?: number }) => <Stroke size={size}><rect x="2" y="2.75" width="12" height="10.5" rx="1.25" /><path d="M2 6.25h12M2 9.75h12M8 6.25v7" /></Stroke>;
+const IndentGlyph = ({ size }: { size?: number }) => <Stroke size={size}><path d="M2.5 3.5h11M7.5 8h6M2.5 12.5h11M2.5 6l2 2-2 2" /></Stroke>;
+const OutdentGlyph = ({ size }: { size?: number }) => <Stroke size={size}><path d="M2.5 3.5h11M7.5 8h6M2.5 12.5h11M4.5 6l-2 2 2 2" /></Stroke>;
+const ClearGlyph = ({ size }: { size?: number }) => <Stroke size={size}><path d="M3.5 3.5h9M8 3.5 6.5 12.5M4.5 12.5h4M10.5 9.5l3 3M13.5 9.5l-3 3" /></Stroke>;
+
+/** The caret of a control that opens something. */
+function MenuCaret() {
+  return useContext(SlimContext)
+    ? <ChevronIcon size={10} aria-hidden="true" />
+    : <span aria-hidden className="text-[8px] leading-none">▾</span>;
 }
 
 /** A drawn icon at the bar's glyph size. */
@@ -369,6 +444,7 @@ function ToolButton({
   btn, editor, testId, active,
 }: { btn: MarkButton; editor: Editor; testId: string; active: boolean }) {
   const roomy = useContext(RoomyContext);
+  const slim = useContext(SlimContext);
   return (
     <button
       data-ui-part=""
@@ -386,8 +462,8 @@ function ToolButton({
       {...activate(() => btn.run(editor))}
       className={cn(
         'inline-flex items-center justify-center font-semibold cursor-pointer border-none',
-        roomy ? BTN_ROOMY : BTN_COMPACT,
-        active ? 'bg-primary text-on-primary' : 'bg-transparent text-text-secondary hover:bg-surface-hover',
+        roomy ? BTN_ROOMY : slim ? BTN_SLIM : BTN_COMPACT,
+        active ? (slim ? 'bg-primary-bg text-primary-fg' : 'bg-primary text-on-primary') : 'bg-transparent text-text-secondary hover:bg-surface-hover',
       )}
     >
       {btn.label}
@@ -715,6 +791,7 @@ function ColorMenu({
 }) {
   const { open, close, wrapRef, triggerProps, menuProps, itemProps } = useToolMenu();
   const roomy = useContext(RoomyContext);
+  const slim = useContext(SlimContext);
 
   const apply = (value: string | null) => {
     const chain = editor.chain().focus() as never as Record<string, (v?: string) => { run: () => void }>;
@@ -736,7 +813,7 @@ function ColorMenu({
         {...triggerProps}
         className={cn(
           'inline-flex items-center justify-center gap-1 cursor-pointer border-none leading-none',
-          roomy ? 'h-9 rounded-md px-1.5 text-[16px] font-semibold' : 'h-7 rounded px-1.5 text-xs',
+          roomy ? 'h-9 rounded-md px-1.5 text-[16px] font-semibold' : slim ? 'h-7 min-w-7 rounded-md px-1 text-sm font-semibold' : 'h-7 rounded px-1.5 text-xs',
           open ? 'bg-surface-hover text-text-primary' : 'bg-transparent text-text-secondary hover:bg-surface-hover',
         )}
       >
@@ -749,7 +826,7 @@ function ColorMenu({
             aria-hidden
             data-testid={`${testId}-current`}
             className={cn('rounded-sm border border-border', roomy ? 'h-1 w-[18px]' : 'h-[3px] w-3.5')}
-            style={{ background: current || (roomy && setCmd === 'setColor' ? 'var(--color-text-primary)' : 'transparent') }}
+            style={{ background: current || ((roomy || slim) && setCmd === 'setColor' ? 'var(--color-text-primary)' : 'transparent') }}
           />
         </span>
         {roomy && setCmd === 'setColor' && <ChevronIcon size={12} aria-hidden="true" />}
@@ -838,6 +915,7 @@ const TABLE_EDITS: { key: string; label: string; cmd: string }[] = [
 function TableMenu({
   editor, inTable, testId,
 }: { editor: Editor; inTable: boolean; testId: string }) {
+  const slim = useContext(SlimContext);
   const { open, close, wrapRef, triggerProps, menuProps, itemProps } = useToolMenu();
 
   const run = (cmd: string) => {
@@ -872,8 +950,8 @@ function TableMenu({
           open ? 'bg-surface-hover text-text-primary' : 'bg-transparent text-text-secondary hover:bg-surface-hover',
         )}
       >
-        <span aria-hidden>▦</span>
-        <span aria-hidden className="text-[8px] leading-none">▾</span>
+        {slim ? <Glyph icon={TableGlyph} /> : <span aria-hidden>▦</span>}
+        <MenuCaret />
       </button>
 
       {open && (
@@ -951,6 +1029,7 @@ function ListStyleMenu({
 }) {
   const { open, close, wrapRef, triggerProps, menuProps, itemProps } = useToolMenu();
   const roomy = useContext(RoomyContext);
+  const slim = useContext(SlimContext);
   const apply = (style: ListStyle) => {
     (editor.chain().focus() as never as Record<string, (v: string) => { run: () => void }>)['setListStyle']!(style).run();
     close();
@@ -968,7 +1047,7 @@ function ListStyleMenu({
         className={cn(
           'inline-flex items-center justify-center gap-0.5 cursor-pointer border-none',
           roomy ? 'h-9 rounded-md' : 'h-7 rounded',
-          btn ? 'w-4 px-0' : roomy ? 'px-2' : 'px-1.5',
+          btn ? (slim ? 'w-3.5 px-0' : 'w-4 px-0') : roomy ? 'px-2' : 'px-1.5',
           open ? 'bg-surface-hover text-text-primary' : 'bg-transparent text-text-secondary hover:bg-surface-hover',
           !btn && !open && active && 'text-text-primary',
         )}
@@ -1063,7 +1142,7 @@ function AlignMenu({
         )}
       >
         <AlignIcon align={current} />
-        <span aria-hidden className="text-[8px] leading-none">▾</span>
+        <MenuCaret />
       </button>
 
       {open && (
@@ -1139,7 +1218,7 @@ function LineSpacingMenu({
         )}
       >
         <LineSpacingIcon />
-        <span aria-hidden className="text-[8px] leading-none">▾</span>
+        <MenuCaret />
       </button>
 
       {open && (
@@ -1243,11 +1322,13 @@ function AlignIcon({ align }: { align: 'left' | 'center' | 'right' | 'justify' }
  * line is painted.
  */
 function Divider() {
+  const roomy = useContext(RoomyContext);
+  const slim = useContext(SlimContext);
   return (
     <span
       aria-hidden
       data-divider="true"
-      className={cn('w-px shrink-0 self-center bg-border-emphasis', useContext(RoomyContext) ? 'mx-2 h-6' : 'mx-1.5 h-5')}
+      className={cn('w-px shrink-0 self-center', slim ? 'bg-border' : 'bg-border-emphasis', roomy ? 'mx-2 h-6' : slim ? 'mx-1 h-4' : 'mx-1.5 h-5')}
     />
   );
 }
@@ -1410,6 +1491,7 @@ export default function DocumentToolbar({
   zoomControl,
   'data-testid': testId = 'document-toolbar',
 }: DocumentToolbarProps) {
+  const slim = density === 'slim';
   // Subscribes to the editor so the controls track the CURSOR, not just the
   // last render. Reading `editor.isActive()` inline during render looks like
   // it works and does not: nothing re-renders when the selection moves, so B
@@ -1448,6 +1530,7 @@ export default function DocumentToolbar({
       const style = e.getAttributes('textStyle') as {
         fontFamily?: string; fontSize?: string; color?: string; backgroundColor?: string;
       };
+      const own = slim ? pageType(e) : null;
       const listNode = e.isActive('bulletList') ? 'bulletList' : e.isActive('orderedList') ? 'orderedList' : null;
       return {
         listStyle: listNode ? parseListStyle((e.getAttributes(listNode) as { listStyle?: unknown }).listStyle) : null,
@@ -1455,6 +1538,8 @@ export default function DocumentToolbar({
         flags,
         fontFamily: style.fontFamily ?? '',
         fontSize: style.fontSize ?? '',
+        ownFace: own?.face ?? '',
+        ownPoints: own?.points ?? '',
         color: style.color ?? '',
         backgroundColor: style.backgroundColor ?? '',
         lineSpacing: (LINE_SPACINGS as readonly string[]).includes(spacing ?? '')
@@ -1507,11 +1592,15 @@ export default function DocumentToolbar({
   // stops a feedback loop (tuck a group -> host's actions shrink -> room to
   // restore it -> actions grow -> tuck it again).
   const size: DocumentToolbarSize = sizeProp === 'auto' ? documentToolbarSize(width) : sizeProp;
-  const fitting = sizeProp === 'auto' && density === 'full';
+  const fitting = sizeProp === 'auto' && density !== 'compact';
   // `extras="overflow"`: the occasional groups never sit on the row, so the
   // fit only ever folds the rest, least-used first.
   const overflowLayout = extras === 'overflow' && density === 'full';
-  const tuckOrder = overflowLayout ? OVERFLOW_TUCK_ORDER : TUCK_ORDER;
+  /** Both rows a page editor draws: lists carry their style menus, one highlight control, the margin switch behind ⋯. */
+  const wordRow = overflowLayout || slim;
+  const tuckOrder = slim ? SLIM_TUCK_ORDER : overflowLayout ? OVERFLOW_TUCK_ORDER : TUCK_ORDER;
+  /** The groups that are behind ⋯ whatever the width. */
+  const neverInline = overflowLayout ? ALWAYS_OVERFLOW : null;
   // How many of TUCK_ORDER are off the bar, and what the row NEEDED at each
   // count (its content width with the spacer at zero), so a group comes back
   // only once the row has room for it — measured, never estimated.
@@ -1544,15 +1633,16 @@ export default function DocumentToolbar({
   // Destroyed counts as absent: see `has`.
   if (!editor || editor.isDestroyed) return null;
 
-  const full = density === 'full';
+  const roomy = density === 'full';
+  const full = roomy || slim;
   // Compact keeps every mark and list and nothing else — as it always did —
   // and never grows a ⋯; the width rules are for the full bar.
   const inline: ReadonlySet<ToolbarGroup> = !full
     ? new Set(['marksExtra', 'listsExtra'])
     : fitting
-      ? new Set(EVERY_GROUP.filter((g) => !tuckOrder.slice(0, tuckCount).includes(g) && !(overflowLayout && ALWAYS_OVERFLOW.has(g))))
-      : overflowLayout
-        ? new Set([...INLINE_GROUPS[size]].filter((g) => !ALWAYS_OVERFLOW.has(g)))
+      ? new Set(EVERY_GROUP.filter((g) => !tuckOrder.slice(0, tuckCount).includes(g) && !neverInline?.has(g)))
+      : neverInline
+        ? new Set([...INLINE_GROUPS[size]].filter((g) => !neverInline.has(g)))
         : INLINE_GROUPS[size];
   const on = (g: ToolbarGroup) => inline.has(g);
   const tucked = (g: ToolbarGroup) => full && !inline.has(g);
@@ -1566,16 +1656,21 @@ export default function DocumentToolbar({
   const listsExtra = LISTS.filter((b) => EXTRA_LISTS.has(b.key));
 
   /** The three style selects, side by side on the bar or stacked in the `Style ▾` panel. */
-  const selectControls = (stacked: boolean) => (
+  const selectControls = (stacked: boolean) => {
+    // On a slim row the pickers are words with a caret, no box; in the `Style ▾` panel they are fields again.
+    const quiet = slim && !stacked;
+    const look = { size: roomy ? 'md' : 'sm', variant: quiet ? 'ghost' : 'default' } as const;
+    const QUIET = 'justify-between font-normal text-text-secondary';
+    return (
     <>
       <Select
-        size={full ? 'md' : 'sm'}
+        {...look}
         data-testid={`${testId}-block`}
         aria-label="Text style"
         value={state?.block ?? 'paragraph'}
         options={BLOCK_OPTIONS}
         onChange={(e) => setBlock(e.target.value)}
-        className={stacked ? 'w-full' : full ? 'w-[140px] text-sm' : 'w-[140px]'}
+        className={stacked ? 'w-full' : quiet ? cn(QUIET, 'w-[112px]') : full ? 'w-[140px] text-sm' : 'w-[140px]'}
       />
 
       {/* Typeface and size, where a word processor puts them: between the
@@ -1585,13 +1680,13 @@ export default function DocumentToolbar({
           worse than an absent one. */}
       {has(editor, 'setFontFamily') && (
         <>
-          {!stacked && !overflowLayout && <Divider />}
+          {!stacked && !overflowLayout && !slim && <Divider />}
           <Select
-            size={full ? 'md' : 'sm'}
+            {...look}
             data-testid={`${testId}-font-family`}
             aria-label="Font"
             value={state?.fontFamily ?? ''}
-            options={FONT_OPTIONS}
+            options={slim ? realOptions(FONT_OPTIONS, state?.ownFace ?? '', state?.fontFamily ?? '', faceName) : FONT_OPTIONS}
             onChange={(e) => {
               const chain = editor.chain().focus() as never as Record<string, (v?: string) => { run: () => void }>;
               // "Default" is the ABSENCE of a choice, so it unsets rather than
@@ -1600,27 +1695,28 @@ export default function DocumentToolbar({
               if (e.target.value) chain['setFontFamily']!(e.target.value).run();
               else chain['unsetFontFamily']!().run();
             }}
-            className={stacked ? 'w-full' : overflowLayout ? 'ml-2 w-[128px] text-sm' : 'w-[130px]'}
+            className={stacked ? 'w-full' : quiet ? cn(QUIET, 'w-[120px]') : overflowLayout ? 'ml-2 w-[128px] text-sm' : 'w-[130px]'}
           />
         </>
       )}
       {has(editor, 'setFontSize') && (
         <Select
-          size={full ? 'md' : 'sm'}
+          {...look}
           data-testid={`${testId}-font-size`}
           aria-label="Font size"
           value={state?.fontSize ?? ''}
-          options={SIZE_OPTIONS}
+          options={slim ? realOptions(SIZE_OPTIONS, state?.ownPoints ?? '', state?.fontSize ?? '', sizeName) : SIZE_OPTIONS}
           onChange={(e) => {
             const chain = editor.chain().focus() as never as Record<string, (v?: string) => { run: () => void }>;
             if (e.target.value) chain['setFontSize']!(e.target.value).run();
             else chain['unsetFontSize']!().run();
           }}
-          className={stacked ? 'w-full' : overflowLayout ? 'ml-2 w-[76px] text-sm' : 'w-[72px]'}
+          className={stacked ? 'w-full' : quiet ? cn(QUIET, 'w-[52px] tabular-nums') : overflowLayout ? 'ml-2 w-[76px] text-sm' : 'w-[72px]'}
         />
       )}
     </>
-  );
+    );
+  };
 
   /* Indent and outdent, and ONLY inside a list.
      A word processor offers these for paragraphs too, but this schema has
@@ -1632,7 +1728,7 @@ export default function DocumentToolbar({
     <>
       <ToolButton
         btn={{
-          key: 'outdent', label: '⇤', hint: 'Outdent  Shift-Tab',
+          key: 'outdent', label: slim ? <Glyph icon={OutdentGlyph} /> : '⇤', hint: 'Outdent  Shift-Tab',
           run: (e) => {
             const item = state?.flags['inTaskItem'] ? 'taskItem' : 'listItem';
             (e.chain().focus() as never as Record<string, (n: string) => { run: () => void }>)['liftListItem']!(item).run();
@@ -1645,7 +1741,7 @@ export default function DocumentToolbar({
       />
       <ToolButton
         btn={{
-          key: 'indent', label: '⇥', hint: 'Indent  Tab',
+          key: 'indent', label: slim ? <Glyph icon={IndentGlyph} /> : '⇥', hint: 'Indent  Tab',
           run: (e) => {
             const item = state?.flags['inTaskItem'] ? 'taskItem' : 'listItem';
             (e.chain().focus() as never as Record<string, (n: string) => { run: () => void }>)['sinkListItem']!(item).run();
@@ -1689,12 +1785,12 @@ export default function DocumentToolbar({
           swatches={HIGHLIGHTS}
           setCmd="setBackgroundColor"
           unsetCmd="unsetBackgroundColor"
-          glyph={full ? <HighlighterIcon size={18} /> : '✎'}
+          glyph={full ? <HighlighterIcon size={roomy ? 18 : 15} /> : '✎'}
           title="Highlight colour"
           testId={`${testId}-highlight-color`}
         />
       )}
-      {has(editor, 'toggleHighlight') && !(overflowLayout && has(editor, 'setBackgroundColor')) && (
+      {has(editor, 'toggleHighlight') && !(wordRow && has(editor, 'setBackgroundColor')) && (
         <ToolButton
           btn={{
             key: 'highlight', label: <Glyph icon={HighlighterIcon} />, hint: 'Highlight',
@@ -1738,7 +1834,7 @@ export default function DocumentToolbar({
     <>
       <ToolButton
         btn={{
-          key: 'hr', label: '—', hint: 'Divider  ---',
+          key: 'hr', label: slim ? <Glyph icon={MinusIcon} /> : '—', hint: 'Divider  ---',
           run: (e) => { e.chain().focus().setHorizontalRule().run(); },
           active: () => false,
         }}
@@ -1779,7 +1875,7 @@ export default function DocumentToolbar({
   const clearControl = has(editor, 'unsetAllMarks') ? (
     <ToolButton
       btn={{
-        key: 'clear-formatting', label: '⌫', hint: 'Clear formatting',
+        key: 'clear-formatting', label: slim ? <Glyph icon={ClearGlyph} /> : '⌫', hint: 'Clear formatting',
         // Marks AND block type, which is what "clear formatting" means in
         // every word processor: a bolded heading becomes normal text, not
         // an unbolded heading. `clearNodes` unwraps a list too — also
@@ -1856,7 +1952,7 @@ export default function DocumentToolbar({
   if (tucked('listsExtra')) {
     overflowGroups.push(
       <span key="listsExtra" className="inline-flex gap-0.5">
-        {overflowLayout && styled && (
+        {wordRow && styled && (
           <ListStyleMenu
             editor={editor}
             active={listFlag('bulletList') || listFlag('orderedList')}
@@ -1878,7 +1974,7 @@ export default function DocumentToolbar({
   if (tucked('image') && imageControl) overflowGroups.push(<span key="image" className="inline-flex gap-0.5">{imageControl}</span>);
   // The word-processor row keeps one highlight control on the bar (the
   // paint menu); the plain toggle, when both are registered, is in here.
-  if (overflowLayout && has(editor, 'setBackgroundColor') && has(editor, 'toggleHighlight')) {
+  if (wordRow && has(editor, 'setBackgroundColor') && has(editor, 'toggleHighlight')) {
     overflowGroups.push(
       <span key="highlight" className="inline-flex gap-0.5">
         <ToolButton
@@ -1899,7 +1995,7 @@ export default function DocumentToolbar({
   // The word-processor row leaves the margin switch to ⋯: the editor's
   // Comments tab already carries the count, and the pill cost the row its
   // colour and image groups at 1672px (2.386.9).
-  const gutterInMore = overflowLayout && !!onToggleGutter && gutterCount > 0;
+  const gutterInMore = wordRow && !!onToggleGutter && gutterCount > 0;
   if (gutterInMore) {
     overflowGroups.push(
       <span key="gutter" className="inline-flex">
@@ -1921,7 +2017,8 @@ export default function DocumentToolbar({
   const blockLabel = BLOCK_OPTIONS.find((o) => o.value === (state?.block ?? 'paragraph'))?.label ?? 'Normal text';
 
   return (
-    <RoomyContext.Provider value={full}>
+    <RoomyContext.Provider value={roomy}>
+    <SlimContext.Provider value={slim}>
     <div
       // It has said `role="toolbar"` since it was written, and did not behave
       // like one: 22 tab stops inside it and arrow keys that did nothing. A
@@ -1939,7 +2036,7 @@ export default function DocumentToolbar({
       // decide what fits; the row never folds. Nothing in the row shrinks
       // (`[&>*]:shrink-0`): a squeezed select would hide an overflow the fit
       // measurement needs to see, and the spacer below is the only give.
-      className={cn('flex min-w-0 flex-nowrap items-center gap-0.5 [&>*]:shrink-0', overflowLayout ? 'px-3 py-2' : 'px-2 py-1.5')}
+      className={cn('flex min-w-0 flex-nowrap items-center gap-0.5 [&>*]:shrink-0', slim ? 'h-10 border-b border-border px-3' : overflowLayout ? 'px-3 py-2' : 'px-2 py-1.5')}
     >
       {/* Undo/redo live leftmost, as in every writing tool. With Collaboration
           bound these are the Y.js UndoManager's, not ProseMirror's history —
@@ -1980,10 +2077,10 @@ export default function DocumentToolbar({
             title={`Text style: ${blockLabel}`}
             aria-label="Text style"
             {...stylePanel.triggerProps}
-            className={cn(PANEL_TRIGGER, full ? 'h-9 px-2.5 text-sm' : 'px-2', PANEL_TRIGGER_STATE(stylePanel.open))}
+            className={cn(PANEL_TRIGGER, roomy ? 'h-9 px-2.5 text-sm' : 'px-2', PANEL_TRIGGER_STATE(stylePanel.open))}
           >
             Style
-            <span aria-hidden className="text-[8px] leading-none">▾</span>
+            <MenuCaret />
           </button>
           {stylePanel.open && (
             <span
@@ -2022,9 +2119,11 @@ export default function DocumentToolbar({
         {on('marksExtra') && marksExtra.map(mark)}
 
         <Divider />
-        {listsCore.map(mark)}
-        {on('listsExtra') && listsExtra.map(mark)}
-        {on('indent') && indentControls}
+        {slim ? listControls : <>
+          {listsCore.map(mark)}
+          {on('listsExtra') && listsExtra.map(mark)}
+        </>}
+        {!slim && on('indent') && indentControls}
 
         {on('colour') && colourControls && (<>
           <Divider />
@@ -2045,6 +2144,11 @@ export default function DocumentToolbar({
           <Divider />
           {clearControl}
         </>)}
+        {/* Slim: last on the row. They come and go with the caret, and here nothing moves when they do. */}
+        {slim && on('indent') && indentControls && (<>
+          <Divider />
+          {indentControls}
+        </>)}
       </>)}
 
       {overflowGroups.length > 0 && (<>
@@ -2057,9 +2161,9 @@ export default function DocumentToolbar({
             title="More formatting"
             aria-label="More formatting"
             {...more.triggerProps}
-            className={cn(PANEL_TRIGGER, full ? 'h-9 min-w-9 rounded-md justify-center' : 'min-w-7 justify-center', PANEL_TRIGGER_STATE(more.open))}
+            className={cn(PANEL_TRIGGER, roomy ? 'h-9 min-w-9 rounded-md justify-center' : 'min-w-7 justify-center', PANEL_TRIGGER_STATE(more.open))}
           >
-            {full ? <MoreIcon size={18} /> : '⋯'}
+            {full ? <MoreIcon size={roomy ? 18 : 16} /> : '⋯'}
           </button>
           {more.open && (
             <span
@@ -2068,9 +2172,10 @@ export default function DocumentToolbar({
               data-testid={`${testId}-more-panel`}
               // Right-aligned under ⋯, which sits at the bar's right; wraps
               // into rows when the group is long, but stays a compact card.
-              className={cn(PANEL, 'right-0 flex max-w-[22rem] flex-wrap items-center gap-0.5 p-1')}
+              // Slim: as wide as it needs and the groups set apart by space, so a line that wraps leaves no stray rule.
+              className={cn(PANEL, 'right-0 flex flex-wrap items-center', slim ? 'w-max max-w-[min(20rem,85vw)] gap-x-3 gap-y-1 p-1.5' : 'max-w-[22rem] gap-0.5 p-1')}
             >
-              {overflowGroups.map((g, i) => (i === 0 ? g : [
+              {overflowGroups.map((g, i) => (i === 0 || slim ? g : [
                 (g as { key?: string | null }).key === 'zoom'
                   ? <span key={`d${i}`} aria-hidden className="my-1 h-px w-full bg-border" />
                   : <Divider key={`d${i}`} />,
@@ -2115,6 +2220,7 @@ export default function DocumentToolbar({
         data-testid={`${testId}-link-popover`}
       />
     </div>
+    </SlimContext.Provider>
     </RoomyContext.Provider>
   );
 }
