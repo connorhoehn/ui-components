@@ -17,6 +17,8 @@ export interface LabInstructionOutcome {
   delivered: number;
   /** One line on the ones that did not — "2 refused · 1 laptop skipped". */
   detail?: string;
+  /** The host has said on its page what came of it: the lab adds no notice of its own. */
+  announced?: boolean;
 }
 
 /** Deliver one instruction to these computers. Rejects on a refusal the caller should report. */

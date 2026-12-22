@@ -43,13 +43,14 @@ const pane = (id: string, kindId = 'agent', more: Partial<AgentRunNode> = {}) =>
 });
 
 const changes = vi.fn<(view: LabView, change: LabViewChange) => void>();
+const notices = vi.fn();
 function Lab({ start, ...props }: { start: LabView } & Partial<ComputerLabProps>) {
   const [view, setView] = useState(start);
   return (
     <>
       <button type="button" onClick={() => setView((v) => ({ ...v, focusedPaneId: 'b' }))}>focus b</button>
       <button type="button" onClick={() => setView((v) => ({ ...v, panes: [v.panes[0]!] }))}>only first</button>
-      <ComputeProvider client={client} computers={[BOX]} useFixtures={false} canManage pollIntervalMs={0}>
+      <ComputeProvider client={client} computers={[BOX]} useFixtures={false} canManage pollIntervalMs={0} onNotify={notices}>
         <ComputerLab
           open onClose={() => {}} variant="inline" appearance="workspace" single
           view={view}
@@ -190,6 +191,26 @@ describe('ComputerLab pane facts and instruction line', () => {
     // The pane that already had the focus is still a pick.
     fireEvent.mouseDown(panes()[0]!);
     expect(last()[1]).toEqual({ reason: 'focus', paneId: 'a' });
+  });
+
+  it('adds no notice when the host has announced the outcome', async () => {
+    const start = { panes: [pane('a')] };
+    const say = () => {
+      const line = screen.getByRole('textbox', { name: 'Instruction' });
+      fireEvent.change(line, { target: { value: 'hurry' } });
+      fireEvent.keyDown(line, { key: 'Enter' });
+    };
+    const { unmount } = render(<Lab start={start} onInstruct={async () => ({ delivered: 0 })} />);
+    say();
+    await waitFor(() => expect(notices).toHaveBeenCalledWith(expect.objectContaining({ tone: 'error' })));
+    unmount();
+    notices.mockClear();
+    const refused = vi.fn(async () => ({ delivered: 0, announced: true }));
+    render(<Lab start={start} onInstruct={refused} />);
+    say();
+    await waitFor(() => expect(refused).toHaveBeenCalled());
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Instruction' })).toHaveValue('hurry'));
+    expect(notices).not.toHaveBeenCalled();
   });
 
   it("answers an agent's question through the host with its pane", async () => {

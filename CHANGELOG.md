@@ -1,8 +1,4 @@
-## 2.571.1
-
-- **`ComputerLab` with `view`**: five or six panes in the grid share the height, so all are seen whole; the field scrolls from the seventh on, or in a window too low for three rows. Hidden text in a log no longer makes the field around it scroll.
-
-## 2.571.0
+## 2.572.0
 
 The pieces for a page that shows a crew of agents at work, and a wave that follows a voice.
 
@@ -11,10 +7,17 @@ The pieces for a page that shows a crew of agents at work, and a wave that follo
 - **`AgentRunTree`** (`/compute`): an agent run as a tree with lines: state, name, task, elapsed (ticking from `startedAt`) and tokens. Selected and open rows, `narrow`, tree keys. A number nobody knows is left out.
 - **`ComputerLab` `view` and `onViewChange`**: the host holds which panes are open, their kinds, the focus and the arrangement. A pane has its own id, name and events, so several agents of one computer each have one (`agentRunPane`, `agentRunEventSource`). Panes stay mounted while others open and close. `emptyPanes` is what shows when none is open.
 - **`ComputerLab` `agentLog="results"`**: the Agent, Logs and Activity panes keep what each tool call printed, a failure in the error colour. In the Agent pane a finished call shows as finished and a long command is cut at the end and opens whole.
-- **`ComputerLab` instruction line**: `instructionAccessory` beside Send, `instructionText` with `onInstructionTextChange`, and `instructionTarget` for someone with no pane. `showUnknownFacts={false}` leaves out a cost nobody knows, `showPaneMode={false}` the word "watching".
+- **`ComputerLab` instruction line**: `instructionAccessory` beside Send, `instructionText` with `onInstructionTextChange`, and `instructionTarget` for someone with no pane. An outcome with `announced` shows no notice of the lab's. `showUnknownFacts={false}` leaves out a cost nobody knows, `showPaneMode={false}` the word "watching".
 - **Activity pane in the light theme**: in the workspace appearance its ground was dark under dark text; it is now the theme's.
+- **`ComputerLab` with `view`**: five or six panes in the grid share the height, so all are seen whole; the field scrolls from the seventh on, or in a window too low for three rows. Hidden text in a log no longer makes the field around it scroll.
 
 Everything new is a prop with the old behaviour as its default.
+
+## 2.571.0
+
+- **`SharedSheet`** (`/integrations/realtime-modules`): `onActiveCellChange` tells the host which cell this person is in, and null when they leave. The other people are told as before.
+- **`DetailSection`** (`variant="heading"`): a title that wraps makes its row taller. Before, its second line covered the text under it on a narrow page. A hover action that is taller than the row still never moves the body.
+- CI runs against realtime-modules 0.166.0.
 
 ## 2.570.0
 

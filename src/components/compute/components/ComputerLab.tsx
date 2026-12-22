@@ -516,6 +516,7 @@ export function ComputerLab({
         : await runAsTasks(text, scopedComputers);
       const delivered = outcome?.delivered ?? (addressee == null ? scopedComputers.length : 1);
       if (delivered > 0) setBroadcastText('');
+      if (outcome?.announced) return;
       notify({
         tone: delivered > 0 ? 'success' : 'error',
         title: addressee != null

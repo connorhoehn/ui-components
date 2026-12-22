@@ -79,17 +79,18 @@ export function DetailSection({
     return (
       <section data-ui-part="" className={cn('group/section', className)} data-variant="heading" data-size={size} {...(testId ? { 'data-testid': testId } : {})}>
         {!first && <Divider spacing="md" />}
-        {/* A fixed 24px row: a hover action may be taller, but never pushes
-            the body down (the mockup's heading → text pitch is 24px). */}
+        {/* One line is a 24px row: a hover action may be taller, but its box is
+            capped, so it never pushes the body down (the mockup's heading →
+            text pitch is 24px). A title that wraps makes the row as tall as it is. */}
         {/* sm / md: 4px under the title row (2px before 2.520.0, G129-1: off the 4px scale). */}
-        <div className={cn('flex items-center gap-2', lg ? 'h-7' : 'h-6', lg ? (hasDescription ? 'mb-0' : 'mb-2') : 'mb-1')} data-detail-section-title-row="">
+        <div className={cn('flex items-center gap-2', lg ? 'min-h-7' : 'min-h-6', lg ? (hasDescription ? 'mb-0' : 'mb-2') : 'mb-1')} data-detail-section-title-row="">
           <Heading className={cn('m-0 font-semibold text-text-primary', lg ? 'text-[19px] leading-7' : sm ? 'text-sm leading-5' : 'text-base leading-6')}>{title}</Heading>
           {hint != null && <span className={cn('min-w-0 truncate text-text-tertiary', sm ? 'text-xs' : 'text-[13px]')}>{hint}</span>}
           {actions != null && (
             <>
               <span className="flex-1" />
               <span
-                className={cn('flex items-center gap-1', actionsVisibility === 'hover' && 'opacity-0 transition-opacity focus-within:opacity-100 group-hover/section:opacity-100 [@media(hover:none)]:opacity-100')}
+                className={cn('flex items-center gap-1', lg ? 'max-h-7' : 'max-h-6', actionsVisibility === 'hover' && 'opacity-0 transition-opacity focus-within:opacity-100 group-hover/section:opacity-100 [@media(hover:none)]:opacity-100')}
                 data-actions-visibility={actionsVisibility}
               >
                 {actions}

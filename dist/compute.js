@@ -2382,7 +2382,8 @@ function Xn({ open: t, onClose: n, focusComputerId: r = null, variant: i = "over
 						scope: I,
 						...I === "focused" && T ? { target: T } : ct ? { pane: ct } : {}
 					}) : await V(e, B), n = t?.delivered ?? (lt == null ? B.length : 1);
-					n > 0 && xe(""), O({
+					if (n > 0 && xe(""), t?.announced) return;
+					O({
 						tone: n > 0 ? "success" : "error",
 						title: lt == null ? n > 0 ? `Sent to ${n} of ${B.length} ${B.length === 1 ? "computer" : "computers"}` : "No computer took that" : n > 0 ? `Sent to ${lt}` : `${lt} did not take that`,
 						...t?.detail ? { detail: t.detail } : {}

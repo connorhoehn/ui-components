@@ -12,8 +12,8 @@ import { t as p } from "../CardHeader-D0uTaChf.js";
 import { n as m, t as h } from "../WorkInspector-B7cERWZ7.js";
 import { i as g, n as _, r as v, t as y } from "../useDocumentImageUpload-CqdUbMCG.js";
 import { t as b } from "../sheet-BgrbTFzM.js";
-import { $ as x, A as S, B as C, C as w, Ct as T, D as E, E as D, F as O, G as k, H as A, I as j, J as M, K as N, L as P, M as F, N as I, O as L, P as R, Q as z, R as ee, S as te, St as ne, T as re, U as ie, V as ae, W as oe, X as B, Y as se, Z as ce, _ as le, _t as ue, a as de, at as V, b as H, bt as fe, c as pe, ct as me, d as he, dt as ge, et as _e, f as ve, ft as ye, g as be, gt as xe, h as Se, ht as Ce, i as we, it as Te, j as Ee, k as De, l as Oe, lt as ke, m as Ae, mt as je, n as Me, nt as Ne, o as Pe, ot as Fe, p as Ie, pt as Le, q as Re, r as ze, rt as Be, s as Ve, st as He, t as Ue, tt as We, u as Ge, ut as Ke, v as qe, vt as Je, w as Ye, wt as Xe, x as Ze, xt as Qe, y as $e, yt as et, z as tt } from "../meeting-D2AMS-9C.js";
-import { useCallback as nt, useMemo as U, useState as W } from "react";
+import { $ as x, A as S, B as C, C as w, Ct as T, D as E, E as D, F as O, G as k, H as A, I as j, J as M, K as N, L as P, M as F, N as I, O as L, P as R, Q as z, R as ee, S as te, St as ne, T as re, U as ie, V as ae, W as oe, X as B, Y as se, Z as ce, _ as le, _t as ue, a as de, at as fe, b as V, bt as pe, c as me, ct as he, d as ge, dt as _e, et as ve, f as ye, ft as be, g as xe, gt as Se, h as Ce, ht as we, i as Te, it as Ee, j as De, k as Oe, l as ke, lt as Ae, m as je, mt as Me, n as Ne, nt as Pe, o as Fe, ot as Ie, p as Le, pt as Re, q as ze, r as Be, rt as Ve, s as He, st as Ue, t as We, tt as Ge, u as Ke, ut as qe, v as Je, vt as Ye, w as Xe, wt as Ze, x as Qe, xt as $e, y as et, yt as tt, z as nt } from "../meeting-D2AMS-9C.js";
+import { useCallback as H, useMemo as U, useState as W } from "react";
 import { jsx as G, jsxs as K } from "react/jsx-runtime";
 import * as rt from "@connorhoehn/realtime-modules/client/hangout-rooms";
 import * as q from "@connorhoehn/realtime-modules/client/video";
@@ -296,35 +296,37 @@ function gt({ status: l, title: m, titleAs: h = "h3", subtitle: g, facts: _ = []
 }
 //#endregion
 //#region src/integrations/realtime-modules/HangoutRoomRow.tsx
-var Z = Xe(rt), Q = Qe(Z), _t = Fe(q), vt = ue(Q), $ = Ce(it), yt = ge(ct), bt = He(q), xt = B({
+var Z = Ze(rt), Q = $e(Z), _t = Ie(q), vt = ue(Q), $ = we(it), yt = _e(ct), bt = Ue(q), xt = B({
 	useGateway: ot,
 	useYjsDoc: st,
 	useCanvasDocument: at
 }), St = M(q);
 //#endregion
 //#region src/integrations/realtime-modules/SharedSheet.tsx
-function Ct({ ydoc: e, awareness: t, name: n, actor: r, ...i }) {
-	let { snapshot: a, view: o, ...s } = dt({
+function Ct({ ydoc: e, awareness: t, name: n, actor: r, onActiveCellChange: i, ...a }) {
+	let { snapshot: o, view: s, ...c } = dt({
 		ydoc: e,
 		awareness: t,
 		name: n,
 		actor: r
-	}), c = U(() => ut(a, o), [a, o]), l = nt((e, t) => lt(a, e, t), [a]);
+	}), l = U(() => ut(o, s), [o, s]), { setActiveCell: u } = c, d = H((e) => {
+		u(e), i?.(e);
+	}, [u, i]), f = H((e, t) => lt(o, e, t), [o]);
 	return /* @__PURE__ */ G(b, {
-		...i,
-		snapshot: a,
-		rowIds: c,
-		evaluate: l,
-		view: o,
-		onViewChange: s.setView,
-		onOps: s.apply,
-		onUndo: s.undo,
-		onRedo: s.redo,
-		onApplyForEveryone: s.applyViewForEveryone,
-		peers: s.peers,
-		onActiveCellChange: s.setActiveCell,
-		changedCells: s.changedCells
+		...a,
+		snapshot: o,
+		rowIds: l,
+		evaluate: f,
+		view: s,
+		onViewChange: c.setView,
+		onOps: c.apply,
+		onUndo: c.undo,
+		onRedo: c.redo,
+		onApplyForEveryone: c.applyViewForEveryone,
+		peers: c.peers,
+		onActiveCellChange: d,
+		changedCells: c.changedCells
 	});
 }
 //#endregion
-export { D as ACTIVITY_HISTORY_LINES, ye as ALL_REALTIME_CAPABILITIES, me as CONVERSATION_CAPABILITY_NAMES, xt as CanvasDocumentPane, qe as CapabilityBoundary, Le as CapabilityGate, St as ConversationCallDock, je as DEFAULT_REALTIME_CAPABILITIES, Z as HangoutRoomRow, Q as HangoutRoomsSection, N as IncomingCallToast, y as MAX_ATTACHMENT_BYTES, _ as MAX_IMAGE_BYTES, Ue as MeetingChatContext, Me as MeetingChatTargetSwitch, fe as NetworkErrorBoundary, ne as NewHangoutRoomDialog, $ as RealtimeCapabilityProvider, Be as RealtimeIntegrationsProvider, et as ReconnectingShim, Ct as SharedSheet, E as WrappedActivityPanel, Ie as WrappedAudioVideoSettingsForm, ze as WrappedBreakoutRoomBanner, we as WrappedBreakoutRoomsPanel, Ae as WrappedCanvasDocument, De as WrappedChatPanel, $e as WrappedConnectionPill, ke as WrappedConversationSurface, re as WrappedCursorOverlay, w as WrappedFileUploadDrop, te as WrappedHangoutLayout, vt as WrappedHangoutRoomsList, _t as WrappedLVSHangoutLayout, Se as WrappedMediaEffectsPreviewPanel, le as WrappedMediaEffectsTray, H as WrappedNotificationBell, Ze as WrappedNotificationCenter, gt as WrappedPipelineRun, L as WrappedPresencePanel, Ye as WrappedReactionsOverlay, bt as WrappedStreamStage, pt as WrappedWorkGraph, v as acceptsDocumentImage, S as adaptActivityEvent, Ee as adaptActivityEvents, de as adaptBreakoutRooms, F as adaptChatMessage, I as adaptChatMessages, R as adaptFileUploadState, O as adaptFileUploads, j as adaptHangoutParticipant, P as adaptHangoutParticipants, ee as adaptMessageReactions, tt as adaptNotification, C as adaptNotifications, ae as adaptPresenceEntry, A as adaptPresenceRoster, ie as adaptReaction, oe as adaptReactions, J as adaptWorkGraphState, Je as applyNetworkShim, se as buildCanvasDocumentExtensions, ce as canEditCanvasGrant, z as canvasDocumentSaveState, _e as canvasRecoveryKey, Ke as capabilityNamesFor, yt as conversationFeaturesFor, B as createCanvasDocumentPane, M as createConversationCallDock, Te as createRealtimeIntegrations, We as decodeCanvasRecovery, Pe as defaultRoomDrafts, Ne as encodeCanvasRecovery, Re as incomingCallTitle, be as mediaEffectsChangeCount, Ve as meetingChatTitle, pe as meetingHandPositions, Oe as meetingRosterProps, Ge as meetingToolbarItems, k as newestActivityFirst, X as pipelineRunSteps, T as slugifyRoomName, x as useCanvasRecovery, g as useDocumentImageUpload, he as useMeetingChat, xe as useRealtimeCapabilities, V as useRealtimeIntegrations, ve as withMeetingHands };
+export { D as ACTIVITY_HISTORY_LINES, be as ALL_REALTIME_CAPABILITIES, he as CONVERSATION_CAPABILITY_NAMES, xt as CanvasDocumentPane, Je as CapabilityBoundary, Re as CapabilityGate, St as ConversationCallDock, Me as DEFAULT_REALTIME_CAPABILITIES, Z as HangoutRoomRow, Q as HangoutRoomsSection, N as IncomingCallToast, y as MAX_ATTACHMENT_BYTES, _ as MAX_IMAGE_BYTES, We as MeetingChatContext, Ne as MeetingChatTargetSwitch, pe as NetworkErrorBoundary, ne as NewHangoutRoomDialog, $ as RealtimeCapabilityProvider, Ve as RealtimeIntegrationsProvider, tt as ReconnectingShim, Ct as SharedSheet, E as WrappedActivityPanel, Le as WrappedAudioVideoSettingsForm, Be as WrappedBreakoutRoomBanner, Te as WrappedBreakoutRoomsPanel, je as WrappedCanvasDocument, Oe as WrappedChatPanel, et as WrappedConnectionPill, Ae as WrappedConversationSurface, re as WrappedCursorOverlay, w as WrappedFileUploadDrop, te as WrappedHangoutLayout, vt as WrappedHangoutRoomsList, _t as WrappedLVSHangoutLayout, Ce as WrappedMediaEffectsPreviewPanel, le as WrappedMediaEffectsTray, V as WrappedNotificationBell, Qe as WrappedNotificationCenter, gt as WrappedPipelineRun, L as WrappedPresencePanel, Xe as WrappedReactionsOverlay, bt as WrappedStreamStage, pt as WrappedWorkGraph, v as acceptsDocumentImage, S as adaptActivityEvent, De as adaptActivityEvents, de as adaptBreakoutRooms, F as adaptChatMessage, I as adaptChatMessages, R as adaptFileUploadState, O as adaptFileUploads, j as adaptHangoutParticipant, P as adaptHangoutParticipants, ee as adaptMessageReactions, nt as adaptNotification, C as adaptNotifications, ae as adaptPresenceEntry, A as adaptPresenceRoster, ie as adaptReaction, oe as adaptReactions, J as adaptWorkGraphState, Ye as applyNetworkShim, se as buildCanvasDocumentExtensions, ce as canEditCanvasGrant, z as canvasDocumentSaveState, ve as canvasRecoveryKey, qe as capabilityNamesFor, yt as conversationFeaturesFor, B as createCanvasDocumentPane, M as createConversationCallDock, Ee as createRealtimeIntegrations, Ge as decodeCanvasRecovery, Fe as defaultRoomDrafts, Pe as encodeCanvasRecovery, ze as incomingCallTitle, xe as mediaEffectsChangeCount, He as meetingChatTitle, me as meetingHandPositions, ke as meetingRosterProps, Ke as meetingToolbarItems, k as newestActivityFirst, X as pipelineRunSteps, T as slugifyRoomName, x as useCanvasRecovery, g as useDocumentImageUpload, ge as useMeetingChat, Se as useRealtimeCapabilities, fe as useRealtimeIntegrations, ye as withMeetingHands };
