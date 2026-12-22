@@ -3564,7 +3564,7 @@ function sr({ node: e, artifact: r, selection: i, onSelectionChange: a, onOpen: 
 }
 //#endregion
 //#region src/components/graph/work/WorkComputePane.tsx
-var cr = ke(() => import("./ChatLabTerminal-oOEi5MVQ.js")), lr = {
+var cr = ke(() => import("./ChatLabTerminal-r0Q_5ltz.js")), lr = {
 	planning: {
 		label: "PLANNING",
 		pill: "info",

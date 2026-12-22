@@ -19,7 +19,7 @@ export interface PaneFieldProps {
   expandedPaneId?: string | null;
   renderLeaf: (leaf: PaneLeaf) => ReactNode;
   onRatioChange: (splitId: string, ratio: number) => void;
-  /** Rows on screen; past two, each keeps a readable height and the field scrolls. */
+  /** Rows on screen. Up to three share the height of the field; past that each keeps a readable height and the field scrolls. */
   rows?: number;
   className?: string;
 }
@@ -27,6 +27,8 @@ export interface PaneFieldProps {
 /** Half the 8px between two panes. */
 const GAP = 4;
 const ROW_REM = 17;
+/** Three rows share the height down to this each, where a pane still shows some lines. */
+const SHARED_ROW_REM = 10;
 const pct = (n: number) => `${Math.round(n * 1e5) / 1e3}%`;
 
 export function PaneField({ node, expandedPaneId = null, renderLeaf, onRatioChange, rows = 1, className }: PaneFieldProps) {
@@ -58,7 +60,7 @@ export function PaneField({ node, expandedPaneId = null, renderLeaf, onRatioChan
   const scrolls = rows > 2 && !expanded;
   return (
     <div data-testid="lab-pane-field" className={cn('min-h-0 min-w-0 overflow-x-hidden', scrolls ? 'overflow-y-auto' : 'overflow-hidden', className)}>
-      <div ref={fieldRef} className="relative w-full" style={{ height: scrolls ? `max(100%, ${rows * ROW_REM}rem)` : '100%' }}>
+      <div ref={fieldRef} className="relative w-full" style={{ height: scrolls ? `max(100%, ${rows * (rows > 3 ? ROW_REM : SHARED_ROW_REM)}rem)` : '100%' }}>
         {rects.map((rect) => {
           const whole = rect.id === expanded;
           const hidden = expanded != null && !whole;

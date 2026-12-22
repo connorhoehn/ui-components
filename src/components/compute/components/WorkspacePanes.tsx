@@ -568,7 +568,7 @@ export function AgentPane({ computer, registerPane, events, log = 'steps', subje
           },
         } : {})}
         aria-label={`Agent steps on ${computer.label}`}
-        className="flex-1 min-h-0 overflow-y-auto m-0 px-3 py-2 list-none flex flex-col gap-1 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset"
+        className="relative flex-1 min-h-0 overflow-y-auto m-0 px-3 py-2 list-none flex flex-col gap-1 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset"
       >
         {rows.length === 0 && (
           <li className="text-code-muted">

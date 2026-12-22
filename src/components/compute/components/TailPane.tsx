@@ -188,7 +188,7 @@ export function TailPane({ computer, registerPane, events, log = 'steps', classN
           role="log"
           aria-label={`Activity on ${computer.label}`}
           data-testid="tail-pane-log"
-          className="h-full overflow-y-auto px-2 py-1.5 font-mono text-[11px] leading-[1.5] flex flex-col gap-0.5 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset"
+          className="relative h-full overflow-y-auto px-2 py-1.5 font-mono text-[11px] leading-[1.5] flex flex-col gap-0.5 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset"
         >
           {trimmed > 0 && (
             <div data-testid="tail-pane-trimmed" className="text-center text-code-raised py-0.5">

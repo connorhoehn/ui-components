@@ -3147,7 +3147,7 @@ function Kt(e, t = {}) {
 }
 //#endregion
 //#region src/components/social/ChatLabShell.tsx
-var qt = Fe(() => import("./ChatLabTerminal-oOEi5MVQ.js")), Jt = {
+var qt = Fe(() => import("./ChatLabTerminal-r0Q_5ltz.js")), Jt = {
 	planning: {
 		label: "Planning",
 		dot: "bg-code-mauve",

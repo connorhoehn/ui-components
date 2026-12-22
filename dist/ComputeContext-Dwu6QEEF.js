@@ -1221,7 +1221,7 @@ function Je({ computer: t, registerPane: r, events: i, log: a = "steps", classNa
 				role: "log",
 				"aria-label": `Activity on ${t.label}`,
 				"data-testid": "tail-pane-log",
-				className: "h-full overflow-y-auto px-2 py-1.5 font-mono text-[11px] leading-[1.5] flex flex-col gap-0.5 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset",
+				className: "relative h-full overflow-y-auto px-2 py-1.5 font-mono text-[11px] leading-[1.5] flex flex-col gap-0.5 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset",
 				children: [
 					S > 0 && /* @__PURE__ */ j("div", {
 						"data-testid": "tail-pane-trimmed",
@@ -2157,7 +2157,7 @@ function Ft({ computer: t, registerPane: n, events: r, log: i = "steps", subject
 					h.current = t.scrollHeight - t.scrollTop - t.clientHeight < 32;
 				} } : {},
 				"aria-label": `Agent steps on ${t.label}`,
-				className: "flex-1 min-h-0 overflow-y-auto m-0 px-3 py-2 list-none flex flex-col gap-1 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset",
+				className: "relative flex-1 min-h-0 overflow-y-auto m-0 px-3 py-2 list-none flex flex-col gap-1 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset",
 				children: [y.length === 0 && /* @__PURE__ */ A("li", {
 					className: "text-code-muted",
 					children: u.error ?? (a ? a.state === "queued" ? "Not started yet." : "Nothing recorded yet." : f === "provisioning" ? "Starting the computer — the agent’s steps appear once it is up." : t.currentTask ? "Waiting for the agent’s first step…" : "No agent run on this computer yet.")
