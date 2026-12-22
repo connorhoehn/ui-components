@@ -9,6 +9,7 @@ A shared spreadsheet, and the pieces for running and reviewing a scripted sessio
 - **`EmbeddedToolFrame`** (`/shared`): a frame for a tool on another host name, with starting, ready, lost and stopped states. The frame is not remounted by a parent's re-render.
 - **Agent conversations** (`/agents`): `applyAgUiEvent` is the pure reducer behind `useAgUiStream`, for people who only watch. `StreamingChatPanel` fills a pane, takes a title, names, a slot above the composer and tool descriptions, and `onSend` is optional. A tool call can show a refusal or a failure in words.
 - **Call tiles**: `HangoutLayoutParticipant` takes `portraitUrl`, `roleLine`, `generatedVoice` and `isSpeaking`, for a voice that is not a person's.
+- The stylesheet is built from the source alone. The class scan also read the last build, so a class removed from the source stayed for one more release and the check on the committed `dist/` failed.
 - `ChatComposer` `onStop`; `FileKind` `sheet` and `notebook`. `PopoverForm` names its dialog. `TableCursorGrid` is deprecated in favour of `SheetGrid`.
 
 ## 2.568.1
