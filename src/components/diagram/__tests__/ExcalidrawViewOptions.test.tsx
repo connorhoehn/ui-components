@@ -100,6 +100,23 @@ describe('followFit', () => {
         expect(-last.scrollX + 1188 / last.zoom.value).toBeGreaterThanOrEqual(-46 + 1280 / 0.7 - 0.01);
     });
 
+    it('contain fits the followed view again when this canvas has another size', () => {
+        participants = [lead];
+        vi.useFakeTimers();
+        renderCanvas({ followUserId: 'cand', followFit: 'contain' });
+        act(() => void vi.advanceTimersByTime(100));
+        const own = { scrollX: 0, scrollY: 0, zoom: { value: 1 }, height: 498 };
+        for (const width of [1188, 600]) {
+            appState = { ...own, width };
+            act(() => onChange?.([], appState));
+        }
+        updateScene.mockClear();
+        act(() => void vi.advanceTimersByTime(400));
+        vi.useRealTimers();
+        const last = cameraWrites().at(-1)!;
+        expect(-last.scrollX + 600 / last.zoom.value).toBeGreaterThanOrEqual(-46 + 1280 / 0.7 - 0.01);
+    });
+
     it('mirrors a peer that publishes no canvas size', () => {
         participants = [{ ...lead, viewport: { scrollX: 46, scrollY: 114, zoom: 0.7 } }];
         renderCanvas({ followUserId: 'cand', followFit: 'contain' });
@@ -336,7 +353,7 @@ describe('keepInView', () => {
 
 it('topRight: false leaves the corner to the canvas', () => {
     renderCanvas({ topRight: false });
-    expect(screen.getByTestId('excalidraw-canvas').className).toContain('[&_.layer-ui__wrapper__top-right]:hidden!');
+    expect(screen.getByTestId('excalidraw-canvas').className).toContain('[&_.UserList]:hidden!');
 });
 
 it('offers no strokes and fills for a part, whose shape nobody sees', () => {

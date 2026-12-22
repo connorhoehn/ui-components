@@ -110,6 +110,7 @@ type ExcalidrawAPI = {
     getSceneElementsIncludingDeleted: () => readonly AnyElement[];
     getAppState: () => Record<string, unknown>;
     scrollToContent: (target?: unknown, opts?: Record<string, unknown>) => void;
+    refresh?: () => void;
 };
 
 export default function ExcalidrawCanvas({
@@ -319,6 +320,8 @@ export default function ExcalidrawCanvas({
     }, []);
 
     // ---- A smaller canvas (`keepInView`) -----------------------------------
+    /** Shows what the followed person sees, in this canvas's size; nothing while nobody is followed. */
+    const followRef = useRef<() => void>(() => undefined);
     /** The view this canvas took for its size, and the one the person had before. */
     const refitRef = useRef<{ had: DiagramCamera; took: DiagramCamera } | null>(null);
     /** The canvas has its new size: a drawing that was all in view stays in it, and the person's own view is back once it fits. */
@@ -326,6 +329,10 @@ export default function ExcalidrawCanvas({
         const from = resizedFromRef.current;
         resizedFromRef.current = null;
         const api = apiRef.current;
+        // Excalidraw notes that it is narrow only after it has drawn itself for a
+        // new window size, and keeps the wide look until something else changes.
+        apiRef.current?.refresh?.();
+        followRef.current();
         const canvas = ownCanvas();
         const camera = readCamera();
         if (!mayRefitRef.current || !api || !canvas || !camera || !from?.width || !from.height) return;
@@ -659,7 +666,7 @@ export default function ExcalidrawCanvas({
     const fw = followedViewport?.width;
     const fh = followedViewport?.height;
 
-    useEffect(() => {
+    const follow = useCallback(() => {
         if (!apiRef.current || fx === undefined || fy === undefined || fz === undefined) return;
         const camera: DiagramCamera = { scrollX: fx, scrollY: fy, zoom: fz };
         const canvas = followFit === 'contain' ? ownCanvas() : null;
@@ -671,7 +678,11 @@ export default function ExcalidrawCanvas({
         } else {
             applyCamera(camera);
         }
-    }, [fx, fy, fz, fw, fh, followFit, apiReady, applyCamera, ownCanvas]);
+    }, [fx, fy, fz, fw, fh, followFit, applyCamera, ownCanvas]);
+    useEffect(() => {
+        followRef.current = follow;
+        follow();
+    }, [follow, apiReady]);
 
     // ---- Traffic -----------------------------------------------------------
     const readElements = useCallback(
@@ -733,9 +744,9 @@ export default function ExcalidrawCanvas({
                 // Excalidraw has no option for its help button; this rule is
                 // scoped to this canvas and leaves our own footer button alone.
                 helpButton !== 'corner' && '[&_.help-icon:not([data-ui-help])]:hidden!',
-                !topRight && '[&_.layer-ui__wrapper__top-right]:hidden! [&_.UserList]:hidden! [&_.default-sidebar-trigger]:hidden!',
+                !topRight && '[&_.UserList]:hidden! [&_.default-sidebar-trigger]:hidden!',
                 // A part is not drawn from strokes and fills to choose: its colours would go on the shape nobody sees.
-                '[&[data-part-selected]_.App-menu__left]:hidden!',
+                '[&[data-part-selected]_.selected-shape-actions]:hidden!',
                 className,
             )}
         >
