@@ -176,8 +176,8 @@ function Row({ row, busy, refusal, occupied, onAction, onLetIn, onLater, onSkip,
         {!row.figures?.length && <T size="xs" weight={live ? 'medium' : 'normal'} tone={status === 'in' ? 'success' : live ? 'inherit' : 'secondary'} className={cn('whitespace-nowrap empty:hidden @max-2xl:order-1 @2xl:empty:block', status === 'waiting' && 'text-primary-fg')} data-testid={`${testId}-word`}>{word}</T>}
         <div className="flex items-center gap-1.5 empty:hidden @max-2xl:order-3 @max-2xl:col-span-2 @max-2xl:col-start-3 @max-2xl:pt-1.5 @2xl:justify-end @2xl:empty:flex">
           {row.action && onAction && <Button variant="primary" size="sm" disabled={busy || row.action.disabled} onClick={() => onAction()} data-testid={`${testId}-action`}>{row.action.label}</Button>}
-          {status === 'waiting' && onLater && <Button variant="ghost" size="sm" disabled={busy} title={laterTitle} aria-label={`${name}, later`} onClick={() => onLater()} data-testid={`${testId}-later`}>Later</Button>}
-          {status === 'waiting' && onLetIn && <Button variant="primary" size="sm" disabled={busy || occupied !== null} title={full} aria-label={`Let ${name} in`} onClick={() => onLetIn()} data-testid={`${testId}-let-in`}>Let in</Button>}
+          {status === 'waiting' && onLater && <Button variant="ghost" size="sm" disabled={busy} title={laterTitle} aria-label={`Later, ${name}`} onClick={() => onLater()} data-testid={`${testId}-later`}>Later</Button>}
+          {status === 'waiting' && onLetIn && <Button variant="primary" size="sm" disabled={busy || occupied !== null} title={full} aria-label={`Let in ${name}`} onClick={() => onLetIn()} data-testid={`${testId}-let-in`}>Let in</Button>}
         </div>
       </div>
       {(refusal || row.problem) && <div className="pl-[5.5rem]">
@@ -212,7 +212,7 @@ function Ahead({ what, required, busy, full, onLetIn, onSkip, testId }: { what: 
   if (asking && onSkip) return <SkipReason what={what} required={required} onSkip={(reason) => { setAsking(false); onSkip(reason); }} onCancel={() => { back.current = true; setAsking(false); }} testId={testId} />;
   return (
     <div className="flex items-center gap-1.5">
-      {onLetIn && <Button variant="secondary" size="sm" disabled={busy || full !== undefined} title={full} aria-label={`Let ${firstName(what)} in now`} onClick={() => onLetIn()} data-testid={`${testId}-let-in-now`}>Let in now</Button>}
+      {onLetIn && <Button variant="secondary" size="sm" disabled={busy || full !== undefined} title={full} aria-label={`Let in now: ${firstName(what)}`} onClick={() => onLetIn()} data-testid={`${testId}-let-in-now`}>Let in now</Button>}
       {onSkip && <Button ref={skipRef} variant="ghost" size="sm" disabled={busy} aria-label={`Skip ${firstName(what)}`} onClick={() => setAsking(true)} data-testid={`${testId}-skip`}>Skip</Button>}
     </div>
   );

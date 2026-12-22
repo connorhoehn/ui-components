@@ -18,9 +18,9 @@ describe('VisitorCard', () => {
     let refuse: (e: Error) => void = () => undefined;
     const onLetIn = vi.fn(() => new Promise<void>((_, no) => { refuse = no; }));
     render(<VisitorCard visitor={{ ...arun, state: 'waiting' }} onLetIn={onLetIn} onLater={() => undefined} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Let Arun in' }));
-    expect(screen.getByRole('button', { name: 'Let Arun in' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Arun, later' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Let in Arun' }));
+    expect(screen.getByRole('button', { name: 'Let in Arun' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Later, Arun' })).toBeDisabled();
     await act(async () => refuse(new Error('Kath is still in the room.')));
     expect(screen.getByRole('alert')).toHaveTextContent('Kath is still in the room.');
   });

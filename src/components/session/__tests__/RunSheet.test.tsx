@@ -41,15 +41,15 @@ describe('RunSheet', () => {
 
   it('lets somebody in, or later', () => {
     const { onLetIn, onLater } = setup([testing({ status: 'waiting' })]);
-    fireEvent.click(screen.getByRole('button', { name: 'Let Arun in' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Arun, later' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Let in Arun' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Later, Arun' }));
     expect(onLetIn).toHaveBeenCalledWith('v-arun');
     expect(onLater).toHaveBeenCalledWith('v-arun');
   });
 
   it('keeps the door shut while somebody else is in', () => {
     setup([testing({ status: 'in' }), { id: 'sales', title: 'Another department', state: 'next', visit: visit({ id: 'v-nadia', visitor: nadia, status: 'waiting' }) }]);
-    expect(screen.getByRole('button', { name: 'Let Nadia in' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Let in Nadia' })).toBeDisabled();
   });
 
   it('steers and thanks whoever is in, from the row', async () => {
@@ -86,7 +86,7 @@ describe('RunSheet', () => {
 
   it('is only read without callbacks', () => {
     render(<RunSheet rows={[testing({ status: 'waiting' })]} elapsedMs={0} totalMs={MIN} state="running" />);
-    expect(screen.queryByRole('button', { name: 'Let Arun in' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Let in Arun' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Skip Arun' })).toBeNull();
   });
 });

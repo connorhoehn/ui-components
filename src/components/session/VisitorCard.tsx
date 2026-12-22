@@ -74,8 +74,8 @@ export function Doors({ name, onLetIn, onLater, laterTitle, testId }: { name: st
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center gap-2">
-        {onLetIn && <Button variant="primary" size="sm" disabled={busy} aria-label={`Let ${name} in`} onClick={() => run('let-in', onLetIn)} data-testid={`${testId}-let-in`}>Let in</Button>}
-        {onLater && <Button variant="ghost" size="sm" disabled={busy} aria-label={`${name}, later`} title={laterTitle} onClick={() => run('later', onLater)} data-testid={`${testId}-later`}>Later</Button>}
+        {onLetIn && <Button variant="primary" size="sm" disabled={busy} aria-label={`Let in ${name}`} onClick={() => run('let-in', onLetIn)} data-testid={`${testId}-let-in`}>Let in</Button>}
+        {onLater && <Button variant="ghost" size="sm" disabled={busy} aria-label={`Later, ${name}`} title={laterTitle} onClick={() => run('later', onLater)} data-testid={`${testId}-later`}>Later</Button>}
       </div>
       <Refused sentence={refused?.sentence} />
     </div>
