@@ -557,6 +557,20 @@ export const ReleasePlan: Story = {
   },
 };
 
+/** The same plan with no paper: the whole view is the document, under one slim toolbar row. Click beside or below the text. */
+export const Pageless: Story = {
+  args: { isCanvas: true, body: null, ydoc: null as never, provider: null, ...BASE },
+  render: (args) => {
+    const { ydoc, provider, body } = useFixture();
+    const onEditorReady = useSeed(RELEASE_PLAN_HTML, body);
+    return (
+      <div className="h-screen">
+        <CanvasDocumentView {...args} pageless fitHeight="parent" showStatusBar={false} body={body} ydoc={ydoc} provider={provider} onEditorReady={onEditorReady} />
+      </div>
+    );
+  },
+};
+
 /**
  * 2.395.0: `belowRuler` — the in-call follow bar sits under the toolbar and
  * ruler, across the editor column, above the sheet (mockups 02/03b/04/06).

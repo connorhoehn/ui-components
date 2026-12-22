@@ -2389,6 +2389,43 @@
   --ui-chat-gap: 1rem;
 }
 
+/* ── Pageless ──────────────────────────────────────────────────────────────
+   `CanvasDocumentView pageless`: no sheet, so the document is the whole surface.
+
+   The margins are the EDITOR's padding, not a wrapper's: everything white is inside the contenteditable, which is what lets the
+   browser put the caret at the nearest line for a click beside the text, and at the end for one below it. The column takes the
+   room there is up to `--doc-column`; past that a line is too long to find the next one from.
+
+   Sizes are whole points (12, 14, 18), which is what the toolbar's picker reads out. */
+.doc-workspace--pageless { container-type: size; }
+[data-fit-height='content'] > .doc-workspace--pageless { container-type: inline-size; }
+
+.doc-page--pageless .ProseMirror {
+  box-sizing: border-box;
+  --doc-margin: clamp(1rem, 3cqi, 2rem);
+  padding: 24px max(var(--doc-margin), (100cqi - var(--doc-column, 60rem)) / 2) 0;
+}
+/* The document reaches the bottom of its view however little is written, and scrolls on past its last line. `cqb` is the
+   workspace's own height. A document as tall as its text (`fitHeight="content"`) has nothing to scroll past. */
+[data-fit-height]:not([data-fit-height='content']) .doc-page--pageless .ProseMirror {
+  min-height: calc(100cqb - var(--uic-canvas-toolbar-h, 0px));
+  padding-bottom: 45cqb;
+}
+[data-fit-height='content'] .doc-page--pageless .ProseMirror { padding-bottom: 24px; }
+
+/* Body text, lists and quotes keep the page's own 12pt on 24px. The headings are close steps over it: the weight says heading,
+   so the size does not have to, and four times as much space above one as under it says which text it belongs to. */
+.doc-page--pageless .ProseMirror h1 { font-size: 18pt; line-height: 32px; margin: 28px 0 8px; }
+.doc-page--pageless .ProseMirror h2 { font-size: 14pt; line-height: 24px; margin: 24px 0 6px; }
+.doc-page--pageless .ProseMirror h3 { font-size: 12pt; line-height: 24px; margin: 18px 0 4px; }
+/* What follows the title is the first thing somebody wrote, not a byline. */
+.doc-page--pageless .ProseMirror > h1:first-child + p { font-size: 16px; color: inherit; }
+
+/* Light rules and close rows: a table is read across, and the header is told by its weight and one firmer line. */
+.doc-page--pageless .ProseMirror .tableWrapper { margin: 12px 0 16px; }
+.doc-page--pageless .ProseMirror :is(th, td) { padding: 4px 10px; }
+.doc-page--pageless .ProseMirror th { background: none; border-bottom-color: var(--color-paper-ink-subtle); }
+
 /* Reading presentation shares workspace typography, with a compact title and
    section dividers for procedural documents. Paper ink remains paired in dark mode. */
 .doc-page.doc-page--reading .ProseMirror h1 { font-size: 28px; line-height: 36px; overflow-wrap: anywhere; }

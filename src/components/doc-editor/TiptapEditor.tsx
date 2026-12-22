@@ -30,6 +30,7 @@ import { ySyncPluginKey, absolutePositionToRelativePosition, relativePositionToA
 import EditorToolbar from './EditorToolbar';
 import { CanvasLineSpacing } from './canvasLineSpacing';
 import { CanvasListStyle } from './canvasListStyle';
+import { PAGELESS_EDITOR_PROPS } from './canvas/pagelessEditing';
 import { cn } from '../../lib/cn';
 
 /** Minimal provider shape needed by awareness. */
@@ -71,6 +72,8 @@ export interface TiptapEditorProps {
    * can sit directly on a document page the caller owns.
    */
   chrome?: 'card' | 'none';
+  /** The editor is the whole surface, margins included (`canvas/pagelessEditing.ts`). Read once, when the editor is made. */
+  pageless?: boolean;
   /** Suppresses the built-in toolbar, for a page that renders its own. */
   hideToolbar?: boolean;
   /**
@@ -149,7 +152,11 @@ function CursorOverlay({ cursors, editorView, containerEl }: {
           const endPos = Math.max(c.anchor, c.head);
           try {
             const editorDom = editorView.dom as HTMLElement;
-            const editorWidth = editorDom.offsetWidth;
+            // The lines between the first and the last are painted across the text, not across the margins the
+            // editor may carry itself (a pageless document's column is padding).
+            const inset = getComputedStyle(editorDom);
+            const textLeft = Number.parseFloat(inset.paddingLeft) || 0;
+            const editorWidth = editorDom.offsetWidth - (Number.parseFloat(inset.paddingRight) || 0);
             let pos = startPos;
             while (pos <= endPos) {
               const lineStart = getCoords(editorView, pos, containerEl);
@@ -163,7 +170,7 @@ function CursorOverlay({ cursors, editorView, containerEl }: {
               }
               const lineEnd = getCoords(editorView, lineEndPos, containerEl);
               if (lineEnd) {
-                const left = pos === startPos ? lineStart.left : 0;
+                const left = pos === startPos ? lineStart.left : textLeft;
                 const right = lineEndPos === endPos ? lineEnd.left + 4 : editorWidth;
                 selectionEls.push(
                   <div
@@ -255,6 +262,7 @@ export default function TiptapEditor({
   onUpdateCursorInfo,
   extensions: extraExtensions,
   chrome = 'card',
+  pageless = false,
   hideToolbar = false,
   onEditorReady,
 }: TiptapEditorProps) {
@@ -295,6 +303,7 @@ export default function TiptapEditor({
   const editor = useEditor({
     extensions,
     editable,
+    ...(pageless ? { editorProps: PAGELESS_EDITOR_PROPS } : {}),
   }, [extensions]);
 
   /**

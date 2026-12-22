@@ -53,6 +53,13 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe('CanvasDocumentPane', () => {
+  it('`pageless` reaches the view over the pane\'s page settings', () => {
+    render(<Pane {...props({ pageless: true })} />);
+    expect(screen.getByTestId('canvas-document-paper')).toHaveClass('doc-page--pageless');
+    expect(screen.queryByTestId('canvas-document-ruler-row')).toBeNull();
+    expect(tiptapProps.pageless).toBe(true);
+  });
+
   it('shows loading until the document has synced', () => {
     yjs.synced = false;
     render(<Pane {...props()} />);

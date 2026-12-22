@@ -1019,6 +1019,74 @@ describe('DocumentToolbar — one row at every width', () => {
   });
 });
 
+describe('density="slim": one 40px row', () => {
+  /** Without the second highlight control, which has its place behind ⋯ on every row that has the paint menu. */
+  const ONE_HIGHLIGHT = EVERYTHING.filter((c) => c !== 'toggleHighlight');
+  /** The editor with a page under it: `block` is where the caret is, set in what its style says. */
+  const onPage = (active: Record<string, unknown>, style: string) => {
+    const made = makeEditor(active, EVERYTHING);
+    const block = document.createElement('p');
+    block.setAttribute('style', style);
+    document.body.append(block);
+    Object.assign(made.editor as object, { state: { selection: { from: 1 } }, view: { domAtPos: () => ({ node: block }) } });
+    return { ...made, done: () => block.remove() };
+  };
+
+  it('is 40px with its rule, and its pickers have no box', () => {
+    const { editor } = makeEditor({}, EVERYTHING);
+    render(<DocumentToolbar editor={editor} density="slim" size="wide" />);
+    expect(screen.getByRole('toolbar')).toHaveClass('h-10', 'border-b');
+    for (const id of ['block', 'font-family', 'font-size']) {
+      expect(screen.getByTestId(`document-toolbar-${id}`)).toHaveAttribute('data-variant', 'ghost');
+      expect(screen.getByTestId(`document-toolbar-${id}`)).toHaveAttribute('data-ui-size', 'sm');
+    }
+  });
+
+  it('names the page\'s own face and size where nothing was chosen', () => {
+    const { editor, done } = onPage({}, 'font-family: Arial, sans-serif; font-size: 16px');
+    render(<DocumentToolbar editor={editor} density="slim" size="wide" />);
+    expect(screen.getByTestId('document-toolbar-font-family')).toHaveTextContent(/^Arial$/);
+    expect(screen.getByTestId('document-toolbar-font-size')).toHaveTextContent(/^12$/);
+    // Said once in the list, where the size belongs.
+    fireEvent.click(screen.getByTestId('document-toolbar-font-size'));
+    expect(screen.getAllByRole('option').map((o) => o.getAttribute('data-value')).slice(2, 6)).toEqual(['10pt', '11pt', '', '14pt']);
+    expect(screen.getByRole('option', { selected: true })).toHaveTextContent('12Default');
+    done();
+  });
+
+  it('names a chosen size, one the list does not have included', () => {
+    const { editor, moveCursor, done } = onPage({ fontSize: '18pt' }, 'font-family: Arial; font-size: 16px');
+    render(<DocumentToolbar editor={editor} density="slim" size="wide" />);
+    expect(screen.getByTestId('document-toolbar-font-size')).toHaveTextContent(/^18$/);
+    act(() => moveCursor({ fontSize: '20px', fontFamily: 'Garamond, serif' }));
+    expect(screen.getByTestId('document-toolbar-font-size')).toHaveTextContent(/^15$/);
+    expect(screen.getByTestId('document-toolbar-font-family')).toHaveTextContent(/^Garamond$/);
+    done();
+  });
+
+  it('keeps every control: on the row while it fits, behind ⋯ when it does not', () => {
+    const { editor } = makeEditor({}, ONE_HIGHLIGHT);
+    const { rerender } = render(<DocumentToolbar editor={editor} density="slim" size="wide" />);
+    for (const id of ['bold', 'strike', 'taskList', 'color', 'align', 'link', 'table', 'clear-formatting']) {
+      expect(screen.getByTestId(`document-toolbar-${id}`)).toBeInTheDocument();
+    }
+    expect(screen.queryByTestId('document-toolbar-more')).toBeNull();
+    rerender(<DocumentToolbar editor={editor} density="slim" size="medium" />);
+    expect(screen.queryByTestId('document-toolbar-align')).toBeNull();
+    fireEvent.mouseDown(screen.getByTestId('document-toolbar-more'));
+    for (const id of ['align', 'table', 'clear-formatting']) expect(screen.getByTestId(`document-toolbar-${id}`)).toBeInTheDocument();
+  });
+
+  it('puts indent last on the row, so nothing moves when the caret enters a list', () => {
+    const { editor, moveCursor } = makeEditor({}, ONE_HIGHLIGHT);
+    render(<DocumentToolbar editor={editor} density="slim" size="wide" />);
+    const before = screen.getAllByRole('button').map((b) => b.getAttribute('data-testid'));
+    act(() => moveCursor({ listItem: true }));
+    const after = screen.getAllByRole('button').map((b) => b.getAttribute('data-testid'));
+    expect(after).toEqual([...before, 'document-toolbar-outdent', 'document-toolbar-indent']);
+  });
+});
+
 // ---------------------------------------------------------------------------
 // size="auto" fits by MEASUREMENT (2.385.6), not by breakpoint.
 //
