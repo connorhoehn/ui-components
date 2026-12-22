@@ -132,8 +132,8 @@ export function paintStillFlow(
 }
 
 /**
- * Leaves out what an arrow's traffic would draw where a label is: until the
- * context is restored, everything passes under the words instead of over them.
+ * Leaves out what an arrow's traffic would draw where words are, an arrow's or a
+ * part's: until the context is restored, it passes under them.
  */
 export function keepOffLabels(
     ctx: CanvasRenderingContext2D,
@@ -141,14 +141,14 @@ export function keepOffLabels(
     canvas: DiagramCanvasSize,
     labels: readonly SceneBox[],
 ): void {
-    if (labels.length === 0) return;
-    ctx.beginPath();
-    ctx.rect(0, 0, canvas.width, canvas.height);
+    // One at a time: two that overlap are both left out.
     for (const label of labels) {
         const [x, y] = toScreen(camera, label.x, label.y);
+        ctx.beginPath();
+        ctx.rect(0, 0, canvas.width, canvas.height);
         ctx.roundRect(x - 3, y - 1, label.width * camera.zoom + 6, label.height * camera.zoom + 2, 4);
+        ctx.clip('evenodd');
     }
-    ctx.clip('evenodd');
 }
 
 /** A part ready to draw: what its state is drawn on, and how strongly that shows now (0 to 1). */
@@ -378,7 +378,9 @@ function paintText(
     ctx.globalAlpha = 0.92;
     ctx.fillStyle = palette.surface;
     ctx.beginPath();
-    ctx.roundRect(middle - backing / 2, top, backing, tall, 4);
+    // Up to the bar, so an arrow that leaves from under the part shows in neither.
+    const above = node.load === null ? 0 : 4;
+    ctx.roundRect(middle - backing / 2, top - above, backing, tall + above, 4);
     ctx.fill();
     ctx.globalAlpha = 1;
     ctx.fillStyle = palette.ink[node.state];

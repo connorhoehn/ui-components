@@ -28,7 +28,7 @@ export interface DiagramTrafficLayerProps {
     traffic: DiagramTraffic;
     /** The canvas's camera now; null until Excalidraw has one. */
     readCamera: () => DiagramCamera | null;
-    /** The elements on the board now, for the forms the parts' states follow and the labels the traffic passes under. */
+    /** The elements on the board now, for the forms the parts' states follow and the words the traffic passes under. */
     readElements: () => readonly EdgeElement[];
     /** The theme in force. A change re-reads the colours. */
     theme: ResolvedTheme;
@@ -161,7 +161,7 @@ export function DiagramTrafficLayer({ traffic, readCamera, readElements, theme }
             ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
             ctx.clearRect(0, 0, size.width, size.height);
             ctx.save();
-            keepOffLabels(ctx, camera, size, labels);
+            keepOffLabels(ctx, camera, size, [...labels, ...parts.flatMap(({ form }) => form.words)]);
             for (const flow of prepared) {
                 if (still) paintStillFlow(ctx, camera, palette, flow);
                 else paintDots(ctx, camera, palette, flow, dotsByFlow.get(flow.key)?.dots ?? []);
