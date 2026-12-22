@@ -57,10 +57,12 @@ import { DeviceToggleSelect } from '../../components/video/DeviceToggleSelect';
 import { SparklesIcon } from '../../components/video/MediaIcons';
 import { CallNounProvider, useCallNoun } from '../../components/video/callNoun';
 import { DropdownMenu } from '../../components/shared/DropdownMenu';
+import { CallFaces as Faces, type CallFacesProps } from '../../components/video/CallFaces';
+import { StreamVideo } from '../../components/video/StreamVideo';
 import type { TileHighlight } from '../../components/video/HangoutLayoutTypes';
 import type { RMMediaEffectsControllerSource } from '../realtime-modules/WrappedMediaEffectsTray';
 import { WrappedAudioVideoSettingsForm, type RMAudioVideoSettingsSource, type RMMediaDevicesSource } from '../realtime-modules/WrappedAudioVideoSettingsForm';
-import { createConversationCallDock, type CallVoice, type ConversationCallDockModules } from './ConversationCallDock';
+import { createConversationCallDock, withVoices, type CallVoice, type ConversationCallDockModules } from './ConversationCallDock';
 import { IncomingCallToast } from './IncomingCallToast';
 import { RecordingConsentNotice, useConsentDismissal } from '../../components/video/RecordingConsentNotice';
 import type { RMConversationCallSource, RMIncomingConversationCall } from './conversationCallTypes';
@@ -916,6 +918,7 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
    */
   function CallMediaOutlet({ id, onOpenPeople, onOpenDocument, overlay, header, extras, notice, recordingConsent, dockTestId, highlightFor, voices }: CallMediaOutletProps) {
     const host = useContext(HostContext);
+    const claims = useContext(ClaimsContext);
     const target = useClaimsSnapshot((c) => c.current, noTarget);
     const placement = useClaimsSnapshot((c) => c.placement, noPlacement);
     const holderCompact = useClaimsSnapshot((c) => c.compact, noFalse);
@@ -957,7 +960,8 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
         onDocumentClick: (docId: string) => { const doc = documents.find((d) => d.id === docId); if (doc) onOpenDocument?.(doc); },
       } : {})}
       layout={layout}
-      {...(contain ? { fit: 'contain' as const } : {})}
+      {...(claims ? { onSpeaker: claims.setSpeaker } : {})}
+      {...(contain || (target && layout === 'grid' && holderFit === 'column') ? { fit: holderFit } : {})}
       {...(handFor ? { handFor } : {})}
       {...(highlightFor ? { highlightFor } : {})}
       {...(voices ? { voices } : {})}
@@ -972,9 +976,38 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
       : <Stack id={id} gap="none" className="hidden" data-testid="shell-call-media" data-placement="footer" data-layout={layout} data-expanded="false">{dock}</Stack>;
   }
 
+  /**
+   * The people of the call as small round live pictures (`CallFaces`), for a
+   * page that keeps the call in one line. A second, muted view of the call: the
+   * one sink stays with whoever claims it, and who is speaking is what the sink
+   * hears. Draws nothing while there is no call. Since 2.573.0.
+   */
+  function CallFaces({ voices, highlightFor, ...faces }: Omit<CallFacesProps, 'people'> & Pick<CallMediaOutletProps, 'voices' | 'highlightFor'>) {
+    const host = useContext(HostContext);
+    const heard = useClaimsSnapshot((c) => c.speaker, noTarget);
+    if (!host?.lobby || !callDrawn(host.call.phase, true)) return null;
+    const dock = rm.conversationCallDockProps(host.call as unknown as Parameters<typeof rm.conversationCallDockProps>[0], {
+      title: host.lobby.title, onOpenPeople: () => undefined, onOpenSettings: () => undefined, activeSpeakerId: heard,
+      tile: (p) => (p.stream ? <StreamVideo stream={p.stream} muted /> : undefined),
+    });
+    if (!dock) return null;
+    const all = withVoices(dock.participants as Parameters<typeof withVoices>[0], voices);
+    // The others first: the viewer knows their own face, and it is the one to go into `+N`.
+    const people = [...all.filter((p) => !p.isLocal), ...all.filter((p) => p.isLocal)].map((p) => ({
+      id: p.userId,
+      name: p.isLocal ? 'You' : p.displayName,
+      ...(p.cameraOn && p.videoElement ? { video: p.videoElement } : {}),
+      ...(p.portraitUrl ?? p.avatarUrl ? { pictureUrl: p.portraitUrl ?? p.avatarUrl } : {}),
+      speaking: p.isSpeaking === true || (dock.activeSpeakerId != null && p.userId === dock.activeSpeakerId),
+      ...(highlightFor?.(p.userId) ? { highlight: highlightFor(p.userId)! } : {}),
+    }));
+    return <Faces people={people} {...faces} />;
+  }
+
   return {
     CallHostProvider,
     CallMediaOutlet,
+    CallFaces,
     CallBlock,
     PreJoinDialog,
     ConversationCallDock,

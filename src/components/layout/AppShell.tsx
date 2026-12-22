@@ -17,9 +17,11 @@ export interface AppShellProps {
    * flex row of `headerHeight`, padded, bordered, sticky — so its height is
    * pinned rather than derived from the tallest control in it. Every offset
    * below (the sidebar's top, the body's minimum height) reads that one
-   * number, so a taller control can never move the anchors.
+   * number, so a taller control can never move the anchors. Left out or
+   * `null` (since 2.573.0): no header row, and the page starts at the
+   * window's top (a full-window tool that draws one row of its own).
    */
-  header: ReactNode;
+  header?: ReactNode;
   /**
    * Slot: a second row of chrome under the header — a section band. Sticky
    * with the header, full window width, and the sidebar hangs beneath both.
@@ -217,7 +219,7 @@ export function AppShell({
   commandPalette,
   className,
   sidebarWidth = 260,
-  headerHeight = 53,
+  headerHeight: headerRowHeight = 53,
   subheaderHeight = 36,
   subheaderInset,
   contentPadding = 'md',
@@ -244,6 +246,9 @@ export function AppShell({
   const folded = inFlow && sidebarFold!.folded;
   // The one derivation. The sidebar's top and the body's minimum height both
   // read `--app-shell-chrome-h`; nothing below hard-codes a pixel of chrome.
+  // No header content: no header row, and the page starts at the window's top.
+  const hasHeader = header != null && header !== false;
+  const headerHeight = hasHeader ? headerRowHeight : 0;
   const chromeHeight = headerHeight + (subheader ? subheaderHeight : 0);
   const vars = {
     '--app-shell-header-h': `${headerHeight}px`,
@@ -260,13 +265,13 @@ export function AppShell({
           degraded banner. One block, so the two nav rows read as one piece of
           chrome sitting on the page. */}
       <div className={cn('sticky top-0 z-50', fill && 'shrink-0')} {...(sidebar && sidebarFullHeight && !inFlow ? { style: { marginLeft: sidebarWidth }, 'data-beside-sidebar': 'true' } : {})}>
-        <div
+        {hasHeader && <div
           className="flex items-center gap-4 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-6"
           style={{ height: headerHeight }}
           data-testid="app-shell-header"
         >
           {header}
-        </div>
+        </div>}
         {subheader && (
           <div
             className="border-b border-[var(--color-border)] bg-[var(--color-surface)]"

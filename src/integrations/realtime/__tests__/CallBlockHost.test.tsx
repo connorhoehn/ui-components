@@ -464,6 +464,28 @@ describe('CallBlockHost meeting seams (2.477.0)', () => {
     expect(screen.getByTestId('call-block-pane').querySelector('[data-testid="shell-call-media"]')!.className).not.toContain('flex-1');
   });
 
+  it('CallBlock fit="column" and back keeps the one dock mounted, and the faces draw the voices beside it (2.573.0)', async () => {
+    const voices = [{ id: 'leah', name: 'Leah Boateng', portraitUrl: '/leah.jpg', isSpeaking: true }];
+    function StripPage({ fit }: { fit: 'width' | 'column' }) {
+      gated.useCallBlock('orgiq:initiative:p-auth', { enabled: false, bind: { title: 'Huddle' } });
+      return <><gated.CallFaces voices={voices} /><gated.CallBlock placement="pane" fit={fit} /></>;
+    }
+    phase = 'idle';
+    const r = render(<GatedShell enabledFor={() => false}><StripPage fit="column" /></GatedShell>);
+    expect(screen.queryByTestId('call-faces')).toBeNull();
+    phase = 'live';
+    r.rerender(<GatedShell enabledFor={() => false}><StripPage fit="column" /></GatedShell>);
+    await act(async () => {});
+    const dock = screen.getByTestId('conversation-call-dock');
+    expect(dock).toHaveAttribute('data-fit', 'column');
+    expect(screen.getByRole('img', { name: /^In the call: .*Leah Boateng/ })).toBeInTheDocument();
+    expect(document.querySelector('[data-person="voice:leah"]')).toHaveAttribute('data-speaking', 'true');
+    r.rerender(<GatedShell enabledFor={() => false}><StripPage fit="width" /></GatedShell>);
+    await act(async () => {});
+    expect(screen.getByTestId('conversation-call-dock')).toBe(dock);
+    expect(dock).not.toHaveAttribute('data-fit');
+  });
+
   it('the outlet draws its header above the dock only while a page holds it', async () => {
     phase = 'idle';
     const r = render(<GatedShell enabledFor={() => true}><GatedPage lobby="orgiq:initiative:p-auth" /></GatedShell>);

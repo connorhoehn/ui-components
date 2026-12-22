@@ -42,6 +42,8 @@ export interface RailNavListItem {
   current?: boolean;
   /** Muted number at the item's right edge. Absent draws none; 0 shows "0". */
   count?: number;
+  /** A mark at the item's right edge, before the count (a `Chip` "New"). Since 2.573.0. */
+  badge?: ReactNode;
   /** A glyph before the label. */
   icon?: ReactNode;
   disabled?: boolean;
@@ -89,6 +91,7 @@ export function RailNavList({
             <>
               {item.icon != null && <span className="flex shrink-0 items-center text-text-secondary">{item.icon}</span>}
               <span className="min-w-0 flex-1 truncate" title={item.label} data-ui-text="rail-item">{item.label}</span>
+              {item.badge != null && <span className="flex shrink-0 items-center">{item.badge}</span>}
               {typeof item.count === 'number' && (
                 <span className={cn('shrink-0', RAIL_ITEM_COUNT)} aria-label={`${item.count} items`} data-testid={`${testId}-count-${item.id}`}>
                   {item.count}

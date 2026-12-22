@@ -291,3 +291,20 @@ describe('HuddleBar callNoun', () => {
     expect(notice.className).not.toMatch(/whitespace-nowrap/);
   });
 });
+
+describe('HuddleBar context (2.573.0)', () => {
+  it('the host\'s words take the place of the name, the counts and the timer while in the call', () => {
+    const { rerender } = render(<HuddleBar name="Spam or ham" participantCount={2} startedAt={Date.now()} context={<b>Leah is saying this</b>} />);
+    expect(screen.getByText('Leah is saying this')).toBeInTheDocument();
+    expect(screen.queryByTestId('huddle-bar-name')).toBeNull();
+    expect(screen.queryByTestId('huddle-bar-people')).toBeNull();
+    // Nothing to say: the room is kept, and only a call that is not live says its state.
+    rerender(<HuddleBar name="Spam or ham" participantCount={2} context={null} />);
+    expect(screen.getByTestId('huddle-bar-context')).toBeEmptyDOMElement();
+    rerender(<HuddleBar name="Spam or ham" phase="reconnecting" context={null} />);
+    expect(screen.getByTestId('huddle-bar-context')).toHaveTextContent('Reconnecting…');
+    // Before the call the bar still says what it is a bar of.
+    rerender(<HuddleBar name="Spam or ham" phase="idle" onStart={() => {}} context={null} />);
+    expect(screen.getByTestId('huddle-bar-name')).toHaveTextContent('Spam or ham');
+  });
+});

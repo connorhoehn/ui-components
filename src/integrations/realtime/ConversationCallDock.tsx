@@ -124,6 +124,8 @@ export interface ConversationCallDockProps {
   layout?: CallDockProps['layout'];
   /** `layout="grid"`: fluid columns by width (default) or tiles fitted to the block's width and height (`CallDock` `fit`). */
   fit?: CallDockProps['fit'];
+  /** Told who is speaking whenever that changes. Keep its reference stable. Since 2.573.0. */
+  onSpeaker?: (id: string | null) => void;
   className?: string;
   /** The dock's test id; the notice is `<id>-notice`, the settings dialog `<id>-settings`. Default `conversation-call-dock`. */
   'data-testid'?: string;
@@ -205,7 +207,7 @@ function withHandsAndAccess(
 }
 
 /** The voices as tiles after the people. The prefix keeps a voice from sharing an id with a person. */
-function withVoices(participants: CallDockProps['participants'], voices: readonly CallVoice[] | undefined): CallDockProps['participants'] {
+export function withVoices(participants: CallDockProps['participants'], voices: readonly CallVoice[] | undefined): CallDockProps['participants'] {
   if (!voices?.length) return participants;
   return [...participants, ...voices.map((v) => ({
     id: `voice:${v.id}`,
@@ -262,6 +264,7 @@ function ConversationCallDockImpl(
     onDocumentClick,
     layout = 'shelf',
     fit,
+    onSpeaker,
     className,
     'data-testid': testId = 'conversation-call-dock',
   }: ConversationCallDockProps,
@@ -274,6 +277,8 @@ function ConversationCallDockImpl(
   // level) runs only while the dialog is open.
   const avs = rm.useAudioVideoSettings({ preview: settingsOpen });
   const { activeSpeakerId } = useActiveSpeaker({ participants: useSpeakerStreams(call.call) });
+  const speaker = activeSpeakerId ?? call.activeSpeakerId;
+  useEffect(() => { onSpeaker?.(speaker); }, [onSpeaker, speaker]);
 
   // RM's DeviceOption carries `kind`; the mapping reads only deviceId/label,
   // which the mirror guarantees.
@@ -286,7 +291,7 @@ function ConversationCallDockImpl(
     ...(extras !== undefined ? { extras } : {}),
     ...(cameraMenuItems ? { cameraMenuItems } : {}),
     tile,
-    activeSpeakerId: activeSpeakerId ?? call.activeSpeakerId,
+    activeSpeakerId: speaker,
     compact,
     'data-testid': testId,
   });

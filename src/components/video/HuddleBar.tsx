@@ -135,12 +135,23 @@ const BAR_LAYER = 10050;
 
 /** The name is never cut below this many px (unless it is shorter). */
 const NAME_MIN_PX = 96;
+/** What the controls leave the host's `context`, whatever is in it, so a control never moves when a line comes or goes. */
+const CONTEXT_MIN_PX = 240;
 
 export interface HuddleBarProps {
   /** The call's name: the place or person it is with. */
   name: string;
   /** Hide the visible context/status cluster while keeping the group name accessible. */
   showContext?: boolean;
+  /**
+   * In the call: the host's own words at the bar's start, in place of the
+   * name, the counts and the timer, for a page that says them elsewhere (what
+   * somebody is saying now: `SpokenLine`). It takes the width the controls
+   * leave, at least 240px before one of them moves into More, and that
+   * room is kept while there is nothing to say (`null`): then only the status
+   * of a call that is not `live` is drawn. Since 2.573.0.
+   */
+  context?: ReactNode;
   /**
    * Default `live`. `idle` is the pre-call bar: `name` is the page's context,
    * the bar draws `onStart` and the chat button (and no timer, counts, media
@@ -276,6 +287,7 @@ function peopleText(joined: number, ringing: number): string {
 export function HuddleBar({
   name,
   showContext = true,
+  context,
   phase = 'live',
   statusLabel,
   startedAt,
@@ -323,6 +335,8 @@ export function HuddleBar({
   // Not in the call: no timer, media, meeting controls or Leave.
   const outside = phase === 'idle' || joinable;
   const joinedCount = participantCount ?? liveParticipants.length;
+  // The host says at the bar's start what it wants there; before the call the bar still says what it is a bar of.
+  const hosted = context !== undefined && !outside;
   const media = (kind: 'microphone' | 'camera', m: HuddleBarMedia) => (
     <DeviceToggleSelect
       kind={kind}
@@ -363,7 +377,9 @@ export function HuddleBar({
     const barStyle = getComputedStyle(bar);
     let available = bar.clientWidth - px(barStyle.paddingLeft) - px(barStyle.paddingRight);
     const status = statusRef.current;
-    if (status && status.getClientRects().length > 0) {
+    if (status && status.dataset.barContext !== undefined) {
+      available -= Math.min(CONTEXT_MIN_PX, available / 2) + px(barStyle.columnGap);
+    } else if (status && status.getClientRects().length > 0) {
       const nameEl = status.querySelector<HTMLElement>('[data-text-truncate]');
       let reserved = 0;
       let count = 0;
@@ -596,7 +612,13 @@ export function HuddleBar({
       data-compact={compact ? '' : undefined}
       className={cn('@container flex min-w-0 flex-nowrap items-center', compact ? 'gap-1.5 px-1 py-1' : 'gap-3 px-3 py-1.5', className)}
     >
-      {showContext && <div ref={statusRef} className="flex min-w-0 shrink items-center gap-2" data-testid={`${testId}-status`}>
+      {showContext && hosted && <div ref={statusRef} className="flex min-w-0 flex-1 items-center gap-2" data-bar-context="" data-testid={`${testId}-context`}>
+        {context ?? (statusText != null && <>
+          <PresenceDot state={PHASE_DOT[phase]} ariaLabel={PHASE_LABEL[phase]} data-testid={`${testId}-dot`} />
+          <T className="whitespace-nowrap" size="xs" tone="secondary" data-testid={`${testId}-phase`}>{statusText}</T>
+        </>)}
+      </div>}
+      {showContext && !hosted && <div ref={statusRef} className="flex min-w-0 shrink items-center gap-2" data-testid={`${testId}-status`}>
         <PresenceDot state={PHASE_DOT[phase]} ariaLabel={phase === 'joinable' ? `${capitalise(callNoun)} live` : PHASE_LABEL[phase]} data-testid={`${testId}-dot`} />
         {/* Cut to an ellipsis when the row is short; the whole name is then the tooltip. */}
         <Tooltip content={name} placement="top" onlyWhenTruncated triggerClassName="block min-w-0">

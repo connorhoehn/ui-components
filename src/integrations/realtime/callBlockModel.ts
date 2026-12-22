@@ -41,8 +41,8 @@ export interface CallBlockClaimOptions {
   fit?: CallBlockFit;
 }
 
-/** `CallDock layout="grid"`'s `fit`: fluid columns by width, or tiles fitted to the block's width and height. */
-export type CallBlockFit = 'width' | 'contain';
+/** `CallDock layout="grid"`'s `fit`: fluid columns by width, tiles fitted to the block's width and height, or one tile under the other. */
+export type CallBlockFit = 'width' | 'contain' | 'column';
 
 const NO_DOCUMENTS: readonly CallBlockDocument[] = [];
 const RANK: readonly CallBlockClaimPlacement[] = ['stage', 'composer', 'page', 'block', 'pane'];
@@ -51,6 +51,7 @@ const RANK: readonly CallBlockClaimPlacement[] = ['stage', 'composer', 'page', '
 export class CallBlockClaims<T> {
   private claims: { token: symbol; target: T; placement: CallBlockClaimPlacement; compact: boolean; documents: readonly CallBlockDocument[]; fit: CallBlockFit }[] = [];
   private listeners = new Set<() => void>();
+  private heard: string | null = null;
   claim(target: T, placement: CallBlockClaimPlacement = 'page', options: CallBlockClaimOptions = {}): () => void {
     const token = Symbol('call-block-claim');
     this.claims = [...this.claims, { token, target, placement, compact: !!options.compact, documents: options.documents ?? NO_DOCUMENTS, fit: options.fit ?? 'width' }];
@@ -77,6 +78,9 @@ export class CallBlockClaims<T> {
   fit = (): CallBlockFit => this.top()?.fit ?? 'width';
   /** The holder's document chips (one stable array per claim). */
   documents = (): readonly CallBlockDocument[] => this.top()?.documents ?? NO_DOCUMENTS;
+  /** Who the dock hears speaking now, so a second drawing of the call (`CallFaces`) needs no analyser of its own. Since 2.573.0. */
+  speaker = (): string | null => this.heard;
+  setSpeaker = (id: string | null): void => { if (id !== this.heard) { this.heard = id; this.emit(); } };
   /** A composer or page block holds the sink (so a side pane offers no second media panel). */
   pageClaimed = (): boolean => this.claims.some((claim) => claim.placement !== 'pane');
   subscribe = (listener: () => void): (() => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; };

@@ -77,6 +77,8 @@ export { default as SelectionBar } from './SelectionBar';
 export * from './SelectionBar';
 export { default as RunProgressPanel } from './RunProgressPanel';
 export * from './RunProgressPanel';
+export { default as PeopleGrid } from './PeopleGrid';
+export * from './PeopleGrid';
 export { default as CaptionedAvatar } from './CaptionedAvatar';
 export * from './CaptionedAvatar';
 export { default as CopyIdButton } from './CopyIdButton';

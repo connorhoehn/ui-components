@@ -602,8 +602,8 @@ function DockTileImpl({
     <div
       className={cn(
         'relative shrink-0 overflow-hidden rounded-md text-white',
-        // The generated-voice mark shows its words by the tile's width.
-        p.generatedVoice && '@container',
+        // The role and the generated-voice mark's words show by the tile's width.
+        (p.generatedVoice || p.roleLine) && '@container',
         fluid && 'aspect-video w-full',
         // Camera off: the soft grey tile with initials (mockup 02), the raised
         // dark surface in dark mode; a live frame sits on the dark video tile.
@@ -670,7 +670,7 @@ function DockTileImpl({
         {p.roleLine ? (
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate font-medium">{name}</span>
-            <span className="truncate text-white/80" data-testid={`${testId}-role`}>{p.roleLine}</span>
+            <span className="hidden truncate text-white/80 @[10.5rem]:block" data-testid={`${testId}-role`}>{p.roleLine}</span>
           </span>
         ) : (
           <span className="min-w-0 flex-1 truncate font-medium">{name}</span>
