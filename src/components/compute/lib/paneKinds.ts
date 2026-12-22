@@ -79,6 +79,12 @@ export interface PaneKindContext {
   subject?: PaneSubject | undefined;
   /** Default `steps`. */
   log?: AgentLogDetail | undefined;
+  /** Paths, results, measures and flags each in their own colour. */
+  colored?: boolean | undefined;
+  /** The lab says a pane's state and numbers elsewhere: leave out the kind's own bars. */
+  bare?: boolean | undefined;
+  /** False where answers are not typed into the pane. Default true. */
+  reply?: boolean | undefined;
 }
 
 /**

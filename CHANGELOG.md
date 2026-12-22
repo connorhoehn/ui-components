@@ -1,3 +1,22 @@
+## 2.574.0
+
+The pieces for a page of agents that is spoken to.
+
+- **A pane says what it belongs to**: `LabPaneSpec.context` (`['orders-store', 'coordinator']`; also an option of `agentRunPane`). With `paneHeader="compact"` it follows the state on the same row, after small dots. Where there is no room the last part is cut and then goes first, then the one before it, then the state's word; number, name, time and close stay. The time counts while the agent runs and stands still once it ended. Close is always there; the other actions come on hover beside the time without moving it. A pane or row that pulses `stuck` with nothing to answer says "Stuck".
+- **Shell colours by token**: `--color-terminal-ansi-red`, `-green`, `-blue` and so on set xterm's colours; without them nothing changes.
+- **`VoiceOverlay`** (`/voice`): grey bubbles over the foot of the page while somebody speaks. They have the shape of a fire: low in the middle, climbing the side walls, licking up and falling back, higher and faster with the voice, with thin pale sparks between near ones when it is loud. The words show in the middle as they are heard, as a line of a shell (mono, 16px, soft grey, a caret); a current runs left to right while it thinks; the answer takes the words' place; then all of it fades. `ground="terminal"` keeps the words light in both themes, for a page whose foot is dark panes. It takes no room and no pointer. It is one canvas that exists only while the band shows, and a still, faint gradient under reduced motion.
+- **`ComputerLab` `paneHeader="compact"`**: a pane's header is one 28px row with its number, name and state. The actions show on hover and focus, and stay on a touch screen. The kind menu is in the ⋯ menu, the log loses its own bars, and the model is a faint mark over the log's corner (`LabPaneSpec.overlay`) that hides while the newest line is under it.
+- **`ComputerLab` `terminalTone="graphite"`**: dark grey panes in the light and the dark theme, with tools, paths, passes, failures, measures, flags and times each in their own colour.
+- **`ComputerLab` `instructionBar={false}`**: no bar. `/` or a button in the toolbar opens a one-line field there, and Escape closes it.
+- **`ComputerLab` `onDecide`**: Approve and Reject beside the command an agent waits with (`PaneSubject.waiting`). The command is shown whole.
+- **Pulses**: `panePulse` on the lab and `pulse` on `AgentRunTree` flash an agent's ground once for a message or for activity after a quiet spell, and slowly for as long as it is stuck. At most one flash a second; a ring under reduced motion.
+- **`AgentRunTree` `criteria`**: the work item's acceptance criteria stand under the coordinator, each with its steps and the agent on it. `AgentRunNode` has `number`, `criterionId`, `step` and `waiting`.
+- **`AgentRunProgress`** (`/compute`): "2 of 5 criteria met" and Design, Develop, Test, Finish, in one line. `agentSteps` gives the same steps for `WorkflowStepper`.
+- **`WorkflowStepper` `size="micro"`**: 6px dots on a thin line, for a track inside a list row.
+- **`ComputerLab` with `view`**: a pane's log is drawn again only when something in it changed, and the running clock no longer draws the whole log each second.
+
+Everything new is a prop with the old behaviour as its default.
+
 ## 2.573.0
 
 The pieces for a page that shows a crew of agents at work, and a wave that follows a voice.

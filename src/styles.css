@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./styles/composerSurface.css";
 @import "./styles/ambientSurface.css";
+@import "./styles/terminalTone.css";
+@import "./styles/voiceOverlay.css";
 /* Class names quoted in Markdown must not reach the built stylesheet: an edited README would change dist/. */
 @source not "../**/*.md";
 /* Nor may the last build's: a class removed from src would stay for one more build, and CI's fresh build would differ. */

@@ -3,8 +3,10 @@ import { cn } from '../../../lib/cn';
 import { StatusDot } from '../../shared/StatusDot';
 import { CheckIcon, CloseIcon, SplitViewIcon } from '../../ui/Icons';
 import {
-  agentElapsedMs, agentRunRows, formatAgentElapsed, formatAgentTokens, type AgentRunNode, type AgentRunState,
+  agentElapsedMs, agentRunRows, formatAgentElapsed, formatAgentTokens, type AgentCriterion, type AgentPulse, type AgentRunNode, type AgentRunState,
 } from '../lib/agentRun';
+import { AgentCriteriaTree } from './AgentCriteriaTree';
+import { AgentNumber, PulseGround } from './AgentMarks';
 
 export interface AgentRunTreeProps {
   /** The run's nodes; `parentId` makes the tree. Siblings keep this order. */
@@ -25,6 +27,14 @@ export interface AgentRunTreeProps {
   now?: number;
   /** Buttons at a row's end, shown on hover and focus. */
   rowActions?: (node: AgentRunNode) => ReactNode;
+  /**
+   * The work item's acceptance criteria. The tree is then two levels: the
+   * coordinator, and a row per criterion with the agent on it (`criterionId`)
+   * folded in. The selected row is open and shows the criterion's steps.
+   */
+  criteria?: readonly AgentCriterion[];
+  /** By node id: flashes the row once, or slowly for as long as it is `stuck`. */
+  pulse?: Readonly<Record<string, AgentPulse | undefined>>;
   /** Default `Agents`. */
   label?: string;
   className?: string;
@@ -56,7 +66,7 @@ function StateGlyph({ state }: { state: AgentRunState }) {
 }
 
 /** Now, once a second while an agent runs. */
-function useClock(fixed: number | undefined, ticking: boolean): number {
+export function useClock(fixed: number | undefined, ticking: boolean): number {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (fixed !== undefined || !ticking) return;
@@ -76,8 +86,12 @@ function useClock(fixed: number | undefined, ticking: boolean): number {
  * parent and child), Home and End jump, Enter or Space picks, and ⌘ or Ctrl
  * with a pick asks for the row beside what is already open (`toggle`).
  */
-export function AgentRunTree({
-  nodes, selectedId = null, openIds, onSelect, density = 'auto', now: fixedNow, rowActions, label = 'Agents',
+export function AgentRunTree(props: AgentRunTreeProps) {
+  return props.criteria?.length ? <AgentCriteriaTree {...props} criteria={props.criteria} /> : <PlainTree {...props} />;
+}
+
+function PlainTree({
+  nodes, pulse, selectedId = null, openIds, onSelect, density = 'auto', now: fixedNow, rowActions, label = 'Agents',
   className, 'data-testid': testId = 'agent-run-tree',
 }: AgentRunTreeProps) {
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(() => new Set());
@@ -150,7 +164,7 @@ export function AgentRunTree({
             aria-level={depth + 1}
             aria-selected={selected}
             {...(row.hasChildren ? { 'aria-expanded': !collapsed.has(node.id) } : {})}
-            aria-label={[node.name, STATE_WORD[node.state], node.task, time, tokens && `${tokens} tokens`, isOpen && 'open beside'].filter(Boolean).join(', ')}
+            aria-label={[node.number != null && String(node.number), node.name, !node.waiting && pulse?.[node.id]?.kind === 'stuck' ? 'stuck' : STATE_WORD[node.state], node.waiting?.text, node.task, time, tokens && `${tokens} tokens`, isOpen && 'open beside'].filter(Boolean).join(', ')}
             data-state={node.state}
             data-open={isOpen || undefined}
             tabIndex={node.id === stop ? 0 : -1}
@@ -158,11 +172,12 @@ export function AgentRunTree({
             onClick={(e) => onSelect?.(node, { toggle: e.metaKey || e.ctrlKey })}
             onKeyDown={(e) => onKeyDown(e, index)}
             className={cn(
-              'group flex items-center h-9 px-2 rounded-md cursor-pointer select-none outline-none',
+              'group relative flex items-center h-9 px-2 rounded-md cursor-pointer select-none outline-none',
               'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary',
               selected ? 'bg-primary-bg' : 'hover:bg-surface-hover',
             )}
           >
+            <PulseGround pulse={pulse?.[node.id]} />
             {row.lines.map((goesOn, i) => (
               <span key={i} aria-hidden="true" className="w-6 h-full shrink-0 pl-2"><span className={cn('block h-full', goesOn && 'border-l border-border-field')} /></span>
             ))}
@@ -173,6 +188,7 @@ export function AgentRunTree({
               </span>
             )}
             <StateGlyph state={node.state} />
+            {node.number != null && <span className="pl-1.5 inline-flex"><AgentNumber value={node.number} active={selected} /></span>}
             <span
               title={node.name}
               className={cn('pl-2 min-w-0 shrink truncate font-medium text-text-primary', nameWidth, depth === 0 && density !== 'narrow' && (density === 'full' ? 'w-50' : '@[32rem]:w-50'))}
@@ -190,6 +206,9 @@ export function AgentRunTree({
               >
                 {rowActions(node)}
               </span>
+            )}
+            {(node.waiting || pulse?.[node.id]?.kind === 'stuck') && (
+              <span className="shrink-0 pl-2 text-xs font-medium text-warning-fg">{node.waiting ? 'needs you' : 'stuck'}</span>
             )}
             {isOpen && (
               <span aria-hidden="true" title="Open beside" className={cn('shrink-0 pl-2 inline-flex', selected ? 'text-text-primary' : 'text-text-tertiary')}>

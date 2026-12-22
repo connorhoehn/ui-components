@@ -1,7 +1,8 @@
 // The lab's layout as data a host holds: which panes are open, what each one
 // shows, which has the focus and how they are arranged.
 
-import type { AgentRunNode, AgentRunState, PaneEventSource } from './agentRun';
+import type { ReactNode } from 'react';
+import type { AgentRunNode, AgentRunState, AgentWaiting, PaneEventSource } from './agentRun';
 import {
   arrangePanes, closePane, findLeaf, listLeaves, makeLeaf, splitPane, updateLeaf, type PaneArrangement, type PaneNode,
 } from './paneTree';
@@ -19,6 +20,8 @@ export interface PaneSubject {
   endedAt?: string | null;
   /** The run's tool calls so far; the pane itself keeps only the latest. */
   toolCalls?: number | null;
+  /** What it waits for; an approval gets buttons when the lab has `onDecide`. */
+  waiting?: AgentWaiting | null;
 }
 
 /** One open pane. */
@@ -33,6 +36,22 @@ export interface LabPaneSpec {
   subject?: PaneSubject;
   /** The pane's own events. Default: the computer's `/tail`. */
   events?: PaneEventSource;
+  /** Drawn first in a compact header, for people to say: "approve on 2". Keep it while panes come and go. */
+  number?: number | null;
+  /**
+   * What the pane belongs to, widest first: `['orders-store', 'coordinator']`.
+   * A compact header has it after the state, on the same row; where there is no
+   * room the last one goes first.
+   */
+  context?: readonly string[];
+  /**
+   * With `paneHeader="compact"`: a small faint mark over the pane's top right
+   * corner. It takes no room and is hidden while the newest line is under it.
+   * Default: the subject's model. Null leaves it out.
+   */
+  overlay?: ReactNode;
+  /** Compact header: the host's own icon button, always there, left of the time. */
+  headerActions?: ReactNode;
 }
 
 /** `custom` is the person's own splits; the others are laid out from the list of panes. */
@@ -58,7 +77,7 @@ export interface LabViewChange {
 /** A pane for one node of an agent run. The pane's id is the node's, so opening it twice is one pane. */
 export function agentRunPane(
   node: AgentRunNode,
-  options: { events?: PaneEventSource; kindId?: string } = {},
+  options: { events?: PaneEventSource; kindId?: string; context?: readonly string[]; headerActions?: ReactNode } = {},
 ): LabPaneSpec {
   return {
     id: node.id,
@@ -72,7 +91,11 @@ export function agentRunPane(
       startedAt: node.startedAt ?? null,
       endedAt: node.endedAt ?? null,
       toolCalls: node.toolCalls ?? null,
+      ...(node.waiting ? { waiting: node.waiting } : {}),
     },
+    ...(node.number != null ? { number: node.number } : {}),
+    ...(options.context?.length ? { context: options.context } : {}),
+    ...(options.headerActions != null ? { headerActions: options.headerActions } : {}),
     ...(options.events ? { events: options.events } : {}),
   };
 }

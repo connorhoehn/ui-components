@@ -6,6 +6,8 @@ export { VoiceActivityRing } from './VoiceActivityRing';
 export type { VoiceActivityRingProps } from './VoiceActivityRing';
 export { VoiceWave } from './VoiceWave';
 export type { VoiceWaveProps } from './VoiceWave';
+export { VoiceOverlay } from './VoiceOverlay';
+export type { VoiceOverlayProps } from './VoiceOverlay';
 export { VoiceHoldButton } from './VoiceHoldButton';
 export type { VoiceHoldButtonProps, VoiceHoldButtonSize, VoiceHoldEnd, VoiceHoldSource } from './VoiceHoldButton';
 export { VOICE_WAVE_STATES, simulateVoiceLevel, voiceWaveState } from './voiceWaveEngine';

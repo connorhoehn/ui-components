@@ -52,7 +52,9 @@ export const TAIL_PANE_KIND: PaneKind = {
   statusMode: 'read-only',
   icon: <ActivityIcon size={14} />,
   title: 'Activity',
-  render: ({ computer, registerPane, events, log }) => <TailPane computer={computer} registerPane={registerPane} events={events} log={log} />,
+  render: ({ computer, registerPane, events, log, colored, bare }) => (
+    <TailPane computer={computer} registerPane={registerPane} events={events} log={log} colored={colored} bare={bare} />
+  ),
 };
 
 /**
@@ -80,8 +82,11 @@ export const AGENT_PANE_KIND: PaneKind = {
   description: 'Watch the agent’s current run step by step. Costs no shell slot.',
   statusMode: 'watching',
   icon: <BotIcon size={14} />,
-  render: ({ computer, registerPane, events, log, subject, paneId }) => (
-    <AgentPane computer={computer} registerPane={registerPane} events={events} log={log} subject={subject} paneId={paneId} />
+  render: ({ computer, registerPane, events, log, subject, paneId, colored, bare, reply }) => (
+    <AgentPane
+      computer={computer} registerPane={registerPane} events={events} log={log} subject={subject} paneId={paneId}
+      colored={colored} bare={bare} reply={reply}
+    />
   ),
 };
 

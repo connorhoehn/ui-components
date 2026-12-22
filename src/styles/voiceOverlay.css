@@ -1,0 +1,50 @@
+/* ===========================================================================
+   VoiceOverlay (2.574.0): the band a voice raises over the foot of a page.
+   =========================================================================== */
+.uic-voice-overlay {
+  --uic-voice-ground: #f1f2f4;
+  --uic-bubble-grey: #8b95a4;
+  --uic-bubble-blue: #8396b0;
+  --uic-bubble-violet: #9191ab;
+  --uic-bubble-core: #6f7f96;
+  --uic-voice-text: #41464e;
+  --uic-voice-answer: #535963;
+  --uic-voice-caret: #17191d;
+  animation: uic-overlay-in 300ms ease-out;
+}
+.dark .uic-voice-overlay {
+  --uic-voice-ground: #14181e;
+  --uic-bubble-grey: #7f8a9a;
+  --uic-bubble-blue: #758aa6;
+  --uic-bubble-violet: #8686a3;
+  --uic-bubble-core: #b4c0d2;
+  --uic-voice-text: #c6c9d0;
+  --uic-voice-answer: #aeb2ba;
+  --uic-voice-caret: #eceef2;
+}
+.uic-voice-overlay-out { opacity: 0; transition: opacity 600ms ease-in-out; }
+/* The page goes a little soft under the scrim, in the same shape: low in the
+   middle, higher at the walls. It stands still, so it costs no repaint. */
+.uic-voice-overlay-blur {
+  backdrop-filter: blur(2px);
+  mask-image:
+    linear-gradient(to top, #000, transparent 38%),
+    radial-gradient(30% 80% at 0 100%, #000 30%, transparent),
+    radial-gradient(30% 80% at 100% 100%, #000 30%, transparent);
+}
+.uic-voice-overlay-text { color: var(--uic-voice-text); }
+.uic-voice-overlay-text[data-answer] { color: var(--uic-voice-answer); }
+.uic-voice-overlay-text > span { transition: opacity 400ms ease-out, color 400ms ease-out; }
+.uic-voice-overlay-text[data-settled] > span { opacity: 0.85; }
+/* The word just heard and the caret after it are a little stronger. */
+.uic-voice-overlay-word:has(+ .uic-voice-overlay-caret) { color: var(--uic-voice-caret); }
+.uic-voice-overlay-caret {
+  display: inline-block; width: 0.5em; height: 1.05em; margin-left: 0.4em; vertical-align: -0.16em;
+  background: var(--uic-voice-caret); opacity: 0.45;
+}
+.uic-voice-overlay-word { animation: uic-overlay-in 400ms ease-out; }
+.uic-voice-overlay-text[data-answer] > span { animation: uic-overlay-in 500ms ease-out; }
+@keyframes uic-overlay-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .uic-voice-overlay, .uic-voice-overlay-word, .uic-voice-overlay-text[data-answer] > span { animation: none; }
+}

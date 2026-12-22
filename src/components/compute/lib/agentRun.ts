@@ -11,6 +11,46 @@ import type { StreamEvent } from './computeClient';
 export type AgentRunNodeKind = 'coordinator' | 'agent' | 'step';
 export type AgentRunState = 'queued' | 'running' | 'waiting' | 'done' | 'failed' | 'stopped';
 
+/** The four steps of a piece of work, in order. */
+export type AgentStepId = 'design' | 'develop' | 'test' | 'finish';
+
+/** Something an agent cannot go on without: a command to allow, or a question. */
+export interface AgentWaiting {
+  kind: 'approval' | 'question';
+  /** The command, or the question. */
+  text: string;
+}
+
+/** One acceptance criterion of the run's work item. */
+export interface AgentCriterion {
+  id: string;
+  title: string;
+  /** `met` only when its check passed. */
+  state: 'open' | 'working' | 'met' | 'failed';
+  step?: AgentStepId | null;
+  /** What was done in each step; shown while the criterion is open. Default: the four names, from `step`. */
+  steps?: readonly AgentCriterionStep[];
+}
+
+export interface AgentCriterionStep {
+  id: string;
+  label: string;
+  /** What it did or does, in a few words. */
+  detail?: string | null;
+  state: 'done' | 'current' | 'todo' | 'failed';
+  /** ISO timestamp. */
+  startedAt?: string | null;
+  endedAt?: string | null;
+}
+
+/** A nudge for the eye. A new `at` plays it again. */
+export interface AgentPulse {
+  /** A message arrived; something happened after a quiet spell; or it waits for a person, which repeats until it is taken away. */
+  kind: 'message' | 'activity' | 'stuck';
+  /** When it happened, as `Date.now()`. */
+  at: number;
+}
+
 /** One agent of a run. A number nobody knows is null, and is not drawn. */
 export interface AgentRunNode {
   id: string;
@@ -29,6 +69,15 @@ export interface AgentRunNode {
   /** The computer it runs on, when the fleet has one for it. */
   machineId?: string | null;
   costUsd?: number | null;
+  /** The agent's one number, the same in the tree and on its pane, for people to say. Keep it for the whole run. */
+  number?: number | null;
+  /** The criterion it works on. */
+  criterionId?: string | null;
+  step?: AgentStepId | null;
+  /** One short thing that is true right now: `17 of 18 passing`. */
+  fact?: string | null;
+  /** What it waits for while its state is `waiting`. */
+  waiting?: AgentWaiting | null;
 }
 
 /** One thing a node did. */
@@ -179,6 +228,26 @@ function descendants(id: string, children: ReadonlyMap<string | null, AgentRunNo
     for (const child of children.get(queue.pop()!) ?? []) if (!found.has(child.id)) { found.add(child.id); queue.push(child.id); }
   }
   return found;
+}
+
+const STEPS: readonly { id: AgentStepId; label: string }[] = [
+  { id: 'design', label: 'Design' }, { id: 'develop', label: 'Develop' }, { id: 'test', label: 'Test' }, { id: 'finish', label: 'Finish' },
+];
+
+/** A criterion's steps: its own, else the four names up to its `step`. None when it has neither. */
+export function criterionSteps(criterion: AgentCriterion): readonly AgentCriterionStep[] {
+  if (criterion.steps?.length) return criterion.steps;
+  const now = STEPS.findIndex((s) => s.id === criterion.step);
+  const met = criterion.state === 'met';
+  if (now < 0 && !met) return [];
+  return STEPS.map((s, i) => ({ ...s, state: met || i < now ? 'done' : i === now ? 'current' : 'todo' }));
+}
+
+/** `45s`, `26m`, `1h 26m`: for a list that is read, not watched. */
+export function formatAgentTime(ms: number): string {
+  const minutes = Math.floor(ms / 60_000);
+  if (minutes < 1) return `${Math.max(0, Math.floor(ms / 1000))}s`;
+  return minutes < 60 ? `${minutes}m` : `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, '0')}m`;
 }
 
 /** `45s`, `22m 19s`, `1h 26m`. */

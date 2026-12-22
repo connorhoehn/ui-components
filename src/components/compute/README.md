@@ -207,6 +207,21 @@ import { ComputerLab } from '@connorhoehn/ui-components/compute';
 <ComputerLab open variant="inline" appearance="workspace" title={null} onClose={() => {}} />
 ```
 
+## A page of agents that is spoken to
+
+`AgentsPage.stories.tsx` is the whole page. `AgentRunProgress` over
+`AgentRunTree criteria={...}` on one side; on the other a lab with
+`paneHeader="compact"`, `terminalTone="graphite"` and `instructionBar={false}`;
+`VoiceOverlay` (`/voice`, `ground="terminal"`) as the last child of the `relative` box around both.
+Pass `context` (`['orders-store', 'coordinator']`) to `agentRunPane` and each pane
+says what it belongs to after its state.
+An agent's `number` is in the tree and on its pane; keep it for the whole run.
+`pulse` and `panePulse` take the same record. An agent that waits carries
+`waiting`, and `onDecide` puts Approve and Reject beside its command.
+
+Keep the overlay's words in a component of their own, or memo the lab: a word
+heard should not render the page.
+
 ## A lab the host controls
 
 With `view`, the page holds which panes are open, and the lab reports what a

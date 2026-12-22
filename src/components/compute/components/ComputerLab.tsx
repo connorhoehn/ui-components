@@ -17,7 +17,7 @@
 // for shells is the same idea as sending one instruction to five agents, and
 // it is the reason to be here at all.
 
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../../../lib/cn';
 import { StatusDot } from '../../shared/StatusDot';
 import { TitledFrame } from '../../shared/TitledFrame';
@@ -45,12 +45,12 @@ import {
 import { chromeVarsFor, type ChromeTone } from '../lib/chromeTokens';
 import type { Direction, PaneLeaf } from '../lib/paneTree';
 import { viewRows, type LabPaneSpec, type LabView, type LabViewChange } from '../lib/labView';
-import { AGENT_RUN_STATUS } from '../lib/agentRun';
+import { AGENT_RUN_STATUS, type AgentPulse } from '../lib/agentRun';
 import { PaneField } from './PaneField';
 import { LabRail } from './LabRail';
 import { LabChooser } from './LabChooser';
 import { PaneTreeView } from './PaneTreeView';
-import { PaneStatusLine, DEFAULT_IDLE_WINDOW_MS } from './PaneStatusLine';
+import { PaneStatusLine, DEFAULT_IDLE_WINDOW_MS, shortModelName } from './PaneStatusLine';
 import type { Computer, ComputeStatus } from '../types';
 
 /** Which computers an instruction reaches. */
@@ -221,6 +221,29 @@ export interface ComputerLabProps {
    * focus border. Clear it when `onViewChange` reports a `focus`.
    */
   instructionTarget?: LabInstructionTarget | null;
+  /**
+   * Workspace panes: `compact` is one 28px row with the pane's number, name and
+   * state, and its actions on hover, focus and touch. The kind menu moves into
+   * the ⋯ menu, the log loses its own bars, and the model is a faint mark over
+   * the log's corner (`LabPaneSpec.overlay`). Default `full`.
+   */
+  paneHeader?: 'full' | 'compact';
+  /**
+   * Workspace panes: `graphite` is dark grey in the light and the dark theme,
+   * with tools, paths, results and measures each in their own colour.
+   * Default `theme`: the lab's palette.
+   */
+  terminalTone?: 'theme' | 'graphite';
+  /**
+   * Workspace: false leaves out the instruction bar, for a lab that is spoken
+   * to. `/`, or a button in the toolbar, opens a one-line field in its place;
+   * it sends as the bar does. Default true.
+   */
+  instructionBar?: boolean;
+  /** Workspace, by pane id: flashes the pane's ground once, or slowly for as long as it is `stuck`. */
+  panePulse?: Readonly<Record<string, AgentPulse | undefined>>;
+  /** Workspace: puts Approve and Reject beside a command a pane waits with (`PaneSubject.waiting`). */
+  onDecide?: (pane: LabPaneSpec, decision: 'approve' | 'reject') => void | Promise<void>;
   className?: string;
 }
 
@@ -248,6 +271,11 @@ export function ComputerLab({
   instructionText,
   onInstructionTextChange,
   instructionTarget = null,
+  paneHeader = 'full',
+  terminalTone = 'theme',
+  instructionBar = true,
+  panePulse,
+  onDecide,
   className,
 }: ComputerLabProps) {
   const { client, computers, canManage, create, models, notify, refresh, paneKinds, projects } = useCompute();
@@ -278,6 +306,28 @@ export function ComputerLab({
   const [showHelp, setShowHelp] = useState(false);
   const [showChooser, setShowChooser] = useState(false);
   const [leaderArmed, setLeaderArmed] = useState(false);
+
+  const [fieldOpen, setFieldOpen] = useState(false);
+  /** Without a bar, the keyboard's way to the prompt opens the field first. */
+  const toPrompt = useCallback(() => {
+    setFieldOpen(true);
+    if (composerRef.current) composerRef.current.focus();
+  }, []);
+  const onDemand = workspace && !instructionBar;
+  useEffect(() => { if (onDemand && fieldOpen) composerRef.current?.focus(); }, [onDemand, fieldOpen]);
+  useEffect(() => {
+    if (!open || !onDemand) return;
+    const onSlash = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return;
+      // A slash belongs to whoever is typing: a field, an editor, a shell.
+      const at = event.target instanceof Element ? event.target : null;
+      if (at?.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], .xterm')) return;
+      event.preventDefault();
+      toPrompt();
+    };
+    globalThis.addEventListener('keydown', onSlash);
+    return () => globalThis.removeEventListener('keydown', onSlash);
+  }, [open, onDemand, toPrompt]);
 
   const panesRef = useRef(new Map<string, { handle: PaneHandle; kind: PaneKind }>());
   const composerRef = useRef<HTMLTextAreaElement>(null);
@@ -515,7 +565,7 @@ export function ComputerLab({
         })
         : await runAsTasks(text, scopedComputers);
       const delivered = outcome?.delivered ?? (addressee == null ? scopedComputers.length : 1);
-      if (delivered > 0) setBroadcastText('');
+      if (delivered > 0) { setBroadcastText(''); setFieldOpen(false); }
       if (outcome?.announced) return;
       notify({
         tone: delivered > 0 ? 'success' : 'error',
@@ -537,6 +587,11 @@ export function ComputerLab({
     broadcastText, setBroadcastText, instructing, typing, scopedPanes, scopedComputers, scope, onInstruct, runAsTasks,
     deliverToPanes, notify, addressee, instructionTarget, focusedSpec,
   ]);
+
+  // The same function for good: a pane's body is drawn again when this changes.
+  const refreshRef = useRef(refresh);
+  refreshRef.current = refresh;
+  const onSettled = useCallback(() => void refreshRef.current(), []);
 
   const splitWith = useCallback(
     (direction: 'row' | 'column') => {
@@ -628,11 +683,11 @@ export function ComputerLab({
         case 'zoom-pane': layout.toggleZoom(); return;
         case 'next-kind': cycleActiveKind(); return;
         case 'jump': setShowChooser(true); return;
-        case 'focus-composer': composerRef.current?.focus(); return;
+        case 'focus-composer': toPrompt(); return;
         // Same landing as focus-composer, different reason for existing: this
         // one is the advertised exit from a pane that eats Tab and Escape.
         // The lab listens in the capture phase, so it fires from inside xterm.
-        case 'leave-pane': composerRef.current?.focus(); return;
+        case 'leave-pane': toPrompt(); return;
         // One key cycles the three focus regions: panes → computers list →
         // agents list → panes. The rail's rows already carry a roving
         // tabindex, so landing on the row marked tabindex=0 (the active one)
@@ -682,7 +737,7 @@ export function ComputerLab({
         }
       }
     },
-    [layout, splitWith, cycleActiveKind, onClose, variant, activePane, workspace],
+    [layout, splitWith, cycleActiveKind, onClose, variant, activePane, workspace, toPrompt],
   );
 
   // Capture phase, because xterm swallows nearly everything once a terminal
@@ -719,7 +774,7 @@ export function ComputerLab({
       if (command === 'exit') {
         const target = event.target as HTMLElement | null;
         if (target?.closest?.('.xterm')) return;
-        if (target === composerRef.current) { composerRef.current?.blur(); event.preventDefault(); return; }
+        if (target && target === composerRef.current) { composerRef.current.blur(); setFieldOpen(false); event.preventDefault(); return; }
         if (showChooser || showHelp) { setShowChooser(false); setShowHelp(false); event.preventDefault(); return; }
       }
 
@@ -769,7 +824,7 @@ export function ComputerLab({
           if (workspace) void sendInstruction();
           else sendBroadcast();
         }
-        if (e.key === 'Escape') e.currentTarget.blur();
+        if (e.key === 'Escape') { e.currentTarget.blur(); setFieldOpen(false); }
       }}
       placeholder={
         workspace
@@ -833,6 +888,9 @@ export function ComputerLab({
     const targetCount = typing ? scopedPanes.length : addressee != null ? 1 : scopedComputers.length;
     const scopedIds = new Set(scopedComputers.map((c) => c.id));
 
+    const compact = paneHeader === 'compact';
+    const graphite = terminalTone === 'graphite';
+
     const renderPane = (pane: PaneLeaf) => {
       const computer = paneComputer(pane);
       const kind = paneKindOf(pane);
@@ -876,8 +934,26 @@ export function ComputerLab({
             ],
           }]}
           state={spec?.subject?.state}
+          // Nothing to answer, yet it stands still: a word says so, not the colour alone.
+          stuck={panePulse?.[pane.id]?.kind === 'stuck' && !spec?.subject?.waiting}
+          context={spec?.context}
+          headerActions={spec?.headerActions}
+          startedAt={spec?.subject?.startedAt}
+          endedAt={spec?.subject?.endedAt}
           showUnknown={showUnknownFacts}
           mode={showPaneMode || kind.quota ? undefined : null}
+          compact={compact}
+          graphite={graphite}
+          number={spec?.number}
+          // A shell has no model; what the agent runs says nothing about it.
+          overlay={spec?.overlay !== undefined ? spec.overlay : kind.quota || !computer.activeModel ? null : shortModelName(computer.activeModel).replace(/^claude-/, '')}
+          pulse={panePulse?.[pane.id]}
+          waiting={spec?.subject?.waiting && (spec.subject.waiting.kind === 'approval' || onDemand) ? spec.subject.waiting : null}
+          onDecide={spec && onDecide ? async (decision) => {
+            try { await onDecide(spec, decision); } catch (err) {
+              notify({ tone: 'error', title: decision === 'approve' ? 'Not approved' : 'Not rejected', detail: err instanceof Error ? err.message : undefined });
+            }
+          } : undefined}
         >
           <WorkspacePaneBody
             kind={kind}
@@ -885,10 +961,14 @@ export function ComputerLab({
             computer={computer}
             active={isActive}
             onRegisterPane={registerPane}
-            onSettled={() => void refresh()}
+            onSettled={onSettled}
             events={spec?.events}
             subject={spec?.subject}
             log={agentLog}
+            colored={graphite}
+            bare={compact}
+            reply={!onDemand}
+            held={!!view}
           />
         </WorkspacePane>
       );
@@ -976,6 +1056,7 @@ export function ComputerLab({
             <LabPaneToolbar
               panes={layout.panes.map((p) => ({
                 id: p.id,
+                number: compact ? specs.get(p.id)?.number ?? null : null,
                 label: paneComputer(p)?.label ?? 'gone',
                 kind: paneKindOf(p)?.title ?? paneKindOf(p)?.label ?? p.kindId,
                 active: p.id === layout.activePaneId,
@@ -992,6 +1073,13 @@ export function ComputerLab({
               zoomed={!!layout.zoomedPaneId}
               onToggleZoom={layout.toggleZoom}
               moreSections={windowSections}
+              {...(onDemand ? {
+                field: {
+                  open: fieldOpen,
+                  onToggle: () => setFieldOpen((v) => !v),
+                  content: <>{composer}{instructionAccessory}</>,
+                },
+              } : {})}
             />
 
             <div className="flex-1 min-h-0 flex px-2 pb-2">
@@ -1028,7 +1116,7 @@ export function ComputerLab({
               )}
             </div>
 
-            <div
+            {!onDemand && <div
               data-testid="lab-instruction-bar"
               className="shrink-0 border-t border-border bg-surface px-2 pt-1.5 pb-1"
             >
@@ -1096,7 +1184,7 @@ export function ComputerLab({
                 {typing ? 'Shell input' : 'Agent instruction'} · {targetCount} {targetCount === 1 ? 'target' : 'targets'}
                 {instructing && ' · sending…'}
               </div>
-            </div>
+            </div>}
           </div>
         </div>
 
@@ -1630,23 +1718,44 @@ function LabPane({
 
 // ── Workspace pane body ─────────────────────────────────────────────────────
 
-/** A kind's body, publishing its handle under the kind it was rendered as. */
-function WorkspacePaneBody({
-  kind, paneId, computer, active, onRegisterPane, onSettled, events, subject, log,
-}: Pick<PaneKindContext, 'events' | 'subject' | 'log'> & {
+type WorkspacePaneBodyProps = Pick<PaneKindContext, 'events' | 'subject' | 'log' | 'colored' | 'bare' | 'reply'> & {
+  /** The host holds the layout and renders often: draw the body again only for a change in what it shows. */
+  held: boolean;
   kind: PaneKind;
   paneId: string;
   computer: Computer;
   active: boolean;
   onRegisterPane: (paneId: string, kind: PaneKind, handle: PaneHandle | null) => void;
   onSettled: () => void;
-}) {
+};
+
+const sameFields = (a: object | undefined, b: object | undefined): boolean => {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  const [x, y] = [a, b] as Record<string, unknown>[];
+  return Object.keys({ ...a, ...b }).every((key) => x![key] === y![key]
+    || (key === 'waiting' && sameFields(x![key] as object | undefined, y![key] as object | undefined)));
+};
+
+/** A pulse, a level or a new view object changes nothing in a log of hundreds of lines. */
+function sameBody(a: WorkspacePaneBodyProps, b: WorkspacePaneBodyProps): boolean {
+  if (!a.held || !b.held) return false;
+  const { computer: boxA, subject: whoA, events: fromA, ...restA } = a;
+  const { computer: boxB, subject: whoB, events: fromB, ...restB } = b;
+  // A source is known by its id: its object may be new on every render.
+  return fromA?.id === fromB?.id && sameFields(boxA, boxB) && sameFields(whoA, whoB) && sameFields(restA, restB);
+}
+
+/** A kind's body, publishing its handle under the kind it was rendered as. */
+const WorkspacePaneBody = memo(function WorkspacePaneBody({
+  kind, paneId, computer, active, onRegisterPane, onSettled, events, subject, log, colored, bare, reply,
+}: WorkspacePaneBodyProps) {
   const registerPane = useCallback(
     (handle: PaneHandle | null) => onRegisterPane(paneId, kind, handle),
     [onRegisterPane, paneId, kind],
   );
-  return <>{kind.render({ computer, paneId, active, registerPane, onSettled, events, subject, log })}</>;
-}
+  return <>{kind.render({ computer, paneId, active, registerPane, onSettled, events, subject, log, colored, bare, reply })}</>;
+}, sameBody);
 
 // ── Key reference ───────────────────────────────────────────────────────────
 

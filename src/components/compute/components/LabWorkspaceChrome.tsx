@@ -13,21 +13,23 @@
 // The panes' bodies keep the code family, which the lab's `app` chrome
 // already re-points at the host — so a terminal follows the theme too.
 
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { cn } from '../../../lib/cn';
 import { Button } from '../../ui/Button';
 import Chip from '../../shared/Chip';
 import { StatusDot } from '../../shared/StatusDot';
 import { DropdownMenu, type DropdownMenuSection } from '../../shared/DropdownMenu';
 import {
-  CloseIcon, MaximizeIcon, KeyboardIcon, ListIcon, MoreIcon, PlusIcon, SplitViewIcon,
+  CloseIcon, MaximizeIcon, MinimizeIcon, KeyboardIcon, ListIcon, MoreIcon, PlusIcon, SplitViewIcon,
 } from '../../ui/Icons';
 import { COMPUTE_STATUS, statusOf } from '../lib/status';
 import type { FleetSummary } from '../lib/fleetSummary';
-import type { AgentRunState } from '../lib/agentRun';
+import { agentElapsedMs, formatAgentElapsed, type AgentPulse, type AgentRunState, type AgentWaiting } from '../lib/agentRun';
+import { useNow } from './WorkspacePanes';
 import type { PaneKind } from '../lib/paneKinds';
 import type { PaneArrangement } from '../lib/paneTree';
 import type { Computer, ComputeModel, ComputeStatus } from '../types';
+import { AgentNumber, PulseGround, WaitingLine } from './AgentMarks';
 import { PaneStatusLine } from './PaneStatusLine';
 
 // ── Header ──────────────────────────────────────────────────────────────────
@@ -151,7 +153,7 @@ export function LabHeader({
 // ── Pane toolbar ────────────────────────────────────────────────────────────
 
 export interface LabPaneToolbarProps {
-  panes: { id: string; label: string; kind: string; active: boolean }[];
+  panes: { id: string; label: string; kind: string; active: boolean; number?: number | null }[];
   onFocusPane: (paneId: string) => void;
   onAddPane: () => void;
   canAddPane: boolean;
@@ -162,6 +164,8 @@ export interface LabPaneToolbarProps {
   onToggleZoom: () => void;
   /** Window list and the lab's other commands, for the ⋯ menu. */
   moreSections: DropdownMenuSection[];
+  /** A one-line field in this row, for a lab without an instruction bar. */
+  field?: { open: boolean; onToggle: () => void; content: ReactNode };
 }
 
 function ToolbarIconButton({ label, onClick, pressed, disabled, children, testId }: {
@@ -189,7 +193,7 @@ function ToolbarIconButton({ label, onClick, pressed, disabled, children, testId
 }
 
 export function LabPaneToolbar({
-  panes, onFocusPane, onAddPane, canAddPane, shellsOpen, maxShells, onArrange, zoomed, onToggleZoom, moreSections,
+  panes, onFocusPane, onAddPane, canAddPane, shellsOpen, maxShells, onArrange, zoomed, onToggleZoom, moreSections, field,
 }: LabPaneToolbarProps) {
   return (
     <div data-testid="lab-pane-toolbar" className="flex items-center gap-1.5 px-2 py-1.5 shrink-0">
@@ -200,7 +204,7 @@ export function LabPaneToolbar({
         sections={[{
           label: 'Panes in this window',
           items: panes.map((p, i) => ({
-            label: `${i + 1}. ${p.label}`,
+            label: `${p.number ?? i + 1}. ${p.label}`,
             trailing: p.kind,
             active: p.active,
             onSelect: () => onFocusPane(p.id),
@@ -210,14 +214,26 @@ export function LabPaneToolbar({
       <ToolbarIconButton label="Add a pane" onClick={onAddPane} disabled={!canAddPane} testId="lab-add-pane">
         <PlusIcon size={14} />
       </ToolbarIconButton>
-      <span className="flex-1" />
-      <span
+      {field?.open ? (
+        <div
+          data-testid="lab-instruction-field"
+          className="flex-1 min-w-0 h-6.5 flex items-center gap-1.5 px-2 rounded-md border border-border bg-surface focus-within:border-primary"
+        >
+          {field.content}
+        </div>
+      ) : <span className="flex-1" />}
+      {field && (
+        <ToolbarIconButton label="Type an instruction ( / )" onClick={field.onToggle} pressed={field.open} testId="lab-instruction-toggle">
+          <KeyboardIcon size={14} />
+        </ToolbarIconButton>
+      )}
+      {(!field || shellsOpen > 0) && <span
         data-testid="lab-shell-count"
         title="Open terminals hold a real shell against the runtime's limit"
         className={cn('text-[12px] tabular-nums', shellsOpen >= maxShells ? 'text-warning' : 'text-text-tertiary')}
       >
         {shellsOpen} / {maxShells} shells
-      </span>
+      </span>}
       <ToolbarIconButton label="Arrange as a list" onClick={() => onArrange('rows')} testId="lab-arrange-rows">
         <ListIcon size={14} />
       </ToolbarIconButton>
@@ -279,12 +295,165 @@ export interface WorkspacePaneProps {
   showUnknown?: boolean;
   /** The word for how the pane is attached (`watching`, `PTY`). Default: the kind's. Null leaves it out. */
   mode?: string | null | undefined;
+  /** One tight row that carries the number, the state and the name. Default false. */
+  compact?: boolean;
+  /** Dark grey in both themes. Default: the lab's palette. */
+  graphite?: boolean;
+  number?: number | null | undefined;
+  /** Compact: what the pane belongs to, after the state. */
+  context?: readonly string[] | undefined;
+  /** Compact: the host's own action, left of the clock. */
+  headerActions?: ReactNode;
+  /** Compact: the clock at the right. Without a start there is none. */
+  startedAt?: string | null | undefined;
+  endedAt?: string | null | undefined;
+  /** Says "Stuck" in amber in place of the state. */
+  stuck?: boolean;
+  /** Compact: over the top right corner of the body. */
+  overlay?: ReactNode;
+  pulse?: AgentPulse | undefined;
+  /** What the agent waits for, as a line under the body. */
+  waiting?: AgentWaiting | null | undefined;
+  onDecide?: ((decision: 'approve' | 'reject') => void | Promise<void>) | undefined;
   children: ReactNode;
+}
+
+const STATE_INK: Record<AgentRunState, string> = {
+  queued: 'text-code-comment', running: 'text-code-blue', waiting: 'text-code-peach',
+  done: 'text-code-green', failed: 'text-code-red', stopped: 'text-code-comment',
+};
+const STATUS_STATE: Record<ComputeStatus, AgentRunState> = {
+  provisioning: 'queued', running: 'running', waiting: 'waiting', idle: 'done', error: 'failed', stopped: 'stopped',
+};
+const HEAD_BUTTON = 'h-6 w-6 inline-flex items-center justify-center rounded bg-transparent border-none cursor-pointer text-code-comment hover:text-code-text hover:bg-code-raised focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-code-blue';
+
+/** How long the agent has run: counts while it runs, stands still once it ended. */
+function PaneClock({ state, startedAt, endedAt }: { state: AgentRunState; startedAt: string | null; endedAt: string | null }) {
+  const now = useNow(!endedAt);
+  const ms = agentElapsedMs({ state, startedAt, endedAt }, now);
+  return ms == null ? null : <span data-testid="lab-pane-time" className="tabular-nums text-code-subtle">{formatAgentElapsed(ms)}</span>;
+}
+
+/** Number, name, state, what it belongs to, time and close; the other actions when they are wanted: 28px, never two rows. */
+function CompactPaneHeader({
+  computer, kind, kinds, onSwitchKind, active, zoomed, onClose, onToggleZoom, moreSections, state, badge, number, context = [], headerActions, startedAt, endedAt, stuck = false,
+}: Pick<WorkspacePaneProps, 'computer' | 'kind' | 'kinds' | 'onSwitchKind' | 'active' | 'zoomed' | 'onClose' | 'onToggleZoom' | 'moreSections' | 'number' | 'context' | 'headerActions' | 'startedAt' | 'endedAt' | 'stuck'> & {
+  state: AgentRunState; badge: string;
+}) {
+  const word = stuck ? 'Stuck' : badge;
+  const ink = stuck ? 'text-code-peach' : STATE_INK[state];
+  return (
+    <header
+      data-testid="lab-pane-header" title={[computer.label, word, ...context].join(' · ')}
+      className="relative shrink-0 h-7 flex items-center pl-2 pr-0.5 border-b border-code-border bg-code-panel text-[12px] leading-none whitespace-nowrap"
+    >
+      {number != null && <AgentNumber value={number} active={active} tone="code" />}
+      <span className="min-w-0 truncate leading-5 mx-2 font-semibold text-code-text">{computer.label}</span>
+      <span aria-hidden="true" className={cn('shrink-0 h-1.5 w-1.5 rounded-full bg-current', ink, state === 'running' && !stuck && 'animate-pulse motion-reduce:animate-none')} />
+      {/* One row high and wrapping: what has no room falls to a second row nobody
+          sees, the last part first. A part starts at its least width and grows
+          to its text, the first long before the next, so the last is cut first. */}
+      <span className="flex-1 min-w-0 h-7 flex flex-wrap content-start overflow-hidden leading-7">
+        {/* Holds the first row, so that the state word can fall off it too. */}
+        <span aria-hidden="true" className="w-0 h-7" />
+        <span data-testid="lab-pane-status" className={cn('shrink-0 pl-1.5', ink)}>{word}</span>
+        {context.map((part, i) => (
+          <span
+            key={part} data-testid="lab-pane-context"
+            className={cn('basis-20 max-w-max truncate text-code-comment', i === 0 ? 'grow-[1000]' : i === 1 ? 'grow-[30]' : 'grow')}
+          >
+            <span aria-hidden="true" className="px-2">·</span>{part}
+          </span>
+        ))}
+      </span>
+      <span className="relative shrink-0 inline-flex items-center pl-2">
+        <span
+          className={cn(
+            // Seen on hover, focus and touch; always there for the keyboard and a screen reader.
+            // Over the row where there is a pointer, so they move neither the time nor the name.
+            'shrink-0 inline-flex items-center rounded bg-code-panel transition-opacity duration-100',
+            '[@media(hover:hover)]:absolute [@media(hover:hover)]:right-full [@media(hover:hover)]:-mr-2 [@media(hover:hover)]:px-1 [@media(hover:hover)]:opacity-0',
+            '[@media(hover:hover)]:group-hover/pane:opacity-100 [@media(hover:hover)]:focus-within:opacity-100 [@media(hover:hover)]:has-[[aria-expanded=true]]:opacity-100',
+          )}
+        >
+          <button data-ui-part="" type="button" onClick={onToggleZoom} className={HEAD_BUTTON}
+            aria-label={zoomed ? `Restore ${computer.label}` : `Expand ${computer.label}`} title={zoomed ? 'Restore' : 'Expand'}>
+            {zoomed ? <MinimizeIcon size={13} /> : <MaximizeIcon size={13} />}
+          </button>
+          <DropdownMenu
+            trigger={<MoreIcon size={13} />}
+            triggerLabel={`More for ${computer.label}`}
+            triggerVariant="link"
+            triggerClassName={HEAD_BUTTON}
+            align="end"
+            sections={[
+              {
+                label: 'Show as',
+                items: kinds.map((k) => ({ label: k.title ?? k.label, icon: k.icon, active: k.id === kind.id, onSelect: () => onSwitchKind(k) })),
+              },
+              ...moreSections,
+            ]}
+          />
+        </span>
+        {headerActions != null && <span className="inline-flex items-center pr-1.5 text-code-comment [&_button]:h-6 [&_button]:w-6 [&_button]:min-h-0 [&_svg]:size-3.5">{headerActions}</span>}
+        {startedAt && <PaneClock state={state} startedAt={startedAt} endedAt={endedAt ?? null} />}
+      </span>
+      <button data-ui-part="" type="button" onClick={onClose} className={cn(HEAD_BUTTON, 'shrink-0 ml-1')} aria-label={`Close ${computer.label}`} title={`Close ${computer.label}`}>
+        <CloseIcon size={13} />
+      </button>
+    </header>
+  );
+}
+
+/**
+ * A mark over the body's corner that never hides news: gone while the newest
+ * line of the log runs under it, which happens while a log is still short.
+ */
+function CornerMark({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const mark = ref.current;
+    const body = mark?.parentElement;
+    if (!mark || !body || typeof MutationObserver === 'undefined') return;
+    let frame = 0;
+    const look = () => {
+      frame = 0;
+      const last = body.querySelector('ol, [role="log"]')?.lastElementChild;
+      let under = false;
+      if (last) {
+        const corner = mark.getBoundingClientRect();
+        if (last.getBoundingClientRect().top < corner.bottom) {
+          const text = document.createRange();
+          text.selectNodeContents(last);
+          under = [...text.getClientRects()].some((r) => r.top < corner.bottom && r.bottom > corner.top && r.right > corner.left);
+        }
+      }
+      mark.toggleAttribute('data-under-text', under);
+    };
+    const soon = () => { frame ||= requestAnimationFrame(look); };
+    const lines = new MutationObserver(soon);
+    lines.observe(body, { childList: true, subtree: true });
+    body.addEventListener('scroll', soon, true);
+    const size = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(soon);
+    size?.observe(body);
+    soon();
+    return () => { lines.disconnect(); size?.disconnect(); body.removeEventListener('scroll', soon, true); cancelAnimationFrame(frame); };
+  }, []);
+  return (
+    <span
+      ref={ref}
+      data-testid="lab-pane-overlay"
+      className="absolute top-1 right-3 z-1 pointer-events-none rounded px-1.5 leading-4.5 text-[11px] font-mono text-code-comment bg-code-bg/85 @max-[24rem]:hidden transition-opacity duration-150 data-under-text:opacity-0"
+    >
+      {children}
+    </span>
+  );
 }
 
 export function WorkspacePane({
   computer, kind, kinds, onSwitchKind, active, zoomed, broadcasting, models,
-  onFocus, onClose, onToggleZoom, moreSections, state, showUnknown = true, mode, children,
+  onFocus, onClose, onToggleZoom, moreSections, state, showUnknown = true, mode,
+  compact = false, graphite = false, number, context, headerActions, startedAt, endedAt, stuck, overlay, pulse, waiting, onDecide, children,
 }: WorkspacePaneProps) {
   const status = statusOf(computer);
   const meta = COMPUTE_STATUS[status];
@@ -292,9 +461,10 @@ export function WorkspacePane({
   return (
     <section
       data-ui-part=""
-      aria-label={`${kind.title ?? kind.label} · ${computer.label}`}
+      aria-label={[kind.title ?? kind.label, computer.label, ...(compact ? context ?? [] : [])].join(' · ')}
       data-testid="lab-pane"
       data-active={active || undefined}
+      {...(graphite ? { 'data-terminal-tone': 'graphite' } : {})}
       onMouseDown={onFocus}
       onFocusCapture={onFocus}
       className={cn(
@@ -302,9 +472,16 @@ export function WorkspacePane({
         // split instead of pushing close off the edge.
         '@container flex flex-col flex-1 min-w-0 min-h-0 h-full rounded-lg border overflow-hidden bg-surface',
         active ? 'border-primary' : 'border-border',
+        (compact || pulse) && 'group/pane relative',
+        (compact || graphite) && 'bg-code-bg',
       )}
     >
-      <header className="shrink-0 flex flex-col gap-0.5 px-2.5 py-1.5 border-b border-border">
+      {compact ? (
+        <CompactPaneHeader
+          {...{ computer, kind, kinds, onSwitchKind, active, zoomed, onClose, onToggleZoom, moreSections, number, context, headerActions, startedAt, endedAt, stuck }}
+          state={state ?? STATUS_STATE[status]} badge={badge.label}
+        />
+      ) : <header className="shrink-0 flex flex-col gap-0.5 px-2.5 py-1.5 border-b border-border">
         <div className="flex items-center gap-1.5 min-w-0">
           <DropdownMenu
             trigger={(
@@ -376,8 +553,13 @@ export function WorkspacePane({
           mode={mode === null ? '' : mode ?? kind.statusMode ?? kind.label}
           data-testid="lab-pane-meta"
         />
-      </header>
-      <div className="flex-1 min-h-0 flex flex-col">{children}</div>
+      </header>}
+      <div className={cn('flex-1 min-h-0 flex flex-col', compact && 'relative')}>
+        {children}
+        {compact && overlay != null && overlay !== false && <CornerMark>{overlay}</CornerMark>}
+      </div>
+      {waiting && <WaitingLine waiting={waiting} name={computer.label} onDecide={onDecide} />}
+      <PulseGround pulse={pulse} />
     </section>
   );
 }

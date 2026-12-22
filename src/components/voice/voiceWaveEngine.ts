@@ -83,7 +83,7 @@ export const animatedWaves = (): number => ticks.size;
 
 interface Dot { u: number; strand: number; scatter: number; size: number; drift: number; blink: number }
 
-function random(seed: number): () => number {
+export function random(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;

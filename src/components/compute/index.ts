@@ -27,6 +27,7 @@ export {
 } from './lib/agentRun';
 export type {
   AgentRunNode, AgentRunNodeKind, AgentRunState, AgentRunEvent, AgentRunEventSink, AgentRunRow, PaneEventSource, PaneEventSink,
+  AgentCriterion, AgentCriterionStep, AgentPulse, AgentStepId, AgentWaiting,
 } from './lib/agentRun';
 export { AgentRunTree } from './components/AgentRunTree';
 export type { AgentRunTreeProps } from './components/AgentRunTree';
@@ -73,6 +74,8 @@ export { ShellTerminal } from './components/ShellTerminal';
 export type { ShellTerminalProps, ShellTerminalHandle } from './components/ShellTerminal';
 export { TailPane } from './components/TailPane';
 export type { TailPaneProps } from './components/TailPane';
+export { AgentRunProgress } from './components/AgentRunProgress';
+export type { AgentRunProgressProps } from './components/AgentRunProgress';
 
 // Hooks
 export { useComputeFleet } from './hooks/useComputeFleet';

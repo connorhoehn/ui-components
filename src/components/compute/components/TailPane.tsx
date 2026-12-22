@@ -21,6 +21,7 @@ import { withOutputLines } from '../lib/outputLines';
 import type { TaskStep } from '../hooks/useComputeTask';
 import type { AgentLogDetail, PaneKindContext } from '../lib/paneKinds';
 import type { PaneEventSource } from '../lib/agentRun';
+import { LogText } from './LogText';
 import { statusOf } from '../lib/status';
 import type { Computer } from '../types';
 
@@ -76,10 +77,14 @@ export interface TailPaneProps {
   events?: PaneEventSource | undefined;
   /** `results` keeps what each tool call printed and whether it failed. Default `steps`. */
   log?: AgentLogDetail | undefined;
+  /** Paths, results, measures and flags each in their own colour. */
+  colored?: boolean | undefined;
+  /** Without the bar that says whether it is tailing. */
+  bare?: boolean | undefined;
   className?: string;
 }
 
-export function TailPane({ computer, registerPane, events, log = 'steps', className }: TailPaneProps) {
+export function TailPane({ computer, registerPane, events, log = 'steps', colored = false, bare = false, className }: TailPaneProps) {
   const { client } = useCompute();
   const heard = useComputeTail({ client, boxId: computer.id, source: events, results: log === 'results' });
   const steps = useMemo(() => withOutputLines(heard.steps), [heard.steps]);
@@ -148,7 +153,7 @@ export function TailPane({ computer, registerPane, events, log = 'steps', classN
       className={cn('flex flex-col h-full min-h-0 bg-code-bg', className)}
       data-testid="tail-pane-particles"
     >
-      <div className="shrink-0 flex items-center gap-2 px-2 py-1 border-b border-code-border">
+      {!bare && <div className="shrink-0 flex items-center gap-2 px-2 py-1 border-b border-code-border">
         <Chip size="xs" mono tone={tail.connected ? 'success' : 'neutral'} dot="static">
           {tail.connected ? 'tailing' : 'not connected'}
         </Chip>
@@ -159,7 +164,7 @@ export function TailPane({ computer, registerPane, events, log = 'steps', classN
         )}
         <span className="flex-1" />
         <span className="text-[10px] font-mono text-code-raised">read-only</span>
-      </div>
+      </div>}
 
       {/* Relative wrapper so the follow affordance can float over the scroll
           region's bottom edge without becoming scrollable content itself —
@@ -340,8 +345,8 @@ export function TailPane({ computer, registerPane, events, log = 'steps', classN
                   <span aria-hidden="true" className={cn('shrink-0 w-3', STEP_TONE[step.kind])}>
                     {STEP_GLYPH[step.kind]}
                   </span>
-                  {step.tool && <span className="shrink-0 text-code-comment">{step.tool}</span>}
-                  <span className={cn('min-w-0 break-words', step.output && 'whitespace-pre-wrap', step.output === 'failed' ? 'text-code-red' : STEP_TONE[step.kind])}>{step.text}</span>
+                  {step.tool && <span className={cn('shrink-0', colored ? 'text-code-mauve' : 'text-code-comment')}>{step.tool}</span>}
+                  <span className={cn('min-w-0 break-words', step.output && 'whitespace-pre-wrap', step.output === 'failed' && !colored ? 'text-code-red' : colored ? (step.output || step.tool ? 'text-code-subtle' : 'text-code-text') : STEP_TONE[step.kind])}>{colored ? <LogText text={step.text} /> : step.text}</span>
                 </div>
               );
             })

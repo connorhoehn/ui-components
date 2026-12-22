@@ -36,6 +36,8 @@ import type { AgentLogDetail, PaneKindContext } from '../lib/paneKinds';
 import { agentElapsedMs, type PaneEventSource } from '../lib/agentRun';
 import type { PaneSubject } from '../lib/labView';
 import { AgentLogRow, type CallState } from './AgentLogRow';
+import { WaitingLine } from './AgentMarks';
+import { LogText } from './LogText';
 import { statusOf } from '../lib/status';
 import type { Computer } from '../types';
 
@@ -103,7 +105,7 @@ export function formatRate(bytesPerSecond: number): string {
 }
 
 /** A clock that ticks only while something is moving. */
-function useNow(active: boolean, intervalMs = 1_000): number {
+export function useNow(active: boolean, intervalMs = 1_000): number {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (!active) return;
@@ -278,6 +280,12 @@ export interface AgentPaneProps {
   subject?: PaneSubject | undefined;
   /** Sent with a reply, so a host knows which pane it came from. */
   paneId?: string | undefined;
+  /** Paths, results, measures and flags each in their own colour. */
+  colored?: boolean | undefined;
+  /** Without the bar under the log. */
+  bare?: boolean | undefined;
+  /** False says what is asked with no field to answer in. Default true. */
+  reply?: boolean | undefined;
   className?: string;
 }
 
@@ -498,7 +506,20 @@ function DeliveryRow({ step }: { step: TaskStep }) {
   );
 }
 
-export function AgentPane({ computer, registerPane, events, log = 'steps', subject, paneId, className }: AgentPaneProps) {
+/** Its own component, so a second passing draws the clock and not the whole log. */
+function RunClock({ running, subject, started, lastAt }: { running: boolean; subject: PaneSubject | undefined; started: number; lastAt: number }) {
+  const now = useNow(running || subject?.state === 'waiting');
+  const own = subject?.state
+    ? agentElapsedMs({ state: subject.state, startedAt: subject.startedAt ?? null, endedAt: subject.endedAt ?? null }, now)
+    : null;
+  return (
+    <span className="tabular-nums" title="Since this run's first step">
+      {running ? '⟳ ' : ''}{elapsed(own ?? (running ? now : lastAt) - started)}
+    </span>
+  );
+}
+
+export function AgentPane({ computer, registerPane, events, log = 'steps', subject, paneId, colored = false, bare = false, reply = true, className }: AgentPaneProps) {
   const { client } = useCompute();
   const results = log === 'results';
   const tail = useComputeTail({
@@ -508,7 +529,6 @@ export function AgentPane({ computer, registerPane, events, log = 'steps', subje
   const status = statusOf(computer);
   // A run's own record of its agent beats what its stream last implied.
   const running = subject?.state ? subject.state === 'running' : tail.running || status === 'running';
-  const now = useNow(running || subject?.state === 'waiting');
   const pinnedRef = useRef(true);
 
   useEffect(() => {
@@ -543,12 +563,9 @@ export function AgentPane({ computer, registerPane, events, log = 'steps', subje
   const time = (value: string | null | undefined) => { const at = Date.parse(value ?? ''); return Number.isFinite(at) ? at : null; };
   const started = time(subject?.startedAt) ?? run[0]?.at ?? null;
   const lastAt = run.reduce((at, s) => Math.max(at, s.outcome?.at ?? s.at), 0);
-  const own = subject?.state
-    ? agentElapsedMs({ state: subject.state, startedAt: subject.startedAt ?? null, endedAt: subject.endedAt ?? null }, now)
-    : null;
   const failed = run.some((s) => s.kind === 'error');
   const held = run.some((s) => s.kind === 'gate');
-  const question = status === 'waiting' ? (pendingQuestion(tail.steps) ?? computer.currentTask ?? null) : null;
+  const question = status === 'waiting' ? (subject?.waiting?.text ?? pendingQuestion(tail.steps) ?? computer.currentTask ?? null) : null;
 
   return (
     <div data-testid="agent-pane" className={cn('flex flex-col h-full min-h-0 bg-code-bg font-mono text-[12px]', className)}>
@@ -582,7 +599,7 @@ export function AgentPane({ computer, registerPane, events, log = 'steps', subje
             const state = callState(step, i);
             return (
               <li key={step.callId ?? `${step.at}-${i}`} data-step-kind="tool" data-call-state={state} className="min-w-0">
-                <AgentLogRow step={step} state={state} time={clockTime} />
+                <AgentLogRow step={step} state={state} time={clockTime} colored={colored} />
               </li>
             );
           }
@@ -607,9 +624,9 @@ export function AgentPane({ computer, registerPane, events, log = 'steps', subje
                 : step.kind === 'delivery' && step.delivery ? <DeliveryRow step={step} />
                   : (
                     <>
-                      {step.tool && <span className="shrink-0 text-code-text">{step.tool}</span>}
-                      <span className={cn('min-w-0 break-words', step.kind === 'error' ? 'text-code-red' : 'text-code-subtle')}>
-                        {step.text}
+                      {step.tool && <span className={cn('shrink-0', colored ? 'text-code-mauve' : 'text-code-text')}>{step.tool}</span>}
+                      <span className={cn('min-w-0 break-words', step.kind === 'error' ? 'text-code-red' : colored && !step.tool ? 'text-code-text' : 'text-code-subtle')}>
+                        {colored && step.kind !== 'error' ? <LogText text={step.text} /> : step.text}
                       </span>
                     </>
                   )}
@@ -617,8 +634,11 @@ export function AgentPane({ computer, registerPane, events, log = 'steps', subje
           );
         })}
       </ol>
-      {question && <QuestionReply computer={computer} question={question} paneId={paneId} viaHost={!!subject} />}
-      <div className="shrink-0 flex items-center gap-2 px-3 py-1 border-t border-code-border text-[11px] text-code-muted">
+      {/* An approval, and what is asked where nothing is typed, are the lab's line under any kind of pane. */}
+      {question && reply && subject?.waiting?.kind !== 'approval'
+        && <QuestionReply computer={computer} question={question} paneId={paneId} viaHost={!!subject} />}
+      {question && !reply && !subject?.waiting && <WaitingLine waiting={{ kind: 'question', text: question }} name={computer.label} />}
+      {!bare && <div className="shrink-0 flex items-center gap-2 px-3 py-1 border-t border-code-border text-[11px] text-code-muted">
         <span data-testid="agent-pane-tally" className="tabular-nums">
           {calls - open} done
           {open > 0 && ` · ${open} running`}
@@ -627,11 +647,9 @@ export function AgentPane({ computer, registerPane, events, log = 'steps', subje
         </span>
         <span className="flex-1" />
         {started != null && (
-          <span className="tabular-nums" title="Since this run's first step">
-            {running ? '⟳ ' : ''}{elapsed(own ?? (running ? now : lastAt) - started)}
-          </span>
+          <RunClock running={running} subject={subject} started={started} lastAt={lastAt} />
         )}
-      </div>
+      </div>}
     </div>
   );
 }
