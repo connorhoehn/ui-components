@@ -296,3 +296,8 @@ export type {
   MeetingChatBinding,
   MeetingChatTarget,
 } from '../realtime/meeting';
+
+// A spreadsheet several people fill in: `SheetGrid` on `useSharedSheet`. Needs
+// a realtime-modules that has `./sheet`.
+export { SharedSheet } from './SharedSheet';
+export type { SharedSheetProps } from './SharedSheet';

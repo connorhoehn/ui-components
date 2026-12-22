@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Editor } from '@tiptap/react';
 import {
   PresentationEditor,
@@ -13,6 +13,9 @@ import {
 } from '../presentation/PresentationEditor';
 import type { DeckSpec } from '../presentation/deckSpec';
 
+// The editor loads its agent composer lazily. Load it first, so a busy machine's module load is not
+// timed against the one second a query waits.
+beforeAll(async () => { await import('../presentation/PresentationAgentComposer'); }, 60_000);
 afterEach(cleanup);
 
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="9"></svg>';

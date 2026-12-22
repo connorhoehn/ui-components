@@ -2942,6 +2942,18 @@ declare interface HangoutLayoutParticipant {
     id: string;
     displayName: string;
     avatarUrl?: string;
+    /** A still that fills the tile, edge to edge, while there is no video: a scripted speaker, someone who joined by phone. */
+    portraitUrl?: string;
+    /** A second line under the name: "Program lead". */
+    roleLine?: string;
+    /** The voice is made by software: the tile says "Generated voice" where a person has their microphone state. */
+    generatedVoice?: boolean;
+    /**
+     * Speaking now, as the host knows it. For a voice the call's own detection
+     * cannot hear (a clip the page plays); `activeSpeakerId` still covers
+     * everyone with a media track.
+     */
+    isSpeaking?: boolean;
     isMuted?: boolean;
     isLocal?: boolean;
     /** Raised hand: `true`, or the 1-based queue position. Since 2.458.0. */

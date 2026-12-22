@@ -1836,6 +1836,18 @@ export declare interface HangoutLayoutParticipant {
     id: string;
     displayName: string;
     avatarUrl?: string;
+    /** A still that fills the tile, edge to edge, while there is no video: a scripted speaker, someone who joined by phone. */
+    portraitUrl?: string;
+    /** A second line under the name: "Program lead". */
+    roleLine?: string;
+    /** The voice is made by software: the tile says "Generated voice" where a person has their microphone state. */
+    generatedVoice?: boolean;
+    /**
+     * Speaking now, as the host knows it. For a voice the call's own detection
+     * cannot hear (a clip the page plays); `activeSpeakerId` still covers
+     * everyone with a media track.
+     */
+    isSpeaking?: boolean;
     isMuted?: boolean;
     isLocal?: boolean;
     /** Raised hand: `true`, or the 1-based queue position. Since 2.458.0. */
@@ -2822,7 +2834,7 @@ export declare function participantAccessInfo(access: ParticipantAccess | null |
  * convention (Meet/Teams/Zoom), reflowing tiles on speaker change is jarring;
  * a green border is the agreed-on cue.
  */
-export declare function ParticipantTile({ id, displayName, avatarUrl, isSpeaking, isMuted, handRaised, highlight, access, isLocal, isSpotlight, videoElement, onClick, fillParent, className, style, }: ParticipantTileProps): JSX.Element;
+export declare function ParticipantTile({ id, displayName, avatarUrl, portraitUrl, roleLine, generatedVoice, isSpeaking, isMuted, handRaised, highlight, access, isLocal, isSpotlight, videoElement, onClick, fillParent, className, style, }: ParticipantTileProps): JSX.Element;
 
 export declare interface ParticipantTileProps {
     /** Unique identifier for keying / pin actions. */
@@ -2831,6 +2843,12 @@ export declare interface ParticipantTileProps {
     displayName: string;
     /** Optional avatar URL — used as fallback when no videoElement is provided. */
     avatarUrl?: string;
+    /** A still that fills the tile, edge to edge, while there is no `videoElement`. Wins over `avatarUrl`. */
+    portraitUrl?: string;
+    /** A second line under the name: "Program lead". */
+    roleLine?: string;
+    /** The voice is made by software: a "Generated voice" mark in the name badge. */
+    generatedVoice?: boolean;
     /** Whether to render with a speaking-indicator green border + corner dot. */
     isSpeaking?: boolean;
     /** Whether to overlay a muted-mic glyph in the badge. */

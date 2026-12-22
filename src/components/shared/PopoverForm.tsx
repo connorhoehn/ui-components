@@ -181,6 +181,7 @@ export function PopoverForm({
       placement={placement}
       offset={6}
       className="p-0"
+      aria-label={title}
       data-testid={`${testId}-popover`}
     >
       {body}

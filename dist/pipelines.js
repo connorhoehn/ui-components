@@ -2,36 +2,38 @@ import { r as e } from "./IdentityContext-CQM1qwH6.js";
 import "./WebSocketContext-DUvjGLFq.js";
 import { t } from "./usePrefersReducedMotion-Cllucr7i.js";
 import { f as n, n as r, s as i } from "./Button-CNs6s-fA.js";
-import { r as a } from "./ToastProvider-BCF4dE-A.js";
-import { a as o, n as s, t as c } from "./Chip-CFzNSo6n.js";
+import { r as a } from "./ToastProvider-BSX8rASw.js";
+import { i as o, t as s } from "./tones-B_gRap9d.js";
+import { t as c } from "./Chip-BiUAnVG4.js";
 import { t as l } from "./safeHref-dF2rw8EK.js";
 import { t as u } from "./useEventCallback-Cwx9QVSi.js";
-import { A as d, C as f, D as p, E as m, F as h, L as g, M as _, N as v, O as y, P as b, R as x, S, T as C, _ as w, a as T, b as E, c as D, d as O, f as ee, g as k, h as te, i as A, j as ne, k as j, l as re, m as ie, n as ae, o as M, p as oe, r as se, s as ce, t as le, u as ue, v as de, w as fe, x as pe, y as me, z as he } from "./GenerativeImagePreview-Be6WEE3M.js";
-import { t as ge } from "./IconButton-DBa7thdk.js";
-import { t as _e } from "./Banner-Dj9B8GJl.js";
-import { n as ve, t as ye } from "./Chart-CIuaZYG3.js";
-import { t as be } from "./Modal-C6NeESe8.js";
-import { t as xe } from "./ConfirmDialog-sl3ZUcBb.js";
+import { A as d, C as f, D as p, E as m, I as h, L as g, M as _, N as v, O as y, P as b, R as x, S, T as C, _ as w, a as T, b as E, c as D, d as O, f as ee, g as k, h as te, i as A, j as ne, k as j, l as re, m as ie, n as ae, o as M, p as oe, r as se, s as ce, t as le, u as ue, v as de, w as fe, x as pe, y as me } from "./GenerativeImagePreview-CzI6N0GG.js";
+import { t as he } from "./IconButton-DBa7thdk.js";
+import { t as ge } from "./Banner-DX3rRXo4.js";
+import { n as _e, t as ve } from "./Chart-Dw5Lc9Le.js";
+import { t as ye } from "./Modal-C6NeESe8.js";
+import { t as be } from "./ConfirmDialog-sl3ZUcBb.js";
 import { t as N } from "./Input-CGBClXJ7.js";
-import { t as P } from "./Select-DGn3dXvf.js";
-import { t as Se } from "./FilterPopover-4oHRywjQ.js";
-import { t as Ce } from "./SearchInput-BSh2WwW8.js";
-import { t as we } from "./Toolbar-HDtIb8XR.js";
-import { t as Te } from "./DropdownMenu-Bwb3Z_1h.js";
-import { t as Ee } from "./EmptyState-_WDGFWXI.js";
-import { t as De } from "./LoadingState-C5N6X2jX.js";
-import { i as Oe, t as ke } from "./focusTrap-CmWJlptm.js";
-import { n as Ae } from "./imageMaxWidth-CoxKnqq_.js";
-import { t as je } from "./Slider-aS0j7v41.js";
-import { t as Me } from "./StatusPill-BP2K7-iT.js";
-import { n as Ne, t as Pe } from "./FilterChip-BErHRkDQ.js";
-import { t as Fe } from "./SkeletonCard-BwQQFU7N.js";
-import { t as Ie } from "./Switch-DPa1l17s.js";
+import { t as P } from "./Select-BaRPIyTU.js";
+import { t as xe } from "./FilterPopover-CNaKtCjA.js";
+import { t as Se } from "./SearchInput-1acRYODq.js";
+import { t as Ce } from "./Toolbar-HDtIb8XR.js";
+import { t as we } from "./DropdownMenu-DIfbQBJz.js";
+import { t as Te } from "./EmptyState-_WDGFWXI.js";
+import { t as Ee } from "./LoadingState-C5N6X2jX.js";
+import { i as De, t as Oe } from "./focusTrap-CmWJlptm.js";
+import { n as ke } from "./imageMaxWidth-CoxKnqq_.js";
+import { t as Ae } from "./Slider-aS0j7v41.js";
+import { t as je } from "./StatusPill-BP2K7-iT.js";
+import { n as Me, t as Ne } from "./FilterChip-BErHRkDQ.js";
+import { t as Pe } from "./SkeletonCard-BwQQFU7N.js";
+import { t as Fe } from "./Switch-DPa1l17s.js";
+import { t as Ie } from "./TagEditor-XwuN89pL.js";
 import { t as Le } from "./Textarea-6NQcyoDM.js";
 import { t as F } from "./NumberInput-BPsqjYDZ.js";
-import { t as Re } from "./PageHeader-7hVdq5bi.js";
-import { t as ze } from "./Checkbox-qDm0neAX.js";
-import { n as Be } from "./FileKindMark-COLHRPM3.js";
+import { t as Re } from "./PageHeader-DjZe1eCe.js";
+import { t as ze } from "./Checkbox-d83oaTYq.js";
+import { n as Be } from "./FileKindMark-36FYjkx-.js";
 import { t as Ve } from "./activationKey-CjbL3LUv.js";
 import { n as He, r as Ue, t as We } from "./EventStreamContext-CLzG8O5_.js";
 import { A as Ge, B as Ke, C as qe, D as Je, E as Ye, F as Xe, G as Ze, H as Qe, I as $e, K as et, L as tt, M as nt, N as rt, O as it, P as at, R as ot, S as st, T as ct, U as lt, W as ut, _ as dt, a as ft, c as pt, d as mt, f as I, g as ht, h as gt, i as _t, j as vt, k as yt, m as bt, n as xt, o as St, p as Ct, s as wt, t as Tt, u as Et, w as Dt, x as Ot, y as kt, z as At } from "./JsonPathInput-R7uXjxH2.js";
@@ -1099,7 +1101,7 @@ function Bn(e) {
 			className: n("w-full h-20 object-cover rounded block", "border border-border-field bg-surface-hover"),
 			"data-testid": "image-source-thumb"
 		})
-	}), /* @__PURE__ */ U(Ae, {
+	}), /* @__PURE__ */ U(ke, {
 		images: [{
 			src: u(d),
 			alt: "Source image"
@@ -1174,7 +1176,7 @@ function Un({ images: e, max: t = 4, "data-testid": r = "node-thumb-strip" }) {
 			onClick: u(c.length),
 			children: ["+", l]
 		})]
-	}), /* @__PURE__ */ U(Ae, {
+	}), /* @__PURE__ */ U(ke, {
 		images: e.map((e) => ({
 			src: i(e.imageId),
 			alt: e.alt,
@@ -1944,7 +1946,7 @@ var lr = (e) => e.stopPropagation(), ur = Lt(function({ info: e }) {
 				className: "h-full w-full object-cover",
 				"data-testid": "vision-input-thumb"
 			})
-		}), /* @__PURE__ */ U(Ae, {
+		}), /* @__PURE__ */ U(ke, {
 			images: [{
 				src: e.getImageUrl(e.imageId),
 				alt: "Vision input",
@@ -2229,7 +2231,7 @@ function vr(e) {
 				...p && Number.isFinite(f) ? { startedAt: f } : {},
 				className: "w-full h-20"
 			})
-		}), e && /* @__PURE__ */ U(Ae, {
+		}), e && /* @__PURE__ */ U(ke, {
 			images: [{
 				src: e,
 				alt: "Generate output"
@@ -2315,7 +2317,7 @@ function br(e) {
 				...p && Number.isFinite(f) ? { startedAt: f } : {},
 				className: "w-full h-20"
 			})
-		}), e && /* @__PURE__ */ U(Ae, {
+		}), e && /* @__PURE__ */ U(ke, {
 			images: [{
 				src: e,
 				alt: "Variation output"
@@ -2396,7 +2398,7 @@ function Cr(e) {
 				...p && Number.isFinite(f) ? { startedAt: f } : {},
 				className: "w-full h-20"
 			})
-		}), e && /* @__PURE__ */ U(Ae, {
+		}), e && /* @__PURE__ */ U(ke, {
 			images: [{
 				src: e,
 				alt: "Edit output"
@@ -3618,7 +3620,7 @@ function ti({ disabledTypes: e = [], contextTypes: t, serverKinds: r }) {
 				}), /* @__PURE__ */ U("div", {
 					className: "flex flex-wrap gap-1 px-3 pb-2.5",
 					"data-testid": "palette-category-chips",
-					children: S.map((e) => /* @__PURE__ */ U(Pe, {
+					children: S.map((e) => /* @__PURE__ */ U(Ne, {
 						size: "xs",
 						active: o.has(e),
 						onClick: () => C(e),
@@ -4100,7 +4102,7 @@ function vi({ onFilterLog: e, errorNodeId: t, onErrorNodePosition: n, replayEdge
 		});
 	}, [v]), ve = L(() => re(null), []), ye = L((e, t) => {
 		l(e, t);
-	}, [l]), be = z(() => c && c.nodes.some((e) => e.type === "trigger") ? ["trigger"] : [], [c]), { handleDragOver: xe, handleDrop: N } = Nr({
+	}, [l]), be = z(() => c && c.nodes.some((e) => e.type === "trigger") ? ["trigger"] : [], [c]), { handleDragOver: N, handleDrop: P } = Nr({
 		addNode: l,
 		screenToFlowPosition: v
 	});
@@ -4133,7 +4135,7 @@ function vi({ onFilterLog: e, errorNodeId: t, onErrorNodePosition: n, replayEdge
 		clipboardRef: ne,
 		containerRef: A
 	});
-	let P = L((e) => {
+	let xe = L((e) => {
 		switch (e.data?._state) {
 			case "running":
 			case "pending": return "var(--color-info)";
@@ -4150,8 +4152,8 @@ function vi({ onFilterLog: e, errorNodeId: t, onErrorNodePosition: n, replayEdge
 		"aria-label": "Pipeline editor canvas",
 		tabIndex: 0,
 		"data-testid": "pipeline-canvas",
-		onDragOver: xe,
-		onDrop: N,
+		onDragOver: N,
+		onDrop: P,
 		onDoubleClick: _e,
 		children: [
 			/* @__PURE__ */ W(Jt, {
@@ -4196,7 +4198,7 @@ function vi({ onFilterLog: e, errorNodeId: t, onErrorNodePosition: n, replayEdge
 						zoomable: !0,
 						className: "!bg-surface !border !border-border !rounded-md !w-[180px] !h-[120px]",
 						maskColor: "rgba(15, 23, 42, 0.04)",
-						nodeColor: P,
+						nodeColor: xe,
 						nodeStrokeColor: "var(--color-border)"
 					}) : null
 				]
@@ -4311,8 +4313,8 @@ function Si({ error: e, anchor: t, onDismiss: n, onRetry: r }) {
 	}, [e, u]), p = L(() => {
 		r?.();
 	}, [r]);
-	Oe(!0, n), R(() => {
-		ke(i.current);
+	De(!0, n), R(() => {
+		Oe(i.current);
 	}, []);
 	let m = Math.min(t.y + 8, window.innerHeight - 440), h = Math.min(t.x + 12, window.innerWidth - 360);
 	return /* @__PURE__ */ W("div", {
@@ -5102,7 +5104,7 @@ function ha({ open: e, onClose: t, currentDef: n, publishedDef: r, onJumpToNode:
 	let a = z(() => da(n, r), [n, r]), o = (e) => {
 		i && i(e), t();
 	}, s = r !== null, c = n.version, l = n.publishedVersion;
-	return /* @__PURE__ */ W(be, {
+	return /* @__PURE__ */ W(ye, {
 		open: e,
 		onClose: t,
 		title: "Changes since publish",
@@ -5253,7 +5255,7 @@ var _a = "px-3 py-1.5 text-[13px] bg-transparent border-none text-text-secondary
 function ya(e) {
 	let { publishConfirmOpen: t, onPublishClose: r, onPublishConfirm: i, hasErrors: a, validationErrorCount: o, definitionName: s, definitionVersion: c, deleteConfirmOpen: l, onDeleteClose: u, onDeleteConfirm: d, clearRunsConfirmOpen: f, onClearRunsClose: p, onClearRunsConfirm: m, versionDiffOpen: h, onVersionDiffClose: g, currentDef: _, publishedDef: v, onJumpToNode: y, simPanelOpen: b, onSimPanelClose: x } = e;
 	return /* @__PURE__ */ W(H, { children: [
-		/* @__PURE__ */ U(be, {
+		/* @__PURE__ */ U(ye, {
 			open: t,
 			onClose: r,
 			title: "Publish pipeline?",
@@ -5299,7 +5301,7 @@ function ya(e) {
 				]
 			})
 		}),
-		/* @__PURE__ */ U(be, {
+		/* @__PURE__ */ U(ye, {
 			open: l,
 			onClose: u,
 			title: "Delete pipeline?",
@@ -5324,7 +5326,7 @@ function ya(e) {
 				] }), " will be permanently removed. Run history for this pipeline will also be lost."]
 			})
 		}),
-		/* @__PURE__ */ U(be, {
+		/* @__PURE__ */ U(ye, {
 			open: f,
 			onClose: p,
 			title: "Clear run history?",
@@ -5705,7 +5707,7 @@ function Ca(e) {
 		u,
 		t,
 		m
-	]), _e = r?.status === "published", ve = !w && !_e, ye = w ? "Cancel the active run" : _e ? "Start a new run" : "Publish the pipeline to enable runs", [be, xe] = V(!1), [N, P] = V({}), [Se, Ce] = V(!1), [we, Te] = V("config");
+	]), _e = r?.status === "published", ve = !w && !_e, ye = w ? "Cancel the active run" : _e ? "Start a new run" : "Publish the pipeline to enable runs", [be, N] = V(!1), [P, xe] = V({}), [Se, Ce] = V(!1), [we, Te] = V("config");
 	R(() => {
 		i !== null && Te("config");
 	}, [i]);
@@ -5747,16 +5749,16 @@ function Ca(e) {
 			Ee
 		]),
 		handleTriggerInputSubmit: L(() => {
-			xe(!1), Ee(N);
-		}, [Ee, N]),
+			N(!1), Ee(P);
+		}, [Ee, P]),
 		isRunActive: w,
 		runDisabled: ve,
 		runTitle: ye,
 		isTriggering: Se,
 		triggerInputOpen: be,
-		setTriggerInputOpen: xe,
-		triggerInputValues: N,
-		setTriggerInputValues: P,
+		setTriggerInputOpen: N,
+		triggerInputValues: P,
+		setTriggerInputValues: xe,
 		breakpoints: T,
 		handleToggleBreakpoint: se,
 		handleDebugRunClick: ce,
@@ -5864,7 +5866,7 @@ var Ta = {
 	danger: "bg-danger-bg text-danger-fg",
 	info: "bg-info-bg text-info-fg"
 };
-function Ea({ pipelineId: e, definition: t, dirty: i, savingFlash: a, isRunActive: o, isTriggering: s, runDisabled: c, runTitle: l, currentRun: u, breakpoints: d, onRunClick: f, onDebugRunClick: p, onExport: m, onPublishClick: h, onDuplicate: _, onCopyMermaid: v, onViewVersions: y, onRevert: b, onToggleShowTags: x, showTags: S, onViewRunHistory: C, onClearRunHistory: w, onSimPanelOpen: T, onDelete: E }) {
+function Ea({ pipelineId: e, definition: t, dirty: i, savingFlash: a, isRunActive: o, isTriggering: s, runDisabled: c, runTitle: l, currentRun: u, breakpoints: d, onRunClick: f, onDebugRunClick: p, onExport: m, onPublishClick: g, onDuplicate: _, onCopyMermaid: v, onViewVersions: y, onRevert: b, onToggleShowTags: x, showTags: S, onViewRunHistory: C, onClearRunHistory: w, onSimPanelOpen: T, onDelete: E }) {
 	let D = Vt(), { rename: O, setIcon: ee, setSelectedNodeId: k } = Dt(), [te, A] = V(!1), [ne, j] = V(""), re = B(null);
 	R(() => {
 		te && (j(t.name ?? ""), setTimeout(() => re.current?.focus(), 0));
@@ -5908,8 +5910,8 @@ function Ea({ pipelineId: e, definition: t, dirty: i, savingFlash: a, isRunActiv
 	Tr(de, () => ue(!1), le);
 	let fe = ae ? [...ae.errors, ...ae.warnings] : [], pe = (e) => {
 		e && (k(e), ue(!1));
-	}, me = t.nodes.filter((e) => e.type !== "trigger").length, he = u ? Object.values(u.steps).filter((e) => e.status === "completed" || e.status === "skipped").length : 0, _e = ((u?.startedAt ? Date.now() - new Date(u.startedAt).getTime() : 0) / 1e3).toFixed(1), ve = o && u ? {
-		text: `Running (${he}/${me} steps) · ${_e}s`,
+	}, me = t.nodes.filter((e) => e.type !== "trigger").length, ge = u ? Object.values(u.steps).filter((e) => e.status === "completed" || e.status === "skipped").length : 0, _e = ((u?.startedAt ? Date.now() - new Date(u.startedAt).getTime() : 0) / 1e3).toFixed(1), ve = o && u ? {
+		text: `Running (${ge}/${me} steps) · ${_e}s`,
 		variant: "running"
 	} : u?.status === "completed" ? {
 		text: `Completed in ${u.durationMs == null ? "?" : (u.durationMs / 1e3).toFixed(1)}s`,
@@ -5924,17 +5926,17 @@ function Ea({ pipelineId: e, definition: t, dirty: i, savingFlash: a, isRunActiv
 		running: "bg-info-bg text-info-fg",
 		success: "bg-success-bg text-success-fg",
 		error: "bg-danger-bg text-danger-fg"
-	}, be = o ? "⏹ Stop" : u && u.status !== "running" ? "↻ Re-run" : "▶ Run", [xe, P] = V(!1), Se = B(null);
-	return Tr(Se, () => P(!1), xe), /* @__PURE__ */ W("div", {
+	}, be = o ? "⏹ Stop" : u && u.status !== "running" ? "↻ Re-run" : "▶ Run", [P, xe] = V(!1), Se = B(null);
+	return Tr(Se, () => xe(!1), P), /* @__PURE__ */ W("div", {
 		className: n("h-11 shrink-0 flex items-center gap-2.5 px-3", "border-b border-border bg-surface", "sticky top-0 z-5"),
 		children: [
-			/* @__PURE__ */ U(ge, {
+			/* @__PURE__ */ U(he, {
 				onClick: () => D("/pipelines"),
 				"aria-label": "Back to pipelines",
 				title: "Back to pipelines",
 				children: "←"
 			}),
-			/* @__PURE__ */ U(g, {
+			/* @__PURE__ */ U(h, {
 				value: t.icon ?? "🔀",
 				onChange: ee
 			}),
@@ -6036,7 +6038,7 @@ function Ea({ pipelineId: e, definition: t, dirty: i, savingFlash: a, isRunActiv
 			/* @__PURE__ */ U("button", {
 				"data-ui-part": "",
 				type: "button",
-				onClick: h,
+				onClick: g,
 				title: M ? "Already published at this version" : "Publish pipeline to enable runs",
 				disabled: M,
 				className: n("px-3 py-1.5 text-[13px] font-semibold border-none rounded-md font-inherit shrink-0", M ? "bg-surface-hover text-text-tertiary cursor-default opacity-70" : "bg-success text-white cursor-pointer"),
@@ -6073,40 +6075,40 @@ function Ea({ pipelineId: e, definition: t, dirty: i, savingFlash: a, isRunActiv
 			/* @__PURE__ */ W("div", {
 				className: "relative",
 				ref: Se,
-				children: [/* @__PURE__ */ U(ge, {
-					onClick: () => P((e) => !e),
+				children: [/* @__PURE__ */ U(he, {
+					onClick: () => xe((e) => !e),
 					"aria-label": "More actions",
 					"data-testid": "overflow-menu-btn",
 					children: "⋯"
-				}), xe && /* @__PURE__ */ U(wa, {
+				}), P && /* @__PURE__ */ U(wa, {
 					isPublished: M,
 					showTags: S,
 					onDuplicate: () => {
-						_(), P(!1);
+						_(), xe(!1);
 					},
 					onCopyMermaid: () => {
-						v(), P(!1);
+						v(), xe(!1);
 					},
 					onViewVersions: () => {
-						y(), P(!1);
+						y(), xe(!1);
 					},
 					onRevert: () => {
-						b(), P(!1);
+						b(), xe(!1);
 					},
 					onToggleShowTags: () => {
-						x(), P(!1);
+						x(), xe(!1);
 					},
 					onViewRunHistory: () => {
-						C(), P(!1);
+						C(), xe(!1);
 					},
 					onClearRunHistory: () => {
-						w(), P(!1);
+						w(), xe(!1);
 					},
 					onSimPanelOpen: () => {
-						T(), P(!1);
+						T(), xe(!1);
 					},
 					onDelete: () => {
-						E(), P(!1);
+						E(), xe(!1);
 					},
 					hasPublishedVersion: typeof t.publishedVersion == "number"
 				})]
@@ -7386,7 +7388,7 @@ function ao({ label: e, checked: t, onChange: n, help: r, disabled: i, "data-tes
 		className: "flex flex-col",
 		children: [/* @__PURE__ */ W("div", {
 			className: "flex items-center gap-2",
-			children: [/* @__PURE__ */ U(Ie, {
+			children: [/* @__PURE__ */ U(Fe, {
 				size: "sm",
 				checked: t,
 				onChange: n,
@@ -7625,7 +7627,7 @@ function _o({ data: e, onChange: t }) {
 						onChange: (e) => t({ webhookPath: e.target.value })
 					})
 				}),
-				!l && /* @__PURE__ */ U(_e, {
+				!l && /* @__PURE__ */ U(ge, {
 					variant: "warning",
 					title: "Endpoint not active.",
 					"data-testid": "webhook-relay-inactive",
@@ -7922,10 +7924,10 @@ function Oo(e, t) {
 	});
 }
 function ko({ data: e, onChange: t, nodeId: n }) {
-	let r = zt(), [i, a] = V(!1), { paths: o, unresolved: s } = no(n ?? null), c = new Map(o.map((e) => [e.path, e.kind])), l = s(`${e.systemPrompt ?? ""}\n${e.userPromptTemplate ?? ""}`), u = !e.systemPrompt?.trim(), d = !e.userPromptTemplate?.trim(), f = D(), p = (e) => f(`llm:${e}`, (Eo[e] ?? []).map((e) => ({ value: e }))), m = p(e.provider), h = e.model && !m.some((t) => t.value === e.model) ? [{ value: e.model }, ...m] : m, g = To.some((t) => t.value === e.provider) ? To : [...To, {
+	let r = zt(), [i, a] = V(!1), { paths: o, unresolved: s } = no(n ?? null), c = new Map(o.map((e) => [e.path, e.kind])), l = s(`${e.systemPrompt ?? ""}\n${e.userPromptTemplate ?? ""}`), u = !e.systemPrompt?.trim(), d = !e.userPromptTemplate?.trim(), f = D(), p = (e) => f(`llm:${e}`, (Eo[e] ?? []).map((e) => ({ value: e }))), m = p(e.provider), h = e.model && !m.some((t) => t.value === e.model) ? [{ value: e.model }, ...m] : m, _ = To.some((t) => t.value === e.provider) ? To : [...To, {
 		value: String(e.provider ?? ""),
 		label: `${String(e.provider ?? "")} (unrecognised)`
-	}], _ = (n) => {
+	}], v = (n) => {
 		let r = p(n).map((e) => e.value);
 		t({
 			provider: n,
@@ -7942,8 +7944,8 @@ function ko({ data: e, onChange: t, nodeId: n }) {
 				id: t,
 				"aria-describedby": n,
 				value: e.provider,
-				onChange: (e) => _(e.target.value),
-				options: g
+				onChange: (e) => v(e.target.value),
+				options: _
 			})
 		}),
 		/* @__PURE__ */ U(X, {
@@ -7994,7 +7996,7 @@ function ko({ data: e, onChange: t, nodeId: n }) {
 			required: !0,
 			error: d ? "User prompt template is required." : void 0,
 			help: d ? void 0 : "Supports {{ context.* }} substitution — click a pill above to append.",
-			children: /* @__PURE__ */ U(x, {
+			children: /* @__PURE__ */ U(g, {
 				value: e.userPromptTemplate,
 				onChange: (e) => t({ userPromptTemplate: e }),
 				language: "template",
@@ -8010,7 +8012,7 @@ function ko({ data: e, onChange: t, nodeId: n }) {
 				/* @__PURE__ */ U(X, {
 					label: "Temperature",
 					help: "0 = deterministic, 1 = creative.",
-					children: /* @__PURE__ */ U(je, {
+					children: /* @__PURE__ */ U(Ae, {
 						min: 0,
 						max: 1,
 						step: .1,
@@ -8127,7 +8129,7 @@ function Mo({ data: e, onChange: t }) {
 			required: !0,
 			error: r ? "Expression is required." : void 0,
 			help: r ? void 0 : e.transformType === "jsonpath" ? "e.g. $.items[?(@.status == \"active\")]" : e.transformType === "template" ? "Mustache-style: {{ context.doc.title }}" : e.transformType === "javascript" ? "return ctx.items.filter(x => x.active)" : void 0,
-			children: /* @__PURE__ */ U(x, {
+			children: /* @__PURE__ */ U(g, {
 				value: e.expression,
 				onChange: (e) => t({ expression: e }),
 				language: e.transformType === "javascript" ? "javascript" : "jsonpath",
@@ -8156,7 +8158,7 @@ function Mo({ data: e, onChange: t }) {
 		}),
 		/* @__PURE__ */ U(X, {
 			label: "Preview",
-			children: /* @__PURE__ */ U(Ee, {
+			children: /* @__PURE__ */ U(Te, {
 				title: "Preview not available yet",
 				body: "Sample input and output for a transform will render here once the preview runner ships."
 			})
@@ -8173,7 +8175,7 @@ function Po({ data: e, onChange: t }) {
 		required: !0,
 		error: r ? "Expression is required." : void 0,
 		help: r ? void 0 : "e.g. context.llm.response.length > 500",
-		children: /* @__PURE__ */ U(x, {
+		children: /* @__PURE__ */ U(g, {
 			value: e.expression,
 			onChange: (e) => t({ expression: e }),
 			language: "javascript",
@@ -8491,7 +8493,7 @@ function Uo({ data: e, onChange: t }) {
 		required: !0,
 		help: `Between ${Bo} and ${Vo} parallel branches.`,
 		controlId: `${n}-branch-count`,
-		render: ({ controlId: e, describedById: t }) => /* @__PURE__ */ W(H, { children: [/* @__PURE__ */ U(je, {
+		render: ({ controlId: e, describedById: t }) => /* @__PURE__ */ W(H, { children: [/* @__PURE__ */ U(Ae, {
 			min: Bo,
 			max: Vo,
 			step: 1,
@@ -10101,7 +10103,7 @@ function Vs({ data: e, onChange: t, currentNodeId: r }) {
 					className: n(zs, "italic"),
 					children: "No crop region yet — drag on the image to add one."
 				})
-			})] }) : /* @__PURE__ */ U(_e, {
+			})] }) : /* @__PURE__ */ U(ge, {
 				variant: "info",
 				className: "mt-1.5",
 				"data-testid": "crop-region-empty-banner",
@@ -10307,7 +10309,7 @@ function Qs({ layer: e, index: t, onUpdate: r, onRemove: i }) {
 				"data-testid": `layer-kind-select-${t}`,
 				className: "shrink-0"
 			}),
-			/* @__PURE__ */ U(je, {
+			/* @__PURE__ */ U(Ae, {
 				min: a.min,
 				max: a.max,
 				step: a.step,
@@ -10831,7 +10833,7 @@ function _c({ data: e, onChange: t, nodeId: n }) {
 		/* @__PURE__ */ U(X, {
 			label: "Candidate tags",
 			help: "Restricts tagging to this vocabulary. Leave empty for open-ended tags.",
-			children: /* @__PURE__ */ U(v, {
+			children: /* @__PURE__ */ U(Ie, {
 				value: e.candidateTags ?? [],
 				onChange: (e) => t({ candidateTags: e }),
 				placeholder: "Add candidate tag…",
@@ -10916,7 +10918,7 @@ function yc({ data: e, onChange: t, nodeId: n }) {
 				role: "group",
 				"aria-labelledby": n,
 				"aria-describedby": e,
-				children: /* @__PURE__ */ U(v, {
+				children: /* @__PURE__ */ U(Ie, {
 					value: a,
 					onChange: (e) => t({ labels: e }),
 					placeholder: "Add label…",
@@ -14159,7 +14161,7 @@ var cl = {
 ]), dl = ({ data: e }) => /* @__PURE__ */ U("div", {
 	className: "p-4",
 	"data-testid": "config-panel-no-settings",
-	children: /* @__PURE__ */ U(Ee, {
+	children: /* @__PURE__ */ U(Te, {
 		icon: "⚙️",
 		title: "No settings for this node type yet",
 		description: /* @__PURE__ */ W(H, { children: [/* @__PURE__ */ U("code", {
@@ -14376,7 +14378,7 @@ function hl({ selectedIds: e }) {
 							/* @__PURE__ */ W("div", {
 								className: "flex items-center gap-2",
 								children: [
-									/* @__PURE__ */ U(Me, {
+									/* @__PURE__ */ U(je, {
 										state: ll[_.status],
 										label: _.status,
 										size: "sm",
@@ -14998,58 +15000,58 @@ function Pl() {
 	});
 }
 function Fl({ pipelineId: e }) {
-	let t = Vt(), i = Dt(), o = Ct(), { toast: s } = a(), { definition: c, dirty: l, selectedNodeId: u, setSelectedNodeId: d, save: f, publish: p, revert: m, undo: h, redo: g, setTags: _ } = i, y = Ca(e), [b, x] = V(!1), S = B(null), C = B(l);
-	R(() => (C.current && !l && (x(!0), S.current && clearTimeout(S.current), S.current = setTimeout(() => x(!1), 450)), C.current = l, () => {
-		S.current &&= (clearTimeout(S.current), null);
+	let t = Vt(), i = Dt(), o = Ct(), { toast: s } = a(), { definition: c, dirty: l, selectedNodeId: u, setSelectedNodeId: d, save: f, publish: p, revert: m, undo: h, redo: g, setTags: _ } = i, v = Ca(e), [y, b] = V(!1), x = B(null), S = B(l);
+	R(() => (S.current && !l && (b(!0), x.current && clearTimeout(x.current), x.current = setTimeout(() => b(!1), 450)), S.current = l, () => {
+		x.current &&= (clearTimeout(x.current), null);
 	}), [l]);
-	let w = z(() => c ? wi(c) : null, [c]), T = (w?.errors.length ?? 0) > 0, E = z(() => Ml(c), [c]), D = z(() => c ? c.nodes.some((e) => e.type === "trigger") : !1, [c]) ? ["trigger"] : [], [O, ee] = V(!0), [k, te] = V(() => {
+	let C = z(() => c ? wi(c) : null, [c]), w = (C?.errors.length ?? 0) > 0, T = z(() => Ml(c), [c]), E = z(() => c ? c.nodes.some((e) => e.type === "trigger") : !1, [c]) ? ["trigger"] : [], [D, O] = V(!0), [ee, k] = V(() => {
 		if (typeof window > "u") return !1;
 		try {
 			return window.localStorage.getItem("ws_pipelines_v1_show_tags") === "true";
 		} catch {
 			return !1;
 		}
-	}), A = L(() => {
-		te((e) => {
+	}), te = L(() => {
+		k((e) => {
 			let t = !e;
 			try {
 				window.localStorage.setItem("ws_pipelines_v1_show_tags", t ? "true" : "false");
 			} catch {}
 			return t;
 		});
-	}, []), [ne, j] = V(!1), [re, ie] = V(!1), [ae, M] = V(!1), [oe, se] = V(!1), [ce, le] = V(!1), ue = z(() => c?.publishedSnapshot ? c.publishedSnapshot : null, [c]), de = c?.status === "published", fe = !y.isRunActive && (!de || T), pe = y.isRunActive ? "Cancel the active run" : de ? T ? "Fix validation errors to enable runs" : "Start a new run" : "Publish the pipeline to enable runs", me = L(async () => {
-		if (y.isRunActive && y.currentRunId) {
-			o.cancelRun(y.currentRunId);
+	}, []), [A, ne] = V(!1), [j, re] = V(!1), [ie, ae] = V(!1), [M, oe] = V(!1), [se, ce] = V(!1), le = z(() => c?.publishedSnapshot ? c.publishedSnapshot : null, [c]), ue = c?.status === "published", de = !v.isRunActive && (!ue || w), fe = v.isRunActive ? "Cancel the active run" : ue ? w ? "Fix validation errors to enable runs" : "Start a new run" : "Publish the pipeline to enable runs", pe = L(async () => {
+		if (v.isRunActive && v.currentRunId) {
+			o.cancelRun(v.currentRunId);
 			return;
 		}
-		if (!fe) {
-			if (E.length > 0) {
-				y.setTriggerInputValues(Object.fromEntries(E.map((e) => [e, ""]))), y.setTriggerInputOpen(!0);
+		if (!de) {
+			if (T.length > 0) {
+				v.setTriggerInputValues(Object.fromEntries(T.map((e) => [e, ""]))), v.setTriggerInputOpen(!0);
 				return;
 			}
-			y.handleRunClick();
+			v.handleRunClick();
 		}
 	}, [
-		y,
+		v,
 		o,
-		fe,
-		E
-	]), { saveError: he, clearSaveError: ge } = i;
+		de,
+		T
+	]), { saveError: me, clearSaveError: he } = i;
 	R(() => {
-		he && (s(`Could not save: ${he}`, { type: "error" }), ge());
+		me && (s(`Could not save: ${me}`, { type: "error" }), he());
 	}, [
+		me,
 		he,
-		ge,
 		s
 	]);
-	let { publishError: _e, clearPublishError: ve, publishedAt: ye } = i, xe = B(ye);
+	let { publishError: ge, clearPublishError: _e, publishedAt: ve } = i, be = B(ve);
 	R(() => {
-		ye && ye !== xe.current && s("Pipeline published", { type: "success" }), xe.current = ye;
-	}, [ye, s]), R(() => {
-		_e && (s(`Could not publish: ${_e}`, { type: "error" }), ve());
+		ve && ve !== be.current && s("Pipeline published", { type: "success" }), be.current = ve;
+	}, [ve, s]), R(() => {
+		ge && (s(`Could not publish: ${ge}`, { type: "error" }), _e());
 	}, [
+		ge,
 		_e,
-		ve,
 		s
 	]);
 	let { retryError: N, clearRetryError: P } = o;
@@ -15071,11 +15073,11 @@ function Fl({ pipelineId: e }) {
 				return;
 			}
 			if (t && e.key === "Enter") {
-				e.preventDefault(), me();
+				e.preventDefault(), pe();
 				return;
 			}
 			if (t && e.key === ".") {
-				e.preventDefault(), y.isRunActive && y.currentRunId && o.cancelRun(y.currentRunId);
+				e.preventDefault(), v.isRunActive && v.currentRunId && o.cancelRun(v.currentRunId);
 				return;
 			}
 			if (t && e.shiftKey && e.key.toLowerCase() === "z") {
@@ -15095,22 +15097,22 @@ function Fl({ pipelineId: e }) {
 	}, [
 		f,
 		s,
-		me,
-		y,
+		pe,
+		v,
 		o,
 		h,
 		g,
 		d
 	]);
-	let Se = () => {
+	let xe = () => {
 		if (!c) return;
 		let e = at(c.id);
 		e && t(`/pipelines/${e.id}`);
-	}, Ce = () => {
+	}, Se = () => {
 		if (!c) return;
 		let e = Xe(c.id);
 		e && xa(`${jl(c.name)}.pipeline.json`, e);
-	}, we = async () => {
+	}, Ce = async () => {
 		if (!c) return;
 		let e = sa(c);
 		try {
@@ -15119,15 +15121,15 @@ function Fl({ pipelineId: e }) {
 		} catch (e) {
 			console.warn("[PipelineEditor] clipboard write failed", e), s("Could not copy Mermaid diagram", { type: "error" });
 		}
+	}, we = () => {
+		oe(!0);
 	}, Te = () => {
-		se(!0);
+		ne(!1), !w && p();
 	}, Ee = () => {
-		j(!1), !T && p();
+		c && (rt(c.id), re(!1), t("/pipelines"));
 	}, De = () => {
-		c && (rt(c.id), ie(!1), t("/pipelines"));
-	}, Oe = () => {
-		lt(e), M(!1), s("Run history cleared", { type: "success" });
-	}, ke = y.currentRunId ? o.runs[y.currentRunId] : void 0;
+		lt(e), ae(!1), s("Run history cleared", { type: "success" });
+	}, Oe = v.currentRunId ? o.runs[v.currentRunId] : void 0;
 	return c ? /* @__PURE__ */ W("div", {
 		className: n("flex flex-col min-h-[calc(100vh-200px)]", "bg-surface-inset font-inherit text-text-primary", "rounded-lg border border-border overflow-hidden"),
 		"data-testid": "pipeline-editor",
@@ -15136,35 +15138,35 @@ function Fl({ pipelineId: e }) {
 				pipelineId: e,
 				definition: c,
 				dirty: l,
-				savingFlash: b,
-				isRunActive: y.isRunActive,
-				isTriggering: y.isTriggering,
-				runDisabled: fe,
-				runTitle: pe,
-				currentRun: ke,
-				breakpoints: y.breakpoints,
-				onRunClick: me,
-				onDebugRunClick: y.handleDebugRunClick,
-				onExport: Ce,
-				onPublishClick: () => j(!0),
-				onDuplicate: Se,
-				onCopyMermaid: we,
-				onViewVersions: Te,
+				savingFlash: y,
+				isRunActive: v.isRunActive,
+				isTriggering: v.isTriggering,
+				runDisabled: de,
+				runTitle: fe,
+				currentRun: Oe,
+				breakpoints: v.breakpoints,
+				onRunClick: pe,
+				onDebugRunClick: v.handleDebugRunClick,
+				onExport: Se,
+				onPublishClick: () => ne(!0),
+				onDuplicate: xe,
+				onCopyMermaid: Ce,
+				onViewVersions: we,
 				onRevert: m,
-				onToggleShowTags: A,
-				showTags: k,
-				onViewRunHistory: () => y.setSidebarTab("runs"),
-				onClearRunHistory: () => M(!0),
-				onSimPanelOpen: () => le(!0),
-				onDelete: () => ie(!0)
+				onToggleShowTags: te,
+				showTags: ee,
+				onViewRunHistory: () => v.setSidebarTab("runs"),
+				onClearRunHistory: () => ae(!0),
+				onSimPanelOpen: () => ce(!0),
+				onDelete: () => re(!0)
 			}),
-			k && /* @__PURE__ */ W("div", {
+			ee && /* @__PURE__ */ W("div", {
 				"data-testid": "tags-row",
 				className: n("flex items-center gap-2 px-4 py-1.5", "border-b border-border bg-surface-inset", "min-h-[34px] shrink-0 sticky top-11 z-[4]"),
 				children: [/* @__PURE__ */ U("span", {
 					className: "text-[11px] text-text-tertiary font-semibold",
 					children: "TAGS"
-				}), /* @__PURE__ */ U(v, {
+				}), /* @__PURE__ */ U(Ie, {
 					value: c.tags ?? [],
 					onChange: _,
 					placeholder: "add tag…"
@@ -15173,85 +15175,85 @@ function Fl({ pipelineId: e }) {
 			/* @__PURE__ */ W("div", {
 				className: "flex-1 flex min-h-0 relative overflow-hidden",
 				children: [
-					/* @__PURE__ */ U(ti, { disabledTypes: D }),
+					/* @__PURE__ */ U(ti, { disabledTypes: E }),
 					/* @__PURE__ */ U("div", {
 						className: "flex-1 min-w-0 min-h-[600px] relative flex flex-col",
 						children: /* @__PURE__ */ U(yi, {
-							errorNodeId: y.activeError?.nodeId ?? null,
-							onErrorNodePosition: y.handleErrorNodePosition,
-							breakpoints: y.breakpoints,
-							onToggleBreakpoint: y.handleToggleBreakpoint,
-							pausedAtNodeId: y.pausedBreakpoint?.stepId ?? null
+							errorNodeId: v.activeError?.nodeId ?? null,
+							onErrorNodePosition: v.handleErrorNodePosition,
+							breakpoints: v.breakpoints,
+							onToggleBreakpoint: v.handleToggleBreakpoint,
+							pausedAtNodeId: v.pausedBreakpoint?.stepId ?? null
 						})
 					}),
 					/* @__PURE__ */ U(Al, {
 						pipelineId: e,
 						selectedNodeId: u,
-						sidebarTab: y.sidebarTab,
-						onTabChange: y.setSidebarTab
+						sidebarTab: v.sidebarTab,
+						onTabChange: v.setSidebarTab
 					})
 				]
 			}),
-			y.pausedBreakpoint && /* @__PURE__ */ U(Ua, {
+			v.pausedBreakpoint && /* @__PURE__ */ U(Ua, {
 				definition: c,
-				pausedBreakpoint: y.pausedBreakpoint,
-				applyingPatch: y.applyingPatch,
-				revertingPatchId: y.revertingPatchId,
-				dirtyPatch: y.dirtyPatch,
-				dirtyPatchStepId: y.dirtyPatchStepId,
-				resetEditBufferKey: y.resetEditBufferKey,
-				onContinue: y.handleBreakpointContinue,
-				onStepOver: y.handleBreakpointStepOver,
-				onResumeAll: y.handleBreakpointResumeAll,
-				onApplyAndContinue: y.handleApplyAndContinue,
-				onRevertPatch: y.handleRevertPatch,
-				onEditBufferChange: y.handleContextEditBufferChange
+				pausedBreakpoint: v.pausedBreakpoint,
+				applyingPatch: v.applyingPatch,
+				revertingPatchId: v.revertingPatchId,
+				dirtyPatch: v.dirtyPatch,
+				dirtyPatchStepId: v.dirtyPatchStepId,
+				resetEditBufferKey: v.resetEditBufferKey,
+				onContinue: v.handleBreakpointContinue,
+				onStepOver: v.handleBreakpointStepOver,
+				onResumeAll: v.handleBreakpointResumeAll,
+				onApplyAndContinue: v.handleApplyAndContinue,
+				onRevertPatch: v.handleRevertPatch,
+				onEditBufferChange: v.handleContextEditBufferChange
 			}),
-			y.activeError && y.errorNodeAnchor && /* @__PURE__ */ U(Si, {
-				error: y.activeError,
-				anchor: y.errorNodeAnchor,
-				onDismiss: y.handleDismissError,
-				onRetry: y.handleRetryFromError
+			v.activeError && v.errorNodeAnchor && /* @__PURE__ */ U(Si, {
+				error: v.activeError,
+				anchor: v.errorNodeAnchor,
+				onDismiss: v.handleDismissError,
+				onRetry: v.handleRetryFromError
 			}),
 			/* @__PURE__ */ U(ba, {
-				runId: y.currentRunId,
-				visible: y.isRunActive && O
+				runId: v.currentRunId,
+				visible: v.isRunActive && D
 			}),
 			/* @__PURE__ */ U(ya, {
-				publishConfirmOpen: ne,
-				onPublishClose: () => j(!1),
-				onPublishConfirm: Ee,
-				hasErrors: T,
-				validationErrorCount: w?.errors.length ?? 0,
+				publishConfirmOpen: A,
+				onPublishClose: () => ne(!1),
+				onPublishConfirm: Te,
+				hasErrors: w,
+				validationErrorCount: C?.errors.length ?? 0,
 				definitionName: c.name,
 				definitionVersion: c.version,
-				deleteConfirmOpen: re,
-				onDeleteClose: () => ie(!1),
-				onDeleteConfirm: De,
-				clearRunsConfirmOpen: ae,
-				onClearRunsClose: () => M(!1),
-				onClearRunsConfirm: Oe,
-				versionDiffOpen: oe,
-				onVersionDiffClose: () => se(!1),
+				deleteConfirmOpen: j,
+				onDeleteClose: () => re(!1),
+				onDeleteConfirm: Ee,
+				clearRunsConfirmOpen: ie,
+				onClearRunsClose: () => ae(!1),
+				onClearRunsConfirm: De,
+				versionDiffOpen: M,
+				onVersionDiffClose: () => oe(!1),
 				currentDef: c,
-				publishedDef: ue,
+				publishedDef: le,
 				onJumpToNode: d,
-				simPanelOpen: ce,
-				onSimPanelClose: () => le(!1)
+				simPanelOpen: se,
+				onSimPanelClose: () => ce(!1)
 			}),
-			/* @__PURE__ */ U(be, {
-				open: y.triggerInputOpen,
-				onClose: () => y.setTriggerInputOpen(!1),
+			/* @__PURE__ */ U(ye, {
+				open: v.triggerInputOpen,
+				onClose: () => v.setTriggerInputOpen(!1),
 				title: "Trigger inputs",
 				maxWidth: 480,
 				footer: /* @__PURE__ */ W(H, { children: [/* @__PURE__ */ U(r, {
 					variant: "ghost",
-					onClick: () => y.setTriggerInputOpen(!1),
+					onClick: () => v.setTriggerInputOpen(!1),
 					children: "Cancel"
 				}), /* @__PURE__ */ U(r, {
 					variant: "primary",
-					onClick: y.handleTriggerInputSubmit,
-					disabled: E.some((e) => !y.triggerInputValues[e]?.trim()),
+					onClick: v.handleTriggerInputSubmit,
+					disabled: T.some((e) => !v.triggerInputValues[e]?.trim()),
 					children: "Run"
 				})] }),
 				children: /* @__PURE__ */ W("div", {
@@ -15259,16 +15261,16 @@ function Fl({ pipelineId: e }) {
 					children: [/* @__PURE__ */ U("p", {
 						className: "m-0 text-xs text-text-secondary",
 						children: "This pipeline expects input data. Provide values for the trigger context:"
-					}), E.map((e) => /* @__PURE__ */ W("label", {
+					}), T.map((e) => /* @__PURE__ */ W("label", {
 						className: "flex flex-col gap-1 text-xs",
 						children: [/* @__PURE__ */ U("span", {
 							className: "font-medium text-text-primary",
 							children: e
 						}), /* @__PURE__ */ U(Le, {
-							"data-autofocus": e === E[0] || void 0,
+							"data-autofocus": e === T[0] || void 0,
 							rows: 3,
-							value: y.triggerInputValues[e] ?? "",
-							onChange: (t) => y.setTriggerInputValues((n) => ({
+							value: v.triggerInputValues[e] ?? "",
+							onChange: (t) => v.setTriggerInputValues((n) => ({
 								...n,
 								[e]: t.target.value
 							})),
@@ -15306,7 +15308,7 @@ function Il(e) {
 }
 function Ll({ row: e, onOpen: t, onRun: r, onDuplicate: i, onExport: a, onDelete: o, selectionMode: s, selected: l, anySelected: u, onToggleSelect: d }) {
 	let [f, p] = V(!1), [m, h] = V(!1), g = B(null);
-	Tr(g, () => p(!1), f), Oe(f, L(() => p(!1), []));
+	Tr(g, () => p(!1), f), De(f, L(() => p(!1), []));
 	let _ = e.status === "published", v = e.status === "archived", y = typeof e.publishedVersion == "number", b = Il(e.triggerBinding), x, S;
 	v ? (x = `Archived · v${e.version}`, S = "danger") : _ ? (x = `Published · v${e.version}`, S = "success") : y ? (x = `Draft · v${e.version} (published v${e.publishedVersion})`, S = "warning") : (x = `Draft · v${e.version}`, S = "neutral");
 	let C = !_, w = (e) => (t) => {
@@ -17711,7 +17713,7 @@ function gu({ open: t, onClose: n, onCreated: r, onSelect: i, userId: a }) {
 		}
 		i && i(e);
 	};
-	return /* @__PURE__ */ W(be, {
+	return /* @__PURE__ */ W(ye, {
 		open: t,
 		onClose: n,
 		title: "Pipeline templates",
@@ -17806,7 +17808,7 @@ function wu({ open: e, onClose: t, onCreate: r }) {
 	let s = i.trim().length > 0, c = () => {
 		s && r(i.trim());
 	};
-	return /* @__PURE__ */ W(be, {
+	return /* @__PURE__ */ W(ye, {
 		open: e,
 		onClose: t,
 		title: "Create new pipeline",
@@ -17887,18 +17889,18 @@ function Tu({ userId: t, idToken: r, baseUrl: i } = {}) {
 	]), { selectionMode: ce, selected: le, allVisibleSelected: ue, someVisibleSelected: de, selectAllRef: fe, handleToggleSelectMode: pe, handleToggleSelect: me, handleSelectAllFiltered: he, handleHeaderToggleAll: ge, clearSelection: _e, setSelectionMode: ve } = Ul({
 		visibleRows: se,
 		filteredIds: z(() => se.map((e) => e.id), [se])
-	}), ye = B(/* @__PURE__ */ new Set());
+	}), be = B(/* @__PURE__ */ new Set());
 	R(() => {
-		let e = ye.current;
+		let e = be.current;
 		return () => {
 			e.forEach((e) => window.clearTimeout(e)), e.clear();
 		};
 	}, []);
-	let xe = z(() => {
+	let N = z(() => {
 		let e = /* @__PURE__ */ new Set();
 		for (let t of m) if (le.has(t.id)) for (let n of t.tags) e.add(n);
 		return Array.from(e).sort((e, t) => e.localeCompare(t));
-	}, [m, le]), N = async (e) => {
+	}, [m, le]), P = async (e) => {
 		let t;
 		try {
 			t = await Ye({
@@ -17910,7 +17912,7 @@ function Tu({ userId: t, idToken: r, baseUrl: i } = {}) {
 			return;
 		}
 		O(!1), o(`/pipelines/${t.id}`);
-	}, P = () => {
+	}, xe = () => {
 		let e = nt(c);
 		vt(e).then(() => oe()), o(`/pipelines/${e.id}`);
 	}, Se = (e) => {
@@ -17928,7 +17930,7 @@ function Tu({ userId: t, idToken: r, baseUrl: i } = {}) {
 		} finally {
 			o(`/pipelines/${e.id}`);
 		}
-	}, Te = (e) => {
+	}, Ee = (e) => {
 		let t = at(e);
 		t && (vt(t).then(() => oe()), l(`Duplicated as "${t.name}"`, { type: "success" }));
 	}, De = (e) => {
@@ -17952,11 +17954,11 @@ function Tu({ userId: t, idToken: r, baseUrl: i } = {}) {
 		let e = Array.from(le);
 		e.length !== 0 && (e.forEach((e, t) => {
 			let n = window.setTimeout(() => {
-				ye.current.delete(n);
+				be.current.delete(n);
 				let t = m.find((t) => t.id === e), r = Xe(e);
 				!t || !r || xa(`${Su(t.name)}-${Cu()}.pipeline.json`, r);
 			}, t * 100);
-			ye.current.add(n);
+			be.current.add(n);
 		}), l(`Exported ${e.length} pipeline${e.length === 1 ? "" : "s"}`, { type: "success" }));
 	}, je = async (e) => {
 		let t = Array.from(le);
@@ -18135,7 +18137,7 @@ function Tu({ userId: t, idToken: r, baseUrl: i } = {}) {
 				onSubmitRemoveTag: Me,
 				onCloseAddTag: () => ie(!1),
 				onCloseRemoveTag: () => M(!1),
-				unionTags: xe
+				unionTags: N
 			}),
 			/* @__PURE__ */ U("div", {
 				className: n("flex-1 overflow-y-auto overflow-x-hidden min-w-0", Le ? "p-6" : "p-0"),
@@ -18152,7 +18154,7 @@ function Tu({ userId: t, idToken: r, baseUrl: i } = {}) {
 						onRun: () => {
 							we(e);
 						},
-						onDuplicate: () => Te(e.id),
+						onDuplicate: () => Ee(e.id),
 						onExport: () => De(e),
 						onDelete: () => A(e.id),
 						selectionMode: ce,
@@ -18164,7 +18166,7 @@ function Tu({ userId: t, idToken: r, baseUrl: i } = {}) {
 					className: "flex flex-col h-full",
 					children: [/* @__PURE__ */ U("div", {
 						className: "flex-1 min-h-0",
-						children: /* @__PURE__ */ U(Ee, {
+						children: /* @__PURE__ */ U(Te, {
 							icon: "🔀",
 							title: "No pipelines yet",
 							body: "Design your first one — from scratch or pick a template later.",
@@ -18177,7 +18179,7 @@ function Tu({ userId: t, idToken: r, baseUrl: i } = {}) {
 							/* @__PURE__ */ U("button", {
 								"data-ui-part": "",
 								"data-testid": "empty-state-demo",
-								onClick: P,
+								onClick: xe,
 								className: "bg-transparent border-none p-1 px-2 text-[13px] text-primary cursor-pointer underline font-inherit",
 								children: "or try the demo pipeline"
 							}),
@@ -18199,7 +18201,7 @@ function Tu({ userId: t, idToken: r, baseUrl: i } = {}) {
 			/* @__PURE__ */ U(wu, {
 				open: D,
 				onClose: () => O(!1),
-				onCreate: N
+				onCreate: P
 			}),
 			/* @__PURE__ */ U(gu, {
 				open: ee,
@@ -18207,7 +18209,7 @@ function Tu({ userId: t, idToken: r, baseUrl: i } = {}) {
 				onSelect: Se,
 				userId: c
 			}),
-			/* @__PURE__ */ U(be, {
+			/* @__PURE__ */ U(ye, {
 				open: !!te,
 				onClose: () => A(null),
 				title: "Delete pipeline?",
@@ -18234,7 +18236,7 @@ function Tu({ userId: t, idToken: r, baseUrl: i } = {}) {
 					] }), " will be permanently removed. Run history will also be lost."]
 				})
 			}),
-			/* @__PURE__ */ U(be, {
+			/* @__PURE__ */ U(ye, {
 				open: ne,
 				onClose: () => j(!1),
 				title: `Delete ${le.size} pipeline${le.size === 1 ? "" : "s"}?`,
@@ -18517,7 +18519,7 @@ var Gu = {
 };
 function Ju({ label: e, options: t, selected: r, onToggle: i, labels: a, testIdPrefix: o }) {
 	let [s, c] = V(!1), l = B(null);
-	Tr(l, () => c(!1), s), Oe(s, L(() => c(!1), []));
+	Tr(l, () => c(!1), s), De(s, L(() => c(!1), []));
 	let u = r.size === 0 ? "All" : r.size <= 2 ? Array.from(r).map((e) => a[e]).join(", ") : `${r.size} selected`;
 	return /* @__PURE__ */ W("div", {
 		ref: l,
@@ -18991,7 +18993,7 @@ function nd() {
 		"data-testid": "pipeline-runs-page",
 		className: "p-6 flex flex-col gap-3",
 		children: [
-			/* @__PURE__ */ U(xe, {
+			/* @__PURE__ */ U(be, {
 				open: p !== null,
 				onConfirm: S,
 				onCancel: () => {
@@ -19054,7 +19056,7 @@ function nd() {
 					]
 				})
 			}),
-			/* @__PURE__ */ U(xe, {
+			/* @__PURE__ */ U(be, {
 				open: y,
 				onConfirm: () => {
 					if (!e) return;
@@ -19070,7 +19072,7 @@ function nd() {
 				confirmLabel: `Delete ${d.size}`,
 				tone: "destructive"
 			}),
-			_ && /* @__PURE__ */ U(_e, {
+			_ && /* @__PURE__ */ U(ge, {
 				title: "Retry failed:",
 				onDismiss: () => v(null),
 				children: _
@@ -19155,7 +19157,7 @@ function nd() {
 				},
 				onClear: () => f(/* @__PURE__ */ new Set())
 			}),
-			ne.length === 0 ? /* @__PURE__ */ U(Ee, {
+			ne.length === 0 ? /* @__PURE__ */ U(Te, {
 				icon: "📜",
 				title: a.length === 0 ? "No runs yet" : "No runs match these filters",
 				body: a.length === 0 ? "Trigger this pipeline and completed runs will appear here." : "Try clearing a filter or expanding the date range."
@@ -19173,7 +19175,7 @@ function nd() {
 		]
 	}) : /* @__PURE__ */ U("div", {
 		className: "p-8",
-		children: /* @__PURE__ */ U(Ee, {
+		children: /* @__PURE__ */ U(Te, {
 			icon: "🔍",
 			title: "Pipeline not found",
 			body: "It may have been deleted. Go back to the pipelines list.",
@@ -19336,7 +19338,7 @@ function gd({ attempt: e, isLast: t }) {
 function _d({ attempts: e, className: t }) {
 	if (e.length === 0 || e.length === 1 && !hd(e[0])) return null;
 	let r = [...e].sort((e, t) => e.attemptNumber - t.attemptNumber), i = r[r.length - 1], a = r.filter(hd).length, o = hd(i) ? `${r.length} attempt${r.length === 1 ? "" : "s"}, all failed` : `succeeded on attempt ${i.attemptNumber} after ${a} failure${a === 1 ? "" : "s"}`;
-	return /* @__PURE__ */ U(he, {
+	return /* @__PURE__ */ U(x, {
 		first: !0,
 		title: "Retry history",
 		hint: o,
@@ -20779,7 +20781,7 @@ function lf({ pipelineId: e, runId: t }) {
 		o,
 		e,
 		i
-	]), he = async () => {
+	]), _e = async () => {
 		b(!1);
 		try {
 			await navigator.clipboard?.writeText(t);
@@ -20800,7 +20802,7 @@ function lf({ pipelineId: e, runId: t }) {
 			"data-testid": t ? "pipeline-replay-error" : "pipeline-replay-missing",
 			children: [/* @__PURE__ */ W("div", {
 				className: "h-11 shrink-0 flex items-center gap-2.5 px-3 border-b border-border bg-surface relative z-[5]",
-				children: [/* @__PURE__ */ U(ge, {
+				children: [/* @__PURE__ */ U(he, {
 					onClick: () => i(`/pipelines/${e}`),
 					"aria-label": "Back to pipeline",
 					title: "Back to pipeline",
@@ -20844,7 +20846,7 @@ function lf({ pipelineId: e, runId: t }) {
 			})]
 		});
 	}
-	let be = Zu(g.status), N = g.triggeredBy.userId ?? g.triggeredBy.triggerType, P = ku(_);
+	let N = Zu(g.status), P = g.triggeredBy.userId ?? g.triggeredBy.triggerType, xe = ku(_);
 	return /* @__PURE__ */ W("div", {
 		className: "flex flex-col flex-1 h-0 overflow-hidden bg-surface-inset font-[inherit] text-text-primary rounded-lg border border-border",
 		"data-testid": "pipeline-replay",
@@ -20852,7 +20854,7 @@ function lf({ pipelineId: e, runId: t }) {
 			/* @__PURE__ */ W("div", {
 				className: "h-11 shrink-0 flex items-center gap-2.5 px-3 border-b border-border bg-surface relative z-[5]",
 				children: [
-					/* @__PURE__ */ U(ge, {
+					/* @__PURE__ */ U(he, {
 						onClick: () => i(`/pipelines/${e}`),
 						"aria-label": "Back to pipeline",
 						title: "Back to pipeline",
@@ -20874,18 +20876,18 @@ function lf({ pipelineId: e, runId: t }) {
 							"Run from ",
 							Ga(g.startedAt),
 							" by ",
-							N
+							P
 						]
 					}),
 					/* @__PURE__ */ W("span", {
 						className: "text-text-tertiary text-xs",
 						"data-testid": "replay-cost",
-						children: ["· ", P]
+						children: ["· ", xe]
 					}),
 					/* @__PURE__ */ U(c, {
-						tone: be.tone,
-						"aria-label": `Status: ${be.label}`,
-						children: be.label
+						tone: N.tone,
+						"aria-label": `Status: ${N.label}`,
+						children: N.label
 					}),
 					g.status === "failed" && g.error?.errorCategory ? /* @__PURE__ */ U(c, {
 						tone: Qu(g.error.errorCategory),
@@ -20915,7 +20917,7 @@ function lf({ pipelineId: e, runId: t }) {
 					/* @__PURE__ */ W("div", {
 						className: "relative",
 						ref: x,
-						children: [/* @__PURE__ */ U(ge, {
+						children: [/* @__PURE__ */ U(he, {
 							onClick: () => b((e) => !e),
 							"aria-label": "More actions",
 							"aria-haspopup": "menu",
@@ -20931,7 +20933,7 @@ function lf({ pipelineId: e, runId: t }) {
 									"data-ui-part": "",
 									className: "block w-full text-left py-2 px-3.5 text-[13px] border-none bg-transparent cursor-pointer font-[inherit] text-text-primary",
 									role: "menuitem",
-									onClick: he,
+									onClick: _e,
 									children: "Copy runId"
 								}),
 								/* @__PURE__ */ U("button", {
@@ -20953,7 +20955,7 @@ function lf({ pipelineId: e, runId: t }) {
 					})
 				]
 			}),
-			/* @__PURE__ */ U(xe, {
+			/* @__PURE__ */ U(be, {
 				open: D !== null,
 				onConfirm: ie,
 				onCancel: () => {
@@ -21041,24 +21043,24 @@ function lf({ pipelineId: e, runId: t }) {
 								})
 							]
 						}),
-						ee && /* @__PURE__ */ U(_e, {
+						ee && /* @__PURE__ */ U(ge, {
 							title: "Retry failed:",
 							className: "mb-4",
 							children: ee
 						}),
-						oe && /* @__PURE__ */ U(_e, {
+						oe && /* @__PURE__ */ U(ge, {
 							title: "Resume failed:",
 							className: "mb-4",
 							"data-testid": "resume-error-banner",
 							children: oe
 						}),
-						ue && /* @__PURE__ */ U(_e, {
+						ue && /* @__PURE__ */ U(ge, {
 							title: "Re-run failed:",
 							className: "mb-4",
 							"data-testid": "rerun-error-banner",
 							children: ue
 						}),
-						(g.replayAttempts ?? 0) > 0 && /* @__PURE__ */ U(_e, {
+						(g.replayAttempts ?? 0) > 0 && /* @__PURE__ */ U(ge, {
 							title: "Resumed from a previous failure",
 							className: "mb-4",
 							"data-testid": "resume-history-banner",
@@ -21097,13 +21099,13 @@ function lf({ pipelineId: e, runId: t }) {
 								})]
 							})
 						}),
-						ce && /* @__PURE__ */ U(_e, {
+						ce && /* @__PURE__ */ U(ge, {
 							title: "Resumed",
 							className: "mb-4",
 							"data-testid": "resume-toast",
 							children: ce
 						}),
-						g.error && /* @__PURE__ */ W(_e, {
+						g.error && /* @__PURE__ */ W(ge, {
 							title: j ? `Refused (${j.code}):` : "Run failed:",
 							layout: j ? "stacked" : "inline",
 							className: "mb-4",
@@ -21277,7 +21279,7 @@ function uf() {
 				onRangeChange: h,
 				onClearFilters: () => n(new URLSearchParams(), { replace: !0 })
 			}),
-			_.length === 0 ? /* @__PURE__ */ U(Ee, {
+			_.length === 0 ? /* @__PURE__ */ U(Te, {
 				icon: "📋",
 				title: "No runs yet",
 				body: "Run a pipeline to see execution history here."
@@ -21547,7 +21549,7 @@ function wf() {
 	});
 	if (!r) return /* @__PURE__ */ U("div", {
 		className: "p-8",
-		children: /* @__PURE__ */ U(Ee, {
+		children: /* @__PURE__ */ U(Te, {
 			icon: "🔍",
 			title: "Pipeline not found",
 			body: "It may have been deleted. Go back to the pipelines list.",
@@ -21691,7 +21693,7 @@ function wf() {
 					}), f.length === 0 ? /* @__PURE__ */ U("div", {
 						className: "text-xs text-text-tertiary py-2",
 						children: "No per-node cost data in this range."
-					}) : /* @__PURE__ */ U(ye, {
+					}) : /* @__PURE__ */ U(ve, {
 						data: f.map((e) => ({
 							label: e.label,
 							cost: Number(e.totalCostUsd.toFixed(6))
@@ -21708,7 +21710,7 @@ function wf() {
 					children: [/* @__PURE__ */ U("div", {
 						className: "text-[13px] font-semibold text-text-primary",
 						children: "30-day spend trend"
-					}), /* @__PURE__ */ U(ve, {
+					}), /* @__PURE__ */ U(_e, {
 						series: m,
 						height: 200,
 						xFormat: (e) => new Date(Number(e)).toLocaleDateString(void 0, {
@@ -21727,7 +21729,7 @@ function wf() {
 						children: [/* @__PURE__ */ U("div", {
 							className: "text-[13px] font-semibold text-text-primary",
 							children: "Runs over time (cumulative)"
-						}), /* @__PURE__ */ U(ve, {
+						}), /* @__PURE__ */ U(_e, {
 							series: xf(l),
 							height: 180,
 							xFormat: (e) => new Date(Number(e)).toLocaleDateString()
@@ -21738,7 +21740,7 @@ function wf() {
 						children: [/* @__PURE__ */ U("div", {
 							className: "text-[13px] font-semibold text-text-primary",
 							children: "Duration over time"
-						}), /* @__PURE__ */ U(ve, {
+						}), /* @__PURE__ */ U(_e, {
 							series: Sf(l, d.medianMs),
 							height: 180,
 							xFormat: (e) => new Date(Number(e)).toLocaleDateString(),
@@ -21750,7 +21752,7 @@ function wf() {
 						children: [/* @__PURE__ */ U("div", {
 							className: "text-[13px] font-semibold text-text-primary",
 							children: "Token usage over time"
-						}), /* @__PURE__ */ U(ve, {
+						}), /* @__PURE__ */ U(_e, {
 							series: Cf(l),
 							height: 180,
 							xFormat: (e) => new Date(Number(e)).toLocaleDateString(),
@@ -21812,7 +21814,7 @@ function wf() {
 					})
 				]
 			})
-		] }) : /* @__PURE__ */ U(Ee, {
+		] }) : /* @__PURE__ */ U(Te, {
 			icon: "📊",
 			title: "No runs yet",
 			body: "No runs yet. Trigger this pipeline to see stats."
@@ -22140,11 +22142,11 @@ function Af() {
 				"data-testid": "approvals-loading",
 				className: "flex flex-col gap-3 max-w-[680px] mx-auto",
 				children: [
-					/* @__PURE__ */ U(Fe, { height: 140 }),
-					/* @__PURE__ */ U(Fe, { height: 140 }),
-					/* @__PURE__ */ U(Fe, { height: 140 })
+					/* @__PURE__ */ U(Pe, { height: 140 }),
+					/* @__PURE__ */ U(Pe, { height: 140 }),
+					/* @__PURE__ */ U(Pe, { height: 140 })
 				]
-			}) : _ === 0 && !r ? /* @__PURE__ */ U(Ee, {
+			}) : _ === 0 && !r ? /* @__PURE__ */ U(Te, {
 				icon: "✋",
 				title: "No pending approvals",
 				body: "When a pipeline reaches an approval step, it'll show up here.",
@@ -22221,7 +22223,7 @@ function Mf({ result: e, className: t }) {
 			children: [/* @__PURE__ */ U("span", {
 				className: "text-[11px] font-medium uppercase text-text-tertiary",
 				children: "overall"
-			}), /* @__PURE__ */ U(Ne, {
+			}), /* @__PURE__ */ U(Me, {
 				value: e.overallScore,
 				threshold: a,
 				tone: r === "warning" ? "warning" : r,
@@ -22287,7 +22289,7 @@ function Pf({ score: e, def: t }) {
 					})
 				]
 			}),
-			/* @__PURE__ */ U(Ne, {
+			/* @__PURE__ */ U(Me, {
 				value: e.score,
 				threshold: t?.failThreshold ?? .5,
 				tone: n,
@@ -22470,7 +22472,7 @@ function Bf({ aggregate: e, className: t }) {
 				children: [/* @__PURE__ */ U("span", {
 					className: "text-[11px] font-medium uppercase text-text-tertiary",
 					children: "mean score"
-				}), /* @__PURE__ */ U(Ne, {
+				}), /* @__PURE__ */ U(Me, {
 					value: i,
 					tone: a === "warning" ? "warning" : a,
 					size: "md",
@@ -22574,7 +22576,7 @@ function Vf({ aggregates: e, sortOrder: t = "desc", caption: r, loading: i = !1,
 				children: [/* @__PURE__ */ U("span", {
 					className: "text-[11px] font-medium uppercase text-text-tertiary",
 					children: "pass-rate"
-				}), /* @__PURE__ */ U(b, {
+				}), /* @__PURE__ */ U(v, {
 					points: s,
 					yMin: 0,
 					yMax: 1,
@@ -22969,7 +22971,7 @@ function ip({ navEntries: e, imageId: t, onClose: i, onNavigate: a, getImageUrl:
 	}, [t]);
 	if (!s) return null;
 	let p = s.width && s.height ? `${s.width}×${s.height}` : null;
-	return /* @__PURE__ */ U(be, {
+	return /* @__PURE__ */ U(ye, {
 		open: !0,
 		onClose: i,
 		title: `Artifact ${rp(s.imageId)}`,
@@ -23005,7 +23007,7 @@ function ip({ navEntries: e, imageId: t, onClose: i, onNavigate: a, getImageUrl:
 						title: s.imageId,
 						children: ["id: ", rp(s.imageId)]
 					}),
-					/* @__PURE__ */ U(ge, {
+					/* @__PURE__ */ U(he, {
 						"aria-label": l ? "Image id copied" : "Copy image id",
 						size: "sm",
 						variant: "ghost",
@@ -23117,7 +23119,7 @@ function ap({ entries: e, selectedImageId: t, onSelect: r, maxRenderedNodes: i =
 		children: [
 			p && /* @__PURE__ */ U("div", {
 				className: "p-2 flex-shrink-0",
-				children: /* @__PURE__ */ W(_e, {
+				children: /* @__PURE__ */ W(ge, {
 					variant: "info",
 					"data-testid": "lineage-graph-clip-banner",
 					children: [/* @__PURE__ */ W("span", {
@@ -23164,7 +23166,7 @@ function ap({ entries: e, selectedImageId: t, onSelect: r, maxRenderedNodes: i =
 					})]
 				})
 			}),
-			/* @__PURE__ */ U(xe, {
+			/* @__PURE__ */ U(be, {
 				open: c,
 				onConfirm: ee,
 				onCancel: k,
@@ -23283,7 +23285,7 @@ function gp(e, t, n = {}) {
 					variant: "plain"
 				}),
 				title: e.name,
-				pill: /* @__PURE__ */ U(Me, {
+				pill: /* @__PURE__ */ U(je, {
 					variant: "text",
 					...t,
 					"data-testid": `${u}-pill-${e.id}`
@@ -23292,7 +23294,7 @@ function gp(e, t, n = {}) {
 				hoverSubline: f && n ? n : void 0,
 				current: e.id === i,
 				trailing: g,
-				hoverActions: /* @__PURE__ */ W(H, { children: [s && e.status === "published" && /* @__PURE__ */ U(ge, {
+				hoverActions: /* @__PURE__ */ W(H, { children: [s && e.status === "published" && /* @__PURE__ */ U(he, {
 					"aria-label": `Run ${e.name}`,
 					size: "sm",
 					variant: "ghost",
@@ -23310,7 +23312,7 @@ function gp(e, t, n = {}) {
 		})
 	};
 }
-function _p({ entries: e, loading: t = !1, error: a = null, onRetry: o, query: s, onQueryChange: l, searchPlaceholder: u = "Search pipelines…", groupBy: d, onGroupByChange: f, filters: m, activeFilterCount: g = 0, onClearFilters: _, title: v = "Pipelines", count: y, headerMenu: b, onTemplates: x, onStartBlank: S, headerActions: C, currentId: w = null, onOpen: T, onRun: E, onViewRun: D, rowMenu: O, rowTrailing: ee, storageKey: k, emptyState: A, footer: ne, now: j, frame: re = "none", className: ae, "data-testid": M = "pipelines-list" }) {
+function _p({ entries: e, loading: t = !1, error: a = null, onRetry: o, query: s, onQueryChange: l, searchPlaceholder: u = "Search pipelines…", groupBy: d, onGroupByChange: f, filters: m, activeFilterCount: h = 0, onClearFilters: g, title: _ = "Pipelines", count: v, headerMenu: y, onTemplates: x, onStartBlank: S, headerActions: C, currentId: w = null, onOpen: T, onRun: E, onViewRun: D, rowMenu: O, rowTrailing: ee, storageKey: k, emptyState: A, footer: ne, now: j, frame: re = "none", className: ae, "data-testid": M = "pipelines-list" }) {
 	let oe = z(() => e.filter((e) => p(e, s)), [e, s]), se = j ?? Date.now(), { groups: ce, rows: le } = z(() => gp(oe, d, {
 		currentId: w,
 		now: se,
@@ -23329,11 +23331,11 @@ function _p({ entries: e, loading: t = !1, error: a = null, onRetry: o, query: s
 		D,
 		ee,
 		M
-	]), ue = z(() => new Map(oe.map((e) => [e.id, e])), [oe]), de = s.trim().length > 0 || g > 0, fe = !!b?.length || !!x || !!S || !!C, pe;
-	return pe = t && e.length === 0 ? /* @__PURE__ */ U(De, {
+	]), ue = z(() => new Map(oe.map((e) => [e.id, e])), [oe]), de = s.trim().length > 0 || h > 0, fe = !!y?.length || !!x || !!S || !!C, pe;
+	return pe = t && e.length === 0 ? /* @__PURE__ */ U(Ee, {
 		label: "Loading pipelines…",
 		testId: `${M}-loading`
-	}) : e.length === 0 ? /* @__PURE__ */ U(Ee, {
+	}) : e.length === 0 ? /* @__PURE__ */ U(Te, {
 		testId: `${M}-empty`,
 		title: A?.title ?? "No pipelines yet",
 		body: A?.body ?? "Start from a template, from blank, or ask the agent below to draft one.",
@@ -23341,16 +23343,16 @@ function _p({ entries: e, loading: t = !1, error: a = null, onRetry: o, query: s
 		onAction: A?.onAction ?? S
 	}) : oe.length === 0 ? /* @__PURE__ */ U(i, {
 		density: "compact",
-		children: /* @__PURE__ */ U(Ee, {
+		children: /* @__PURE__ */ U(Te, {
 			testId: `${M}-no-match`,
 			title: "No pipelines match",
 			body: de ? "Try a different search, or clear the filters." : void 0,
 			actionLabel: de ? "Clear search and filters" : void 0,
 			onAction: de ? () => {
-				l(""), _?.();
+				l(""), g?.();
 			} : void 0
 		})
-	}) : /* @__PURE__ */ U(h, {
+	}) : /* @__PURE__ */ U(b, {
 		"data-testid": `${M}-groups`,
 		groups: ce,
 		rows: le,
@@ -23370,16 +23372,16 @@ function _p({ entries: e, loading: t = !1, error: a = null, onRetry: o, query: s
 		className: n("flex h-full min-h-0 flex-col gap-4", ae),
 		children: [
 			/* @__PURE__ */ U(Re, {
-				title: v,
+				title: _,
 				badge: /* @__PURE__ */ U(c, {
 					size: "sm",
 					tone: "neutral",
 					"data-testid": `${M}-count`,
-					"aria-label": `${y ?? oe.length} pipelines`,
-					children: y ?? oe.length
+					"aria-label": `${v ?? oe.length} pipelines`,
+					children: v ?? oe.length
 				}),
 				actions: fe ? /* @__PURE__ */ W(H, { children: [
-					!!b?.length && /* @__PURE__ */ U(Te, {
+					!!y?.length && /* @__PURE__ */ U(we, {
 						trigger: /* @__PURE__ */ U("span", {
 							"aria-hidden": "true",
 							className: "text-base leading-none",
@@ -23388,7 +23390,7 @@ function _p({ entries: e, loading: t = !1, error: a = null, onRetry: o, query: s
 						triggerLabel: "More actions",
 						triggerTestId: `${M}-more`,
 						align: "end",
-						sections: b,
+						sections: y,
 						triggerClassName: "h-9 w-9 px-0 py-0"
 					}),
 					x && /* @__PURE__ */ U(r, {
@@ -23413,7 +23415,7 @@ function _p({ entries: e, loading: t = !1, error: a = null, onRetry: o, query: s
 				"data-frame": re,
 				className: n("flex min-h-0 flex-1 flex-col gap-4", re === "card" && "gap-0 overflow-hidden rounded-xl border border-border bg-surface"),
 				children: [
-					/* @__PURE__ */ W(we, {
+					/* @__PURE__ */ W(Ce, {
 						"aria-label": "Pipeline list tools",
 						"data-testid": `${M}-toolbar`,
 						bordered: re === "card",
@@ -23429,21 +23431,21 @@ function _p({ entries: e, loading: t = !1, error: a = null, onRetry: o, query: s
 								label: `Group: ${ie[e]}`
 							}))
 						}),
-						children: [/* @__PURE__ */ U(Ce, {
+						children: [/* @__PURE__ */ U(Se, {
 							value: s,
 							onChange: l,
 							placeholder: u,
 							"aria-label": "Search pipelines",
 							"data-testid": `${M}-search`,
 							className: "w-full max-w-[420px] flex-1"
-						}), m && /* @__PURE__ */ U(Se, {
-							activeCount: g,
-							onClear: _,
+						}), m && /* @__PURE__ */ U(xe, {
+							activeCount: h,
+							onClear: g,
 							"data-testid": `${M}-filter`,
 							children: m
 						})]
 					}),
-					a && /* @__PURE__ */ U(_e, {
+					a && /* @__PURE__ */ U(ge, {
 						variant: "error",
 						"data-testid": `${M}-error`,
 						action: o ? /* @__PURE__ */ U(r, {

@@ -1,19 +1,20 @@
 import { f as e } from "./Button-CNs6s-fA.js";
-import { t } from "./Chip-CFzNSo6n.js";
+import { t } from "./Chip-BiUAnVG4.js";
 import { n, t as r } from "./Stack-BH1bSV8v.js";
 import { t as i } from "./Text-CNzUNZwm.js";
 import { t as a } from "./Card-BIPp59Bx.js";
 import { t as o } from "./Slider-aS0j7v41.js";
 import { n as s } from "./VisuallyHidden-CVFiyXyk.js";
 import { t as c } from "./LogStream-D9wW0f7_.js";
-import { useCallback as l, useEffect as u, useImperativeHandle as d, useLayoutEffect as f, useMemo as p, useRef as m, useState as h } from "react";
-import { jsx as g, jsxs as _ } from "react/jsx-runtime";
-import * as v from "yjs";
-import { Annotation as y, Compartment as b, EditorState as x } from "@codemirror/state";
-import { EditorView as S, drawSelection as C, highlightActiveLine as w, highlightActiveLineGutter as T, keymap as E, lineNumbers as D, placeholder as O } from "@codemirror/view";
-import { defaultKeymap as k, history as A, historyKeymap as j, indentWithTab as M } from "@codemirror/commands";
-import { HighlightStyle as N, StreamLanguage as P, bracketMatching as F, indentOnInput as I, syntaxHighlighting as L } from "@codemirror/language";
-import { yCollab as R, ySyncAnnotation as z } from "y-codemirror.next";
+import { t as l } from "./formatClock-CFa7q4B_.js";
+import { useCallback as u, useEffect as d, useImperativeHandle as f, useLayoutEffect as p, useMemo as m, useRef as h, useState as g } from "react";
+import { jsx as _, jsxs as v } from "react/jsx-runtime";
+import * as y from "yjs";
+import { Annotation as b, Compartment as x, EditorState as S } from "@codemirror/state";
+import { EditorView as C, drawSelection as w, highlightActiveLine as T, highlightActiveLineGutter as E, keymap as D, lineNumbers as O, placeholder as k } from "@codemirror/view";
+import { defaultKeymap as A, history as j, historyKeymap as M, indentWithTab as N } from "@codemirror/commands";
+import { HighlightStyle as P, StreamLanguage as F, bracketMatching as I, indentOnInput as L, syntaxHighlighting as R } from "@codemirror/language";
+import { yCollab as z, ySyncAnnotation as ee } from "y-codemirror.next";
 import { python as B } from "@codemirror/lang-python";
 import { javascript as V } from "@codemirror/lang-javascript";
 import { java as H } from "@codemirror/lang-java";
@@ -66,13 +67,13 @@ function X(e, t) {
 		case "java": return H();
 		case "go": return U();
 		case "cpp": return W();
-		case "swift": return Y ??= P.define(G), Y;
+		case "swift": return Y ??= F.define(G), Y;
 		default: return [];
 	}
 }
 //#endregion
 //#region src/components/code-pad/theme.ts
-var Z = "var(--font-code, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace)", ee = "var(--font-sans, system-ui, sans-serif)", te = "color-mix(in srgb, var(--color-primary) 22%, transparent)", ne = "color-mix(in srgb, var(--color-primary) 5%, transparent)", re = S.theme({
+var te = "var(--font-code, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace)", ne = "var(--font-sans, system-ui, sans-serif)", re = "color-mix(in srgb, var(--color-primary) 22%, transparent)", ie = "color-mix(in srgb, var(--color-primary) 5%, transparent)", ae = C.theme({
 	"&": {
 		height: "100%",
 		color: "var(--color-text-primary)",
@@ -80,7 +81,7 @@ var Z = "var(--font-code, ui-monospace, SFMono-Regular, Menlo, Consolas, monospa
 	},
 	"&.cm-focused": { outline: "none" },
 	".cm-scroller": {
-		fontFamily: Z,
+		fontFamily: te,
 		lineHeight: "1.6"
 	},
 	".cm-content": {
@@ -88,15 +89,15 @@ var Z = "var(--font-code, ui-monospace, SFMono-Regular, Menlo, Consolas, monospa
 		paddingBlock: "8px"
 	},
 	".cm-cursor, .cm-dropCursor": { borderLeftColor: "var(--color-text-primary)" },
-	"&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection": { backgroundColor: te },
-	".cm-activeLine": { backgroundColor: ne },
+	"&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection": { backgroundColor: re },
+	".cm-activeLine": { backgroundColor: ie },
 	".cm-gutters": {
 		backgroundColor: "var(--color-surface-panel)",
 		color: "var(--color-text-tertiary)",
 		borderRight: "1px solid var(--color-border)"
 	},
 	".cm-activeLineGutter": {
-		backgroundColor: ne,
+		backgroundColor: ie,
 		color: "var(--color-text-secondary)"
 	},
 	".cm-lineNumbers .cm-gutterElement": { paddingInline: "8px 10px" },
@@ -107,7 +108,7 @@ var Z = "var(--font-code, ui-monospace, SFMono-Regular, Menlo, Consolas, monospa
 	"&.cm-focused .cm-nonmatchingBracket": { backgroundColor: "color-mix(in srgb, var(--color-danger) 18%, transparent)" },
 	".cm-placeholder": { color: "var(--color-text-tertiary)" },
 	".cm-ySelectionInfo": {
-		fontFamily: ee,
+		fontFamily: ne,
 		fontSize: "10px",
 		fontWeight: "600",
 		lineHeight: "1.4",
@@ -118,7 +119,7 @@ var Z = "var(--font-code, ui-monospace, SFMono-Regular, Menlo, Consolas, monospa
 		opacity: "0.85"
 	},
 	".cm-ySelectionCaret:hover > .cm-ySelectionInfo": { opacity: "1" }
-}), ie = N.define([
+}), oe = P.define([
 	{
 		tag: [
 			K.keyword,
@@ -209,31 +210,31 @@ var Z = "var(--font-code, ui-monospace, SFMono-Regular, Menlo, Consolas, monospa
 		tag: K.emphasis,
 		fontStyle: "italic"
 	}
-]), ae = L(ie), oe = y.define(), se = y.define();
-function ce(e) {
-	return e.annotation(se) ? "insert" : e.isUserEvent("input.paste") ? "paste" : e.isUserEvent("input.drop") ? "drop" : e.isUserEvent("input") ? "type" : e.isUserEvent("delete") ? "delete" : e.isUserEvent("undo") ? "undo" : e.isUserEvent("redo") ? "redo" : e.isUserEvent("move") ? "move" : "other";
+]), se = R(oe), ce = b.define(), le = b.define();
+function ue(e) {
+	return e.annotation(le) ? "insert" : e.isUserEvent("input.paste") ? "paste" : e.isUserEvent("input.drop") ? "drop" : e.isUserEvent("input") ? "type" : e.isUserEvent("delete") ? "delete" : e.isUserEvent("undo") ? "undo" : e.isUserEvent("redo") ? "redo" : e.isUserEvent("move") ? "move" : "other";
 }
-var le = [
+var de = [
 	"input",
 	"delete",
 	"undo",
 	"redo",
 	"move"
-], ue = x.changeFilter.of((e) => !(e.startState.readOnly && le.some((t) => e.isUserEvent(t))));
-function de(e) {
+], fe = S.changeFilter.of((e) => !(e.startState.readOnly && de.some((t) => e.isUserEvent(t))));
+function pe(e) {
 	return e ? [
-		x.readOnly.of(!0),
-		S.editable.of(!1),
-		S.contentAttributes.of({
+		S.readOnly.of(!0),
+		C.editable.of(!1),
+		C.contentAttributes.of({
 			tabindex: "0",
 			"aria-readonly": "true"
 		})
 	] : [];
 }
-function fe(e) {
-	return e ? O(e) : [];
+function me(e) {
+	return e ? k(e) : [];
 }
-function pe(e) {
+function he(e) {
 	let t = Infinity, n = 0, r = 0, i = 0;
 	return e.iterChanges((e, a, o, s, c) => {
 		t = Math.min(t, e), n += c.length, r += a - e, i += c.length > 0 ? c.lines : 0;
@@ -244,55 +245,55 @@ function pe(e) {
 		lines: i
 	};
 }
-function me({ ydoc: t, ytext: n, textName: r = "code", provider: i = null, user: a, defaultValue: o = "", value: s, onChange: c, language: l = "python", languages: f, extensions: p, readOnly: h = !1, placeholder: _, "aria-label": y = "Code", onPaste: O, onLocalEdit: N, variant: P = "framed", autoFocus: L = !1, className: B, ref: V }) {
-	let H = m(null), U = m(null), W = m({
-		language: new b(),
-		readOnly: new b(),
-		placeholder: new b(),
-		label: new b(),
-		extensions: new b()
-	}), G = m({
+function Z({ ydoc: t, ytext: n, textName: r = "code", provider: i = null, user: a, defaultValue: o = "", value: s, onChange: c, language: l = "python", languages: u, extensions: p, readOnly: m = !1, placeholder: g, "aria-label": v = "Code", onPaste: b, onLocalEdit: k, variant: P = "framed", autoFocus: F = !1, className: R, ref: B }) {
+	let V = h(null), H = h(null), U = h({
+		language: new x(),
+		readOnly: new x(),
+		placeholder: new x(),
+		label: new x(),
+		extensions: new x()
+	}), W = h({
 		onChange: c,
-		onPaste: O,
-		onLocalEdit: N,
+		onPaste: b,
+		onLocalEdit: k,
 		language: l,
-		languages: f,
+		languages: u,
 		extensions: p,
-		readOnly: h,
-		placeholder: _,
-		ariaLabel: y,
+		readOnly: m,
+		placeholder: g,
+		ariaLabel: v,
 		value: s,
 		defaultValue: o,
-		autoFocus: L
+		autoFocus: F
 	});
-	G.current = {
+	W.current = {
 		onChange: c,
-		onPaste: O,
-		onLocalEdit: N,
+		onPaste: b,
+		onLocalEdit: k,
 		language: l,
-		languages: f,
+		languages: u,
 		extensions: p,
-		readOnly: h,
-		placeholder: _,
-		ariaLabel: y,
+		readOnly: m,
+		placeholder: g,
+		ariaLabel: v,
 		value: s,
 		defaultValue: o,
-		autoFocus: L
+		autoFocus: F
 	};
-	let K = he(p), q = f && Object.prototype.hasOwnProperty.call(f, l) ? f[l] : void 0, J = n ?? (t ? t.getText(r) : null), Y = i?.awareness ?? null;
-	u(() => {
-		let e = H.current;
+	let G = ge(p), K = u && Object.prototype.hasOwnProperty.call(u, l) ? u[l] : void 0, q = n ?? (t ? t.getText(r) : null), J = i?.awareness ?? null;
+	d(() => {
+		let e = V.current;
 		if (!e) return;
-		let t = W.current, n = G.current, r = (e, t, n) => {
-			let { from: r, inserted: i, deleted: a, lines: o } = pe(e.changes), s = Date.now();
-			G.current.onLocalEdit?.({
+		let t = U.current, n = W.current, r = (e, t, n) => {
+			let { from: r, inserted: i, deleted: a, lines: o } = he(e.changes), s = Date.now();
+			W.current.onLocalEdit?.({
 				kind: t,
 				from: r,
 				inserted: i,
 				deleted: a,
 				length: n,
 				at: s
-			}), (t === "paste" || t === "drop") && i > 0 && G.current.onPaste?.({
+			}), (t === "paste" || t === "drop") && i > 0 && W.current.onPaste?.({
 				characters: i,
 				lines: o,
 				from: r,
@@ -300,103 +301,103 @@ function me({ ydoc: t, ytext: n, textName: r = "code", provider: i = null, user:
 				via: t === "paste" ? "paste" : "drop"
 			});
 		}, i = null, a;
-		J ? (i = new v.UndoManager(J), a = R(J, Y, { undoManager: i })) : a = [A(), E.of(j)];
+		q ? (i = new y.UndoManager(q), a = z(q, J, { undoManager: i })) : a = [j(), D.of(M)];
 		let o = [
-			D(),
+			O(),
+			E(),
 			T(),
 			w(),
-			C(),
+			L(),
 			I(),
-			F(),
+			se,
 			ae,
-			re,
-			E.of([...k, M]),
+			D.of([...A, N]),
 			a,
-			ue,
+			fe,
 			t.language.of(X(n.language, n.languages)),
-			t.readOnly.of(de(n.readOnly)),
-			t.placeholder.of(fe(n.placeholder)),
-			t.label.of(S.contentAttributes.of({ "aria-label": n.ariaLabel })),
-			S.updateListener.of((e) => {
+			t.readOnly.of(pe(n.readOnly)),
+			t.placeholder.of(me(n.placeholder)),
+			t.label.of(C.contentAttributes.of({ "aria-label": n.ariaLabel })),
+			C.updateListener.of((e) => {
 				if (e.docChanged) {
-					for (let t of e.transactions) t.docChanged && t.annotation(z) === void 0 && (t.annotation(oe) || r(t, ce(t), t.newDoc.length));
-					G.current.onChange?.(e.state.doc.toString());
+					for (let t of e.transactions) t.docChanged && t.annotation(ee) === void 0 && (t.annotation(ce) || r(t, ue(t), t.newDoc.length));
+					W.current.onChange?.(e.state.doc.toString());
 				}
 			}),
 			t.extensions.of(n.extensions ? [...n.extensions] : [])
-		], s = J ? J.toString() : n.value ?? n.defaultValue, c = new S({
+		], s = q ? q.toString() : n.value ?? n.defaultValue, c = new C({
 			parent: e,
-			state: x.create({
+			state: S.create({
 				doc: s,
 				extensions: o
 			})
 		});
-		U.current = c;
+		H.current = c;
 		let l = null;
-		if (J && i) {
+		if (q && i) {
 			let e = i;
 			l = (t, n) => {
 				if (n.origin !== e) return;
 				let r = 0, i = Infinity, a = 0, o = 0;
 				for (let e of t.delta) e.retain && (r += e.retain), typeof e.insert == "string" && (i = Math.min(i, r), a += e.insert.length, r += e.insert.length), e.delete && (i = Math.min(i, r), o += e.delete);
-				G.current.onLocalEdit?.({
+				W.current.onLocalEdit?.({
 					kind: e.undoing ? "undo" : "redo",
 					from: Number.isFinite(i) ? i : 0,
 					inserted: a,
 					deleted: o,
-					length: J.length,
+					length: q.length,
 					at: Date.now()
 				});
-			}, J.observe(l);
+			}, q.observe(l);
 		}
 		return n.autoFocus && c.focus(), () => {
-			l && J && J.unobserve(l), c.destroy(), i?.destroy(), U.current === c && (U.current = null);
+			l && q && q.unobserve(l), c.destroy(), i?.destroy(), H.current === c && (H.current = null);
 		};
-	}, [J, Y]), u(() => {
-		if (!Y || !a) return;
-		let e = Y.getLocalState()?.user ?? {};
-		Y.setLocalStateField("user", {
+	}, [q, J]), d(() => {
+		if (!J || !a) return;
+		let e = J.getLocalState()?.user ?? {};
+		J.setLocalStateField("user", {
 			...e,
 			name: a.name,
 			color: a.color,
 			colorLight: a.colorLight ?? `color-mix(in srgb, ${a.color} 20%, transparent)`
 		});
 	}, [
-		Y,
+		J,
 		a?.name,
 		a?.color,
 		a?.colorLight
-	]), u(() => {
-		if (Y) return () => {
-			Y.getLocalState() && Y.setLocalStateField("cursor", null);
+	]), d(() => {
+		if (J) return () => {
+			J.getLocalState() && J.setLocalStateField("cursor", null);
 		};
-	}, [Y]);
-	let Z = m({
+	}, [J]);
+	let Y = h({
 		language: l,
-		languageLoader: q,
-		appExtensions: K
+		languageLoader: K,
+		appExtensions: G
 	});
-	return u(() => {
-		let e = Z.current;
-		(e.language !== l || e.languageLoader !== q) && (Z.current = {
+	return d(() => {
+		let e = Y.current;
+		(e.language !== l || e.languageLoader !== K) && (Y.current = {
 			...e,
 			language: l,
-			languageLoader: q
-		}, U.current?.dispatch({ effects: W.current.language.reconfigure(X(l, G.current.languages)) }));
-	}, [l, q]), u(() => {
-		Z.current.appExtensions !== K && (Z.current = {
-			...Z.current,
-			appExtensions: K
-		}, U.current?.dispatch({ effects: W.current.extensions.reconfigure(K ? [...K] : []) }));
-	}, [K]), u(() => {
-		U.current?.dispatch({ effects: W.current.readOnly.reconfigure(de(h)) });
-	}, [h]), u(() => {
-		U.current?.dispatch({ effects: W.current.placeholder.reconfigure(fe(_)) });
-	}, [_]), u(() => {
-		U.current?.dispatch({ effects: W.current.label.reconfigure(S.contentAttributes.of({ "aria-label": y })) });
-	}, [y]), u(() => {
-		let e = U.current;
-		if (J || s === void 0 || !e) return;
+			languageLoader: K
+		}, H.current?.dispatch({ effects: U.current.language.reconfigure(X(l, W.current.languages)) }));
+	}, [l, K]), d(() => {
+		Y.current.appExtensions !== G && (Y.current = {
+			...Y.current,
+			appExtensions: G
+		}, H.current?.dispatch({ effects: U.current.extensions.reconfigure(G ? [...G] : []) }));
+	}, [G]), d(() => {
+		H.current?.dispatch({ effects: U.current.readOnly.reconfigure(pe(m)) });
+	}, [m]), d(() => {
+		H.current?.dispatch({ effects: U.current.placeholder.reconfigure(me(g)) });
+	}, [g]), d(() => {
+		H.current?.dispatch({ effects: U.current.label.reconfigure(C.contentAttributes.of({ "aria-label": v })) });
+	}, [v]), d(() => {
+		let e = H.current;
+		if (q || s === void 0 || !e) return;
 		let t = e.state.doc.toString();
 		t !== s && e.dispatch({
 			changes: {
@@ -404,17 +405,17 @@ function me({ ydoc: t, ytext: n, textName: r = "code", provider: i = null, user:
 				to: t.length,
 				insert: s
 			},
-			annotations: oe.of(!0)
+			annotations: ce.of(!0)
 		});
-	}, [s, J]), d(V, () => ({
+	}, [s, q]), f(B, () => ({
 		get view() {
-			return U.current;
+			return H.current;
 		},
 		getText() {
-			return U.current?.state.doc.toString() ?? "";
+			return H.current?.state.doc.toString() ?? "";
 		},
 		insertText(e, t = "cursor") {
-			let n = U.current;
+			let n = H.current;
 			if (!n) return;
 			let r = n.state.doc.length, i = typeof t == "number" ? Math.max(0, Math.min(t, r)) : t === "start" ? 0 : t === "end" ? r : n.state.selection.main.head;
 			n.dispatch({
@@ -423,29 +424,29 @@ function me({ ydoc: t, ytext: n, textName: r = "code", provider: i = null, user:
 					insert: e
 				},
 				selection: { anchor: i + e.length },
-				annotations: se.of(!0),
+				annotations: le.of(!0),
 				scrollIntoView: !0
 			});
 		},
 		focus() {
-			U.current?.focus();
+			H.current?.focus();
 		}
-	}), []), /* @__PURE__ */ g("div", {
-		ref: H,
+	}), []), /* @__PURE__ */ _("div", {
+		ref: V,
 		"data-testid": "code-pad",
 		"data-language": l,
-		"data-readonly": h ? "true" : void 0,
-		"data-shared": J ? "true" : void 0,
-		className: e("relative flex min-h-0 min-w-0 flex-col overflow-hidden bg-surface font-code text-[13px] [&>.cm-editor]:min-h-0 [&>.cm-editor]:flex-1", P === "framed" && "rounded-md border border-solid border-border", B)
+		"data-readonly": m ? "true" : void 0,
+		"data-shared": q ? "true" : void 0,
+		className: e("relative flex min-h-0 min-w-0 flex-col overflow-hidden bg-surface font-code text-[13px] [&>.cm-editor]:min-h-0 [&>.cm-editor]:flex-1", P === "framed" && "rounded-md border border-solid border-border", R)
 	});
 }
-function he(e) {
-	let t = m(e), n = t.current;
+function ge(e) {
+	let t = h(e), n = t.current;
 	return n === e || n !== void 0 && e !== void 0 && n.length === e.length && n.every((t, n) => t === e[n]) || (t.current = e), t.current;
 }
 //#endregion
 //#region src/components/code-pad/CodeRunOutput.tsx
-var ge = {
+var _e = {
 	queued: {
 		label: "Queued",
 		tone: "neutral",
@@ -504,10 +505,10 @@ var ge = {
 		announce: "The runner did not start the program. Try again."
 	}
 };
-function _e(e) {
-	return ge[e]?.label ?? String(e);
-}
 function ve(e) {
+	return _e[e]?.label ?? String(e);
+}
+function ye(e) {
 	switch (e) {
 		case "queued": return "Waiting to start.";
 		case "compiling": return "Compiling…";
@@ -516,14 +517,14 @@ function ve(e) {
 		default: return "The program printed nothing.";
 	}
 }
-function ye(e) {
+function be(e) {
 	return e < 1e3 ? `${Math.round(e)} ms` : e < 6e4 ? `${(e / 1e3).toFixed(2)} s` : `${Math.floor(e / 6e4)} min ${Math.round(e % 6e4 / 1e3)} s`;
 }
-function be(e) {
+function xe(e) {
 	let t = e.replace(/\r\n?/g, "\n").split("\n");
 	return t.length > 1 && t[t.length - 1] === "" && t.pop(), t;
 }
-var xe = {
+var Se = {
 	compile: "Compiler output",
 	stdout: "Output",
 	stderr: "Error output"
@@ -531,26 +532,26 @@ var xe = {
 function Q(e, t, n) {
 	let r = e === "stderr", a = [{
 		id: `${e}-label`,
-		message: /* @__PURE__ */ g(i, {
+		message: /* @__PURE__ */ _(i, {
 			size: "xs",
 			weight: "semibold",
 			tone: r ? "danger" : "secondary",
 			"data-testid": `code-run-${e}-label`,
-			children: xe[e]
+			children: Se[e]
 		})
 	}];
-	return be(t).forEach((t, n) => {
+	return xe(t).forEach((t, n) => {
 		a.push({
 			id: `${e}-${n}`,
 			level: r ? "error" : void 0,
-			message: r ? /* @__PURE__ */ g(i, {
+			message: r ? /* @__PURE__ */ _(i, {
 				tone: "danger",
 				children: t || " "
 			}) : t || " "
 		});
 	}), n && a.push({
 		id: `${e}-cut`,
-		message: /* @__PURE__ */ g(i, {
+		message: /* @__PURE__ */ _(i, {
 			size: "xs",
 			tone: "tertiary",
 			"data-testid": `code-run-${e}-cut`,
@@ -558,8 +559,8 @@ function Q(e, t, n) {
 		})
 	}), a;
 }
-function Se({ status: n, stdout: o = "", stderr: l = "", compileOutput: u = "", truncated: d, exitCode: f, timeMs: p, peakMemoryMb: m, runBy: h, languageLabel: v, runtimeVersion: y, follow: b = !0, emptyMessage: x = "Nothing has been run yet.", actions: S, variant: C = "framed", className: w, "data-testid": T = "code-run-output" }) {
-	let E = n ? ge[n] ?? {
+function Ce({ status: n, stdout: o = "", stderr: l = "", compileOutput: u = "", truncated: d, exitCode: f, timeMs: p, peakMemoryMb: m, runBy: h, languageLabel: g, runtimeVersion: y, follow: b = !0, emptyMessage: x = "Nothing has been run yet.", actions: S, variant: C = "framed", className: w, "data-testid": T = "code-run-output" }) {
+	let E = n ? _e[n] ?? {
 		label: String(n),
 		tone: "neutral",
 		announce: String(n)
@@ -567,37 +568,37 @@ function Se({ status: n, stdout: o = "", stderr: l = "", compileOutput: u = "", 
 		...u ? Q("compile", u, !1) : [],
 		...o || d?.stdout ? Q("stdout", o, !!d?.stdout) : [],
 		...l || d?.stderr ? Q("stderr", l, !!d?.stderr) : []
-	] : [], O = [v, y].filter(Boolean).join(" "), k = [];
-	return h && k.push(h.startsWith("Run by") ? h : `Run by ${h}`), O && k.push(O), typeof p == "number" && Number.isFinite(p) && k.push(ye(p)), typeof m == "number" && Number.isFinite(m) && k.push(`${Math.round(m)} MB`), typeof f == "number" && k.push(`Exit code ${f}`), /* @__PURE__ */ _(a, {
+	] : [], O = [g, y].filter(Boolean).join(" "), k = [];
+	return h && k.push(h.startsWith("Run by") ? h : `Run by ${h}`), O && k.push(O), typeof p == "number" && Number.isFinite(p) && k.push(be(p)), typeof m == "number" && Number.isFinite(m) && k.push(`${Math.round(m)} MB`), typeof f == "number" && k.push(`Exit code ${f}`), /* @__PURE__ */ v(a, {
 		"data-testid": T,
 		"data-status": n ?? void 0,
 		"data-variant": C,
 		className: e("flex min-h-0 min-w-0 flex-col", C === "flush" && "rounded-none border-0 bg-transparent", w),
 		children: [
-			/* @__PURE__ */ _(r, {
+			/* @__PURE__ */ v(r, {
 				gap: "sm",
 				align: "center",
 				justify: "between",
 				wrap: !1,
 				"data-testid": `${T}-header`,
 				className: "min-w-0 shrink-0 border-b border-[var(--color-border)] px-3 py-2",
-				children: [/* @__PURE__ */ _(r, {
+				children: [/* @__PURE__ */ v(r, {
 					gap: "sm",
 					align: "center",
 					wrap: !1,
 					className: "min-w-0",
-					children: [E ? /* @__PURE__ */ g(t, {
+					children: [E ? /* @__PURE__ */ _(t, {
 						tone: E.tone,
 						size: "sm",
 						dot: E.live ? "pulse" : "static",
 						"data-testid": `${T}-status`,
 						children: E.label
-					}) : /* @__PURE__ */ g(i, {
+					}) : /* @__PURE__ */ _(i, {
 						size: "sm",
 						weight: "semibold",
 						tone: "secondary",
 						children: "Output"
-					}), k.length > 0 && /* @__PURE__ */ g(i, {
+					}), k.length > 0 && /* @__PURE__ */ _(i, {
 						size: "xs",
 						tone: "tertiary",
 						tabular: !0,
@@ -605,7 +606,7 @@ function Se({ status: n, stdout: o = "", stderr: l = "", compileOutput: u = "", 
 						"data-testid": `${T}-facts`,
 						children: k.join(" · ")
 					})]
-				}), S && /* @__PURE__ */ g(r, {
+				}), S && /* @__PURE__ */ _(r, {
 					gap: "xs",
 					align: "center",
 					wrap: !1,
@@ -614,17 +615,17 @@ function Se({ status: n, stdout: o = "", stderr: l = "", compileOutput: u = "", 
 					children: S
 				})]
 			}),
-			/* @__PURE__ */ g(s, {
+			/* @__PURE__ */ _(s, {
 				as: "div",
 				"data-testid": `${T}-announcer`,
-				children: /* @__PURE__ */ g("span", {
+				children: /* @__PURE__ */ _("span", {
 					role: "status",
 					"aria-live": "polite",
 					"aria-atomic": "true",
 					children: E ? E.announce : ""
 				})
 			}),
-			/* @__PURE__ */ g(c, {
+			/* @__PURE__ */ _(c, {
 				lines: D,
 				title: null,
 				follow: b,
@@ -632,7 +633,7 @@ function Se({ status: n, stdout: o = "", stderr: l = "", compileOutput: u = "", 
 				showTimestamp: !1,
 				showLevel: !1,
 				showSource: !1,
-				emptyMessage: n ? ve(n) : x,
+				emptyMessage: n ? ye(n) : x,
 				"data-testid": `${T}-log`,
 				className: "min-h-0 flex-1 rounded-none border-0"
 			})
@@ -641,10 +642,6 @@ function Se({ status: n, stdout: o = "", stderr: l = "", compileOutput: u = "", 
 }
 //#endregion
 //#region src/components/code-pad/CodePlayback.tsx
-function Ce(e) {
-	let t = Math.max(0, Math.floor((Number.isFinite(e) ? e : 0) / 1e3)), n = Math.floor(t / 3600), r = Math.floor(t % 3600 / 60), i = String(t % 60).padStart(2, "0");
-	return n > 0 ? `${n}:${String(r).padStart(2, "0")}:${i}` : `${r}:${i}`;
-}
 function we(e, t) {
 	let n = 0, r = e.length - 1, i = -1;
 	for (; n <= r;) {
@@ -688,26 +685,26 @@ function je(e, t) {
 		insert: t.slice(n, a)
 	};
 }
-function Me({ frames: t, markers: a = [], durationMs: s, timeMs: c, onTimeChange: d, language: v = "python", languages: y, formatTime: b = Ce, emptyMessage: x = "No code was written.", className: S, "data-testid": C = "code-playback" }) {
-	let [w, T] = h(c ?? 0), E = Math.max(0, Number.isFinite(s) ? s : 0), D = Math.min(E, Math.max(0, c ?? w)), O = l((e) => {
-		let t = Math.min(E, Math.max(0, e));
-		c === void 0 && T(t), d?.(t);
+function Me({ frames: t, markers: a = [], durationMs: s, timeMs: c, onTimeChange: f, language: y = "python", languages: b, formatTime: x = l, emptyMessage: S = "No code was written.", className: C, "data-testid": w = "code-playback" }) {
+	let [T, E] = g(c ?? 0), D = Math.max(0, Number.isFinite(s) ? s : 0), O = Math.min(D, Math.max(0, c ?? T)), k = u((e) => {
+		let t = Math.min(D, Math.max(0, e));
+		c === void 0 && E(t), f?.(t);
 	}, [
-		E,
+		D,
 		c,
-		d
-	]), k = p(() => [...t].sort((e, t) => e.atMs - t.atMs), [t]), A = p(() => [...a].sort((e, t) => e.atMs - t.atMs), [a]), j = we(k, D), M = j >= 0 ? k[j] : null, N = M?.text ?? "", P = M?.language ?? v, F = m(null), I = k.length > 0;
-	u(() => {
-		let e = F.current?.view;
+		f
+	]), A = m(() => [...t].sort((e, t) => e.atMs - t.atMs), [t]), j = m(() => [...a].sort((e, t) => e.atMs - t.atMs), [a]), M = we(A, O), N = M >= 0 ? A[M] : null, P = N?.text ?? "", F = N?.language ?? y, I = h(null), L = A.length > 0;
+	d(() => {
+		let e = I.current?.view;
 		if (!e) return;
-		let t = je(e.state.doc.toString(), N);
+		let t = je(e.state.doc.toString(), P);
 		t && e.dispatch({ changes: t });
-	}, [N, I]);
-	let L = we(A, D), R = L >= 0 ? A[L] : null, [z, B] = h(0), V = m([]), H = Math.min(z, Math.max(0, A.length - 1)), U = (e, t) => {
+	}, [P, L]);
+	let R = we(j, O), z = R >= 0 ? j[R] : null, [ee, B] = g(0), V = h([]), H = Math.min(ee, Math.max(0, j.length - 1)), U = (e, t) => {
 		let n = -1;
-		e.key === "ArrowRight" || e.key === "ArrowDown" ? n = Math.min(A.length - 1, t + 1) : e.key === "ArrowLeft" || e.key === "ArrowUp" ? n = Math.max(0, t - 1) : e.key === "Home" ? n = 0 : e.key === "End" && (n = A.length - 1), !(n < 0) && (e.preventDefault(), B(n), V.current[n]?.focus());
-	}, W = (e) => E > 0 ? Math.min(100, Math.max(0, e / E * 100)) : 0, G = m(null), [K, q] = h(0), J = A.length > 0;
-	f(() => {
+		e.key === "ArrowRight" || e.key === "ArrowDown" ? n = Math.min(j.length - 1, t + 1) : e.key === "ArrowLeft" || e.key === "ArrowUp" ? n = Math.max(0, t - 1) : e.key === "Home" ? n = 0 : e.key === "End" && (n = j.length - 1), !(n < 0) && (e.preventDefault(), B(n), V.current[n]?.focus());
+	}, W = (e) => D > 0 ? Math.min(100, Math.max(0, e / D * 100)) : 0, G = h(null), [K, q] = g(0), J = j.length > 0;
+	p(() => {
 		let e = G.current;
 		if (!e) return;
 		let t = () => q(e.getBoundingClientRect().width);
@@ -715,69 +712,69 @@ function Me({ frames: t, markers: a = [], durationMs: s, timeMs: c, onTimeChange
 		let n = new ResizeObserver(t);
 		return n.observe(e), () => n.disconnect();
 	}, [J]);
-	let Y = p(() => K > 0 && E > 0 ? Ae(A.map((e) => Math.min(E, Math.max(0, e.atMs)) / E * K)) : A.map(() => 0), [
-		A,
+	let Y = m(() => K > 0 && D > 0 ? Ae(j.map((e) => Math.min(D, Math.max(0, e.atMs)) / D * K)) : j.map(() => 0), [
+		j,
 		K,
-		E
-	]), X = Y.reduce((e, t) => Math.max(e, t + 1), 1), Z = E > 2e4 ? 1e3 : 100;
-	return /* @__PURE__ */ _(n, {
+		D
+	]), X = Y.reduce((e, t) => Math.max(e, t + 1), 1), te = D > 2e4 ? 1e3 : 100;
+	return /* @__PURE__ */ v(n, {
 		gap: "sm",
-		"data-testid": C,
-		className: e("min-h-0 min-w-0", S),
-		children: [I ? /* @__PURE__ */ g(me, {
-			ref: F,
+		"data-testid": w,
+		className: e("min-h-0 min-w-0", C),
+		children: [L ? /* @__PURE__ */ _(Z, {
+			ref: I,
 			readOnly: !0,
-			defaultValue: N,
-			language: P,
-			languages: y,
+			defaultValue: P,
+			language: F,
+			languages: b,
 			"aria-label": "Code playback",
 			className: "min-h-0 flex-1"
-		}) : /* @__PURE__ */ g(n, {
+		}) : /* @__PURE__ */ _(n, {
 			gap: "none",
 			align: "center",
 			justify: "center",
-			"data-testid": `${C}-empty`,
+			"data-testid": `${w}-empty`,
 			className: "min-h-0 flex-1 rounded-md border border-border py-8",
-			children: /* @__PURE__ */ g(i, {
+			children: /* @__PURE__ */ _(i, {
 				size: "sm",
 				tone: "tertiary",
-				children: x
+				children: S
 			})
-		}), /* @__PURE__ */ _(n, {
+		}), /* @__PURE__ */ v(n, {
 			gap: "xs",
-			"data-testid": `${C}-timeline`,
+			"data-testid": `${w}-timeline`,
 			className: "shrink-0",
 			children: [
-				A.length > 0 && /* @__PURE__ */ g("div", {
+				j.length > 0 && /* @__PURE__ */ _("div", {
 					ref: G,
 					role: "group",
 					"aria-label": "Moments",
-					"data-testid": `${C}-markers`,
+					"data-testid": `${w}-markers`,
 					"data-rows": X,
 					className: "relative mx-2 h-6",
 					style: X > 1 ? { height: `${(X - 1) * ke + 24}px` } : void 0,
-					children: A.map((t, n) => {
-						let r = $(t.kind), i = `${r}: ${t.label}${t.detail ? `. ${t.detail}` : ""}, at ${b(t.atMs)}`;
-						return /* @__PURE__ */ g("button", {
+					children: j.map((t, n) => {
+						let r = $(t.kind), i = `${r}: ${t.label}${t.detail ? `. ${t.detail}` : ""}, at ${x(t.atMs)}`;
+						return /* @__PURE__ */ _("button", {
 							ref: (e) => {
 								V.current[n] = e;
 							},
 							type: "button",
 							"data-ui-part": "",
-							"data-testid": `${C}-marker`,
+							"data-testid": `${w}-marker`,
 							"data-kind": t.kind,
 							"data-row": Y[n] ?? 0,
-							"data-passed": t.atMs <= D ? "true" : void 0,
+							"data-passed": t.atMs <= O ? "true" : void 0,
 							tabIndex: n === H ? 0 : -1,
 							"aria-label": i,
-							title: `${r}: ${t.label}${t.detail ? ` (${t.detail})` : ""} at ${b(t.atMs)}`,
+							title: `${r}: ${t.label}${t.detail ? ` (${t.detail})` : ""} at ${x(t.atMs)}`,
 							onClick: () => {
-								B(n), O(t.atMs);
+								B(n), k(t.atMs);
 							},
 							onFocus: () => B(n),
 							onKeyDown: (e) => U(e, n),
 							className: e("absolute top-0 flex h-5 min-w-5 -translate-x-1/2 cursor-pointer items-center justify-center rounded border border-solid bg-surface px-1 text-xs font-semibold leading-none", "outline-none focus-visible:ring-2 focus-visible:ring-primary", Ee[t.kind] ?? "border-border text-text-secondary"),
-							"data-reached": t.atMs <= D ? "" : void 0,
+							"data-reached": t.atMs <= O ? "" : void 0,
 							style: Y[n] ? {
 								left: `${W(t.atMs)}%`,
 								top: `${Y[n] * ke}px`
@@ -786,43 +783,43 @@ function Me({ frames: t, markers: a = [], durationMs: s, timeMs: c, onTimeChange
 						}, `${t.atMs}-${n}`);
 					})
 				}),
-				/* @__PURE__ */ g(o, {
-					value: D,
-					onChange: O,
+				/* @__PURE__ */ _(o, {
+					value: O,
+					onChange: k,
 					min: 0,
-					max: E,
-					step: Z,
+					max: D,
+					step: te,
 					readout: !1,
 					"aria-label": "Time in the code",
-					"aria-valuetext": `${b(D)} of ${b(E)}`,
-					"data-testid": `${C}-slider`
+					"aria-valuetext": `${x(O)} of ${x(D)}`,
+					"data-testid": `${w}-slider`
 				}),
-				/* @__PURE__ */ _(r, {
+				/* @__PURE__ */ v(r, {
 					gap: "sm",
 					justify: "between",
 					wrap: !1,
 					className: "min-w-0",
-					children: [/* @__PURE__ */ _(i, {
+					children: [/* @__PURE__ */ v(i, {
 						size: "xs",
 						tone: "secondary",
 						tabular: !0,
-						"data-testid": `${C}-time`,
+						"data-testid": `${w}-time`,
 						children: [
-							b(D),
+							x(O),
 							" / ",
-							b(E)
+							x(D)
 						]
-					}), R && /* @__PURE__ */ _(i, {
+					}), z && /* @__PURE__ */ v(i, {
 						size: "xs",
 						tone: "tertiary",
 						truncate: !0,
-						"data-testid": `${C}-current`,
+						"data-testid": `${w}-current`,
 						children: [
-							$(R.kind),
+							$(z.kind),
 							": ",
-							R.label,
+							z.label,
 							" at ",
-							b(R.atMs)
+							x(z.atMs)
 						]
 					})]
 				})
@@ -831,4 +828,4 @@ function Me({ frames: t, markers: a = [], durationMs: s, timeMs: c, onTimeChange
 	});
 }
 //#endregion
-export { q as CODE_PAD_LANGUAGES, me as CodePad, Me as CodePlayback, Se as CodeRunOutput, De as codePlaybackMarkerLetter, Ae as codePlaybackMarkerRows, _e as codeRunStatusLabel, J as isCodePadLanguage };
+export { q as CODE_PAD_LANGUAGES, Z as CodePad, Me as CodePlayback, Ce as CodeRunOutput, De as codePlaybackMarkerLetter, Ae as codePlaybackMarkerRows, ve as codeRunStatusLabel, J as isCodePadLanguage };

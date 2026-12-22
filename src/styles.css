@@ -543,6 +543,22 @@
     animation: transcript-line-pop-reduced 180ms ease-out;
   }
 }
+/* A sheet cell someone else just changed: a tint that fades. With reduced
+   motion it holds, then goes, in the same time. */
+@keyframes sheet-cell-changed {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+.sheet-cell-changed {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--color-warning) 32%, transparent);
+  animation: sheet-cell-changed 1.6s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-cell-changed { animation-timing-function: step-end; }
+}
 /* Readability scrim behind each caption line's text. An INLINE element so
    the dark backing hugs the text itself, and box-decoration-break: clone so
    every wrapped fragment keeps its own padding + rounded backing instead of

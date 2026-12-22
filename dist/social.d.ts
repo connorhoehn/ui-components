@@ -2948,11 +2948,17 @@ export declare function formatCallDuration(ms: number): string;
 /** Formats an ISO timestamp string to HH:MM local time. */
 export declare function formatChatTime(isoString: string): string;
 
+/**
+ * A running clock or a moment on one: "0:05", "12:40", "1:02:03". Not a
+ * sentence about a length of time ("3m 42s"); `formatRunDuration` is that.
+ */
+declare function formatClock(ms: number): string;
+
 /** "12:04" / "1:02:11" — a duration people read, not a millisecond count. */
 export declare function formatDuration(ms?: number): string;
 
 /** "3:12", "1:02:03" — a clock, because this one is running. */
-export declare function formatElapsed(ms: number): string;
+export declare const formatElapsed: typeof formatClock;
 
 /** `0:42`, `12:05` — a clock, not a duration sentence: it is read while it moves. */
 export declare function formatLoopClock(ms: number): string;

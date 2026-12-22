@@ -2401,7 +2401,7 @@ export declare function ExecutiveSummaryCard({ bullets, contentText, fragment, y
     provider?: CollaborationProvider | null;
 }): JSX.Element;
 
-declare type FileKind = 'page' | 'presentation' | 'recording' | 'transcript' | 'diagram' | 'folder' | 'agent' | 'experiment' | 'call' | 'conversation' | 'media' | 'workflow';
+declare type FileKind = 'page' | 'presentation' | 'recording' | 'transcript' | 'diagram' | 'folder' | 'agent' | 'experiment' | 'call' | 'conversation' | 'media' | 'workflow' | 'sheet' | 'notebook';
 
 export declare function Filmstrip({ items, selectedId, onSelect, onMove, onDuplicate, onDelete, onAdd, canAdd, generatingSlideIds, generatedItems, slideViewers, readOnly, className, testIdPrefix, }: FilmstripProps): JSX.Element;
 

@@ -15,6 +15,7 @@ import type * as RMHangoutRooms from '@connorhoehn/realtime-modules/client/hango
 import type * as RMVideo from '@connorhoehn/realtime-modules/client/video';
 import { RoomsIndexSubscriber } from '@connorhoehn/realtime-modules/client/hangout-rooms';
 import { useEditor } from '@tiptap/react';
+import { UseSharedSheetOptions } from '@connorhoehn/realtime-modules/sheet/client';
 import { XmlFragment } from 'yjs';
 import * as Y from 'yjs';
 
@@ -2488,6 +2489,18 @@ declare interface HangoutLayoutParticipant {
     id: string;
     displayName: string;
     avatarUrl?: string;
+    /** A still that fills the tile, edge to edge, while there is no video: a scripted speaker, someone who joined by phone. */
+    portraitUrl?: string;
+    /** A second line under the name: "Program lead". */
+    roleLine?: string;
+    /** The voice is made by software: the tile says "Generated voice" where a person has their microphone state. */
+    generatedVoice?: boolean;
+    /**
+     * Speaking now, as the host knows it. For a voice the call's own detection
+     * cannot hear (a clip the page plays); `activeSpeakerId` still covers
+     * everyone with a media track.
+     */
+    isSpeaking?: boolean;
     isMuted?: boolean;
     isLocal?: boolean;
     /** Raised hand: `true`, or the 1-based queue position. Since 2.458.0. */
@@ -4216,6 +4229,183 @@ declare interface RosterParticipant {
     handRaised?: boolean | number;
     /** Less than full access, shown as a chip in the row: `view-only` (may not publish). Absent: no chip. */
     access?: ParticipantAccess;
+}
+
+/**
+ * A spreadsheet people fill in together, from a Y.Doc and its awareness.
+ *
+ *   const { ydoc, provider } = useYjsDoc({ documentId, ws, onMessage });
+ *   <SharedSheet aria-label="Team tracker" ydoc={ydoc} awareness={provider?.awareness} actor={{ id, name, color }} />
+ *
+ * Give it a container with a height. Keep `actor` steady: its id is written on every cell changed.
+ */
+export declare function SharedSheet({ ydoc, awareness, name, actor, ...grid }: SharedSheetProps): JSX.Element;
+
+export declare interface SharedSheetProps extends UseSharedSheetOptions, Pick<SheetGridProps, 'readOnly' | 'aria-label' | 'className' | 'data-testid'> {
+}
+
+/** What came of a list of ops. */
+declare interface SheetApplyResult {
+    /** Ids of the rows and columns the ops made, in order. */
+    inserted: string[];
+    /** What was not done, and why. Everything else was. */
+    refused: {
+        op: number;
+        message: string;
+    }[];
+}
+
+declare interface SheetCell {
+    v: SheetValue;
+    /** The formula as typed, "=SUM(Headcount)". The grid then shows what `evaluate` gives, not `v`. */
+    f?: string;
+    by?: string;
+    at?: number;
+}
+
+declare interface SheetCellRef {
+    rowId: string;
+    colId: string;
+}
+
+declare interface SheetColumn {
+    id: string;
+    title: string;
+    type: SheetColumnType;
+    /** Pixels. Omitted: the type's own default width. */
+    width?: number;
+    /** The allowed values of a `choice` column. */
+    choices?: string[];
+    readOnly?: boolean;
+}
+
+declare type SheetColumnType = 'text' | 'number' | 'date' | 'choice' | 'check';
+
+/** Why a formula has no value. */
+declare interface SheetError {
+    error: SheetErrorCode;
+    /** One plain sentence for the person looking at the cell. */
+    message: string;
+}
+
+/** `syntax`: it cannot be read. `name`: a column is missing. `value`: the wrong kind of value. `divide`: by zero. `cycle`: it depends on itself. */
+declare type SheetErrorCode = 'syntax' | 'name' | 'value' | 'divide' | 'cycle';
+
+declare type SheetEvaluate = (rowId: string, colId: string) => SheetValue | SheetError;
+
+declare interface SheetFilter {
+    colId: string;
+    op: SheetFilterOp;
+    value?: string | number | string[];
+}
+
+declare type SheetFilterOp = 'is' | 'is-not' | 'contains' | 'gt' | 'lt' | 'empty' | 'not-empty' | 'one-of';
+
+declare interface SheetGridProps {
+    /** The sheet as it is now. A new object whenever anything in it changed. */
+    snapshot: SheetSnapshot;
+    /** The rows to show, already sorted and filtered by `view`, in order. */
+    rowIds: readonly string[];
+    /** This person's sort, filters and Find text. */
+    view: SheetView;
+    onViewChange: (view: SheetView) => void;
+    /**
+     * A change the person made. Give back what came of it: the ids let a new row
+     * be selected, a new column be named and a paste run past the last row, and a
+     * refusal is shown in its own words.
+     */
+    onOps: (ops: SheetOp[]) => SheetApplyResult | void;
+    /** A formula cell's result. Without it a formula cell shows its `v`. */
+    evaluate?: SheetEvaluate;
+    /** The other people in the sheet. */
+    peers?: readonly SheetPeer[];
+    /** The cell this person is on, for the others to see; null while on a column header. */
+    onActiveCellChange?: (cell: (SheetCellRef & {
+        editing: boolean;
+    }) | null) => void;
+    /** Cells to highlight for a moment: pass the ones just changed by someone else, a new list for each change. */
+    changedCells?: readonly SheetCellRef[];
+    /** Cmd or Ctrl with Z, and the toolbar's button. */
+    onUndo?: () => void;
+    onRedo?: () => void;
+    /** Offers "Apply for everyone" while the view is sorted: this person's order becomes the sheet's. */
+    onApplyForEveryone?: () => void;
+    /** Nothing can be changed. Sorting, filtering and finding stay, since they are the reader's own view. */
+    readOnly?: boolean;
+    /** Names the sheet. */
+    'aria-label': string;
+    /** The grid fills its container's height; give the container (or this) one. */
+    className?: string;
+    'data-testid'?: string;
+}
+
+/**
+ * One change to a sheet. A `set` value starting with "=" is a formula, and one
+ * starting with an apostrophe is the text after it. A column's type is how its
+ * cells are read, so changing it is one op and no cell is rewritten.
+ */
+declare type SheetOp = {
+    op: 'set';
+    cells: {
+        rowId: string;
+        colId: string;
+        value: SheetValue;
+    }[];
+} | {
+    op: 'insert-rows';
+    before?: string;
+    count: number;
+} | {
+    op: 'delete-rows';
+    rowIds: string[];
+} | {
+    op: 'insert-column';
+    before?: string;
+    column: Omit<SheetColumn, 'id'>;
+} | {
+    op: 'update-column';
+    colId: string;
+    patch: Partial<SheetColumn>;
+} | {
+    op: 'delete-column';
+    colId: string;
+} | {
+    op: 'apply-order';
+    rowIds: string[];
+};
+
+/** Someone else in the sheet. */
+declare interface SheetPeer {
+    id: string;
+    name: string;
+    /** Literal colour (data, not a token). */
+    color: string;
+    rowId?: string;
+    colId?: string;
+    editing?: boolean;
+}
+
+/** One reading of a sheet. A new object whenever anything in it changed: the grid redraws on identity. */
+declare interface SheetSnapshot {
+    columns: SheetColumn[];
+    /** Every row, in the sheet's own order (not the view's). */
+    rowIds: string[];
+    cell(rowId: string, colId: string): SheetCell | undefined;
+}
+
+declare interface SheetSort {
+    colId: string;
+    dir: 'asc' | 'desc';
+}
+
+/** What a cell can hold. A `date` is the string `YYYY-MM-DD`. */
+declare type SheetValue = string | number | boolean | null;
+
+declare interface SheetView {
+    sort: SheetSort[];
+    filters: SheetFilter[];
+    /** The text in the Find field. */
+    query: string;
 }
 
 /** Strip non-alphanumeric, lowercase, hyphenate. Mirrors typical

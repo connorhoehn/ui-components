@@ -760,7 +760,7 @@ export declare interface FetchAggregatesResult {
     nextCursor?: string;
 }
 
-declare type FileKind = 'page' | 'presentation' | 'recording' | 'transcript' | 'diagram' | 'folder' | 'agent' | 'experiment' | 'call' | 'conversation' | 'media' | 'workflow';
+declare type FileKind = 'page' | 'presentation' | 'recording' | 'transcript' | 'diagram' | 'folder' | 'agent' | 'experiment' | 'call' | 'conversation' | 'media' | 'workflow' | 'sheet' | 'notebook';
 
 declare type ForkData = ForkNodeData & {
     _state?: NodeExecutionState;

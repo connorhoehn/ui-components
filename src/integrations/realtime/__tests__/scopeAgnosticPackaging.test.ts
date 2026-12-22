@@ -60,6 +60,8 @@ describe('dist/integrations/realtime — scope-agnostic', () => {
         '@connorhoehn/realtime-modules/client',
         '@connorhoehn/realtime-modules/client/hangout-rooms',
         '@connorhoehn/realtime-modules/client/video',
+        '@connorhoehn/realtime-modules/sheet',
+        '@connorhoehn/realtime-modules/sheet/client',
       ]);
     });
   }

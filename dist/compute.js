@@ -1,21 +1,21 @@
 import { f as e, n as t } from "./Button-CNs6s-fA.js";
-import { t as n } from "./Chip-CFzNSo6n.js";
+import { t as n } from "./Chip-BiUAnVG4.js";
 import { t as r } from "./Stack-BH1bSV8v.js";
 import { t as i } from "./Text-CNzUNZwm.js";
-import { O as a, R as o, V as s, W as c, Y as l, b as u, et as d, h as f, m as p, ot as m, st as h, xt as g, z as _ } from "./Icons-DmqMEcux.js";
+import { O as a, R as o, St as s, V as c, W as l, Y as u, b as d, et as f, h as p, m, ot as h, st as g, z as _ } from "./Icons-DlKPtH0n.js";
 import { t as v } from "./SectionLabel-BcmPjgwG.js";
 import { t as y } from "./InlinePopover-DdtJXDV7.js";
-import { t as b } from "./SearchInput-BSh2WwW8.js";
-import { t as x } from "./DropdownMenu-Bwb3Z_1h.js";
+import { t as b } from "./SearchInput-1acRYODq.js";
+import { t as x } from "./DropdownMenu-DIfbQBJz.js";
 import { t as S } from "./TitledFrame-Bi35FF7j.js";
 import { t as C } from "./DotMeter-DmKV4V_H.js";
 import { t as w } from "./StatusDot-Bewx0y-8.js";
 import { t as ee } from "./LogStream-D9wW0f7_.js";
 import { t as te } from "./InlinePlaceholder-CXgfNNGz.js";
-import { n as T } from "./FloatingPanel-Q0CnX9Rr.js";
+import { n as T } from "./FloatingPanel-DCa0kgSF.js";
 import { a as E, i as D, n as ne, r as re, t as O } from "./useComputeProjects-ZSazDRet.js";
-import { a as ie, i as k, n as ae, o as A, r as oe, s as j, t as se } from "./PaneStatusLine-DjRuIpcF.js";
-import { $ as ce, A as le, B as ue, C as de, Ct as fe, D as pe, E as me, F as he, G as M, H as N, I as ge, J as _e, K as ve, L as ye, M as be, N as xe, O as Se, P as Ce, Q as we, R as P, S as F, St as I, T as Te, U as Ee, V as De, W as Oe, X as ke, Y as Ae, Z as je, _ as Me, _t as Ne, a as Pe, at as Fe, b as Ie, bt as Le, c as Re, ct as ze, d as L, dt as Be, et as Ve, f as R, ft as z, g as He, gt as Ue, h as We, ht as Ge, i as Ke, it as qe, j as Je, k as Ye, l as Xe, lt as B, m as V, mt as Ze, n as Qe, nt as $e, o as et, ot as tt, p as nt, pt as rt, q as it, r as at, rt as ot, s as st, st as ct, t as lt, tt as ut, u as dt, ut as ft, v as pt, vt as mt, w as ht, wt as gt, x as _t, xt as vt, y as yt, yt as bt, z as xt } from "./ComputeContext-3YArsfE6.js";
+import { a as ie, i as k, n as ae, o as A, r as oe, s as j, t as se } from "./PaneStatusLine-BI0PlDOv.js";
+import { $ as ce, A as le, B as ue, C as de, Ct as fe, D as pe, E as me, F as he, G as M, H as N, I as ge, J as _e, K as ve, L as ye, M as be, N as xe, O as Se, P as Ce, Q as we, R as P, S as F, St as I, T as Te, U as Ee, V as De, W as Oe, X as ke, Y as Ae, Z as je, _ as Me, _t as Ne, a as Pe, at as Fe, b as Ie, bt as Le, c as Re, ct as ze, d as L, dt as Be, et as Ve, f as R, ft as z, g as He, gt as Ue, h as We, ht as Ge, i as Ke, it as qe, j as Je, k as Ye, l as Xe, lt as B, m as V, mt as Ze, n as Qe, nt as $e, o as et, ot as tt, p as nt, pt as rt, q as it, r as at, rt as ot, s as st, st as ct, t as lt, tt as ut, u as dt, ut as ft, v as pt, vt as mt, w as ht, wt as gt, x as _t, xt as vt, y as yt, yt as bt, z as xt } from "./ComputeContext-Cun1GFyr.js";
 import { Fragment as St, useCallback as H, useEffect as U, useMemo as W, useRef as G, useState as K, useSyncExternalStore as Ct } from "react";
 import { Fragment as wt, jsx as q, jsxs as J } from "react/jsx-runtime";
 //#region src/components/compute/lib/paneTree.ts
@@ -460,9 +460,9 @@ function Qt(e, t) {
 	let n = [`${t} ${t === 1 ? "computer" : "computers"}`], r = e.spentUsd ?? e.liveSpendUsd;
 	return typeof e.budgetUsd == "number" && e.budgetUsd > 0 ? n.push(`${Zt(r, !0)} / ${Zt(e.budgetUsd, !1)}`) : r > 0 && n.push(Zt(r, !0)), e.botCount && n.push(`${e.botCount} ${e.botCount === 1 ? "bot" : "bots"}`), n.join(" · ");
 }
-function $t({ computers: t, activeComputerId: n, openComputerIds: r, selectedIds: i, onSelect: o, onOpenInPane: s, statusFilter: c = null, onStatusFilterChange: l, tab: f, onTabChange: m, onCreate: h, className: g }) {
-	let [_, v] = K("computers"), y = f ?? _, S = (e) => {
-		v(e), m?.(e);
+function $t({ computers: t, activeComputerId: n, openComputerIds: r, selectedIds: i, onSelect: o, onOpenInPane: s, statusFilter: c = null, onStatusFilterChange: l, tab: u, onTabChange: p, onCreate: h, className: g }) {
+	let [_, v] = K("computers"), y = u ?? _, S = (e) => {
+		v(e), p?.(e);
 	}, [C, w] = K(""), [ee, te] = K(/* @__PURE__ */ new Set()), T = W(() => new Set(r), [r]), E = at(), D = E?.projects ?? [], ne = E?.projectsAbsent ?? !0, re = W(() => {
 		let e = D.filter((e) => e.id !== "__unassigned__" && e.computers.length > 0);
 		if (ne || e.length === 0) return [{
@@ -551,13 +551,13 @@ function $t({ computers: t, activeComputerId: n, openComputerIds: r, selectedIds
 				children: [/* @__PURE__ */ q(en, {
 					selected: y === "computers",
 					onSelect: () => S("computers"),
-					icon: /* @__PURE__ */ q(u, { size: 14 }),
+					icon: /* @__PURE__ */ q(d, { size: 14 }),
 					label: "Computers",
 					count: t.length
 				}), /* @__PURE__ */ q(en, {
 					selected: y === "agents",
 					onSelect: () => S("agents"),
-					icon: /* @__PURE__ */ q(d, { size: 14 }),
+					icon: /* @__PURE__ */ q(f, { size: 14 }),
 					label: "Agents",
 					count: A.length
 				})]
@@ -600,7 +600,7 @@ function $t({ computers: t, activeComputerId: n, openComputerIds: r, selectedIds
 							}),
 							"data-testid": "lab-fleet-group",
 							className: "w-full flex items-start gap-1.5 px-2 pt-2.5 pb-1 text-left bg-transparent border-none cursor-pointer hover:bg-surface-hover",
-							children: [/* @__PURE__ */ q(p, {
+							children: [/* @__PURE__ */ q(m, {
 								size: 12,
 								className: e("mt-0.5 shrink-0 text-text-tertiary transition-transform", a && "-rotate-90")
 							}), /* @__PURE__ */ J("span", {
@@ -758,7 +758,7 @@ function nn({ computer: t, number: n, active: r, selected: i, open: a, onSelect:
 			"aria-label": `Open ${t.label} in a new pane`,
 			title: "Open in a new pane",
 			className: e("px-2 shrink-0 bg-transparent border-none cursor-pointer text-text-tertiary hover:text-primary", r ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100"),
-			children: /* @__PURE__ */ q(h, { size: 13 })
+			children: /* @__PURE__ */ q(g, { size: 13 })
 		})]
 	});
 }
@@ -796,7 +796,7 @@ var rn = [
 	provisioning: "provisioning",
 	error: "error"
 };
-function on({ title: r, summary: i, statusFilter: a, onStatusFilter: s, canCreate: c, onCreate: l, onKeys: u, keysOpen: d, keysChord: f, actions: p, leaderLabel: h }) {
+function on({ title: r, summary: i, statusFilter: a, onStatusFilter: s, canCreate: c, onCreate: l, onKeys: u, keysOpen: d, keysChord: f, actions: p, leaderLabel: m }) {
 	return /* @__PURE__ */ J("div", {
 		"data-testid": "lab-header",
 		className: "flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 shrink-0 border-b border-border bg-surface",
@@ -855,13 +855,13 @@ function on({ title: r, summary: i, statusFilter: a, onStatusFilter: s, canCreat
 					}, t);
 				})
 			}),
-			h && /* @__PURE__ */ q("span", {
+			m && /* @__PURE__ */ q("span", {
 				"data-testid": "leader-armed",
 				className: "animate-pulse",
 				children: /* @__PURE__ */ J(n, {
 					size: "sm",
 					tone: "caution",
-					children: [h, " …"]
+					children: [m, " …"]
 				})
 			}),
 			c && /* @__PURE__ */ J(t, {
@@ -869,7 +869,7 @@ function on({ title: r, summary: i, statusFilter: a, onStatusFilter: s, canCreat
 				variant: "primary",
 				onClick: l,
 				"data-testid": "lab-create",
-				children: [/* @__PURE__ */ q(m, { size: 14 }), " Computer"]
+				children: [/* @__PURE__ */ q(h, { size: 14 }), " Computer"]
 			}),
 			/* @__PURE__ */ J(t, {
 				size: "sm",
@@ -898,7 +898,7 @@ function sn({ label: t, onClick: n, pressed: r, disabled: i, children: a, testId
 		children: a
 	});
 }
-function cn({ panes: t, onFocusPane: n, onAddPane: r, canAddPane: i, shellsOpen: a, maxShells: o, onArrange: u, zoomed: d, onToggleZoom: f, moreSections: p }) {
+function cn({ panes: t, onFocusPane: n, onAddPane: r, canAddPane: i, shellsOpen: a, maxShells: o, onArrange: d, zoomed: f, onToggleZoom: p, moreSections: m }) {
 	return /* @__PURE__ */ J("div", {
 		"data-testid": "lab-pane-toolbar",
 		className: "flex items-center gap-1.5 px-2 py-1.5 shrink-0",
@@ -930,7 +930,7 @@ function cn({ panes: t, onFocusPane: n, onAddPane: r, canAddPane: i, shellsOpen:
 				onClick: r,
 				disabled: !i,
 				testId: "lab-add-pane",
-				children: /* @__PURE__ */ q(m, { size: 14 })
+				children: /* @__PURE__ */ q(h, { size: 14 })
 			}),
 			/* @__PURE__ */ q("span", { className: "flex-1" }),
 			/* @__PURE__ */ J("span", {
@@ -946,28 +946,28 @@ function cn({ panes: t, onFocusPane: n, onAddPane: r, canAddPane: i, shellsOpen:
 			}),
 			/* @__PURE__ */ q(sn, {
 				label: "Arrange as a list",
-				onClick: () => u("rows"),
+				onClick: () => d("rows"),
 				testId: "lab-arrange-rows",
-				children: /* @__PURE__ */ q(s, { size: 14 })
+				children: /* @__PURE__ */ q(c, { size: 14 })
 			}),
 			/* @__PURE__ */ q(sn, {
 				label: "Arrange as a split",
-				onClick: () => u("main"),
+				onClick: () => d("main"),
 				testId: "lab-arrange-main",
-				children: /* @__PURE__ */ q(g, { size: 14 })
+				children: /* @__PURE__ */ q(s, { size: 14 })
 			}),
 			/* @__PURE__ */ q(sn, {
-				label: d ? "Restore panes" : "Expand the focused pane",
-				onClick: f,
-				pressed: d,
+				label: f ? "Restore panes" : "Expand the focused pane",
+				onClick: p,
+				pressed: f,
 				testId: "lab-zoom",
-				children: /* @__PURE__ */ q(c, { size: 14 })
+				children: /* @__PURE__ */ q(l, { size: 14 })
 			}),
 			/* @__PURE__ */ q(x, {
-				trigger: /* @__PURE__ */ q(l, { size: 14 }),
+				trigger: /* @__PURE__ */ q(u, { size: 14 }),
 				triggerLabel: "More lab commands",
 				align: "end",
-				sections: p,
+				sections: m,
 				"data-testid": "lab-more-menu"
 			})
 		]
@@ -999,15 +999,15 @@ var ln = {
 		tone: "neutral"
 	}
 };
-function un({ computer: t, kind: r, kinds: i, onSwitchKind: a, active: o, zoomed: s, broadcasting: u, models: d, onFocus: p, onClose: m, onToggleZoom: h, moreSections: g, children: _ }) {
+function un({ computer: t, kind: r, kinds: i, onSwitchKind: a, active: o, zoomed: s, broadcasting: c, models: d, onFocus: f, onClose: m, onToggleZoom: h, moreSections: g, children: _ }) {
 	let v = j(t), y = k[v], b = ln[v];
 	return /* @__PURE__ */ J("section", {
 		"data-ui-part": "",
 		"aria-label": `${r.title ?? r.label} · ${t.label}`,
 		"data-testid": "lab-pane",
 		"data-active": o || void 0,
-		onMouseDown: p,
-		onFocusCapture: p,
+		onMouseDown: f,
+		onFocusCapture: f,
 		className: e("@container flex flex-col flex-1 min-w-0 min-h-0 h-full rounded-lg border overflow-hidden bg-surface", o ? "border-primary" : "border-border"),
 		children: [/* @__PURE__ */ J("header", {
 			className: "shrink-0 flex flex-col gap-0.5 px-2.5 py-1.5 border-b border-border",
@@ -1078,10 +1078,10 @@ function un({ computer: t, kind: r, kinds: i, onSwitchKind: a, active: o, zoomed
 						"aria-label": s ? `Restore ${t.label}` : `Expand ${t.label}`,
 						title: s ? "Restore" : "Expand",
 						className: "hidden @[16rem]:inline-flex p-1 rounded bg-transparent border-none cursor-pointer text-text-tertiary hover:text-text-primary hover:bg-surface-hover",
-						children: /* @__PURE__ */ q(c, { size: 13 })
+						children: /* @__PURE__ */ q(l, { size: 13 })
 					}),
 					/* @__PURE__ */ q(x, {
-						trigger: /* @__PURE__ */ q(l, { size: 13 }),
+						trigger: /* @__PURE__ */ q(u, { size: 13 }),
 						triggerLabel: `More for ${t.label}`,
 						triggerVariant: "link",
 						align: "end",
@@ -1094,14 +1094,14 @@ function un({ computer: t, kind: r, kinds: i, onSwitchKind: a, active: o, zoomed
 						"aria-label": `Close pane ${t.label}`,
 						title: "Close pane",
 						className: "p-1 rounded bg-transparent border-none cursor-pointer text-text-tertiary hover:text-danger hover:bg-surface-hover",
-						children: /* @__PURE__ */ q(f, { size: 13 })
+						children: /* @__PURE__ */ q(p, { size: 13 })
 					})
 				]
 			}), /* @__PURE__ */ q(ae, {
 				variant: "meta",
 				computer: t,
 				models: d,
-				broadcasting: u,
+				broadcasting: c,
 				mode: r.statusMode ?? r.label,
 				"data-testid": "lab-pane-meta"
 			})]

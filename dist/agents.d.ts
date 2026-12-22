@@ -229,6 +229,19 @@ declare interface AgUiActivitySnapshotEvent extends AgUiEventBase {
     replace?: boolean;
 }
 
+export declare interface AgUiConversation {
+    messages: AgUiMessage[];
+    /** The message text is arriving for; null between messages. */
+    openMessageId: string | null;
+    /** The agent's shared state, from STATE_SNAPSHOT and STATE_DELTA. */
+    state: unknown;
+    threadId: string | null;
+    runId: string | null;
+    /** A run is on, here or (for a watcher) started by someone else. */
+    isStreaming: boolean;
+    error: string | null;
+}
+
 declare interface AgUiCustomEvent extends AgUiEventBase {
     type: 'CUSTOM';
     name: string;
@@ -407,6 +420,10 @@ export declare interface AgUiToolCall {
     args: string;
     result?: unknown;
     status: 'streaming' | 'completed' | 'error';
+    /** Why the call was not allowed, when its result was `{ refused: "…" }`. The status is then 'error'. */
+    refusal?: string;
+    /** What went wrong, when its result was `{ error: "…" }`. The status is then 'error'. */
+    failure?: string;
     startedAt: number;
     endedAt?: number;
     parentMessageId?: string;
@@ -446,6 +463,8 @@ declare interface AgUiToolCallStartEvent extends AgUiEventBase {
     parentMessageId?: string;
 }
 
+export declare function applyAgUiEvent(conversation: AgUiConversation, event: AgUiEvent): AgUiConversation;
+
 export declare function ConversationHistory({ sessions, activeThreadId, onResume, onDelete, emptyMessage, className, }: ConversationHistoryProps): JSX.Element;
 
 export declare interface ConversationHistoryProps {
@@ -457,6 +476,8 @@ export declare interface ConversationHistoryProps {
     emptyMessage?: string;
     className?: string;
 }
+
+export declare const EMPTY_AG_UI_CONVERSATION: AgUiConversation;
 
 export declare const fixtureAgents: AgentDefinition[];
 
@@ -517,28 +538,50 @@ declare interface PolicyDecisionLogProps {
     maxItems?: number;
 }
 
+/** The calls still running, in every message. */
+export declare function runningToolCallsOf({ messages }: AgUiConversation): AgUiToolCall[];
+
 export declare type SpanKind = 'agent' | 'tool' | 'llm' | 'retrieval' | 'guardrail' | 'internal';
 
 export declare type SpanStatus = 'ok' | 'error' | 'unset';
 
-export declare function StreamingChatPanel({ messages, isStreaming, streamingText, activeToolCalls, error, onSend, onCancel, placeholder, className, }: StreamingChatPanelProps): JSX.Element;
+/** A person's conversation with an agent: prompts, streamed answers, and each tool call with its result, its failure or why it was refused. */
+export declare function StreamingChatPanel({ messages, isStreaming, streamingText, activeToolCalls, error, onSend, onCancel, placeholder, title, agentName, personName, fill, aboveComposer, describeToolCall, className, }: StreamingChatPanelProps): JSX.Element;
 
-declare interface StreamingChatPanelProps {
+export declare interface StreamingChatPanelProps {
     messages: AgUiMessage[];
     isStreaming: boolean;
     streamingText?: string;
     activeToolCalls?: AgUiToolCall[];
     error: string | null;
-    onSend: (content: string) => void;
+    /** Send a prompt. Leave out for someone who only watches: there is then no prompt box. */
+    onSend?: (content: string) => void;
     onCancel?: () => void;
     placeholder?: string;
+    /** Default "Agent Chat". */
+    title?: string;
+    /** Who is answering. Default "Agent". */
+    agentName?: string;
+    /** Whose prompts these are. Default "You"; a watcher passes the other person's name. */
+    personName?: string;
+    /** Take the height it is given, for a pane. Otherwise the conversation grows from 300 to 500 pixels. */
+    fill?: boolean;
+    /** Between the conversation and the prompt box: a list of what is still needed, a notice. */
+    aboveComposer?: ReactNode;
+    /** One plain line for a call, "Read teams.csv". Return undefined to show the tool's name. */
+    describeToolCall?: (call: AgUiToolCall) => string | undefined;
     className?: string;
 }
 
-export declare function ToolCallRenderer({ toolCall, className }: ToolCallRendererProps): JSX.Element;
+/** The text of the message being written, '' between messages. */
+export declare function streamingTextOf({ messages, openMessageId }: AgUiConversation): string;
+
+export declare function ToolCallRenderer({ toolCall, summary, className }: ToolCallRendererProps): JSX.Element;
 
 declare interface ToolCallRendererProps {
     toolCall: AgUiToolCall;
+    /** What the call does, in words: "Read teams.csv". Default: the tool's name, which is then what the details show. */
+    summary?: string;
     className?: string;
 }
 

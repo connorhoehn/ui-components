@@ -341,6 +341,10 @@ export declare interface AgUiToolCall {
     args: string;
     result?: unknown;
     status: 'streaming' | 'completed' | 'error';
+    /** Why the call was not allowed, when its result was `{ refused: "…" }`. The status is then 'error'. */
+    refusal?: string;
+    /** What went wrong, when its result was `{ error: "…" }`. The status is then 'error'. */
+    failure?: string;
     startedAt: number;
     endedAt?: number;
     parentMessageId?: string;

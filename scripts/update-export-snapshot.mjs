@@ -17,7 +17,8 @@ const ROOT = resolve(import.meta.dirname, '..');
 
 const result = spawnSync(
   'npx',
-  ['vitest', 'run', 'src/__tests__/export-surface.test.ts'],
+  // Loading the whole library's build takes longer than a unit test's 5 seconds on a busy machine.
+  ['vitest', 'run', '--testTimeout=60000', 'src/__tests__/export-surface.test.ts'],
   {
     cwd: ROOT,
     stdio: 'inherit',

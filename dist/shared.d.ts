@@ -61,6 +61,8 @@ export declare interface AccessNoticeProps {
 
 export declare type AccessNoticeTone = 'warning' | 'info' | 'danger';
 
+declare type Act = void | Promise<unknown>;
+
 /**
  * A fact column at the row's right. Widths come from a fixed scale so cells
  * line up across rows: xs 64, sm 88, md 120, lg 152, xl 184 (px).
@@ -1840,12 +1842,17 @@ declare interface ChatAttachment {
  * - Enter submits (Shift+Enter inserts newline in multiline mode).
  * - Submit disabled when `disabled` or value is empty/whitespace.
  */
-export declare function ChatComposer({ value, onChange, onSubmit, disabled, multiline, placeholder, submitLabel, className, style, autoFocus, maxRows, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, submitAriaLabel, }: ChatComposerProps): JSX.Element;
+export declare function ChatComposer({ value, onChange, onSubmit, onStop, disabled, multiline, placeholder, submitLabel, className, style, autoFocus, maxRows, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, submitAriaLabel, }: ChatComposerProps): JSX.Element;
 
 export declare interface ChatComposerProps {
     value: string;
     onChange: (value: string) => void;
     onSubmit: () => void;
+    /**
+     * While a reply is being written: the send button becomes "Stop" and calls
+     * this. It works while the field is `disabled`.
+     */
+    onStop?: () => void;
     disabled?: boolean;
     /** false: single-line input, true: textarea (default false) */
     multiline?: boolean;
@@ -4451,6 +4458,40 @@ export declare interface EditableHeadingProps {
 /** A pencil: "change this". */
 export declare function EditIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
+/** The `type` of the message an embedded page posts to its parent to give the keyboard back. */
+export declare const EMBEDDED_TOOL_LEAVE = "embedded-tool:leave";
+
+/** What a tool may do unless the host says otherwise; spread it to add to it. */
+export declare const EMBEDDED_TOOL_SANDBOX: readonly ["allow-scripts", "allow-forms", "allow-same-origin"];
+
+export declare function EmbeddedToolFrame({ title, src, status, message, onRetry, onStart, actions, openHref, sandbox, allow, className, 'data-testid': testId, }: EmbeddedToolFrameProps): JSX.Element;
+
+export declare interface EmbeddedToolFrameProps {
+    /** The tool's name: the title, and what the frame is called to a screen reader. */
+    title: string;
+    /** Its address, on its own host name. Leave out while there is none yet. */
+    src?: string;
+    status: EmbeddedToolStatus;
+    /** A sentence under the status: what is happening, or what the person can do. */
+    message?: ReactNode;
+    /** "Try again" when the connection is lost. A returned promise keeps the button busy. */
+    onRetry?: () => void | Promise<unknown>;
+    /** "Start again" when the tool has stopped. A returned promise keeps the button busy. */
+    onStart?: () => void | Promise<unknown>;
+    /** The host's controls, in the title row. */
+    actions?: ReactNode;
+    /** Where "Open in its own tab" goes. Default: `src`. `false` leaves the link out. */
+    openHref?: string | false;
+    /** Sandbox tokens. Default `EMBEDDED_TOOL_SANDBOX`. */
+    sandbox?: readonly string[];
+    /** Browser features the tool may use: `['clipboard-write', 'fullscreen']`. Default none. */
+    allow?: readonly string[];
+    className?: string;
+    'data-testid'?: string;
+}
+
+export declare type EmbeddedToolStatus = 'starting' | 'ready' | 'lost' | 'stopped';
+
 /** `EmptyState`. */
 export declare interface EmptyLeaf extends Pick<EmptyStateProps, 'size' | 'layout' | 'align' | 'density' | 'tone' | 'actionsDirection'> {
     kind: 'empty';
@@ -4956,7 +4997,7 @@ export declare function EyeOffIcon({ size, ...rest }: GlyphProps): JSX.Element;
 /** What each kind is called, for a caller building a "Page · Sprint planning" line. */
 export declare const FILE_KIND_LABELS: Record<FileKind, string>;
 
-export declare type FileKind = 'page' | 'presentation' | 'recording' | 'transcript' | 'diagram' | 'folder' | 'agent' | 'experiment' | 'call' | 'conversation' | 'media' | 'workflow';
+export declare type FileKind = 'page' | 'presentation' | 'recording' | 'transcript' | 'diagram' | 'folder' | 'agent' | 'experiment' | 'call' | 'conversation' | 'media' | 'workflow' | 'sheet' | 'notebook';
 
 export declare function FileKindMark({ kind, size, variant, label, className, 'data-testid': testId }: FileKindMarkProps): JSX.Element;
 
@@ -10105,6 +10146,68 @@ export declare interface RunProgressPanelProps {
 
 export declare type RunProgressState = 'queued' | 'running' | 'done' | 'failed' | 'cancelled';
 
+export declare interface ScenarioControlEvent {
+    id: string;
+    status: ScenarioEventStatus;
+    /** What happens: the line that is spoken, the file that arrives. */
+    what: string;
+    /** Who says or sends it. Leave out for something nobody in the scene does. */
+    who?: string;
+    /** When it is expected, in milliseconds on the scenario's clock. Leave out while it waits for something. */
+    atMs?: number;
+    /** What it waits for when it has no time: "Once the team list is opened". */
+    waitsFor?: string;
+    /** Only the facilitator sets it off, so it reads "Your cue" when it is due. */
+    cue?: boolean;
+    /** The scenario counts on it: the reason field says that skipping it stays on the record. */
+    required?: boolean;
+}
+
+export declare interface ScenarioControlFact {
+    id: string;
+    /** Who knows it. Facts are grouped by holder, in the order the holders first appear. */
+    holder: {
+        id: string;
+        name: string;
+        role?: string;
+    };
+    text: string;
+    /** What someone would ask about to hear it: "team size", "budget". Searched, and shown above the text. */
+    topics?: readonly string[];
+    said?: boolean;
+}
+
+export declare function ScenarioControls({ events, facts, state, elapsedMs, totalMs, pace, visibleEvents, onFire, onHold, onRelease, onSkip, onHoldAll, onReleaseAll, onSayFact, 'aria-label': label, className, 'data-testid': testId, }: ScenarioControlsProps): JSX.Element;
+
+export declare interface ScenarioControlsProps {
+    /** Every event, in any order: due first, then by time, then those that wait for something. */
+    events: readonly ScenarioControlEvent[];
+    facts?: readonly ScenarioControlFact[];
+    /** `held`: everything is on hold and the clock stands still. `ended`: nothing more can be sent. Default `running`. */
+    state?: 'running' | 'held' | 'ended';
+    /** Time on the scenario's clock as these props were made; the panel counts on from it while `running`. */
+    elapsedMs: number;
+    /** How long the scenario is meant to take. */
+    totalMs: number;
+    /** Scenario time per real time, for a rehearsal at double speed. Default 1. */
+    pace?: number;
+    /** How many coming events show before "Show more". Default 4. */
+    visibleEvents?: number;
+    onFire?: (eventId: string) => Act;
+    onHold?: (eventId: string) => Act;
+    onRelease?: (eventId: string) => Act;
+    onSkip?: (eventId: string, reason: string) => Act;
+    onHoldAll?: () => Act;
+    onReleaseAll?: () => Act;
+    onSayFact?: (factId: string) => Act;
+    /** Accessible name of the panel. Default "Scenario controls". */
+    'aria-label'?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
+export declare type ScenarioEventStatus = 'pending' | 'due' | 'held' | 'fired' | 'skipped';
+
 export declare function ScopeHeader(props: ScopeHeaderProps): JSX.Element;
 
 export declare interface ScopeHeaderPeopleGroup {
@@ -10831,6 +10934,73 @@ declare type SelectVariant = 'default' | 'pill' | 'ghost';
 /** A paper plane: "send" — the light prompt box's Send ("✈ Send"). Since 2.390.0. */
 export declare function SendIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
+export declare function SessionTimeline({ entries: given, actors, kinds, phases, startAt, endAt: givenEnd, selectedId: controlledSelection, onSelect, renderDetail, onSeek, currentAt, 'aria-label': label, className, 'data-testid': testId, }: SessionTimelineProps): JSX.Element;
+
+export declare interface SessionTimelineActor {
+    id: string;
+    name: string;
+}
+
+export declare interface SessionTimelineEntry {
+    id: string;
+    /** When it happened, in milliseconds, on the same scale as the session's `startAt`. */
+    at: number;
+    actorId: string;
+    /** A key of the host's `kinds`. */
+    kind: string;
+    /** One line: "Changed Headcount for Depot North to 94". */
+    summary: string;
+}
+
+/** What the host knows about a kind of entry. The timeline holds no list of kinds of its own. */
+export declare interface SessionTimelineKind {
+    /** "Edit": the filter's name, and what the icon says to a screen reader. */
+    label: string;
+    icon?: ReactNode;
+    /** Colours the icon and the overview band. Default `neutral`. */
+    tone?: ToneOrAlias;
+    /**
+     * The plural, "edits". A kind that has one folds: a stretch of them by one
+     * person reads "14 edits by Sam over 3 min". Leave it out for a kind whose
+     * every entry should be seen.
+     */
+    plural?: string;
+}
+
+export declare interface SessionTimelinePhase {
+    id: string;
+    title: string;
+    startAt: number;
+    /** Defaults to the next phase's start, or the session's end. */
+    endAt?: number;
+}
+
+export declare interface SessionTimelineProps {
+    entries: readonly SessionTimelineEntry[];
+    /** Everyone and everything that acts, by id. An entry whose actor is missing shows the id. */
+    actors: readonly SessionTimelineActor[];
+    /** The host's registry of kinds. A kind that is not in it shows its own key. */
+    kinds: Readonly<Record<string, SessionTimelineKind>>;
+    phases?: readonly SessionTimelinePhase[];
+    /** Zero on the clock. */
+    startAt: number;
+    /** Default: the last entry. */
+    endAt?: number;
+    /** The selected entry, controlled. Setting it brings the entry into view, opening its stretch or clearing the filter if it must. */
+    selectedId?: string | null;
+    onSelect?: (entry: SessionTimelineEntry | null) => void;
+    /** More about the selected entry, in a panel under the list. Without it a selection is only a highlight. */
+    renderDetail?: (entry: SessionTimelineEntry) => ReactNode;
+    /** Move a recording to this moment. Without it, times are plain text. */
+    onSeek?: (at: number) => void;
+    /** Where the recording is now. */
+    currentAt?: number;
+    /** Accessible name. Default "Session timeline". */
+    'aria-label'?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
 /** Wireframe on (or off) for every mesh material of the model. Returns false when the scene is unreachable. */
 export declare function setModelWireframe(el: unknown, on: boolean): boolean;
 
@@ -11311,6 +11481,9 @@ export declare interface SkeletonCardProps {
      */
     rounded?: 'md' | 'lg' | 'full';
 }
+
+/** Forward to a bar: leave this one out and go on to the next. */
+export declare function SkipIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
 export declare function SkipLink({ targetId, children, className, onSkip, }: SkipLinkProps): JSX.Element;
 
@@ -13880,6 +14053,9 @@ export declare interface VisuallyHiddenProps {
 
 /** A triangle with an exclamation mark: "warning", "check this first". Since 2.389.0. */
 export declare function WarningIcon({ size, ...rest }: GlyphProps): JSX.Element;
+
+/** Sound as bars: a voice made or drawn by software, where a microphone would say "a person". */
+export declare function WaveformIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
 /**
  * A board with a shape and a connector on it: a whiteboard.

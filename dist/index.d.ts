@@ -86,6 +86,8 @@ export declare interface AccessNoticeProps {
 
 export declare type AccessNoticeTone = 'warning' | 'info' | 'danger';
 
+declare type Act = void | Promise<unknown>;
+
 export declare interface ActionNodeData {
     type: 'action';
     actionType: ActionType;
@@ -1356,6 +1358,10 @@ export declare interface AgUiToolCall {
     args: string;
     result?: unknown;
     status: 'streaming' | 'completed' | 'error';
+    /** Why the call was not allowed, when its result was `{ refused: "…" }`. The status is then 'error'. */
+    refusal?: string;
+    /** What went wrong, when its result was `{ error: "…" }`. The status is then 'error'. */
+    failure?: string;
     startedAt: number;
     endedAt?: number;
     parentMessageId?: string;
@@ -4955,12 +4961,17 @@ export declare function chatCommandsToComposer(commands: readonly ChatCommand[],
  * - Enter submits (Shift+Enter inserts newline in multiline mode).
  * - Submit disabled when `disabled` or value is empty/whitespace.
  */
-export declare function ChatComposer({ value, onChange, onSubmit, disabled, multiline, placeholder, submitLabel, className, style, autoFocus, maxRows, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, submitAriaLabel, }: ChatComposerProps): JSX.Element;
+export declare function ChatComposer({ value, onChange, onSubmit, onStop, disabled, multiline, placeholder, submitLabel, className, style, autoFocus, maxRows, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, submitAriaLabel, }: ChatComposerProps): JSX.Element;
 
 export declare interface ChatComposerProps {
     value: string;
     onChange: (value: string) => void;
     onSubmit: () => void;
+    /**
+     * While a reply is being written: the send button becomes "Stop" and calls
+     * this. It works while the field is `disabled`.
+     */
+    onStop?: () => void;
     disabled?: boolean;
     /** false: single-line input, true: textarea (default false) */
     multiline?: boolean;
@@ -11095,6 +11106,12 @@ export declare interface EmailTemplateListPageProps {
     loading?: boolean;
 }
 
+/** The `type` of the message an embedded page posts to its parent to give the keyboard back. */
+export declare const EMBEDDED_TOOL_LEAVE = "embedded-tool:leave";
+
+/** What a tool may do unless the host says otherwise; spread it to add to it. */
+export declare const EMBEDDED_TOOL_SANDBOX: readonly ["allow-scripts", "allow-forms", "allow-same-origin"];
+
 export declare function EmbeddedCallPanel({ title, subtitle, durationSeconds, live, recording, onPopOut, popOutLabel, children, controls, aside, stage, className, 'data-testid': testId, }: EmbeddedCallPanelProps): JSX.Element;
 
 export declare interface EmbeddedCallPanelProps {
@@ -11131,6 +11148,34 @@ export declare interface EmbeddedCallPanelProps {
     className?: string;
     'data-testid'?: string;
 }
+
+export declare function EmbeddedToolFrame({ title, src, status, message, onRetry, onStart, actions, openHref, sandbox, allow, className, 'data-testid': testId, }: EmbeddedToolFrameProps): JSX.Element;
+
+export declare interface EmbeddedToolFrameProps {
+    /** The tool's name: the title, and what the frame is called to a screen reader. */
+    title: string;
+    /** Its address, on its own host name. Leave out while there is none yet. */
+    src?: string;
+    status: EmbeddedToolStatus;
+    /** A sentence under the status: what is happening, or what the person can do. */
+    message?: ReactNode;
+    /** "Try again" when the connection is lost. A returned promise keeps the button busy. */
+    onRetry?: () => void | Promise<unknown>;
+    /** "Start again" when the tool has stopped. A returned promise keeps the button busy. */
+    onStart?: () => void | Promise<unknown>;
+    /** The host's controls, in the title row. */
+    actions?: ReactNode;
+    /** Where "Open in its own tab" goes. Default: `src`. `false` leaves the link out. */
+    openHref?: string | false;
+    /** Sandbox tokens. Default `EMBEDDED_TOOL_SANDBOX`. */
+    sandbox?: readonly string[];
+    /** Browser features the tool may use: `['clipboard-write', 'fullscreen']`. Default none. */
+    allow?: readonly string[];
+    className?: string;
+    'data-testid'?: string;
+}
+
+export declare type EmbeddedToolStatus = 'starting' | 'ready' | 'lost' | 'stopped';
 
 export declare const EMOJI_SHORTCODES: readonly EmojiShortcode[];
 
@@ -11919,7 +11964,7 @@ export declare interface FileInputProps extends Omit<InputHTMLAttributes<HTMLInp
     'data-testid'?: string;
 }
 
-export declare type FileKind = 'page' | 'presentation' | 'recording' | 'transcript' | 'diagram' | 'folder' | 'agent' | 'experiment' | 'call' | 'conversation' | 'media' | 'workflow';
+export declare type FileKind = 'page' | 'presentation' | 'recording' | 'transcript' | 'diagram' | 'folder' | 'agent' | 'experiment' | 'call' | 'conversation' | 'media' | 'workflow' | 'sheet' | 'notebook';
 
 export declare function FileKindMark({ kind, size, variant, label, className, 'data-testid': testId }: FileKindMarkProps): JSX.Element;
 
@@ -12475,13 +12520,19 @@ export declare function formatChatTime(isoString: string): string;
 /** "0:06" for 6 seconds; "1:02" past a minute. */
 export declare function formatClipTime(seconds: number): string;
 
+/**
+ * A running clock or a moment on one: "0:05", "12:40", "1:02:03". Not a
+ * sentence about a length of time ("3m 42s"); `formatRunDuration` is that.
+ */
+declare function formatClock(ms: number): string;
+
 export declare function formatCompactAge(value: string | number | Date | null | undefined, now?: number): string | undefined;
 
 /** "12:04" / "1:02:11" — a duration people read, not a millisecond count. */
 export declare function formatDuration(ms?: number): string;
 
 /** "3:12", "1:02:03" — a clock, because this one is running. */
-export declare function formatElapsed(ms: number): string;
+export declare const formatElapsed: typeof formatClock;
 
 /**
  * The display text for an estimate. Ranges read "$0.03 – $0.30" or
@@ -13687,6 +13738,18 @@ export declare interface HangoutLayoutParticipant {
     id: string;
     displayName: string;
     avatarUrl?: string;
+    /** A still that fills the tile, edge to edge, while there is no video: a scripted speaker, someone who joined by phone. */
+    portraitUrl?: string;
+    /** A second line under the name: "Program lead". */
+    roleLine?: string;
+    /** The voice is made by software: the tile says "Generated voice" where a person has their microphone state. */
+    generatedVoice?: boolean;
+    /**
+     * Speaking now, as the host knows it. For a voice the call's own detection
+     * cannot hear (a clip the page plays); `activeSpeakerId` still covers
+     * everyone with a media track.
+     */
+    isSpeaking?: boolean;
     isMuted?: boolean;
     isLocal?: boolean;
     /** Raised hand: `true`, or the 1-based queue position. Since 2.458.0. */
@@ -19357,7 +19420,7 @@ export declare function participantAccessInfo(access: ParticipantAccess | null |
  * convention (Meet/Teams/Zoom), reflowing tiles on speaker change is jarring;
  * a green border is the agreed-on cue.
  */
-export declare function ParticipantTile({ id, displayName, avatarUrl, isSpeaking, isMuted, handRaised, highlight, access, isLocal, isSpotlight, videoElement, onClick, fillParent, className, style, }: ParticipantTileProps): JSX.Element;
+export declare function ParticipantTile({ id, displayName, avatarUrl, portraitUrl, roleLine, generatedVoice, isSpeaking, isMuted, handRaised, highlight, access, isLocal, isSpotlight, videoElement, onClick, fillParent, className, style, }: ParticipantTileProps): JSX.Element;
 
 export declare interface ParticipantTileProps {
     /** Unique identifier for keying / pin actions. */
@@ -19366,6 +19429,12 @@ export declare interface ParticipantTileProps {
     displayName: string;
     /** Optional avatar URL — used as fallback when no videoElement is provided. */
     avatarUrl?: string;
+    /** A still that fills the tile, edge to edge, while there is no `videoElement`. Wins over `avatarUrl`. */
+    portraitUrl?: string;
+    /** A second line under the name: "Program lead". */
+    roleLine?: string;
+    /** The voice is made by software: a "Generated voice" mark in the name badge. */
+    generatedVoice?: boolean;
     /** Whether to render with a speaking-indicator green border + corner dot. */
     isSpeaking?: boolean;
     /** Whether to overlay a muted-mic glyph in the badge. */
@@ -24420,6 +24489,68 @@ export declare interface ScatterNodeData {
     maxConcurrency?: number;
 }
 
+export declare interface ScenarioControlEvent {
+    id: string;
+    status: ScenarioEventStatus;
+    /** What happens: the line that is spoken, the file that arrives. */
+    what: string;
+    /** Who says or sends it. Leave out for something nobody in the scene does. */
+    who?: string;
+    /** When it is expected, in milliseconds on the scenario's clock. Leave out while it waits for something. */
+    atMs?: number;
+    /** What it waits for when it has no time: "Once the team list is opened". */
+    waitsFor?: string;
+    /** Only the facilitator sets it off, so it reads "Your cue" when it is due. */
+    cue?: boolean;
+    /** The scenario counts on it: the reason field says that skipping it stays on the record. */
+    required?: boolean;
+}
+
+export declare interface ScenarioControlFact {
+    id: string;
+    /** Who knows it. Facts are grouped by holder, in the order the holders first appear. */
+    holder: {
+        id: string;
+        name: string;
+        role?: string;
+    };
+    text: string;
+    /** What someone would ask about to hear it: "team size", "budget". Searched, and shown above the text. */
+    topics?: readonly string[];
+    said?: boolean;
+}
+
+export declare function ScenarioControls({ events, facts, state, elapsedMs, totalMs, pace, visibleEvents, onFire, onHold, onRelease, onSkip, onHoldAll, onReleaseAll, onSayFact, 'aria-label': label, className, 'data-testid': testId, }: ScenarioControlsProps): JSX.Element;
+
+export declare interface ScenarioControlsProps {
+    /** Every event, in any order: due first, then by time, then those that wait for something. */
+    events: readonly ScenarioControlEvent[];
+    facts?: readonly ScenarioControlFact[];
+    /** `held`: everything is on hold and the clock stands still. `ended`: nothing more can be sent. Default `running`. */
+    state?: 'running' | 'held' | 'ended';
+    /** Time on the scenario's clock as these props were made; the panel counts on from it while `running`. */
+    elapsedMs: number;
+    /** How long the scenario is meant to take. */
+    totalMs: number;
+    /** Scenario time per real time, for a rehearsal at double speed. Default 1. */
+    pace?: number;
+    /** How many coming events show before "Show more". Default 4. */
+    visibleEvents?: number;
+    onFire?: (eventId: string) => Act;
+    onHold?: (eventId: string) => Act;
+    onRelease?: (eventId: string) => Act;
+    onSkip?: (eventId: string, reason: string) => Act;
+    onHoldAll?: () => Act;
+    onReleaseAll?: () => Act;
+    onSayFact?: (factId: string) => Act;
+    /** Accessible name of the panel. Default "Scenario controls". */
+    'aria-label'?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
+export declare type ScenarioEventStatus = 'pending' | 'due' | 'held' | 'fired' | 'skipped';
+
 export declare function ScopeHeader(props: ScopeHeaderProps): JSX.Element;
 
 export declare interface ScopeHeaderPeopleGroup {
@@ -25290,6 +25421,73 @@ export declare interface SessionMessage extends GatewayMessage {
     restored: boolean;
 }
 
+export declare function SessionTimeline({ entries: given, actors, kinds, phases, startAt, endAt: givenEnd, selectedId: controlledSelection, onSelect, renderDetail, onSeek, currentAt, 'aria-label': label, className, 'data-testid': testId, }: SessionTimelineProps): JSX.Element;
+
+export declare interface SessionTimelineActor {
+    id: string;
+    name: string;
+}
+
+export declare interface SessionTimelineEntry {
+    id: string;
+    /** When it happened, in milliseconds, on the same scale as the session's `startAt`. */
+    at: number;
+    actorId: string;
+    /** A key of the host's `kinds`. */
+    kind: string;
+    /** One line: "Changed Headcount for Depot North to 94". */
+    summary: string;
+}
+
+/** What the host knows about a kind of entry. The timeline holds no list of kinds of its own. */
+export declare interface SessionTimelineKind {
+    /** "Edit": the filter's name, and what the icon says to a screen reader. */
+    label: string;
+    icon?: ReactNode;
+    /** Colours the icon and the overview band. Default `neutral`. */
+    tone?: ToneOrAlias;
+    /**
+     * The plural, "edits". A kind that has one folds: a stretch of them by one
+     * person reads "14 edits by Sam over 3 min". Leave it out for a kind whose
+     * every entry should be seen.
+     */
+    plural?: string;
+}
+
+export declare interface SessionTimelinePhase {
+    id: string;
+    title: string;
+    startAt: number;
+    /** Defaults to the next phase's start, or the session's end. */
+    endAt?: number;
+}
+
+export declare interface SessionTimelineProps {
+    entries: readonly SessionTimelineEntry[];
+    /** Everyone and everything that acts, by id. An entry whose actor is missing shows the id. */
+    actors: readonly SessionTimelineActor[];
+    /** The host's registry of kinds. A kind that is not in it shows its own key. */
+    kinds: Readonly<Record<string, SessionTimelineKind>>;
+    phases?: readonly SessionTimelinePhase[];
+    /** Zero on the clock. */
+    startAt: number;
+    /** Default: the last entry. */
+    endAt?: number;
+    /** The selected entry, controlled. Setting it brings the entry into view, opening its stretch or clearing the filter if it must. */
+    selectedId?: string | null;
+    onSelect?: (entry: SessionTimelineEntry | null) => void;
+    /** More about the selected entry, in a panel under the list. Without it a selection is only a highlight. */
+    renderDetail?: (entry: SessionTimelineEntry) => ReactNode;
+    /** Move a recording to this moment. Without it, times are plain text. */
+    onSeek?: (at: number) => void;
+    /** Where the recording is now. */
+    currentAt?: number;
+    /** Accessible name. Default "Session timeline". */
+    'aria-label'?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
 /**
  * Point every request that uses this resolver at `url`. Call once during
  * app start-up, before the first request. Pass `null` to fall back to the
@@ -25875,6 +26073,9 @@ export declare interface SkillMatch {
     skill: string;
     personIds: string[];
 }
+
+/** Forward to a bar: leave this one out and go on to the next. */
+export declare function SkipIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
 export declare function SkipLink({ targetId, children, className, onSkip, }: SkipLinkProps): JSX.Element;
 
@@ -31777,6 +31978,9 @@ declare interface UseActivityBusReturn {
   export declare function WarningIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
   export declare type WatermarkGravity = 'northwest' | 'north' | 'northeast' | 'west' | 'center' | 'east' | 'southwest' | 'south' | 'southeast';
+
+  /** Sound as bars: a voice made or drawn by software, where a microphone would say "a person". */
+  export declare function WaveformIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
   export declare interface WebGLCanvas {
       /** Put this on the element whose measured box drives the drawing buffer. */

@@ -1,3 +1,16 @@
+## 2.569.0
+
+A shared spreadsheet, and the pieces for running and reviewing a scripted session.
+
+- **`SheetGrid`** (new entry point `./sheet`): a controlled spreadsheet. Keyboard, ranges, copy and paste to and from Excel, fill down, undo, a formula line, sort, typed filters as chips, find, column rename, type and width, frozen header and first column, other people's cursors, and only the visible rows drawn (5,000 rows). No import from realtime-modules.
+- **`SharedSheet`** (`/integrations/realtime-modules`): `SheetGrid` over realtime-modules' `useSharedSheet`. **That entry now needs realtime-modules 0.163.0 or later.**
+- **`ScenarioControls`** (`/shared`): what a facilitator sees while a scripted session runs: next events with Hold, Fire now and Skip, the time, and the facts each person can say.
+- **`SessionTimeline`** (`/shared`): a session's log as phases and grouped entries with filters and an overview band; `onSeek` moves a recording. The host gives each kind its label, icon and tone.
+- **`EmbeddedToolFrame`** (`/shared`): a frame for a tool on another host name, with starting, ready, lost and stopped states. The frame is not remounted by a parent's re-render.
+- **Agent conversations** (`/agents`): `applyAgUiEvent` is the pure reducer behind `useAgUiStream`, for people who only watch. `StreamingChatPanel` fills a pane, takes a title, names, a slot above the composer and tool descriptions, and `onSend` is optional. A tool call can show a refusal or a failure in words.
+- **Call tiles**: `HangoutLayoutParticipant` takes `portraitUrl`, `roleLine`, `generatedVoice` and `isSpeaking`, for a voice that is not a person's.
+- `ChatComposer` `onStop`; `FileKind` `sheet` and `notebook`. `PopoverForm` names its dialog. `TableCursorGrid` is deprecated in favour of `SheetGrid`.
+
 ## 2.568.1
 
 A table's child rows can stand in line with their parent.

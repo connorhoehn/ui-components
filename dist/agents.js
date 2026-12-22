@@ -1,13 +1,16 @@
 import { f as e } from "./Button-CNs6s-fA.js";
-import { t } from "./Banner-Dj9B8GJl.js";
-import { t as n } from "./Input-CGBClXJ7.js";
+import { s as t } from "./Icons-DlKPtH0n.js";
+import { t as n } from "./Banner-DX3rRXo4.js";
+import { t as r } from "./Input-CGBClXJ7.js";
+import { n as i } from "./Avatar-DbK3VfHy.js";
+import { i as a, s as o } from "./EstimateRow-DJ0DYcT0.js";
 /* empty css               */
-import { t as r } from "./TraceTimeline-iyDePJCL.js";
-import { createContext as i, useCallback as a, useContext as o, useEffect as s, useMemo as c, useRef as l, useState as u } from "react";
-import { Fragment as d, jsx as f, jsxs as p } from "react/jsx-runtime";
-import { Background as m, Controls as h, MarkerType as g, ReactFlow as _ } from "@xyflow/react";
+import { t as s } from "./TraceTimeline-iyDePJCL.js";
+import { createContext as c, useCallback as l, useContext as u, useEffect as d, useId as f, useMemo as p, useRef as m, useState as h } from "react";
+import { Fragment as g, jsx as _, jsxs as v } from "react/jsx-runtime";
+import { Background as y, Controls as b, MarkerType as x, ReactFlow as S } from "@xyflow/react";
 //#region src/components/agents/fixtures/agentsFixture.ts
-var v = [
+var C = [
 	{
 		id: "orgiq-supervisor",
 		name: "Supervisor",
@@ -104,7 +107,7 @@ var v = [
 		avgLatencyMs: 0,
 		invocationsLast24h: 0
 	}
-], y = [
+], w = [
 	{
 		agentId: "orgiq-supervisor",
 		invocationsTotal: 1247,
@@ -141,9 +144,9 @@ var v = [
 		guardrailBlocksLast24h: 0,
 		asOf: "2026-05-08T15:00:00Z"
 	}
-], b = /* @__PURE__ */ new Date("2026-05-08T15:00:00Z");
-function x(e) {
-	let t = e.startTime ?? b.toISOString(), n = e.durationMs ?? 100, r = e.endTime ?? new Date(new Date(t).getTime() + n).toISOString();
+], T = /* @__PURE__ */ new Date("2026-05-08T15:00:00Z");
+function E(e) {
+	let t = e.startTime ?? T.toISOString(), n = e.durationMs ?? 100, r = e.endTime ?? new Date(new Date(t).getTime() + n).toISOString();
 	return {
 		traceId: "trace-001",
 		parentSpanId: void 0,
@@ -155,174 +158,174 @@ function x(e) {
 		durationMs: n
 	};
 }
-var S = {
+var D = {
 	traceId: "trace-001",
 	rootSpanId: "span-root",
 	agentId: "orgiq-supervisor",
-	startedAt: b.toISOString(),
+	startedAt: T.toISOString(),
 	totalDurationMs: 3200,
 	spans: [
-		x({
+		E({
 			spanId: "span-root",
 			name: "supervisor.invoke",
 			kind: "agent",
 			durationMs: 3200
 		}),
-		x({
+		E({
 			spanId: "span-guard",
 			parentSpanId: "span-root",
 			name: "guardrail.evaluate",
 			kind: "guardrail",
 			durationMs: 120,
-			startTime: new Date(b.getTime() + 50).toISOString()
+			startTime: new Date(T.getTime() + 50).toISOString()
 		}),
-		x({
+		E({
 			spanId: "span-route",
 			parentSpanId: "span-root",
 			name: "supervisor.route",
 			kind: "internal",
 			durationMs: 80,
-			startTime: new Date(b.getTime() + 180).toISOString()
+			startTime: new Date(T.getTime() + 180).toISOString()
 		}),
-		x({
+		E({
 			spanId: "span-search",
 			parentSpanId: "span-root",
 			name: "search-agent.invoke",
 			kind: "agent",
 			durationMs: 2100,
-			startTime: new Date(b.getTime() + 270).toISOString()
+			startTime: new Date(T.getTime() + 270).toISOString()
 		}),
-		x({
+		E({
 			spanId: "span-kb",
 			parentSpanId: "span-search",
 			name: "knowledge-base.retrieve",
 			kind: "retrieval",
 			durationMs: 450,
-			startTime: new Date(b.getTime() + 300).toISOString()
+			startTime: new Date(T.getTime() + 300).toISOString()
 		}),
-		x({
+		E({
 			spanId: "span-llm",
 			parentSpanId: "span-search",
 			name: "bedrock.invoke_model",
 			kind: "llm",
 			durationMs: 1400,
-			startTime: new Date(b.getTime() + 800).toISOString()
+			startTime: new Date(T.getTime() + 800).toISOString()
 		}),
-		x({
+		E({
 			spanId: "span-graph",
 			parentSpanId: "span-search",
 			name: "neptune.execute_query",
 			kind: "tool",
 			durationMs: 200,
-			startTime: new Date(b.getTime() + 2250).toISOString()
+			startTime: new Date(T.getTime() + 2250).toISOString()
 		}),
-		x({
+		E({
 			spanId: "span-summary",
 			parentSpanId: "span-root",
 			name: "supervisor.summarize",
 			kind: "llm",
 			durationMs: 700,
-			startTime: new Date(b.getTime() + 2450).toISOString()
+			startTime: new Date(T.getTime() + 2450).toISOString()
 		})
 	]
-}, C = i(null);
-function w({ children: e, agents: t, metrics: n, baseUrl: r }) {
-	let [i, o] = u(t ?? v), [d, p] = u(n ?? y), [m, h] = u([]), [g, _] = u([]), [b, x] = u(null), [S, w] = u(t ? "provided" : "fixture"), [T, E] = u(n ? "provided" : "fixture"), [D, O] = u(!1), [k, A] = u(null), j = l(0);
-	s(() => {
-		t && (o(t), w("provided"));
-	}, [t]), s(() => {
-		n && (p(n), E("provided"));
+}, O = c(null);
+function k({ children: e, agents: t, metrics: n, baseUrl: r }) {
+	let [i, a] = h(t ?? C), [o, s] = h(n ?? w), [c, u] = h([]), [f, g] = h([]), [v, y] = h(null), [b, x] = h(t ? "provided" : "fixture"), [S, T] = h(n ? "provided" : "fixture"), [E, D] = h(!1), [k, A] = h(null), j = m(0);
+	d(() => {
+		t && (a(t), x("provided"));
+	}, [t]), d(() => {
+		n && (s(n), T("provided"));
 	}, [n]);
-	let M = a(async () => {
+	let M = l(async () => {
 		if (!r || t && n) return;
 		let e = ++j.current, i = () => j.current === e;
-		O(!0), A(null);
-		let a = async (e) => {
+		D(!0), A(null);
+		let o = async (e) => {
 			let t = await fetch(`${r}${e}`);
 			if (!t.ok) throw Error(`HTTP ${t.status}`);
 			return await t.json();
-		}, s = [];
+		}, c = [];
 		if (!t) try {
-			let e = await a("/agents");
-			i() && (o(e), w("remote"));
+			let e = await o("/agents");
+			i() && (a(e), x("remote"));
 		} catch (e) {
-			s.push(e instanceof Error ? e.message : "Failed to fetch agents");
+			c.push(e instanceof Error ? e.message : "Failed to fetch agents");
 		}
 		if (!n) try {
-			let e = await a("/agents/metrics");
-			i() && (p(e), E("remote"));
+			let e = await o("/agents/metrics");
+			i() && (s(e), T("remote"));
 		} catch (e) {
-			s.push(e instanceof Error ? e.message : "Failed to fetch metrics");
+			c.push(e instanceof Error ? e.message : "Failed to fetch metrics");
 		}
-		i() && (s.length > 0 && A(s.join("; ")), O(!1));
+		i() && (c.length > 0 && A(c.join("; ")), D(!1));
 	}, [
 		r,
 		t,
 		n
 	]);
-	s(() => (M(), () => {
+	d(() => (M(), () => {
 		j.current += 1;
 	}), [M]);
-	let N = a(() => {
+	let N = l(() => {
 		if (r) {
 			M();
 			return;
 		}
-		o(t ?? v), p(n ?? y), w(t ? "provided" : "fixture"), E(n ? "provided" : "fixture");
+		a(t ?? C), s(n ?? w), x(t ? "provided" : "fixture"), T(n ? "provided" : "fixture");
 	}, [
 		r,
 		M,
 		t,
 		n
-	]), P = a((e) => {
-		x(e);
-	}, []), F = a((e) => i.find((t) => t.id === e), [i]), I = a((e) => d.find((t) => t.agentId === e), [d]), L = c(() => ({
+	]), P = l((e) => {
+		y(e);
+	}, []), F = l((e) => i.find((t) => t.id === e), [i]), I = l((e) => o.find((t) => t.agentId === e), [o]), L = p(() => ({
 		agents: i,
-		metrics: d,
-		sessions: m,
-		a2aSessions: g,
-		selectedAgentId: b,
+		metrics: o,
+		sessions: c,
+		a2aSessions: f,
+		selectedAgentId: v,
 		selectAgent: P,
 		refreshAgents: N,
 		getAgent: F,
 		getMetrics: I,
-		agentsSource: S,
-		metricsSource: T,
-		isLoading: D,
+		agentsSource: b,
+		metricsSource: S,
+		isLoading: E,
 		error: k
 	}), [
 		i,
-		d,
-		m,
-		g,
-		b,
+		o,
+		c,
+		f,
+		v,
 		P,
 		N,
 		F,
 		I,
+		b,
 		S,
-		T,
-		D,
+		E,
 		k
 	]);
-	return /* @__PURE__ */ f(C.Provider, {
+	return /* @__PURE__ */ _(O.Provider, {
 		value: L,
 		children: e
 	});
 }
-function T() {
-	let e = o(C);
+function A() {
+	let e = u(O);
 	if (!e) throw Error("useAgentsContext must be used within AgentsProvider");
 	return e;
 }
 //#endregion
 //#region src/components/agents/AgentsLayout.tsx
-function E({ children: e, agents: t, metrics: n, baseUrl: r }) {
-	return /* @__PURE__ */ f(w, {
+function j({ children: e, agents: t, metrics: n, baseUrl: r }) {
+	return /* @__PURE__ */ _(k, {
 		agents: t,
 		metrics: n,
 		baseUrl: r,
-		children: /* @__PURE__ */ f("div", {
+		children: /* @__PURE__ */ _("div", {
 			className: "flex flex-col h-full",
 			children: e
 		})
@@ -330,98 +333,98 @@ function E({ children: e, agents: t, metrics: n, baseUrl: r }) {
 }
 //#endregion
 //#region src/components/agents/components/AgentCard.tsx
-var D = {
+var M = {
 	healthy: "bg-success-bg text-success-fg",
 	degraded: "bg-warning-bg text-warning-fg",
 	offline: "bg-danger-bg text-danger-fg",
 	deploying: "bg-info-bg text-info-fg"
-}, O = {
+}, N = {
 	healthy: "bg-success",
 	degraded: "bg-warning",
 	offline: "bg-danger",
 	deploying: "bg-info"
 };
-function k({ agent: t, metrics: n, selected: r, onClick: i }) {
-	return /* @__PURE__ */ p(i ? "button" : "div", {
+function P({ agent: t, metrics: n, selected: r, onClick: i }) {
+	return /* @__PURE__ */ v(i ? "button" : "div", {
 		type: i ? "button" : void 0,
 		className: e("flex flex-col w-full text-left font-[inherit] border rounded-lg transition-all overflow-hidden", i && "cursor-pointer hover:shadow-sm", r ? "border-info bg-info-bg/50 shadow-sm" : e("border-border bg-surface", i && "hover:border-border-emphasis")),
 		onClick: i,
-		children: [/* @__PURE__ */ f("div", {
+		children: [/* @__PURE__ */ _("div", {
 			className: e("flex items-center justify-end px-3 py-1.5", t.status === "healthy" && "bg-success-bg", t.status === "degraded" && "bg-warning-bg", t.status === "offline" && "bg-danger-bg", t.status === "deploying" && "bg-info-bg"),
-			children: /* @__PURE__ */ p("span", {
-				className: e("inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full", D[t.status]),
-				children: [/* @__PURE__ */ f("span", { className: e("w-1.5 h-1.5 rounded-full", O[t.status]) }), t.status]
+			children: /* @__PURE__ */ v("span", {
+				className: e("inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full", M[t.status]),
+				children: [/* @__PURE__ */ _("span", { className: e("w-1.5 h-1.5 rounded-full", N[t.status]) }), t.status]
 			})
-		}), /* @__PURE__ */ p("div", {
+		}), /* @__PURE__ */ v("div", {
 			className: "p-4 pt-3",
 			children: [
-				/* @__PURE__ */ p("div", {
+				/* @__PURE__ */ v("div", {
 					className: "flex items-center gap-2 mb-1",
-					children: [/* @__PURE__ */ f("span", {
+					children: [/* @__PURE__ */ _("span", {
 						className: "text-lg shrink-0",
 						children: "🤖"
-					}), /* @__PURE__ */ p("div", {
+					}), /* @__PURE__ */ v("div", {
 						className: "min-w-0",
-						children: [/* @__PURE__ */ f("div", {
+						children: [/* @__PURE__ */ _("div", {
 							className: "font-medium text-sm text-text-primary truncate",
 							children: t.name
-						}), /* @__PURE__ */ f("div", {
+						}), /* @__PURE__ */ _("div", {
 							className: "text-xs text-neutral font-mono truncate",
 							children: t.id
 						})]
 					})]
 				}),
-				t.description && /* @__PURE__ */ f("p", {
+				t.description && /* @__PURE__ */ _("p", {
 					className: "text-xs text-text-secondary mb-3 line-clamp-2",
 					children: t.description
 				}),
-				/* @__PURE__ */ p("div", {
+				/* @__PURE__ */ v("div", {
 					className: "flex flex-wrap items-center gap-2 text-xs text-neutral",
 					children: [
-						/* @__PURE__ */ f("span", {
+						/* @__PURE__ */ _("span", {
 							className: "font-mono uppercase text-[10px] px-1.5 py-0.5 bg-surface-hover rounded shrink-0",
 							children: t.protocol
 						}),
-						/* @__PURE__ */ f("span", {
+						/* @__PURE__ */ _("span", {
 							className: "truncate",
 							children: t.model
 						}),
-						n && /* @__PURE__ */ p(d, { children: [
-							/* @__PURE__ */ f("span", {
+						n && /* @__PURE__ */ v(g, { children: [
+							/* @__PURE__ */ _("span", {
 								className: "text-text-disabled",
 								children: "|"
 							}),
-							/* @__PURE__ */ p("span", {
+							/* @__PURE__ */ v("span", {
 								className: "shrink-0",
 								children: [n.invocationsLast24h, " inv/24h"]
 							}),
-							/* @__PURE__ */ p("span", {
+							/* @__PURE__ */ v("span", {
 								className: "shrink-0",
 								children: [n.avgLatencyMs, "ms avg"]
 							})
 						] }),
-						!n && t.avgLatencyMs != null && /* @__PURE__ */ p(d, { children: [
-							/* @__PURE__ */ f("span", {
+						!n && t.avgLatencyMs != null && /* @__PURE__ */ v(g, { children: [
+							/* @__PURE__ */ _("span", {
 								className: "text-text-disabled",
 								children: "|"
 							}),
-							/* @__PURE__ */ p("span", {
+							/* @__PURE__ */ v("span", {
 								className: "shrink-0",
 								children: [t.invocationsLast24h ?? 0, " inv/24h"]
 							}),
-							/* @__PURE__ */ p("span", {
+							/* @__PURE__ */ v("span", {
 								className: "shrink-0",
 								children: [t.avgLatencyMs, "ms avg"]
 							})
 						] })
 					]
 				}),
-				t.tools.length > 0 && /* @__PURE__ */ p("div", {
+				t.tools.length > 0 && /* @__PURE__ */ v("div", {
 					className: "flex flex-wrap gap-1 mt-2",
-					children: [t.tools.slice(0, 4).map((e) => /* @__PURE__ */ f("span", {
+					children: [t.tools.slice(0, 4).map((e) => /* @__PURE__ */ _("span", {
 						className: "text-[10px] px-1.5 py-0.5 bg-surface-hover text-text-secondary rounded font-mono",
 						children: e
-					}, e)), t.tools.length > 4 && /* @__PURE__ */ p("span", {
+					}, e)), t.tools.length > 4 && /* @__PURE__ */ v("span", {
 						className: "text-[10px] px-1.5 py-0.5 text-text-tertiary",
 						children: ["+", t.tools.length - 4]
 					})]
@@ -432,22 +435,22 @@ function k({ agent: t, metrics: n, selected: r, onClick: i }) {
 }
 //#endregion
 //#region src/components/agents/components/GuardrailBadge.tsx
-function A({ guardrails: t, className: n, compact: r }) {
-	return t.length === 0 ? /* @__PURE__ */ f("span", {
+function F({ guardrails: t, className: n, compact: r }) {
+	return t.length === 0 ? /* @__PURE__ */ _("span", {
 		className: e("text-[10px] text-text-tertiary italic", n),
 		children: "No guardrails"
-	}) : r ? /* @__PURE__ */ p("span", {
+	}) : r ? /* @__PURE__ */ v("span", {
 		className: e("inline-flex items-center gap-1 text-[10px]", n),
-		children: [/* @__PURE__ */ f("span", {
+		children: [/* @__PURE__ */ _("span", {
 			className: "text-warning-fg",
 			children: "🛡️"
-		}), /* @__PURE__ */ f("span", {
+		}), /* @__PURE__ */ _("span", {
 			className: "text-text-secondary",
 			children: t.length
 		})]
-	}) : /* @__PURE__ */ f("div", {
+	}) : /* @__PURE__ */ _("div", {
 		className: e("flex flex-wrap gap-1", n),
-		children: t.map((e) => /* @__PURE__ */ p("span", {
+		children: t.map((e) => /* @__PURE__ */ v("span", {
 			className: "inline-flex items-center gap-0.5 text-[10px] px-1.5 py-0.5 bg-warning-bg border border-warning-border text-warning-fg rounded font-mono",
 			children: ["🛡️ ", e]
 		}, e))
@@ -455,82 +458,82 @@ function A({ guardrails: t, className: n, compact: r }) {
 }
 //#endregion
 //#region src/components/agents/AgentsDashboardPage.tsx
-function j({ onAgentClick: n, className: r }) {
-	let { agents: i, metrics: a, agentsSource: o, metricsSource: s, error: c } = T(), l = o === "fixture" || s === "fixture", u = i.filter((e) => e.status === "healthy").length, d = i.filter((e) => e.status === "degraded").length, m = i.filter((e) => e.status === "offline").length, h = i.reduce((e, t) => e + (t.invocationsLast24h ?? 0), 0), g = i.filter((e) => e.avgLatencyMs).length > 0 ? Math.round(i.reduce((e, t) => e + (t.avgLatencyMs ?? 0), 0) / i.filter((e) => e.avgLatencyMs).length) : 0, _ = [...new Set(i.flatMap((e) => e.guardrails))];
-	return /* @__PURE__ */ p("div", {
+function I({ onAgentClick: t, className: r }) {
+	let { agents: i, metrics: a, agentsSource: o, metricsSource: s, error: c } = A(), l = o === "fixture" || s === "fixture", u = i.filter((e) => e.status === "healthy").length, d = i.filter((e) => e.status === "degraded").length, f = i.filter((e) => e.status === "offline").length, p = i.reduce((e, t) => e + (t.invocationsLast24h ?? 0), 0), m = i.filter((e) => e.avgLatencyMs).length > 0 ? Math.round(i.reduce((e, t) => e + (t.avgLatencyMs ?? 0), 0) / i.filter((e) => e.avgLatencyMs).length) : 0, h = [...new Set(i.flatMap((e) => e.guardrails))];
+	return /* @__PURE__ */ v("div", {
 		className: e("space-y-6", r),
 		children: [
-			l && /* @__PURE__ */ f(t, {
+			l && /* @__PURE__ */ _(n, {
 				variant: "warning",
 				title: "Sample data",
 				"data-testid": "agents-fixture-banner",
 				children: c ? `The agent registry could not be reached (${c}). The figures below are built-in sample data, not your fleet.` : "No agent registry is configured, so the figures below are built-in sample data, not your fleet."
 			}),
-			/* @__PURE__ */ p("div", {
+			/* @__PURE__ */ v("div", {
 				className: "grid grid-cols-2 md:grid-cols-5 gap-3",
 				children: [
-					/* @__PURE__ */ f(M, {
+					/* @__PURE__ */ _(L, {
 						label: "Total Agents",
 						value: i.length
 					}),
-					/* @__PURE__ */ f(M, {
+					/* @__PURE__ */ _(L, {
 						label: "Healthy",
 						value: u,
 						color: "emerald"
 					}),
-					/* @__PURE__ */ f(M, {
+					/* @__PURE__ */ _(L, {
 						label: "Degraded",
 						value: d,
 						color: "amber"
 					}),
-					/* @__PURE__ */ f(M, {
+					/* @__PURE__ */ _(L, {
 						label: "Offline",
-						value: m,
+						value: f,
 						color: "red"
 					}),
-					/* @__PURE__ */ f(M, {
+					/* @__PURE__ */ _(L, {
 						label: "Invocations (24h)",
-						value: h
+						value: p
 					})
 				]
 			}),
-			/* @__PURE__ */ p("div", {
+			/* @__PURE__ */ v("div", {
 				className: "flex items-center justify-between px-1",
-				children: [/* @__PURE__ */ p("div", {
+				children: [/* @__PURE__ */ v("div", {
 					className: "text-xs text-neutral",
 					children: [
 						"Avg latency: ",
-						/* @__PURE__ */ p("span", {
+						/* @__PURE__ */ v("span", {
 							className: "font-medium text-text-primary",
-							children: [g, "ms"]
+							children: [m, "ms"]
 						}),
 						" · ",
 						"Metrics tracked: ",
-						/* @__PURE__ */ p("span", {
+						/* @__PURE__ */ v("span", {
 							className: "font-medium text-text-primary",
 							children: [a.length, " agents"]
 						})
 					]
-				}), /* @__PURE__ */ f(A, { guardrails: _ })]
+				}), /* @__PURE__ */ _(F, { guardrails: h })]
 			}),
-			/* @__PURE__ */ f("div", {
+			/* @__PURE__ */ _("div", {
 				className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4",
-				children: i.map((e) => /* @__PURE__ */ f(k, {
+				children: i.map((e) => /* @__PURE__ */ _(P, {
 					agent: e,
 					metrics: a.find((t) => t.agentId === e.id),
-					onClick: () => n?.(e.id)
+					onClick: () => t?.(e.id)
 				}, e.id))
 			})
 		]
 	});
 }
-function M({ label: t, value: n, color: r }) {
-	return /* @__PURE__ */ p("div", {
+function L({ label: t, value: n, color: r }) {
+	return /* @__PURE__ */ v("div", {
 		className: "border border-border rounded-lg p-3 bg-surface",
-		children: [/* @__PURE__ */ f("div", {
+		children: [/* @__PURE__ */ _("div", {
 			className: "text-[10px] uppercase text-text-tertiary mb-1",
 			children: t
-		}), /* @__PURE__ */ f("div", {
+		}), /* @__PURE__ */ _("div", {
 			className: e("text-xl font-semibold", r === "emerald" ? "text-success-fg" : r === "amber" ? "text-warning-fg" : r === "red" ? "text-danger-fg" : "text-text-primary"),
 			children: n
 		})]
@@ -538,102 +541,102 @@ function M({ label: t, value: n, color: r }) {
 }
 //#endregion
 //#region src/components/agents/AgentDetailPage.tsx
-function N({ agentId: t, trace: n, onBack: i, className: a }) {
-	let { getAgent: o, getMetrics: s } = T(), c = o(t), l = s(t);
-	return c ? /* @__PURE__ */ p("div", {
-		className: e("space-y-6", a),
+function ee({ agentId: t, trace: n, onBack: r, className: i }) {
+	let { getAgent: a, getMetrics: o } = A(), c = a(t), l = o(t);
+	return c ? /* @__PURE__ */ v("div", {
+		className: e("space-y-6", i),
 		children: [
-			/* @__PURE__ */ p("div", {
+			/* @__PURE__ */ v("div", {
 				className: "flex items-start justify-between",
-				children: [/* @__PURE__ */ p("div", { children: [
-					i && /* @__PURE__ */ f("button", {
+				children: [/* @__PURE__ */ v("div", { children: [
+					r && /* @__PURE__ */ _("button", {
 						"data-ui-part": "",
 						className: "text-xs text-info-fg hover:underline mb-2 block",
-						onClick: i,
+						onClick: r,
 						children: "← Back"
 					}),
-					/* @__PURE__ */ p("div", {
+					/* @__PURE__ */ v("div", {
 						className: "flex items-center gap-3",
-						children: [/* @__PURE__ */ f("span", {
+						children: [/* @__PURE__ */ _("span", {
 							className: "text-2xl",
 							children: "🤖"
-						}), /* @__PURE__ */ p("div", { children: [/* @__PURE__ */ f("h2", {
+						}), /* @__PURE__ */ v("div", { children: [/* @__PURE__ */ _("h2", {
 							className: "text-lg font-semibold text-text-primary",
 							children: c.name
-						}), /* @__PURE__ */ f("div", {
+						}), /* @__PURE__ */ _("div", {
 							className: "text-xs text-neutral font-mono",
 							children: c.id
 						})] })]
 					}),
-					c.description && /* @__PURE__ */ f("p", {
+					c.description && /* @__PURE__ */ _("p", {
 						className: "text-sm text-text-secondary mt-2",
 						children: c.description
 					})
-				] }), /* @__PURE__ */ f(F, { status: c.status })]
+				] }), /* @__PURE__ */ _(te, { status: c.status })]
 			}),
-			/* @__PURE__ */ p("div", {
+			/* @__PURE__ */ v("div", {
 				className: "grid grid-cols-1 md:grid-cols-2 gap-4",
 				children: [
-					/* @__PURE__ */ p(I, {
+					/* @__PURE__ */ v(z, {
 						title: "Configuration",
 						children: [
-							/* @__PURE__ */ f(L, {
+							/* @__PURE__ */ _(B, {
 								label: "Protocol",
 								value: c.protocol ? c.protocol.toUpperCase() : "—"
 							}),
-							/* @__PURE__ */ f(L, {
+							/* @__PURE__ */ _(B, {
 								label: "Model",
 								value: c.model
 							}),
-							/* @__PURE__ */ f(L, {
+							/* @__PURE__ */ _(B, {
 								label: "Endpoint",
 								value: c.endpoint,
 								mono: !0
 							})
 						]
 					}),
-					/* @__PURE__ */ f(I, {
+					/* @__PURE__ */ _(z, {
 						title: "Tools",
-						children: /* @__PURE__ */ f("div", {
+						children: /* @__PURE__ */ _("div", {
 							className: "flex flex-wrap gap-1",
-							children: (Array.isArray(c.tools) ? c.tools : []).map((e) => /* @__PURE__ */ f("span", {
+							children: (Array.isArray(c.tools) ? c.tools : []).map((e) => /* @__PURE__ */ _("span", {
 								className: "text-[11px] px-2 py-0.5 bg-surface-hover rounded font-mono text-text-primary",
 								children: e
 							}, e))
 						})
 					}),
-					/* @__PURE__ */ f(I, {
+					/* @__PURE__ */ _(z, {
 						title: "Guardrails",
-						children: /* @__PURE__ */ f(A, { guardrails: c.guardrails })
+						children: /* @__PURE__ */ _(F, { guardrails: c.guardrails })
 					}),
-					l && /* @__PURE__ */ p(I, {
+					l && /* @__PURE__ */ v(z, {
 						title: "Metrics (24h)",
 						children: [
-							/* @__PURE__ */ f(L, {
+							/* @__PURE__ */ _(B, {
 								label: "Invocations",
 								value: String(l.invocationsLast24h)
 							}),
-							/* @__PURE__ */ f(L, {
+							/* @__PURE__ */ _(B, {
 								label: "Errors",
 								value: String(l.errorsLast24h)
 							}),
-							/* @__PURE__ */ f(L, {
+							/* @__PURE__ */ _(B, {
 								label: "Avg Latency",
 								value: `${l.avgLatencyMs}ms`
 							}),
-							/* @__PURE__ */ f(L, {
+							/* @__PURE__ */ _(B, {
 								label: "P99 Latency",
 								value: `${l.p99LatencyMs}ms`
 							}),
-							/* @__PURE__ */ f(L, {
+							/* @__PURE__ */ _(B, {
 								label: "Tokens In",
-								value: P(l.tokensInLast24h)
+								value: R(l.tokensInLast24h)
 							}),
-							/* @__PURE__ */ f(L, {
+							/* @__PURE__ */ _(B, {
 								label: "Tokens Out",
-								value: P(l.tokensOutLast24h)
+								value: R(l.tokensOutLast24h)
 							}),
-							/* @__PURE__ */ f(L, {
+							/* @__PURE__ */ _(B, {
 								label: "Guardrail Blocks",
 								value: String(l.guardrailBlocksLast24h)
 							})
@@ -641,29 +644,29 @@ function N({ agentId: t, trace: n, onBack: i, className: a }) {
 					})
 				]
 			}),
-			n && /* @__PURE__ */ p("div", { children: [/* @__PURE__ */ f("h3", {
+			n && /* @__PURE__ */ v("div", { children: [/* @__PURE__ */ _("h3", {
 				className: "text-sm font-medium text-text-primary mb-2",
 				children: "Recent Trace"
-			}), /* @__PURE__ */ f(r, { trace: n })] })
+			}), /* @__PURE__ */ _(s, { trace: n })] })
 		]
-	}) : /* @__PURE__ */ p("div", {
-		className: e("text-center py-12", a),
-		children: [/* @__PURE__ */ p("div", {
+	}) : /* @__PURE__ */ v("div", {
+		className: e("text-center py-12", i),
+		children: [/* @__PURE__ */ v("div", {
 			className: "text-text-tertiary text-sm",
 			children: ["Agent not found: ", t]
-		}), i && /* @__PURE__ */ f("button", {
+		}), r && /* @__PURE__ */ _("button", {
 			"data-ui-part": "",
 			className: "mt-2 text-xs text-info-fg hover:underline",
-			onClick: i,
+			onClick: r,
 			children: "Back to dashboard"
 		})]
 	});
 }
-function P(e) {
+function R(e) {
 	return typeof e == "number" && Number.isFinite(e) ? e.toLocaleString() : "—";
 }
-function F({ status: t }) {
-	return /* @__PURE__ */ f("span", {
+function te({ status: t }) {
+	return /* @__PURE__ */ _("span", {
 		className: e("text-xs font-medium px-2.5 py-1 rounded-full", {
 			healthy: "bg-success-bg text-success-fg",
 			degraded: "bg-warning-bg text-warning-fg",
@@ -673,22 +676,22 @@ function F({ status: t }) {
 		children: t
 	});
 }
-function I({ title: e, children: t }) {
-	return /* @__PURE__ */ p("div", {
+function z({ title: e, children: t }) {
+	return /* @__PURE__ */ v("div", {
 		className: "border border-border rounded-lg p-4 bg-surface",
-		children: [/* @__PURE__ */ f("h4", {
+		children: [/* @__PURE__ */ _("h4", {
 			className: "text-xs font-medium text-neutral uppercase mb-3",
 			children: e
 		}), t]
 	});
 }
-function L({ label: t, value: n, mono: r }) {
-	return /* @__PURE__ */ p("div", {
+function B({ label: t, value: n, mono: r }) {
+	return /* @__PURE__ */ v("div", {
 		className: "flex items-baseline justify-between py-1 text-[12px]",
-		children: [/* @__PURE__ */ f("span", {
+		children: [/* @__PURE__ */ _("span", {
 			className: "text-neutral",
 			children: t
-		}), /* @__PURE__ */ f("span", {
+		}), /* @__PURE__ */ _("span", {
 			className: e("text-text-primary", r && "font-mono text-[11px] break-all text-right max-w-[60%]"),
 			children: n
 		})]
@@ -696,7 +699,7 @@ function L({ label: t, value: n, mono: r }) {
 }
 //#endregion
 //#region src/components/agents/components/AgentFlowCanvas.tsx
-function R(e, t) {
+function ne(e, t) {
 	let n = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Map();
 	for (let t of e) n.set(t.id, 0), r.set(t.id, 0);
 	for (let e of t) n.set(e.from, (n.get(e.from) ?? 0) + 1), r.set(e.to, (r.get(e.to) ?? 0) + 1);
@@ -731,7 +734,7 @@ function R(e, t) {
 	}
 	return a;
 }
-function z(e, t) {
+function re(e, t) {
 	let n = new Set(t.map((e) => e.id));
 	return e.filter((e) => n.has(e.from) && n.has(e.to)).map((e, n) => {
 		let r = t.find((t) => t.id === e.from)?.protocol === "a2a";
@@ -751,7 +754,7 @@ function z(e, t) {
 				fontWeight: 500
 			},
 			markerEnd: {
-				type: g.ArrowClosed,
+				type: x.ArrowClosed,
 				width: 16,
 				height: 16,
 				color: r ? "var(--color-info)" : "var(--color-text-tertiary)"
@@ -759,12 +762,12 @@ function z(e, t) {
 		};
 	});
 }
-var ee = [];
-function B({ agents: t, edges: n = ee, onAgentClick: r, className: i }) {
-	let a = c(() => R(t, n), [t, n]), o = c(() => z(n, t), [n, t]);
-	return /* @__PURE__ */ f("div", {
+var ie = [];
+function ae({ agents: t, edges: n = ie, onAgentClick: r, className: i }) {
+	let a = p(() => ne(t, n), [t, n]), o = p(() => re(n, t), [n, t]);
+	return /* @__PURE__ */ _("div", {
 		className: e("w-full h-[500px]", i),
-		children: /* @__PURE__ */ p(_, {
+		children: /* @__PURE__ */ v(S, {
 			nodes: a,
 			edges: o,
 			onNodeClick: (e, t) => {
@@ -773,17 +776,17 @@ function B({ agents: t, edges: n = ee, onAgentClick: r, className: i }) {
 			fitView: !0,
 			fitViewOptions: { padding: .3 },
 			proOptions: { hideAttribution: !0 },
-			children: [/* @__PURE__ */ f(m, {
+			children: [/* @__PURE__ */ _(y, {
 				gap: 20,
 				size: 1,
 				color: "var(--color-border)"
-			}), /* @__PURE__ */ f(h, { showInteractive: !1 })]
+			}), /* @__PURE__ */ _(b, { showInteractive: !1 })]
 		})
 	});
 }
 //#endregion
 //#region src/components/agents/AgentFlowPage.tsx
-var te = [
+var oe = [
 	{
 		from: "orgiq-supervisor",
 		to: "orgiq-search"
@@ -809,16 +812,16 @@ var te = [
 		to: "orgiq-scoring"
 	}
 ];
-function ne({ edges: t = te, onAgentClick: n, className: r }) {
-	let { agents: i } = T(), a = i.filter((e) => e.protocol === "a2a"), o = i.filter((e) => e.protocol === "direct");
-	return /* @__PURE__ */ p("div", {
+function se({ edges: t = oe, onAgentClick: n, className: r }) {
+	let { agents: i } = A(), a = i.filter((e) => e.protocol === "a2a"), o = i.filter((e) => e.protocol === "direct");
+	return /* @__PURE__ */ v("div", {
 		className: e("space-y-4", r),
-		children: [/* @__PURE__ */ p("div", {
+		children: [/* @__PURE__ */ v("div", {
 			className: "flex items-center justify-between",
-			children: [/* @__PURE__ */ p("div", { children: [/* @__PURE__ */ f("h2", {
+			children: [/* @__PURE__ */ v("div", { children: [/* @__PURE__ */ _("h2", {
 				className: "text-lg font-semibold text-text-primary",
 				children: "Agent Flow (A2A)"
-			}), /* @__PURE__ */ p("p", {
+			}), /* @__PURE__ */ v("p", {
 				className: "text-xs text-neutral",
 				children: [
 					a.length,
@@ -829,19 +832,19 @@ function ne({ edges: t = te, onAgentClick: n, className: r }) {
 					t.length,
 					" connections"
 				]
-			})] }), /* @__PURE__ */ p("div", {
+			})] }), /* @__PURE__ */ v("div", {
 				className: "flex items-center gap-3 text-[10px] text-neutral",
-				children: [/* @__PURE__ */ p("span", {
+				children: [/* @__PURE__ */ v("span", {
 					className: "flex items-center gap-1",
-					children: [/* @__PURE__ */ f("span", { className: "w-3 h-0.5 bg-info inline-block" }), " A2A (animated)"]
-				}), /* @__PURE__ */ p("span", {
+					children: [/* @__PURE__ */ _("span", { className: "w-3 h-0.5 bg-info inline-block" }), " A2A (animated)"]
+				}), /* @__PURE__ */ v("span", {
 					className: "flex items-center gap-1",
-					children: [/* @__PURE__ */ f("span", { className: "w-3 h-0.5 bg-surface-emphasis inline-block" }), " Direct"]
+					children: [/* @__PURE__ */ _("span", { className: "w-3 h-0.5 bg-surface-emphasis inline-block" }), " Direct"]
 				})]
 			})]
-		}), /* @__PURE__ */ f("div", {
+		}), /* @__PURE__ */ _("div", {
 			className: "border border-border rounded-lg overflow-hidden",
-			children: /* @__PURE__ */ f(B, {
+			children: /* @__PURE__ */ _(ae, {
 				agents: i,
 				edges: t,
 				onAgentClick: n
@@ -850,7 +853,7 @@ function ne({ edges: t = te, onAgentClick: n, className: r }) {
 	});
 }
 //#endregion
-//#region src/components/agents/hooks/useAgUiStream.ts
+//#region src/components/agents/jsonPatch.ts
 function V(e, t) {
 	let n = e;
 	for (let e of t) {
@@ -872,7 +875,7 @@ function U(e, t) {
 function W(e) {
 	return !e || e === "/" ? [] : e.replace(/^\//, "").split("/").map((e) => e.replace(/~1/g, "/").replace(/~0/g, "~"));
 }
-function re(e, t) {
+function ce(e, t) {
 	let n = e;
 	for (let e of t) try {
 		let t = W(e.path);
@@ -906,198 +909,233 @@ function re(e, t) {
 	}
 	return n;
 }
-function G() {
+//#endregion
+//#region src/components/agents/agUiConversation.ts
+var G = {
+	messages: [],
+	openMessageId: null,
+	state: void 0,
+	threadId: null,
+	runId: null,
+	isStreaming: !1,
+	error: null
+};
+function K() {
 	return `msg-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
-function K({ url: e, threadId: t, headers: n, extraBody: r, onEvent: i }) {
-	let [o, c] = u([]), [d, f] = u(""), [p, m] = u([]), [h, g] = u(void 0), [_, v] = u(t ?? null), [y, b] = u(null), [x, S] = u(!1), [C, w] = u(null), T = l(null), E = l(null), D = l(""), O = l([]), k = l(!1), A = l(/* @__PURE__ */ new Set()), j = a((e) => {
-		c((t) => {
-			let n = t.findIndex((e) => e.id === E.current);
-			if (n === -1) return t;
-			let r = [...t];
-			return r[n] = e(r[n]), r;
-		});
-	}, []), M = a((e, t) => {
-		O.current = O.current.map((n) => n.id === e ? t(n) : n), m((n) => n.map((n) => n.id === e ? t(n) : n)), c((n) => n.map((n) => ({
-			...n,
-			toolCalls: n.toolCalls.map((n) => n.id === e ? t(n) : n)
-		})));
-	}, []), N = a(() => {
-		E.current = null, D.current = "";
-		let e = (e) => e.status === "streaming" ? {
-			...e,
-			status: "error",
-			endedAt: e.endedAt ?? Date.now()
-		} : e;
-		O.current = O.current.map(e), S(!1), f(""), m((t) => t.map(e)), c((t) => t.map((t) => {
-			let n = t.toolCalls.map(e);
-			return t.isStreaming || n.some((e, n) => e !== t.toolCalls[n]) ? {
-				...t,
+function q({ messages: e, openMessageId: t }) {
+	return e.find((e) => e.id === t)?.content ?? "";
+}
+function J({ messages: e }) {
+	return e.flatMap((e) => e.toolCalls.filter((e) => e.status === "streaming"));
+}
+var Y = (e, t, n) => t === null ? e : {
+	...e,
+	messages: e.messages.map((e) => e.id === t ? n(e) : e)
+}, X = (e, t, n) => ({
+	...e,
+	messages: e.messages.map((e) => e.toolCalls.some((e) => e.id === t) ? {
+		...e,
+		toolCalls: e.toolCalls.map((e) => e.id === t ? n(e) : e)
+	} : e)
+});
+function Z({ messages: e, openMessageId: t }, n) {
+	let r = e.find((e) => e.id === n);
+	return r ? r.isStreaming ? r.id : null : t;
+}
+var Q = (e, t, n) => Y(e, t, (e) => ({
+	...e,
+	content: e.content + n
+})), le = (e, t) => ({
+	...Y(e, t, (e) => ({
+		...e,
+		isStreaming: !1
+	})),
+	openMessageId: e.openMessageId === t ? null : e.openMessageId
+});
+function $(e, t = Date.now()) {
+	return {
+		...e,
+		openMessageId: null,
+		isStreaming: !1,
+		messages: e.messages.map((e) => {
+			let n = e.toolCalls.some((e) => e.status === "streaming");
+			return !e.isStreaming && !n ? e : {
+				...e,
 				isStreaming: !1,
-				toolCalls: n
-			} : t;
-		}));
-	}, []), P = a((e) => {
-		switch (i?.(e), e.type) {
-			case "RUN_STARTED":
-				v(e.threadId), b(e.runId);
-				break;
-			case "RUN_FINISHED":
-				k.current = !0, N();
-				break;
-			case "RUN_ERROR":
-				k.current = !0, w(e.message), N();
-				break;
-			case "STEP_STARTED":
-			case "STEP_FINISHED": break;
-			case "TEXT_MESSAGE_START": {
-				let t = e.messageId ?? G();
-				if (A.current.has(t)) break;
-				A.current.add(t), E.current = t, D.current = "", O.current = [];
-				let n = e.role;
-				c((e) => e.some((e) => e.id === t) ? e : [...e, {
-					id: t,
-					role: n,
-					content: "",
-					isStreaming: !0,
-					toolCalls: []
-				}]);
-				break;
-			}
-			case "TEXT_MESSAGE_CONTENT": {
-				D.current += e.delta;
-				let t = D.current;
-				f(t), j((e) => ({
+				toolCalls: e.toolCalls.map((e) => e.status === "streaming" ? {
 					...e,
-					content: t
-				}));
-				break;
-			}
-			case "TEXT_MESSAGE_END":
-				j((e) => ({
-					...e,
-					isStreaming: !1
-				})), f(""), E.current = null;
-				break;
-			case "TEXT_MESSAGE_CHUNK": {
-				let t = e.messageId ?? E.current ?? G();
-				if (E.current !== t) {
-					E.current = t, D.current = "", O.current = [];
-					let n = e.role ?? "assistant";
-					c((e) => [...e, {
-						id: t,
-						role: n,
-						content: "",
-						isStreaming: !0,
-						toolCalls: []
-					}]);
-				}
-				if (e.delta) {
-					D.current += e.delta;
-					let t = D.current;
-					f(t), j((e) => ({
-						...e,
-						content: t
-					}));
-				}
-				break;
-			}
-			case "TOOL_CALL_START": {
-				let t = {
-					id: e.toolCallId,
-					name: e.toolCallName,
-					args: "",
-					status: "streaming",
-					startedAt: Date.now(),
-					parentMessageId: e.parentMessageId
-				};
-				O.current = [...O.current, t], m((e) => [...e, t]), E.current && c((e) => e.map((e) => e.id === E.current ? {
-					...e,
-					toolCalls: [...e.toolCalls, t]
-				} : e));
-				break;
-			}
-			case "TOOL_CALL_ARGS":
-				M(e.toolCallId, (t) => ({
-					...t,
-					args: t.args + e.delta
-				}));
-				break;
-			case "TOOL_CALL_END":
-				M(e.toolCallId, (e) => ({
-					...e,
-					status: "completed",
-					endedAt: Date.now()
-				})), m((t) => t.filter((t) => t.id !== e.toolCallId));
-				break;
-			case "TOOL_CALL_RESULT":
-				M(e.toolCallId, (t) => ({
-					...t,
-					result: e.content
-				}));
-				break;
-			case "TOOL_CALL_CHUNK": {
-				let t = e.toolCallId;
-				if (!t) break;
-				let n = O.current.find((e) => e.id === t);
-				if (!n && e.toolCallName) {
-					let n = {
-						id: t,
-						name: e.toolCallName,
-						args: e.delta ?? "",
-						status: "streaming",
-						startedAt: Date.now(),
-						parentMessageId: e.parentMessageId
-					};
-					O.current = [...O.current, n], m((e) => [...e, n]), E.current && c((e) => e.map((e) => e.id === E.current ? {
-						...e,
-						toolCalls: [...e.toolCalls, n]
-					} : e));
-				} else n && e.delta && M(t, (t) => ({
-					...t,
-					args: t.args + (e.delta ?? "")
-				}));
-				break;
-			}
-			case "STATE_SNAPSHOT":
-				g(e.snapshot);
-				break;
-			case "STATE_DELTA":
-				g((t) => re(t, e.delta));
-				break;
-			case "MESSAGES_SNAPSHOT":
-				c(e.messages);
-				break;
-			case "ACTIVITY_SNAPSHOT":
-			case "ACTIVITY_DELTA": break;
-			case "REASONING_MESSAGE_START":
-				j((e) => ({
-					...e,
-					reasoning: ""
-				}));
-				break;
-			case "REASONING_MESSAGE_CONTENT":
-				j((t) => ({
-					...t,
-					reasoning: (t.reasoning ?? "") + e.delta
-				}));
-				break;
-			case "REASONING_MESSAGE_END": break;
-			case "REASONING_START":
-			case "REASONING_END":
-			case "REASONING_MESSAGE_CHUNK":
-			case "REASONING_ENCRYPTED_VALUE": break;
-			case "RAW":
-			case "CUSTOM":
-			case "META_EVENT": break;
-			default: console.warn("[useAgUiStream] Unhandled event type:", e.type);
+					status: "error",
+					endedAt: e.endedAt ?? t
+				} : e)
+			};
+		})
+	};
+}
+function ue(e, t) {
+	return {
+		...e,
+		messages: t,
+		openMessageId: t.filter((e) => e.isStreaming).at(-1)?.id ?? null
+	};
+}
+function de(e, t, n) {
+	let r = e.messages.find((e) => e.id === t);
+	return r && (r.isStreaming || r.content !== "") ? e : {
+		...e,
+		openMessageId: t,
+		messages: r ? e.messages.map((e) => e === r ? {
+			...e,
+			isStreaming: !0
+		} : e) : [...e.messages, {
+			id: t,
+			role: n,
+			content: "",
+			isStreaming: !0,
+			toolCalls: []
+		}]
+	};
+}
+function fe(e, t) {
+	let { messages: n, openMessageId: r } = e;
+	if (n.some((e) => e.toolCalls.some((e) => e.id === t.id))) return e;
+	let i = n.at(-1), a = n.find((e) => e.id === t.parentMessageId) ?? n.find((e) => e.id === r) ?? (t.parentMessageId === void 0 && i?.role === "assistant" ? i : void 0);
+	return a ? Y(e, a.id, (e) => ({
+		...e,
+		toolCalls: [...e.toolCalls, t]
+	})) : {
+		...e,
+		messages: [...n, {
+			id: t.parentMessageId ?? `tools-${t.id}`,
+			role: "assistant",
+			content: "",
+			isStreaming: !1,
+			toolCalls: [t]
+		}]
+	};
+}
+function pe(e) {
+	let t = e;
+	if (typeof t == "string" && t.trimStart().startsWith("{")) try {
+		t = JSON.parse(t);
+	} catch {
+		return null;
+	}
+	if (typeof t != "object" || !t) return null;
+	let { refused: n, error: r } = t;
+	return typeof n == "string" ? {
+		status: "error",
+		refusal: n
+	} : typeof r == "string" ? {
+		status: "error",
+		failure: r
+	} : null;
+}
+function me(e, t) {
+	let n = t.timestamp ?? Date.now();
+	switch (t.type) {
+		case "RUN_STARTED": return {
+			...e,
+			threadId: t.threadId,
+			runId: t.runId,
+			isStreaming: !0,
+			error: null
+		};
+		case "RUN_FINISHED": return $(e, n);
+		case "RUN_ERROR": return {
+			...$(e, n),
+			error: t.message
+		};
+		case "TEXT_MESSAGE_START": return de(e, t.messageId ?? K(), t.role);
+		case "TEXT_MESSAGE_CONTENT": return Q(e, Z(e, t.messageId), t.delta);
+		case "TEXT_MESSAGE_END": return le(e, Z(e, t.messageId));
+		case "TEXT_MESSAGE_CHUNK": {
+			let n = t.messageId ?? e.openMessageId ?? K(), r = n === e.openMessageId ? e : de(le(e, e.openMessageId), n, t.role ?? "assistant");
+			return t.delta ? Q(r, Z(r, n), t.delta) : r;
 		}
-	}, [
-		i,
-		j,
-		M,
-		N
-	]), F = a((e) => {
+		case "TOOL_CALL_START": return fe(e, {
+			id: t.toolCallId,
+			name: t.toolCallName,
+			args: "",
+			status: "streaming",
+			startedAt: n,
+			parentMessageId: t.parentMessageId
+		});
+		case "TOOL_CALL_ARGS": return X(e, t.toolCallId, (e) => e.status === "streaming" ? {
+			...e,
+			args: e.args + t.delta
+		} : e);
+		case "TOOL_CALL_END": return X(e, t.toolCallId, (e) => e.status === "streaming" ? {
+			...e,
+			status: "completed",
+			endedAt: n
+		} : e);
+		case "TOOL_CALL_RESULT": return X(e, t.toolCallId, (e) => ({
+			...e,
+			...e.status === "streaming" ? {
+				status: "completed",
+				endedAt: n
+			} : null,
+			result: t.content,
+			...pe(t.content)
+		}));
+		case "TOOL_CALL_CHUNK": {
+			let { toolCallId: r, toolCallName: i, delta: a = "" } = t;
+			return r ? X(i ? fe(e, {
+				id: r,
+				name: i,
+				args: "",
+				status: "streaming",
+				startedAt: n,
+				parentMessageId: t.parentMessageId
+			}) : e, r, (e) => ({
+				...e,
+				args: e.args + a
+			})) : e;
+		}
+		case "STATE_SNAPSHOT": return {
+			...e,
+			state: t.snapshot
+		};
+		case "STATE_DELTA": return {
+			...e,
+			state: ce(e.state, t.delta)
+		};
+		case "MESSAGES_SNAPSHOT": return ue(e, t.messages);
+		case "REASONING_MESSAGE_START": return Y(e, Z(e, t.messageId), (e) => ({
+			...e,
+			reasoning: ""
+		}));
+		case "REASONING_MESSAGE_CONTENT": return Y(e, Z(e, t.messageId), (e) => ({
+			...e,
+			reasoning: (e.reasoning ?? "") + t.delta
+		}));
+		case "STEP_STARTED":
+		case "STEP_FINISHED":
+		case "ACTIVITY_SNAPSHOT":
+		case "ACTIVITY_DELTA":
+		case "REASONING_MESSAGE_END":
+		case "REASONING_START":
+		case "REASONING_END":
+		case "REASONING_MESSAGE_CHUNK":
+		case "REASONING_ENCRYPTED_VALUE":
+		case "RAW":
+		case "CUSTOM":
+		case "META_EVENT": return e;
+		default: return console.warn("[applyAgUiEvent] Unhandled event type:", t.type), e;
+	}
+}
+//#endregion
+//#region src/components/agents/hooks/useAgUiStream.ts
+function he({ url: e, threadId: t, headers: n, extraBody: r, onEvent: i }) {
+	let [a, o] = h(() => ({
+		...G,
+		threadId: t ?? null
+	})), s = m(a), c = l((e) => {
+		s.current = e(s.current), o(s.current);
+	}, []), u = m(null), f = m(!1), g = l((e) => {
+		i?.(e), (e.type === "RUN_FINISHED" || e.type === "RUN_ERROR") && (f.current = !0), c((t) => me(t, e));
+	}, [i, c]), _ = l((e) => {
 		let t = [], n = e.split("\n"), r = "";
 		for (let e of n) {
 			if (e === "" || e.startsWith(":")) {
@@ -1112,22 +1150,27 @@ function K({ url: e, threadId: t, headers: n, extraBody: r, onEvent: i }) {
 			e.startsWith("data: ") && (r += e.slice(6));
 		}
 		return t;
-	}, []), I = a(() => {
-		T.current?.abort(), T.current = null, N(), m([]);
-	}, [N]), L = a(async (t, i) => {
-		T.current?.abort(), N();
-		let a = new AbortController();
-		T.current = a, k.current = !1, w(null), S(!0);
-		let o = {
-			id: G(),
+	}, []), v = l(() => {
+		u.current?.abort(), u.current = null, c((e) => $(e));
+	}, [c]), y = l(async (t, i) => {
+		u.current?.abort();
+		let a = $(s.current), o = a.threadId, l = new AbortController();
+		u.current = l, f.current = !1;
+		let d = {
+			id: K(),
 			role: "user",
 			content: t,
 			isStreaming: !1,
 			toolCalls: []
 		};
-		c((e) => [...e, o]);
+		c(() => ({
+			...a,
+			error: null,
+			isStreaming: !0,
+			messages: [...a.messages, d]
+		}));
 		try {
-			let o = await fetch(e, {
+			let a = await fetch(e, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
@@ -1136,121 +1179,181 @@ function K({ url: e, threadId: t, headers: n, extraBody: r, onEvent: i }) {
 				},
 				body: JSON.stringify({
 					message: t,
-					threadId: _ ?? void 0,
+					threadId: o ?? void 0,
 					...r,
 					...i?.extraBody
 				}),
-				signal: a.signal
+				signal: l.signal
 			});
-			if (!o.ok) throw Error(`HTTP ${o.status}: ${o.statusText}`);
-			let s = o.body?.getReader();
-			if (!s) throw Error("No response body");
-			let c = new TextDecoder(), l = "";
+			if (!a.ok) throw Error(`HTTP ${a.status}: ${a.statusText}`);
+			let d = a.body?.getReader();
+			if (!d) throw Error("No response body");
+			let p = new TextDecoder(), m = "";
 			for (;;) {
-				let { done: e, value: t } = await s.read();
+				let { done: e, value: t } = await d.read();
 				if (e) break;
-				l += c.decode(t, { stream: !0 });
-				let n = l.lastIndexOf("\n\n");
+				m += p.decode(t, { stream: !0 });
+				let n = m.lastIndexOf("\n\n");
 				if (n !== -1) {
-					let e = l.slice(0, n + 2);
-					l = l.slice(n + 2);
-					for (let t of F(e)) P(t);
+					let e = m.slice(0, n + 2);
+					m = m.slice(n + 2);
+					for (let t of _(e)) g(t);
 				}
 			}
-			if (l.trim()) for (let e of F(l + "\n\n")) P(e);
-			T.current === a && (!k.current && E.current !== null && w("Stream ended before the response was complete"), N());
+			if (m.trim()) for (let e of _(m + "\n\n")) g(e);
+			if (u.current === l) {
+				let e = !f.current && s.current.openMessageId !== null;
+				c((t) => ({
+					...$(t),
+					error: e ? "Stream ended before the response was complete" : t.error
+				}));
+			}
 		} catch (e) {
 			if (e instanceof Error && e.name === "AbortError") return;
-			w(e instanceof Error ? e.message : "Stream failed"), N();
+			let t = e instanceof Error ? e.message : "Stream failed";
+			c((e) => ({
+				...$(e),
+				error: t
+			}));
 		}
 	}, [
 		e,
-		_,
 		n,
 		r,
-		F,
-		P,
-		N
-	]), R = a((e, t) => {
-		I(), v(e), b(null), c(t), f(""), m([]), w(null), D.current = "", O.current = [], E.current = null, A.current = /* @__PURE__ */ new Set(), k.current = !1;
-	}, [I]), z = a(() => {
-		T.current?.abort(), T.current = null, A.current = /* @__PURE__ */ new Set(), k.current = !1, c([]), S(!1), f(""), m([]), g(void 0), v(null), b(null), w(null), D.current = "", O.current = [], E.current = null;
-	}, []);
-	return s(() => () => T.current?.abort(), []), {
-		messages: o,
-		streamingText: d,
-		activeToolCalls: p,
-		state: h,
-		threadId: _,
-		runId: y,
-		isStreaming: x,
-		error: C,
-		sendMessage: L,
-		cancelStream: I,
-		reset: z,
-		loadHistory: R
+		_,
+		g,
+		c
+	]), b = l((e, t) => {
+		v(), f.current = !1, c((n) => ue({
+			...n,
+			threadId: e,
+			runId: null,
+			error: null
+		}, t));
+	}, [v, c]), x = l(() => {
+		u.current?.abort(), u.current = null, f.current = !1, c(() => G);
+	}, [c]);
+	return d(() => () => u.current?.abort(), []), {
+		messages: a.messages,
+		streamingText: q(a),
+		activeToolCalls: p(() => J(a), [a]),
+		state: a.state,
+		threadId: a.threadId,
+		runId: a.runId,
+		isStreaming: a.isStreaming,
+		error: a.error,
+		sendMessage: y,
+		cancelStream: v,
+		reset: x,
+		loadHistory: b
 	};
 }
 //#endregion
 //#region src/components/agents/components/ToolCallRenderer.tsx
-var ie = {
-	streaming: "⏳",
-	completed: "✓",
-	error: "✗"
+var ge = {
+	streaming: {
+		icon: "⏳",
+		box: "border-info-border bg-info-bg/50",
+		mark: "animate-pulse",
+		word: "Running"
+	},
+	completed: {
+		icon: "✓",
+		box: "border-border bg-surface-panel",
+		mark: "text-success-fg",
+		word: "Done"
+	},
+	error: {
+		icon: "✗",
+		box: "border-danger-border bg-danger-bg/50",
+		mark: "text-danger-fg",
+		word: "Failed"
+	},
+	refused: {
+		icon: "⊘",
+		box: "border-warning-border bg-warning-bg/50",
+		mark: "text-warning-fg",
+		word: "Not allowed"
+	}
 };
-function q({ toolCall: t, className: n }) {
-	let [r, i] = u(!1), a = t.endedAt == null ? null : t.endedAt - t.startedAt;
-	return /* @__PURE__ */ p("div", {
-		className: e("border rounded text-xs font-mono overflow-hidden", t.status === "streaming" && "border-info-border bg-info-bg/50", t.status === "completed" && "border-border bg-surface-panel", t.status === "error" && "border-danger-border bg-danger-bg/50", n),
-		children: [/* @__PURE__ */ p("button", {
-			"data-ui-part": "",
-			className: "flex items-center gap-2 w-full px-2 py-1.5 text-left hover:bg-surface-hover/50 transition-colors",
-			onClick: () => i(!r),
-			children: [
-				/* @__PURE__ */ f("span", {
-					className: e(t.status === "streaming" && "animate-pulse", t.status === "completed" && "text-success-fg", t.status === "error" && "text-danger-fg"),
-					children: ie[t.status]
-				}),
-				/* @__PURE__ */ f("span", {
-					className: "text-text-primary font-medium",
-					children: t.name
-				}),
-				a != null && /* @__PURE__ */ p("span", {
-					className: "text-text-tertiary ml-auto",
-					children: [a, "ms"]
-				}),
-				/* @__PURE__ */ f("span", {
-					className: "text-text-tertiary ml-1",
-					children: r ? "▾" : "▸"
-				})
-			]
-		}), r && /* @__PURE__ */ p("div", {
-			className: "px-2 pb-2 space-y-1 border-t border-border-subtle",
-			children: [t.args && /* @__PURE__ */ p("div", { children: [/* @__PURE__ */ f("div", {
-				className: "text-[10px] text-text-tertiary uppercase mt-1",
-				children: "args"
-			}), /* @__PURE__ */ f("pre", {
-				className: "text-[11px] text-text-secondary whitespace-pre-wrap break-all max-h-[100px] overflow-y-auto",
-				children: J(t.args)
-			})] }), t.result != null && /* @__PURE__ */ p("div", { children: [/* @__PURE__ */ f("div", {
-				className: "text-[10px] text-text-tertiary uppercase mt-1",
-				children: "result"
-			}), /* @__PURE__ */ f("pre", {
-				className: "text-[11px] text-text-secondary whitespace-pre-wrap break-all max-h-[100px] overflow-y-auto",
-				children: ae(t.result)
-			})] })]
-		})]
+function _e({ toolCall: t, summary: n, className: r }) {
+	let [i, o] = h(!1), s = f(), c = t.endedAt == null ? null : t.endedAt - t.startedAt, l = ge[t.refusal === void 0 ? t.status : "refused"], u = t.refusal ?? t.failure;
+	return /* @__PURE__ */ v("div", {
+		className: e("border rounded text-xs overflow-hidden", l.box, r),
+		children: [
+			/* @__PURE__ */ v("button", {
+				"data-ui-part": "",
+				type: "button",
+				"aria-expanded": i,
+				"aria-controls": i ? s : void 0,
+				className: "flex items-center gap-2 w-full px-2 py-1.5 text-left hover:bg-surface-hover/50 transition-colors",
+				onClick: () => o(!i),
+				children: [
+					/* @__PURE__ */ _("span", {
+						role: "img",
+						"aria-label": l.word,
+						title: l.word,
+						className: e("w-3 shrink-0 text-center", l.mark),
+						children: l.icon
+					}),
+					/* @__PURE__ */ _("span", {
+						className: e("min-w-0 truncate text-text-primary font-medium", n === void 0 && "font-mono"),
+						children: n ?? t.name
+					}),
+					c != null && /* @__PURE__ */ _("span", {
+						className: "text-text-tertiary ml-auto shrink-0 tabular-nums",
+						children: c < 1e3 ? `${c}ms` : a(c)
+					}),
+					/* @__PURE__ */ _("span", {
+						"aria-hidden": "true",
+						className: e("text-text-tertiary shrink-0", c == null && "ml-auto"),
+						children: i ? "▾" : "▸"
+					})
+				]
+			}),
+			u !== void 0 && /* @__PURE__ */ _("p", {
+				className: "m-0 pb-1.5 pl-7 pr-2 text-text-secondary",
+				children: u
+			}),
+			i && /* @__PURE__ */ v("div", {
+				id: s,
+				className: "px-2 pb-2 space-y-1 border-t border-border-subtle font-mono",
+				children: [
+					n !== void 0 && /* @__PURE__ */ _("div", {
+						className: "mt-1 text-text-secondary",
+						children: t.name
+					}),
+					t.args && /* @__PURE__ */ _(ve, {
+						label: "args",
+						children: ye(t.args)
+					}),
+					t.result != null && /* @__PURE__ */ _(ve, {
+						label: "result",
+						children: be(t.result)
+					})
+				]
+			})
+		]
 	});
 }
-function J(e) {
+function ve({ label: e, children: t }) {
+	return /* @__PURE__ */ v("div", { children: [/* @__PURE__ */ _("div", {
+		className: "text-[10px] text-text-tertiary uppercase mt-1",
+		children: e
+	}), /* @__PURE__ */ _("pre", {
+		className: "text-[11px] text-text-secondary whitespace-pre-wrap break-all max-h-[100px] overflow-y-auto",
+		children: t
+	})] });
+}
+function ye(e) {
 	try {
 		return JSON.stringify(JSON.parse(e), null, 2);
 	} catch {
 		return e;
 	}
 }
-function ae(e) {
-	if (typeof e == "string") return J(e);
+function be(e) {
+	if (typeof e == "string") return ye(e);
 	try {
 		return JSON.stringify(e, null, 2);
 	} catch {
@@ -1259,212 +1362,222 @@ function ae(e) {
 }
 //#endregion
 //#region src/components/agents/components/AgUiReasoningBlock.tsx
-function Y({ reasoning: t, isStreaming: n = !1, defaultOpen: r = !1, className: i }) {
-	let [a, o] = u(r);
+function xe({ reasoning: t, isStreaming: n = !1, defaultOpen: r = !1, className: i }) {
+	let [a, o] = h(r);
 	if (!t || !t.trim()) return null;
 	let s = t.split(/\s+/).filter(Boolean).length;
-	return /* @__PURE__ */ p("div", {
+	return /* @__PURE__ */ v("div", {
 		className: e("border border-dashed border-border-emphasis py-2 px-2.5 rounded max-w-full mb-1.5", i),
-		children: [/* @__PURE__ */ p("button", {
+		children: [/* @__PURE__ */ v("button", {
 			"data-ui-part": "",
 			type: "button",
 			onClick: () => o((e) => !e),
 			className: "flex items-center w-full bg-transparent border-none p-0 cursor-pointer gap-1.5 text-left",
 			children: [
-				/* @__PURE__ */ f("span", {
+				/* @__PURE__ */ _("span", {
 					className: "text-[10px] text-text-secondary select-none leading-none w-3 inline-block shrink-0",
 					children: a ? "▾" : "▸"
 				}),
-				/* @__PURE__ */ f("span", {
+				/* @__PURE__ */ _("span", {
 					className: "text-[12px] font-medium text-text-primary flex-1 select-none",
 					children: n ? "Thinking…" : "Reasoning"
 				}),
-				/* @__PURE__ */ p("span", {
+				/* @__PURE__ */ v("span", {
 					className: "text-[11px] text-text-tertiary bg-surface border border-border rounded-[10px] py-px px-[7px] select-none shrink-0",
 					children: [s, " tok"]
 				})
 			]
-		}), a && /* @__PURE__ */ f("div", {
+		}), a && /* @__PURE__ */ _("div", {
 			className: "max-h-[240px] overflow-y-auto pt-2",
-			children: /* @__PURE__ */ p("pre", {
+			children: /* @__PURE__ */ v("pre", {
 				className: "m-0 font-[inherit] text-[12px] text-text-secondary whitespace-pre-wrap break-words leading-[1.6]",
-				children: [t, n && /* @__PURE__ */ f("span", { className: "inline-block w-1.5 h-1.5 rounded-full bg-text-secondary ml-1 align-middle [animation:agui-reasoning-pulse_1.4s_ease-in-out_infinite]" })]
+				children: [t, n && /* @__PURE__ */ _("span", { className: "inline-block w-1.5 h-1.5 rounded-full bg-text-secondary ml-1 align-middle [animation:agui-reasoning-pulse_1.4s_ease-in-out_infinite]" })]
 			})
 		})]
 	});
 }
 //#endregion
 //#region src/components/agents/components/StreamingChatPanel.tsx
-var X = "w-8 h-8 rounded-full bg-success flex items-center justify-center text-white text-[11px] font-bold shrink-0";
-function Z({ messages: t, isStreaming: r, streamingText: i = "", activeToolCalls: a = [], error: o, onSend: d, onCancel: m, placeholder: h = "Send a message to the agent...", className: g }) {
-	let [_, v] = u(""), y = l(null), b = c(() => new Set(t.flatMap((e) => e.toolCalls.map((e) => e.id))), [t]), x = c(() => a.filter((e) => !b.has(e.id)), [a, b]);
-	s(() => {
-		y.current && (y.current.scrollTop = y.current.scrollHeight);
+var Se = 28, Ce = "mt-1 py-2 px-3 text-sm text-text-primary leading-normal whitespace-pre-wrap break-words", we = 48;
+function Te({ messages: n, isStreaming: r, streamingText: a = "", activeToolCalls: s = [], error: c, onSend: l, onCancel: u, placeholder: f = "Send a message to the agent...", title: g = "Agent Chat", agentName: y = "Agent", personName: b = "You", fill: x = !1, aboveComposer: S, describeToolCall: C, className: w }) {
+	let [T, E] = h(""), D = m(null), O = m(null), k = p(() => new Set(n.flatMap((e) => e.toolCalls.map((e) => e.id))), [n]), A = p(() => s.filter((e) => !k.has(e.id)), [s, k]), j = m(!0), M = () => {
+		let e = D.current;
+		e && (j.current = e.scrollHeight - e.scrollTop - e.clientHeight < we);
+	};
+	d(() => {
+		D.current && j.current && (D.current.scrollTop = D.current.scrollHeight);
 	}, [
-		t,
-		a,
-		i
+		n,
+		s,
+		a
 	]);
-	function S() {
-		let e = _.trim();
-		!e || r || (d(e), v(""));
+	let N = m(!1);
+	d(() => {
+		r || !N.current || (N.current = !1, document.activeElement === document.body && O.current?.querySelector("textarea")?.focus());
+	}, [r]);
+	function P() {
+		let e = T.trim();
+		!e || r || !l || (j.current = !0, N.current = !0, l(e), E(""));
 	}
-	return /* @__PURE__ */ p("div", {
-		className: e("flex flex-col border border-border rounded-lg bg-surface overflow-hidden", g),
+	let F = /* @__PURE__ */ _(i, {
+		name: y,
+		icon: /* @__PURE__ */ _(t, {}),
+		tone: "accent",
+		size: Se,
+		showTitle: !1
+	}), I = /* @__PURE__ */ _(i, {
+		name: b,
+		size: Se,
+		showTitle: !1
+	}), L = (e) => /* @__PURE__ */ _("div", {
+		className: "mt-1.5 flex flex-col gap-1",
+		children: e.map((e) => /* @__PURE__ */ _(_e, {
+			toolCall: e,
+			summary: C?.(e)
+		}, e.id))
+	});
+	return /* @__PURE__ */ v("div", {
+		className: e("flex flex-col border border-border rounded-lg bg-surface overflow-hidden", x && "h-full min-h-0", w),
 		children: [
-			/* @__PURE__ */ p("div", {
+			/* @__PURE__ */ v("div", {
 				className: "px-4 py-3 border-b border-border flex items-center justify-between",
-				children: [/* @__PURE__ */ f("span", {
+				children: [/* @__PURE__ */ _("span", {
 					className: "font-semibold text-sm text-text-primary",
-					children: "Agent Chat"
-				}), r && /* @__PURE__ */ p("span", {
+					children: g
+				}), r && /* @__PURE__ */ v("span", {
 					className: "flex items-center gap-1.5 text-xs text-info-fg",
-					children: [/* @__PURE__ */ f("span", { className: "w-1.5 h-1.5 rounded-full bg-info animate-pulse" }), "Streaming"]
+					children: [/* @__PURE__ */ _("span", { className: "w-1.5 h-1.5 rounded-full bg-info animate-pulse" }), "Streaming"]
 				})]
 			}),
-			/* @__PURE__ */ p("div", {
-				ref: y,
-				className: "flex-1 overflow-y-auto p-4 min-h-[300px] max-h-[500px] flex flex-col gap-4",
+			/* @__PURE__ */ v("div", {
+				ref: D,
+				onScroll: M,
+				className: e("flex-1 overflow-y-auto p-4 flex flex-col gap-4", x ? "min-h-0" : "min-h-[300px] max-h-[500px]"),
 				children: [
-					t.length === 0 && !r && /* @__PURE__ */ f("div", {
+					n.length === 0 && !r && /* @__PURE__ */ _("div", {
 						className: "text-sm text-text-tertiary text-center mt-[60px]",
 						children: "Messages will appear here as you interact with the agent..."
 					}),
-					t.map((t) => /* @__PURE__ */ p("div", {
+					n.map((t, i) => {
+						let a = t.role === "user", o = i > 0 && n[i - 1].role === "user" === a;
+						return /* @__PURE__ */ v("div", {
+							className: e("flex gap-2.5", o && "-mt-2"),
+							children: [/* @__PURE__ */ _("div", {
+								className: "w-7 shrink-0",
+								children: !o && (a ? I : F)
+							}), /* @__PURE__ */ v("div", {
+								className: "flex-1 min-w-0",
+								children: [
+									!o && /* @__PURE__ */ _("div", {
+										className: "font-semibold text-xs leading-7 text-text-primary",
+										children: a ? b : y
+									}),
+									t.role === "assistant" && t.reasoning && /* @__PURE__ */ _(xe, {
+										reasoning: t.reasoning,
+										isStreaming: t.isStreaming && r,
+										defaultOpen: !1
+									}),
+									(t.content || t.isStreaming) && /* @__PURE__ */ v("div", {
+										className: e(Ce, o && "mt-0", a ? "bg-primary-bg rounded-[12px_4px_12px_12px]" : "bg-surface-hover rounded-[4px_12px_12px_12px]"),
+										children: [t.content, t.isStreaming && /* @__PURE__ */ _("span", {
+											className: "inline-block animate-pulse ml-0.5 text-info-fg",
+											children: "▊"
+										})]
+									}),
+									t.toolCalls.length > 0 && L(t.toolCalls)
+								]
+							})]
+						}, t.id);
+					}),
+					A.length > 0 && /* @__PURE__ */ v("div", {
 						className: "flex gap-2.5",
-						children: [/* @__PURE__ */ f("div", {
-							className: e("w-8 h-8 rounded-full flex items-center justify-center text-white text-[11px] font-bold shrink-0", t.role === "user" ? "bg-primary" : "bg-success"),
-							children: t.role === "user" ? "U" : "AI"
-						}), /* @__PURE__ */ p("div", {
+						children: [F, /* @__PURE__ */ _("div", {
 							className: "flex-1 min-w-0",
-							children: [
-								/* @__PURE__ */ f("div", {
-									className: "flex items-baseline gap-2",
-									children: /* @__PURE__ */ f("span", {
-										className: "font-semibold text-[13px] text-text-primary",
-										children: t.role === "user" ? "You" : "Agent"
-									})
-								}),
-								t.role === "assistant" && t.reasoning && /* @__PURE__ */ f(Y, {
-									reasoning: t.reasoning,
-									isStreaming: t.isStreaming && r,
-									defaultOpen: !1
-								}),
-								/* @__PURE__ */ p("div", {
-									className: e("mt-1 py-2 px-3 text-[14px] text-text-primary leading-[1.5] shadow-[0_1px_2px_rgba(0,0,0,0.04)] whitespace-pre-wrap break-words", t.role === "user" ? "bg-primary-bg rounded-[12px_4px_12px_12px]" : "bg-surface-hover rounded-[4px_12px_12px_12px]"),
-									children: [t.content, t.isStreaming && /* @__PURE__ */ f("span", {
-										className: "inline-block animate-pulse ml-0.5 text-info-fg",
-										children: "▊"
-									})]
-								}),
-								t.toolCalls.length > 0 && /* @__PURE__ */ f("div", {
-									className: "mt-1.5 flex flex-col gap-1",
-									children: t.toolCalls.map((e) => /* @__PURE__ */ f(q, { toolCall: e }, e.id))
-								})
-							]
-						})]
-					}, t.id)),
-					x.length > 0 && /* @__PURE__ */ p("div", {
-						className: "flex gap-2.5",
-						children: [/* @__PURE__ */ f("div", {
-							className: X,
-							children: "AI"
-						}), /* @__PURE__ */ f("div", {
-							className: "flex-1 flex flex-col gap-1",
-							children: x.map((e) => /* @__PURE__ */ f(q, { toolCall: e }, e.id))
+							children: L(A)
 						})]
 					}),
-					i && !t.some((e) => e.isStreaming) && /* @__PURE__ */ p("div", {
+					a && !n.some((e) => e.isStreaming) && /* @__PURE__ */ v("div", {
 						className: "flex gap-2.5",
-						children: [/* @__PURE__ */ f("div", {
-							className: X,
-							children: "AI"
-						}), /* @__PURE__ */ p("div", {
-							className: "flex-1 mt-1 py-2 px-3 bg-surface-hover rounded-[4px_12px_12px_12px] text-[14px] text-text-primary leading-[1.5] whitespace-pre-wrap break-words",
-							children: [i, /* @__PURE__ */ f("span", {
+						children: [F, /* @__PURE__ */ v("div", {
+							className: e(Ce, "flex-1 bg-surface-hover rounded-[4px_12px_12px_12px]"),
+							children: [a, /* @__PURE__ */ _("span", {
 								className: "inline-block animate-pulse ml-0.5 text-info-fg",
 								children: "▊"
 							})]
 						})]
 					}),
-					r && a.length === 0 && !i && t.length > 0 && !t[t.length - 1]?.isStreaming && /* @__PURE__ */ p("div", {
+					r && s.length === 0 && !a && n.length > 0 && !n[n.length - 1]?.isStreaming && /* @__PURE__ */ v("div", {
 						className: "flex items-center gap-2 py-1",
-						children: [/* @__PURE__ */ p("div", {
+						children: [/* @__PURE__ */ v("div", {
 							className: "flex gap-[3px] py-1.5 px-3 bg-surface-hover rounded-xl",
 							children: [
-								/* @__PURE__ */ f("span", { className: "w-1.5 h-1.5 rounded-full bg-surface-emphasis animate-bounce [animation-delay:0ms]" }),
-								/* @__PURE__ */ f("span", { className: "w-1.5 h-1.5 rounded-full bg-surface-emphasis animate-bounce [animation-delay:150ms]" }),
-								/* @__PURE__ */ f("span", { className: "w-1.5 h-1.5 rounded-full bg-surface-emphasis animate-bounce [animation-delay:300ms]" })
+								/* @__PURE__ */ _("span", { className: "w-1.5 h-1.5 rounded-full bg-surface-emphasis animate-bounce [animation-delay:0ms]" }),
+								/* @__PURE__ */ _("span", { className: "w-1.5 h-1.5 rounded-full bg-surface-emphasis animate-bounce [animation-delay:150ms]" }),
+								/* @__PURE__ */ _("span", { className: "w-1.5 h-1.5 rounded-full bg-surface-emphasis animate-bounce [animation-delay:300ms]" })
 							]
-						}), /* @__PURE__ */ f("span", {
-							className: "text-[12px] text-neutral",
-							children: "Agent is thinking..."
+						}), /* @__PURE__ */ _("span", {
+							className: "text-xs text-text-secondary",
+							children: `${y} is thinking...`
 						})]
 					})
 				]
 			}),
-			o && /* @__PURE__ */ f("div", {
+			c && /* @__PURE__ */ _("div", {
 				role: "alert",
 				className: "px-4 py-2 bg-danger-bg border-t border-danger-border text-xs text-danger-fg",
-				children: o
+				children: c
 			}),
-			/* @__PURE__ */ p("div", {
-				className: "flex items-center gap-2 p-3 border-t border-border bg-surface-panel/50",
-				children: [/* @__PURE__ */ f(n, {
-					"aria-label": "Message",
-					value: _,
-					onChange: (e) => v(e.target.value),
-					onKeyDown: (e) => e.key === "Enter" && S(),
+			S != null && /* @__PURE__ */ _("div", {
+				className: "border-t border-border px-4 py-2.5",
+				children: S
+			}),
+			l && /* @__PURE__ */ _("div", {
+				ref: O,
+				children: /* @__PURE__ */ _(o, {
+					multiline: !0,
+					value: T,
+					onChange: E,
+					onSubmit: P,
+					onStop: r ? u : void 0,
 					disabled: r,
-					placeholder: r ? "Waiting for response..." : h,
-					className: e("flex-1 rounded-lg", r && "bg-surface-panel text-text-tertiary")
-				}), r && m ? /* @__PURE__ */ f("button", {
-					"data-ui-part": "",
-					onClick: m,
-					className: "text-sm px-4 py-2.5 bg-danger text-white rounded-lg hover:bg-danger transition-colors font-medium",
-					children: "Stop"
-				}) : /* @__PURE__ */ f("button", {
-					"data-ui-part": "",
-					onClick: S,
-					disabled: !_.trim() || r,
-					className: e("text-sm px-4 py-2.5 rounded-lg transition-colors font-medium", !_.trim() || r ? "bg-surface-hover text-text-tertiary cursor-default" : "bg-info text-white hover:bg-info cursor-pointer"),
-					children: "Send"
-				})]
+					placeholder: r ? "Waiting for response..." : f,
+					submitLabel: "Send"
+				})
 			})
 		]
 	});
 }
 //#endregion
 //#region src/components/agents/AgentInvokePage.tsx
-function oe({ defaultAgentId: t, baseUrl: n = "/api/agents", className: r }) {
-	let { agents: i } = T(), [a, o] = u(t ?? i[0]?.id ?? ""), [s, c] = u([]), { messages: l, isStreaming: d, streamingText: m, activeToolCalls: h, error: g, sendMessage: _, cancelStream: v, reset: y } = K({
+function Ee({ defaultAgentId: t, baseUrl: n = "/api/agents", className: r }) {
+	let { agents: i } = A(), [a, o] = h(t ?? i[0]?.id ?? ""), [s, c] = h([]), { messages: l, isStreaming: u, streamingText: d, activeToolCalls: f, error: p, sendMessage: m, cancelStream: g, reset: y } = he({
 		url: `${n}/${a}/invoke`,
 		onEvent: (e) => c((t) => [...t, e])
 	}), b = i.find((e) => e.id === a);
-	return /* @__PURE__ */ p("div", {
+	return /* @__PURE__ */ v("div", {
 		className: e("flex h-full min-h-[500px]", r),
-		children: [/* @__PURE__ */ p("div", {
+		children: [/* @__PURE__ */ v("div", {
 			className: "w-[240px] border-r border-border bg-surface flex flex-col overflow-hidden",
 			children: [
-				/* @__PURE__ */ f("div", {
+				/* @__PURE__ */ _("div", {
 					className: "py-3 px-4 border-b border-border font-semibold text-[13px] text-neutral uppercase tracking-[0.05em]",
 					children: "Agents"
 				}),
-				/* @__PURE__ */ f("div", {
+				/* @__PURE__ */ _("div", {
 					className: "flex-1 py-2 overflow-y-auto",
-					children: i.map((t) => /* @__PURE__ */ p("button", {
+					children: i.map((t) => /* @__PURE__ */ v("button", {
 						"data-ui-part": "",
 						type: "button",
 						onClick: () => {
 							o(t.id), y(), c([]);
 						},
 						className: e("w-full text-left bg-transparent font-[inherit] py-2 px-4 flex items-center justify-between transition-all duration-150 ease-in-out border-l-[3px]", t.status === "offline" ? "cursor-not-allowed opacity-50" : "cursor-pointer", a === t.id ? "bg-surface-hover border-l-primary" : "bg-transparent border-l-transparent"),
-						children: [/* @__PURE__ */ p("div", {
+						children: [/* @__PURE__ */ v("div", {
 							className: "min-w-0",
-							children: [/* @__PURE__ */ f("div", {
+							children: [/* @__PURE__ */ _("div", {
 								className: "text-[14px] text-text-primary truncate",
 								children: t.name
-							}), /* @__PURE__ */ p("div", {
+							}), /* @__PURE__ */ v("div", {
 								className: "text-[11px] text-text-tertiary",
 								children: [
 									t.protocol.toUpperCase(),
@@ -1472,38 +1585,38 @@ function oe({ defaultAgentId: t, baseUrl: n = "/api/agents", className: r }) {
 									t.model
 								]
 							})]
-						}), /* @__PURE__ */ f("span", { className: e("w-2 h-2 rounded-full shrink-0", t.status === "healthy" ? "bg-success" : t.status === "degraded" ? "bg-warning" : "bg-danger") })]
+						}), /* @__PURE__ */ _("span", { className: e("w-2 h-2 rounded-full shrink-0", t.status === "healthy" ? "bg-success" : t.status === "degraded" ? "bg-warning" : "bg-danger") })]
 					}, t.id))
 				}),
-				b && /* @__PURE__ */ p("div", {
+				b && /* @__PURE__ */ v("div", {
 					className: "py-3 px-4 border-t border-border text-[11px]",
 					children: [
-						/* @__PURE__ */ f("div", {
+						/* @__PURE__ */ _("div", {
 							className: "text-neutral mb-1.5",
 							children: "Tools:"
 						}),
-						/* @__PURE__ */ f("div", {
+						/* @__PURE__ */ _("div", {
 							className: "flex flex-wrap gap-1",
-							children: b.tools.map((e) => /* @__PURE__ */ f("span", {
+							children: b.tools.map((e) => /* @__PURE__ */ _("span", {
 								className: "py-0.5 px-1.5 bg-surface-hover rounded text-[10px] text-text-secondary font-mono",
 								children: e
 							}, e))
 						}),
-						b.guardrails.length > 0 && /* @__PURE__ */ p("div", {
+						b.guardrails.length > 0 && /* @__PURE__ */ v("div", {
 							className: "mt-2",
-							children: [/* @__PURE__ */ f("div", {
+							children: [/* @__PURE__ */ _("div", {
 								className: "text-neutral mb-1",
 								children: "Guardrails:"
-							}), b.guardrails.map((e) => /* @__PURE__ */ p("div", {
+							}), b.guardrails.map((e) => /* @__PURE__ */ v("div", {
 								className: "text-[10px] text-warning-fg font-mono",
 								children: ["🛡️ ", e]
 							}, e))]
 						})
 					]
 				}),
-				/* @__PURE__ */ f("div", {
+				/* @__PURE__ */ _("div", {
 					className: "py-2 px-4 border-t border-border",
-					children: /* @__PURE__ */ f("button", {
+					children: /* @__PURE__ */ _("button", {
 						"data-ui-part": "",
 						onClick: () => {
 							y(), c([]);
@@ -1513,40 +1626,40 @@ function oe({ defaultAgentId: t, baseUrl: n = "/api/agents", className: r }) {
 					})
 				})
 			]
-		}), /* @__PURE__ */ p("div", {
+		}), /* @__PURE__ */ v("div", {
 			className: "flex-1 flex flex-col overflow-hidden",
-			children: [/* @__PURE__ */ f(Z, {
+			children: [/* @__PURE__ */ _(Te, {
 				messages: l,
-				isStreaming: d,
-				streamingText: m,
-				activeToolCalls: h,
-				error: g,
-				onSend: _,
-				onCancel: v,
+				isStreaming: u,
+				streamingText: d,
+				activeToolCalls: f,
+				error: p,
+				onSend: m,
+				onCancel: g,
 				className: "flex-1 border-0 rounded-none"
-			}), s.length > 0 && /* @__PURE__ */ p("details", {
+			}), s.length > 0 && /* @__PURE__ */ v("details", {
 				className: "border-t border-border bg-surface-panel",
-				children: [/* @__PURE__ */ p("summary", {
+				children: [/* @__PURE__ */ v("summary", {
 					className: "py-2 px-4 text-[12px] text-neutral cursor-pointer font-medium",
 					children: [
 						"Event Log (",
 						s.length,
 						" events)"
 					]
-				}), /* @__PURE__ */ f("div", {
+				}), /* @__PURE__ */ _("div", {
 					className: "max-h-[150px] overflow-y-auto pt-1 px-4 pb-2 font-mono text-[10px]",
-					children: s.map((e, t) => /* @__PURE__ */ p("div", {
+					children: s.map((e, t) => /* @__PURE__ */ v("div", {
 						className: "flex gap-2 text-text-secondary py-px",
 						children: [
-							/* @__PURE__ */ f("span", {
+							/* @__PURE__ */ _("span", {
 								className: "text-text-tertiary w-5 text-right shrink-0",
 								children: t + 1
 							}),
-							/* @__PURE__ */ f("span", {
+							/* @__PURE__ */ _("span", {
 								className: "text-text-primary w-[150px] shrink-0 font-medium",
 								children: e.type
 							}),
-							/* @__PURE__ */ f("span", {
+							/* @__PURE__ */ _("span", {
 								className: "text-neutral overflow-hidden text-ellipsis whitespace-nowrap",
 								children: e.type === "TEXT_MESSAGE_CONTENT" || e.type === "TOOL_CALL_ARGS" || e.type === "TEXT_MESSAGE_CHUNK" && e.delta ? `"${e.delta.slice(0, 60)}"` : e.type === "TOOL_CALL_START" ? e.toolCallName : e.type === "RUN_ERROR" ? e.message : ""
 							})
@@ -1559,40 +1672,40 @@ function oe({ defaultAgentId: t, baseUrl: n = "/api/agents", className: r }) {
 }
 //#endregion
 //#region src/components/agents/hooks/useAgentRegistry.ts
-function se({ baseUrl: e, pollIntervalMs: t = 3e4, enabled: n = !0 } = {}) {
-	let [r, i] = u(v), [o, c] = u("fixture"), [l, d] = u(!1), [f, p] = u(null), m = a(async () => {
+function De({ baseUrl: e, pollIntervalMs: t = 3e4, enabled: n = !0 } = {}) {
+	let [r, i] = h(C), [a, o] = h("fixture"), [s, c] = h(!1), [u, f] = h(null), p = l(async () => {
 		if (!e) {
-			i(v), c("fixture");
+			i(C), o("fixture");
 			return;
 		}
-		d(!0), p(null);
+		c(!0), f(null);
 		try {
 			let t = await fetch(`${e}/agents`);
 			if (!t.ok) throw Error(`HTTP ${t.status}`);
 			let n = await t.json();
-			i(n), c("remote");
+			i(n), o("remote");
 		} catch (e) {
-			p(e instanceof Error ? e.message : "Failed to fetch agents");
+			f(e instanceof Error ? e.message : "Failed to fetch agents");
 		} finally {
-			d(!1);
+			c(!1);
 		}
 	}, [e]);
-	return s(() => {
-		if (!n || (m(), !e || t <= 0)) return;
-		let r = setInterval(m, t);
+	return d(() => {
+		if (!n || (p(), !e || t <= 0)) return;
+		let r = setInterval(p, t);
 		return () => clearInterval(r);
 	}, [
 		n,
-		m,
+		p,
 		e,
 		t
 	]), {
 		agents: r,
-		source: o,
-		isLoading: l,
-		error: f,
-		refresh: m,
-		getAgent: a((e) => r.find((t) => t.id === e), [r]),
+		source: a,
+		isLoading: s,
+		error: u,
+		refresh: p,
+		getAgent: l((e) => r.find((t) => t.id === e), [r]),
 		healthyCount: r.filter((e) => e.status === "healthy").length,
 		degradedCount: r.filter((e) => e.status === "degraded").length,
 		offlineCount: r.filter((e) => e.status === "offline").length
@@ -1600,28 +1713,28 @@ function se({ baseUrl: e, pollIntervalMs: t = 3e4, enabled: n = !0 } = {}) {
 }
 //#endregion
 //#region src/components/agents/hooks/useAgentMetrics.ts
-function ce({ baseUrl: e, agentId: t, pollIntervalMs: n = 6e4, enabled: r = !0 } = {}) {
-	let [i, o] = u(y), [d, f] = u("fixture"), [p, m] = u(!1), [h, g] = u(null), _ = l(0), v = a(async () => {
+function Oe({ baseUrl: e, agentId: t, pollIntervalMs: n = 6e4, enabled: r = !0 } = {}) {
+	let [i, a] = h(w), [o, s] = h("fixture"), [c, u] = h(!1), [f, g] = h(null), _ = m(0), v = l(async () => {
 		let n = ++_.current, r = () => _.current === n;
 		if (!e) {
-			o(y), f("fixture");
+			a(w), s("fixture");
 			return;
 		}
-		m(!0), g(null);
+		u(!0), g(null);
 		try {
 			let n = t ? `${e}/agents/${t}/metrics` : `${e}/agents/metrics`, i = await fetch(n);
 			if (!i.ok) throw Error(`HTTP ${i.status}`);
-			let a = await i.json();
+			let o = await i.json();
 			if (!r()) return;
-			o(a), f("remote");
+			a(o), s("remote");
 		} catch (e) {
 			if (!r()) return;
 			g(e instanceof Error ? e.message : "Failed to fetch metrics");
 		} finally {
-			r() && m(!1);
+			r() && u(!1);
 		}
 	}, [e, t]);
-	return s(() => {
+	return d(() => {
 		if (!r || (v(), !e || n <= 0)) return;
 		let t = setInterval(v, n);
 		return () => clearInterval(t);
@@ -1632,25 +1745,25 @@ function ce({ baseUrl: e, agentId: t, pollIntervalMs: n = 6e4, enabled: r = !0 }
 		n
 	]), {
 		metrics: i,
-		source: d,
-		isLoading: p,
-		error: h,
+		source: o,
+		isLoading: c,
+		error: f,
 		refresh: v,
-		getMetricsForAgent: a((e) => i.find((t) => t.agentId === e), [i]),
-		totalInvocations24h: c(() => i.reduce((e, t) => e + t.invocationsLast24h, 0), [i]),
-		totalErrors24h: c(() => i.reduce((e, t) => e + t.errorsLast24h, 0), [i]),
-		avgLatencyMs: c(() => i.length === 0 ? 0 : Math.round(i.reduce((e, t) => e + t.avgLatencyMs, 0) / i.length), [i])
+		getMetricsForAgent: l((e) => i.find((t) => t.agentId === e), [i]),
+		totalInvocations24h: p(() => i.reduce((e, t) => e + t.invocationsLast24h, 0), [i]),
+		totalErrors24h: p(() => i.reduce((e, t) => e + t.errorsLast24h, 0), [i]),
+		avgLatencyMs: p(() => i.length === 0 ? 0 : Math.round(i.reduce((e, t) => e + t.avgLatencyMs, 0) / i.length), [i])
 	};
 }
 //#endregion
 //#region src/components/agents/hooks/useA2ASession.ts
-function Q() {
+function ke() {
 	return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
-function le({ baseUrl: e, participants: t } = {}) {
-	let [n, r] = u(null), [i, o] = u([]), s = l(null), c = a((e) => {
-		let t = `a2a-${Q()}`;
-		s.current = t;
+function Ae({ baseUrl: e, participants: t } = {}) {
+	let [n, r] = h(null), [i, a] = h([]), o = m(null), s = l((e) => {
+		let t = `a2a-${ke()}`;
+		o.current = t;
 		let n = {
 			sessionId: t,
 			participants: e,
@@ -1658,91 +1771,91 @@ function le({ baseUrl: e, participants: t } = {}) {
 			startedAt: (/* @__PURE__ */ new Date()).toISOString(),
 			status: "active"
 		};
-		r(n), o([]);
-	}, []), d = a((e, t, i) => {
+		r(n), a([]);
+	}, []), c = l((e, t, i) => {
 		if (!n || n.status !== "active") return;
-		let a = {
-			id: `msg-${Q()}`,
+		let o = {
+			id: `msg-${ke()}`,
 			from: e,
 			to: t,
 			content: i,
 			protocol: "a2a",
 			timestamp: (/* @__PURE__ */ new Date()).toISOString()
 		};
-		o((e) => [...e, a]), r((e) => e && {
+		a((e) => [...e, o]), r((e) => e && {
 			...e,
-			messages: [...e.messages, a]
+			messages: [...e.messages, o]
 		});
-	}, [n]), f = a(() => {
+	}, [n]), u = l(() => {
 		r((e) => e && {
 			...e,
 			status: "completed"
-		}), s.current = null;
+		}), o.current = null;
 	}, []);
-	return t && !n && c(t), {
+	return t && !n && s(t), {
 		session: n,
 		messages: i,
 		isActive: n?.status === "active",
-		startSession: c,
-		sendMessage: d,
-		endSession: f
+		startSession: s,
+		sendMessage: c,
+		endSession: u
 	};
 }
 //#endregion
 //#region src/components/agents/components/AgentDirectory.tsx
-var ue = [
+var je = [
 	"healthy",
 	"degraded",
 	"offline",
 	"deploying"
 ];
-function de({ agents: t, metricsById: r, filters: i = ue, selectedId: a = null, onSelect: o, emptyMessage: s = "No agents match your filter.", className: l }) {
-	let [d, m] = u(""), [h, g] = u(null), _ = c(() => {
-		let e = d.trim().toLowerCase();
-		return t.filter((t) => h && t.status !== h ? !1 : !e || t.name.toLowerCase().includes(e) || t.id.toLowerCase().includes(e) || (t.description?.toLowerCase().includes(e) ?? !1));
+function Me({ agents: t, metricsById: n, filters: i = je, selectedId: a = null, onSelect: o, emptyMessage: s = "No agents match your filter.", className: c }) {
+	let [l, u] = h(""), [d, f] = h(null), m = p(() => {
+		let e = l.trim().toLowerCase();
+		return t.filter((t) => d && t.status !== d ? !1 : !e || t.name.toLowerCase().includes(e) || t.id.toLowerCase().includes(e) || (t.description?.toLowerCase().includes(e) ?? !1));
 	}, [
 		t,
-		d,
-		h
+		l,
+		d
 	]);
-	return /* @__PURE__ */ p("div", {
-		className: e("flex flex-col gap-3", l),
-		children: [/* @__PURE__ */ p("div", {
+	return /* @__PURE__ */ v("div", {
+		className: e("flex flex-col gap-3", c),
+		children: [/* @__PURE__ */ v("div", {
 			className: "flex flex-col gap-2 sm:flex-row sm:items-center",
-			children: [/* @__PURE__ */ f(n, {
+			children: [/* @__PURE__ */ _(r, {
 				type: "search",
-				value: d,
-				onChange: (e) => m(e.target.value),
+				value: l,
+				onChange: (e) => u(e.target.value),
 				placeholder: "Search agents…",
 				"aria-label": "Search agents",
 				className: "flex-1"
-			}), /* @__PURE__ */ p("div", {
+			}), /* @__PURE__ */ v("div", {
 				className: "flex flex-wrap items-center gap-1",
 				role: "group",
 				"aria-label": "Filter by status",
-				children: [/* @__PURE__ */ f("button", {
+				children: [/* @__PURE__ */ _("button", {
 					"data-ui-part": "",
 					type: "button",
-					onClick: () => g(null),
-					className: e("rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors", h === null ? "border-surface-inverse bg-surface-inverse text-text-inverse" : "border-border-emphasis bg-surface text-text-secondary hover:bg-surface-panel"),
+					onClick: () => f(null),
+					className: e("rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors", d === null ? "border-surface-inverse bg-surface-inverse text-text-inverse" : "border-border-emphasis bg-surface text-text-secondary hover:bg-surface-panel"),
 					children: "All"
-				}), i.map((t) => /* @__PURE__ */ f("button", {
+				}), i.map((t) => /* @__PURE__ */ _("button", {
 					"data-ui-part": "",
 					type: "button",
-					onClick: () => g(h === t ? null : t),
-					"aria-pressed": h === t,
-					className: e("rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize transition-colors", h === t ? "border-surface-inverse bg-surface-inverse text-text-inverse" : "border-border-emphasis bg-surface text-text-secondary hover:bg-surface-panel"),
+					onClick: () => f(d === t ? null : t),
+					"aria-pressed": d === t,
+					className: e("rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize transition-colors", d === t ? "border-surface-inverse bg-surface-inverse text-text-inverse" : "border-border-emphasis bg-surface text-text-secondary hover:bg-surface-panel"),
 					children: t
 				}, t))]
 			})]
-		}), _.length === 0 ? /* @__PURE__ */ f("div", {
+		}), m.length === 0 ? /* @__PURE__ */ _("div", {
 			className: "rounded-md border border-dashed border-border-emphasis bg-surface-panel px-4 py-8 text-center text-sm text-neutral",
 			children: s
-		}) : /* @__PURE__ */ f("div", {
+		}) : /* @__PURE__ */ _("div", {
 			className: "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3",
-			children: _.map((e) => /* @__PURE__ */ f(k, {
+			children: m.map((e) => /* @__PURE__ */ _(P, {
 				agent: e,
-				metrics: r?.[e.id],
+				metrics: n?.[e.id],
 				selected: a === e.id,
 				onClick: o ? () => o(e) : void 0
 			}, e.id))
@@ -1751,7 +1864,7 @@ function de({ agents: t, metricsById: r, filters: i = ue, selectedId: a = null, 
 }
 //#endregion
 //#region src/components/agents/components/ConversationHistory.tsx
-function fe(e) {
+function Ne(e) {
 	let t = e.find((e) => e.role === "user" && e.content.trim().length > 0);
 	if (t) {
 		let e = t.content.trim().replace(/\s+/g, " ");
@@ -1759,39 +1872,39 @@ function fe(e) {
 	}
 	return "New conversation";
 }
-function pe(e) {
+function Pe(e) {
 	let t = [...e].reverse().find((e) => e.role === "assistant" && e.content.trim().length > 0);
 	if (!t) return null;
 	let n = t.content.trim().replace(/\s+/g, " ");
 	return n.length > 120 ? `${n.slice(0, 117)}…` : n;
 }
-function $({ sessions: t, activeThreadId: n = null, onResume: r, onDelete: i, emptyMessage: a = "No prior conversations.", className: o }) {
-	return t.length === 0 ? /* @__PURE__ */ f("div", {
+function Fe({ sessions: t, activeThreadId: n = null, onResume: r, onDelete: i, emptyMessage: a = "No prior conversations.", className: o }) {
+	return t.length === 0 ? /* @__PURE__ */ _("div", {
 		className: e("rounded-md border border-dashed border-border-emphasis bg-surface-panel px-4 py-6 text-center text-sm text-neutral", o),
 		children: a
-	}) : /* @__PURE__ */ f("ul", {
+	}) : /* @__PURE__ */ _("ul", {
 		className: e("flex flex-col gap-1", o),
 		"aria-label": "Prior conversations",
 		children: t.map((t) => {
-			let a = n === t.threadId, o = fe(t.messages), s = pe(t.messages);
-			return /* @__PURE__ */ p("li", {
+			let a = n === t.threadId, o = Ne(t.messages), s = Pe(t.messages);
+			return /* @__PURE__ */ v("li", {
 				className: e("group flex items-center gap-2 rounded-md border px-3 py-2 text-sm transition-colors", a ? "border-info bg-info-bg/60" : "border-border bg-surface hover:border-border-emphasis hover:bg-surface-panel"),
-				children: [/* @__PURE__ */ p("button", {
+				children: [/* @__PURE__ */ v("button", {
 					"data-ui-part": "",
 					type: "button",
 					onClick: r ? () => r(t) : void 0,
 					disabled: !r,
 					className: "flex min-w-0 flex-1 flex-col items-start gap-0.5 text-left disabled:cursor-default",
 					children: [
-						/* @__PURE__ */ f("span", {
+						/* @__PURE__ */ _("span", {
 							className: "w-full truncate font-medium text-text-primary",
 							children: o
 						}),
-						s && /* @__PURE__ */ f("span", {
+						s && /* @__PURE__ */ _("span", {
 							className: "w-full truncate text-xs text-neutral",
 							children: s
 						}),
-						/* @__PURE__ */ p("span", {
+						/* @__PURE__ */ v("span", {
 							className: "text-[10px] uppercase tracking-wide text-text-tertiary",
 							children: [
 								t.messages.length,
@@ -1800,7 +1913,7 @@ function $({ sessions: t, activeThreadId: n = null, onResume: r, onDelete: i, em
 							]
 						})
 					]
-				}), i && /* @__PURE__ */ f("button", {
+				}), i && /* @__PURE__ */ _("button", {
 					"data-ui-part": "",
 					type: "button",
 					onClick: () => i(t),
@@ -1814,75 +1927,75 @@ function $({ sessions: t, activeThreadId: n = null, onResume: r, onDelete: i, em
 }
 //#endregion
 //#region src/components/agents/components/PolicyDecisionLog.tsx
-function me({ decisions: t, className: n, maxItems: r = 50 }) {
+function Ie({ decisions: t, className: n, maxItems: r = 50 }) {
 	let i = t.slice(0, r);
-	return /* @__PURE__ */ p("div", {
+	return /* @__PURE__ */ v("div", {
 		className: e("border border-border rounded-lg overflow-hidden bg-surface", n),
-		children: [/* @__PURE__ */ p("div", {
+		children: [/* @__PURE__ */ v("div", {
 			className: "flex items-center justify-between px-3 py-2 border-b border-border bg-surface-panel",
-			children: [/* @__PURE__ */ f("span", {
+			children: [/* @__PURE__ */ _("span", {
 				className: "text-xs font-medium text-text-primary",
 				children: "Policy Decisions"
-			}), /* @__PURE__ */ p("span", {
+			}), /* @__PURE__ */ v("span", {
 				className: "text-[10px] text-text-tertiary",
 				children: [t.length, " total"]
 			})]
-		}), i.length === 0 ? /* @__PURE__ */ f("div", {
+		}), i.length === 0 ? /* @__PURE__ */ _("div", {
 			className: "px-3 py-6 text-center text-xs text-text-tertiary",
 			children: "No decisions recorded"
-		}) : /* @__PURE__ */ f("div", {
+		}) : /* @__PURE__ */ _("div", {
 			className: "max-h-[250px] overflow-y-auto divide-y divide-border-subtle",
-			children: i.map((t) => /* @__PURE__ */ p("div", {
+			children: i.map((t) => /* @__PURE__ */ v("div", {
 				className: "flex items-center gap-2 px-3 py-2",
 				children: [
-					/* @__PURE__ */ f("span", {
+					/* @__PURE__ */ _("span", {
 						className: e("shrink-0 w-5 h-5 flex items-center justify-center rounded text-[10px] font-bold", t.decision === "allow" ? "bg-success-bg text-success-fg" : "bg-danger-bg text-danger-fg"),
 						children: t.decision === "allow" ? "✓" : "✗"
 					}),
-					/* @__PURE__ */ p("div", {
+					/* @__PURE__ */ v("div", {
 						className: "flex-1 min-w-0",
-						children: [/* @__PURE__ */ p("div", {
+						children: [/* @__PURE__ */ v("div", {
 							className: "flex items-center gap-1.5",
 							children: [
-								/* @__PURE__ */ f("span", {
+								/* @__PURE__ */ _("span", {
 									className: "text-[11px] font-medium text-text-primary truncate",
 									children: t.action
 								}),
-								/* @__PURE__ */ f("span", {
+								/* @__PURE__ */ _("span", {
 									className: "text-[10px] text-text-tertiary",
 									children: "on"
 								}),
-								/* @__PURE__ */ f("span", {
+								/* @__PURE__ */ _("span", {
 									className: "text-[11px] font-mono text-text-secondary truncate",
 									children: t.resource
 								})
 							]
-						}), /* @__PURE__ */ p("div", {
+						}), /* @__PURE__ */ v("div", {
 							className: "flex items-center gap-1.5 text-[10px] text-text-tertiary",
 							children: [
-								/* @__PURE__ */ p("span", { children: ["by ", t.principal] }),
-								/* @__PURE__ */ f("span", { children: "·" }),
-								/* @__PURE__ */ f("span", {
+								/* @__PURE__ */ v("span", { children: ["by ", t.principal] }),
+								/* @__PURE__ */ _("span", { children: "·" }),
+								/* @__PURE__ */ _("span", {
 									className: "font-mono",
 									children: t.policyId
 								}),
-								t.reason && /* @__PURE__ */ p(d, { children: [/* @__PURE__ */ f("span", { children: "·" }), /* @__PURE__ */ f("span", {
+								t.reason && /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ _("span", { children: "·" }), /* @__PURE__ */ _("span", {
 									className: "italic",
 									children: t.reason
 								})] })
 							]
 						})]
 					}),
-					/* @__PURE__ */ f("span", {
+					/* @__PURE__ */ _("span", {
 						className: "text-[10px] text-text-tertiary shrink-0",
-						children: he(t.timestamp)
+						children: Le(t.timestamp)
 					})
 				]
 			}, t.id))
 		})]
 	});
 }
-function he(e) {
+function Le(e) {
 	try {
 		let t = new Date(e);
 		return `${t.getHours().toString().padStart(2, "0")}:${t.getMinutes().toString().padStart(2, "0")}:${t.getSeconds().toString().padStart(2, "0")}`;
@@ -1892,42 +2005,42 @@ function he(e) {
 }
 //#endregion
 //#region src/components/agents/components/MemoryInspector.tsx
-function ge({ entries: t, className: r, onDelete: i }) {
-	let [a, o] = u("all"), [s, c] = u(""), l = t.filter((e) => !(a !== "all" && e.scope !== a || s && !e.key.toLowerCase().includes(s.toLowerCase()) && !e.value.toLowerCase().includes(s.toLowerCase()))), d = t.filter((e) => e.scope === "session").length, m = t.filter((e) => e.scope === "long-term").length;
-	return /* @__PURE__ */ p("div", {
-		className: e("border border-border rounded-lg overflow-hidden bg-surface", r),
+function Re({ entries: t, className: n, onDelete: i }) {
+	let [a, o] = h("all"), [s, c] = h(""), l = t.filter((e) => !(a !== "all" && e.scope !== a || s && !e.key.toLowerCase().includes(s.toLowerCase()) && !e.value.toLowerCase().includes(s.toLowerCase()))), u = t.filter((e) => e.scope === "session").length, d = t.filter((e) => e.scope === "long-term").length;
+	return /* @__PURE__ */ v("div", {
+		className: e("border border-border rounded-lg overflow-hidden bg-surface", n),
 		children: [
-			/* @__PURE__ */ p("div", {
+			/* @__PURE__ */ v("div", {
 				className: "flex items-center justify-between px-3 py-2 border-b border-border bg-surface-panel",
-				children: [/* @__PURE__ */ f("span", {
+				children: [/* @__PURE__ */ _("span", {
 					className: "text-xs font-medium text-text-primary",
 					children: "Memory Inspector"
-				}), /* @__PURE__ */ p("span", {
+				}), /* @__PURE__ */ v("span", {
 					className: "text-[10px] text-text-tertiary",
 					children: [
-						d,
+						u,
 						" session · ",
-						m,
+						d,
 						" long-term"
 					]
 				})]
 			}),
-			/* @__PURE__ */ p("div", {
+			/* @__PURE__ */ v("div", {
 				className: "flex items-center gap-2 px-3 py-2 border-b border-border-subtle",
-				children: [/* @__PURE__ */ f(n, {
+				children: [/* @__PURE__ */ _(r, {
 					"aria-label": "Search keys/values",
 					size: "sm",
 					value: s,
 					onChange: (e) => c(e.target.value),
 					placeholder: "Search keys/values...",
 					className: "flex-1 text-[11px]"
-				}), /* @__PURE__ */ f("div", {
+				}), /* @__PURE__ */ _("div", {
 					className: "flex text-[10px] border border-border rounded overflow-hidden",
 					children: [
 						"all",
 						"session",
 						"long-term"
-					].map((t) => /* @__PURE__ */ f("button", {
+					].map((t) => /* @__PURE__ */ _("button", {
 						"data-ui-part": "",
 						className: e("px-2 py-0.5 transition-colors", a === t ? "bg-info text-white" : "text-neutral hover:bg-surface-hover"),
 						onClick: () => o(t),
@@ -1935,46 +2048,46 @@ function ge({ entries: t, className: r, onDelete: i }) {
 					}, t))
 				})]
 			}),
-			l.length === 0 ? /* @__PURE__ */ f("div", {
+			l.length === 0 ? /* @__PURE__ */ _("div", {
 				className: "px-3 py-6 text-center text-xs text-text-tertiary",
 				children: t.length === 0 ? "No memory entries" : "No matches"
-			}) : /* @__PURE__ */ f("div", {
+			}) : /* @__PURE__ */ _("div", {
 				className: "max-h-[300px] overflow-y-auto divide-y divide-border-subtle",
-				children: l.map((t) => /* @__PURE__ */ p("div", {
+				children: l.map((t) => /* @__PURE__ */ v("div", {
 					className: "px-3 py-2 group",
 					children: [
-						/* @__PURE__ */ p("div", {
+						/* @__PURE__ */ v("div", {
 							className: "flex items-center justify-between mb-0.5",
-							children: [/* @__PURE__ */ p("div", {
+							children: [/* @__PURE__ */ v("div", {
 								className: "flex items-center gap-1.5",
 								children: [
-									/* @__PURE__ */ f("span", {
+									/* @__PURE__ */ _("span", {
 										className: e("text-[9px] uppercase px-1 py-0.5 rounded font-medium", t.scope === "session" ? "bg-info-bg text-info-fg" : "bg-accent-bg text-accent-fg"),
 										children: t.scope
 									}),
-									t.namespace && /* @__PURE__ */ p("span", {
+									t.namespace && /* @__PURE__ */ v("span", {
 										className: "text-[10px] text-text-tertiary font-mono",
 										children: [t.namespace, "/"]
 									}),
-									/* @__PURE__ */ f("span", {
+									/* @__PURE__ */ _("span", {
 										className: "text-[11px] font-medium text-text-primary font-mono",
 										children: t.key
 									})
 								]
-							}), i && /* @__PURE__ */ f("button", {
+							}), i && /* @__PURE__ */ _("button", {
 								"data-ui-part": "",
 								className: "text-[10px] text-danger-fg hover:text-danger-fg opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity",
 								onClick: () => i(t.id),
 								children: "delete"
 							})]
 						}),
-						/* @__PURE__ */ f("pre", {
+						/* @__PURE__ */ _("pre", {
 							className: "text-[11px] text-text-secondary font-mono whitespace-pre-wrap break-all max-h-[60px] overflow-y-auto",
-							children: _e(t.value)
+							children: ze(t.value)
 						}),
-						/* @__PURE__ */ p("div", {
+						/* @__PURE__ */ v("div", {
 							className: "flex items-center gap-2 mt-0.5 text-[10px] text-text-tertiary",
-							children: [/* @__PURE__ */ p("span", { children: ["Created ", ve(t.createdAt)] }), t.ttl && /* @__PURE__ */ p("span", { children: [
+							children: [/* @__PURE__ */ v("span", { children: ["Created ", Be(t.createdAt)] }), t.ttl && /* @__PURE__ */ v("span", { children: [
 								"· TTL ",
 								t.ttl,
 								"s"
@@ -1986,14 +2099,14 @@ function ge({ entries: t, className: r, onDelete: i }) {
 		]
 	});
 }
-function _e(e) {
+function ze(e) {
 	try {
 		return JSON.stringify(JSON.parse(e), null, 2);
 	} catch {
 		return e;
 	}
 }
-function ve(e) {
+function Be(e) {
 	try {
 		return new Date(e).toLocaleString(void 0, {
 			month: "short",
@@ -2006,4 +2119,4 @@ function ve(e) {
 	}
 }
 //#endregion
-export { Y as AgUiReasoningBlock, k as AgentCard, N as AgentDetailPage, de as AgentDirectory, B as AgentFlowCanvas, ne as AgentFlowPage, oe as AgentInvokePage, j as AgentsDashboardPage, E as AgentsLayout, w as AgentsProvider, $ as ConversationHistory, A as GuardrailBadge, ge as MemoryInspector, me as PolicyDecisionLog, Z as StreamingChatPanel, q as ToolCallRenderer, r as TraceTimeline, v as fixtureAgents, y as fixtureMetrics, S as fixtureTrace, le as useA2ASession, K as useAgUiStream, ce as useAgentMetrics, se as useAgentRegistry, T as useAgentsContext };
+export { xe as AgUiReasoningBlock, P as AgentCard, ee as AgentDetailPage, Me as AgentDirectory, ae as AgentFlowCanvas, se as AgentFlowPage, Ee as AgentInvokePage, I as AgentsDashboardPage, j as AgentsLayout, k as AgentsProvider, Fe as ConversationHistory, G as EMPTY_AG_UI_CONVERSATION, F as GuardrailBadge, Re as MemoryInspector, Ie as PolicyDecisionLog, Te as StreamingChatPanel, _e as ToolCallRenderer, s as TraceTimeline, me as applyAgUiEvent, C as fixtureAgents, w as fixtureMetrics, D as fixtureTrace, J as runningToolCallsOf, q as streamingTextOf, Ae as useA2ASession, he as useAgUiStream, Oe as useAgentMetrics, De as useAgentRegistry, A as useAgentsContext };

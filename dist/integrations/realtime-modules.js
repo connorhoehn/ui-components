@@ -2,42 +2,45 @@ import { n as e } from "../Button-CNs6s-fA.js";
 import { n as t, t as n } from "../Stack-BH1bSV8v.js";
 import { n as r } from "../Text-CNzUNZwm.js";
 import { t as i } from "../Card-BIPp59Bx.js";
-import { i as a, n as o, t as s } from "../WorkflowStepper-C8RXvRRd.js";
+import { i as a, n as o, t as s } from "../WorkflowStepper-Dh0YE3ry.js";
 import { t as c } from "../KeyValue-DwmP3Ejt.js";
 import { t as l } from "../EmptyState-_WDGFWXI.js";
 import { t as u } from "../LoadingState-C5N6X2jX.js";
 import { t as d } from "../StatusPill-BP2K7-iT.js";
-import { t as f } from "../InlineAlert-Z0N2uzRm.js";
+import { t as f } from "../InlineAlert-B5_UBjJE.js";
 import { t as p } from "../CardHeader-D0uTaChf.js";
 import { n as m, t as h } from "../WorkInspector-B7cERWZ7.js";
-import { i as g, n as _, r as v, t as y } from "../useDocumentImageUpload-ZHz99yNX.js";
-import { $ as b, A as x, B as S, C, Ct as w, D as T, E, F as D, G as O, H as k, I as A, J as j, K as M, L as N, M as P, N as F, O as I, P as L, Q as R, R as z, S as ee, St as te, T as ne, U as re, V as ie, W as ae, X as B, Y as oe, Z as se, _ as ce, _t as le, a as ue, at as V, b as H, bt as U, c as de, ct as fe, d as pe, dt as me, et as he, f as ge, ft as _e, g as ve, gt as ye, h as be, ht as xe, i as Se, it as Ce, j as we, k as Te, l as Ee, lt as De, m as Oe, mt as ke, n as Ae, nt as je, o as Me, ot as Ne, p as Pe, pt as Fe, q as Ie, r as Le, rt as Re, s as ze, st as Be, t as Ve, tt as He, u as Ue, ut as We, v as Ge, vt as Ke, w as qe, wt as Je, x as Ye, xt as Xe, y as Ze, yt as Qe, z as $e } from "../meeting-warCcnab.js";
-import { useMemo as et, useState as W } from "react";
+import { i as g, n as _, r as v, t as y } from "../useDocumentImageUpload-CqdUbMCG.js";
+import { t as b } from "../sheet-BgrbTFzM.js";
+import { $ as x, A as S, B as C, C as w, Ct as T, D as E, E as D, F as O, G as k, H as A, I as j, J as M, K as N, L as P, M as F, N as I, O as L, P as R, Q as z, R as ee, S as te, St as ne, T as re, U as ie, V as ae, W as oe, X as B, Y as se, Z as ce, _ as le, _t as ue, a as de, at as V, b as H, bt as fe, c as pe, ct as me, d as he, dt as ge, et as _e, f as ve, ft as ye, g as be, gt as xe, h as Se, ht as Ce, i as we, it as Te, j as Ee, k as De, l as Oe, lt as ke, m as Ae, mt as je, n as Me, nt as Ne, o as Pe, ot as Fe, p as Ie, pt as Le, q as Re, r as ze, rt as Be, s as Ve, st as He, t as Ue, tt as We, u as Ge, ut as Ke, v as qe, vt as Je, w as Ye, wt as Xe, x as Ze, xt as Qe, y as $e, yt as et, z as tt } from "../meeting-Djo1rjwm.js";
+import { useCallback as nt, useMemo as U, useState as W } from "react";
 import { jsx as G, jsxs as K } from "react/jsx-runtime";
-import * as tt from "@connorhoehn/realtime-modules/client/hangout-rooms";
+import * as rt from "@connorhoehn/realtime-modules/client/hangout-rooms";
 import * as q from "@connorhoehn/realtime-modules/client/video";
-import * as nt from "@connorhoehn/realtime-modules/client";
-import { useCanvasDocument as rt, useGateway as it, useYjsDoc as at } from "@connorhoehn/realtime-modules/client";
-import * as ot from "@connorhoehn/realtime-modules/call";
+import * as it from "@connorhoehn/realtime-modules/client";
+import { useCanvasDocument as at, useGateway as ot, useYjsDoc as st } from "@connorhoehn/realtime-modules/client";
+import * as ct from "@connorhoehn/realtime-modules/call";
+import { evaluate as lt, viewRows as ut } from "@connorhoehn/realtime-modules/sheet";
+import { useSharedSheet as dt } from "@connorhoehn/realtime-modules/sheet/client";
 //#region src/integrations/realtime-modules/WrappedWorkGraph.tsx
-var J = {
+var ft = {
 	"snapshot-unavailable": "The work graph could not be loaded.",
 	"invalid-snapshot": "The work graph came back in a shape this page cannot read.",
 	"invalid-query": "This view asked for work it is not allowed to see.",
 	"stream-unavailable": "Live updates are unavailable; the graph may be out of date."
 };
-function Y(e) {
+function J(e) {
 	let t = Object.values(e.graph?.nodes ?? {}).map((e) => ({ ...e })), n = new Set(t.map((e) => e.id)), r = Object.values(e.graph?.edges ?? {}).filter((e) => n.has(e.fromId) && n.has(e.toId)).map((e) => ({ ...e })), i = Object.values(e.graph?.sources ?? {}).map((e) => ({ ...e })), a = e.status;
 	return {
 		nodes: t,
 		edges: r,
 		sources: i,
 		state: a === "error" || e.error === "snapshot-unavailable" || e.error === "invalid-snapshot" || e.error === "invalid-query" ? "error" : a === "idle" || a === "loading" || a === "invalidated" || a === "refetch-required" ? "loading" : a === "partial" || e.error === "stream-unavailable" ? "partial" : t.length === 0 ? "empty" : "ready",
-		...e.error ? { errorMessage: J[e.error] } : {}
+		...e.error ? { errorMessage: ft[e.error] } : {}
 	};
 }
-function st({ workGraph: n, canvas: r, selection: i, onSelectionChange: a, onOpen: o, onReference: s, onRequestCollaboration: c, heading: d = "Work", statusLabelOf: p, className: g, "data-testid": _ = "wrapped-work-graph" }) {
-	let v = et(() => Y(n), [n]), [y, b] = W(null), [x, S] = W({
+function pt({ workGraph: n, canvas: r, selection: i, onSelectionChange: a, onOpen: o, onReference: s, onRequestCollaboration: c, heading: d = "Work", statusLabelOf: p, className: g, "data-testid": _ = "wrapped-work-graph" }) {
+	let v = U(() => J(n), [n]), [y, b] = W(null), [x, S] = W({
 		x: 0,
 		y: 0,
 		zoom: 1
@@ -134,7 +137,7 @@ function st({ workGraph: n, canvas: r, selection: i, onSelectionChange: a, onOpe
 }
 //#endregion
 //#region src/integrations/realtime-modules/WrappedPipelineRun.tsx
-var ct = "px-4 pt-3 pb-3 [&_p]:mt-1", X = "text-[11px]", lt = {
+var mt = "px-4 pt-3 pb-3 [&_p]:mt-1", Y = "text-[11px]", ht = {
 	received: {
 		label: "Queued",
 		tone: "pending"
@@ -160,7 +163,7 @@ var ct = "px-4 pt-3 pb-3 [&_p]:mt-1", X = "text-[11px]", lt = {
 		tone: "neutral"
 	}
 };
-function Z(e, t = {}) {
+function X(e, t = {}) {
 	return e.map((e, n) => ({
 		step: n + 1,
 		label: e.label,
@@ -170,8 +173,8 @@ function Z(e, t = {}) {
 		...e.status === "failed" ? { outcome: "failed" } : {}
 	}));
 }
-function ut({ status: l, title: m, titleAs: h = "h3", subtitle: g, facts: _ = [], stepTimes: v, steps: y, progressTitle: b, progressDescription: x, progress: S, remainingMs: C, onRefresh: w, onCancel: T, headerAction: E, onOpenRun: D, picture: O, log: k, compact: A = !1, subject: j, className: M, "data-testid": N = "wrapped-pipeline-run" }) {
-	let P = l?.phase, F = l?.details?.steps?.length ? l.details.steps : y ?? [], I = P === "received" || P === "running", L = P ? lt[P] : {
+function gt({ status: l, title: m, titleAs: h = "h3", subtitle: g, facts: _ = [], stepTimes: v, steps: y, progressTitle: b, progressDescription: x, progress: S, remainingMs: C, onRefresh: w, onCancel: T, headerAction: E, onOpenRun: D, picture: O, log: k, compact: A = !1, subject: j, className: M, "data-testid": N = "wrapped-pipeline-run" }) {
+	let P = l?.phase, F = l?.details?.steps?.length ? l.details.steps : y ?? [], I = P === "received" || P === "running", L = P ? ht[P] : {
 		label: "Loading",
 		tone: "pending"
 	}, R = F.findIndex((e) => e.status === "running" || e.status === "awaiting"), z = R >= 0 ? `step ${R + 1} of ${F.length}` : void 0;
@@ -192,7 +195,7 @@ function ut({ status: l, title: m, titleAs: h = "h3", subtitle: g, facts: _ = []
 				size: "sm",
 				tone: L.tone,
 				label: L.label,
-				className: X
+				className: Y
 			}), /* @__PURE__ */ G(r, {
 				as: "span",
 				size: "sm",
@@ -232,12 +235,12 @@ function ut({ status: l, title: m, titleAs: h = "h3", subtitle: g, facts: _ = []
 			as: h,
 			subtitle: g,
 			inset: !0,
-			className: ct,
+			className: mt,
 			meta: /* @__PURE__ */ G(d, {
 				size: "sm",
 				tone: L.tone,
 				label: L.label,
-				className: X,
+				className: Y,
 				"data-testid": `${N}-state`
 			}),
 			action: E
@@ -256,7 +259,7 @@ function ut({ status: l, title: m, titleAs: h = "h3", subtitle: g, facts: _ = []
 					"data-testid": `${N}-facts`
 				}),
 				F.length > 0 && /* @__PURE__ */ G(s, {
-					steps: Z(F, v),
+					steps: X(F, v),
 					orientation: "horizontal",
 					size: "compact",
 					wrap: !0,
@@ -293,10 +296,35 @@ function ut({ status: l, title: m, titleAs: h = "h3", subtitle: g, facts: _ = []
 }
 //#endregion
 //#region src/integrations/realtime-modules/HangoutRoomRow.tsx
-var Q = Je(tt), $ = Xe(Q), dt = Ne(q), ft = le($), pt = xe(nt), mt = me(ot), ht = Be(q), gt = B({
-	useGateway: it,
-	useYjsDoc: at,
-	useCanvasDocument: rt
-}), _t = j(q);
+var Z = Xe(rt), Q = Qe(Z), _t = Fe(q), vt = ue(Q), $ = Ce(it), yt = ge(ct), bt = He(q), xt = B({
+	useGateway: ot,
+	useYjsDoc: st,
+	useCanvasDocument: at
+}), St = M(q);
 //#endregion
-export { E as ACTIVITY_HISTORY_LINES, _e as ALL_REALTIME_CAPABILITIES, fe as CONVERSATION_CAPABILITY_NAMES, gt as CanvasDocumentPane, Ge as CapabilityBoundary, Fe as CapabilityGate, _t as ConversationCallDock, ke as DEFAULT_REALTIME_CAPABILITIES, Q as HangoutRoomRow, $ as HangoutRoomsSection, M as IncomingCallToast, y as MAX_ATTACHMENT_BYTES, _ as MAX_IMAGE_BYTES, Ve as MeetingChatContext, Ae as MeetingChatTargetSwitch, U as NetworkErrorBoundary, te as NewHangoutRoomDialog, pt as RealtimeCapabilityProvider, Re as RealtimeIntegrationsProvider, Qe as ReconnectingShim, T as WrappedActivityPanel, Pe as WrappedAudioVideoSettingsForm, Le as WrappedBreakoutRoomBanner, Se as WrappedBreakoutRoomsPanel, Oe as WrappedCanvasDocument, Te as WrappedChatPanel, Ze as WrappedConnectionPill, De as WrappedConversationSurface, ne as WrappedCursorOverlay, C as WrappedFileUploadDrop, ee as WrappedHangoutLayout, ft as WrappedHangoutRoomsList, dt as WrappedLVSHangoutLayout, be as WrappedMediaEffectsPreviewPanel, ce as WrappedMediaEffectsTray, H as WrappedNotificationBell, Ye as WrappedNotificationCenter, ut as WrappedPipelineRun, I as WrappedPresencePanel, qe as WrappedReactionsOverlay, ht as WrappedStreamStage, st as WrappedWorkGraph, v as acceptsDocumentImage, x as adaptActivityEvent, we as adaptActivityEvents, ue as adaptBreakoutRooms, P as adaptChatMessage, F as adaptChatMessages, L as adaptFileUploadState, D as adaptFileUploads, A as adaptHangoutParticipant, N as adaptHangoutParticipants, z as adaptMessageReactions, $e as adaptNotification, S as adaptNotifications, ie as adaptPresenceEntry, k as adaptPresenceRoster, re as adaptReaction, ae as adaptReactions, Y as adaptWorkGraphState, Ke as applyNetworkShim, oe as buildCanvasDocumentExtensions, se as canEditCanvasGrant, R as canvasDocumentSaveState, he as canvasRecoveryKey, We as capabilityNamesFor, mt as conversationFeaturesFor, B as createCanvasDocumentPane, j as createConversationCallDock, Ce as createRealtimeIntegrations, He as decodeCanvasRecovery, Me as defaultRoomDrafts, je as encodeCanvasRecovery, Ie as incomingCallTitle, ve as mediaEffectsChangeCount, ze as meetingChatTitle, de as meetingHandPositions, Ee as meetingRosterProps, Ue as meetingToolbarItems, O as newestActivityFirst, Z as pipelineRunSteps, w as slugifyRoomName, b as useCanvasRecovery, g as useDocumentImageUpload, pe as useMeetingChat, ye as useRealtimeCapabilities, V as useRealtimeIntegrations, ge as withMeetingHands };
+//#region src/integrations/realtime-modules/SharedSheet.tsx
+function Ct({ ydoc: e, awareness: t, name: n, actor: r, ...i }) {
+	let { snapshot: a, view: o, ...s } = dt({
+		ydoc: e,
+		awareness: t,
+		name: n,
+		actor: r
+	}), c = U(() => ut(a, o), [a, o]), l = nt((e, t) => lt(a, e, t), [a]);
+	return /* @__PURE__ */ G(b, {
+		...i,
+		snapshot: a,
+		rowIds: c,
+		evaluate: l,
+		view: o,
+		onViewChange: s.setView,
+		onOps: s.apply,
+		onUndo: s.undo,
+		onRedo: s.redo,
+		onApplyForEveryone: s.applyViewForEveryone,
+		peers: s.peers,
+		onActiveCellChange: s.setActiveCell,
+		changedCells: s.changedCells
+	});
+}
+//#endregion
+export { D as ACTIVITY_HISTORY_LINES, ye as ALL_REALTIME_CAPABILITIES, me as CONVERSATION_CAPABILITY_NAMES, xt as CanvasDocumentPane, qe as CapabilityBoundary, Le as CapabilityGate, St as ConversationCallDock, je as DEFAULT_REALTIME_CAPABILITIES, Z as HangoutRoomRow, Q as HangoutRoomsSection, N as IncomingCallToast, y as MAX_ATTACHMENT_BYTES, _ as MAX_IMAGE_BYTES, Ue as MeetingChatContext, Me as MeetingChatTargetSwitch, fe as NetworkErrorBoundary, ne as NewHangoutRoomDialog, $ as RealtimeCapabilityProvider, Be as RealtimeIntegrationsProvider, et as ReconnectingShim, Ct as SharedSheet, E as WrappedActivityPanel, Ie as WrappedAudioVideoSettingsForm, ze as WrappedBreakoutRoomBanner, we as WrappedBreakoutRoomsPanel, Ae as WrappedCanvasDocument, De as WrappedChatPanel, $e as WrappedConnectionPill, ke as WrappedConversationSurface, re as WrappedCursorOverlay, w as WrappedFileUploadDrop, te as WrappedHangoutLayout, vt as WrappedHangoutRoomsList, _t as WrappedLVSHangoutLayout, Se as WrappedMediaEffectsPreviewPanel, le as WrappedMediaEffectsTray, H as WrappedNotificationBell, Ze as WrappedNotificationCenter, gt as WrappedPipelineRun, L as WrappedPresencePanel, Ye as WrappedReactionsOverlay, bt as WrappedStreamStage, pt as WrappedWorkGraph, v as acceptsDocumentImage, S as adaptActivityEvent, Ee as adaptActivityEvents, de as adaptBreakoutRooms, F as adaptChatMessage, I as adaptChatMessages, R as adaptFileUploadState, O as adaptFileUploads, j as adaptHangoutParticipant, P as adaptHangoutParticipants, ee as adaptMessageReactions, tt as adaptNotification, C as adaptNotifications, ae as adaptPresenceEntry, A as adaptPresenceRoster, ie as adaptReaction, oe as adaptReactions, J as adaptWorkGraphState, Je as applyNetworkShim, se as buildCanvasDocumentExtensions, ce as canEditCanvasGrant, z as canvasDocumentSaveState, _e as canvasRecoveryKey, Ke as capabilityNamesFor, yt as conversationFeaturesFor, B as createCanvasDocumentPane, M as createConversationCallDock, Te as createRealtimeIntegrations, We as decodeCanvasRecovery, Pe as defaultRoomDrafts, Ne as encodeCanvasRecovery, Re as incomingCallTitle, be as mediaEffectsChangeCount, Ve as meetingChatTitle, pe as meetingHandPositions, Oe as meetingRosterProps, Ge as meetingToolbarItems, k as newestActivityFirst, X as pipelineRunSteps, T as slugifyRoomName, x as useCanvasRecovery, g as useDocumentImageUpload, he as useMeetingChat, xe as useRealtimeCapabilities, V as useRealtimeIntegrations, ve as withMeetingHands };
