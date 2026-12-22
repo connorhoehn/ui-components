@@ -55,6 +55,11 @@ describe('applyAgUiEvent', () => {
     expect(streamingTextOf(conversation)).toBe('Half an answer');
   });
 
+  it('keeps who wrote a message', () => {
+    const conversation = play([{ type: 'TEXT_MESSAGE_START', messageId: 'm1', role: 'user', name: 'Sam Okoro' }, text('m1', 'Hi')]);
+    expect(conversation.messages).toMatchObject([{ id: 'm1', name: 'Sam Okoro', content: 'Hi' }]);
+  });
+
   it('closes the message before when compact chunks move on to the next', () => {
     const conversation = play([
       { type: 'TEXT_MESSAGE_CHUNK', messageId: 'm1', role: 'assistant', delta: 'One' },

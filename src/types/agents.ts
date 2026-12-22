@@ -90,6 +90,8 @@ export interface AgUiTextMessageStartEvent extends AgUiEventBase {
   type: 'TEXT_MESSAGE_START';
   messageId: string;
   role: AgUiRole;
+  /** Who wrote it, when several people share one conversation. */
+  name?: string;
 }
 export interface AgUiTextMessageContentEvent extends AgUiEventBase {
   type: 'TEXT_MESSAGE_CONTENT';
@@ -290,6 +292,8 @@ export interface AgUiToolCall {
 export interface AgUiMessage {
   id: string;
   role: AgUiRole;
+  /** Who wrote it, when several people share one conversation. */
+  name?: string;
   content: string;
   isStreaming: boolean;
   toolCalls: AgUiToolCall[];

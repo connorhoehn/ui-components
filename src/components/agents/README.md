@@ -117,7 +117,7 @@ interface StreamingChatPanelProps {
   placeholder?: string;           // Input placeholder (default: 'Send a message to the agent...')
   title?: string;                 // Heading (default 'Agent Chat')
   agentName?: string;             // Who answers (default 'Agent')
-  personName?: string;            // Whose prompts these are (default 'You'); a watcher passes the other person's name
+  personName?: string;            // Whose prompts these are when a message has no `name` (default 'You'); a watcher passes the other person's name
   fill?: boolean;                 // Take the height given, for a pane (default: grows from 300 to 500 pixels)
   aboveComposer?: ReactNode;      // Between the conversation and the prompt box, e.g. a read-only ChecklistSection of what is still needed
   describeToolCall?: (call: AgUiToolCall) => string | undefined; // A call in words: 'Read teams.csv'
@@ -302,7 +302,7 @@ Three events make up a complete assistant turn:
 
 | Event | Required fields | Optional fields | Notes |
 |-------|-----------------|-----------------|-------|
-| `TEXT_MESSAGE_START` | **`messageId`**, **`role`** | — | Creates a new `AgUiMessage` with `isStreaming: true` |
+| `TEXT_MESSAGE_START` | **`messageId`**, **`role`** | `name` | Creates a new `AgUiMessage` with `isStreaming: true` |
 | `TEXT_MESSAGE_CONTENT` | **`messageId`**, **`delta`** | — | Appends `delta` to `message.content` and `streamingText` |
 | `TEXT_MESSAGE_END` | **`messageId`** | — | Marks message `isStreaming: false`; clears `streamingText` |
 

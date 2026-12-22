@@ -247,6 +247,14 @@ describe('StreamingChatPanel', () => {
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
   });
 
+  it('names each writer when several people share the conversation', () => {
+    const prompt = (id: string, name?: string) => ({ id, role: 'user' as const, ...(name ? { name } : {}), content: id, isStreaming: false, toolCalls: [] });
+    render(<StreamingChatPanel {...BASE_PROPS} messages={[prompt('a', 'Sam Okoro'), prompt('b', 'Sam Okoro'), prompt('c', 'Nora Chang'), prompt('d')]} />);
+    expect(screen.getAllByText('Sam Okoro')).toHaveLength(1);
+    expect(screen.getByText('Nora Chang')).toBeInTheDocument();
+    expect(screen.getByText('You')).toBeInTheDocument();
+  });
+
   it('draws no empty bubble for a message that only holds calls, and words each call as the host does', () => {
     const call = { id: 't', name: 'read_file', args: '{}', status: 'completed' as const, startedAt: 0 };
     const { container } = render(

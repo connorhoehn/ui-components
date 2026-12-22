@@ -21,7 +21,7 @@ export interface StreamingChatPanelProps {
   title?: string;
   /** Who is answering. Default "Agent". */
   agentName?: string;
-  /** Whose prompts these are. Default "You"; a watcher passes the other person's name. */
+  /** Whose prompts these are, for a message that carries no `name` of its own. Default "You"; a watcher passes the other person's name. */
   personName?: string;
   /** Take the height it is given, for a pane. Otherwise the conversation grows from 300 to 500 pixels. */
   fill?: boolean;
@@ -101,7 +101,7 @@ export function StreamingChatPanel({
   }
 
   const agentAvatar = <Avatar name={agentName} icon={<BotIcon />} tone="accent" size={AVATAR_SIZE} showTitle={false} />;
-  const personAvatar = <Avatar name={personName} size={AVATAR_SIZE} showTitle={false} />;
+  const speakerOf = (message: AgUiMessage) => (message.role === 'user' ? message.name ?? personName : agentName);
   const toolCalls = (calls: AgUiToolCall[]) => (
     <div className="mt-1.5 flex flex-col gap-1">
       {calls.map((tc) => (
@@ -134,12 +134,14 @@ export function StreamingChatPanel({
         {messages.map((msg, index) => {
           const isPerson = msg.role === 'user';
           // One name and picture for a stretch by the same speaker.
-          const continues = index > 0 && (messages[index - 1]!.role === 'user') === isPerson;
+          const speaker = speakerOf(msg);
+          const before = messages[index - 1];
+          const continues = !!before && (before.role === 'user') === isPerson && speakerOf(before) === speaker;
           return (
             <div key={msg.id} className={cn('flex gap-2.5', continues && '-mt-2')}>
-              <div className="w-7 shrink-0">{!continues && (isPerson ? personAvatar : agentAvatar)}</div>
+              <div className="w-7 shrink-0">{!continues && (isPerson ? <Avatar name={speaker} size={AVATAR_SIZE} showTitle={false} /> : agentAvatar)}</div>
               <div className="flex-1 min-w-0">
-                {!continues && <div className="font-semibold text-xs leading-7 text-text-primary">{isPerson ? personName : agentName}</div>}
+                {!continues && <div className="font-semibold text-xs leading-7 text-text-primary">{speaker}</div>}
                 {msg.role === 'assistant' && msg.reasoning && (
                   <AgUiReasoningBlock
                     reasoning={msg.reasoning}
