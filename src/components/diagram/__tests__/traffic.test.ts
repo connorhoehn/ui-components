@@ -188,10 +188,15 @@ describe('partForm', () => {
     });
 });
 
-it('arrowLabels finds the words on arrows and lines, and not those in a box', () => {
-    const text = (id: string, containerId: string) => ({ id, type: 'text', x: 0, y: 0, width: 40, height: 20, containerId });
-    const board = [{ id: 'a', type: 'arrow', x: 0, y: 0, width: 9, height: 9 }, { id: 'b', type: 'rectangle', x: 0, y: 0, width: 9, height: 9 }, text('ta', 'a'), text('tb', 'b')];
-    expect(arrowLabels(new Map(board.map((el) => [el.id, el])))).toEqual([board[2]]);
+it('arrowLabels finds the words on arrows and lines where Excalidraw draws them, and not those in a box', () => {
+    const text = (id: string, containerId: string) => ({ id, type: 'text', x: 500, y: 500, width: 40, height: 20, containerId });
+    const arrow = (id: string, points: Array<[number, number]>) => ({ id, type: 'arrow', x: 100, y: 0, width: 9, height: 9, points });
+    const board = [arrow('a', [[0, 0], [200, 100]]), arrow('c', [[0, 0], [50, 80], [200, 0]]), { id: 'b', type: 'rectangle', x: 0, y: 0, width: 9, height: 9 }, text('ta', 'a'), text('tc', 'c'), text('tb', 'b')];
+    // Where the arrow is now, not where the label was last written down.
+    expect(arrowLabels(new Map(board.map((el) => [el.id, el])))).toEqual([
+        { x: 180, y: 40, width: 40, height: 20 },
+        { x: 130, y: 70, width: 40, height: 20 },
+    ]);
 });
 
 describe('the pulse', () => {

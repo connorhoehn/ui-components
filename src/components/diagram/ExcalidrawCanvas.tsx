@@ -47,6 +47,8 @@ const CLEAN_START = {
         currentItemRoundness: 'round',
         currentItemEndArrowhead: 'triangle',
         currentItemFontFamily: 2,
+        currentItemFontSize: 16,
+        currentItemStrokeColor: '#334155',
     },
 } as const;
 
@@ -63,6 +65,9 @@ function cameraToClear(rect: DiagramSceneRect, { width, height }: DiagramCanvasS
 }
 /** How long the canvas's size stands still before a change of it counts as done. */
 const RESIZED_MS = 150;
+
+/** The invisible shape a part starts with (a host's icon with a name), which a colour picked for the part would draw. */
+const isUnseen = (el: { type?: string; strokeColor?: string }) => el.type === 'rectangle' && el.strokeColor === 'transparent';
 
 /** The parts of Excalidraw's state that say the person's hand is on the board. */
 interface HandState {
@@ -129,6 +134,7 @@ export default function ExcalidrawCanvas({
     toolbar,
     place = null,
     keepInView = false,
+    topRight = true,
 }: ExcalidrawCanvasProps) {
     const hostRef = useRef<HTMLDivElement | null>(null);
     const theme = useResolvedTheme(hostRef);
@@ -313,7 +319,9 @@ export default function ExcalidrawCanvas({
     }, []);
 
     // ---- A smaller canvas (`keepInView`) -----------------------------------
-    /** The canvas has its new size: a drawing that was all in view, and is not any more, comes back into it. */
+    /** The view this canvas took for its size, and the one the person had before. */
+    const refitRef = useRef<{ had: DiagramCamera; took: DiagramCamera } | null>(null);
+    /** The canvas has its new size: a drawing that was all in view stays in it, and the person's own view is back once it fits. */
     const settleResize = useCallback(() => {
         const from = resizedFromRef.current;
         resizedFromRef.current = null;
@@ -324,8 +332,18 @@ export default function ExcalidrawCanvas({
         if (inHand(api.getAppState() as HandState)) return;
         const drawing = sceneBounds(api.getSceneElementsIncludingDeleted() as unknown as PlacedElement[]);
         if (!drawing) return;
-        const had = isWithin(drawing, visibleSceneArea(from, { width: from.width, height: from.height }));
-        if (had && !isWithin(drawing, visibleSceneArea(camera, canvas))) applyCamera(cameraToClear(drawing, canvas, camera.zoom));
+        // Theirs is what this canvas took it from, for as long as they have not moved it themselves.
+        const { had, took } = refitRef.current ?? {};
+        const moved = !took || took.scrollX !== camera.scrollX || took.scrollY !== camera.scrollY || took.zoom !== camera.zoom;
+        const theirs = moved ? camera : had!;
+        refitRef.current = null;
+        if (isWithin(drawing, visibleSceneArea(theirs, canvas))) {
+            if (!moved) applyCamera(theirs);
+        } else if (!moved || isWithin(drawing, visibleSceneArea(from, { width: from.width, height: from.height }))) {
+            const next = cameraToClear(drawing, canvas, theirs.zoom);
+            refitRef.current = { had: theirs, took: next };
+            applyCamera(next);
+        }
     }, [ownCanvas, readCamera, applyCamera]);
 
     // ---- Shapes a host puts on the board (`place`) --------------------------
@@ -511,6 +529,11 @@ export default function ExcalidrawCanvas({
                 editingTextElement?: unknown;
             },
         ) => {
+            const picked = appState.selectedElementIds ?? {};
+            hostRef.current?.toggleAttribute(
+                'data-part-selected',
+                (elements as unknown as EdgeElement[]).some((el) => picked[el.id ?? ''] && !el.isDeleted && isUnseen(el)),
+            );
             const renaming = renamingRef.current;
             if (renaming && appState.editingTextElement) renaming.begun = true;
             else if (renaming?.begun) {
@@ -710,6 +733,9 @@ export default function ExcalidrawCanvas({
                 // Excalidraw has no option for its help button; this rule is
                 // scoped to this canvas and leaves our own footer button alone.
                 helpButton !== 'corner' && '[&_.help-icon:not([data-ui-help])]:hidden!',
+                !topRight && '[&_.layer-ui__wrapper__top-right]:hidden! [&_.UserList]:hidden! [&_.default-sidebar-trigger]:hidden!',
+                // A part is not drawn from strokes and fills to choose: its colours would go on the shape nobody sees.
+                '[&[data-part-selected]_.App-menu__left]:hidden!',
                 className,
             )}
         >
@@ -723,9 +749,11 @@ export default function ExcalidrawCanvas({
                 is. `z-[5]` clears the canvas layers without reaching the modal
                 stack, and pointer-events-none on the wrapper means the strip
                 never eats a drag that starts underneath it. */}
-            <div className="pointer-events-none absolute right-2 top-20 z-[5] flex justify-end">
-                <DiagramPresenceBar participants={participants} actions={presenceActions} followingUserId={followUserId} />
-            </div>
+            {topRight && (
+                <div className="pointer-events-none absolute right-2 top-20 z-[5] flex justify-end">
+                    <DiagramPresenceBar participants={participants} actions={presenceActions} followingUserId={followUserId} />
+                </div>
+            )}
 
             {/* Before the editor in the DOM, at the level just above its
                 canvases: toolbars, the text box being typed in and dialogs

@@ -71,7 +71,7 @@ export function CheckResults({ checks, label, allPassed, className, 'data-testid
   const done = checks.length > 0 && checks.every((c) => c.state === 'passed');
   return (
     <div className={cn('flex flex-col gap-2', className)} data-testid={testId} data-passed={done || undefined}>
-      <p className="m-0 text-sm font-medium tabular-nums" data-testid={`${testId}-summary`}>
+      <p className="m-0 text-sm font-semibold tabular-nums" data-testid={`${testId}-summary`}>
         {done && allPassed ? <span className="text-success-fg">{allPassed}</span> : counted(checks).map(({ text, ink }, i) => (
           <span key={text} className={ink}>{i > 0 && <span className="font-normal text-text-secondary">, </span>}{text}</span>
         ))}
@@ -90,7 +90,7 @@ export function CheckResults({ checks, label, allPassed, className, 'data-testid
               <span className={cn('min-w-0 truncate', state === 'waiting' || state === 'running' ? 'text-text-secondary' : 'text-text-primary')} title={typeof name === 'string' ? name : undefined}>{name}</span>
               {mark && <span className="flex shrink-0 text-text-tertiary">{mark}</span>}
               {value !== undefined && (
-                <span className={cn('ml-auto shrink-0 whitespace-nowrap pl-3 text-right tabular-nums', state === 'failed' ? 'font-medium text-danger-fg' : 'text-text-secondary')} data-testid={`${testId}-value`}>{value}</span>
+                <span className={cn('ml-auto shrink-0 whitespace-nowrap pl-3 text-right tabular-nums', state === 'failed' ? 'font-semibold text-danger-fg' : 'text-text-secondary')} data-testid={`${testId}-value`}>{value}</span>
               )}
             </span>
             {note && <span className="pl-6 text-xs text-text-secondary">{note}</span>}

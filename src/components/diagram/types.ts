@@ -130,6 +130,13 @@ export interface SharedDiagramProps {
      */
     toolbar?: ReactNode;
     /**
+     * What sits in the top-right corner: who is on the board, and the button for
+     * the editor's shape library. `false` for a page that shows who is there
+     * itself and has its own shapes to offer; the canvas has the corner.
+     * Default true.
+     */
+    topRight?: boolean;
+    /**
      * Put shapes on the board, as if this person had drawn them: near the middle
      * of what they see, clear of what is there, in the frame that spot is in, selected, and
      * undone like any edit. Each new `key` does it once; the elements keep the
@@ -138,8 +145,10 @@ export interface SharedDiagramProps {
     place?: DiagramPlaceRequest | null;
     /**
      * When the canvas gets smaller (a pane opens beside it) and a drawing that
-     * was all in view no longer is, bring it back into view, once. Never while
-     * the person draws, drags or types on it, nor while it follows someone.
+     * was all in view no longer is, bring it back into view, once; when it is
+     * large again, the view from before comes back, unless the person has moved
+     * it since. Never while they draw, drag or type on it, nor while it follows
+     * someone.
      */
     keepInView?: boolean;
     /** Receives Excalidraw's imperative API once the editor has mounted. */

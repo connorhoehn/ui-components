@@ -202,8 +202,25 @@ export function paintNodes(
     for (const frame of frames) paintText(ctx, camera, palette, frame);
 }
 
-/** The soft light round a part, widest and faintest first: how far out each goes (scene units) and how strong it is at full glow. */
-const LIGHT: ReadonlyArray<readonly [reach: number, alpha: number]> = [[15, 0.1], [10, 0.13], [5, 0.2]];
+/** How far aside a shape is drawn when only its shadow is wanted, in CSS pixels: out of sight on any canvas. */
+const ASIDE = 20_000;
+
+/** The soft light of a line, with nothing of the line itself: `spread` and `blur` in CSS pixels, `trace` its path. */
+function light(ctx: CanvasRenderingContext2D, color: string, { spread, blur, alpha }: { spread: number; blur: number; alpha: number }, trace: () => void): void {
+    // A shadow's offset and blur are in the canvas's own pixels, whatever its transform.
+    const scale = ctx.canvas.width / Math.max(1, ctx.canvas.clientWidth);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = blur * scale;
+    ctx.shadowOffsetX = ASIDE * scale;
+    ctx.translate(-ASIDE, 0);
+    ctx.lineWidth = spread;
+    trace();
+    ctx.stroke();
+    ctx.restore();
+}
 
 /** The path of a part's edge. Its corners are the curve Excalidraw rounds a rectangle with, so the two lie on each other. */
 function traceEdge(ctx: CanvasRenderingContext2D, edge: PartEdge, { x, y, width, height }: NodeFrame, zoom: number): void {
@@ -264,13 +281,9 @@ function paintOnEdge(ctx: CanvasRenderingContext2D, camera: DiagramCamera, palet
         hatch(ctx, palette, color, frame, 0.3);
     }
     if (glow <= 0) return;
+    light(ctx, color, { spread: 8 * camera.zoom, blur: 16 * camera.zoom, alpha: glow }, () => traceEdge(ctx, edge, frame, camera.zoom));
     ctx.strokeStyle = color;
     traceEdge(ctx, edge, frame, camera.zoom);
-    for (const [reach, alpha] of LIGHT) {
-        ctx.globalAlpha = alpha * glow;
-        ctx.lineWidth = reach * camera.zoom * 1.4;
-        ctx.stroke();
-    }
     ctx.globalAlpha = Math.min(1, glow * 1.2);
     ctx.lineWidth = 2;
     ctx.stroke();
@@ -296,19 +309,14 @@ function paintOnForm(ctx: CanvasRenderingContext2D, camera: DiagramCamera, palet
     };
     ctx.strokeStyle = color;
     if (glow > 0) {
-        for (const [reach, alpha] of LIGHT) {
-            ctx.globalAlpha = alpha * glow;
-            icon();
-            ctx.lineWidth = reach * 2 * zoom;
-            ctx.stroke();
-            for (const words of form.words) {
-                const [x, y] = toScreen(camera, words.x, words.y + words.height / 2);
+        light(ctx, color, { spread: 12 * zoom, blur: 18 * zoom, alpha: glow }, icon);
+        for (const words of form.words) {
+            const [x, y] = toScreen(camera, words.x, words.y + words.height / 2);
+            light(ctx, color, { spread: words.height * 0.7 * zoom, blur: 12 * zoom, alpha: glow * 0.45 }, () => {
                 ctx.beginPath();
                 ctx.moveTo(x, y);
                 ctx.lineTo(x + words.width * zoom, y);
-                ctx.lineWidth = (words.height * 0.4 + reach) * zoom;
-                ctx.stroke();
-            }
+            });
         }
     }
     if (node.state === 'down') {

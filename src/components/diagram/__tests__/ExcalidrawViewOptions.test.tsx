@@ -200,6 +200,8 @@ describe('drawingStyle', () => {
                 currentItemRoundness: 'round',
                 currentItemEndArrowhead: 'triangle',
                 currentItemFontFamily: 2,
+                currentItemFontSize: 16,
+                currentItemStrokeColor: '#334155',
             },
         });
     });
@@ -301,6 +303,26 @@ describe('keepInView', () => {
         expect((1000 + camera.scrollX) * camera.zoom.value).toBeLessThanOrEqual(800);
     });
 
+    it('gives the view from before back once there is room, unless the person has moved since', () => {
+        renderCanvas({ keepInView: true });
+        const [took] = narrow();
+        vi.useFakeTimers();
+        const at = (state: Record<string, unknown>) => {
+            appState = state;
+            act(() => onChange?.([], appState));
+        };
+        const grown = (camera: typeof took) => {
+            at({ ...camera, width: 800, height: 498 });
+            updateScene.mockClear();
+            at({ ...camera, width: 1188, height: 498 });
+            act(() => void vi.advanceTimersByTime(400));
+            return cameraWrites();
+        };
+        expect(grown(took)).toEqual([{ scrollX: 0, scrollY: 0, zoom: { value: 1 } }]);
+        expect(grown({ ...took, scrollX: took.scrollX + 5 })).toEqual([]);
+        vi.useRealTimers();
+    });
+
     it('leaves the view alone while the person has a hand on the board, and where it was not asked for', () => {
         renderCanvas({ keepInView: true });
         expect(narrow({ cursorButton: 'down' })).toEqual([]);
@@ -310,4 +332,18 @@ describe('keepInView', () => {
         renderCanvas();
         expect(narrow()).toEqual([]);
     });
+});
+
+it('topRight: false leaves the corner to the canvas', () => {
+    renderCanvas({ topRight: false });
+    expect(screen.getByTestId('excalidraw-canvas').className).toContain('[&_.layer-ui__wrapper__top-right]:hidden!');
+});
+
+it('offers no strokes and fills for a part, whose shape nobody sees', () => {
+    renderCanvas();
+    const pick = (el: Record<string, unknown>) => act(() => onChange?.([{ id: 'a', type: 'rectangle', ...el }], { ...appState, selectedElementIds: { a: true } }));
+    pick({ strokeColor: 'transparent' });
+    expect(screen.getByTestId('excalidraw-canvas')).toHaveAttribute('data-part-selected');
+    pick({ strokeColor: '#1e1e1e' });
+    expect(screen.getByTestId('excalidraw-canvas')).not.toHaveAttribute('data-part-selected');
 });

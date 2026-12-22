@@ -310,11 +310,20 @@ export function partForm(
     return { edge: null, lines, words };
 }
 
-/** The words on the board's arrows: traffic passes under them. */
+/**
+ * The words on the board's arrows: traffic passes under them. Excalidraw draws a
+ * label in the middle of its arrow as the arrow is now, and writes that place
+ * into the label only later, so it is worked out here the same way.
+ */
 export function arrowLabels(elements: ReadonlyMap<string, EdgeElement>): SceneBox[] {
-    return [...elements.values()].filter((el) => {
+    return [...elements.values()].flatMap((el) => {
         const on = el.type === 'text' && !el.isDeleted && el.containerId ? elements.get(el.containerId) : undefined;
-        return on !== undefined && !on.isDeleted && (on.type === 'arrow' || on.type === 'line');
+        if (!on || on.isDeleted || (on.type !== 'arrow' && on.type !== 'line')) return [];
+        const { width, height } = el;
+        const points = on.points ?? [];
+        const [before, after] = [points[Math.ceil(points.length / 2) - 1], points[Math.floor(points.length / 2)]];
+        if (!before || !after) return [{ x: el.x, y: el.y, width, height }];
+        return [{ x: on.x + (before[0] + after[0] - width) / 2, y: on.y + (before[1] + after[1] - height) / 2, width, height }];
     });
 }
 
