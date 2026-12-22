@@ -32,6 +32,8 @@ export interface RunSheetVisit {
   points: readonly VisitPoint[];
   /** The round counts on it: the reason for a skip says that it stays on the record. */
   required?: boolean;
+  /** They were thanked: they say goodbye and go, and there is nothing left to steer. */
+  leaving?: boolean;
 }
 
 export interface RunSheetRow {
@@ -146,7 +148,7 @@ function Row({ row, busy, refusal, occupied, onAction, onLetIn, onLater, onSkip,
   useEffect(() => { if (was.current !== live) { was.current = live; setOpen(live); } }, [live]);
   const bodyId = useId();
   const name = visit ? firstName(visit.visitor.name) : '';
-  const word = visit ? VISIT_WORD[visit.status] || visit.waitsFor || (row.state === 'now' ? STATE_WORD.now : '') : row.word ?? (row.state === 'now' ? STATE_WORD.now : '');
+  const word = visit?.status === 'in' && visit.leaving ? 'Leaving' : visit ? VISIT_WORD[visit.status] || visit.waitsFor || (row.state === 'now' ? STATE_WORD.now : '') : row.word ?? (row.state === 'now' ? STATE_WORD.now : '');
   const title = <T as="span" size="sm" weight={row.state === 'now' || live ? 'semibold' : 'medium'} tone={row.state === 'skipped' ? 'tertiary' : 'primary'} truncate>{row.title}</T>;
   const full = occupied ? `${occupied} is still in the room` : undefined;
   return (
@@ -188,7 +190,7 @@ function Row({ row, busy, refusal, occupied, onAction, onLetIn, onLater, onSkip,
         <div id={bodyId} className="flex max-w-xl flex-col gap-2.5 pb-2 pl-[5.5rem] pt-1" data-testid={`${testId}-body`}>
           {visit.reason && (status === 'pending' || status === 'waiting') && <T as="p" size="sm" tone="secondary" clamp={2} title={visit.reason}>{visit.reason}</T>}
           {status === 'in'
-            ? <VisitorDesk visitor={visit.visitor} points={visit.points} onSteer={onSteer} steerMax={steerMax} onThank={onThank} data-testid={`${testId}-desk`} />
+            ? <VisitorDesk visitor={visit.visitor} points={visit.points} {...(visit.leaving ? {} : { onSteer, onThank })} steerMax={steerMax} data-testid={`${testId}-desk`} />
             : <VisitPoints points={visit.points} label={`What ${name} has to raise`} data-testid={`${testId}-points`} />}
           {(status === 'pending' || status === 'waiting') && (onSkip || onLetIn) && (
             <Ahead what={visit.visitor.name} required={visit.required ?? false} busy={busy} full={full} onLetIn={status === 'pending' ? onLetIn : undefined} onSkip={onSkip} testId={testId} />
@@ -213,7 +215,7 @@ function Ahead({ what, required, busy, full, onLetIn, onSkip, testId }: { what: 
   return (
     <div className="flex items-center gap-1.5">
       {onLetIn && <Button variant="secondary" size="sm" disabled={busy || full !== undefined} title={full} aria-label={`Let in now: ${firstName(what)}`} onClick={() => onLetIn()} data-testid={`${testId}-let-in-now`}>Let in now</Button>}
-      {onSkip && <Button ref={skipRef} variant="ghost" size="sm" disabled={busy} aria-label={`Skip ${firstName(what)}`} onClick={() => setAsking(true)} data-testid={`${testId}-skip`}>Skip</Button>}
+      {onSkip && <Button ref={skipRef} variant={onLetIn ? 'ghost' : 'secondary'} size="sm" disabled={busy} aria-label={`Skip ${firstName(what)}`} onClick={() => setAsking(true)} data-testid={`${testId}-skip`}>Skip</Button>}
     </div>
   );
 }

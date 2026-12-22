@@ -50,8 +50,6 @@ export interface VisitorDeskProps {
   points?: readonly VisitPoint[];
   /** The words to the visitor; without it nobody here can steer. */
   onSteer?: (words: string) => Act;
-  /** What the line reads while it is empty: "Ask him about the lost email". Default "Steer Arun". */
-  steerHint?: string;
   /** The longest steer. Default 200. */
   steerMax?: number;
   /** They finish and leave. */
@@ -60,7 +58,7 @@ export interface VisitorDeskProps {
   'data-testid'?: string;
 }
 
-export function VisitorDesk({ visitor, points = [], onSteer, steerHint, steerMax = 200, onThank, className, 'data-testid': testId = 'visitor-desk' }: VisitorDeskProps) {
+export function VisitorDesk({ visitor, points = [], onSteer, steerMax = 200, onThank, className, 'data-testid': testId = 'visitor-desk' }: VisitorDeskProps) {
   const first = firstName(visitor.name);
   const [words, setWords] = useState('');
   const [passedOn, setPassedOn] = useState('');
@@ -83,7 +81,7 @@ export function VisitorDesk({ visitor, points = [], onSteer, steerHint, steerMax
           <ChatComposer
             className="min-w-0 border-0 bg-transparent p-0 [&_input]:min-w-0"
             value={words} onChange={(v) => setWords(v.slice(0, steerMax))} onSubmit={steer} disabled={pending.has('steer')}
-            placeholder={steerHint ?? `Steer ${first}`} aria-label={`Tell ${first}, privately`} submitAriaLabel={`Tell ${first}`}
+            placeholder={`Steer ${first}`} aria-label={`Steer ${first}`} submitAriaLabel={`Send to ${first}`}
           />
           {passedOn && !refused && <T as="p" size="xs" tone="secondary" truncate title={passedOn} data-testid={`${testId}-passed-on`}>{`Told ${first}: ${passedOn}`}</T>}
         </div>

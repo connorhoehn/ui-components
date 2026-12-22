@@ -14,6 +14,12 @@ describe('VisitorCard', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('is not drawn while the page in front has the same, and still says who wants to join', () => {
+    render(<VisitorCard visitor={{ ...arun, state: 'waiting' }} onLetIn={() => undefined} elsewhere />);
+    expect(screen.queryByTestId('visitor-card')).toBeNull();
+    expect(screen.getByTestId('visitor-card-said')).toHaveTextContent('Arun Pillai, Tester, wants to join.');
+  });
+
   it('holds its buttons until the answer, and says why it was turned down', async () => {
     let refuse: (e: Error) => void = () => undefined;
     const onLetIn = vi.fn(() => new Promise<void>((_, no) => { refuse = no; }));

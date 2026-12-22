@@ -54,12 +54,12 @@ describe('RunSheet', () => {
 
   it('steers and thanks whoever is in, from the row', async () => {
     const { onSteer, onThank } = setup([testing({ status: 'in' })]);
-    const line = screen.getByRole('textbox', { name: 'Tell Arun, privately' });
-    fireEvent.change(line, { target: { value: '  Ask him about the lost email ' } });
+    const line = screen.getByRole('textbox', { name: 'Steer Arun' });
+    fireEvent.change(line, { target: { value: '  Ask about the lost email ' } });
     fireEvent.keyDown(line, { key: 'Enter' });
-    expect(onSteer).toHaveBeenCalledWith('v-arun', 'Ask him about the lost email');
+    expect(onSteer).toHaveBeenCalledWith('v-arun', 'Ask about the lost email');
     expect(line).toHaveValue('');
-    expect(screen.getByText('Told Arun: Ask him about the lost email')).toBeInTheDocument();
+    expect(screen.getByText('Told Arun: Ask about the lost email')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Thank Arun' }));
     expect(onThank).toHaveBeenCalledWith('v-arun');
   });

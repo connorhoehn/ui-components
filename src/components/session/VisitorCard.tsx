@@ -15,7 +15,7 @@ import { Refused, type Act } from './scenarioParts';
 import { VisitorDesk, firstName, type Visitor, type VisitorDeskProps } from './VisitorDesk';
 import { usePendingKeys } from './usePendingKeys';
 
-export interface VisitorCardProps extends Pick<VisitorDeskProps, 'points' | 'onSteer' | 'steerHint' | 'steerMax' | 'onThank'>, Pick<FloatingPanelProps, 'persistKey' | 'topInset' | 'defaultPosition'> {
+export interface VisitorCardProps extends Pick<VisitorDeskProps, 'points' | 'onSteer' | 'steerMax' | 'onThank'>, Pick<FloatingPanelProps, 'persistKey' | 'topInset' | 'defaultPosition'> {
   /** Who it is about, and whether they wait or are in. Null: nobody, and no card. */
   visitor: (Visitor & { state: 'waiting' | 'in' }) | null;
   /** Why they want to join, in one line. */
@@ -25,6 +25,8 @@ export interface VisitorCardProps extends Pick<VisitorDeskProps, 'points' | 'onS
   onLater?: () => Act;
   /** What Later does, as its tooltip: "Asks again in 2 minutes". */
   laterTitle?: string;
+  /** What the card has is on the page in front already (the run sheet's own row): it is not drawn, and somebody waiting is still said. */
+  elsewhere?: boolean;
   className?: string;
   'data-testid'?: string;
 }
@@ -35,14 +37,14 @@ function Controls({ children }: { children: ReactNode }) {
 }
 
 export function VisitorCard({
-  visitor, reason, onLetIn, onLater, laterTitle, points, onSteer, steerHint, steerMax, onThank,
+  visitor, reason, onLetIn, onLater, laterTitle, points, onSteer, steerMax, onThank, elsewhere = false,
   persistKey, topInset, defaultPosition = 'top-right', className, 'data-testid': testId = 'visitor-card',
 }: VisitorCardProps) {
   const waiting = visitor?.state === 'waiting';
   return (
     <>
       <LiveRegion politeness="polite" message={visitor && waiting ? `${visitor.name}${visitor.role ? `, ${visitor.role}` : ''}, wants to join. ${reason ?? ''}`.trim() : ''} data-testid={`${testId}-said`} />
-      {visitor && (
+      {visitor && !elsewhere && (
         <FloatingPanel open bare title={waiting ? `${visitor.name} wants to join` : `${visitor.name} is in the room`} defaultPosition={defaultPosition} widthClassName="w-72"
           {...(persistKey ? { persistKey } : {})} {...(topInset === undefined ? {} : { topInset })} {...(className ? { className } : {})} data-testid={testId}>
           <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-3.5 shadow-lg" data-state={visitor.state} data-visitor={visitor.id}>
@@ -57,7 +59,7 @@ export function VisitorCard({
             <Controls>
               {waiting
                 ? <Doors key={visitor.id} name={firstName(visitor.name)} onLetIn={onLetIn} onLater={onLater} laterTitle={laterTitle} testId={testId} />
-                : <VisitorDesk key={visitor.id} visitor={visitor} points={points} onSteer={onSteer} steerHint={steerHint} steerMax={steerMax} onThank={onThank} data-testid={`${testId}-desk`} />}
+                : <VisitorDesk key={visitor.id} visitor={visitor} points={points} onSteer={onSteer} steerMax={steerMax} onThank={onThank} data-testid={`${testId}-desk`} />}
             </Controls>
           </div>
         </FloatingPanel>
