@@ -1982,6 +1982,11 @@ const exportSurfaceSnapshot: Record<string, string[]> = {
     "codeRunStatusLabel",
     "isCodePadLanguage",
   ],
+  "./sheet": [
+    "EMPTY_SHEET_VIEW",
+    "SheetGrid",
+    "isSheetError",
+  ],
   "./social": [
     "AGENT_RUN_STEP_DOT",
     "ALL_CONVERSATION_FEATURES",
