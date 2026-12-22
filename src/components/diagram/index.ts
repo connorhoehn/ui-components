@@ -47,6 +47,7 @@ export type {
     SharedDiagramProps,
     DiagramFitOptions,
     DiagramFitRequest,
+    DiagramPlaceRequest,
     CollaborativeExcalidrawProps,
     CollaborativeExcalidrawHostedProps,
     CollaborativeExcalidrawBootstrapProps,

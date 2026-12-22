@@ -4,6 +4,7 @@
 // Kept in their own module so the barrel can re-export the types without
 // pulling `@excalidraw/excalidraw` into the eager graph.
 
+import type { ReactNode } from 'react';
 import type * as Y from 'yjs';
 import type { AwarenessLike } from '@connorhoehn/realtime-modules/adapters/excalidraw';
 
@@ -121,6 +122,26 @@ export interface SharedDiagramProps {
      * what a person picks there is what they get from then on.
      */
     drawingStyle?: DiagramDrawingStyle;
+    /**
+     * The host's own small toolbar, floating in the canvas's bottom-right
+     * corner in the look of the editor's own. It stays clear of the zoom
+     * buttons and, on a narrow canvas, of the editor's bottom bar. Give the
+     * help button another place than that corner (`helpButton`).
+     */
+    toolbar?: ReactNode;
+    /**
+     * Put shapes on the board, as if this person had drawn them: near the middle
+     * of what they see, clear of what is there, in the frame that spot is in, selected, and
+     * undone like any edit. Each new `key` does it once; the elements keep the
+     * ids and the places beside each other they come with. Not on a board that is not `editable`.
+     */
+    place?: DiagramPlaceRequest | null;
+    /**
+     * When the canvas gets smaller (a pane opens beside it) and a drawing that
+     * was all in view no longer is, bring it back into view, once. Never while
+     * the person draws, drags or types on it, nor while it follows someone.
+     */
+    keepInView?: boolean;
     /** Receives Excalidraw's imperative API once the editor has mounted. */
     onExcalidrawAPI?: (api: unknown) => void;
     /** Social actions for the people on the presence bar. See DiagramPresenceActions. */
@@ -128,7 +149,9 @@ export interface SharedDiagramProps {
     /**
      * Simulated traffic drawn over the board: dots moving along the arrows, and
      * each part's state, load and one line of text. The caller works out the
-     * numbers; this only draws them.
+     * numbers; this only draws them. The state moves: a part that is well pulses
+     * once, when it starts and when it recovers; one near its limit pulses
+     * slowly, one past it faster, and one that is down flashes and then stays red.
      *
      * It is a picture over the canvas, never part of the drawing: no element is
      * added, no pointer event is taken, and it follows this canvas's camera on
@@ -159,6 +182,12 @@ export interface DiagramTrafficNode {
     state: DiagramTrafficState;
     /** One short line drawn under the part: "3,100 of 1,000/s". */
     text: string;
+    /**
+     * The elements the part is drawn with. Given, the state of a part that is
+     * an icon with a name (lines and text, and no shape with a line anyone
+     * sees) is shown on the icon's own lines; otherwise on the part's edge.
+     */
+    elementIds?: readonly string[];
 }
 
 /** The traffic of one kind along one arrow. */
@@ -196,6 +225,15 @@ export interface DiagramFitOptions {
 /** An on-demand fit: `fit` on the canvas. A new `key` fits again. */
 export interface DiagramFitRequest extends DiagramFitOptions {
     key: string | number;
+}
+
+/** Shapes to put on the board: `place` on the canvas. A new `key` places again. */
+export interface DiagramPlaceRequest {
+    key: string | number;
+    /** Excalidraw elements, whole, in scene units. Together they are placed as one. */
+    elements: ReadonlyArray<Readonly<Record<string, unknown>>>;
+    /** Room to leave round them, in scene units. Default 24. */
+    clear?: number;
 }
 
 /** Props of the lazily-loaded canvas — always fully resolved by this point. */

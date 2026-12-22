@@ -35,7 +35,7 @@ vi.mock('@excalidraw/excalidraw', () => ({
     },
     Footer: ({ children }: { children?: ReactNode }) => <div data-testid="excalidraw-footer">{children}</div>,
     reconcileElements: (els: unknown) => els,
-    CaptureUpdateAction: { NEVER: 'never' },
+    CaptureUpdateAction: { NEVER: 'never', IMMEDIATELY: 'immediately' },
 }));
 
 vi.mock('@excalidraw/excalidraw/index.css', () => ({}));
@@ -231,5 +231,83 @@ describe('helpButton', () => {
         renderCanvas({ helpButton: 'start' });
         fireEvent.click(screen.getByRole('button', { name: 'Help' }));
         expect(updateScene).toHaveBeenCalledWith({ appState: { openDialog: { name: 'help' } } });
+    });
+});
+
+describe('toolbar', () => {
+    it('floats the host’s toolbar at the bottom right, and takes no input beside it', () => {
+        renderCanvas({ toolbar: <button type="button">Peak</button> });
+        expect(screen.getByRole('button', { name: 'Peak' })).toBeInTheDocument();
+        expect(screen.getByTestId('diagram-toolbar')).toHaveClass('pointer-events-none', 'bottom-0');
+    });
+});
+
+describe('place', () => {
+    const shapes = [
+        { id: 'k-card', type: 'rectangle', x: 0, y: 0, width: 64, height: 84, groupIds: ['k'] },
+        { id: 'k-name', type: 'text', x: -40, y: 62, width: 144, height: 18, groupIds: ['k'] },
+    ];
+    const placed = () => updateScene.mock.calls.map(([arg]) => arg).filter((arg) => arg.elements && arg.captureUpdate === 'immediately');
+
+    beforeEach(() => {
+        appState = { width: 1188, height: 498, scrollX: 0, scrollY: 0, zoom: { value: 1 } };
+    });
+
+    it('puts the shapes near the middle, together, selected, as an edit that can be undone', () => {
+        renderCanvas({ place: { key: 1, elements: shapes } });
+        expect(placed()).toHaveLength(1);
+        const [{ elements, appState: state }] = placed();
+        const [card, name] = elements;
+        expect(name.x - card.x).toBe(-40);
+        expect(card.x + 32).toBeCloseTo(1188 / 2, 0);
+        expect(state).toMatchObject({ selectedElementIds: { 'k-card': true, 'k-name': true }, selectedGroupIds: { k: true } });
+    });
+
+    it('places once for each key, and never on a board that is only shown', () => {
+        const { rerender } = renderCanvas({ place: { key: 1, elements: shapes } });
+        const again = (place: Props['place'], editable = true) =>
+            rerender(<ExcalidrawCanvas ydoc={{} as never} awareness={null} user={{ displayName: 'Al', color: '#00f' }} place={place} editable={editable} />);
+        again({ key: 1, elements: shapes });
+        expect(placed()).toHaveLength(1);
+        again({ key: 2, elements: shapes });
+        expect(placed()).toHaveLength(2);
+        again({ key: 3, elements: shapes }, false);
+        expect(placed()).toHaveLength(2);
+    });
+});
+
+describe('keepInView', () => {
+    const wide = { scrollX: 0, scrollY: 0, zoom: { value: 1 }, width: 1188, height: 498 };
+    const drawing = [{ id: 'a', type: 'rectangle', x: 100, y: 100, width: 900, height: 200 }];
+    /** The canvas as it is, then narrower by a pane, and the wait until that is done. */
+    const narrow = (state: Record<string, unknown> = {}) => {
+        vi.useFakeTimers();
+        sceneElements = drawing;
+        appState = { ...wide };
+        act(() => onChange?.([], appState));
+        updateScene.mockClear();
+        appState = { ...wide, width: 800, ...state };
+        act(() => onChange?.([], appState));
+        act(() => void vi.advanceTimersByTime(400));
+        vi.useRealTimers();
+        return cameraWrites();
+    };
+
+    it('brings a drawing that no longer fits back into view, once', () => {
+        renderCanvas({ keepInView: true });
+        const [camera, ...more] = narrow();
+        expect(more).toHaveLength(0);
+        expect((100 + camera.scrollX) * camera.zoom.value).toBeGreaterThanOrEqual(0);
+        expect((1000 + camera.scrollX) * camera.zoom.value).toBeLessThanOrEqual(800);
+    });
+
+    it('leaves the view alone while the person has a hand on the board, and where it was not asked for', () => {
+        renderCanvas({ keepInView: true });
+        expect(narrow({ cursorButton: 'down' })).toEqual([]);
+    });
+
+    it('does nothing where the host did not ask', () => {
+        renderCanvas();
+        expect(narrow()).toEqual([]);
     });
 });

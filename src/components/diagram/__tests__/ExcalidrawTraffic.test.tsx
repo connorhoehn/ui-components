@@ -66,7 +66,7 @@ const traffic = (load: number, rate = 1): DiagramTraffic => ({
 
 let frames: Map<number, FrameRequestCallback>;
 let clock: number;
-const paint = { arc: vi.fn(), fillText: vi.fn(), quadraticCurveTo: vi.fn(), setLineDash: vi.fn() };
+const paint = { arc: vi.fn(), fillText: vi.fn(), quadraticCurveTo: vi.fn(), setLineDash: vi.fn(), lineTo: vi.fn() };
 
 /** Runs the frames that are due, as the browser would. */
 function nextFrames(count: number) {
@@ -123,9 +123,10 @@ describe('traffic', () => {
 
     it('draws a part and its text through the canvas’s own camera', () => {
         render(board(traffic(3.1)));
-        nextFrames(1);
+        // Its pulse comes in over the first frames.
+        nextFrames(20);
         // On the shape's own edge: the box from (100, 20) scrolled, at half size, its corners at half size too.
-        expect(paint.quadraticCurveTo.mock.calls.slice(0, 4)).toEqual([
+        expect(paint.quadraticCurveTo.mock.calls.slice(-4)).toEqual([
             [150, 10, 150, 17],
             [150, 50, 143, 50],
             [50, 50, 50, 43],
@@ -137,7 +138,7 @@ describe('traffic', () => {
     it('finds the shape when the board loads after the traffic', () => {
         scene = [];
         render(board(traffic(0.4)));
-        nextFrames(1);
+        nextFrames(5);
         expect(paint.quadraticCurveTo.mock.calls[0]).toEqual([154, 6, 154, 13]);
         scene = [CARD];
         paint.quadraticCurveTo.mockClear();
@@ -182,5 +183,22 @@ describe('traffic', () => {
         expect(paint.arc).not.toHaveBeenCalled();
         expect(paint.setLineDash).toHaveBeenCalledWith([9, 5]);
         expect(paint.fillText).toHaveBeenCalledTimes(1);
+    });
+
+    it('leaves a part that is well alone after its one pulse, and marks an icon by its own lines', () => {
+        const icon = { id: 'i', type: 'line', x: 80, y: 10, width: 40, height: 0, strokeWidth: 2, points: [[0, 0], [40, 0]] };
+        scene = [{ ...CARD, strokeColor: 'transparent' }, icon];
+        const of = (load: number): DiagramTraffic => ({ nodes: [{ ...traffic(load).nodes[0], elementIds: ['c', 'i'] }], flows: [] });
+        const { rerender } = render(board(of(0.4)));
+        nextFrames(120);
+        expect(paint.quadraticCurveTo).not.toHaveBeenCalled();
+        paint.lineTo.mockClear();
+        rerender(board(of(0.5)));
+        nextFrames(10);
+        expect(paint.lineTo).not.toHaveBeenCalled();
+        rerender(board(of(3)));
+        nextFrames(20);
+        // The icon's line from (180, 30) scrolled, at half size.
+        expect(paint.lineTo).toHaveBeenCalledWith(110, 15);
     });
 });

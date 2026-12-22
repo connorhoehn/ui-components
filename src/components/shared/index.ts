@@ -7,6 +7,9 @@ export * from '../ui/PageSection';
 export * from '../ui/SectionStack';
 export * from '../ui/IconButton';
 export * from '../ui/Icons';
+export * from '../ui/SystemPartIcon';
+export { SYSTEM_PART_STROKES } from '../ui/systemParts';
+export type { SystemPart, SystemPartStroke } from '../ui/systemParts';
 // The call set's monitor glyph, reachable from /shared for hosts that only import the shared entry.
 export { MonitorIcon } from '../video/MediaIcons';
 export * from '../ui/Stack';
@@ -526,6 +529,7 @@ export { FormWizard } from './FormWizard';
 export type { FormWizardProps, FormWizardSection, FormWizardMode } from './FormWizard';
 export { MarkdownView } from './MarkdownView';
 export type { MarkdownViewProps, MarkdownViewScale } from './MarkdownView';
+export * from './CheckResults';
 export { Tooltip, isTextCut } from './Tooltip';
 export type { TooltipProps, TooltipPlacement } from './Tooltip';
 // The shell's brand mark + workspace switcher (2.441.0).

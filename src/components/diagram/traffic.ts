@@ -11,7 +11,7 @@
 // move, and every dot already on the line carries on from where it is.
 
 import type { DiagramCamera } from './camera';
-import type { DiagramTrafficFlow, DiagramTrafficNode } from './types';
+import type { DiagramTrafficFlow, DiagramTrafficNode, DiagramTrafficState } from './types';
 
 /** Most dots on the board at once, over every arrow. */
 export const TRAFFIC_DOT_CAP = 480;
@@ -218,8 +218,9 @@ export interface PartEdge {
     gap: number;
 }
 
-/** The fields of an element on the board that an outline needs. */
+/** The fields of an element on the board that the traffic layer needs. */
 export interface EdgeElement {
+    id?: string;
     type?: string;
     x: number;
     y: number;
@@ -228,6 +229,13 @@ export interface EdgeElement {
     isDeleted?: boolean;
     roughness?: number;
     roundness?: { type: number; value?: number } | null;
+    strokeColor?: string;
+    strokeWidth?: number;
+    points?: ReadonlyArray<readonly [number, number]>;
+    text?: string;
+    fontSize?: number;
+    textAlign?: string;
+    containerId?: string | null;
 }
 
 /** Excalidraw's own rule for a rectangle's corners: a quarter of its short side, up to a fixed size when it has one (type 3). */
@@ -257,4 +265,102 @@ export function partEdge(elements: readonly EdgeElement[], box: DiagramTrafficNo
     if (!own) return { shape: 'rectangle', radius: 14, gap: 8 };
     const gap = own.roughness || (own.type === 'diamond' && own.roundness) ? 7 : 0;
     return { shape: own.type as PartEdge['shape'], radius: cornerOf(own) + gap, gap };
+}
+
+// ── a part's form ────────────────────────────────────────────────────────────
+
+/** A box in scene units. */
+export type SceneBox = DiagramTrafficNode['box'];
+
+/**
+ * What a part's state is drawn on. A part that is an icon with a name has no
+ * edge anyone sees, so the state follows the icon's own lines and the words;
+ * any other part has it on its edge (`partEdge`).
+ */
+export interface PartForm {
+    edge: PartEdge | null;
+    /** The icon's lines, in scene units; `closed` for one that ends where it began. */
+    lines: ReadonlyArray<{ points: ReadonlyArray<readonly [number, number]>; closed: boolean; width: number }>;
+    /** Where the words are, by their own width and not their element's. */
+    words: readonly SceneBox[];
+}
+
+const SHAPES: ReadonlySet<string | undefined> = new Set(['rectangle', 'ellipse', 'diamond']);
+
+/** `width` measures a line of text at a font size, in scene units. */
+export function partForm(
+    elements: ReadonlyMap<string, EdgeElement>,
+    node: DiagramTrafficNode,
+    width: (text: string, fontSize: number) => number,
+): PartForm {
+    const own = (node.elementIds ?? []).flatMap((id) => elements.get(id) ?? []).filter((el) => !el.isDeleted);
+    const seen = own.some((el) => SHAPES.has(el.type) && el.strokeColor !== 'transparent');
+    const lines = own.flatMap((el) => {
+        if (el.type !== 'line' || !el.points || el.points.length < 2) return [];
+        const points = el.points.map(([x, y]) => [el.x + x, el.y + y] as const);
+        const [first, last] = [points[0], points[points.length - 1]];
+        return [{ points, closed: Math.hypot(first[0] - last[0], first[1] - last[1]) < 1, width: el.strokeWidth ?? 1 }];
+    });
+    if (seen || lines.length === 0) return { edge: partEdge([...elements.values()], node.box), lines: [], words: [] };
+    const words = own.flatMap((el) => {
+        if (el.type !== 'text' || !el.text) return [];
+        const wide = Math.min(el.width, Math.max(...el.text.split('\n').map((line) => width(line, el.fontSize ?? 16))));
+        return [{ x: el.textAlign === 'center' ? el.x + (el.width - wide) / 2 : el.x, y: el.y, width: wide, height: el.height }];
+    });
+    return { edge: null, lines, words };
+}
+
+/** The words on the board's arrows: traffic passes under them. */
+export function arrowLabels(elements: ReadonlyMap<string, EdgeElement>): SceneBox[] {
+    return [...elements.values()].filter((el) => {
+        const on = el.type === 'text' && !el.isDeleted && el.containerId ? elements.get(el.containerId) : undefined;
+        return on !== undefined && !on.isDeleted && (on.type === 'arrow' || on.type === 'line');
+    });
+}
+
+// ── the pulse ────────────────────────────────────────────────────────────────
+
+/** A part's state, since when, and what it was before that. */
+export interface PartPulse {
+    state: DiagramTrafficState;
+    since: number;
+    from: DiagramTrafficState | null;
+}
+
+/** The same object while the state is the same, so a pulse under way carries on. */
+export function nextPulse(was: PartPulse | undefined, state: DiagramTrafficState, now: number): PartPulse {
+    return was?.state === state ? was : { state, since: now, from: was?.state ?? null };
+}
+
+/** One soft pulse of a part that is well. */
+const WELL_MS = 1100;
+/** The flash of a part going down, before its steady state. */
+const DOWN_MS = 700;
+/** The two beats: a part past its limit pulses twice for each time one near it does, so they fall together. */
+const OVER_BEAT_MS = 1100;
+const BUSY_BEAT_MS = OVER_BEAT_MS * 2;
+/** How long a beat takes to come in when a part first needs one. */
+const EASE_MS = 300;
+
+/** 0 to 1 and back, once each `period`; by the clock alone, so every part on it moves together. */
+const beat = (now: number, period: number) => 0.5 - 0.5 * Math.cos((2 * Math.PI * now) / period);
+
+/**
+ * How strongly a part's state shows at `now`, 0 to 1. A part that is well shows
+ * it once, when the run starts and when it is back from trouble, and is then
+ * left alone. `still` (reduced motion): only parts in trouble, and no movement.
+ */
+export function glowOf({ state, since, from }: PartPulse, now: number, still: boolean): number {
+    const age = now - since;
+    if (still) return { ok: 0, busy: 0.5, over: 0.75, down: 0.75 }[state];
+    if (state === 'ok') return from !== 'busy' && age < WELL_MS ? 0.75 * Math.sin((Math.PI * Math.max(0, age)) / WELL_MS) : 0;
+    if (state === 'down') return 0.55 + 0.45 * Math.max(0, 1 - age / DOWN_MS) ** 2;
+    const comes = Math.min(1, age / EASE_MS);
+    return comes * (state === 'over' ? 0.3 + 0.6 * beat(now, OVER_BEAT_MS) : 0.15 + 0.55 * beat(now, BUSY_BEAT_MS));
+}
+
+/** Whether the next frame will differ: a part near or past its limit always moves, the others only at first. */
+export function pulseMoves({ state, since, from }: PartPulse, now: number): boolean {
+    if (state === 'busy' || state === 'over') return true;
+    return now - since < (state === 'down' ? DOWN_MS : WELL_MS) + 50 && !(state === 'ok' && from === 'busy');
 }

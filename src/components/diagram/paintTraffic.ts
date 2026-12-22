@@ -9,7 +9,7 @@ import type { DiagramCamera, DiagramCanvasSize } from './camera';
 import type { ResolvedTheme } from './useResolvedTheme';
 import type { DiagramTrafficFlow, DiagramTrafficNode, DiagramTrafficState } from './types';
 import { dotSize, placeAlong, share, sliceLine, toScreen } from './traffic';
-import type { MeasuredLine, PartEdge, TrafficDot } from './traffic';
+import type { MeasuredLine, PartEdge, PartForm, SceneBox, TrafficDot } from './traffic';
 
 /** The colours and font a frame is drawn in, read from the design tokens. */
 export interface TrafficPalette {
@@ -131,10 +131,31 @@ export function paintStillFlow(
     ctx.setLineDash([]);
 }
 
-/** A part ready to draw, with the edge its outline follows. */
+/**
+ * Leaves out what an arrow's traffic would draw where a label is: until the
+ * context is restored, everything passes under the words instead of over them.
+ */
+export function keepOffLabels(
+    ctx: CanvasRenderingContext2D,
+    camera: DiagramCamera,
+    canvas: DiagramCanvasSize,
+    labels: readonly SceneBox[],
+): void {
+    if (labels.length === 0) return;
+    ctx.beginPath();
+    ctx.rect(0, 0, canvas.width, canvas.height);
+    for (const label of labels) {
+        const [x, y] = toScreen(camera, label.x, label.y);
+        ctx.roundRect(x - 3, y - 1, label.width * camera.zoom + 6, label.height * camera.zoom + 2, 4);
+    }
+    ctx.clip('evenodd');
+}
+
+/** A part ready to draw: what its state is drawn on, and how strongly that shows now (0 to 1). */
 export interface PaintedNode {
     node: DiagramTrafficNode;
-    edge: PartEdge;
+    form: PartForm;
+    glow: number;
 }
 
 interface NodeFrame extends PaintedNode {
@@ -144,7 +165,7 @@ interface NodeFrame extends PaintedNode {
     height: number;
 }
 
-/** The marks round each part, then every part's text over all of them. */
+/** The marks on each part, then every part's text over all of them. */
 export function paintNodes(
     ctx: CanvasRenderingContext2D,
     camera: DiagramCamera,
@@ -153,12 +174,13 @@ export function paintNodes(
     nodes: readonly PaintedNode[],
 ): void {
     const frames = nodes
-        .map(({ node, edge }): NodeFrame => {
+        .map(({ node, form, glow }): NodeFrame => {
             const [x, y] = toScreen(camera, node.box.x, node.box.y);
-            const gap = edge.gap === 0 ? 0 : clamp(edge.gap * camera.zoom, 3, 9);
+            const gap = form.edge?.gap ? clamp(form.edge.gap * camera.zoom, 3, 9) : 0;
             return {
                 node,
-                edge,
+                form,
+                glow,
                 x: x - gap,
                 y: y - gap,
                 width: node.box.width * camera.zoom + gap * 2,
@@ -168,20 +190,23 @@ export function paintNodes(
         // The margin is room for the bar and the text, which stick out.
         .filter((f) => f.x + f.width > -80 && f.y + f.height > -60 && f.x < canvas.width + 80 && f.y < canvas.height)
         .sort((a, b) => SEVERITY[a.node.state] - SEVERITY[b.node.state]);
-    for (const frame of frames) paintMarks(ctx, camera, palette, frame);
+    for (const frame of frames) {
+        ctx.save();
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        if (frame.form.edge) paintOnEdge(ctx, camera, palette, frame, frame.form.edge);
+        else paintOnForm(ctx, camera, palette, frame);
+        ctx.restore();
+        paintBar(ctx, camera, palette, frame);
+    }
     for (const frame of frames) paintText(ctx, camera, palette, frame);
 }
 
-/** How strongly each state is outlined: `ok` is a thin line that still covers the part's own edge. */
-const OUTLINE: Record<DiagramTrafficState, { width: number; alpha: number; glow: number }> = {
-    ok: { width: 1.5, alpha: 1, glow: 0.12 },
-    busy: { width: 2, alpha: 1, glow: 0.22 },
-    over: { width: 2.5, alpha: 1, glow: 0.28 },
-    down: { width: 2.5, alpha: 1, glow: 0.28 },
-};
+/** The soft light round a part, widest and faintest first: how far out each goes (scene units) and how strong it is at full glow. */
+const LIGHT: ReadonlyArray<readonly [reach: number, alpha: number]> = [[15, 0.1], [10, 0.13], [5, 0.2]];
 
 /** The path of a part's edge. Its corners are the curve Excalidraw rounds a rectangle with, so the two lie on each other. */
-function traceEdge(ctx: CanvasRenderingContext2D, { edge, x, y, width, height }: NodeFrame, zoom: number): void {
+function traceEdge(ctx: CanvasRenderingContext2D, edge: PartEdge, { x, y, width, height }: NodeFrame, zoom: number): void {
     ctx.beginPath();
     if (edge.shape === 'ellipse') {
         ctx.ellipse(x + width / 2, y + height / 2, width / 2, height / 2, 0, 0, Math.PI * 2);
@@ -210,50 +235,108 @@ function traceEdge(ctx: CanvasRenderingContext2D, { edge, x, y, width, height }:
 
 const barHeight = (zoom: number) => clamp(6 * zoom, 4, 7);
 
-function paintMarks(
-    ctx: CanvasRenderingContext2D,
-    camera: DiagramCamera,
-    palette: TrafficPalette,
-    frame: NodeFrame,
-): void {
-    const { node, x, y, width, height } = frame;
-    const color = palette.state[node.state];
-
-    if (node.state === 'down') {
-        ctx.save();
-        traceEdge(ctx, frame, camera.zoom);
-        ctx.clip();
-        // Light enough that a name inside the part can still be read.
-        ctx.globalAlpha = 0.3;
-        ctx.fillStyle = palette.surface;
-        ctx.fillRect(x, y, width, height);
-        ctx.globalAlpha = 0.22;
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        // Hung from the part's own corner, so the hatching moves with it.
-        for (let d = 0; d < width + height; d += 9) {
-            ctx.moveTo(x + d, y);
-            ctx.lineTo(x + d - height, y + height);
-        }
-        ctx.stroke();
-        ctx.restore();
-    }
-
-    const outline = OUTLINE[node.state];
+/** A part that serves nothing: hatched over, light enough that a name inside it can still be read. The path to fill is the caller's. */
+function hatch(ctx: CanvasRenderingContext2D, palette: TrafficPalette, color: string, { x, y, width, height }: NodeFrame, dim: number): void {
+    ctx.save();
+    ctx.clip();
+    ctx.globalAlpha = dim;
+    ctx.fillStyle = palette.surface;
+    ctx.fillRect(x, y, width, height);
+    ctx.globalAlpha = 0.3;
     ctx.strokeStyle = color;
-    traceEdge(ctx, frame, camera.zoom);
-    ctx.globalAlpha = outline.glow;
-    ctx.lineWidth = outline.width + 6;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    // Hung from the part's own corner, so the hatching moves with it.
+    for (let d = 0; d < width + height; d += 7) {
+        ctx.moveTo(x + d, y);
+        ctx.lineTo(x + d - height, y + height);
+    }
     ctx.stroke();
-    ctx.globalAlpha = outline.alpha;
-    ctx.lineWidth = outline.width;
-    ctx.stroke();
-    ctx.globalAlpha = 1;
+    ctx.restore();
+}
 
+/** A shape somebody drew: it keeps its own line, and the state is a light along it. */
+function paintOnEdge(ctx: CanvasRenderingContext2D, camera: DiagramCamera, palette: TrafficPalette, frame: NodeFrame, edge: PartEdge): void {
+    const { node, glow } = frame;
+    const color = palette.state[node.state];
+    if (node.state === 'down') {
+        traceEdge(ctx, edge, frame, camera.zoom);
+        hatch(ctx, palette, color, frame, 0.3);
+    }
+    if (glow <= 0) return;
+    ctx.strokeStyle = color;
+    traceEdge(ctx, edge, frame, camera.zoom);
+    for (const [reach, alpha] of LIGHT) {
+        ctx.globalAlpha = alpha * glow;
+        ctx.lineWidth = reach * camera.zoom * 1.4;
+        ctx.stroke();
+    }
+    ctx.globalAlpha = Math.min(1, glow * 1.2);
+    ctx.lineWidth = 2;
+    ctx.stroke();
+}
+
+/** A part that is an icon and a name: the icon's own lines take the state's colour, with a light round them and the words. */
+function paintOnForm(ctx: CanvasRenderingContext2D, camera: DiagramCamera, palette: TrafficPalette, frame: NodeFrame): void {
+    const { node, form, glow } = frame;
+    const { zoom } = camera;
+    const color = palette.state[node.state];
+    const trace = (points: PartForm['lines'][number]['points']) =>
+        points.forEach(([px, py], i) => {
+            const [x, y] = toScreen(camera, px, py);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        });
+    const icon = () => {
+        ctx.beginPath();
+        for (const line of form.lines) {
+            trace(line.points);
+            if (line.closed) ctx.closePath();
+        }
+    };
+    ctx.strokeStyle = color;
+    if (glow > 0) {
+        for (const [reach, alpha] of LIGHT) {
+            ctx.globalAlpha = alpha * glow;
+            icon();
+            ctx.lineWidth = reach * 2 * zoom;
+            ctx.stroke();
+            for (const words of form.words) {
+                const [x, y] = toScreen(camera, words.x, words.y + words.height / 2);
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x + words.width * zoom, y);
+                ctx.lineWidth = (words.height * 0.4 + reach) * zoom;
+                ctx.stroke();
+            }
+        }
+    }
+    if (node.state === 'down') {
+        ctx.beginPath();
+        for (const line of form.lines) if (line.closed) trace(line.points);
+        hatch(ctx, palette, color, frame, 0.55);
+    }
+    const inked = node.state === 'down' ? 1 : Math.min(1, glow * 1.3);
+    if (inked <= 0) return;
+    ctx.globalAlpha = inked;
+    for (const line of form.lines) {
+        ctx.beginPath();
+        trace(line.points);
+        if (line.closed) ctx.closePath();
+        ctx.lineWidth = line.width * zoom;
+        ctx.stroke();
+    }
+}
+
+/** An icon's bar is about as wide as its number, whatever its name is. */
+const FORM_BAR = 88;
+
+function paintBar(ctx: CanvasRenderingContext2D, camera: DiagramCamera, palette: TrafficPalette, { node, form, ...frame }: NodeFrame): void {
     if (node.load === null) return;
+    const width = form.edge ? frame.width : Math.min(frame.width, FORM_BAR * camera.zoom);
+    const x = frame.x + (frame.width - width) / 2;
     const bar = barHeight(camera.zoom);
-    const top = y + height + 5;
+    const top = frame.y + frame.height + 5;
     const pill = (left: number, length: number, inset: number, fill: string) => {
         ctx.beginPath();
         ctx.roundRect(left - inset, top - inset, length + inset * 2, bar + inset * 2, bar / 2 + inset);
@@ -263,7 +346,7 @@ function paintMarks(
     pill(x, width, 1.5, palette.surface);
     pill(x, width, 0, palette.track);
     const filled = share(node.load) * width;
-    if (filled > 0) pill(x, Math.max(bar, filled), 0, color);
+    if (filled > 0) pill(x, Math.max(bar, filled), 0, palette.state[node.state]);
 }
 
 function paintText(
