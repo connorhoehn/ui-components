@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./styles/composerSurface.css";
 @import "./styles/ambientSurface.css";
+/* Class names quoted in Markdown must not reach the built stylesheet: an edited README would change dist/. */
+@source not "../**/*.md";
 
 @theme {
   /* #5a61ff, not #646cff: white text on the old value measured 4.09:1 —
