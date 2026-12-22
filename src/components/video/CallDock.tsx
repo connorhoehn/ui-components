@@ -61,6 +61,7 @@ import { IconButton } from '../ui/IconButton';
 import { DocumentIcon, MoreIcon } from '../ui/Icons';
 import { DropdownMenu, type DropdownMenuItem } from '../shared/DropdownMenu';
 import { CallTileRow, type CallTileParticipant } from './CallTileRow';
+import { CALL_SLOTS } from './callSlots';
 import { gridFit } from './gridFit';
 import { useContainerDensity } from '../shared/ContainerDensity';
 import { DeviceToggleSelect, type DeviceToggleSelectProps } from './DeviceToggleSelect';
@@ -189,13 +190,18 @@ export interface CallDockProps {
    * every earlier release. `contain`: the tiles fit the block's measured
    * width AND height — the column count that gives the largest 16:9 tile
    * with every tile visible and nothing scrolling (`gridFit`), the grid
-   * centred in what is left (`data-fit="contain"`). The dock then grows to
+   * centred in what is left (`data-fit="contain"`). `column` (since 2.573.0):
+   * the tiles of `shownIds` one under the other at the block's width, on no
+   * surface, for a group that floats over a page (`FloatingPanel bare`), and a
+   * `+N` for the rest: `data-fit="column"`. A `contain` dock grows to
    * fill a flex column (`min-h-0 flex-1`), so give the host a height
    * (`<CallBlock placement="pane" fit="contain" className="h-full min-h-0">`).
    * It re-fits on resize and when someone joins or leaves without remounting
    * a tile; before the first measurement it draws the `width` layout.
    */
   fit?: CallDockFit;
+  /** `fit="column"` only: the user ids shown, by place (`seatCall`). Default: the first four who are not the viewer. */
+  shownIds?: readonly string[];
   className?: string;
   'data-testid'?: string;
 }
@@ -275,6 +281,8 @@ function toTile(p: CallDockParticipant, isLocal: boolean, reconnecting: boolean)
 }
 
 /** The tile row, kept out of the clock's re-render: none of its props change on a tick. */
+const othersOf = (participants: readonly CallDockParticipant[]): readonly string[] => participants.filter((p) => !p.isLocal).slice(0, CALL_SLOTS).map((p) => p.userId);
+
 const CallDockTiles = memo(function CallDockTiles({
   participants,
   localParticipantId,
@@ -286,6 +294,7 @@ const CallDockTiles = memo(function CallDockTiles({
   gallery = false,
   wrap = false,
   maxColumns,
+  shownIds,
   fitWidth = 0,
   fitHeight = 0,
   onTileClick,
@@ -302,6 +311,8 @@ const CallDockTiles = memo(function CallDockTiles({
   /** The compact block's wrapping gallery of `COMPACT_GALLERY_TILE` tiles. */
   wrap?: boolean;
   maxColumns?: number;
+  /** `fit="column"`: who is shown, by place. */
+  shownIds?: readonly string[] | undefined;
   /** `fit="contain"`: the measured box (0 before the first measurement). Numbers, so the memo holds. */
   fitWidth?: number;
   fitHeight?: number;
@@ -330,6 +341,7 @@ const CallDockTiles = memo(function CallDockTiles({
       maxVisible={wrap ? COMPACT_GALLERY_TILE.visible : TILE_PX[size].visible}
       {...(wrap ? { wrap: true } : {})}
       {...(maxColumns ? { maxColumns } : {})}
+      {...(shownIds ? { variant: 'column' as const, shownIds } : {})}
       {...(fitWidth > 0 && fitHeight > 0 ? { fitBox: { width: fitWidth, height: fitHeight } } : {})}
       {...(onTileClick ? { onParticipantClick: onTileClick } : {})}
       title={title}
@@ -338,8 +350,8 @@ const CallDockTiles = memo(function CallDockTiles({
   );
 });
 
-/** How `CallDock layout="grid"` sizes its tiles: by width (fluid columns) or to fit the block's width and height. */
-export type CallDockFit = 'width' | 'contain';
+/** How `CallDock layout="grid"` sizes its tiles: by width (fluid columns), to fit the block's width and height, or a few of them one under the other on nothing (`column`). */
+export type CallDockFit = 'width' | 'contain' | 'column';
 
 export function CallDock({
   title,
@@ -376,6 +388,7 @@ export function CallDock({
   layout = 'shelf',
   metaAside,
   fit = 'width',
+  shownIds,
   className,
   'data-testid': testId = 'call-dock',
 }: CallDockProps) {
@@ -494,7 +507,7 @@ export function CallDock({
       grid={grid || (stack && !compactDock)}
       gallery={stage}
       wrap={compactDock}
-      {...(stack && !compactDock ? { maxColumns: 2 } : {})}
+      {...(fit === 'column' ? { shownIds: shownIds ?? othersOf(participants) } : stack && !compactDock ? { maxColumns: 2 } : {})}
       {...(contain ? { fitWidth: fitW, fitHeight: fitH } : {})}
       onTileClick={onTileClick ? stableTileClick : undefined}
       title={title}
@@ -537,12 +550,12 @@ export function CallDock({
     return (
       <section
         data-ui-part=""
-        className={cn('flex min-w-0 flex-col gap-2 bg-surface p-3', contain && 'min-h-0 flex-1', className)}
+        className={cn('flex min-w-0 flex-col gap-2', fit === 'column' ? '' : 'bg-surface p-3', contain && 'min-h-0 flex-1', className)}
         aria-label={`Call: ${title}`}
         data-testid={testId}
         data-phase={phase}
         data-layout="grid"
-        {...(contain ? { 'data-fit': 'contain' } : {})}
+        {...(contain || fit === 'column' ? { 'data-fit': fit } : {})}
         data-compact={size === 'sm' ? 'true' : 'false'}
       >
         {tiles}

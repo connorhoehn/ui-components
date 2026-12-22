@@ -142,6 +142,12 @@ export interface HuddleBarProps {
   /** Hide the visible context/status cluster while keeping the group name accessible. */
   showContext?: boolean;
   /**
+   * The viewer's own picture (a muted video), shown over the camera control
+   * while it is pointed at or focused, for a page that leaves the viewer out of
+   * the call's tiles. Since 2.573.0.
+   */
+  selfView?: ReactNode;
+  /**
    * Default `live`. `idle` is the pre-call bar: `name` is the page's context,
    * the bar draws `onStart` and the chat button (and no timer, counts, media
    * or Leave). Since 2.416.0. `joinable` (2.480.0): a huddle is live on this
@@ -276,6 +282,7 @@ function peopleText(joined: number, ringing: number): string {
 export function HuddleBar({
   name,
   showContext = true,
+  selfView,
   phase = 'live',
   statusLabel,
   startedAt,
@@ -404,7 +411,12 @@ export function HuddleBar({
   });
   const entries: Entry[] = [];
   if (!joinable && mic) entries.push({ id: 'mic', priority: null, node: media('microphone', mic) });
-  if (!joinable && camera) entries.push({ id: 'camera', priority: null, node: media('camera', camera) });
+  if (!joinable && camera) entries.push({ id: 'camera', priority: null, node: selfView == null ? media('camera', camera) : (
+    <T className="group/self relative inline-flex">
+      {media('camera', camera)}
+      <T className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-3 hidden aspect-video w-40 -translate-x-1/2 overflow-hidden rounded-md bg-video-tile shadow-lg group-focus-within/self:block group-hover/self:block [&_video]:h-full [&_video]:w-full [&_video]:object-cover" data-testid={`${testId}-self-view`}>{selfView}</T>
+    </T>
+  ) });
   if (!joinable && shareSlot != null) entries.push({
     id: 'share', priority: shareMenu ? sharePriority : null,
     node: <T className="items-center" data-testid={`${testId}-share`}>{shareSlot}</T>,

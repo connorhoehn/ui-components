@@ -1,0 +1,49 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { SpeechBubble, speechBubblePlace } from '../SpeechBubble';
+import { NO_SLOTS, seatCall } from '../callSlots';
+
+const view = { width: 1440, height: 900 };
+
+describe('SpeechBubble (2.573.0)', () => {
+  it('stands under a face and inside the window, or beside a tile on the side with the room', () => {
+    expect(speechBubblePlace({ left: 1380, top: 8, right: 1408, bottom: 36 }, 'below', 90, view)).toMatchObject({ left: 1108, top: 46 });
+    expect(speechBubblePlace({ left: 1280, top: 52, right: 1424, bottom: 133 }, 'beside', 90, view)).toMatchObject({ left: 950, top: 52, tip: { right: -6 } });
+    expect(speechBubblePlace({ left: 16, top: 840, right: 160, bottom: 884 }, 'beside', 90, view)).toMatchObject({ left: 170, top: 798 });
+    expect(speechBubblePlace(null, 'below', 90, view)).toEqual({ left: 1108, top: 12, tip: null });
+  });
+
+  it('the words open the chat, a file has Open, × closes, and the pointer holds it', () => {
+    const onOpen = vi.fn(), onClose = vi.fn(), onHold = vi.fn(), onFile = vi.fn();
+    render(<SpeechBubble name="Priya" text="Look at row 40." file={{ title: 'feedback.csv', onOpen: onFile }} anchor={() => null} onOpen={onOpen} onClose={onClose} onHold={onHold} />);
+    fireEvent.click(screen.getByTestId('speech-bubble-open'));
+    fireEvent.click(screen.getByRole('button', { name: 'Open feedback.csv' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    fireEvent.pointerEnter(screen.getByTestId('speech-bubble'));
+    expect([onOpen, onFile, onClose].map((f) => f.mock.calls.length)).toEqual([1, 1, 1]);
+    expect(onHold).toHaveBeenLastCalledWith(true);
+    expect(document.body).toHaveFocus();
+  });
+});
+
+describe('seatCall (2.573.0)', () => {
+  const people = ['a', 'b', 'c', 'd', 'e', 'f'];
+  it('shows four, and a new speaker takes the place of whoever was quiet the longest', () => {
+    let s = seatCall(NO_SLOTS, people, []);
+    expect(s.shown).toEqual(['a', 'b', 'c', 'd']);
+    s = seatCall(seatCall(s, people, ['d']), people, ['a']);
+    s = seatCall(s, people, ['e']);
+    expect(s.shown).toEqual(['a', 'b', 'e', 'd']);
+    s = seatCall(s, people, ['f']);
+    expect(s.shown).toEqual(['a', 'f', 'e', 'd']);
+  });
+  it('nobody moves when somebody already shown speaks, and the same answer is the same object', () => {
+    const s = seatCall(seatCall(NO_SLOTS, people, []), people, ['c']);
+    expect(s.shown).toEqual(['a', 'b', 'c', 'd']);
+    expect(seatCall(s, people, ['c'])).toBe(s);
+  });
+  it('somebody who left gives the place up', () => {
+    const s = seatCall(seatCall(NO_SLOTS, people, []), ['a', 'c', 'd', 'e'], []);
+    expect(s.shown).toEqual(['a', 'c', 'd', 'e']);
+  });
+});

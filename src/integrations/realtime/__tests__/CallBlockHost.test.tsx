@@ -352,12 +352,12 @@ describe('CallBlockHost meeting seams (2.477.0)', () => {
       };
     },
   });
-  function GatedShell({ children, enabledFor }: { children: ReactNode; enabledFor: (lobby: string) => boolean }) {
+  function GatedShell({ children, enabledFor, voices }: { children: ReactNode; enabledFor: (lobby: string) => boolean; voices?: Array<{ id: string; name: string; isSpeaking: boolean }> }) {
     return <gated.CallHostProvider self={{ userId: 'u-vera', displayName: 'Vera Green' }} tenant="orgiq" scopeKey="orgiq|u-vera"
       platformApiUrl="http://platform" getIdToken={() => 'token'} videoUrl="http://sfu" gateway={{ send: vi.fn(), onMessage: () => () => {} }}
       gatewayConfigured connectionState="connected" meeting={{ enabledFor }}>
       {children}
-      <gated.CallMediaOutlet header={<span data-testid="stage-header">toolbar here</span>} />
+      <gated.CallMediaOutlet header={<span data-testid="stage-header">toolbar here</span>} {...(voices ? { voices } : {})} />
     </gated.CallHostProvider>;
   }
   function GatedPage({ lobby }: { lobby: string }) {
@@ -462,6 +462,36 @@ describe('CallBlockHost meeting seams (2.477.0)', () => {
     await act(async () => {});
     expect(screen.getByTestId('conversation-call-dock')).not.toHaveAttribute('data-fit');
     expect(screen.getByTestId('call-block-pane').querySelector('[data-testid="shell-call-media"]')!.className).not.toContain('flex-1');
+  });
+
+  it('CallBlock fit="column" shows four and +N, the faces the same four, and everybody stays mounted (2.573.0)', async () => {
+    const heard = (speaks?: string) => ['leah', 'omar', 'priya', 'sam', 'tess', 'uma'].map((id) => ({ id, name: id.toUpperCase(), isSpeaking: id === speaks }));
+    function GroupPage({ voices }: { voices: ReturnType<typeof heard> }) {
+      gated.useCallBlock('orgiq:initiative:p-auth', { enabled: false, bind: { title: 'Huddle' } });
+      return <><gated.CallFaces voices={voices} /><gated.CallBlock placement="pane" fit="column" /></>;
+    }
+    const page = (speaks?: string) => <GatedShell enabledFor={() => false} voices={heard(speaks)}><GroupPage voices={heard(speaks)} /></GatedShell>;
+    phase = 'idle';
+    const r = render(page());
+    expect(screen.queryByTestId('call-faces')).toBeNull();
+    phase = 'live';
+    r.rerender(page());
+    await act(async () => {});
+    const dock = screen.getByTestId('conversation-call-dock');
+    expect(dock).toHaveAttribute('data-fit', 'column');
+    const shown = () => [...dock.querySelectorAll('[data-shown="true"]')].map((t) => t.innerHTML).join(' ');
+    const faces = () => screen.getAllByTestId('call-faces-face').map((f) => f.getAttribute('data-person'));
+    expect(dock.querySelectorAll('[data-shown="true"]')).toHaveLength(4);
+    expect(faces()).toHaveLength(4);
+    expect(shown()).not.toContain('voice:uma');
+    const mounted = dock.querySelectorAll('[data-shown]').length;
+    r.rerender(page('uma'));
+    await act(async () => {});
+    expect(shown()).toContain('voice:uma');
+    expect(faces()).toContain('voice:uma');
+    expect(document.querySelector('[data-person="voice:uma"]')).toHaveAttribute('data-speaking', 'true');
+    expect(dock.querySelectorAll('[data-shown]')).toHaveLength(mounted);
+    expect(screen.getByTestId('conversation-call-dock')).toBe(dock);
   });
 
   it('the outlet draws its header above the dock only while a page holds it', async () => {

@@ -124,6 +124,10 @@ export interface ConversationCallDockProps {
   layout?: CallDockProps['layout'];
   /** `layout="grid"`: fluid columns by width (default) or tiles fitted to the block's width and height (`CallDock` `fit`). */
   fit?: CallDockProps['fit'];
+  /** `fit="column"`: who is shown, by place. Since 2.573.0. */
+  shownIds?: CallDockProps['shownIds'];
+  /** Told who is in the call beside the viewer and who of them speaks, whenever that changes. Keep its reference stable. Since 2.573.0. */
+  onHeard?: (people: readonly string[], speaking: readonly string[]) => void;
   className?: string;
   /** The dock's test id; the notice is `<id>-notice`, the settings dialog `<id>-settings`. Default `conversation-call-dock`. */
   'data-testid'?: string;
@@ -205,7 +209,16 @@ function withHandsAndAccess(
 }
 
 /** The voices as tiles after the people. The prefix keeps a voice from sharing an id with a person. */
-function withVoices(participants: CallDockProps['participants'], voices: readonly CallVoice[] | undefined): CallDockProps['participants'] {
+/** Says who is in the call beside the viewer and who of them speaks. Draws nothing. */
+function Heard({ participants, activeSpeakerId, onHeard }: { participants: CallDockProps['participants']; activeSpeakerId: string | null; onHeard: (people: readonly string[], speaking: readonly string[]) => void }) {
+  const others = participants.filter((p) => !p.isLocal);
+  const people = others.map((p) => p.userId).join('\n');
+  const speaking = others.filter((p) => p.isSpeaking === true || p.userId === activeSpeakerId).map((p) => p.userId).join('\n');
+  useEffect(() => { onHeard(people ? people.split('\n') : [], speaking ? speaking.split('\n') : []); }, [people, speaking, onHeard]);
+  return null;
+}
+
+export function withVoices(participants: CallDockProps['participants'], voices: readonly CallVoice[] | undefined): CallDockProps['participants'] {
   if (!voices?.length) return participants;
   return [...participants, ...voices.map((v) => ({
     id: `voice:${v.id}`,
@@ -262,6 +275,8 @@ function ConversationCallDockImpl(
     onDocumentClick,
     layout = 'shelf',
     fit,
+    shownIds,
+    onHeard,
     className,
     'data-testid': testId = 'conversation-call-dock',
   }: ConversationCallDockProps,
@@ -274,6 +289,7 @@ function ConversationCallDockImpl(
   // level) runs only while the dialog is open.
   const avs = rm.useAudioVideoSettings({ preview: settingsOpen });
   const { activeSpeakerId } = useActiveSpeaker({ participants: useSpeakerStreams(call.call) });
+  const speaker = activeSpeakerId ?? call.activeSpeakerId;
 
   // RM's DeviceOption carries `kind`; the mapping reads only deviceId/label,
   // which the mirror guarantees.
@@ -286,7 +302,7 @@ function ConversationCallDockImpl(
     ...(extras !== undefined ? { extras } : {}),
     ...(cameraMenuItems ? { cameraMenuItems } : {}),
     tile,
-    activeSpeakerId: activeSpeakerId ?? call.activeSpeakerId,
+    activeSpeakerId: speaker,
     compact,
     'data-testid': testId,
   });
@@ -306,6 +322,7 @@ function ConversationCallDockImpl(
       : {}),
     layout,
     ...(fit ? { fit } : {}),
+    ...(shownIds ? { shownIds } : {}),
     ...(tileSize ? { tileSize } : {}),
     ...(documents ? { documents } : {}),
     ...(onOpenDocuments ? { onOpenDocuments } : {}),
@@ -323,6 +340,7 @@ function ConversationCallDockImpl(
         {captureError} You can keep listening. Check browser device access, then turn the device on to retry.
       </InlineAlert> : null}
       <CallDock {...dockProps} />
+      {onHeard && <Heard participants={dockProps.participants} activeSpeakerId={speaker} onHeard={onHeard} />}
       {!onOpenSettings && (
         <Modal open={settingsOpen} onClose={() => setSettingsOpen(false)} title="Call devices">
           <AudioVideoSettingsForm

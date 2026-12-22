@@ -11,8 +11,8 @@ import { cn } from '../../lib/cn';
 export interface AssistantMarkProps {
   /** The glyph inside the square. Default: the bot glyph. */
   icon?: ReactNode;
-  /** Edge length in px. Default 20, the chat row's avatar size. */
-  size?: 16 | 20 | 24 | 32;
+  /** Edge length in px. Default 20, the chat row's avatar size. 64 (since 2.573.0) stands among people's pictures of that size. */
+  size?: 16 | 20 | 24 | 32 | 64;
   /** Spoken name; omit when the author's name is printed beside the mark. */
   label?: string;
   className?: string;
@@ -23,8 +23,9 @@ const box: Record<NonNullable<AssistantMarkProps['size']>, string> = {
   20: 'h-5 w-5 rounded-md',
   24: 'h-6 w-6 rounded-md',
   32: 'h-8 w-8 rounded-lg',
+  64: 'h-16 w-16 rounded-2xl',
 };
-const glyph: Record<NonNullable<AssistantMarkProps['size']>, number> = { 16: 12, 20: 14, 24: 16, 32: 18 };
+const glyph: Record<NonNullable<AssistantMarkProps['size']>, number> = { 16: 12, 20: 14, 24: 16, 32: 18, 64: 32 };
 
 export function AssistantMark({ icon, size = 20, label, className }: AssistantMarkProps) {
   return (

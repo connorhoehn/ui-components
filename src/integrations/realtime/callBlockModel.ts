@@ -23,6 +23,8 @@
 // Before 2.439 an app kept this as its own model (aws-agentcore
 // `components/shell/callShellModel.ts`) beside a hand-wired host.
 
+import { NO_SLOTS, seatCall, type CallSlots } from '../../components/video/callSlots';
+
 export type CallPhase = 'idle' | 'calling' | 'ringing' | 'connecting' | 'live' | 'reconnecting' | 'ended' | 'failed';
 
 /** Where the one call-media sink draws. */
@@ -41,8 +43,8 @@ export interface CallBlockClaimOptions {
   fit?: CallBlockFit;
 }
 
-/** `CallDock layout="grid"`'s `fit`: fluid columns by width, or tiles fitted to the block's width and height. */
-export type CallBlockFit = 'width' | 'contain';
+/** `CallDock layout="grid"`'s `fit`: fluid columns by width, tiles fitted to the block's width and height, or a few of them one under the other on nothing. */
+export type CallBlockFit = 'width' | 'contain' | 'column';
 
 const NO_DOCUMENTS: readonly CallBlockDocument[] = [];
 const RANK: readonly CallBlockClaimPlacement[] = ['stage', 'composer', 'page', 'block', 'pane'];
@@ -51,6 +53,7 @@ const RANK: readonly CallBlockClaimPlacement[] = ['stage', 'composer', 'page', '
 export class CallBlockClaims<T> {
   private claims: { token: symbol; target: T; placement: CallBlockClaimPlacement; compact: boolean; documents: readonly CallBlockDocument[]; fit: CallBlockFit }[] = [];
   private listeners = new Set<() => void>();
+  private slots: CallSlots = NO_SLOTS;
   claim(target: T, placement: CallBlockClaimPlacement = 'page', options: CallBlockClaimOptions = {}): () => void {
     const token = Symbol('call-block-claim');
     this.claims = [...this.claims, { token, target, placement, compact: !!options.compact, documents: options.documents ?? NO_DOCUMENTS, fit: options.fit ?? 'width' }];
@@ -77,6 +80,12 @@ export class CallBlockClaims<T> {
   fit = (): CallBlockFit => this.top()?.fit ?? 'width';
   /** The holder's document chips (one stable array per claim). */
   documents = (): readonly CallBlockDocument[] => this.top()?.documents ?? NO_DOCUMENTS;
+  /** The few people shown where there is room for a few, and who of them the dock hears now: one answer for every drawing of the call. Since 2.573.0. */
+  seats = (): CallSlots => this.slots;
+  hear = (people: readonly string[], speaking: readonly string[]): void => {
+    const next = seatCall(this.slots, people, speaking);
+    if (next !== this.slots) { this.slots = next; this.emit(); }
+  };
   /** A composer or page block holds the sink (so a side pane offers no second media panel). */
   pageClaimed = (): boolean => this.claims.some((claim) => claim.placement !== 'pane');
   subscribe = (listener: () => void): (() => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; };

@@ -8,7 +8,7 @@ import { DropdownMenu, type DropdownMenuSection } from '../shared/DropdownMenu';
 import { Input } from '../forms/Input';
 import { ArrowUpIcon, ChevronIcon, FilterIcon, LockIcon } from '../ui/Icons';
 import { cn } from '../../lib/cn';
-import { cellId, type SheetBand } from './SheetRow';
+import { cellId, frozenColumn, type SheetBand } from './SheetRow';
 import { sheetPart } from './sheetParts';
 import { HEADER_ROW } from './sheetRange';
 import type { SheetColumn, SheetView } from './sheetTypes';
@@ -16,6 +16,8 @@ import type { SheetColumn, SheetView } from './sheetTypes';
 export interface SheetHeaderProps {
   uid: string;
   columns: readonly SheetColumn[];
+  /** How many columns stay while the rest scrolls. */
+  frozen: number;
   height: number;
   view: SheetView;
   readOnly: boolean;
@@ -33,7 +35,7 @@ export interface SheetHeaderProps {
 const SORT_NAME = { asc: 'ascending', desc: 'descending' } as const;
 
 export function SheetHeader({
-  uid, columns, height, view, readOnly, activeCol, selected, renaming, menuFor, onRenamed, onResizeStart, onResizeToFit,
+  uid, columns, frozen, height, view, readOnly, activeCol, selected, renaming, menuFor, onRenamed, onResizeStart, onResizeToFit,
 }: SheetHeaderProps) {
   return (
     <div role="row" aria-rowindex={1} className="grid grid-cols-(--sheet-columns)" style={{ height }}>
@@ -67,7 +69,7 @@ export function SheetHeader({
             className={cn(
               'group relative flex min-w-0 select-none items-center gap-1 border-b border-r border-border bg-surface-panel pl-2 pr-1.5',
               'text-xs font-semibold text-text-secondary hover:bg-surface-hover',
-              col === 0 && 'sticky left-(--sheet-gutter) z-[2] border-r-border-emphasis',
+              col < frozen && frozenColumn(col, frozen),
               selected && col >= selected.left && col <= selected.right && 'bg-surface-emphasis text-text-primary',
             )}
           >

@@ -5,7 +5,7 @@
 
 Every component-shaped (PascalCase, runtime) export of `@connorhoehn/ui-components`, grouped by job. Before writing any page or hand-rolling markup, find the component here. Import paths are the ones to use: each names a subpath where one exports the component, because a root import pulls the whole library into a consumer bundle. `AppShell` and `ThemeProvider` are on `/shared`; other layout components (`AppLayout`, `CollapsibleSidebar`) are root-only; there is no `/layout` subpath.
 
-1056 components across 24 entry points; 911 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
+1059 components across 24 entry points; 914 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
 
 Also read: [`docs/consumer-adoption.md`](consumer-adoption.md) (decision tree and refactors), [`patterns/`](../patterns/README.md), [`skills/ui-page-build/SKILL.md`](../skills/ui-page-build/SKILL.md) (building a page) and [`skills/ui-dom-audit/SKILL.md`](../skills/ui-dom-audit/SKILL.md) (auditing one).
 
@@ -58,12 +58,12 @@ One component per common job. Reach for these first; the "don't use for" column 
 - [Page templates](#page-templates) (10)
 - [Shells & layouts](#shells--layouts) (43)
 - [Page structure, sections & dividers](#page-structure-sections--dividers) (62)
-- [Tables & lists](#tables--lists) (36)
+- [Tables & lists](#tables--lists) (37)
 - [Forms](#forms) (33)
 - [Buttons & actions](#buttons--actions) (19)
 - [Feedback & states](#feedback--states) (27)
 - [Chat & social](#chat--social) (112)
-- [Video](#video) (115)
+- [Video](#video) (117)
 - [Live sessions](#live-sessions) (2)
 - [Docs & editor](#docs--editor) (163)
 - [Diagram, graph & pipelines](#diagram-graph--pipelines) (142)
@@ -225,6 +225,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `GroupedList` | `@connorhoehn/ui-components/shared` | A flat directory of two-line rows under collapsible group headers. | `shared-groupedlist` |  |
 | `KPIGrid` | `@connorhoehn/ui-components/shared` | Thin grid wrapper for <StatCard>-based KPI dashboards. | `shared-kpigrid` |  |
 | `MeterRow` | `@connorhoehn/ui-components/shared` | A dense, clickable list row that lays a label against a trailing meter: "this name, this strong". | `shared-meterrow` |  |
+| `PeopleGrid` | `@connorhoehn/ui-components/shared` | The people somebody is about to work with, introduced in a row that wraps: a round picture, the name, what they are, and one short line about them ("Ask her what the team needs on Monday"). |  |  |
 | `QuickPromptGrid` | `@connorhoehn/ui-components/shared` | Empty-state grid of prompt suggestion cards. | `shared-quickpromptgrid` |  |
 | `RailNavList` | `@connorhoehn/ui-components/shared` | A short list of scopes at the top of a rail: "All initiatives / My initiatives / Sprints". |  |  |
 | `RecordResultList` | `@connorhoehn/ui-components` | A search workspace's Results tab: typed org records (people, initiatives, work, decisions, knowledge, agent-library assets, run reports, runbook proposals, bots) grouped by type, each group headed "People 3" with a tr… | `search-recordresultlist` |  |
@@ -472,6 +473,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `CallCaptionsSettings` | `@connorhoehn/ui-components/video` | The Captions tab body: the live-captions switch and the language. |  |  |
 | `CallControls` | `@connorhoehn/ui-components/video` | Bottom controls bar for the call surface — mute, camera, screen-share, upgrade-to-video, add-participant + picker, end-call. | `video-callcontrols` |  |
 | `CallDock` | `@connorhoehn/ui-components/video` | The in-call dock under a document: one header row — the call's title, "4 people · 09:41", the review-document chips, then mic ▾, camera ▾, Share, People N, Documents N, settings, pop-out and Leave — over a row of vide… | `video-document-calls-calldock` |  |
+| `CallFaces` | `@connorhoehn/ui-components/video` | The people in a call as small round live pictures in a row's height: the camera when it is on, else the portrait or the initials, and a ring on whoever speaks. |  |  |
 | `CallingStatusPill` | `@connorhoehn/ui-components/video` | "Calling Alice…" overlay shown above a HangoutLayout while a targeted call is ringing and no callee has joined yet. | `video-callingstatuspill` |  |
 | `CallInterruptedNotice` | `@connorhoehn/ui-components/video` | The call stopped, and only the person can decide what happens next. |  |  |
 | `CallNoticePill` | `@connorhoehn/ui-components/video` | Something the person on a call must know, said in one line. | `video-callnoticepill` |  |
@@ -540,6 +542,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `ResumeCallDialog` | `@connorhoehn/ui-components/shared` | "you were in a call, want to rejoin?" prompt. | `hangout-resumecalldialog` |  |
 | `ReviewDocumentList` | `@connorhoehn/ui-components/video` | The documents a call is about. |  |  |
 | `RosterPanel` | `@connorhoehn/ui-components/video` | Collapsible roster shown alongside HangoutLayout when N≥5. | `video-rosterpanel` |  |
+| `SpeechBubble` | `@connorhoehn/ui-components/video` | What somebody is saying now, in a small bubble over the page beside their picture (a `CallFaces` face, a call tile): the name, then the words on up to four lines, and Open when they sent a file. |  |  |
 | `SpokenCaption` | `@connorhoehn/ui-components/video` | One spoken line shown in a call: who said it, a mark (an AssistantMark or an avatar), the words, and optional "Question" / "Speaking" chips. | `video-spokencaption` |  |
 | `StartCallDrawer` | `@connorhoehn/ui-components/video` | "Start a call" from a document: a docked, non-modal drawer in the page's right column (the editor beside it keeps taking input). | `video-document-calls-startcalldrawer` |  |
 | `StatsCard` | `@connorhoehn/ui-components/video` | — | `video-statscard` |  |

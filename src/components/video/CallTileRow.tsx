@@ -114,8 +114,15 @@ export interface CallTileRowProps {
    * 5–9 → 3, 10+ → 4). The viewer's tile is first, inline, as "You" — never
    * a PiP — and nobody is collapsed into `+N`. `tileWidth`, `tileHeight`,
    * `overflow` and `maxVisible` are ignored.
+   *
+   * `column` (since 2.573.0): a few tiles one under the other on nothing, to
+   * stand over a page (`CallDock fit="column"`): the people of `shownIds` in
+   * that order, then a `+N` for the rest. Everybody's media stays mounted and
+   * plays, and no tile is moved in the page when the order changes.
    */
-  variant?: 'floating' | 'bar' | 'dock' | 'grid' | 'gallery';
+  variant?: 'floating' | 'bar' | 'dock' | 'grid' | 'gallery' | 'column';
+  /** `column` only: who is shown, by place (`seatCall`). Absent: everybody but the viewer. */
+  shownIds?: readonly string[];
   /** `grid` only (2.432.0): never more columns than this — a narrow pane keeps two tiles to a row. */
   maxColumns?: number;
   /**
@@ -156,10 +163,35 @@ export function CallTileRow({
   maxColumns,
   fitBox = null,
   wrap = false,
+  shownIds,
   className,
   style,
   'data-testid': testId = 'call-tile-row',
 }: CallTileRowProps) {
+  if (variant === 'column') {
+    const shown = shownIds ?? participants.map((p) => p.id);
+    const rest = participants.filter((p) => !shown.includes(p.id));
+    return (
+      <div className={cn('flex w-full min-w-0 flex-col gap-2', className)} style={style} role="group" aria-label={typeof title === 'string' ? `Call: ${title}` : 'Call participants'}
+        data-testid={testId} data-variant="column" data-tile-count={shown.length}>
+        {(localParticipant ? [localParticipant, ...participants] : participants).map((p) => {
+          const at = p === localParticipant ? -1 : shown.indexOf(p.id);
+          return (
+            <div key={tileKey(p)} style={{ order: at < 0 ? 0 : at }} aria-hidden={at < 0 || undefined} data-shown={at < 0 ? 'false' : 'true'}
+              className={at < 0 ? 'pointer-events-none absolute h-px w-px overflow-hidden opacity-0' : 'rounded-md shadow-lg'}>
+              <DockTile participant={p} width={0} height={0} fluid speaking={isParticipantSpeaking(p, activeSpeakerId)} highlighted={p.id === highlightedId}
+                testId={`${tileTestIdPrefix}-${p.id}`} {...(onParticipantClick ? { onParticipantClick } : {})} />
+            </div>
+          );
+        })}
+        {rest.length > 0 && (
+          <div style={{ order: shown.length }} title={rest.map((p) => p.displayName).join(', ')} role="img" aria-label={`${rest.length} more: ${rest.map((p) => p.displayName).join(', ')}`}
+            className="grid h-7 place-items-center rounded-md bg-video-tile text-xs font-medium tabular-nums text-white shadow-lg" data-testid={`${testId}-more`}>{`+${rest.length}`}</div>
+        )}
+      </div>
+    );
+  }
+
   if (variant === 'grid' || variant === 'gallery') {
     const all = localParticipant ? [localParticipant, ...participants] : participants;
     const fit = variant === 'grid' && fitBox && fitBox.width > 0 && fitBox.height > 0 && all.length > 0
@@ -602,8 +634,8 @@ function DockTileImpl({
     <div
       className={cn(
         'relative shrink-0 overflow-hidden rounded-md text-white',
-        // The generated-voice mark shows its words by the tile's width.
-        p.generatedVoice && '@container',
+        // The role and the generated-voice mark's words show by the tile's width.
+        (p.generatedVoice || p.roleLine) && '@container',
         fluid && 'aspect-video w-full',
         // Camera off: the soft grey tile with initials (mockup 02), the raised
         // dark surface in dark mode; a live frame sits on the dark video tile.
@@ -670,7 +702,7 @@ function DockTileImpl({
         {p.roleLine ? (
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate font-medium">{name}</span>
-            <span className="truncate text-white/80" data-testid={`${testId}-role`}>{p.roleLine}</span>
+            <span className="hidden truncate text-white/80 @[10.5rem]:block" data-testid={`${testId}-role`}>{p.roleLine}</span>
           </span>
         ) : (
           <span className="min-w-0 flex-1 truncate font-medium">{name}</span>
