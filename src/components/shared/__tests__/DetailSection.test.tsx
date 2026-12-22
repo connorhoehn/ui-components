@@ -28,6 +28,16 @@ describe('DetailSection heading title row (G129-1)', () => {
   });
 });
 
+describe('DetailSection heading title row height', () => {
+  it.each([['sm', 6], ['md', 6], ['lg', 7]] as const)('grows with a title that wraps at %s, and never with a taller action', (size, step) => {
+    const { container } = render(<DetailSection variant="heading" size={size} title="Voices" actions={<button type="button">Start</button>}>body</DetailSection>);
+    const row = container.querySelector('[data-detail-section-title-row]') as HTMLElement;
+    expect(row).toHaveClass(`min-h-${step}`);
+    expect(row).not.toHaveClass(`h-${step}`);
+    expect(screen.getByRole('button', { name: 'Start' }).parentElement).toHaveClass(`max-h-${step}`);
+  });
+});
+
 describe('DetailSection actionsVisibility', () => {
   it('keeps heading actions hover-revealed by default', () => {
     render(<DetailSection variant="heading" title="Plan" actions={<button type="button">Start</button>}>body</DetailSection>);
