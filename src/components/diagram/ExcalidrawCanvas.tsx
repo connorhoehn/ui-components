@@ -22,6 +22,7 @@ import type { DiagramElement } from '@connorhoehn/realtime-modules/adapters/exca
 import { cn } from '../../lib/cn';
 import { useResolvedTheme } from './useResolvedTheme';
 import { DiagramPresenceBar } from './DiagramPresenceBar';
+import { DiagramTrafficLayer } from './DiagramTrafficLayer';
 import type { DiagramFitOptions, DiagramFitRequest, ExcalidrawCanvasProps } from './types';
 import { cameraToContain, sceneBounds, visibleSceneArea } from './camera';
 import type { DiagramCamera, DiagramCanvasSize } from './camera';
@@ -76,6 +77,7 @@ export default function ExcalidrawCanvas({
     helpButton = 'corner',
     onExcalidrawAPI,
     presenceActions,
+    traffic = null,
 }: ExcalidrawCanvasProps) {
     const hostRef = useRef<HTMLDivElement | null>(null);
     const theme = useResolvedTheme(hostRef);
@@ -86,6 +88,10 @@ export default function ExcalidrawCanvas({
     /** Latest props read from stable callbacks. */
     const onViewportInputRef = useRef(onViewportInput);
     onViewportInputRef.current = onViewportInput;
+    const onSceneChangeRef = useRef(onSceneChange);
+    onSceneChangeRef.current = onSceneChange;
+    const onExcalidrawAPIRef = useRef(onExcalidrawAPI);
+    onExcalidrawAPIRef.current = onExcalidrawAPI;
     const fitOnOpenRef = useRef(fitOnOpen);
     fitOnOpenRef.current = fitOnOpen;
     /** Set once the opening fit has run, or the person moved the view first. */
@@ -381,9 +387,9 @@ export default function ExcalidrawCanvas({
             // ago. When both wrote whole records they alternated at pointer
             // rate and each destroyed the other's field.
             publishPresence({ selectedElementIds: appState.selectedElementIds });
-            onSceneChange?.(elements.length);
+            onSceneChangeRef.current?.(elements.length);
         },
-        [commitLocal, publishPresence, editable, onSceneChange],
+        [commitLocal, publishPresence, editable],
     );
 
     const handlePointerUpdate = useCallback(
@@ -453,6 +459,58 @@ export default function ExcalidrawCanvas({
         }
     }, [fx, fy, fz, fw, fh, followFit, apiReady, applyCamera, ownCanvas]);
 
+    // ---- Traffic -----------------------------------------------------------
+    /** The camera as it is now, for the traffic layer to read on each frame. */
+    const readCamera = useCallback((): DiagramCamera | null => {
+        const state = apiRef.current?.getAppState() as
+            | { scrollX?: number; scrollY?: number; zoom?: { value: number } }
+            | undefined;
+        if (!state?.zoom) return null;
+        return { scrollX: state.scrollX ?? 0, scrollY: state.scrollY ?? 0, zoom: state.zoom.value };
+    }, []);
+
+    // Kept as one element so that a prop this canvas handles itself does not
+    // render the editor again. `traffic` changes several times a second, and
+    // Excalidraw re-renders whole whenever one of its callbacks is a new
+    // function or its children are new.
+    const editor = useMemo(
+        () => (
+            <Excalidraw
+                theme={theme}
+                viewModeEnabled={!editable}
+                isCollaborating
+                excalidrawAPI={(api) => {
+                    apiRef.current = api as unknown as ExcalidrawAPI;
+                    setApiReady(true);
+                    onExcalidrawAPIRef.current?.(api);
+                }}
+                onChange={handleChange as never}
+                onPointerUpdate={handlePointerUpdate}
+                UIOptions={{ canvasActions: { toggleTheme: false } }}
+            >
+                {helpButton === 'start' && (
+                    <Footer>
+                        {/* Excalidraw's own class gives it the island look;
+                            data-ui-help keeps it clear of the hiding rule. */}
+                        <button
+                            type="button"
+                            className="help-icon"
+                            data-ui-help=""
+                            aria-label="Help"
+                            title="Help — ?"
+                            onClick={() =>
+                                apiRef.current?.updateScene({ appState: { openDialog: { name: 'help' } } })
+                            }
+                        >
+                            <span aria-hidden="true" className="text-sm font-semibold">?</span>
+                        </button>
+                    </Footer>
+                )}
+            </Excalidraw>
+        ),
+        [theme, editable, helpButton, handleChange, handlePointerUpdate],
+    );
+
     return (
         <div
             ref={hostRef}
@@ -480,38 +538,12 @@ export default function ExcalidrawCanvas({
                 <DiagramPresenceBar participants={participants} actions={presenceActions} followingUserId={followUserId} />
             </div>
 
-            <Excalidraw
-                theme={theme}
-                viewModeEnabled={!editable}
-                isCollaborating
-                excalidrawAPI={(api) => {
-                    apiRef.current = api as unknown as ExcalidrawAPI;
-                    setApiReady(true);
-                    onExcalidrawAPI?.(api);
-                }}
-                onChange={handleChange as never}
-                onPointerUpdate={handlePointerUpdate}
-                UIOptions={{ canvasActions: { toggleTheme: false } }}
-            >
-                {helpButton === 'start' && (
-                    <Footer>
-                        {/* Excalidraw's own class gives it the island look;
-                            data-ui-help keeps it clear of the hiding rule. */}
-                        <button
-                            type="button"
-                            className="help-icon"
-                            data-ui-help=""
-                            aria-label="Help"
-                            title="Help — ?"
-                            onClick={() =>
-                                apiRef.current?.updateScene({ appState: { openDialog: { name: 'help' } } })
-                            }
-                        >
-                            <span aria-hidden="true" className="text-sm font-semibold">?</span>
-                        </button>
-                    </Footer>
-                )}
-            </Excalidraw>
+            {/* Before the editor in the DOM, at the level just above its
+                canvases: toolbars, the text box being typed in and dialogs
+                stay on top. */}
+            {traffic && <DiagramTrafficLayer traffic={traffic} readCamera={readCamera} theme={theme} />}
+
+            {editor}
         </div>
     );
 }
