@@ -20,14 +20,14 @@ export type {
 } from './components/ComputerLab';
 
 // The lab's layout held by a host, and panes for the agents of a run
-export { agentRunPane } from './lib/labView';
-export type { LabView, LabViewChange, LabPaneSpec, LabArrangement, PaneSubject } from './lib/labView';
+export { agentRunPane, agentOutputPane, openBeside } from './lib/labView';
+export type { LabView, LabViewChange, LabPaneSpec, LabArrangement, PaneSubject, PanePreview } from './lib/labView';
 export {
   agentRunEventSource, agentRunFrame, agentRunRows, formatAgentElapsed, formatAgentTokens, agentElapsedMs,
 } from './lib/agentRun';
 export type {
   AgentRunNode, AgentRunNodeKind, AgentRunState, AgentRunEvent, AgentRunEventSink, AgentRunRow, PaneEventSource, PaneEventSink,
-  AgentCriterion, AgentCriterionStep, AgentPulse, AgentStepId, AgentWaiting,
+  AgentCriterion, AgentCriterionStep, AgentOutput, AgentOutputKind, AgentPulse, AgentStepId, AgentWaiting,
 } from './lib/agentRun';
 export { AgentRunTree } from './components/AgentRunTree';
 export type { AgentRunTreeProps } from './components/AgentRunTree';
@@ -120,6 +120,8 @@ export type { PaneKind, PaneKindContext, PaneKindRegistry, PaneHandle, PaneInput
 export {
   DEFAULT_PANE_KINDS, SHELL_PANE_KIND, TAIL_PANE_KIND, LOGS_PANE_KIND, AGENT_PANE_KIND,
 } from './components/defaultPaneKinds';
+
+export { PREVIEW_PANE_KIND } from './components/PreviewPane';
 
 export { CommandOutputPane } from './components/CommandOutputPane';
 export type { CommandOutputPaneProps } from './components/CommandOutputPane';

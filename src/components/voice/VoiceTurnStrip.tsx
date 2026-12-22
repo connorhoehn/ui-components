@@ -8,6 +8,7 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn';
+import { commandWords } from '../../lib/commandWords';
 import { Button } from '../ui/Button';
 import { Stack, Inline } from '../ui/Stack';
 import { Input } from '../forms/Input';
@@ -177,6 +178,9 @@ function VoiceConfirmCardBody({
             <T key={i} size="xs" tone="secondary" as="li">{line}</T>
           ))}
         </Stack>
+      ) : null}
+      {pending.command ? (
+        <T size="xs" tone="primary" as="p" className="max-h-40 overflow-y-auto rounded bg-surface-inset px-2 py-1.5 font-mono" data-testid={`${testId}-command`}>{/* A block of its own: a flex line would drop the spaces between the words. */}<span className="block min-w-0">{commandWords(pending.command)}</span></T>
       ) : null}
       {refusals.length > 0 ? (
         <Stack gap="xs" data-testid={`${testId}-refusals`}>

@@ -1,4 +1,5 @@
 import { JSX } from 'react';
+import { ReactNode } from 'react';
 
 /**
  * A believable loudness of someone talking at `ms`: syllables inside phrases,
@@ -293,13 +294,13 @@ export declare interface VoiceLine {
  * soft grey bubbles going slowly up through it and the words in the middle as a
  * line of a shell. A voice makes it swell; while it thinks a slow light goes
  * left to right; the answer takes the words' place; then all of it fades. It
- * takes no room and no pointer.
+ * takes no room, and no pointer but for a `card` that asks something.
  *
  * Make it the last child of a `relative` box. Its motion is one canvas of its
  * own that exists only while the band shows, so nothing under it is drawn
  * again. With reduced motion it is a still picture.
  */
-export declare function VoiceOverlay({ state, level, words, answer, height, className, 'data-testid': testId, }: VoiceOverlayProps): JSX.Element | null;
+export declare function VoiceOverlay({ state, level, words, answer, card, height, className, 'data-testid': testId, }: VoiceOverlayProps): JSX.Element | null;
 
 export declare interface VoiceOverlayProps {
     /** `listening`, `thinking` and `speaking` show the band; `rest` and `off` let it fade, with the text it last held. */
@@ -310,6 +311,13 @@ export declare interface VoiceOverlayProps {
     words?: string;
     /** The short reply. It takes the place of the words. */
     answer?: string | null;
+    /**
+     * Something only a person can answer: a `VoiceConfirmCard` or a
+     * `VoiceChoiceCard`. It stands where the words were, whatever the `state`,
+     * and takes the pointer and the keyboard; the words or the answer are one
+     * line over it, and the bubbles rest until it is gone. One at a time.
+     */
+    card?: ReactNode;
     /** The most the band may climb at the side walls, in CSS px. By itself a third of the container, up to 26rem. */
     height?: number;
     className?: string;
@@ -326,6 +334,8 @@ export declare interface VoicePending {
     requestId?: string | number;
     /** One line of text, or a list of lines (an estimate, the fields a create will set). */
     detail?: string | string[];
+    /** The exact command that will run, whole, in the code face under the detail. Since 2.575.0. */
+    command?: string;
     /** A muted one-line note under Confirm / Cancel ("Say yes to confirm"). */
     hint?: string;
     /** With `fields` set, an approve / reject toggle and a note input show. */

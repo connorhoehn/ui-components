@@ -21,6 +21,10 @@ export interface PaneFieldProps {
   onRatioChange: (splitId: string, ratio: number) => void;
   /** Rows on screen. Up to three share the height of the field; past that each keeps a readable height and the field scrolls. */
   rows?: number;
+  /** Every row may go down to the height three share, however many there are. */
+  dense?: boolean;
+  /** This pane keeps the field's own height and stays in view while the others scroll. */
+  pinnedPaneId?: string | null;
   className?: string;
 }
 
@@ -31,7 +35,7 @@ const ROW_REM = 17;
 const SHARED_ROW_REM = 10;
 const pct = (n: number) => `${Math.round(n * 1e5) / 1e3}%`;
 
-export function PaneField({ node, expandedPaneId = null, renderLeaf, onRatioChange, rows = 1, className }: PaneFieldProps) {
+export function PaneField({ node, expandedPaneId = null, renderLeaf, onRatioChange, rows = 1, dense = false, pinnedPaneId = null, className }: PaneFieldProps) {
   const fieldRef = useRef<HTMLDivElement>(null);
   const leaves = new Map(listLeaves(node).map((l) => [l.id, l]));
   // By id, not by place: moving a pane in the DOM would blur its terminal.
@@ -58,9 +62,10 @@ export function PaneField({ node, expandedPaneId = null, renderLeaf, onRatioChan
   }, [onRatioChange]);
 
   const scrolls = rows > 2 && !expanded;
+  const pinned = scrolls ? pinnedPaneId : null;
   return (
-    <div data-testid="lab-pane-field" className={cn('min-h-0 min-w-0 overflow-x-hidden', scrolls ? 'overflow-y-auto' : 'overflow-hidden', className)}>
-      <div ref={fieldRef} className="relative w-full" style={{ height: scrolls ? `max(100%, ${rows * (rows > 3 ? ROW_REM : SHARED_ROW_REM)}rem)` : '100%' }}>
+    <div data-testid="lab-pane-field" className={cn('min-h-0 min-w-0 overflow-x-hidden', scrolls ? 'overflow-y-auto' : 'overflow-hidden', pinned != null && '[container-type:size]', className)}>
+      <div ref={fieldRef} className="relative w-full" style={{ height: scrolls ? `max(100%, ${rows * (rows > 3 && !dense ? ROW_REM : SHARED_ROW_REM)}rem)` : '100%' }}>
         {rects.map((rect) => {
           const whole = rect.id === expanded;
           const hidden = expanded != null && !whole;
@@ -74,8 +79,8 @@ export function PaneField({ node, expandedPaneId = null, renderLeaf, onRatioChan
           return (
             <div
               key={rect.id}
-              className={cn('absolute flex', hidden && 'invisible')}
-              style={whole ? { inset: 0 } : { left: x.start, width: x.size, top: y.start, height: y.size }}
+              className={cn('flex', rect.id === pinned ? 'sticky' : 'absolute', hidden && 'invisible')}
+              style={rect.id === pinned ? { left: 0, top: 0, width: x.size, height: '100cqh' } : whole ? { inset: 0 } : { left: x.start, width: x.size, top: y.start, height: y.size }}
             >
               {renderLeaf(leaves.get(rect.id)!)}
             </div>

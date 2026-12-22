@@ -15,7 +15,7 @@
 // Neither costs a shell slot, so a window can watch several boxes this way
 // while one terminal does the typing.
 
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { cn } from '../../../lib/cn';
 import Chip from '../../shared/Chip';
 import InlineAlert from '../../shared/InlineAlert';
@@ -38,6 +38,7 @@ import type { PaneSubject } from '../lib/labView';
 import { AgentLogRow, type CallState } from './AgentLogRow';
 import { WaitingLine } from './AgentMarks';
 import { LogText } from './LogText';
+import { PROMPT_SIGN, TerminalPrompt } from './TerminalPrompt';
 import { statusOf } from '../lib/status';
 import type { Computer } from '../types';
 
@@ -286,6 +287,8 @@ export interface AgentPaneProps {
   bare?: boolean | undefined;
   /** False says what is asked with no field to answer in. Default true. */
   reply?: boolean | undefined;
+  /** A prompt after the last line, to type to the agent. Default false. */
+  prompt?: boolean | undefined;
   className?: string;
 }
 
@@ -329,6 +332,8 @@ export function pendingQuestion(steps: readonly TaskStep[]): string | null {
     const step = steps[i]!;
     if (step.kind === 'result' && step.summary) return step.summary;
     if (step.kind === 'text' && step.text) return step.text;
+    // The owner's own words after it are the answer.
+    if (step.kind === 'said') return null;
     // A new prompt is a run boundary: what came before it was answered.
     if (step.kind === 'meta' && !step.text.startsWith('model: ')) return null;
   }
@@ -519,7 +524,7 @@ function RunClock({ running, subject, started, lastAt }: { running: boolean; sub
   );
 }
 
-export function AgentPane({ computer, registerPane, events, log = 'steps', subject, paneId, colored = false, bare = false, reply = true, className }: AgentPaneProps) {
+export function AgentPane({ computer, registerPane, events, log = 'steps', subject, paneId, colored = false, bare = false, reply = true, prompt = false, className }: AgentPaneProps) {
   const { client } = useCompute();
   const results = log === 'results';
   const tail = useComputeTail({
@@ -530,12 +535,14 @@ export function AgentPane({ computer, registerPane, events, log = 'steps', subje
   // A run's own record of its agent beats what its stream last implied.
   const running = subject?.state ? subject.state === 'running' : tail.running || status === 'running';
   const pinnedRef = useRef(true);
+  const toPrompt = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     if (!registerPane) return;
-    registerPane({ focus: () => listRef.current?.focus() });
+    registerPane({ focus: () => (toPrompt.current ?? (() => listRef.current?.focus()))(), ...(prompt ? { prompt: () => toPrompt.current?.() } : {}) });
     return () => registerPane(null);
-  }, [registerPane]);
+  }, [registerPane, prompt]);
+  const onPromptReady = useCallback((focus: (() => void) | null | undefined) => { toPrompt.current = focus ?? null; }, []);
 
   const run = currentRun(tail.steps);
   const plan = latestPlan(run);
@@ -585,7 +592,11 @@ export function AgentPane({ computer, registerPane, events, log = 'steps', subje
           },
         } : {})}
         aria-label={`Agent steps on ${computer.label}`}
-        className="relative flex-1 min-h-0 overflow-y-auto m-0 px-3 py-2 list-none flex flex-col gap-1 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset"
+        className={cn(
+          'relative min-h-0 overflow-y-auto m-0 px-3 py-2 list-none flex flex-col gap-1 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset',
+          // The prompt comes right after the last line, and stays in view under a long log.
+          prompt ? 'flex-initial pb-1' : 'flex-1',
+        )}
       >
         {rows.length === 0 && (
           <li className="text-code-muted">
@@ -600,6 +611,16 @@ export function AgentPane({ computer, registerPane, events, log = 'steps', subje
             return (
               <li key={step.callId ?? `${step.at}-${i}`} data-step-kind="tool" data-call-state={state} className="min-w-0">
                 <AgentLogRow step={step} state={state} time={clockTime} colored={colored} />
+              </li>
+            );
+          }
+          if (step.kind === 'said') {
+            return (
+              <li key={`${step.at}-${i}`} data-step-kind="said" className="flex gap-2 min-w-0 -mx-3 px-3 py-0.5 bg-code-raised/40 text-code-text">
+                <span className="shrink-0 text-code-muted tabular-nums">{clockTime(step.at)}</span>
+                <span aria-hidden="true" className="shrink-0 w-3">{PROMPT_SIGN}</span>
+                <span className="sr-only">You: </span>
+                <span className="min-w-0 break-words whitespace-pre-wrap">{step.text}</span>
               </li>
             );
           }
@@ -634,6 +655,7 @@ export function AgentPane({ computer, registerPane, events, log = 'steps', subje
           );
         })}
       </ol>
+      {prompt && <TerminalPrompt computer={computer} paneId={paneId} onReady={onPromptReady} />}
       {/* An approval, and what is asked where nothing is typed, are the lab's line under any kind of pane. */}
       {question && reply && subject?.waiting?.kind !== 'approval'
         && <QuestionReply computer={computer} question={question} paneId={paneId} viaHost={!!subject} />}

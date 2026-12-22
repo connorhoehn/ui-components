@@ -82,10 +82,10 @@ export const AGENT_PANE_KIND: PaneKind = {
   description: 'Watch the agent’s current run step by step. Costs no shell slot.',
   statusMode: 'watching',
   icon: <BotIcon size={14} />,
-  render: ({ computer, registerPane, events, log, subject, paneId, colored, bare, reply }) => (
+  render: ({ computer, registerPane, events, log, subject, paneId, colored, bare, reply, prompt }) => (
     <AgentPane
       computer={computer} registerPane={registerPane} events={events} log={log} subject={subject} paneId={paneId}
-      colored={colored} bare={bare} reply={reply}
+      colored={colored} bare={bare} reply={reply} prompt={prompt}
     />
   ),
 };

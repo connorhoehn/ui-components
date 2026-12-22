@@ -1,0 +1,1 @@
+let e=require("react/jsx-runtime");function t(t){return t.split(/(\s+)/).map((t,n)=>n%2?t:(0,e.jsx)(`span`,{className:`inline-block max-w-full break-words`,children:t},n))}Object.defineProperty(exports,"t",{enumerable:!0,get:function(){return t}});

@@ -3,19 +3,20 @@ import { f as t, n } from "./Button-CNs6s-fA.js";
 import { n as r, t as i } from "./Stack-BH1bSV8v.js";
 import { t as a } from "./Text-CNzUNZwm.js";
 import { t as o } from "./IconButton-DBa7thdk.js";
-import { F as s, X as c } from "./Icons-CnBzfq1Z.js";
+import { I as s, Z as c } from "./Icons-189DcrPS.js";
 import { a as l, i as u, t as d, u as f } from "./MediaIcons-_ai5Til2.js";
 import { t as p } from "./Input-CGBClXJ7.js";
 import { t as m } from "./InlinePopover-DdtJXDV7.js";
-import { t as h } from "./DropdownMenu-g9hDTieS.js";
+import { t as h } from "./DropdownMenu-CQ3AyMmI.js";
 import { t as g } from "./SegmentedControl-D7-TfTie.js";
 import { t as _ } from "./StatusPill-BP2K7-iT.js";
 import { t as v } from "./Switch-DPa1l17s.js";
 import { t as y } from "./DotMeter-DmKV4V_H.js";
-import { useCallback as b, useEffect as x, useId as S, useLayoutEffect as C, useRef as w, useState as T } from "react";
-import { Fragment as E, jsx as D, jsxs as O } from "react/jsx-runtime";
+import { t as b } from "./commandWords-COoEhAhS.js";
+import { useCallback as x, useEffect as S, useId as C, useLayoutEffect as w, useRef as T, useState as E } from "react";
+import { Fragment as D, jsx as O, jsxs as k } from "react/jsx-runtime";
 //#region src/components/voice/voiceTypes.ts
-var k = [
+var A = [
 	"off",
 	"connecting",
 	"listening",
@@ -25,7 +26,7 @@ var k = [
 	"confirming",
 	"ended",
 	"unavailable"
-], A = {
+], ee = {
 	off: "Voice off",
 	connecting: "Connecting",
 	listening: "Listening",
@@ -35,7 +36,7 @@ var k = [
 	confirming: "Confirm",
 	ended: "Ended",
 	unavailable: "Unavailable"
-}, j = 200, ee = 10;
+}, j = 200, te = 10;
 function M(e) {
 	return typeof e != "number" || Number.isNaN(e) ? 0 : Math.min(1, Math.max(0, e));
 }
@@ -57,7 +58,7 @@ var N = {
 };
 function F({ level: e = 0, outputLevel: n = 0, phase: r, size: i = "md", label: a, className: o, "data-testid": s }) {
 	let c = M(e), l = M(n), u = r === "thinking" || r === "executing" || r === "connecting", d = r === "listening" ? 1.5 + c * 3.5 : 2, f = r === "speaking" ? .25 + l * .6 : 0;
-	return /* @__PURE__ */ O("svg", {
+	return /* @__PURE__ */ k("svg", {
 		viewBox: "0 0 24 24",
 		fill: "none",
 		stroke: "currentColor",
@@ -72,7 +73,7 @@ function F({ level: e = 0, outputLevel: n = 0, phase: r, size: i = "md", label: 
 		"data-label": a,
 		className: t("shrink-0", N[i], P[r], u && "motion-safe:animate-spin", o),
 		children: [
-			r === "speaking" && /* @__PURE__ */ D("circle", {
+			r === "speaking" && /* @__PURE__ */ O("circle", {
 				cx: "12",
 				cy: "12",
 				r: "11",
@@ -81,7 +82,7 @@ function F({ level: e = 0, outputLevel: n = 0, phase: r, size: i = "md", label: 
 				className: "motion-safe:animate-pulse",
 				"data-part": "halo"
 			}),
-			/* @__PURE__ */ D("circle", {
+			/* @__PURE__ */ O("circle", {
 				cx: "12",
 				cy: "12",
 				r: "8",
@@ -90,7 +91,7 @@ function F({ level: e = 0, outputLevel: n = 0, phase: r, size: i = "md", label: 
 				strokeOpacity: r === "off" || r === "ended" || r === "unavailable" ? .6 : 1,
 				"data-part": "ring"
 			}),
-			r === "unavailable" && /* @__PURE__ */ D("line", {
+			r === "unavailable" && /* @__PURE__ */ O("line", {
 				x1: "6",
 				y1: "18",
 				x2: "18",
@@ -116,24 +117,24 @@ function I(e) {
 		"hidden"
 	].includes(e.type);
 }
-function te(e) {
+function ne(e) {
 	if (typeof document > "u" || !e) return !1;
 	let t = document.activeElement;
 	return t && e.contains(t) ? !1 : !I(t);
 }
 //#endregion
 //#region src/components/voice/VoiceChoiceCard.tsx
-function L(e) {
+function re(e) {
 	let { choice: t } = e;
-	return /* @__PURE__ */ D(ne, { ...e }, t.requestId ?? t.title);
+	return /* @__PURE__ */ O(L, { ...e }, t.requestId ?? t.title);
 }
-function ne({ choice: e, handleEscape: o = !0, autoFocus: s = !0, compact: c = !1, className: l, "data-testid": u = "voice-choice-card" }) {
-	let d = w(null), f = e.candidates.slice(0, 10), p = f.length, m = (e) => typeof e == "number" && Number.isInteger(e) && e >= 1 && e <= p, [h, g] = T(m(e.ordinal) ? e.ordinal - 1 : 0);
-	x(() => {
-		s && te(d.current) && d.current?.focus();
+function L({ choice: e, handleEscape: o = !0, autoFocus: s = !0, compact: c = !1, className: l, "data-testid": u = "voice-choice-card" }) {
+	let d = T(null), f = e.candidates.slice(0, 10), p = f.length, m = (e) => typeof e == "number" && Number.isInteger(e) && e >= 1 && e <= p, [h, g] = E(m(e.ordinal) ? e.ordinal - 1 : 0);
+	S(() => {
+		s && ne(d.current) && d.current?.focus();
 	}, [s]);
-	let v = w(void 0), y = w(e.onChoose);
-	y.current = e.onChoose, x(() => {
+	let v = T(void 0), y = T(e.onChoose);
+	y.current = e.onChoose, S(() => {
 		if (!m(e.ordinal)) {
 			v.current = void 0;
 			return;
@@ -145,7 +146,7 @@ function ne({ choice: e, handleEscape: o = !0, autoFocus: s = !0, compact: c = !
 		let t = (e % p + p) % p;
 		g(t), d.current?.querySelectorAll("[data-part=\"row\"]")[t]?.focus();
 	};
-	return /* @__PURE__ */ O(r, {
+	return /* @__PURE__ */ k(r, {
 		ref: d,
 		gap: c ? "xs" : "sm",
 		tabIndex: 0,
@@ -165,20 +166,20 @@ function ne({ choice: e, handleEscape: o = !0, autoFocus: s = !0, compact: c = !
 		"data-compact": c ? "true" : void 0,
 		className: t("rounded-md border border-solid border-warning/40 bg-surface outline-none focus-visible:ring-2 focus-visible:ring-primary", c ? "p-2" : "p-3", l),
 		children: [
-			/* @__PURE__ */ D(a, {
+			/* @__PURE__ */ O(a, {
 				size: c ? "xs" : "sm",
 				weight: "semibold",
 				tone: "primary",
 				as: "p",
 				children: e.title
 			}),
-			/* @__PURE__ */ D(r, {
+			/* @__PURE__ */ O(r, {
 				gap: "xs",
 				role: "listbox",
 				"aria-label": e.title,
 				children: f.map((n, o) => {
 					let s = o === h;
-					return /* @__PURE__ */ O("div", {
+					return /* @__PURE__ */ k("div", {
 						role: "option",
 						"aria-selected": s,
 						"data-part": "row",
@@ -191,31 +192,31 @@ function ne({ choice: e, handleEscape: o = !0, autoFocus: s = !0, compact: c = !
 						onFocus: () => g(o),
 						"data-testid": `${u}-row-${o + 1}`,
 						className: t("flex w-full min-w-0 cursor-pointer items-start gap-2 rounded-md border border-solid bg-transparent text-left outline-none focus-visible:ring-2 focus-visible:ring-primary hover:bg-surface-hover", c ? "px-1.5 py-1" : "px-2 py-1.5", s ? "border-primary bg-surface-hover" : "border-transparent"),
-						children: [/* @__PURE__ */ D(a, {
+						children: [/* @__PURE__ */ O(a, {
 							size: "xs",
 							weight: "semibold",
 							tone: "secondary",
 							tabular: !0,
 							children: o + 1
-						}), /* @__PURE__ */ O(r, {
+						}), /* @__PURE__ */ k(r, {
 							gap: "xs",
 							className: "min-w-0 flex-1",
-							children: [/* @__PURE__ */ O(i, {
+							children: [/* @__PURE__ */ k(i, {
 								gap: "sm",
 								wrap: !1,
 								className: "min-w-0",
-								children: [/* @__PURE__ */ D(a, {
+								children: [/* @__PURE__ */ O(a, {
 									size: c ? "xs" : "sm",
 									weight: "medium",
 									tone: "primary",
 									className: "min-w-0 truncate",
 									children: n.title
-								}), n.kind ? /* @__PURE__ */ D(_, {
+								}), n.kind ? /* @__PURE__ */ O(_, {
 									size: "sm",
 									tone: "neutral",
 									label: n.kind
 								}) : null]
-							}), n.subtitle ? /* @__PURE__ */ D(a, {
+							}), n.subtitle ? /* @__PURE__ */ O(a, {
 								size: "xs",
 								tone: "tertiary",
 								className: "min-w-0 truncate",
@@ -225,10 +226,10 @@ function ne({ choice: e, handleEscape: o = !0, autoFocus: s = !0, compact: c = !
 					}, o);
 				})
 			}),
-			/* @__PURE__ */ D(i, {
+			/* @__PURE__ */ O(i, {
 				gap: "sm",
 				justify: "end",
-				children: /* @__PURE__ */ D(n, {
+				children: /* @__PURE__ */ O(n, {
 					variant: "secondary",
 					size: "sm",
 					onClick: e.onCancel,
@@ -241,97 +242,108 @@ function ne({ choice: e, handleEscape: o = !0, autoFocus: s = !0, compact: c = !
 }
 //#endregion
 //#region src/components/voice/VoiceTurnStrip.tsx
-var R = [{
+var ie = [{
 	label: "Approve",
 	value: "approve"
 }, {
 	label: "Reject",
 	value: "reject"
-}], z = {
+}], R = {
 	running: "info",
 	done: "success",
 	refused: "warning",
 	failed: "danger"
 };
-function B(e, t) {
+function ae(e, t) {
 	return typeof e == "function" ? e(t) || "Confirm" : e ?? "Confirm";
 }
-function re(e) {
+function oe(e) {
 	let { pending: t } = e;
-	return /* @__PURE__ */ D(ie, { ...e }, t.requestId ?? t.title);
+	return /* @__PURE__ */ O(se, { ...e }, t.requestId ?? t.title);
 }
-function ie({ pending: e, handleEscape: o = !0, autoFocus: s = !0, hint: c, noteDefault: l = e.noteDefault, noteLabel: u = e.noteLabel, noteMaxLength: d = e.noteMaxLength, confirmLabel: f = e.confirmLabel, cancelLabel: m = e.cancelLabel ?? (e.nothingToConfirm ? "Dismiss" : "Cancel"), hideDecisionToggle: h = e.hideDecisionToggle ?? !1, clickOnly: _ = e.clickOnly ?? !1, confirmDisabled: v = e.confirmDisabled ?? !1, submitOnEnter: y = e.submitOnEnter ?? !1, tone: b = "default", className: C, "data-testid": E = "voice-confirm-card" }) {
-	let k = S(), A = S(), j = w(null);
-	x(() => {
-		s && te(j.current) && j.current?.focus();
+function se({ pending: e, handleEscape: o = !0, autoFocus: s = !0, hint: c, noteDefault: l = e.noteDefault, noteLabel: u = e.noteLabel, noteMaxLength: d = e.noteMaxLength, confirmLabel: f = e.confirmLabel, cancelLabel: m = e.cancelLabel ?? (e.nothingToConfirm ? "Dismiss" : "Cancel"), hideDecisionToggle: h = e.hideDecisionToggle ?? !1, clickOnly: _ = e.clickOnly ?? !1, confirmDisabled: v = e.confirmDisabled ?? !1, submitOnEnter: y = e.submitOnEnter ?? !1, tone: x = "default", className: w, "data-testid": D = "voice-confirm-card" }) {
+	let A = C(), ee = C(), j = T(null);
+	S(() => {
+		s && ne(j.current) && j.current?.focus();
 	}, [s]);
-	let [ee, M] = T("");
-	x(() => {
+	let [te, M] = E("");
+	S(() => {
 		M(e.nothingToConfirm ? `Nothing to confirm: ${e.title}` : `Confirmation needed: ${e.title}`);
 	}, [e.title, e.nothingToConfirm]);
-	let { fields: N } = e, P = e.nothingToConfirm === !0, F = (e.refusals ?? []).filter(Boolean), I = !P && (!!N || l !== void 0), L = !!N && !h, ne = d && d > 0 ? Math.floor(d) : 200, [z, re] = T(N?.decision ?? "approve"), ie = B(f, z), V = c ?? e.hint ?? (_ && !P ? `Check it, then click ${ie}; say cancel to drop it.` : void 0), [ae, oe] = T(() => (l ?? "").slice(0, ne)), se = () => {
+	let { fields: N } = e, P = e.nothingToConfirm === !0, F = (e.refusals ?? []).filter(Boolean), I = !P && (!!N || l !== void 0), re = !!N && !h, L = d && d > 0 ? Math.floor(d) : 200, [R, oe] = E(N?.decision ?? "approve"), se = ae(f, R), z = c ?? e.hint ?? (_ && !P ? `Check it, then click ${se}; say cancel to drop it.` : void 0), [ce, le] = E(() => (l ?? "").slice(0, L)), ue = () => {
 		v || (I ? e.onConfirm({
-			decision: z,
-			note: ae.trim().slice(0, ne).trim()
+			decision: R,
+			note: ce.trim().slice(0, L).trim()
 		}) : e.onConfirm());
-	}, ce = (t) => {
-		t.key === "Escape" && o ? (t.stopPropagation(), e.onCancel()) : t.key === "Enter" && I && t.target instanceof HTMLInputElement && (t.preventDefault(), y && se());
-	}, H = Array.isArray(e.detail) ? e.detail.filter(Boolean) : e.detail ? [e.detail] : [];
-	return /* @__PURE__ */ O(r, {
+	}, de = (t) => {
+		t.key === "Escape" && o ? (t.stopPropagation(), e.onCancel()) : t.key === "Enter" && I && t.target instanceof HTMLInputElement && (t.preventDefault(), y && ue());
+	}, B = Array.isArray(e.detail) ? e.detail.filter(Boolean) : e.detail ? [e.detail] : [];
+	return /* @__PURE__ */ k(r, {
 		ref: j,
 		gap: "sm",
 		tabIndex: 0,
 		role: "group",
 		"aria-label": P ? `Nothing to confirm: ${e.title}` : `Confirm: ${e.title}`,
-		onKeyDown: ce,
-		"data-testid": E,
+		onKeyDown: de,
+		"data-testid": D,
 		"data-click-only": _ ? "" : void 0,
 		"data-nothing-to-confirm": P ? "" : void 0,
 		"data-confirm-disabled": v && !P ? "" : void 0,
-		"data-tone": b,
-		className: t("rounded-md border border-solid bg-surface p-3", b === "destructive" ? "border-danger-border" : "border-warning/40", "outline-none focus-visible:ring-2 focus-visible:ring-primary", C),
+		"data-tone": x,
+		className: t("rounded-md border border-solid bg-surface p-3", x === "destructive" ? "border-danger-border" : "border-warning/40", "outline-none focus-visible:ring-2 focus-visible:ring-primary", w),
 		children: [
-			/* @__PURE__ */ D(a, {
+			/* @__PURE__ */ O(a, {
 				size: "sm",
 				weight: "semibold",
 				tone: "primary",
 				as: "p",
 				clamp: 2,
-				"data-testid": `${E}-title`,
+				"data-testid": `${D}-title`,
 				children: e.title
 			}),
-			H.length === 1 ? /* @__PURE__ */ D(a, {
+			B.length === 1 ? /* @__PURE__ */ O(a, {
 				size: "xs",
 				tone: "secondary",
 				as: "p",
-				children: H[0]
+				children: B[0]
 			}) : null,
-			H.length > 1 ? /* @__PURE__ */ D(r, {
+			B.length > 1 ? /* @__PURE__ */ O(r, {
 				as: "ul",
 				gap: "xs",
-				"data-testid": `${E}-detail`,
+				"data-testid": `${D}-detail`,
 				className: "m-0 list-none p-0",
-				children: H.map((e, t) => /* @__PURE__ */ D(a, {
+				children: B.map((e, t) => /* @__PURE__ */ O(a, {
 					size: "xs",
 					tone: "secondary",
 					as: "li",
 					children: e
 				}, t))
 			}) : null,
-			F.length > 0 ? /* @__PURE__ */ O(r, {
+			e.command ? /* @__PURE__ */ O(a, {
+				size: "xs",
+				tone: "primary",
+				as: "p",
+				className: "max-h-40 overflow-y-auto rounded bg-surface-inset px-2 py-1.5 font-mono",
+				"data-testid": `${D}-command`,
+				children: /* @__PURE__ */ O("span", {
+					className: "block min-w-0",
+					children: b(e.command)
+				})
+			}) : null,
+			F.length > 0 ? /* @__PURE__ */ k(r, {
 				gap: "xs",
-				"data-testid": `${E}-refusals`,
-				children: [/* @__PURE__ */ D(a, {
+				"data-testid": `${D}-refusals`,
+				children: [/* @__PURE__ */ O(a, {
 					size: "xs",
 					weight: "semibold",
 					tone: "warning",
 					as: "p",
 					children: "Not possible"
-				}), /* @__PURE__ */ D(r, {
+				}), /* @__PURE__ */ O(r, {
 					as: "ul",
 					gap: "xs",
 					className: "m-0 list-none p-0",
-					children: F.map((e, t) => /* @__PURE__ */ D(a, {
+					children: F.map((e, t) => /* @__PURE__ */ O(a, {
 						size: "xs",
 						tone: "secondary",
 						as: "li",
@@ -339,92 +351,92 @@ function ie({ pending: e, handleEscape: o = !0, autoFocus: s = !0, hint: c, note
 					}, t))
 				})]
 			}) : null,
-			I ? /* @__PURE__ */ O(r, {
+			I ? /* @__PURE__ */ k(r, {
 				gap: "xs",
 				children: [
-					L ? /* @__PURE__ */ D(g, {
+					re ? /* @__PURE__ */ O(g, {
 						size: "sm",
 						tone: "accent",
 						"aria-label": "Decision",
-						options: R,
-						value: z,
-						onChange: (e) => re(e),
-						"data-testid": `${E}-decision`
+						options: ie,
+						value: R,
+						onChange: (e) => oe(e),
+						"data-testid": `${D}-decision`
 					}) : null,
-					u || d ? /* @__PURE__ */ O(i, {
+					u || d ? /* @__PURE__ */ k(i, {
 						gap: "sm",
 						justify: "between",
 						wrap: !1,
-						children: [u ? /* @__PURE__ */ D(a, {
-							id: A,
+						children: [u ? /* @__PURE__ */ O(a, {
+							id: ee,
 							size: "xs",
 							weight: "medium",
 							tone: "secondary",
-							"data-testid": `${E}-note-label`,
+							"data-testid": `${D}-note-label`,
 							children: u
-						}) : /* @__PURE__ */ D(a, {
+						}) : /* @__PURE__ */ O(a, {
 							"aria-hidden": "true",
 							children: ""
-						}), d ? /* @__PURE__ */ D(a, {
+						}), d ? /* @__PURE__ */ O(a, {
 							size: "xs",
 							tone: "tertiary",
 							tabular: !0,
 							className: "shrink-0",
-							"data-testid": `${E}-note-count`,
-							children: `${ae.length}/${ne}`
+							"data-testid": `${D}-note-count`,
+							children: `${ce.length}/${L}`
 						}) : null]
 					}) : null,
-					/* @__PURE__ */ D(p, {
+					/* @__PURE__ */ O(p, {
 						size: "sm",
-						value: ae,
-						maxLength: ne,
+						value: ce,
+						maxLength: L,
 						placeholder: N?.notePlaceholder ?? (N ? "Note (optional)" : void 0),
 						"aria-label": u ? void 0 : "Note",
-						"aria-labelledby": u ? A : void 0,
-						onChange: (e) => oe(e.target.value),
-						"data-testid": `${E}-note`
+						"aria-labelledby": u ? ee : void 0,
+						onChange: (e) => le(e.target.value),
+						"data-testid": `${D}-note`
 					})
 				]
 			}) : null,
-			/* @__PURE__ */ O(i, {
+			/* @__PURE__ */ k(i, {
 				gap: "sm",
 				justify: "end",
-				children: [/* @__PURE__ */ D(n, {
+				children: [/* @__PURE__ */ O(n, {
 					variant: "secondary",
 					size: "sm",
 					onClick: e.onCancel,
-					"data-testid": `${E}-cancel`,
+					"data-testid": `${D}-cancel`,
 					children: m
-				}), P ? null : /* @__PURE__ */ D(n, {
-					variant: b === "destructive" ? "danger-solid" : "primary",
+				}), P ? null : /* @__PURE__ */ O(n, {
+					variant: x === "destructive" ? "danger-solid" : "primary",
 					size: "sm",
-					onClick: se,
+					onClick: ue,
 					disabled: v,
-					"aria-describedby": V ? k : void 0,
-					"data-testid": `${E}-confirm`,
-					children: ie
+					"aria-describedby": z ? A : void 0,
+					"data-testid": `${D}-confirm`,
+					children: se
 				})]
 			}),
-			V ? /* @__PURE__ */ D(a, {
+			z ? /* @__PURE__ */ O(a, {
 				size: "xs",
 				tone: "secondary",
 				as: "p",
-				id: k,
+				id: A,
 				clamp: 2,
-				"data-testid": `${E}-hint`,
-				children: V
+				"data-testid": `${D}-hint`,
+				children: z
 			}) : null,
-			/* @__PURE__ */ D(a, {
+			/* @__PURE__ */ O(a, {
 				className: "sr-only",
 				role: "status",
 				"aria-live": "polite",
-				"data-testid": `${E}-announce`,
-				children: ee
+				"data-testid": `${D}-announce`,
+				children: te
 			})
 		]
 	});
 }
-function V(e) {
+function z(e) {
 	if (typeof e == "string") return e;
 	let t = new Date(e);
 	return Number.isNaN(t.getTime()) ? "" : t.toLocaleTimeString([], {
@@ -432,107 +444,107 @@ function V(e) {
 		minute: "2-digit"
 	});
 }
-function ae({ turns: e, maxVisible: o = 4, onClear: c, pending: l = null, pendingChoice: u = null, size: d = "panel", keepTranscript: f = !1, onKeepTranscriptChange: p, onOpenLog: m, className: h, "data-testid": g = "voice-turn-strip" }) {
-	let y = d === "footer", b = S(), x = !y && o > 0 ? e.slice(-o) : e, C = p || m ? /* @__PURE__ */ O(i, {
+function ce({ turns: e, maxVisible: o = 4, onClear: c, pending: l = null, pendingChoice: u = null, size: d = "panel", keepTranscript: f = !1, onKeepTranscriptChange: p, onOpenLog: m, className: h, "data-testid": g = "voice-turn-strip" }) {
+	let y = d === "footer", b = C(), x = !y && o > 0 ? e.slice(-o) : e, S = p || m ? /* @__PURE__ */ k(i, {
 		gap: "sm",
 		justify: "between",
 		className: "min-h-7",
 		"data-testid": `${g}-extras`,
-		children: [p ? /* @__PURE__ */ O(i, {
+		children: [p ? /* @__PURE__ */ k(i, {
 			gap: "sm",
-			children: [/* @__PURE__ */ D(v, {
+			children: [/* @__PURE__ */ O(v, {
 				size: "sm",
 				checked: f,
 				onChange: p,
 				"aria-labelledby": b,
 				"data-testid": `${g}-keep`
-			}), /* @__PURE__ */ D(a, {
+			}), /* @__PURE__ */ O(a, {
 				id: b,
 				size: "xs",
 				tone: "secondary",
 				children: "Keep transcripts on this device"
 			})]
-		}) : /* @__PURE__ */ D("span", {}), m ? /* @__PURE__ */ O(n, {
+		}) : /* @__PURE__ */ O("span", {}), m ? /* @__PURE__ */ k(n, {
 			variant: "ghost",
 			size: "sm",
 			className: "gap-1.5",
 			onClick: m,
 			"data-testid": `${g}-log`,
-			children: [/* @__PURE__ */ D(s, { size: 16 }), "History"]
+			children: [/* @__PURE__ */ O(s, { size: 16 }), "History"]
 		}) : null]
 	}) : null;
-	return y ? /* @__PURE__ */ O(r, {
+	return y ? /* @__PURE__ */ k(r, {
 		gap: "xs",
 		className: t("min-w-0", h),
 		"data-testid": g,
 		"data-size": "footer",
 		children: [
-			x.length === 0 && !l && !u ? /* @__PURE__ */ D(a, {
+			x.length === 0 && !l && !u ? /* @__PURE__ */ O(a, {
 				size: "xs",
 				tone: "tertiary",
 				className: "min-h-7 leading-7",
 				"data-testid": `${g}-empty`,
 				children: "Nothing said yet."
 			}) : null,
-			x.length > 0 ? /* @__PURE__ */ D(r, {
+			x.length > 0 ? /* @__PURE__ */ O(r, {
 				gap: "none",
 				className: "max-h-21 overflow-y-auto",
 				"data-testid": `${g}-list`,
-				children: x.map((e) => /* @__PURE__ */ O(i, {
+				children: x.map((e) => /* @__PURE__ */ k(i, {
 					wrap: !1,
 					gap: "sm",
 					className: "h-7 min-w-0 shrink-0",
 					"data-testid": `${g}-turn-${e.id}`,
 					"data-role": e.role,
 					children: [
-						/* @__PURE__ */ D(a, {
+						/* @__PURE__ */ O(a, {
 							size: "xs",
 							weight: "semibold",
 							tone: e.role === "you" ? "secondary" : "primary",
 							className: "shrink-0",
 							children: e.role === "you" ? "You" : "Assistant"
 						}),
-						/* @__PURE__ */ D(a, {
+						/* @__PURE__ */ O(a, {
 							size: "xs",
 							tone: "primary",
 							className: "min-w-0 flex-1 truncate",
 							title: e.text,
 							children: e.text
 						}),
-						e.toolCalls?.map((t, n) => /* @__PURE__ */ O(i, {
+						e.toolCalls?.map((t, n) => /* @__PURE__ */ k(i, {
 							gap: "xs",
 							className: "shrink-0",
 							"data-testid": `${g}-tool-${e.id}-${n}`,
 							"data-status": t.status,
-							children: [/* @__PURE__ */ D(_, {
+							children: [/* @__PURE__ */ O(_, {
 								size: "sm",
-								tone: z[t.status],
+								tone: R[t.status],
 								label: t.status
-							}), /* @__PURE__ */ D(a, {
+							}), /* @__PURE__ */ O(a, {
 								size: "xs",
 								tone: "secondary",
 								children: t.name
 							})]
 						}, `${t.name}-${n}`)),
-						/* @__PURE__ */ D(a, {
+						/* @__PURE__ */ O(a, {
 							size: "xs",
 							tone: "tertiary",
 							tabular: !0,
 							className: "shrink-0",
-							children: V(e.at)
+							children: z(e.at)
 						})
 					]
 				}, e.id))
 			}) : null,
-			l ? /* @__PURE__ */ D(re, { pending: l }) : null,
-			u ? /* @__PURE__ */ D(L, {
+			l ? /* @__PURE__ */ O(oe, { pending: l }) : null,
+			u ? /* @__PURE__ */ O(re, {
 				choice: u,
 				compact: !0
 			}) : null,
-			C,
-			c && e.length > 0 ? /* @__PURE__ */ D(i, {
+			S,
+			c && e.length > 0 ? /* @__PURE__ */ O(i, {
 				justify: "end",
-				children: /* @__PURE__ */ D(n, {
+				children: /* @__PURE__ */ O(n, {
 					variant: "ghost",
 					size: "sm",
 					onClick: c,
@@ -541,60 +553,60 @@ function ae({ turns: e, maxVisible: o = 4, onClear: c, pending: l = null, pendin
 				})
 			}) : null
 		]
-	}) : /* @__PURE__ */ O(r, {
+	}) : /* @__PURE__ */ k(r, {
 		gap: "sm",
 		className: t("min-w-0", h),
 		"data-testid": g,
 		children: [
-			x.length === 0 && !l && !u ? /* @__PURE__ */ D(a, {
+			x.length === 0 && !l && !u ? /* @__PURE__ */ O(a, {
 				size: "xs",
 				tone: "tertiary",
 				"data-testid": `${g}-empty`,
 				children: "Nothing said yet."
 			}) : null,
-			x.map((e) => /* @__PURE__ */ O(r, {
+			x.map((e) => /* @__PURE__ */ k(r, {
 				gap: "xs",
 				"data-testid": `${g}-turn-${e.id}`,
 				"data-role": e.role,
 				children: [
-					/* @__PURE__ */ O(i, {
+					/* @__PURE__ */ k(i, {
 						gap: "sm",
-						children: [/* @__PURE__ */ D(a, {
+						children: [/* @__PURE__ */ O(a, {
 							size: "xs",
 							weight: "semibold",
 							tone: e.role === "you" ? "secondary" : "primary",
 							children: e.role === "you" ? "You" : "Assistant"
-						}), /* @__PURE__ */ D(a, {
+						}), /* @__PURE__ */ O(a, {
 							size: "xs",
 							tone: "tertiary",
 							tabular: !0,
-							children: V(e.at)
+							children: z(e.at)
 						})]
 					}),
-					/* @__PURE__ */ D(a, {
+					/* @__PURE__ */ O(a, {
 						size: "sm",
 						tone: "primary",
 						as: "p",
 						wrap: !0,
 						children: e.text
 					}),
-					e.toolCalls?.map((t, n) => /* @__PURE__ */ O(i, {
+					e.toolCalls?.map((t, n) => /* @__PURE__ */ k(i, {
 						gap: "sm",
 						"data-testid": `${g}-tool-${e.id}-${n}`,
 						"data-status": t.status,
 						children: [
-							/* @__PURE__ */ D(_, {
+							/* @__PURE__ */ O(_, {
 								size: "sm",
-								tone: z[t.status],
+								tone: R[t.status],
 								label: t.status
 							}),
-							/* @__PURE__ */ D(a, {
+							/* @__PURE__ */ O(a, {
 								size: "xs",
 								weight: "medium",
 								tone: "secondary",
 								children: t.name
 							}),
-							/* @__PURE__ */ D(a, {
+							/* @__PURE__ */ O(a, {
 								size: "xs",
 								tone: "tertiary",
 								children: t.summary
@@ -603,12 +615,12 @@ function ae({ turns: e, maxVisible: o = 4, onClear: c, pending: l = null, pendin
 					}, `${t.name}-${n}`))
 				]
 			}, e.id)),
-			l ? /* @__PURE__ */ D(re, { pending: l }) : null,
-			u ? /* @__PURE__ */ D(L, { choice: u }) : null,
-			C,
-			c && e.length > 0 ? /* @__PURE__ */ D(i, {
+			l ? /* @__PURE__ */ O(oe, { pending: l }) : null,
+			u ? /* @__PURE__ */ O(re, { choice: u }) : null,
+			S,
+			c && e.length > 0 ? /* @__PURE__ */ O(i, {
 				justify: "end",
-				children: /* @__PURE__ */ D(n, {
+				children: /* @__PURE__ */ O(n, {
 					variant: "ghost",
 					size: "sm",
 					onClick: c,
@@ -621,10 +633,10 @@ function ae({ turns: e, maxVisible: o = 4, onClear: c, pending: l = null, pendin
 }
 //#endregion
 //#region src/components/voice/VoiceDock.tsx
-var oe = "(max-width: 39.99rem)";
-function se(e, t) {
-	let [n, r] = T(() => t && typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia(e).matches);
-	return x(() => {
+var le = "(max-width: 39.99rem)";
+function ue(e, t) {
+	let [n, r] = E(() => t && typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia(e).matches);
+	return S(() => {
 		if (!t || typeof window > "u" || typeof window.matchMedia != "function") {
 			r(!1);
 			return;
@@ -633,7 +645,7 @@ function se(e, t) {
 		return i(), n.addEventListener?.("change", i), () => n.removeEventListener?.("change", i);
 	}, [e, t]), n;
 }
-var ce = "w-md max-w-[calc(100vw-1rem)]", H = "w-auto p-2 shadow-xl", le = {
+var de = "w-md max-w-[calc(100vw-1rem)]", B = "w-auto p-2 shadow-xl", fe = {
 	off: "neutral",
 	connecting: "pending",
 	listening: "success",
@@ -644,229 +656,229 @@ var ce = "w-md max-w-[calc(100vw-1rem)]", H = "w-auto p-2 shadow-xl", le = {
 	ended: "neutral",
 	unavailable: "neutral"
 };
-function ue(e) {
+function pe(e) {
 	let t = Math.max(0, Math.floor(e));
 	return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
 }
-var de = 600, fe = (e) => `$${e.toFixed(2)}`;
-function pe({ phase: e, level: p, outputLevel: g, elapsedSeconds: v, budget: S = null, pending: C = null, pendingChoice: E = null, lastLine: k = null, onStart: j, onStop: ee, onMute: M, muted: N = !1, unavailableReason: P, compact: I = !1, size: te = "panel", startLabel: ne = "Voice", transcriptOpen: R = !1, onToggleTranscript: z, onOpenLog: B, turns: ie = [], keepTranscript: V, onKeepTranscriptChange: pe, pulse: me = !1, cardPlacement: he, cardPresentation: U = "auto", density: ge = "default", className: _e, ref: W, "data-testid": G = "voice-dock" }) {
-	let [ve, ye] = T(!1);
-	x(() => {
-		if (!me) return;
-		ye(!0);
-		let e = setTimeout(() => ye(!1), de);
+var me = 600, he = (e) => `$${e.toFixed(2)}`;
+function ge({ phase: e, level: p, outputLevel: g, elapsedSeconds: v, budget: b = null, pending: C = null, pendingChoice: w = null, lastLine: D = null, onStart: A, onStop: j, onMute: te, muted: M = !1, unavailableReason: N, compact: P = !1, size: I = "panel", startLabel: ne = "Voice", transcriptOpen: L = !1, onToggleTranscript: ie, onOpenLog: R, turns: ae = [], keepTranscript: se, onKeepTranscriptChange: z, pulse: ge = !1, cardPlacement: _e, cardPresentation: ve = "auto", density: V = "default", className: ye, ref: H, "data-testid": U = "voice-dock" }) {
+	let [W, be] = E(!1);
+	S(() => {
+		if (!ge) return;
+		be(!0);
+		let e = setTimeout(() => be(!1), me);
 		return () => clearTimeout(e);
-	}, [me]);
-	let be = ve ? "motion-safe:animate-[pulse_600ms_ease-out_1]" : void 0, xe = w(null), [Se, Ce] = T(!1);
-	x(() => Ce(!0), []);
-	let we = b((e) => {
-		typeof W == "function" ? W(e) : W && (W.current = e);
-	}, [W]), K = e !== "off" && e !== "ended" && e !== "unavailable", Te = Se && !!E, Ee = Se && !!C && !E, q = e === "unavailable" ? P : void 0, J = A[e], Y = te === "footer", X = ge === "compact", De = X && !K && !C && !E, Oe = se(oe, U === "auto"), Z = U === "sheet" || U === "auto" && Oe, ke = Z ? "sheet" : he ?? (Y ? "top-start" : "bottom-start"), Ae = w(null);
-	return Ae.current = Z ? xe.current?.closest("footer, [data-uic-footer]") ?? xe.current : xe.current, /* @__PURE__ */ O(r, {
-		ref: we,
+	}, [ge]);
+	let G = W ? "motion-safe:animate-[pulse_600ms_ease-out_1]" : void 0, K = T(null), [xe, Se] = E(!1);
+	S(() => Se(!0), []);
+	let Ce = x((e) => {
+		typeof H == "function" ? H(e) : H && (H.current = e);
+	}, [H]), q = e !== "off" && e !== "ended" && e !== "unavailable", we = xe && !!w, Te = xe && !!C && !w, Ee = e === "unavailable" ? N : void 0, De = ee[e], J = I === "footer", Y = V === "compact", X = Y && !q && !C && !w, Oe = ue(le, ve === "auto"), Z = ve === "sheet" || ve === "auto" && Oe, ke = Z ? "sheet" : _e ?? (J ? "top-start" : "bottom-start"), Ae = T(null);
+	return Ae.current = Z ? K.current?.closest("footer, [data-uic-footer]") ?? K.current : K.current, /* @__PURE__ */ k(r, {
+		ref: Ce,
 		gap: "none",
-		className: t("min-w-0", _e),
-		"data-testid": G,
+		className: t("min-w-0", ye),
+		"data-testid": U,
 		"data-phase": e,
-		"data-size": te,
-		"data-density": ge,
+		"data-size": I,
+		"data-density": V,
 		"data-voice-dock": "",
-		children: [R ? /* @__PURE__ */ D("div", {
-			className: t("min-w-0 border-0 border-b border-solid border-border", Y ? "px-1 py-1" : "px-2 py-1"),
-			"data-testid": `${G}-transcript`,
-			children: /* @__PURE__ */ D(ae, {
-				turns: ie,
-				size: Y ? "footer" : "panel",
-				keepTranscript: V,
-				onKeepTranscriptChange: pe,
-				onOpenLog: B,
-				"data-testid": `${G}-strip`
+		children: [L ? /* @__PURE__ */ O("div", {
+			className: t("min-w-0 border-0 border-b border-solid border-border", J ? "px-1 py-1" : "px-2 py-1"),
+			"data-testid": `${U}-transcript`,
+			children: /* @__PURE__ */ O(ce, {
+				turns: ae,
+				size: J ? "footer" : "panel",
+				keepTranscript: se,
+				onKeepTranscriptChange: z,
+				onOpenLog: R,
+				"data-testid": `${U}-strip`
 			})
-		}) : null, /* @__PURE__ */ O(i, {
-			ref: xe,
+		}) : null, /* @__PURE__ */ k(i, {
+			ref: K,
 			wrap: !1,
 			gap: "sm",
-			className: t("min-w-0", Y ? "px-1" : "px-2 py-1"),
-			"data-testid": `${G}-row`,
+			className: t("min-w-0", J ? "px-1" : "px-2 py-1"),
+			"data-testid": `${U}-row`,
 			children: [
-				De ? null : /* @__PURE__ */ D(F, {
+				X ? null : /* @__PURE__ */ O(F, {
 					level: p,
 					outputLevel: g,
 					phase: e,
-					size: I || Y ? "sm" : "md",
-					"data-testid": `${G}-ring`
+					size: P || J ? "sm" : "md",
+					"data-testid": `${U}-ring`
 				}),
-				/* @__PURE__ */ D(a, {
-					title: q,
+				/* @__PURE__ */ O(a, {
+					title: Ee,
 					role: "status",
 					"aria-live": "polite",
-					className: De ? "sr-only" : void 0,
-					"data-testid": `${G}-phase`,
-					children: Y ? /* @__PURE__ */ D(a, {
+					className: X ? "sr-only" : void 0,
+					"data-testid": `${U}-phase`,
+					children: J ? /* @__PURE__ */ O(a, {
 						size: "xs",
 						tone: "secondary",
 						className: "whitespace-nowrap",
-						children: J
-					}) : /* @__PURE__ */ D(_, {
+						children: De
+					}) : /* @__PURE__ */ O(_, {
 						size: "sm",
-						tone: le[e],
-						label: J
+						tone: fe[e],
+						label: De
 					})
 				}),
-				!I && k ? /* @__PURE__ */ D(a, {
-					size: Y ? "xs" : "sm",
-					tone: k.role === "you" ? "secondary" : "primary",
+				!P && D ? /* @__PURE__ */ O(a, {
+					size: J ? "xs" : "sm",
+					tone: D.role === "you" ? "secondary" : "primary",
 					className: "min-w-0 flex-1 truncate",
-					title: k.text,
-					"data-testid": `${G}-last-line`,
-					"data-role": k.role,
-					children: k.text
-				}) : /* @__PURE__ */ D(a, {
+					title: D.text,
+					"data-testid": `${U}-last-line`,
+					"data-role": D.role,
+					children: D.text
+				}) : /* @__PURE__ */ O(a, {
 					className: "min-w-0 flex-1",
 					"aria-hidden": "true",
 					children: ""
 				}),
-				!I && S && K ? /* @__PURE__ */ D(y, {
-					value: S.holdUsd > 0 ? S.usedUsd / S.holdUsd : 0,
+				!P && b && q ? /* @__PURE__ */ O(y, {
+					value: b.holdUsd > 0 ? b.usedUsd / b.holdUsd : 0,
 					segments: 5,
 					showPercent: !1,
-					note: `${fe(S.usedUsd)} of ${fe(S.holdUsd)}`,
+					note: `${he(b.usedUsd)} of ${he(b.holdUsd)}`,
 					tone: "surface",
-					"data-testid": `${G}-budget`
+					"data-testid": `${U}-budget`
 				}) : null,
-				K && v !== void 0 ? /* @__PURE__ */ D(a, {
+				q && v !== void 0 ? /* @__PURE__ */ O(a, {
 					size: "xs",
 					tone: "tertiary",
 					tabular: !0,
-					"data-testid": `${G}-elapsed`,
-					children: ue(v)
+					"data-testid": `${U}-elapsed`,
+					children: pe(v)
 				}) : null,
-				K && M ? /* @__PURE__ */ D(o, {
-					"aria-label": N ? "Unmute microphone" : "Mute microphone",
-					"aria-pressed": N,
+				q && te ? /* @__PURE__ */ O(o, {
+					"aria-label": M ? "Unmute microphone" : "Mute microphone",
+					"aria-pressed": M,
 					size: "sm",
 					variant: "ghost",
-					icon: D(N ? l : u, { size: 16 }),
-					onClick: M,
-					"data-testid": `${G}-mute`
+					icon: O(M ? l : u, { size: 16 }),
+					onClick: te,
+					"data-testid": `${U}-mute`
 				}) : null,
-				X && (z || B) ? /* @__PURE__ */ D(h, {
-					trigger: /* @__PURE__ */ D(c, { size: 16 }),
+				Y && (ie || R) ? /* @__PURE__ */ O(h, {
+					trigger: /* @__PURE__ */ O(c, { size: 16 }),
 					triggerLabel: "More voice controls",
 					triggerTitle: "More voice controls",
 					triggerVariant: "link",
-					triggerTestId: `${G}-overflow`,
+					triggerTestId: `${U}-overflow`,
 					align: "end",
-					"data-testid": `${G}-overflow-menu`,
-					sections: [{ items: [...z ? [{
-						label: R ? "Hide transcript" : "Show transcript",
-						icon: /* @__PURE__ */ D(d, { size: 16 }),
-						checked: R,
-						onSelect: z,
-						"data-testid": `${G}-cc`
-					}] : [], ...B ? [{
+					"data-testid": `${U}-overflow-menu`,
+					sections: [{ items: [...ie ? [{
+						label: L ? "Hide transcript" : "Show transcript",
+						icon: /* @__PURE__ */ O(d, { size: 16 }),
+						checked: L,
+						onSelect: ie,
+						"data-testid": `${U}-cc`
+					}] : [], ...R ? [{
 						label: "Open voice history",
-						icon: /* @__PURE__ */ D(s, { size: 16 }),
-						onSelect: B,
-						"data-testid": `${G}-history`
+						icon: /* @__PURE__ */ O(s, { size: 16 }),
+						onSelect: R,
+						"data-testid": `${U}-history`
 					}] : []] }]
 				}) : null,
-				!X && z ? /* @__PURE__ */ D(o, {
-					"aria-label": R ? "Hide transcript" : "Show transcript",
-					"aria-pressed": R,
+				!Y && ie ? /* @__PURE__ */ O(o, {
+					"aria-label": L ? "Hide transcript" : "Show transcript",
+					"aria-pressed": L,
 					size: "sm",
 					variant: "ghost",
-					icon: /* @__PURE__ */ D(d, { size: 16 }),
-					onClick: z,
-					"data-testid": `${G}-cc`
+					icon: /* @__PURE__ */ O(d, { size: 16 }),
+					onClick: ie,
+					"data-testid": `${U}-cc`
 				}) : null,
-				!X && B ? /* @__PURE__ */ D(o, {
+				!Y && R ? /* @__PURE__ */ O(o, {
 					"aria-label": "Open voice history",
 					size: "sm",
 					variant: "ghost",
-					icon: /* @__PURE__ */ D(s, { size: 16 }),
-					onClick: B,
-					"data-testid": `${G}-history`
+					icon: /* @__PURE__ */ O(s, { size: 16 }),
+					onClick: R,
+					"data-testid": `${U}-history`
 				}) : null,
-				Y ? K ? /* @__PURE__ */ O(n, {
+				J ? q ? /* @__PURE__ */ k(n, {
 					variant: "ghost",
 					size: "sm",
 					"aria-label": "End voice session",
-					className: t("gap-1.5", be),
-					"data-pulse": ve ? "" : void 0,
-					onClick: ee,
-					"data-testid": `${G}-stop`,
-					children: [/* @__PURE__ */ D(f, {
+					className: t("gap-1.5", G),
+					"data-pulse": W ? "" : void 0,
+					onClick: j,
+					"data-testid": `${U}-stop`,
+					children: [/* @__PURE__ */ O(f, {
 						size: 16,
 						className: "text-danger"
 					}), "End"]
-				}) : /* @__PURE__ */ O(n, {
+				}) : /* @__PURE__ */ k(n, {
 					variant: "ghost",
 					size: "sm",
 					"aria-label": "Start voice session",
-					className: t("gap-1.5", be),
-					"data-pulse": ve ? "" : void 0,
-					disabled: e === "unavailable" || !j,
-					title: q,
-					onClick: j,
-					"data-testid": `${G}-start`,
-					children: [/* @__PURE__ */ D(u, { size: 16 }), ne]
-				}) : K ? /* @__PURE__ */ D(o, {
+					className: t("gap-1.5", G),
+					"data-pulse": W ? "" : void 0,
+					disabled: e === "unavailable" || !A,
+					title: Ee,
+					onClick: A,
+					"data-testid": `${U}-start`,
+					children: [/* @__PURE__ */ O(u, { size: 16 }), ne]
+				}) : q ? /* @__PURE__ */ O(o, {
 					"aria-label": "End voice session",
 					size: "sm",
 					variant: "danger",
-					className: be,
-					"data-pulse": ve ? "" : void 0,
-					icon: /* @__PURE__ */ D(f, { size: 16 }),
-					onClick: ee,
-					"data-testid": `${G}-stop`
-				}) : /* @__PURE__ */ D(o, {
+					className: G,
+					"data-pulse": W ? "" : void 0,
+					icon: /* @__PURE__ */ O(f, { size: 16 }),
+					onClick: j,
+					"data-testid": `${U}-stop`
+				}) : /* @__PURE__ */ O(o, {
 					"aria-label": "Start voice session",
 					size: "sm",
 					variant: "primary",
-					className: be,
-					"data-pulse": ve ? "" : void 0,
-					icon: /* @__PURE__ */ D(u, { size: 16 }),
-					disabled: e === "unavailable" || !j,
-					title: q,
-					onClick: j,
-					"data-testid": `${G}-start`
+					className: G,
+					"data-pulse": W ? "" : void 0,
+					icon: /* @__PURE__ */ O(u, { size: 16 }),
+					disabled: e === "unavailable" || !A,
+					title: Ee,
+					onClick: A,
+					"data-testid": `${U}-start`
 				}),
-				C ? /* @__PURE__ */ D(m, {
+				C ? /* @__PURE__ */ O(m, {
 					trigger: Ae,
-					open: Ee,
+					open: Te,
 					onClose: C.onCancel,
 					placement: ke,
 					avoidKeepouts: !Z,
-					className: Z ? H : ce,
+					className: Z ? B : de,
 					"aria-label": `Confirm: ${C.title}`,
 					kind: "voice-confirm",
 					focusOnOpen: "none",
 					escapeScope: "inside",
 					trapFocus: !1,
-					"data-testid": `${G}-pending`,
-					children: /* @__PURE__ */ D(re, {
+					"data-testid": `${U}-pending`,
+					children: /* @__PURE__ */ O(oe, {
 						pending: C,
 						handleEscape: !1
 					})
 				}) : null,
-				E ? /* @__PURE__ */ D(m, {
+				w ? /* @__PURE__ */ O(m, {
 					trigger: Ae,
-					open: Te,
-					onClose: E.onCancel,
+					open: we,
+					onClose: w.onCancel,
 					placement: ke,
 					avoidKeepouts: !Z,
-					className: Z ? H : ce,
-					"aria-label": `Choose: ${E.title}`,
+					className: Z ? B : de,
+					"aria-label": `Choose: ${w.title}`,
 					kind: "voice-choice",
 					focusOnOpen: "none",
 					escapeScope: "inside",
 					trapFocus: !1,
-					"data-testid": `${G}-pending-choice`,
-					children: /* @__PURE__ */ D(L, {
-						choice: E,
+					"data-testid": `${U}-pending-choice`,
+					children: /* @__PURE__ */ O(re, {
+						choice: w,
 						handleEscape: !1,
-						compact: Y
+						compact: J
 					})
 				}) : null
 			]
@@ -875,14 +887,14 @@ function pe({ phase: e, level: p, outputLevel: g, elapsedSeconds: v, budget: S =
 }
 //#endregion
 //#region src/components/voice/voiceWaveEngine.ts
-var me = [
+var _e = [
 	"off",
 	"rest",
 	"listening",
 	"thinking",
 	"speaking"
 ];
-function he(e) {
+function ve(e) {
 	switch (e) {
 		case "listening": return "listening";
 		case "speaking": return "speaking";
@@ -893,24 +905,24 @@ function he(e) {
 		default: return "off";
 	}
 }
-var U = (e) => Number.isFinite(e) ? Math.min(1, Math.max(0, e)) : 0, ge = (e) => e === void 0 ? 0 : U(typeof e == "function" ? e() : e);
-function _e(e) {
+var V = (e) => Number.isFinite(e) ? Math.min(1, Math.max(0, e)) : 0, ye = (e) => e === void 0 ? 0 : V(typeof e == "function" ? e() : e);
+function H(e) {
 	let t = e / 1e3;
-	return U(U(.62 + .75 * Math.sin(t * 1.35)) * (.55 + .3 * Math.sin(t * 13.1) + .2 * Math.sin(t * 7.7 + 1.3)));
+	return V(V(.62 + .75 * Math.sin(t * 1.35)) * (.55 + .3 * Math.sin(t * 13.1) + .2 * Math.sin(t * 7.7 + 1.3)));
 }
-var W = /* @__PURE__ */ new Set(), G = 0;
-function ve(e) {
-	G = 0;
-	for (let t of [...W]) t(e);
-	ye();
+var U = /* @__PURE__ */ new Set(), W = 0;
+function be(e) {
+	W = 0;
+	for (let t of [...U]) t(e);
+	G();
 }
-function ye() {
-	G || W.size === 0 || typeof document < "u" && document.hidden || (G = requestAnimationFrame(ve));
+function G() {
+	W || U.size === 0 || typeof document < "u" && document.hidden || (W = requestAnimationFrame(be));
 }
-var be = !1;
+var K = !1;
 function xe(e) {
-	return !be && typeof document < "u" && (be = !0, document.addEventListener("visibilitychange", ye)), W.add(e), ye(), () => {
-		W.delete(e), W.size === 0 && G && (cancelAnimationFrame(G), G = 0);
+	return !K && typeof document < "u" && (K = !0, document.addEventListener("visibilitychange", G)), U.add(e), G(), () => {
+		U.delete(e), U.size === 0 && W && (cancelAnimationFrame(W), W = 0);
 	};
 }
 function Se(e) {
@@ -924,12 +936,12 @@ function Se(e) {
 function Ce(e, t) {
 	return Math.round(Math.min(420, Math.max(26, Math.sqrt(Math.max(0, e * t)) * 1.15)));
 }
-var we = 3;
-function K(e) {
+var q = 3;
+function we(e) {
 	let t = Se(7);
 	return Array.from({ length: e }, (n, r) => ({
 		u: (r + t()) / e,
-		strand: r % we,
+		strand: r % q,
 		scatter: (t() + t() + t()) / 1.5 - 1,
 		size: .45 + t() ** 3 * 1.35,
 		drift: .5 + t(),
@@ -972,21 +984,21 @@ var Te = {
 		light: 1,
 		focus: 0
 	}
-}, Ee = .6, q = /* @__PURE__ */ new Map(), J = 32;
+}, Ee = .6, De = /* @__PURE__ */ new Map(), J = 32;
 function Y(e) {
-	let t = q.get(e);
+	let t = De.get(e);
 	if (t) return t;
 	let n = document.createElement("canvas");
 	n.width = J, n.height = J;
 	let r = n.getContext("2d");
 	if (!r) return null;
 	let i = r.createRadialGradient(J / 2, J / 2, 0, J / 2, J / 2, J / 2);
-	return i.addColorStop(0, "rgba(0,0,0,1)"), i.addColorStop(.45, "rgba(0,0,0,0.85)"), i.addColorStop(1, "rgba(0,0,0,0)"), r.fillStyle = i, r.fillRect(0, 0, J, J), r.globalCompositeOperation = "source-in", r.fillStyle = e, r.fillRect(0, 0, J, J), q.size > 40 && q.clear(), q.set(e, n), n;
+	return i.addColorStop(0, "rgba(0,0,0,1)"), i.addColorStop(.45, "rgba(0,0,0,0.85)"), i.addColorStop(1, "rgba(0,0,0,0)"), r.fillStyle = i, r.fillRect(0, 0, J, J), r.globalCompositeOperation = "source-in", r.fillStyle = e, r.fillRect(0, 0, J, J), De.size > 40 && De.clear(), De.set(e, n), n;
 }
 var X = (e, t, n) => {
-	let r = U((n - e) / (t - e));
+	let r = V((n - e) / (t - e));
 	return r * r * (3 - 2 * r);
-}, De = class {
+}, Oe = class {
 	dots = [];
 	pose = { ...Te.rest };
 	level = 0;
@@ -1015,7 +1027,7 @@ var X = (e, t, n) => {
 	}
 	draw(e, t, n, r, i) {
 		let a = Ce(t, n);
-		this.dots.length !== a && (this.dots = K(a));
+		this.dots.length !== a && (this.dots = we(a));
 		let { pose: o, level: s, phase: c } = this, l = this.state === "off" ? [
 			Y(i.off),
 			Y(i.off),
@@ -1037,14 +1049,14 @@ var X = (e, t, n) => {
 			let b = l[n.strand];
 			if (!b || v < .02) continue;
 			let x = f * y * (1 + s * .25) * 1.45;
-			e.globalAlpha = U(v), e.drawImage(b, r * t - x, u + Math.max(-1, Math.min(1, _)) * p - x, x * 2, x * 2);
+			e.globalAlpha = V(v), e.drawImage(b, r * t - x, u + Math.max(-1, Math.min(1, _)) * p - x, x * 2, x * 2);
 		}
 		e.globalAlpha = 1;
 	}
 };
 //#endregion
 //#region src/components/voice/VoiceWave.tsx
-function Oe(e, t) {
+function Z(e, t) {
 	let n = getComputedStyle(e), r = n.color || "currentColor";
 	if (t === "current") return {
 		main: r,
@@ -1058,21 +1070,21 @@ function Oe(e, t) {
 		off: i("--color-text-tertiary")
 	};
 }
-var Z = 500;
-function ke({ state: n = "rest", level: r, width: i, height: a, tone: o = "theme", label: s, className: c, "data-testid": l = "voice-wave" }) {
-	let u = w(null), d = e(), f = w(r);
+var ke = 500;
+function Ae({ state: n = "rest", level: r, width: i, height: a, tone: o = "theme", label: s, className: c, "data-testid": l = "voice-wave" }) {
+	let u = T(null), d = e(), f = T(r);
 	f.current = r;
-	let p = w(null);
-	p.current ??= new De(n);
-	let m = w(() => {});
-	x(() => {
+	let p = T(null);
+	p.current ??= new Oe(n);
+	let m = T(() => {});
+	S(() => {
 		let e = u.current, t = e?.getContext("2d"), n = p.current;
 		if (!e || !t || !n) return;
 		let r = null, i = typeof IntersectionObserver > "u", a = {
 			width: 0,
 			height: 0,
 			ratio: 1
-		}, s = Oe(e, o), c = 0, l = 0, h = () => {
+		}, s = Z(e, o), c = 0, l = 0, h = () => {
 			let t = Math.min(2, globalThis.devicePixelRatio || 1);
 			a = {
 				width: e.clientWidth,
@@ -1086,13 +1098,13 @@ function ke({ state: n = "rest", level: r, width: i, height: a, tone: o = "theme
 		}, _ = () => {
 			r?.(), r = null, n.pause();
 		}, v = (t) => {
-			n.state === "rest" && t - l < 28 || (l = t, t - c > Z && (s = Oe(e, o), c = t), n.advance(t, ge(f.current)), g(), n.settled && _());
+			n.state === "rest" && t - l < 28 || (l = t, t - c > ke && (s = Z(e, o), c = t), n.advance(t, ye(f.current)), g(), n.settled && _());
 		}, y = () => {
 			if (!i) {
 				_();
 				return;
 			}
-			if (s = Oe(e, o), d) {
+			if (s = Z(e, o), d) {
 				_(), n.still(), g();
 				return;
 			}
@@ -1125,14 +1137,14 @@ function ke({ state: n = "rest", level: r, width: i, height: a, tone: o = "theme
 		return h(), y(), () => {
 			_(), b.disconnect(), x?.disconnect(), S.disconnect(), m.current = () => {};
 		};
-	}, [d, o]), C(() => {
+	}, [d, o]), w(() => {
 		p.current && (p.current.state = n), m.current();
 	}, [n]);
 	let h = i === void 0 && a === void 0 ? void 0 : {
 		...i === void 0 ? {} : { width: i },
 		...a === void 0 ? {} : { height: a }
 	};
-	return /* @__PURE__ */ D("canvas", {
+	return /* @__PURE__ */ O("canvas", {
 		ref: u,
 		"data-testid": l,
 		"data-state": n,
@@ -1147,45 +1159,45 @@ function ke({ state: n = "rest", level: r, width: i, height: a, tone: o = "theme
 }
 //#endregion
 //#region src/components/voice/voiceBubbleEngine.ts
-var Ae = (e) => Math.min(1, Math.max(0, e)), Q = (e) => {
-	let t = Ae(e);
+var je = (e) => Math.min(1, Math.max(0, e)), Q = (e) => {
+	let t = je(e);
 	return t * t * (3 - 2 * t);
-}, je = (e, t) => 1 - Math.exp(-e / t), Me = (e, t) => (e + t + Math.sqrt((e - t) ** 2 + 900)) / 2;
-function Ne(e) {
+}, Me = (e, t) => 1 - Math.exp(-e / t), Ne = (e, t) => (e + t + Math.sqrt((e - t) ** 2 + 900)) / 2;
+function Pe(e) {
 	let t = Math.round(Math.min(220, 15 + e * .108));
 	return {
 		quiet: t,
 		loud: Math.round(t * .8)
 	};
 }
-var $ = 96, Pe = .58, Fe = /* @__PURE__ */ new Map();
-function Ie(e) {
-	let t = Fe.get(e);
+var $ = 96, Fe = .58, Ie = /* @__PURE__ */ new Map();
+function Le(e) {
+	let t = Ie.get(e);
 	if (t) return t;
 	let n = document.createElement("canvas");
 	n.width = $, n.height = $;
 	let r = n.getContext("2d");
 	if (!r) return null;
 	let i = $ / 2, a = r.createRadialGradient(i, i, 0, i, i, i);
-	return a.addColorStop(0, "rgba(0,0,0,0.4)"), a.addColorStop(Pe * .6, "rgba(0,0,0,0.44)"), a.addColorStop(Pe * .86, "rgba(0,0,0,0.47)"), a.addColorStop(Pe * 1.16, "rgba(0,0,0,0.13)"), a.addColorStop(1, "rgba(0,0,0,0)"), r.fillStyle = a, r.fillRect(0, 0, $, $), r.globalCompositeOperation = "source-in", r.fillStyle = e, r.fillRect(0, 0, $, $), Fe.size > 20 && Fe.clear(), Fe.set(e, n), n;
+	return a.addColorStop(0, "rgba(0,0,0,0.4)"), a.addColorStop(Fe * .6, "rgba(0,0,0,0.44)"), a.addColorStop(Fe * .86, "rgba(0,0,0,0.47)"), a.addColorStop(Fe * 1.16, "rgba(0,0,0,0.13)"), a.addColorStop(1, "rgba(0,0,0,0)"), r.fillStyle = a, r.fillRect(0, 0, $, $), r.globalCompositeOperation = "source-in", r.fillStyle = e, r.fillRect(0, 0, $, $), Ie.size > 20 && Ie.clear(), Ie.set(e, n), n;
 }
-function Le(e, t) {
+function Re(e, t) {
 	let n = Math.imul(e, 374761393) + Math.imul(t, 668265263);
 	return n = Math.imul(n ^ n >>> 13, 1274126177), ((n ^ n >>> 16) >>> 0) / 4294967296;
 }
-function Re(e, t) {
-	let [n, r] = [Math.floor(e), Math.floor(t)], [i, a] = [Q(e - n), Q(t - r)], o = Le(n, r) * (1 - i) + Le(n + 1, r) * i, s = Le(n, r + 1) * (1 - i) + Le(n + 1, r + 1) * i;
+function ze(e, t) {
+	let [n, r] = [Math.floor(e), Math.floor(t)], [i, a] = [Q(e - n), Q(t - r)], o = Re(n, r) * (1 - i) + Re(n + 1, r) * i, s = Re(n, r + 1) * (1 - i) + Re(n + 1, r + 1) * i;
 	return o * (1 - a) + s * a;
 }
-function ze(e, t) {
+function Be(e, t) {
 	let n = Math.min(t * .2, 380);
 	return Math.exp(-((Math.max(0, Math.min(e, t - e)) / n) ** 1.5));
 }
-function Be(e, t, n, r, i) {
-	let a = i * .84 * Math.min(1, .6 + r / 2800), o = Math.min(a, i * .3), s = .68 * Re(e / 300 + 40, t * .19) + .32 * Re(e / 150 + 90, t * .24);
-	return (o + (a - o) * ze(e, r)) * (.8 + .36 * s) * (.9 + .16 * n);
+function Ve(e, t, n, r, i) {
+	let a = i * .84 * Math.min(1, .6 + r / 2800), o = Math.min(a, i * .3), s = .68 * ze(e / 300 + 40, t * .19) + .32 * ze(e / 150 + 90, t * .24);
+	return (o + (a - o) * Be(e, r)) * (.8 + .36 * s) * (.9 + .16 * n);
 }
-var Ve = 16, He = 6, Ue = .86, We = .6, Ge = 1.4, Ke = 4.5, qe = .5, Je = 1.6, Ye = class {
+var He = 16, Ue = 6, We = .86, Ge = .6, Ke = 1.4, qe = 4.5, Je = .5, Ye = 1.6, Xe = class {
 	bubbles = [];
 	thread = null;
 	threadAfter = 1.5;
@@ -1210,16 +1222,16 @@ var Ve = 16, He = 6, Ue = .86, We = .6, Ge = 1.4, Ke = 4.5, qe = .5, Je = 1.6, Y
 	mood = "hear";
 	words = null;
 	ceiling(e) {
-		return this.height * (.42 + .58 * ze(e, this.width));
+		return this.height * (.42 + .58 * Be(e, this.width));
 	}
 	place(e) {
 		let { next: t, width: n } = this, r = Math.min(n * .26, 460) * t() ** 1.2;
-		e.x = t() < .45 ? t() * n : t() < .5 ? r : n - r, e.speed = (5 + t() * 5) * (1 + 1.1 * ze(e.x, n)), e.size = 7 + t() ** 1.5 * 18, e.y = -e.size, e.hue = Math.floor(t() * 3), e.sway = 5 + t() * 9, e.rate = Math.PI * 2 / (9 + t() * 8), e.turn = t() * Math.PI * 2, e.top = .65 + .35 * t();
+		e.x = t() < .45 ? t() * n : t() < .5 ? r : n - r, e.speed = (5 + t() * 5) * (1 + 1.1 * Be(e.x, n)), e.size = 7 + t() ** 1.5 * 18, e.y = -e.size, e.hue = Math.floor(t() * 3), e.sway = 5 + t() * 9, e.rate = Math.PI * 2 / (9 + t() * 8), e.turn = t() * Math.PI * 2, e.top = .65 + .35 * t();
 	}
 	resize(e, t) {
 		if (e === this.width && t === this.height) return;
-		this.width = e, this.height = t, this.flames = new Float32Array(Math.ceil(Math.max(1, e) / Ve) + 2), this.coarse = null, this.thread = null;
-		let n = Ne(e);
+		this.width = e, this.height = t, this.flames = new Float32Array(Math.ceil(Math.max(1, e) / He) + 2), this.coarse = null, this.thread = null;
+		let n = Pe(e);
 		this.bubbles = Array.from({ length: n.quiet + n.loud }, (e, t) => {
 			let r = { loud: t < n.quiet ? 0 : .1 + .5 * this.next() };
 			return this.place(r), r.y = this.next() * this.ceiling(r.x), r;
@@ -1246,12 +1258,12 @@ var Ve = 16, He = 6, Ue = .86, We = .6, Ge = 1.4, Ke = 4.5, qe = .5, Je = 1.6, Y
 	takeShape() {
 		let { flames: e, width: t, height: n, time: r, shape: i } = this;
 		for (let a = 0; a < e.length; a++) {
-			let o = a * Ve, s = Be(o, r, i, t, n) * (1 + .2 * this.passing(o)), c = this.overWords(o, Math.max(260, t * .32)), l = c > .001 ? s + (Me(s, this.room.top * 2.4) - s) * c : s;
+			let o = a * He, s = Ve(o, r, i, t, n) * (1 + .2 * this.passing(o)), c = this.overWords(o, Math.max(260, t * .32)), l = c > .001 ? s + (Ne(s, this.room.top * 2.4) - s) * c : s;
 			e[a] = Math.min(n, l);
 		}
 	}
 	flameAt(e) {
-		let { flames: t } = this, n = Math.min(t.length - 1.001, Math.max(0, e / Ve)), r = Math.floor(n);
+		let { flames: t } = this, n = Math.min(t.length - 1.001, Math.max(0, e / He)), r = Math.floor(n);
 		return t[r] + (t[r + 1] - t[r]) * (n - r);
 	}
 	passing(e) {
@@ -1261,13 +1273,13 @@ var Ve = 16, He = 6, Ue = .86, We = .6, Ge = 1.4, Ke = 4.5, qe = .5, Je = 1.6, Y
 	}
 	advance(e, t) {
 		let n = this.last ? Math.min(.05, Math.max(0, e - this.last) / 1e3) : 0;
-		this.last = e, this.time += n, this.rising += ((this.mood === "hear" ? t : 0) - this.rising) * je(n, We / 2), this.level += (this.rising - this.level) * je(n, We / 2), this.shape += (this.level - this.shape) * je(n, Ge), this.think += (+(this.mood === "think") - this.think) * je(n, .45), this.light += ((this.mood === "settle" ? .6 : 1) - this.light) * je(n, .8), this.crossing = this.mood === "think" || this.think > .02 ? (this.crossing + n / Ke) % 1 : .12, this.followWords(je(n, .45)), this.takeShape();
+		this.last = e, this.time += n, this.rising += ((this.mood === "hear" ? t : 0) - this.rising) * Me(n, Ge / 2), this.level += (this.rising - this.level) * Me(n, Ge / 2), this.shape += (this.level - this.shape) * Me(n, Ke), this.think += (+(this.mood === "think") - this.think) * Me(n, .45), this.light += ((this.mood === "settle" ? .6 : 1) - this.light) * Me(n, .8), this.crossing = this.mood === "think" || this.think > .02 ? (this.crossing + n / qe) % 1 : .12, this.followWords(Me(n, .45)), this.takeShape();
 		let r = n * (1 + .45 * this.level) * (.75 + .25 * this.light);
 		for (let e of this.bubbles) e.y += e.speed * r, e.y > this.ceiling(e.x) && this.place(e);
 		this.spin();
 	}
 	spot(e) {
-		let { width: t, time: n } = this, r = (e.x < t / 2 ? 1 : -1) * ze(e.x, t) * e.y * .14;
+		let { width: t, time: n } = this, r = (e.x < t / 2 ? 1 : -1) * Be(e.x, t) * e.y * .14;
 		return e.x + Math.sin(n * e.rate + e.turn) * e.sway + r + 14 * this.passing(e.x);
 	}
 	lightOf(e, t) {
@@ -1280,7 +1292,7 @@ var Ve = 16, He = 6, Ue = .86, We = .6, Ge = 1.4, Ke = 4.5, qe = .5, Je = 1.6, Y
 	}
 	spin() {
 		if (this.thread) {
-			this.time - this.thread.born > Je && (this.thread = null, this.threadAfter = this.time + 3 + this.next() * 3);
+			this.time - this.thread.born > Ye && (this.thread = null, this.threadAfter = this.time + 3 + this.next() * 3);
 			return;
 		}
 		if (this.level < .36 || this.time < this.threadAfter) return;
@@ -1308,19 +1320,19 @@ var Ve = 16, He = 6, Ue = .86, We = .6, Ge = 1.4, Ke = 4.5, qe = .5, Je = 1.6, Y
 	draw(e, t, n) {
 		let { width: r, height: i, level: a, light: o } = this;
 		e.setTransform(t, 0, 0, t, 0, 0), e.globalAlpha = 1, e.clearRect(0, 0, r, i), this.drawGround(e, n.ground);
-		let s = n.hues.map(Ie);
+		let s = n.hues.map(Le);
 		for (let t of this.bubbles) {
 			let n = s[t.hue];
 			if (!n) continue;
 			let r = this.spot(t), c = this.passing(r), l = this.lightOf(t, r) * o * (.44 + .2 * a + .4 * c);
 			if (l < .004) continue;
-			let u = t.size * (1 - .35 * Q(t.y / i)) * (1 + .12 * a + .12 * c) / 2 / Pe;
-			e.globalAlpha = Ae(l), e.drawImage(n, r - u, i - t.y - u, u * 2, u * 2);
+			let u = t.size * (1 - .35 * Q(t.y / i)) * (1 + .12 * a + .12 * c) / 2 / Fe;
+			e.globalAlpha = je(l), e.drawImage(n, r - u, i - t.y - u, u * 2, u * 2);
 		}
 		this.thread && this.drawThread(e, this.thread, n.core), e.globalAlpha = 1;
 	}
 	drawGround(e, t) {
-		let { width: n, height: r } = this, i = Math.ceil(n / Ve) + 1, a = Math.ceil(r / He) + 1;
+		let { width: n, height: r } = this, i = Math.ceil(n / He) + 1, a = Math.ceil(r / Ue) + 1;
 		if (!this.coarse || this.coarse.color !== t) {
 			let e = document.createElement("canvas");
 			e.width = i, e.height = a;
@@ -1335,31 +1347,31 @@ var Ve = 16, He = 6, Ue = .86, We = .6, Ge = 1.4, Ke = 4.5, qe = .5, Je = 1.6, Y
 		}
 		let { canvas: o, context: s, image: c } = this.coarse;
 		for (let e = 0; e < i; e++) {
-			let t = this.flames[e], n = this.overWords(e * Ve), r = 255 * (Ue + .08999999999999997 * n), o = .08 + .2 * n;
+			let t = this.flames[e], n = this.overWords(e * He), r = 255 * (We + .08999999999999997 * n), o = .08 + .2 * n;
 			for (let n = 0; n < a; n++) {
-				let s = (a - 1 - n) * He / t;
+				let s = (a - 1 - n) * Ue / t;
 				c.data[(n * i + e) * 4 + 3] = r * (1 - Q((s - o) / (1 - o))) ** 1.25;
 			}
 		}
-		s.putImageData(c, 0, 0), e.imageSmoothingEnabled = !0, e.drawImage(o, .5, .5, i - 1, a - 1, 0, r - (a - 1) * He, (i - 1) * Ve, (a - 1) * He);
+		s.putImageData(c, 0, 0), e.imageSmoothingEnabled = !0, e.drawImage(o, .5, .5, i - 1, a - 1, 0, r - (a - 1) * Ue, (i - 1) * He, (a - 1) * Ue);
 	}
 	drawThread(e, t, n) {
 		let r = this.time - t.born, i = t.path.map((e) => [this.spot(e), this.height - e.y]);
-		e.globalAlpha = .2 * this.light * Q(r / qe) * Q((Je - r) / qe), e.strokeStyle = n, e.lineWidth = 1, e.lineCap = "round", e.beginPath(), e.moveTo(...i[0]);
+		e.globalAlpha = .2 * this.light * Q(r / Je) * Q((Ye - r) / Je), e.strokeStyle = n, e.lineWidth = 1, e.lineCap = "round", e.beginPath(), e.moveTo(...i[0]);
 		for (let t = 1; t < i.length - 1; t++) {
 			let [n, r] = i[t], [a, o] = t === i.length - 2 ? i[t + 1] : [(n + i[t + 1][0]) / 2, (r + i[t + 1][1]) / 2];
 			e.quadraticCurveTo(n, r, a, o);
 		}
 		e.stroke();
 	}
-}, Xe = 600, Ze = 1.5, Qe = {
+}, Ze = 600, Qe = 1.5, $e = {
 	listening: "hear",
 	thinking: "think",
 	speaking: "settle",
 	rest: "settle",
 	off: "settle"
 };
-function $e(e) {
+function et(e) {
 	let t = getComputedStyle(e), n = (e) => t.getPropertyValue(e).trim() || t.color;
 	return {
 		ground: n("--uic-voice-ground"),
@@ -1371,111 +1383,132 @@ function $e(e) {
 		core: n("--uic-bubble-core")
 	};
 }
-function et({ state: e, level: t, textRef: n, still: r }) {
-	let i = w(null), a = w(null), o = w(null), s = w({
+function tt({ state: e, level: t, textRef: n, still: r, resting: i }) {
+	let a = T(null), o = T(null), s = T(null), c = T({
 		state: e,
-		level: t
+		level: t,
+		resting: i
 	});
-	return s.current = {
+	return c.current = {
 		state: e,
-		level: t
-	}, x(() => {
-		let e = a.current, t = e?.getContext("2d");
+		level: t,
+		resting: i
+	}, S(() => {
+		let e = o.current, t = e?.getContext("2d");
 		if (!e || !t) return;
-		let n = new Ye();
-		i.current = n;
-		let c = $e(e), l = 1, u = () => {
-			l = Math.min(Ze, globalThis.devicePixelRatio || 1), e.width = Math.max(1, Math.round(e.clientWidth * l)), e.height = Math.max(1, Math.round(e.clientHeight * l)), n.resize(e.clientWidth, e.clientHeight), r && d();
+		let n = new Xe();
+		a.current = n;
+		let i = et(e), l = 1, u = () => {
+			l = Math.min(Qe, globalThis.devicePixelRatio || 1), e.width = Math.max(1, Math.round(e.clientWidth * l)), e.height = Math.max(1, Math.round(e.clientHeight * l)), n.resize(e.clientWidth, e.clientHeight), r && d();
 		}, d = () => {
-			n.settle(), n.draw(t, l, c);
+			n.settle(), n.draw(t, l, i);
 		};
-		o.current = r ? d : null, u();
+		s.current = r ? d : null, u();
 		let f = typeof ResizeObserver > "u" ? null : new ResizeObserver(u);
 		f?.observe(e);
 		let p = r ? null : xe((e) => {
-			n.mood = Qe[s.current.state], n.advance(e, ge(s.current.level)), n.draw(t, l, c);
+			let { resting: r, state: a, level: o } = c.current;
+			n.mood = r ? "settle" : $e[a], n.advance(e, r ? 0 : ye(o)), n.draw(t, l, i);
 		});
 		return () => {
 			p?.(), f?.disconnect();
 		};
-	}, [r]), x(() => {
-		let e = i.current, t = a.current?.getBoundingClientRect(), r = n.current?.getBoundingClientRect();
+	}, [r]), S(() => {
+		let e = a.current, t = o.current?.getBoundingClientRect(), r = n.current?.getBoundingClientRect();
 		e && (e.words = t && r ? {
 			left: r.left - t.left,
 			right: r.right - t.left,
 			top: t.bottom - r.top
-		} : null, o.current?.());
-	}), /* @__PURE__ */ O(E, { children: [/* @__PURE__ */ D("div", {
+		} : null, s.current?.());
+	}), /* @__PURE__ */ k(D, { children: [/* @__PURE__ */ O("div", {
 		"aria-hidden": "true",
 		className: "absolute inset-0 uic-voice-overlay-blur"
-	}), /* @__PURE__ */ D("canvas", {
-		ref: a,
+	}), /* @__PURE__ */ O("canvas", {
+		ref: o,
 		"aria-hidden": "true",
 		"data-testid": "voice-overlay-bubbles",
 		className: "absolute inset-0 block w-full h-full uic-voice-overlay-field"
 	})] });
 }
-function tt({ state: n, level: r, words: i = "", answer: a = null, height: o, className: s, "data-testid": c = "voice-overlay" }) {
-	let l = n === "listening" || n === "thinking" || n === "speaking", [u, d] = T(l), f = e();
-	x(() => {
-		if (l) {
-			d(!0);
+function nt({ state: n, level: r, words: i = "", answer: a = null, card: o = null, height: s, className: c, "data-testid": l = "voice-overlay" }) {
+	let u = n === "listening" || n === "thinking" || n === "speaking", d = o != null && o !== !1, f = u || d, [p, m] = E(f), h = e();
+	S(() => {
+		if (f) {
+			m(!0);
 			return;
 		}
-		let e = setTimeout(() => d(!1), Xe);
+		let e = setTimeout(() => m(!1), Ze);
 		return () => clearTimeout(e);
-	}, [l]);
-	let p = w(null), m = w({
+	}, [f]);
+	let g = T(null), _ = T({
 		words: "",
 		answer: null
 	});
-	l && (m.current = {
+	f && (_.current = u || !d ? {
 		words: i,
 		answer: a
+	} : {
+		words: "",
+		answer: a
 	});
-	let h = m.current, g = h.answer?.trim() || null, _ = g ?? h.words.trim(), v = o == null ? void 0 : { height: o };
-	return !l && !u ? null : /* @__PURE__ */ O("div", {
-		"data-testid": c,
-		"data-state": l ? n : "leaving",
-		"data-motion": f ? "still" : "moving",
-		className: t("uic-voice-overlay absolute inset-x-0 bottom-0 z-20 h-[min(34%,26rem)] overflow-hidden pointer-events-none", !l && "uic-voice-overlay-out", s),
-		style: v,
-		children: [/* @__PURE__ */ D(et, {
+	let v = _.current, y = v.answer?.trim() || null, b = y ?? v.words.trim(), x = s == null ? void 0 : { height: s };
+	if (!f && !p) return null;
+	let C = b && /* @__PURE__ */ k("p", {
+		ref: g,
+		"data-testid": y ? "voice-overlay-answer" : "voice-overlay-words",
+		"data-settled": !y && n !== "listening" ? "" : void 0,
+		...y ? {
+			role: "status",
+			"data-answer": ""
+		} : {},
+		className: "uic-voice-overlay-text relative m-0 max-w-[min(56rem,100%)] text-center text-balance font-mono font-normal text-base leading-6",
+		children: [y ? /* @__PURE__ */ O("span", { children: y }) : b.split(/\s+/).map((e, t) => /* @__PURE__ */ k("span", {
+			className: "uic-voice-overlay-word",
+			children: [t > 0 ? " " : "", e]
+		}, `${t}-${e}`)), !y && n === "listening" && /* @__PURE__ */ O("span", {
+			"aria-hidden": "true",
+			className: "uic-voice-overlay-caret"
+		})]
+	}, y ? "answer" : "words"), w = /* @__PURE__ */ k("div", {
+		"data-testid": l,
+		"data-state": f ? n : "leaving",
+		...d ? { "data-asks": "" } : {},
+		"data-motion": h ? "still" : "moving",
+		className: t("uic-voice-overlay absolute inset-x-0 bottom-0 z-20 h-[min(34%,26rem)] overflow-hidden pointer-events-none", !f && "uic-voice-overlay-out", c),
+		style: x,
+		children: [/* @__PURE__ */ O(tt, {
 			state: n,
 			level: r,
-			textRef: p,
-			still: f
-		}), /* @__PURE__ */ D("div", {
+			textRef: g,
+			still: h,
+			resting: d
+		}), !d && /* @__PURE__ */ O("div", {
 			className: "absolute inset-x-0 bottom-0 flex justify-center px-4 pb-7",
-			children: _ && /* @__PURE__ */ O("p", {
-				ref: p,
-				"data-testid": g ? "voice-overlay-answer" : "voice-overlay-words",
-				"data-settled": !g && n !== "listening" ? "" : void 0,
-				...g ? {
-					role: "status",
-					"data-answer": ""
-				} : {},
-				className: "uic-voice-overlay-text relative m-0 max-w-[min(56rem,100%)] text-center text-balance font-mono font-normal text-base leading-6",
-				children: [g ? /* @__PURE__ */ D("span", { children: g }) : _.split(/\s+/).map((e, t) => /* @__PURE__ */ O("span", {
-					className: "uic-voice-overlay-word",
-					children: [t > 0 ? " " : "", e]
-				}, `${t}-${e}`)), !g && n === "listening" && /* @__PURE__ */ D("span", {
-					"aria-hidden": "true",
-					className: "uic-voice-overlay-caret"
-				})]
-			}, g ? "answer" : "words")
+			children: C
 		})]
 	});
+	return d ? /* @__PURE__ */ k(D, { children: [w, /* @__PURE__ */ k("div", {
+		"data-testid": `${l}-card`,
+		"data-takes-escape": "",
+		className: "uic-voice-overlay uic-voice-overlay-card absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-3 px-4 pb-7 pointer-events-none",
+		children: [C && /* @__PURE__ */ O("div", {
+			className: "rounded-md px-2.5 py-0.5 bg-(--uic-voice-ground)",
+			children: C
+		}), /* @__PURE__ */ O("div", {
+			className: "w-full max-w-[34rem] max-h-[60vh] overflow-y-auto rounded-md p-0.5 pointer-events-auto",
+			children: o
+		})]
+	})] }) : w;
 }
 //#endregion
 //#region src/components/voice/VoiceHoldButton.tsx
-var nt = {
+var rt = {
 	off: "Voice off",
 	rest: "",
 	listening: "Listening",
 	thinking: "Thinking",
 	speaking: "Speaking"
-}, rt = {
+}, it = {
 	sm: {
 		button: "h-6.5 px-1",
 		wave: "w-9 h-6",
@@ -1491,9 +1524,9 @@ var nt = {
 		wave: "w-16 h-10",
 		text: "text-sm"
 	}
-}, it = () => typeof performance > "u" ? Date.now() : performance.now(), at = () => _e(it());
-function ot({ state: e = "rest", level: n, onHoldStart: r, onHoldEnd: i, label: a = "Hold to talk", showLabel: o = !1, size: s = "sm", simulate: c = !1, disabled: l = !1, disabledReason: u, className: d, "data-testid": f = "voice-hold-button" }) {
-	let [p, m] = T(!1), [h, g] = T(null), _ = w(null), v = w([]), y = w({
+}, at = () => typeof performance > "u" ? Date.now() : performance.now(), ot = () => H(at());
+function st({ state: e = "rest", level: n, onHoldStart: r, onHoldEnd: i, label: a = "Hold to talk", showLabel: o = !1, size: s = "sm", simulate: c = !1, disabled: l = !1, disabledReason: u, className: d, "data-testid": f = "voice-hold-button" }) {
+	let [p, m] = E(!1), [h, g] = E(null), _ = T(null), v = T([]), y = T({
 		onHoldStart: r,
 		onHoldEnd: i
 	});
@@ -1501,78 +1534,78 @@ function ot({ state: e = "rest", level: n, onHoldStart: r, onHoldEnd: i, label: 
 		onHoldStart: r,
 		onHoldEnd: i
 	};
-	let S = b(() => {
+	let b = x(() => {
 		v.current.forEach(clearTimeout), v.current = [];
-	}, []), C = b((e) => {
+	}, []), C = x((e) => {
 		_.current || (_.current = {
 			source: e,
-			at: it()
-		}, S(), g(null), m(!0), y.current.onHoldStart?.(e));
-	}, [S]), k = b((e) => {
+			at: at()
+		}, b(), g(null), m(!0), y.current.onHoldStart?.(e));
+	}, [b]), w = x((e) => {
 		let t = _.current;
 		t && (_.current = null, m(!1), y.current.onHoldEnd?.({
 			cancelled: e,
-			heldMs: Math.round(it() - t.at),
+			heldMs: Math.round(at() - t.at),
 			source: t.source
 		}), c && !e && (g("thinking"), v.current = [setTimeout(() => g("speaking"), 1400), setTimeout(() => g(null), 4200)]));
 	}, [c]);
-	x(() => {
-		l && k(!0);
-	}, [l, k]);
-	let A = w(k);
-	A.current = k, x(() => () => {
-		A.current(!0), S();
-	}, [S]);
-	let j = (e) => {
+	S(() => {
+		l && w(!0);
+	}, [l, w]);
+	let A = T(w);
+	A.current = w, S(() => () => {
+		A.current(!0), b();
+	}, [b]);
+	let ee = (e) => {
 		if (e.key === "Escape" && _.current) {
-			e.preventDefault(), e.stopPropagation(), k(!0);
+			e.preventDefault(), e.stopPropagation(), w(!0);
 			return;
 		}
 		e.key !== " " && e.key !== "Enter" || e.metaKey || e.ctrlKey || e.altKey || (e.preventDefault(), !e.repeat && !l && C("keyboard"));
-	}, ee = (e) => {
-		(e.key === " " || e.key === "Enter") && (e.preventDefault(), _.current?.source === "keyboard" && k(!1));
-	}, M = (e) => {
+	}, j = (e) => {
+		(e.key === " " || e.key === "Enter") && (e.preventDefault(), _.current?.source === "keyboard" && w(!1));
+	}, te = (e) => {
 		e.button !== 0 || l || (e.currentTarget.setPointerCapture?.(e.pointerId), C("pointer"));
-	}, N = (e) => () => {
-		_.current?.source === "pointer" && k(e);
-	}, P = p ? "listening" : h ?? e, F = nt[P], I = rt[s], te = P === "listening" || P === "thinking" || P === "speaking", L = c ? at : n;
-	return /* @__PURE__ */ O(E, { children: [/* @__PURE__ */ O("button", {
+	}, M = (e) => () => {
+		_.current?.source === "pointer" && w(e);
+	}, N = p ? "listening" : h ?? e, P = rt[N], F = it[s], I = N === "listening" || N === "thinking" || N === "speaking", ne = c ? ot : n;
+	return /* @__PURE__ */ k(D, { children: [/* @__PURE__ */ k("button", {
 		"data-ui-part": "",
 		type: "button",
 		"data-testid": f,
-		"data-state": P,
+		"data-state": N,
 		disabled: l,
 		"aria-label": a,
 		"aria-pressed": p,
 		title: l && u ? u : `${a} · hold Space when focused`,
-		onKeyDown: j,
-		onKeyUp: ee,
-		onBlur: () => k(!0),
-		onPointerDown: M,
-		onPointerUp: N(!1),
-		onPointerCancel: N(!0),
-		onLostPointerCapture: N(!0),
+		onKeyDown: ee,
+		onKeyUp: j,
+		onBlur: () => w(!0),
+		onPointerDown: te,
+		onPointerUp: M(!1),
+		onPointerCancel: M(!0),
+		onLostPointerCapture: M(!0),
 		onContextMenu: (e) => {
 			_.current && e.preventDefault();
 		},
 		onClick: (e) => {
-			e.detail === 0 && (_.current ? k(!1) : C("click"));
+			e.detail === 0 && (_.current ? w(!1) : C("click"));
 		},
-		className: t("shrink-0 inline-flex items-center justify-center gap-1.5 rounded-md border cursor-pointer select-none touch-none transition-colors", "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary", "disabled:opacity-40 disabled:cursor-not-allowed", te ? "border-primary-border bg-primary-bg text-primary-fg" : "border-transparent bg-transparent text-text-secondary hover:bg-surface-hover", I.button, d),
-		children: [/* @__PURE__ */ D(ke, {
-			state: l ? "off" : P,
-			...L === void 0 ? {} : { level: L },
-			className: t("shrink-0", I.wave)
-		}), o && /* @__PURE__ */ D("span", {
+		className: t("shrink-0 inline-flex items-center justify-center gap-1.5 rounded-md border cursor-pointer select-none touch-none transition-colors", "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary", "disabled:opacity-40 disabled:cursor-not-allowed", I ? "border-primary-border bg-primary-bg text-primary-fg" : "border-transparent bg-transparent text-text-secondary hover:bg-surface-hover", F.button, d),
+		children: [/* @__PURE__ */ O(Ae, {
+			state: l ? "off" : N,
+			...ne === void 0 ? {} : { level: ne },
+			className: t("shrink-0", F.wave)
+		}), o && /* @__PURE__ */ O("span", {
 			"aria-hidden": "true",
-			className: t("font-medium whitespace-nowrap", I.text),
-			children: F || a
+			className: t("font-medium whitespace-nowrap", F.text),
+			children: P || a
 		})]
-	}), /* @__PURE__ */ D("span", {
+	}), /* @__PURE__ */ O("span", {
 		role: "status",
 		className: "sr-only",
-		children: te ? F : ""
+		children: I ? P : ""
 	})] });
 }
 //#endregion
-export { ee as VOICE_CHOICE_MAX, j as VOICE_NOTE_MAX, k as VOICE_PHASES, A as VOICE_PHASE_LABEL, oe as VOICE_SHEET_QUERY, me as VOICE_WAVE_STATES, F as VoiceActivityRing, L as VoiceChoiceCard, re as VoiceConfirmCard, pe as VoiceDock, ot as VoiceHoldButton, tt as VoiceOverlay, ae as VoiceTurnStrip, ke as VoiceWave, _e as simulateVoiceLevel, he as voiceWaveState };
+export { te as VOICE_CHOICE_MAX, j as VOICE_NOTE_MAX, A as VOICE_PHASES, ee as VOICE_PHASE_LABEL, le as VOICE_SHEET_QUERY, _e as VOICE_WAVE_STATES, F as VoiceActivityRing, re as VoiceChoiceCard, oe as VoiceConfirmCard, ge as VoiceDock, st as VoiceHoldButton, nt as VoiceOverlay, ce as VoiceTurnStrip, Ae as VoiceWave, H as simulateVoiceLevel, ve as voiceWaveState };

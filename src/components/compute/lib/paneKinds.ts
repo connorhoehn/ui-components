@@ -57,6 +57,8 @@ export interface PaneHandle {
    * click — which defeats the point of moving by keyboard at all.
    */
   focus?: () => void;
+  /** Put the keyboard at the pane's prompt. Only a pane with one has this. */
+  prompt?: () => void;
 }
 
 export interface PaneKindContext {
@@ -85,6 +87,8 @@ export interface PaneKindContext {
   bare?: boolean | undefined;
   /** False where answers are not typed into the pane. Default true. */
   reply?: boolean | undefined;
+  /** End the agent's log with a prompt (`LabPaneSpec.prompt`). Default false. */
+  prompt?: boolean | undefined;
 }
 
 /**

@@ -2,9 +2,9 @@
 // shows, which has the focus and how they are arranged.
 
 import type { ReactNode } from 'react';
-import type { AgentRunNode, AgentRunState, AgentWaiting, PaneEventSource } from './agentRun';
+import { outputsOf, type AgentOutput, type AgentOutputKind, type AgentRunNode, type AgentRunState, type AgentWaiting, type PaneEventSource } from './agentRun';
 import {
-  arrangePanes, closePane, findLeaf, listLeaves, makeLeaf, splitPane, updateLeaf, type PaneArrangement, type PaneNode,
+  arrangePanes, closePane, findLeaf, leadRows, listLeaves, makeLeaf, splitPane, updateLeaf, type PaneArrangement, type PaneNode,
 } from './paneTree';
 
 /** Who a pane is about, when that is not simply its computer. */
@@ -22,6 +22,25 @@ export interface PaneSubject {
   toolCalls?: number | null;
   /** What it waits for; an approval gets buttons when the lab has `onDecide`. */
   waiting?: AgentWaiting | null;
+}
+
+/** What a preview pane shows: an agent's outputs of one kind. */
+export interface PanePreview {
+  kind: AgentOutputKind;
+  outputs: readonly AgentOutput[];
+  /** The one shown, held by the host; null is the newest. Leave out and the pane holds it, starting with the newest. */
+  outputId?: string | null;
+  /** A person picked another one; null when that is the newest, which is then followed. */
+  onOutputChange?: (outputId: string | null) => void;
+  /** A report's text, as Markdown. Called again for a new `version`. */
+  load?: (output: AgentOutput, signal: AbortSignal) => Promise<string>;
+}
+
+/** The output a preview shows, given what was picked in it. */
+export function previewedOutput(preview: PanePreview, picked: string | null | undefined): AgentOutput | null {
+  const all = outputsOf(preview.outputs, preview.kind);
+  const id = preview.outputId !== undefined ? preview.outputId : picked;
+  return all.find((o) => o.id === id) ?? all[0] ?? null;
 }
 
 /** One open pane. */
@@ -47,12 +66,24 @@ export interface LabPaneSpec {
   /**
    * With `paneHeader="compact"`: a small faint mark over the pane's top right
    * corner. It takes no room and is hidden while the newest line is under it.
-   * Default: the subject's model. Null leaves it out.
+   * Default: the subject's model, but none on a pane with a `prompt`. Null leaves it out.
    */
   overlay?: ReactNode;
+  /**
+   * A prompt at the end of the agent's log, as in a shell: Enter hands the line
+   * to the lab's `onInstruct` with this pane. For the one agent a person
+   * drives; the others are watched. Agent panes only.
+   */
+  prompt?: boolean;
+  /** Marks in a compact header: a globe, a picture, a document. */
+  outputs?: readonly AgentOutput[];
+  /** The id of the pane it belongs next to. */
+  beside?: string;
+  /** Shows what an agent made in place of a pane kind. See `agentOutputPane`. */
+  preview?: PanePreview;
 }
 
-/** `custom` is the person's own splits; the others are laid out from the list of panes. */
+/** `lead` has the first pane large and the others beside it. `custom` is the person's own splits; the others are laid out from the list of panes. */
 export type LabArrangement = PaneArrangement | 'custom';
 
 /** The lab as a host controls it. */
@@ -75,7 +106,7 @@ export interface LabViewChange {
 /** A pane for one node of an agent run. The pane's id is the node's, so opening it twice is one pane. */
 export function agentRunPane(
   node: AgentRunNode,
-  options: { events?: PaneEventSource; kindId?: string; context?: readonly string[] } = {},
+  options: { events?: PaneEventSource; kindId?: string; context?: readonly string[]; prompt?: boolean } = {},
 ): LabPaneSpec {
   return {
     id: node.id,
@@ -94,8 +125,42 @@ export function agentRunPane(
     ...(node.number != null ? { number: node.number } : {}),
     ...(options.context?.length ? { context: options.context } : {}),
     ...(options.events ? { events: options.events } : {}),
+    ...(options.prompt ? { prompt: true } : {}),
+    ...(node.outputs?.length ? { outputs: node.outputs } : {}),
   };
 }
+
+/** A pane for what an agent made, of one kind. One agent and kind is one pane. */
+export function agentOutputPane(
+  node: AgentRunNode,
+  kind: AgentOutputKind,
+  options: Pick<PanePreview, 'outputId' | 'onOutputChange' | 'load'> = {},
+): LabPaneSpec {
+  const preview: PanePreview = { kind, outputs: node.outputs ?? [], ...options };
+  return {
+    id: `${node.id}:${kind}`,
+    computerId: node.machineId ?? null,
+    kindId: 'preview',
+    subject: { name: previewedOutput(preview, null)?.title ?? node.name },
+    ...(node.number != null ? { number: node.number } : {}),
+    context: [node.name],
+    overlay: null,
+    beside: node.id,
+    preview,
+  };
+}
+
+/** The view with this pane right after the one it belongs beside, and in focus. One already open is only focused. */
+export function openBeside(view: LabView, pane: LabPaneSpec): LabView {
+  const focused = { ...view, focusedPaneId: pane.id, expandedPaneId: view.expandedPaneId === pane.id ? pane.id : null };
+  if (view.panes.some((p) => p.id === pane.id)) return focused;
+  const at = view.panes.findIndex((p) => p.id === pane.beside);
+  const panes = [...view.panes];
+  panes.splice(at < 0 ? panes.length : at + 1, 0, pane);
+  return { ...focused, panes };
+}
+
+const besideOf = (view: LabView): ReadonlyMap<string, string> => new Map(view.panes.flatMap((p) => (p.beside ? [[p.id, p.beside] as const] : [])));
 
 /** The tree as last drawn, so ratios a person dragged survive a render. */
 export interface HeldTree { root: PaneNode; arrangement: LabArrangement }
@@ -127,14 +192,15 @@ export function treeForView(view: LabView, held: HeldTree | null): PaneNode | nu
       (a, b, i) => ({ kind: 'split', id: `line-${i}`, direction: 'row', ratio: 0.5, a, b }), first,
     );
     let n = 0;
-    root = arrangePanes(line, arrangement === 'custom' ? 'grid' : arrangement, () => `view-${arrangement}-${n++}`);
+    root = arrangePanes(line, arrangement === 'custom' ? 'grid' : arrangement, () => `view-${arrangement}-${n++}`, besideOf(view));
   }
   for (const leaf of leaves) root = updateLeaf(root, leaf.id, { computerId: leaf.computerId, kindId: leaf.kindId });
   return root;
 }
 
 /** Rows a view needs on screen, for the height past which the field scrolls. */
-export function viewRows(arrangement: LabArrangement, count: number): number {
+export function viewRows(arrangement: LabArrangement, count: number, view?: LabView): number {
+  if (arrangement === 'lead') return view ? Math.max(1, leadRows(view.panes, besideOf(view)).reduce((sum, r) => sum + r.weight, 0)) : Math.max(1, count - 1);
   if (arrangement === 'rows') return count;
   if (arrangement === 'columns') return 1;
   if (arrangement === 'main') return Math.max(1, count - 1);

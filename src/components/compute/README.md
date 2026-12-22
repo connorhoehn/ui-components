@@ -220,6 +220,34 @@ An agent's `number` is in the tree and on its pane; keep it for the whole run.
 `pulse` and `panePulse` take the same record. An agent that waits carries
 `waiting`, and `onDecide` puts Approve and Reject beside its command.
 
+### The coordinator, and what the agents make
+
+`agentRunPane(coordinator, { events, prompt: true })` as the first pane of a view with
+`arrangement: 'lead'` is the one a person types to; the others are watched. The
+line arrives in `onInstruct` with that `pane`. The lab does not echo it: send an
+event of kind `said`. An instruction is never an approval; that stays `onDecide`.
+
+A node's `outputs` are marks on its row and pane. `onOpenOutput` answers a click:
+
+```tsx
+onOpenOutput={(pane, kind) => setView((v) => openBeside(v, agentOutputPane(nodeOf(pane.id), kind, { load: readReport })))}
+```
+
+Rebuild preview panes from the node on each render, as with `agentRunPane`, so a
+new `version` arrives. For the tree, the selected id is the focused pane's `beside ?? id`.
+
+A page an agent made is untrusted code. In the pane it has a sandbox with scripts
+and no origin, so it reaches no session. What the server must do:
+
+- build `url` from the output's id, and check that the viewer may see the run;
+- put no token in the address;
+- answer with `Content-Security-Policy: sandbox allow-scripts`, for images too (an
+  SVG can hold a script). Only then set `openUrl`: a browser tab has no sandbox of ours;
+- change the address with the version, or answer with `Cache-Control: no-store`.
+
+Keys pressed inside a page stay there. When a voice needs an answer, give
+`VoiceOverlay` a `card`: `VoiceConfirmCard` with the exact `command`, or `VoiceChoiceCard`.
+
 Keep the overlay's words in a component of their own, or memo the lab: a word
 heard should not render the page.
 
@@ -259,6 +287,7 @@ import { AgentRunTree, ComputerLab, agentRunPane } from '@connorhoehn/ui-compone
 |--------|-------------|
 | `ComputerLab` | The multiplexer: rail, windows, split panes, broadcast, keyboard |
 | `AgentRunTree` | An agent run as a tree: state, name, task, elapsed, tokens; `narrow` leaves out task and tokens |
+| `agentOutputPane`, `openBeside` | A pane for the pages, images or reports of an agent, and a view with it next to that agent |
 | `LabRail` | The two-section fleet rail (`computers` over `agents`) |
 | `LabChooser` | Fuzzy jump across on-screen panes and the rest of the fleet |
 | `PaneTreeView` | Renders a `PaneNode` tree with draggable, keyboard-nudgeable dividers |

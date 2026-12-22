@@ -3,10 +3,10 @@ import { cn } from '../../../lib/cn';
 import { StatusDot } from '../../shared/StatusDot';
 import { CheckIcon, CloseIcon, SplitViewIcon } from '../../ui/Icons';
 import {
-  agentElapsedMs, agentRunRows, formatAgentElapsed, formatAgentTokens, type AgentCriterion, type AgentPulse, type AgentRunNode, type AgentRunState,
+  agentElapsedMs, agentRunRows, formatAgentElapsed, formatAgentTokens, type AgentCriterion, type AgentOutputKind, type AgentPulse, type AgentRunNode, type AgentRunState,
 } from '../lib/agentRun';
 import { AgentCriteriaTree } from './AgentCriteriaTree';
-import { AgentNumber, PulseGround } from './AgentMarks';
+import { AgentNumber, OutputMarks, outputWords, PulseGround } from './AgentMarks';
 
 export interface AgentRunTreeProps {
   /** The run's nodes; `parentId` makes the tree. Siblings keep this order. */
@@ -27,6 +27,8 @@ export interface AgentRunTreeProps {
   now?: number;
   /** Buttons at a row's end, shown on hover and focus; with `criteria`, always on the selected row. */
   rowActions?: (node: AgentRunNode) => ReactNode;
+  /** A click on the mark of what an agent made (`AgentRunNode.outputs`). Without it the marks are only marks. */
+  onOpenOutput?: (node: AgentRunNode, kind: AgentOutputKind) => void;
   /**
    * The work item's acceptance criteria. The tree is then two levels: the
    * coordinator, and a row per criterion with the agent on it (`criterionId`)
@@ -93,7 +95,7 @@ export function AgentRunTree(props: AgentRunTreeProps) {
 }
 
 function PlainTree({
-  nodes, pulse, selectedId = null, openIds, onSelect, density = 'auto', now: fixedNow, rowActions, label = 'Agents',
+  nodes, pulse, selectedId = null, openIds, onSelect, density = 'auto', now: fixedNow, rowActions, onOpenOutput, label = 'Agents',
   className, 'data-testid': testId = 'agent-run-tree',
 }: AgentRunTreeProps) {
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(() => new Set());
@@ -166,7 +168,7 @@ function PlainTree({
             aria-level={depth + 1}
             aria-selected={selected}
             {...(row.hasChildren ? { 'aria-expanded': !collapsed.has(node.id) } : {})}
-            aria-label={[node.number != null && String(node.number), node.name, !node.waiting && pulse?.[node.id]?.kind === 'stuck' ? 'stuck' : STATE_WORD[node.state], node.waiting?.text, node.task, time, tokens && `${tokens} tokens`, isOpen && 'open beside'].filter(Boolean).join(', ')}
+            aria-label={[node.number != null && String(node.number), node.name, !node.waiting && pulse?.[node.id]?.kind === 'stuck' ? 'stuck' : STATE_WORD[node.state], node.waiting?.text, node.task, outputWords(node.outputs), time, tokens && `${tokens} tokens`, isOpen && 'open beside'].filter(Boolean).join(', ')}
             data-state={node.state}
             data-open={isOpen || undefined}
             tabIndex={node.id === stop ? 0 : -1}
@@ -209,6 +211,7 @@ function PlainTree({
                 {rowActions(node)}
               </span>
             )}
+            {node.outputs?.length ? <span className="shrink-0 pl-2 inline-flex"><OutputMarks outputs={node.outputs} name={node.name} onOpen={onOpenOutput && ((kind) => onOpenOutput(node, kind))} /></span> : null}
             {(node.waiting || pulse?.[node.id]?.kind === 'stuck') && (
               <span className="shrink-0 pl-2 text-xs font-medium text-warning-fg">{node.waiting ? 'needs you' : 'stuck'}</span>
             )}

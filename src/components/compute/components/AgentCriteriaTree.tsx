@@ -5,7 +5,7 @@ import {
   agentElapsedMs, criterionSteps, formatAgentTime,
   type AgentCriterion, type AgentCriterionStep, type AgentRunNode,
 } from '../lib/agentRun';
-import { AgentNumber, PulseGround } from './AgentMarks';
+import { AgentNumber, OutputMarks, outputWords, PulseGround } from './AgentMarks';
 import { useClock, type AgentRunTreeProps } from './AgentRunTree';
 import { shortModelName } from './PaneStatusLine';
 
@@ -75,7 +75,7 @@ function nowLine(row: Row, agent: AgentRunNode | undefined, mark: Mark): string 
  * the agent on it folded in; one row at a time is open and shows its steps.
  */
 export function AgentCriteriaTree({
-  nodes, criteria, pulse, selectedId = null, openIds, onSelect, now: fixedNow, rowActions, criterionActions, label = 'Agents',
+  nodes, criteria, pulse, selectedId = null, openIds, onSelect, now: fixedNow, rowActions, criterionActions, onOpenOutput, label = 'Agents',
   className, 'data-testid': testId = 'agent-run-tree',
 }: AgentRunTreeProps & { criteria: readonly AgentCriterion[] }) {
   const top = nodes.find((n) => n.kind === 'coordinator');
@@ -138,17 +138,19 @@ export function AgentCriteriaTree({
     const ms = node ? agentElapsedMs(node, now) : null;
     return ms == null ? null : formatAgentTime(ms);
   };
+  const marksOf = (node: AgentRunNode) => <OutputMarks outputs={node.outputs} name={node.name} onOpen={onOpenOutput && ((kind) => onOpenOutput(node, kind))} />;
   const topMark = top ? markOf(top, null, pulse?.[top.id]?.kind === 'stuck') : null;
 
   return (
     <div ref={rootRef} role="tree" aria-label={label} data-testid={testId} className={cn('flex flex-col w-full min-w-0 text-sm', className)}>
       {top && (
-        <div {...item(top.id, null)} aria-level={1} aria-label={[top.name, topMark && MARK_WORD[topMark], timeOf(top)].filter(Boolean).join(', ')}
+        <div {...item(top.id, null)} aria-level={1} aria-label={[top.name, topMark && MARK_WORD[topMark], outputWords(top.outputs), timeOf(top)].filter(Boolean).join(', ')}
           onClick={(e) => onSelect?.(top, { toggle: e.metaKey || e.ctrlKey })}>
           <PulseGround pulse={pulse?.[top.id]} className="uic-agent-pulse-quiet" />
           <span className="flex items-center h-8">
             <span className="flex-1 min-w-0 truncate text-text-secondary">{top.name}</span>
             <RowActions always={selectedKey === top.id}>{rowActions?.(top)}</RowActions>
+            {marksOf(top)}
             {topMark !== 'running' && <RowMark mark={topMark} />}
             <span className={TIME}>{timeOf(top)}</span>
           </span>
@@ -169,7 +171,7 @@ export function AgentCriteriaTree({
           <div
             key={row.id} {...item(row.id, row)} aria-level={top ? 2 : 1}
             {...(canOpen(row) ? { 'aria-expanded': open } : {})}
-            aria-label={[number != null && String(number), title, mark && MARK_WORD[mark], line, row.criterion && row.agents.map((a) => a.name).join(' and '), time, isBeside && 'open beside'].filter(Boolean).join(', ')}
+            aria-label={[number != null && String(number), title, mark && MARK_WORD[mark], line, row.criterion && row.agents.map((a) => a.name).join(' and '), outputWords(agent?.outputs), time, isBeside && 'open beside'].filter(Boolean).join(', ')}
             title={[title, ...row.agents.map((a) => a.name)].filter((t, i, all) => all.indexOf(t) === i).join(' · ')}
             data-state={mark ?? 'open'} {...(row.criterion ? { 'data-criterion': row.criterion.id } : {})}
             onClick={(e) => pick(row, e.metaKey || e.ctrlKey)}
@@ -195,6 +197,7 @@ export function AgentCriteriaTree({
                   </button>
                 )}
               </span>
+              {agent?.outputs?.length ? <span className="h-5 pl-1.5 inline-flex items-center">{marksOf(agent)}</span> : null}
               <span className="h-5 pl-1.5 inline-flex items-center"><RowMark mark={mark} /></span>
               <span className={cn(TIME, 'leading-5')}>{time}</span>
             </span>

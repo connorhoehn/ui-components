@@ -5,20 +5,20 @@ import { n as o, t as s } from "./Stack-BH1bSV8v.js";
 import { n as c } from "./Text-CNzUNZwm.js";
 import { t as l } from "./Card-BIPp59Bx.js";
 import { t as u } from "./IconButton-DBa7thdk.js";
-import { St as d, h as f, ht as p } from "./Icons-CnBzfq1Z.js";
+import { _t as d, h as f, wt as p } from "./Icons-189DcrPS.js";
 import { i as m } from "./MediaIcons-_ai5Til2.js";
 import { n as h, r as g } from "./ErrorBoundary-C7ZlMvsc.js";
-import { t as _ } from "./Banner-BTaf7UOg.js";
+import { t as _ } from "./Banner-D4D3oJmY.js";
 import { t as v } from "./Modal-C6NeESe8.js";
 import { t as y } from "./Input-CGBClXJ7.js";
 import { t as b } from "./Select-BaRPIyTU.js";
 import { t as x } from "./InlinePopover-DdtJXDV7.js";
-import { t as S } from "./DropdownMenu-g9hDTieS.js";
+import { t as S } from "./DropdownMenu-CQ3AyMmI.js";
 import { t as C } from "./EmptyState-_WDGFWXI.js";
 import { t as w } from "./ErrorState-B40eqNYZ.js";
 import { t as ee } from "./LoadingState-C5N6X2jX.js";
 import { t as T } from "./SegmentedControl-D7-TfTie.js";
-import { n as te } from "./Tabs-NB2wBKIi.js";
+import { n as te } from "./Tabs-Dv-J0lB-.js";
 import { n as ne } from "./Avatar-DbK3VfHy.js";
 import { t as re } from "./Textarea-6NQcyoDM.js";
 import { t as E } from "./InlineAlert-B5_UBjJE.js";
@@ -30,16 +30,16 @@ import { t as A } from "./Badge-D70_PJFh.js";
 import { o as ae, s as oe, t as se } from "./VerdictChip-ChVLfD2C.js";
 import { t as ce } from "./MetaLine-DXvSUI51.js";
 import { t as le } from "./Checkbox-d83oaTYq.js";
-import { n as ue } from "./FileKindMark-BABukr58.js";
+import { n as ue } from "./FileKindMark-BdGC5Jvl.js";
 import { t as j } from "./activationKey-CjbL3LUv.js";
 import { A as de, k as M } from "./renderers-DilDvZay.js";
-import { $ as N, $t as fe, A as P, An as F, At as pe, B as I, Bn as L, Bt as R, C as z, Cn as B, Ct as me, D as he, Dn as ge, Dt as _e, E as ve, En as ye, Et as be, F as xe, Fn as Se, Ft as Ce, G as we, Gt as Te, H as Ee, Hn as De, Ht as Oe, I as ke, In as Ae, It as je, J as Me, Jt as Ne, K as Pe, Kt as Fe, L as Ie, Ln as Le, Lt as Re, M as ze, Mn as Be, Mt as Ve, N as He, Nn as Ue, Nt as We, O as Ge, On as Ke, Ot as qe, P as Je, Pn as Ye, Pt as Xe, Q as Ze, Qt as Qe, R as $e, Rn as et, Rt as tt, S as nt, Sn as rt, St as it, T as at, Tn as ot, Tt as st, U as ct, Un as lt, Ut as ut, V as dt, Vn as ft, Vt as pt, W as mt, Wn as ht, Wt as gt, X as _t, Xt as vt, Y as yt, Yt as bt, Z as xt, Zt as St, _ as Ct, _n as wt, _t as Tt, a as Et, an as Dt, at as Ot, b as kt, bn as At, bt as jt, c as Mt, cn as Nt, ct as Pt, d as Ft, dn as It, dt as Lt, en as Rt, et as zt, f as Bt, fn as Vt, ft as Ht, g as Ut, gn as Wt, gt as Gt, h as Kt, hn as qt, ht as Jt, i as Yt, in as Xt, it as Zt, j as Qt, jn as $t, jt as en, k as tn, kn as nn, kt as rn, l as an, ln as on, lt as sn, m as cn, mn as ln, mt as un, n as dn, nn as fn, nt as pn, o as mn, on as hn, ot as gn, p as _n, pn as vn, pt as yn, q as bn, qt as xn, r as Sn, rn as Cn, rt as wn, s as Tn, sn as En, st as Dn, t as On, tn as kn, tt as An, u as jn, un as Mn, ut as Nn, v as Pn, vn as Fn, vt as In, w as Ln, wn as Rn, wt as zn, x as Bn, xn as Vn, xt as Hn, y as Un, yn as Wn, yt as Gn, z as Kn, zn as qn, zt as Jn } from "./ProposedEditStrip-CTIxDYZL.js";
+import { $ as N, $t as fe, A as P, An as F, At as pe, B as I, Bn as L, Bt as R, C as z, Cn as B, Ct as me, D as he, Dn as ge, Dt as _e, E as ve, En as ye, Et as be, F as xe, Fn as Se, Ft as Ce, G as we, Gt as Te, H as Ee, Hn as De, Ht as Oe, I as ke, In as Ae, It as je, J as Me, Jt as Ne, K as Pe, Kt as Fe, L as Ie, Ln as Le, Lt as Re, M as ze, Mn as Be, Mt as Ve, N as He, Nn as Ue, Nt as We, O as Ge, On as Ke, Ot as qe, P as Je, Pn as Ye, Pt as Xe, Q as Ze, Qt as Qe, R as $e, Rn as et, Rt as tt, S as nt, Sn as rt, St as it, T as at, Tn as ot, Tt as st, U as ct, Un as lt, Ut as ut, V as dt, Vn as ft, Vt as pt, W as mt, Wn as ht, Wt as gt, X as _t, Xt as vt, Y as yt, Yt as bt, Z as xt, Zt as St, _ as Ct, _n as wt, _t as Tt, a as Et, an as Dt, at as Ot, b as kt, bn as At, bt as jt, c as Mt, cn as Nt, ct as Pt, d as Ft, dn as It, dt as Lt, en as Rt, et as zt, f as Bt, fn as Vt, ft as Ht, g as Ut, gn as Wt, gt as Gt, h as Kt, hn as qt, ht as Jt, i as Yt, in as Xt, it as Zt, j as Qt, jn as $t, jt as en, k as tn, kn as nn, kt as rn, l as an, ln as on, lt as sn, m as cn, mn as ln, mt as un, n as dn, nn as fn, nt as pn, o as mn, on as hn, ot as gn, p as _n, pn as vn, pt as yn, q as bn, qt as xn, r as Sn, rn as Cn, rt as wn, s as Tn, sn as En, st as Dn, t as On, tn as kn, tt as An, u as jn, un as Mn, ut as Nn, v as Pn, vn as Fn, vt as In, w as Ln, wn as Rn, wt as zn, x as Bn, xn as Vn, xt as Hn, y as Un, yn as Wn, yt as Gn, z as Kn, zn as qn, zt as Jn } from "./ProposedEditStrip-DJjfroDR.js";
 import { a as Yn, c as Xn, d as Zn, f as Qn, h as $n, i as er, l as tr, m as nr, n as rr, o as ir, p as ar, r as or, s as sr, t as cr, u as lr } from "./TiptapEditor-CMfmCUTP.js";
 import { i as ur, n as dr, r as fr, t as pr } from "./FloatingComposerDock-B-lhBOPM.js";
-import { A as mr, B as hr, C as gr, D as _r, E as vr, F as yr, G as br, H as xr, I as Sr, J as Cr, K as wr, L as Tr, M as Er, N as Dr, O as Or, P as kr, R as Ar, S as jr, T as Mr, U as Nr, V as Pr, W as Fr, _ as Ir, a as Lr, b as Rr, c as zr, d as Br, f as Vr, g as Hr, h as Ur, i as Wr, j as Gr, k as Kr, l as qr, m as Jr, o as Yr, p as Xr, q as Zr, r as Qr, s as $r, t as ei, u as ti, v as ni, w as ri, x as ii, y as ai, z as oi } from "./DocumentEditorPage-ezZlGEu7.js";
-import { C as si, S as ci, T as li, _ as ui, a as di, b as fi, c as pi, d as mi, f as hi, g as gi, h as _i, i as vi, l as yi, m as bi, n as xi, o as Si, p as Ci, r as wi, s as Ti, t as Ei, u as Di, v as Oi, w as ki, x as Ai, y as ji } from "./useDocumentImageUpload-CaizZogh.js";
+import { A as mr, B as hr, C as gr, D as _r, E as vr, F as yr, G as br, H as xr, I as Sr, J as Cr, K as wr, L as Tr, M as Er, N as Dr, O as Or, P as kr, R as Ar, S as jr, T as Mr, U as Nr, V as Pr, W as Fr, _ as Ir, a as Lr, b as Rr, c as zr, d as Br, f as Vr, g as Hr, h as Ur, i as Wr, j as Gr, k as Kr, l as qr, m as Jr, o as Yr, p as Xr, q as Zr, r as Qr, s as $r, t as ei, u as ti, v as ni, w as ri, x as ii, y as ai, z as oi } from "./DocumentEditorPage-CjvzpHL1.js";
+import { C as si, S as ci, T as li, _ as ui, a as di, b as fi, c as pi, d as mi, f as hi, g as gi, h as _i, i as vi, l as yi, m as bi, n as xi, o as Si, p as Ci, r as wi, s as Ti, t as Ei, u as Di, v as Oi, w as ki, x as Ai, y as ji } from "./useDocumentImageUpload-Cz8zguM1.js";
 import { i as Mi } from "./ConversationInputs-DkwGo5U9.js";
-import { r as Ni } from "./RichChatComposer-CvtVr29f.js";
+import { r as Ni } from "./RichChatComposer-DOAwBpSN.js";
 import { forwardRef as Pi, useCallback as V, useEffect as H, useId as Fi, useImperativeHandle as Ii, useMemo as U, useRef as W, useState as G } from "react";
 import { Fragment as K, jsx as q, jsxs as J } from "react/jsx-runtime";
 import * as Li from "yjs";
@@ -3937,11 +3937,11 @@ function qs({ author: e, quote: t, variant: r = "agent", resolveOnApply: i = !1,
 		"data-variant": r,
 		className: n("flex min-w-0 items-center gap-3 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs text-text-secondary shadow-sm", s),
 		children: [
-			l ? /* @__PURE__ */ q(p, {
+			l ? /* @__PURE__ */ q(d, {
 				size: 14,
 				"aria-hidden": "true",
 				className: "shrink-0 text-primary"
-			}) : /* @__PURE__ */ q(d, {
+			}) : /* @__PURE__ */ q(p, {
 				size: 14,
 				"aria-hidden": "true",
 				className: "shrink-0 text-info-fg"

@@ -258,7 +258,47 @@ export function ratioOf(root: PaneNode, splitId: string): number | null {
  * most often, and the one the workspace lab's split toggle means. `grid` is
  * two across, as many rows as it takes, an odd last one full width.
  */
-export type PaneArrangement = 'rows' | 'columns' | 'main' | 'grid';
+export type PaneArrangement = 'rows' | 'columns' | 'main' | 'grid' | 'lead';
+
+/** The first pane's share of the width in `lead`. */
+const LEAD_RATIO = 0.42;
+/** Past this many panes on rows of their own, they stand two to a row. */
+const LEAD_SINGLES = 4;
+
+/** The rows beside the first pane of `lead`. One with a pane that belongs `beside` another is twice as high. */
+export function leadRows<T extends { id: string }>(panes: readonly T[], beside?: ReadonlyMap<string, string>): { panes: T[]; weight: number }[] {
+  const rest = panes.slice(1);
+  const ids = new Set(rest.map((p) => p.id));
+  const hostOf = (id: string) => { const to = beside?.get(id); return to !== undefined && to !== id && ids.has(to) && !ids.has(beside?.get(to) ?? '') ? to : null; };
+  const groups = rest.filter((p) => hostOf(p.id) === null).map((p) => [p, ...rest.filter((q) => hostOf(q.id) === p.id)]);
+  const across = groups.filter((g) => g.length === 1).length > LEAD_SINGLES ? 2 : 1;
+  const rows: { panes: T[]; weight: number }[] = [];
+  for (const group of groups) {
+    const last = rows[rows.length - 1];
+    if (group.length > 1) rows.push({ panes: group, weight: 2 });
+    else if (last && last.weight === 1 && last.panes.length < across) last.panes.push(group[0]!);
+    else rows.push({ panes: group, weight: 1 });
+  }
+  return rows;
+}
+
+function arrangeLead(leaves: PaneLeaf[], nextSplitId: () => string, beside?: ReadonlyMap<string, string>): PaneNode {
+  const clamp = (n: number) => Math.min(MAX_RATIO, Math.max(MIN_RATIO, n));
+  const rows = leadRows(leaves, beside).map(({ panes, weight }) => {
+    const [first, ...more] = panes;
+    // What was made gets a little more of the row than the log of its making.
+    const node: PaneNode = weight === 1 ? chain(panes, 'row', nextSplitId)
+      : { kind: 'split', id: nextSplitId(), direction: 'row', ratio: clamp(0.84 / panes.length), a: first!, b: chain(more, 'row', nextSplitId) };
+    return { node, weight };
+  });
+  const stack = (from: number): PaneNode => {
+    const row = rows[from]!;
+    if (from === rows.length - 1) return row.node;
+    const all = rows.slice(from).reduce((sum, r) => sum + r.weight, 0);
+    return { kind: 'split', id: nextSplitId(), direction: 'column', ratio: clamp(row.weight / all), a: row.node, b: stack(from + 1) };
+  };
+  return { kind: 'split', id: nextSplitId(), direction: 'row', ratio: LEAD_RATIO, a: leaves[0]!, b: stack(0) };
+}
 
 /** An evenly divided chain of panes along one axis. */
 function chain(leaves: PaneNode[], direction: SplitDirection, nextSplitId: () => string): PaneNode {
@@ -282,9 +322,12 @@ export function arrangePanes(
   root: PaneNode,
   arrangement: PaneArrangement,
   nextSplitId: () => string,
+  /** `lead`: panes that share the row of another one, by id. */
+  beside?: ReadonlyMap<string, string>,
 ): PaneNode {
   const leaves = listLeaves(root);
   if (leaves.length < 2) return root;
+  if (arrangement === 'lead') return arrangeLead(leaves, nextSplitId, beside);
   if (arrangement === 'rows') return chain(leaves, 'column', nextSplitId);
   if (arrangement === 'columns') return chain(leaves, 'row', nextSplitId);
   if (arrangement === 'grid') {

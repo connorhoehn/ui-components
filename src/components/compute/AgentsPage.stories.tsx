@@ -3,17 +3,20 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BookOpenIcon } from '../ui/Icons';
 import { IconButton } from '../ui/IconButton';
 import { SplitPane } from '../layout/SplitPane';
+import { VoiceChoiceCard } from '../voice/VoiceChoiceCard';
+import { VoiceConfirmCard } from '../voice/VoiceTurnStrip';
 import { VoiceOverlay } from '../voice/VoiceOverlay';
 import { simulateVoiceLevel, type VoiceWaveState } from '../voice/voiceWaveEngine';
+import latencyPage from './__fixtures__/read-latency.xhtml?url&no-inline';
 import { AgentRunProgress } from './components/AgentRunProgress';
 import { AgentRunTree } from './components/AgentRunTree';
 import { ComputerLab } from './components/ComputerLab';
 import { ComputeProvider } from './context/ComputeContext';
 import { fixtureRuntimeStatus } from './fixtures/computeFixture';
 import { installMockShellSocket, mockShellUrl } from './fixtures/mockShell';
-import { agentRunEventSource, type AgentCriterion, type AgentCriterionStep, type AgentPulse, type AgentRunEvent, type AgentRunNode, type AgentStepId } from './lib/agentRun';
+import { agentRunEventSource, type AgentCriterion, type AgentCriterionStep, type AgentOutput, type AgentPulse, type AgentRunEvent, type AgentRunEventSink, type AgentRunNode, type AgentStepId } from './lib/agentRun';
 import type { ComputeClient } from './lib/computeClient';
-import { agentRunPane, type LabView } from './lib/labView';
+import { agentOutputPane, agentRunPane, openBeside, type LabView } from './lib/labView';
 import type { Computer } from './types';
 
 // An invented run on one work item of one repository, a small item store.
@@ -47,8 +50,63 @@ const NODES: AgentRunNode[] = ([
   { id: 'bench', number: 5, criterionId: 'c5', name: 'benchmarks', state: 'running', fact: 'p99 at 18.4 ms', startedAt: at(1568), tokens: 251_700 },
 ] as Partial<AgentRunNode>[]).map((n) => ({ parentId: 'coordinator', kind: 'agent', model: 'claude-sonnet-5', machineId: BOX.id, ...n }) as AgentRunNode);
 
-type Line = [kind: 'tool' | 'result' | 'text', tool: string, text: string, ok?: boolean];
+/** A small chart as a picture, so that the story needs no file. */
+function chart(title: string, lines: readonly (readonly number[])[]): string {
+  const canvas = document.createElement('canvas');
+  canvas.width = 960; canvas.height = 600;
+  const c = canvas.getContext('2d');
+  if (!c) return '';
+  c.fillStyle = '#ffffff'; c.fillRect(0, 0, 960, 600);
+  c.fillStyle = '#22272e'; c.font = '600 26px system-ui'; c.fillText(title, 48, 58);
+  c.font = '18px system-ui';
+  for (let i = 0; i <= 4; i += 1) {
+    const y = 530 - i * 105;
+    c.strokeStyle = '#e3e6ea'; c.beginPath(); c.moveTo(90, y); c.lineTo(920, y); c.stroke();
+    c.fillStyle = '#59636e'; c.fillText(String(i * 5), 48, y + 6);
+  }
+  lines.forEach((line, n) => {
+    c.strokeStyle = n ? '#3f6f9f' : '#aab1ba'; c.lineWidth = 4; c.beginPath();
+    line.forEach((v, i) => c.lineTo(90 + (i * 830) / (line.length - 1), 530 - v * 21));
+    c.stroke();
+  });
+  return canvas.toDataURL('image/png');
+}
+const wave = (base: number, spread: number) => Array.from({ length: 40 }, (_, i) => base + spread * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)));
+const REPORT = `# Compaction, what changed
+
+A merge now keeps an item that is written while it runs.
+
+| Check | Before | After |
+| --- | --- | --- |
+| Items lost in 500 rounds | 7 | 0 |
+| Merge of 2 GB | 48 s | 51 s |
+
+- The live keys are read again before the old segments go.
+- \`src/store/log/merge.ts\` holds the change.
+`;
+let made: Record<string, AgentOutput[]> | null = null;
+const outputsNow = () => (made ??= {
+  bench: [{ id: 'latency', kind: 'page', title: 'Read latency', updatedAt: at(40), version: 3, url: latencyPage, openUrl: latencyPage }],
+  compaction: [
+    { id: 'heap-2', kind: 'image', title: 'Segments on disk, after', updatedAt: at(260), url: chart('Segments on disk', [wave(15, 4), wave(6, 3)]) },
+    { id: 'heap-1', kind: 'image', title: 'Segments on disk, before', updatedAt: at(1900), url: chart('Segments on disk', [wave(15, 4)]) },
+    { id: 'summary', kind: 'report', title: 'Compaction, what changed', updatedAt: at(200) },
+  ],
+});
+
+type Line = [kind: 'tool' | 'result' | 'text' | 'said', tool: string, text: string, ok?: boolean];
 const WORK: Record<string, Line[]> = {
+  coordinator: [
+    ['said', '', 'get the store ready for the orders move, criteria first'],
+    ['tool', 'Start', '2 compaction: keep every live item'], ['result', 'Start', ''],
+    ['tool', 'Start', '4 backup: restore into an empty table'], ['result', 'Start', ''],
+    ['tool', 'Start', '5 benchmarks: p99 under 12 ms'], ['result', 'Start', ''],
+    ['text', '', '1 pagination is done: 33 passed.'],
+    ['tool', 'Send', '5 benchmarks: try 64 KB blocks, then measure again'], ['result', 'Send', 'p99 10.7ms at 2k requests a second'],
+    ['said', '', 'show me what five is building'],
+    ['text', '', '5 has a page with the latency before and after.'],
+    ['text', '', '2 waits for you: it wants to drop the old segments.'],
+  ],
   pages: [
     ['tool', 'Read', 'src/store/scan/cursor.ts'], ['result', 'Read', ''],
     ['text', '', 'The cursor holds an offset. A delete behind it moves every later item up one, so a page skips.'],
@@ -108,6 +166,16 @@ const sourceOf = (id: string, everyMs: number) => agentRunEventSource(id, (sink)
   return () => { clearTimeout(first); clearInterval(more); };
 });
 
+/** The coordinator hears what is typed to it, and says one thing back. */
+let heard: { sink: AgentRunEventSink; seq: number } | null = null;
+const coordinatorSource = agentRunEventSource('coordinator', (sink) => {
+  const work = WORK['coordinator']!;
+  heard = { sink, seq: work.length };
+  const first = setTimeout(() => { sink.connected(true); sink.events(work.map((l, i) => event('coordinator', i, at((work.length - i) * 31), l))); }, 0);
+  return () => { clearTimeout(first); heard = null; };
+});
+const tell = (line: Line) => { if (heard) { heard.sink.events([event('coordinator', heard.seq, new Date().toISOString(), line)]); heard.seq += 1; } };
+
 const client: ComputeClient = {
   getStatus: async () => fixtureRuntimeStatus,
   listComputers: async () => [BOX],
@@ -142,20 +210,32 @@ interface PageProps {
   level?: number;
   /** The first pane is a terminal. */
   shell?: boolean;
+  /** The coordinator is the first pane, large and with a prompt, and two agents have made something. */
+  lead?: boolean;
+  /** Open what this agent made beside it. */
+  show?: { of: string; kind: AgentOutput['kind'] };
+  asks?: 'yes' | 'which';
 }
 
 /** Tree and lab. Apart from the overlay, so a voice draws nothing here again. */
-const Run = memo(function Run({ open, everyMs = 0, stuck, news, shell }: Pick<PageProps, 'open' | 'everyMs' | 'stuck' | 'news' | 'shell'>) {
+const Run = memo(function Run({ open, everyMs = 0, stuck, news, shell, lead, show }: Pick<PageProps, 'open' | 'everyMs' | 'stuck' | 'news' | 'shell' | 'lead' | 'show'>) {
   const [uninstall] = useState(() => installMockShellSocket());
   useEffect(() => uninstall, [uninstall]);
-  const [nodes, setNodes] = useState(NODES);
-  const paneOf = useCallback((node: AgentRunNode, kindId = 'agent') => agentRunPane(node, { events: sourceOf(node.id, node.state === 'running' ? everyMs : 0), kindId, context: CONTEXT }), [everyMs]);
-  const [held, setHeld] = useState<LabView>(() => ({
-    panes: open.map((id, i) => paneOf(NODES.find((n) => n.id === id)!, shell && i === 0 ? 'shell' : 'agent')), focusedPaneId: open[1] ?? open[0] ?? null,
-  }));
+  const [nodes, setNodes] = useState(() => (lead ? NODES.map((n) => ({ ...n, ...(n.kind === 'coordinator' ? { number: 0 } : {}), ...(outputsNow()[n.id] ? { outputs: outputsNow()[n.id]! } : {}) })) : NODES));
+  const paneOf = useCallback((node: AgentRunNode, kindId = 'agent') => node.kind === 'coordinator' ? agentRunPane(node, { events: coordinatorSource, context: CONTEXT.slice(0, 1), prompt: true }) : agentRunPane(node, { events: sourceOf(node.id, node.state === 'running' ? everyMs : 0), kindId, context: CONTEXT }), [everyMs]);
+  const outputPane = useCallback((node: AgentRunNode, kind: AgentOutput['kind']) => agentOutputPane(node, kind, { load: async () => REPORT }), []);
+  const [held, setHeld] = useState<LabView>(() => {
+   const first: LabView = {
+    ...(lead ? { arrangement: 'lead' as const } : {}),
+    panes: open.map((id, i) => paneOf(nodes.find((n) => n.id === id)!, shell && i === 0 ? 'shell' : 'agent')), focusedPaneId: lead ? 'coordinator' : open[1] ?? open[0] ?? null,
+   };
+   const maker = show && nodes.find((n) => n.id === show.of);
+   return maker ? { ...openBeside(first, outputPane(maker, show.kind)), focusedPaneId: first.focusedPaneId ?? null } : first;
+  });
+  const openOutput = (id: string, kind: AgentOutput['kind']) => { const node = nodes.find((n) => n.id === id); if (node) setHeld((v) => openBeside(v, outputPane(node, kind))); };
   // The panes keep their kinds and places; what they say of an agent comes from the run.
   const wide = useWide();
-  const view = useMemo(() => ({ ...held, arrangement: wide ? held.arrangement ?? 'grid' : 'rows' as const, panes: held.panes.map((p) => paneOf(nodes.find((n) => n.id === p.id)!, p.kindId)) }), [held, nodes, paneOf, wide]);
+  const view = useMemo(() => ({ ...held, arrangement: wide ? held.arrangement ?? 'grid' : 'rows' as const, panes: held.panes.map((p) => (p.preview ? outputPane(nodes.find((n) => n.id === p.beside)!, p.preview.kind) : paneOf(nodes.find((n) => n.id === p.id)!, p.kindId))) }), [held, nodes, paneOf, outputPane, wide]);
   const [flash, setFlash] = useState<Record<string, AgentPulse>>({});
   useEffect(() => {
     if (!news) return;
@@ -171,9 +251,9 @@ const Run = memo(function Run({ open, everyMs = 0, stuck, news, shell }: Pick<Pa
     <div className="h-full overflow-y-auto p-4 max-md:h-auto">
       <AgentRunProgress criteria={CRITERIA} className="px-2 pb-1" />
       <AgentRunTree
-        nodes={nodes} criteria={CRITERIA} rowActions={brief} pulse={pulse} selectedId={view.focusedPaneId ?? null} openIds={view.panes.map((p) => p.id)}
+        nodes={nodes} criteria={CRITERIA} rowActions={brief} onOpenOutput={(node, kind) => openOutput(node.id, kind)} pulse={pulse} selectedId={view.panes.find((p) => p.id === view.focusedPaneId)?.beside ?? view.focusedPaneId ?? null} openIds={view.panes.map((p) => p.id)}
         onSelect={(node, { toggle }) => {
-          if (node.kind === 'coordinator') return;
+          if (node.kind === 'coordinator' && !lead) return;
           setHeld((v) => {
             const shown = v.panes.some((p) => p.id === node.id);
             if (shown && toggle) return { ...v, panes: v.panes.filter((p) => p.id !== node.id) };
@@ -189,7 +269,8 @@ const Run = memo(function Run({ open, everyMs = 0, stuck, news, shell }: Pick<Pa
         open onClose={() => {}} variant="inline" appearance="workspace" single title={null}
         view={view} onViewChange={setHeld} agentLog="results"
         paneHeader="compact" terminalTone="graphite" instructionBar={false} panePulse={pulse}
-        onInstruct={async () => ({ delivered: 1 })}
+        onInstruct={async ({ text }) => { tell(['said', '', text]); setTimeout(() => tell(['text', '', 'On it.']), 700); return { delivered: 1 }; }}
+        onOpenOutput={(pane, kind) => openOutput(pane.id, kind)}
         paneActions={(pane) => { const node = nodes.find((n) => n.id === pane.id); return node && brief(node); }}
         onDecide={(pane) => setNodes((all) => all.map((n) => (n.id === pane.id ? { ...n, state: 'running', waiting: null } : n)))}
         className="rounded-none border-0"
@@ -213,7 +294,13 @@ function useWide(): boolean {
 
 const SAID = 'approve on two and open a shell on four';
 
-function AgentsPage({ voice = 'rest', words = '', answer, level: fixed, ...run }: PageProps) {
+/** The cards the voice dock has, in the overlay's place. */
+const CARD = {
+  yes: (done: () => void) => <VoiceConfirmCard pending={{ title: 'Let 2 compaction run this?', command: 'node scripts/compact.mjs --table orders --drop-segments', confirmLabel: 'Yes, run it', cancelLabel: 'No', hint: 'Say yes or no.', onConfirm: done, onCancel: done }} />,
+  which: (done: () => void) => <VoiceChoiceCard choice={{ title: 'Which backup?', candidates: [{ title: '4 backup', subtitle: 'the agent, editing restore.ts' }, { title: 'A backup restores into an empty table', subtitle: 'the criterion' }], onChoose: done, onCancel: done }} />,
+};
+
+function AgentsPage({ voice = 'rest', words = '', answer, level: fixed, asks, ...run }: PageProps) {
   // Hold Space to try it: the words come one by one, then the answer.
   const [live, setLive] = useState<{ state: VoiceWaveState; words: string; answer?: string } | null>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -244,11 +331,12 @@ function AgentsPage({ voice = 'rest', words = '', answer, level: fixed, ...run }
     return () => { clear(); globalThis.removeEventListener('keydown', down); globalThis.removeEventListener('keyup', up); };
   }, []);
   const level = useCallback(() => fixed ?? simulateVoiceLevel(performance.now()), [fixed]);
+  const [open, setOpen] = useState(asks);
   const now = live ?? { state: voice, words, answer };
   return (
     <div className="relative h-screen bg-surface">
       <Run {...run} />
-      <VoiceOverlay state={now.state} level={level} words={now.words} answer={now.answer ?? null} />
+      <VoiceOverlay state={now.state} level={level} words={now.words} answer={now.answer ?? null} card={open && CARD[open](() => setOpen(undefined))} />
     </div>
   );
 }
@@ -279,3 +367,13 @@ export const WithShell: Story = { args: { open: ['backup', 'compaction'], shell:
 export const Busy: Story = { args: { open: ALL, everyMs: 300, news: true, stuck: ['compaction'], voice: 'listening', words: 'go to tab one' } };
 /** The same without the voice: hold Space. */
 export const BusyRest: Story = { args: { open: ALL, everyMs: 700, news: true, stuck: ['compaction'] } };
+
+const CREW = ['coordinator', 'compaction', 'writes', 'backup', 'bench'];
+/** The coordinator to type to, four agents to watch, and what two of them made on their marks. */
+export const Coordinator: Story = { args: { open: CREW, lead: true, stuck: ['compaction'] } };
+export const PagePreview: Story = { args: { ...Coordinator.args, open: CREW, show: { of: 'bench', kind: 'page' } } };
+export const ImagePreview: Story = { args: { ...Coordinator.args, open: CREW, show: { of: 'compaction', kind: 'image' } } };
+export const ReportPreview: Story = { args: { ...Coordinator.args, open: CREW, show: { of: 'compaction', kind: 'report' } } };
+/** Something only a person can allow: the voice's card in the overlay's place. */
+export const Consent: Story = { args: { ...PagePreview.args, open: CREW, voice: 'speaking', level: 0, words: 'let two run it', asks: 'yes' } };
+export const Choice: Story = { args: { ...PagePreview.args, open: CREW, voice: 'speaking', level: 0, words: 'open the backup', asks: 'which' } };

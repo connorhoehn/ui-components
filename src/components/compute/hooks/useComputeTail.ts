@@ -150,6 +150,12 @@ export function reduceTailFrame(event: StreamEvent): { steps: Omit<TaskStep, 'at
     };
   }
 
+  // The owner's words to an agent. They start nothing by themselves.
+  if (type === 'agent_said') {
+    const text = String(event['text'] ?? '').trim();
+    return { steps: text ? [{ kind: 'said', text }] : [] };
+  }
+
   // An agent of a run changed state. Only an ending with words is a row.
   if (type === 'agent_state') {
     const state = String(event['state'] ?? '');

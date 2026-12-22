@@ -3,8 +3,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '../../../lib/cn';
+import { commandWords } from '../../../lib/commandWords';
 import { Button } from '../../ui/Button';
-import type { AgentPulse, AgentWaiting } from '../lib/agentRun';
+import { DocumentIcon, GlobeIcon, ImageIcon } from '../../ui/Icons';
+import { outputsOf, type AgentOutput, type AgentOutputKind, type AgentPulse, type AgentWaiting } from '../lib/agentRun';
 
 export function AgentNumber({ value, active = false, tone = 'surface' }: { value: number; active?: boolean; tone?: 'surface' | 'code' }) {
   return (
@@ -60,6 +62,73 @@ export function PulseGround({ pulse, className }: { pulse?: AgentPulse | null | 
   );
 }
 
+const OUTPUT: Record<AgentOutputKind, { Icon: typeof GlobeIcon; one: string; many: string }> = {
+  page: { Icon: GlobeIcon, one: 'page', many: 'pages' },
+  image: { Icon: ImageIcon, one: 'image', many: 'images' },
+  report: { Icon: DocumentIcon, one: 'report', many: 'reports' },
+};
+const OUTPUT_KINDS = Object.keys(OUTPUT) as AgentOutputKind[];
+
+export const outputIcon = (kind: AgentOutputKind) => OUTPUT[kind].Icon;
+/** `1 page, 2 images`, or nothing. */
+export const outputWords = (outputs: readonly AgentOutput[] | null | undefined): string => OUTPUT_KINDS.flatMap((kind) => {
+  const n = outputsOf(outputs, kind).length;
+  return n ? [`${n} ${n === 1 ? OUTPUT[kind].one : OUTPUT[kind].many}`] : [];
+}).join(', ');
+
+export interface OutputMarksProps {
+  outputs: readonly AgentOutput[] | null | undefined;
+  /** Whose they are, for the button's name. */
+  name: string;
+  /** Absent, they only say that there is something. */
+  onOpen?: ((kind: AgentOutputKind) => void) | undefined;
+  tone?: 'surface' | 'code';
+}
+
+/** What an agent made: a globe, a picture, a document, with a count from two on. One pulses once when something is added to it. */
+export function OutputMarks({ outputs, name, onOpen, tone = 'surface' }: OutputMarksProps) {
+  const known = useRef<Set<string> | null>(null);
+  const [news, setNews] = useState<Partial<Record<AgentOutputKind, number>>>({});
+  useEffect(() => {
+    const before = known.current;
+    known.current = new Set([...(before ?? []), ...(outputs ?? []).map((o) => o.id)]);
+    // What was there when the row was first drawn is not news.
+    const added = before ? (outputs ?? []).filter((o) => !before.has(o.id)) : [];
+    if (added.length) setNews((was) => added.reduce((all, o) => ({ ...all, [o.kind]: (was[o.kind] ?? 0) + 1 }), was));
+  }, [outputs]);
+  if (!outputs?.length) return null;
+  const box = 'h-5 min-w-5 px-0.5 inline-flex items-center justify-center gap-0.5 rounded text-[11px] leading-none tabular-nums';
+  return (
+    <span data-testid="agent-outputs" className={cn('shrink-0 inline-flex items-center', tone === 'code' ? 'text-code-subtle' : 'text-text-secondary')}>
+      {OUTPUT_KINDS.map((kind) => {
+        const all = outputsOf(outputs, kind);
+        if (!all.length) return null;
+        const { Icon, one, many } = OUTPUT[kind];
+        const count = all.length > 1 ? `${all.length} ${many}` : one;
+        const titles = all.map((o) => o.title).join('\n');
+        const fresh = news[kind];
+        // A new element starts the pulse again; the button around it stays, and keeps the keyboard.
+        const inside = <span key={fresh ?? 0} {...(fresh ? { 'data-new': '' } : {})} className="uic-agent-output inline-flex items-center gap-0.5 rounded"><Icon size={14} />{all.length > 1 && <span>{all.length}</span>}</span>;
+        if (!onOpen) {
+          return <span key={kind} data-output={kind} aria-hidden="true" title={titles} className={box}>{inside}</span>;
+        }
+        return (
+          <button
+            key={kind} type="button" data-ui-part="" data-output={kind}
+            aria-label={`Show ${count === one ? `the ${one}` : count} of ${name}`} title={titles}
+            onClick={(e) => { e.stopPropagation(); onOpen(kind); }}
+            className={cn(box, 'm-0 border-none bg-transparent cursor-pointer text-inherit', tone === 'code'
+              ? 'hover:text-code-text hover:bg-code-raised focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-code-blue'
+              : 'hover:text-text-primary hover:bg-text-primary/8 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-field')}
+          >
+            {inside}
+          </button>
+        );
+      })}
+    </span>
+  );
+}
+
 export interface WaitingLineProps {
   waiting: AgentWaiting;
   name: string;
@@ -86,8 +155,7 @@ export function WaitingLine({ waiting, name, onDecide }: WaitingLineProps) {
       <span className="flex gap-2 min-w-0 grow basis-40 leading-5">
       <span aria-hidden="true" className="shrink-0 font-mono font-semibold text-code-peach">{approval ? '$' : '?'}</span>
       <span className={cn('min-w-0 flex-1 max-h-24 overflow-y-auto break-words text-code-text', approval && 'font-mono')}>
-        {/* A command breaks between its words: "--" and its flag on two lines read as two things. */}
-        {approval ? waiting.text.split(/(\s+)/).map((part, i) => (i % 2 ? part : <span key={i} className="inline-block max-w-full break-words">{part}</span>)) : waiting.text}
+        {approval ? commandWords(waiting.text) : waiting.text}
       </span>
       </span>
       {approval && onDecide && (

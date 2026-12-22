@@ -140,6 +140,26 @@ export function BookOpenIcon({ size = 16, ...rest }: GlyphProps) {
   );
 }
 
+/** A globe: a web page, running. Since 2.575.0. */
+export function GlobeIcon({ size = 16, ...rest }: GlyphProps) {
+  return (
+    <svg {...base(size, rest)}>
+      <circle cx="8" cy="8" r="6" />
+      <path d="M2 8h12M8 2c1.8 1.7 2.6 3.7 2.6 6S9.8 12.3 8 14c-1.8-1.7-2.6-3.7-2.6-6S6.2 3.7 8 2z" />
+    </svg>
+  );
+}
+
+/** An arrow going round: load it again. Since 2.575.0. */
+export function RefreshIcon({ size = 16, ...rest }: GlyphProps) {
+  return (
+    <svg {...base(size, rest)}>
+      <path d="M13.2 6.5A5.5 5.5 0 1 0 13.5 8.7" />
+      <path d="M13.5 2.8v3.7H9.8" />
+    </svg>
+  );
+}
+
 export function DocumentIcon({ size = 16, ...rest }: GlyphProps) {
   return (
     <svg {...base(size, rest)}>

@@ -38,6 +38,7 @@ const STEP_TONE: Record<TaskStep['kind'], string> = {
   job_end: 'text-code-green',
   gate: 'text-code-peach',
   delivery: 'text-code-green',
+  said: 'text-code-text',
 };
 
 const STEP_GLYPH: Record<TaskStep['kind'], string> = {
@@ -50,6 +51,7 @@ const STEP_GLYPH: Record<TaskStep['kind'], string> = {
   job_end: '✓',
   gate: '⚠',
   delivery: '⇪',
+  said: '❯',
 };
 
 // A long-running bot can produce thousands of tool steps; keeping every one

@@ -25,166 +25,167 @@ import { n as H } from "./safeHref-dF2rw8EK.js";
 import { t as Mt } from "./useEventCallback-Cwx9QVSi.js";
 import { n as Nt, r as Pt, t as Ft } from "./useAudioRecorder-BhPxnLmg.js";
 import { a as It, c as Lt, i as Rt, n as zt, o as Bt, r as Vt, s as Ht, t as Ut } from "./usePromptContext-CUNhKC01.js";
-import { B as Wt, F as Gt, H as Kt, I as qt, L as Jt, M as Yt, N as Xt, P as Zt, R as Qt, V as $t, f as en, i as tn, j as nn, n as rn, r as an, t as on, u as sn, z as cn } from "./GenerativeImagePreview-DOE86aVH.js";
-import { $ as ln, $n as un, $r as dn, $t as fn, A as pn, An as mn, Ar as hn, At as gn, B as _n, Bn as vn, Br as yn, Bt as bn, C as xn, Cn as Sn, Cr as Cn, Ct as wn, D as Tn, Dn as En, Dr as Dn, Dt as On, E as kn, En as An, Er as jn, Et as Mn, F as Nn, Fn as Pn, Fr as Fn, Ft as In, G as Ln, Gn as Rn, Gr as zn, Gt as Bn, H as Vn, Hn, Hr as Un, Ht as Wn, I as Gn, In as Kn, Ir as qn, It as Jn, J as Yn, Jn as Xn, Jr as Zn, Jt as Qn, K as $n, Kn as er, Kr as tr, Kt as nr, L as rr, Ln as ir, Lr as ar, Lt as or, M as sr, Mn as cr, Mr as lr, Mt as ur, N as dr, Nn as fr, Nr as pr, Nt as mr, O as hr, On as gr, Or as _r, Ot as vr, P as yr, Pn as br, Pr as xr, Pt as Sr, Q as Cr, Qn as wr, Qr as Tr, Qt as Er, R as Dr, Rn as Or, Rr as kr, Rt as Ar, S as jr, Si as Mr, Sn as Nr, Sr as Pr, St as Fr, T as Ir, Tn as Lr, Tr as Rr, Tt as zr, U as Br, Un as Vr, Ur as Hr, Ut as Ur, V as Wr, Vn as Gr, Vr as Kr, Vt as qr, W as Jr, Wn as Yr, Wr as Xr, Wt as Zr, X as Qr, Xn as $r, Xr as ei, Xt as ti, Y as ni, Yn as ri, Yr as ii, Yt as ai, Z as oi, Zn as si, Zr as ci, Zt as li, _ as ui, _i as di, _n as fi, _r as pi, _t as mi, a as hi, ai as gi, an as _i, ar as vi, at as yi, b as bi, bi as xi, bn as Si, br as Ci, bt as wi, c as Ti, ci as Ei, cn as Di, cr as Oi, ct as ki, d as Ai, di as ji, dn as Mi, dr as Ni, dt as Pi, ei as Fi, en as Ii, er as Li, et as Ri, f as zi, fi as Bi, fn as Vi, fr as Hi, ft as Ui, g as Wi, gi as Gi, gn as Ki, gr as qi, gt as Ji, h as Yi, hi as Xi, hn as Zi, hr as Qi, ht as $i, i as ea, ii as ta, in as na, ir as ra, it as ia, j as aa, jn as oa, jr as sa, jt as ca, k as la, kn as ua, kr as da, kt as fa, l as pa, li as ma, ln as ha, lr as ga, lt as _a, m as va, mi as ya, mn as ba, mr as xa, mt as U, n as Sa, ni as Ca, nn as wa, nr as Ta, nt as Ea, o as Da, oi as Oa, on as ka, or as Aa, ot as ja, p as Ma, pi as Na, pn as Pa, pr as Fa, pt as Ia, q as La, qn as Ra, qr as za, qt as Ba, r as Va, ri as Ha, rn as Ua, rr as Wa, rt as Ga, s as Ka, si as qa, sn as Ja, sr as Ya, st as Xa, t as Za, ti as Qa, tn as $a, tr as eo, tt as to, u as no, ui as ro, un as io, ur as ao, ut as oo, v as so, vi as co, vn as lo, vr as uo, vt as fo, w as po, wn as mo, wr as ho, wt as go, x as _o, xi as vo, xn as yo, xr as bo, xt as xo, y as So, yi as Co, yn as wo, yr as To, yt as Eo, z as Do, zn as Oo, zr as ko, zt as Ao } from "./shared-Bddh8cX2.js";
-import { t as jo } from "./Card-BIPp59Bx.js";
-import { a as Mo, i as No, n as Po, o as Fo, r as Io, t as Lo } from "./Table-C9cMfoeP.js";
-import { t as Ro } from "./PageSection-BwIG6X4b.js";
+import { B as Wt, F as Gt, H as Kt, I as qt, L as Jt, M as Yt, N as Xt, P as Zt, R as Qt, V as $t, f as en, i as tn, j as nn, n as rn, r as an, t as on, u as sn, z as cn } from "./GenerativeImagePreview-BCJRm7_N.js";
+import { $ as ln, $n as un, $r as dn, $t as fn, A as pn, An as mn, Ar as hn, At as gn, B as _n, Bn as vn, Br as yn, Bt as bn, C as xn, Cn as Sn, Cr as Cn, Ct as wn, D as Tn, Dn as En, Dr as Dn, Dt as On, E as kn, En as An, Er as jn, Et as Mn, F as Nn, Fn as Pn, Fr as Fn, Ft as In, G as Ln, Gn as Rn, Gr as zn, Gt as Bn, H as Vn, Hn, Hr as Un, Ht as Wn, I as Gn, In as Kn, Ir as qn, It as Jn, J as Yn, Jn as Xn, Jr as Zn, Jt as Qn, K as $n, Kn as er, Kr as tr, Kt as nr, L as rr, Ln as ir, Lr as ar, Lt as or, M as sr, Mn as cr, Mr as lr, Mt as ur, N as dr, Nn as fr, Nr as pr, Nt as mr, O as hr, On as gr, Or as _r, Ot as vr, P as yr, Pn as br, Pr as xr, Pt as Sr, Q as Cr, Qn as wr, Qr as Tr, Qt as Er, R as Dr, Rn as Or, Rr as kr, Rt as Ar, S as jr, Sn as Mr, Sr as Nr, St as Pr, T as Fr, Tn as Ir, Tr as Lr, Tt as Rr, U as zr, Un as Br, Ur as Vr, Ut as Hr, V as Ur, Vn as Wr, Vr as Gr, Vt as Kr, W as qr, Wn as Jr, Wr as Yr, Wt as Xr, X as Zr, Xn as Qr, Xr as $r, Xt as ei, Y as ti, Yn as ni, Yr as ri, Yt as ii, Z as ai, Zn as oi, Zr as si, Zt as ci, _ as li, _i as ui, _n as di, _r as fi, _t as pi, a as mi, ai as hi, an as gi, ar as _i, at as vi, b as yi, bi, bn as xi, br as Si, bt as Ci, c as wi, ci as Ti, cn as Ei, cr as Di, ct as Oi, d as ki, di as Ai, dn as ji, dr as Mi, dt as Ni, ei as Pi, en as Fi, er as Ii, et as Li, f as Ri, fi as zi, fn as Bi, fr as Vi, ft as Hi, g as Ui, gi as Wi, gn as Gi, gr as Ki, gt as qi, h as Ji, hi as Yi, hn as Xi, hr as Zi, ht as Qi, i as $i, ii as ea, in as ta, ir as na, it as ra, j as ia, jn as aa, jr as oa, jt as sa, k as ca, kn as la, kr as ua, kt as da, l as fa, li as pa, ln as ma, lr as ha, lt as ga, m as _a, mi as va, mn as ya, mr as ba, mt as U, n as xa, ni as Sa, nn as Ca, nr as wa, nt as Ta, o as Ea, oi as Da, on as Oa, or as ka, ot as Aa, p as ja, pi as Ma, pn as Na, pr as Pa, pt as Fa, q as Ia, qn as La, qr as Ra, qt as za, r as Ba, ri as Va, rn as Ha, rr as Ua, rt as Wa, s as Ga, si as Ka, sn as qa, sr as Ja, st as Ya, t as Xa, ti as Za, tn as Qa, tr as $a, tt as eo, u as to, ui as no, un as ro, ur as io, ut as ao, v as oo, vi as so, vn as co, vr as lo, vt as uo, w as fo, wn as po, wr as mo, wt as ho, x as go, xi as _o, xn as vo, xr as yo, xt as bo, y as xo, yi as So, yn as Co, yr as wo, yt as To, z as Eo, zn as Do, zr as Oo, zt as ko } from "./shared-Cao4x3rK.js";
+import { t as Ao } from "./Card-BIPp59Bx.js";
+import { a as jo, i as Mo, n as No, o as Po, r as Fo, t as Io } from "./Table-C9cMfoeP.js";
+import { t as Lo } from "./PageSection-BwIG6X4b.js";
 import { t as W } from "./IconButton-DBa7thdk.js";
-import { $ as zo, A as Bo, At as Vo, B as Ho, C as Uo, Ct as Wo, D as Go, Dt as Ko, E as qo, Et as Jo, F as Yo, G as Xo, H as Zo, I as Qo, J as $o, K as es, L as ts, M as ns, Mt as rs, N as is, Nt as as, O as os, Ot as ss, P as cs, Pt as ls, Q as us, R as ds, S as fs, St as ps, T as ms, Tt as hs, U as gs, V as _s, W as vs, X as ys, Y as bs, Z as xs, _ as Ss, _t as Cs, a as ws, at as Ts, b as Es, bt as Ds, c as Os, ct as ks, d as As, dt as js, et as Ms, f as Ns, ft as Ps, g as Fs, gt as Is, h as G, ht as Ls, i as Rs, it as zs, j as Bs, jt as Vs, k as Hs, kt as Us, l as Ws, lt as Gs, m as Ks, mt as qs, n as Js, nt as Ys, o as Xs, ot as Zs, p as Qs, pt as $s, q as ec, r as tc, rt as nc, s as rc, st as ic, t as ac, tt as oc, u as sc, ut as cc, v as lc, vt as uc, w as dc, wt as fc, x as pc, xt as mc, y as hc, yt as gc, z as _c } from "./Icons-CnBzfq1Z.js";
-import { _ as vc, a as yc, b as bc, c as xc, d as Sc, g as Cc, h as wc, i as Tc, l as Ec, m as Dc, n as Oc, o as kc, p as Ac, r as jc, s as Mc, t as Nc, u as Pc, v as Fc, x as Ic, y as Lc } from "./MediaIcons-_ai5Til2.js";
-import { a as Rc, c as zc, i as Bc, n as Vc, o as Hc, r as Uc, s as Wc, t as Gc } from "./ErrorBoundary-C7ZlMvsc.js";
-import { t as Kc } from "./Disclosure-B91lZ-Sf.js";
-import { t as qc } from "./Banner-BTaf7UOg.js";
-import { n as Jc, r as Yc, t as Xc } from "./Chart-Dw5Lc9Le.js";
-import { n as Zc, t as Qc } from "./Tooltip-Bx4hHU7Y.js";
-import { t as $c } from "./SectionLabel-BcmPjgwG.js";
-import { a as el, c as tl, l as nl, n as rl, r as il, s as al, t as ol } from "./EstimateRow-CQdTu5nW.js";
-import { t as sl } from "./Modal-C6NeESe8.js";
-import { i as cl, n as ll, r as ul, t as dl } from "./WorkflowStepper-Dh0YE3ry.js";
-import { t as fl } from "./ConfirmDialog-sl3ZUcBb.js";
-import { t as pl } from "./Input-CGBClXJ7.js";
-import { n as ml, t as hl } from "./Select-BaRPIyTU.js";
-import { a as gl, i as _l, n as vl, r as yl, t as bl } from "./InlinePopover-DdtJXDV7.js";
-import { t as xl } from "./FilterPopover-CNaKtCjA.js";
-import { t as Sl } from "./FormField-CvTPNYK_.js";
-import { t as Cl } from "./SearchInput-OINATXPH.js";
-import { i as wl, n as Tl, r as El, t as Dl } from "./Toolbar-HDtIb8XR.js";
-import { n as Ol, r as kl, t as Al } from "./DataTable-BccwvpjP.js";
-import { t as jl } from "./KeyValue-DwmP3Ejt.js";
-import { t as Ml } from "./DropdownMenu-g9hDTieS.js";
-import { t as Nl } from "./EmptyState-_WDGFWXI.js";
-import { t as Pl } from "./ErrorState-B40eqNYZ.js";
-import { t as Fl } from "./Link-Ck34hHmc.js";
-import { t as Il } from "./Spinner-Ty671vKo.js";
-import { i as Ll, n as Rl, r as zl, t as Bl } from "./Drawer-B92M0uy9.js";
-import { t as Vl } from "./LoadingState-C5N6X2jX.js";
-import { a as Hl, i as Ul, n as Wl, r as Gl, t as Kl } from "./Sparkline-dwUB7WVk.js";
-import { n as ql } from "./imageMaxWidth-CoxKnqq_.js";
-import { C as Jl, E as Yl, T as Xl, _ as Zl, a as Ql, b as $l, c as eu, d as tu, f as nu, g as ru, h as iu, i as au, l as ou, m as su, n as cu, o as lu, p as uu, s as du, t as fu, u as pu, v as mu, w as hu, x as gu, y as _u } from "./ActivityPanel-DWqUlquR.js";
-import { t as vu } from "./Slider-aS0j7v41.js";
-import { a as yu, c as bu, d as xu, f as Su, i as Cu, l as wu, n as Tu, o as Eu, r as Du, s as Ou, t as ku, u as Au } from "./railType-D1hwPFZ-.js";
-import { t as ju } from "./SegmentedControl-D7-TfTie.js";
-import { t as Mu } from "./StatusPill-BP2K7-iT.js";
-import { a as Nu, i as Pu, n as Fu, o as Iu, r as Lu, t as Ru } from "./ChatSidePanelRegistry-BqcTDeRg.js";
-import { a as zu, i as Bu, n as Vu, r as Hu, t as Uu } from "./Tabs-NB2wBKIi.js";
-import { a as Wu, i as Gu, n as Ku, o as qu, r as Ju, t as Yu } from "./Avatar-DbK3VfHy.js";
-import { n as Xu, t as Zu } from "./FilterChip-BErHRkDQ.js";
-import { t as Qu } from "./SkeletonCard-BwQQFU7N.js";
-import { n as $u, t as ed } from "./VisuallyHidden-CVFiyXyk.js";
-import { t as td } from "./LiveRegion-DOMNUSPR.js";
-import { t as nd } from "./Switch-DPa1l17s.js";
-import { t as rd } from "./TagEditor-XwuN89pL.js";
-import { n as id, r as ad, t as od } from "./AssistantMark-YLL-wOZq.js";
-import { t as sd } from "./Textarea-6NQcyoDM.js";
-import { t as cd } from "./TitledFrame-Bi35FF7j.js";
-import { t as ld } from "./DotMeter-DmKV4V_H.js";
-import { t as ud } from "./StatusDot-Bewx0y-8.js";
-import { i as dd, n as fd, r as pd, t as md } from "./ChoiceList-Qy891ojp.js";
-import { n as hd, t as gd } from "./RovingToolbar-B_x_AoRy.js";
-import { t as _d } from "./InlineAlert-B5_UBjJE.js";
-import { t as vd } from "./CardHeader-D0uTaChf.js";
-import { n as yd, t as bd } from "./NumberInput-BPsqjYDZ.js";
-import { t as xd } from "./Breadcrumbs-Cb2y9ojr.js";
-import { _ as Sd, a as Cd, c as wd, d as Td, f as Ed, g as Dd, h as Od, i as kd, l as Ad, m as jd, n as Md, o as Nd, p as Pd, r as Fd, s as Id, t as Ld, u as Rd } from "./PageHeader-BGEPkVa1.js";
-import { t as zd } from "./ThinkingDots-Ck8weegX.js";
-import { $ as Bd, A as Vd, B as Hd, C as Ud, D as Wd, E as Gd, F as Kd, G as qd, H as Jd, I as Yd, J as Xd, K as Zd, L as Qd, M as $d, N as ef, O as tf, P as nf, Q as rf, R as af, S as of, T as sf, U as cf, V as lf, W as uf, X as df, Y as ff, Z as pf, _ as mf, a as hf, at as gf, b as _f, c as vf, d as yf, et as bf, f as xf, g as Sf, h as Cf, i as wf, it as Tf, j as Ef, k as Df, l as Of, m as kf, n as Af, o as jf, ot as Mf, p as Nf, q as Pf, r as Ff, rt as If, s as Lf, t as Rf, u as zf, v as Bf, w as Vf, x as Hf, y as Uf, z as Wf } from "./ChatPanel-DxtVsPAg.js";
-import { a as Gf, c as Kf, i as qf, n as Jf, o as Yf, r as Xf, s as Zf, t as Qf } from "./SidebarRow-DbMWF1i5.js";
-import { n as $f, t as ep } from "./LogStream-D9wW0f7_.js";
-import { t as tp } from "./RisingParticles-DwZukVgb.js";
-import { a as np, c as rp, i as ip, n as ap, o as op, r as sp, s as cp, t as lp } from "./backdropTone-CkHppJGf.js";
-import { a as up, i as dp, n as fp, o as pp, r as mp, s as hp, t as gp } from "./canvasPaneInset-CYNZYQM-.js";
-import { t as _p } from "./FollowUpChips-DMwS7M-A.js";
-import { t as vp } from "./PresenceAvatars-Bart4N1g.js";
-import { t as yp } from "./FileUploadDrop-Ct38sihe.js";
-import { t as bp } from "./Badge-D70_PJFh.js";
-import { t as xp } from "./ActivityFeed-mJrDbmUN.js";
-import { t as Sp } from "./useMeasuredWidth-CPuVmZN2.js";
-import { n as Cp, r as wp, t as Tp } from "./WorkArea-CzwISIL8.js";
-import { t as Ep } from "./InlinePlaceholder-CXgfNNGz.js";
-import { n as Dp, t as Op } from "./PopoverForm-CVTgk2w5.js";
-import { n as kp, r as Ap, t as jp } from "./FloatingPanel-DMzrngfC.js";
-import { a as Mp, i as Np, n as Pp, o as Fp, r as Ip, s as Lp, t as Rp } from "./VerdictChip-ChVLfD2C.js";
-import { t as zp } from "./MetaLine-DXvSUI51.js";
-import { t as Bp } from "./Checkbox-d83oaTYq.js";
-import { n as Vp, t as Hp } from "./FileKindMark-BABukr58.js";
-import { a as Up, i as Wp, n as Gp, r as Kp, t as qp } from "./DecisionPath-De7MR2MO.js";
-import { n as Jp, t as Yp } from "./ChangeReviewCard-Bo-iW2qL.js";
-import { a as Xp, n as Zp, r as Qp, t as $p } from "./ReactionPickerPopover-B5_Gpqbn.js";
-import { n as em } from "./useComputeProjects-ZSazDRet.js";
-import { n as tm, t as nm } from "./QuoteBlock-BsQl79Me.js";
-import { t as rm } from "./formatBytes-05ivRSJY.js";
-import { t as im } from "./ReactionsOverlay-p6VZEr4D.js";
-import { B as am, C as om, D as sm, E as cm, F as lm, I as um, L as dm, M as fm, N as pm, O as mm, P as hm, R as gm, S as _m, T as vm, V as ym, _ as bm, a as xm, b as Sm, c as Cm, d as wm, f as Tm, g as Em, h as Dm, i as Om, j as km, l as Am, m as jm, n as Mm, o as Nm, p as Pm, r as Fm, s as Im, t as Lm, u as Rm, v as zm, w as Bm, x as Vm, y as Hm, z as Um } from "./renderers-DilDvZay.js";
-import { $ as Wm, An as Gm, C as Km, Cn as qm, Dn as Jm, En as Ym, G as Xm, Gt as Zm, K as Qm, Ln as $m, Mn as eh, N as th, Nn as nh, Pn as rh, Rn as ih, S as ah, Tn as oh, W as sh, Wn as ch, _n as lh, a as uh, b as dh, bn as fh, ct as ph, dn as mh, et as hh, f as gh, fn as _h, gn as vh, i as yh, it as bh, j as xh, jn as Sh, kn as Ch, l as wh, m as Th, mn as Eh, n as Dh, p as Oh, pn as kh, r as Ah, rt as jh, st as Mh, t as Nh, vn as Ph, wn as Fh, x as Ih, xn as Lh, yn as Rh, zn as zh } from "./ProposedEditStrip-CTIxDYZL.js";
-import { n as Bh, r as Vh, t as Hh } from "./EventStreamContext-CLzG8O5_.js";
-import { B as Uh, G as Wh, I as Gh, K as Kh, L as qh, O as Jh, a as Yh, b as Xh, c as Zh, d as Qh, i as $h, l as eg, n as tg, o as ng, p as rg, r as ig, s as ag, t as og, v as sg, z as cg } from "./JsonPathInput-R7uXjxH2.js";
-import { n as lg, t as ug } from "./ObservabilityContext-DpoDrm3T.js";
-import { $ as dg, A as fg, B as pg, C as mg, D as hg, E as gg, F as _g, G as vg, H as yg, I as bg, J as xg, K as Sg, L as Cg, M as wg, N as Tg, O as Eg, P as Dg, Q as Og, R as kg, S as Ag, T as jg, U as Mg, V as Ng, W as Pg, X as Fg, Y as Ig, Z as Lg, _ as Rg, a as zg, at as Bg, b as Vg, c as Hg, d as Ug, et as Wg, f as Gg, g as Kg, h as qg, i as Jg, it as Yg, j as Xg, k as Zg, l as Qg, m as $g, n as e_, nt as t_, o as n_, ot as r_, p as i_, q as a_, r as o_, rt as s_, s as c_, st as l_, t as u_, tt as d_, u as f_, v as p_, w as m_, x as h_, y as g_, z as __ } from "./social-DnCb_PAb.js";
-import { a as v_, c as y_, d as b_, i as x_, l as S_, n as C_, o as w_, r as T_, s as E_, t as D_, u as O_ } from "./ConversationSurface-Cj2Jnjaj.js";
-import { a as k_, c as A_, i as j_, l as M_, n as N_, o as P_, r as F_, s as I_, t as L_ } from "./composerSendError-SAFwQ4Ay.js";
-import { $ as R_, A as z_, B as B_, C as V_, Ct as H_, D as U_, Dt as W_, E as G_, Et as K_, F as q_, G as J_, H as Y_, I as X_, J as Z_, K as Q_, L as $_, M as ev, N as tv, O as nv, Ot as rv, P as iv, Q as av, R as ov, S as sv, St as cv, T as lv, Tt as uv, U as dv, V as fv, W as pv, X as mv, Y as hv, Z as gv, _ as _v, _t as vv, a as yv, at as bv, b as xv, bt as Sv, c as Cv, ct as wv, d as Tv, dt as Ev, et as Dv, f as Ov, ft as kv, g as Av, gt as jv, h as Mv, ht as Nv, i as Pv, it as Fv, j as Iv, k as Lv, kt as Rv, l as zv, lt as Bv, m as Vv, mt as Hv, n as Uv, nt as Wv, o as Gv, ot as Kv, p as qv, pt as Jv, q as Yv, r as Xv, rt as Zv, s as Qv, st as $v, t as ey, tt as ty, u as ny, ut as ry, v as iy, vt as ay, w as oy, wt as sy, x as cy, xt as ly, y as uy, yt as dy, z as fy } from "./video-B7vb2PU9.js";
-import { $ as py, B as my, C as hy, D as gy, E as _y, F as vy, G as yy, I as by, J as xy, K as Sy, L as Cy, M as wy, N as Ty, O as Ey, P as Dy, Q as Oy, R as ky, S as Ay, T as jy, W as My, X as Ny, Y as Py, Z as Fy, _ as Iy, a as Ly, at as Ry, b as zy, c as By, ct as Vy, d as Hy, et as Uy, f as Wy, g as Gy, h as Ky, i as qy, it as Jy, j as Yy, k as Xy, l as Zy, lt as Qy, m as $y, n as eb, nt as tb, o as nb, ot as rb, p as ib, q as ab, r as ob, rt as sb, s as cb, st as lb, t as ub, tt as db, u as fb, v as pb, w as mb, x as hb, y as gb, z as _b } from "./BreakoutRoomsPanel-u6lPZX_P.js";
-import { n as vb, r as yb, t as bb } from "./RecordingConsentNotice-6xq0NdYE.js";
-import { A as xb, C as Sb, D as Cb, E as wb, O as Tb, S as Eb, T as Db, _ as Ob, a as kb, b as Ab, c as jb, d as Mb, f as Nb, g as Pb, h as Fb, i as Ib, k as Lb, l as Rb, m as zb, n as Bb, o as Vb, p as Hb, r as Ub, s as Wb, t as Gb, u as Kb, v as qb, w as Jb, x as Yb, y as Xb } from "./identity-CfyEL48J.js";
-import { $ as Zb, A as Qb, At as $b, B as ex, Bt as tx, C as nx, Ct as rx, D as ix, Dt as ax, E as ox, Et as sx, F as cx, Ft as lx, G as ux, Gt as dx, H as fx, Ht as px, I as mx, It as hx, J as gx, K as _x, L as vx, Lt as yx, M as bx, Mt as xx, N as Sx, Nt as Cx, O as wx, Ot as Tx, P as Ex, Pt as Dx, Q as Ox, R as kx, Rt as Ax, S as jx, St as Mx, T as Nx, Tt as Px, U as Fx, Ut as Ix, V as Lx, Vt as Rx, W as zx, Wt as Bx, X as Vx, Y as Hx, Z as Ux, _ as Wx, _t as Gx, a as Kx, at as qx, b as Jx, bt as Yx, c as Xx, ct as Zx, d as Qx, dt as $x, et as eS, f as tS, ft as nS, g as rS, gt as iS, h as aS, ht as oS, i as sS, it as cS, j as lS, jt as uS, k as dS, kt as fS, l as pS, lt as mS, m as hS, mt as gS, n as _S, nt as vS, o as K, ot as yS, p as bS, pt as xS, q as SS, r as CS, rt as wS, s as TS, st as ES, t as DS, tt as OS, u as kS, ut as AS, v as jS, vt as MS, w as NS, wt as PS, x as FS, xt as IS, y as LS, yt as RS, z as zS, zt as BS } from "./graph-BTTDRYIP.js";
-import { n as VS, t as HS } from "./WorkInspector-B7cERWZ7.js";
-import { a as US, i as WS, n as GS, r as KS, t as qS } from "./composerContext-BLn1-Nao.js";
-import { Suspense as JS, createContext as YS, lazy as XS, useCallback as q, useContext as ZS, useEffect as J, useId as QS, useMemo as $S, useRef as Y, useState as X } from "react";
-import { Fragment as eC, jsx as Z, jsxs as Q } from "react/jsx-runtime";
-import { Outlet as tC, useLocation as nC, useNavigate as rC } from "react-router";
+import { $ as Ro, A as zo, At as Bo, B as Vo, C as Ho, Ct as Uo, D as Wo, Dt as Go, E as Ko, Et as qo, F as Jo, Ft as Yo, G as Xo, H as Zo, I as Qo, It as $o, J as es, K as ts, L as ns, M as rs, Mt as is, N as as, Nt as os, O as ss, Ot as cs, P as ls, Pt as us, Q as ds, R as fs, S as ps, St as ms, T as hs, Tt as gs, U as _s, V as vs, W as ys, X as bs, Y as xs, Z as Ss, _ as Cs, _t as ws, a as Ts, at as Es, b as Ds, bt as Os, c as ks, ct as As, d as js, dt as Ms, et as Ns, f as Ps, ft as Fs, g as Is, gt as Ls, h as G, ht as Rs, i as zs, it as Bs, j as Vs, jt as Hs, k as Us, kt as Ws, l as Gs, lt as Ks, m as qs, mt as Js, n as Ys, nt as Xs, o as Zs, ot as Qs, p as $s, pt as ec, q as tc, r as nc, rt as rc, s as ic, st as ac, t as oc, tt as sc, u as cc, ut as lc, v as uc, vt as dc, w as fc, wt as pc, x as mc, xt as hc, y as gc, yt as _c, z as vc } from "./Icons-189DcrPS.js";
+import { _ as yc, a as bc, b as xc, c as Sc, d as Cc, g as wc, h as Tc, i as Ec, l as Dc, m as Oc, n as kc, o as Ac, p as jc, r as Mc, s as Nc, t as Pc, u as Fc, v as Ic, x as Lc, y as Rc } from "./MediaIcons-_ai5Til2.js";
+import { a as zc, c as Bc, i as Vc, n as Hc, o as Uc, r as Wc, s as Gc, t as Kc } from "./ErrorBoundary-C7ZlMvsc.js";
+import { t as qc } from "./Disclosure-DWuqY49y.js";
+import { t as Jc } from "./Banner-D4D3oJmY.js";
+import { n as Yc, r as Xc, t as Zc } from "./Chart-Dw5Lc9Le.js";
+import { n as Qc, t as $c } from "./Tooltip-Bx4hHU7Y.js";
+import { t as el } from "./SectionLabel-BcmPjgwG.js";
+import { n as tl, t as nl } from "./MarkdownView-sFXCkgue.js";
+import { t as rl } from "./Modal-C6NeESe8.js";
+import { i as il, n as al, r as ol, t as sl } from "./WorkflowStepper-Dh0YE3ry.js";
+import { t as cl } from "./ConfirmDialog-sl3ZUcBb.js";
+import { t as ll } from "./Input-CGBClXJ7.js";
+import { n as ul, t as dl } from "./Select-BaRPIyTU.js";
+import { a as fl, i as pl, n as ml, r as hl, t as gl } from "./InlinePopover-DdtJXDV7.js";
+import { t as _l } from "./FilterPopover-CNaKtCjA.js";
+import { t as vl } from "./FormField-CvTPNYK_.js";
+import { t as yl } from "./SearchInput-eFNVpwVZ.js";
+import { i as bl, n as xl, r as Sl, t as Cl } from "./Toolbar-HDtIb8XR.js";
+import { n as wl, r as Tl, t as El } from "./DataTable-Cee4fdZH.js";
+import { t as Dl } from "./KeyValue-DwmP3Ejt.js";
+import { t as Ol } from "./DropdownMenu-CQ3AyMmI.js";
+import { t as kl } from "./EmptyState-_WDGFWXI.js";
+import { t as Al } from "./ErrorState-B40eqNYZ.js";
+import { t as jl } from "./Link-Ck34hHmc.js";
+import { t as Ml } from "./Spinner-Ty671vKo.js";
+import { i as Nl, n as Pl, r as Fl, t as Il } from "./Drawer-DsboTWH9.js";
+import { t as Ll } from "./LoadingState-C5N6X2jX.js";
+import { a as Rl, i as zl, n as Bl, r as Vl, t as Hl } from "./Sparkline-dwUB7WVk.js";
+import { n as Ul } from "./imageMaxWidth-CoxKnqq_.js";
+import { n as Wl, t as Gl } from "./InlinePlaceholder-DmBCrUDF.js";
+import { t as Kl } from "./Slider-aS0j7v41.js";
+import { a as ql, c as Jl, d as Yl, f as Xl, i as Zl, l as Ql, n as $l, o as eu, r as tu, s as nu, t as ru, u as iu } from "./railType-D1hwPFZ-.js";
+import { t as au } from "./SegmentedControl-D7-TfTie.js";
+import { t as ou } from "./StatusPill-BP2K7-iT.js";
+import { C as su, T as cu, _ as lu, a as uu, b as du, c as fu, d as pu, f as mu, g as hu, h as gu, i as _u, l as vu, m as yu, n as bu, o as xu, p as Su, s as Cu, t as wu, u as Tu, v as Eu, w as Du, x as Ou, y as ku } from "./ActivityPanel-DEZm6DlD.js";
+import { a as Au, i as ju, n as Mu, o as Nu, r as Pu, t as Fu } from "./ChatSidePanelRegistry-DMbcGdlR.js";
+import { a as Iu, i as Lu, n as Ru, r as zu, t as Bu } from "./Tabs-Dv-J0lB-.js";
+import { a as Vu, i as Hu, n as Uu, o as Wu, r as Gu, t as Ku } from "./Avatar-DbK3VfHy.js";
+import { i as qu, n as Ju, r as Yu, t as Xu } from "./FloatingPanel-C8Mek1Gj.js";
+import { n as Zu, t as Qu } from "./FilterChip-BErHRkDQ.js";
+import { t as $u } from "./SkeletonCard-BwQQFU7N.js";
+import { n as ed, t as td } from "./VisuallyHidden-CVFiyXyk.js";
+import { t as nd } from "./LiveRegion-DOMNUSPR.js";
+import { t as rd } from "./Switch-DPa1l17s.js";
+import { t as id } from "./TagEditor-XwuN89pL.js";
+import { n as ad, r as od, t as sd } from "./AssistantMark-B8rPjsaP.js";
+import { t as cd } from "./Textarea-6NQcyoDM.js";
+import { t as ld } from "./TitledFrame-Bi35FF7j.js";
+import { t as ud } from "./DotMeter-DmKV4V_H.js";
+import { t as dd } from "./StatusDot-Bewx0y-8.js";
+import { i as fd, n as pd, r as md, t as hd } from "./ChoiceList-Qy891ojp.js";
+import { n as gd, t as _d } from "./RovingToolbar-B_x_AoRy.js";
+import { t as vd } from "./InlineAlert-B5_UBjJE.js";
+import { t as yd } from "./CardHeader-D0uTaChf.js";
+import { n as bd, t as xd } from "./NumberInput-BPsqjYDZ.js";
+import { t as Sd } from "./Breadcrumbs-Cb2y9ojr.js";
+import { _ as Cd, a as wd, c as Td, d as Ed, f as Dd, g as Od, h as kd, i as Ad, l as jd, m as Md, n as Nd, o as Pd, p as Fd, r as Id, s as Ld, t as Rd, u as zd } from "./PageHeader-BcFFfUBq.js";
+import { t as Bd } from "./ThinkingDots-Ck8weegX.js";
+import { $ as Vd, A as Hd, B as Ud, C as Wd, D as Gd, E as Kd, F as qd, G as Jd, H as Yd, I as Xd, J as Zd, K as Qd, L as $d, M as ef, N as tf, O as nf, P as rf, Q as af, R as of, S as sf, T as cf, U as lf, V as uf, W as df, X as ff, Y as pf, Z as mf, _ as hf, a as gf, at as _f, b as vf, c as yf, d as bf, et as xf, f as Sf, g as Cf, h as wf, i as Tf, it as Ef, j as Df, k as Of, l as kf, m as Af, n as jf, o as Mf, ot as Nf, p as Pf, q as Ff, r as If, rt as Lf, s as Rf, t as zf, u as Bf, v as Vf, w as Hf, x as Uf, y as Wf, z as Gf } from "./ChatPanel-C0I-z6Eq.js";
+import { a as Kf, c as qf, i as Jf, n as Yf, o as Xf, r as Zf, s as Qf, t as $f } from "./SidebarRow-C7R08B-v.js";
+import { n as ep, t as tp } from "./LogStream-D9wW0f7_.js";
+import { t as np } from "./RisingParticles-DwZukVgb.js";
+import { a as rp, c as ip, i as ap, n as op, o as sp, r as cp, s as lp, t as up } from "./backdropTone-CkHppJGf.js";
+import { a as dp, i as fp, n as pp, o as mp, r as hp, s as gp, t as _p } from "./canvasPaneInset-CYNZYQM-.js";
+import { a as vp, n as yp, r as bp, s as xp, t as Sp } from "./EstimateRow-DJ0DYcT0.js";
+import { t as Cp } from "./FollowUpChips-DMwS7M-A.js";
+import { t as wp } from "./PresenceAvatars-Bart4N1g.js";
+import { t as Tp } from "./FileUploadDrop-CPvtygha.js";
+import { t as Ep } from "./Badge-D70_PJFh.js";
+import { t as Dp } from "./ActivityFeed-mJrDbmUN.js";
+import { t as Op } from "./useMeasuredWidth-FhmK_jA-.js";
+import { n as kp, r as Ap, t as jp } from "./WorkArea-CzwISIL8.js";
+import { n as Mp, t as Np } from "./PopoverForm-CVTgk2w5.js";
+import { a as Pp, i as Fp, n as Ip, o as Lp, r as Rp, s as zp, t as Bp } from "./VerdictChip-ChVLfD2C.js";
+import { t as Vp } from "./MetaLine-DXvSUI51.js";
+import { t as Hp } from "./Checkbox-d83oaTYq.js";
+import { n as Up, t as Wp } from "./FileKindMark-BdGC5Jvl.js";
+import { a as Gp, i as Kp, n as qp, r as Jp, t as Yp } from "./DecisionPath-Bg4lkRk7.js";
+import { n as Xp, t as Zp } from "./ChangeReviewCard-Bo-iW2qL.js";
+import { a as Qp, n as $p, r as em, t as tm } from "./ReactionPickerPopover-B5_Gpqbn.js";
+import { n as nm } from "./useComputeProjects-ZSazDRet.js";
+import { n as rm, t as im } from "./QuoteBlock-BsQl79Me.js";
+import { t as am } from "./formatBytes-05ivRSJY.js";
+import { t as om } from "./ReactionsOverlay-p6VZEr4D.js";
+import { B as sm, C as cm, D as lm, E as um, F as dm, I as fm, L as pm, M as mm, N as hm, O as gm, P as _m, R as vm, S as ym, T as bm, V as xm, _ as Sm, a as Cm, b as wm, c as Tm, d as Em, f as Dm, g as Om, h as km, i as Am, j as jm, l as Mm, m as Nm, n as Pm, o as Fm, p as Im, r as Lm, s as Rm, t as zm, u as Bm, v as Vm, w as Hm, x as Um, y as Wm, z as Gm } from "./renderers-DilDvZay.js";
+import { $ as Km, An as qm, C as Jm, Cn as Ym, Dn as Xm, En as Zm, G as Qm, Gt as $m, K as eh, Ln as th, Mn as nh, N as rh, Nn as ih, Pn as ah, Rn as oh, S as sh, Tn as ch, W as lh, Wn as uh, _n as dh, a as fh, b as ph, bn as mh, ct as hh, dn as gh, et as _h, f as vh, fn as yh, gn as bh, i as xh, it as Sh, j as Ch, jn as wh, kn as Th, l as Eh, m as Dh, mn as Oh, n as kh, p as Ah, pn as jh, r as Mh, rt as Nh, st as Ph, t as Fh, vn as Ih, wn as Lh, x as Rh, xn as zh, yn as Bh, zn as Vh } from "./ProposedEditStrip-DJjfroDR.js";
+import { n as Hh, r as Uh, t as Wh } from "./EventStreamContext-CLzG8O5_.js";
+import { B as Gh, G as Kh, I as qh, K as Jh, L as Yh, O as Xh, a as Zh, b as Qh, c as $h, d as eg, i as tg, l as ng, n as rg, o as ig, p as ag, r as og, s as sg, t as cg, v as lg, z as ug } from "./JsonPathInput-R7uXjxH2.js";
+import { n as dg, t as fg } from "./ObservabilityContext-DpoDrm3T.js";
+import { $ as pg, A as mg, B as hg, C as gg, D as _g, E as vg, F as yg, G as bg, H as xg, I as Sg, J as Cg, K as wg, L as Tg, M as Eg, N as Dg, O as Og, P as kg, Q as Ag, R as jg, S as Mg, T as Ng, U as Pg, V as Fg, W as Ig, X as Lg, Y as Rg, Z as zg, _ as Bg, a as Vg, at as Hg, b as Ug, c as Wg, d as Gg, et as Kg, f as qg, g as Jg, h as Yg, i as Xg, it as Zg, j as Qg, k as $g, l as e_, m as t_, n as n_, nt as r_, o as i_, ot as a_, p as o_, q as s_, r as c_, rt as l_, s as u_, st as d_, t as f_, tt as p_, u as m_, v as h_, w as g_, x as __, y as v_, z as y_ } from "./social-DIicd1SY.js";
+import { a as b_, c as x_, d as S_, i as C_, l as w_, n as T_, o as E_, r as D_, s as O_, t as k_, u as A_ } from "./ConversationSurface-W5fRzPyx.js";
+import { a as j_, c as M_, i as N_, l as P_, n as F_, o as I_, r as L_, s as R_, t as z_ } from "./composerSendError-Bk8FZwIC.js";
+import { $ as B_, A as V_, B as H_, C as U_, Ct as W_, D as G_, Dt as K_, E as q_, Et as J_, F as Y_, G as X_, H as Z_, I as Q_, J as $_, K as ev, L as tv, M as nv, N as rv, O as iv, Ot as av, P as ov, Q as sv, R as cv, S as lv, St as uv, T as dv, Tt as fv, U as pv, V as mv, W as hv, X as gv, Y as _v, Z as vv, _ as yv, _t as bv, a as xv, at as Sv, b as Cv, bt as wv, c as Tv, ct as Ev, d as Dv, dt as Ov, et as kv, f as Av, ft as jv, g as Mv, gt as Nv, h as Pv, ht as Fv, i as Iv, it as Lv, j as Rv, k as zv, kt as Bv, l as Vv, lt as Hv, m as Uv, mt as Wv, n as Gv, nt as Kv, o as qv, ot as Jv, p as Yv, pt as Xv, q as Zv, r as Qv, rt as $v, s as ey, st as ty, t as ny, tt as ry, u as iy, ut as ay, v as oy, vt as sy, w as cy, wt as ly, x as uy, xt as dy, y as fy, yt as py, z as my } from "./video-DdqhGIUY.js";
+import { $ as hy, B as gy, C as _y, D as vy, E as yy, F as by, G as xy, I as Sy, J as Cy, K as wy, L as Ty, M as Ey, N as Dy, O as Oy, P as ky, Q as Ay, R as jy, S as My, T as Ny, W as Py, X as Fy, Y as Iy, Z as Ly, _ as Ry, a as zy, at as By, b as Vy, c as Hy, ct as Uy, d as Wy, et as Gy, f as Ky, g as qy, h as Jy, i as Yy, it as Xy, j as Zy, k as Qy, l as $y, lt as eb, m as tb, n as nb, nt as rb, o as ib, ot as ab, p as ob, q as sb, r as cb, rt as lb, s as ub, st as db, t as fb, tt as pb, u as mb, v as hb, w as gb, x as _b, y as vb, z as yb } from "./BreakoutRoomsPanel-CRHsUp-9.js";
+import { n as bb, r as xb, t as Sb } from "./RecordingConsentNotice-mXSu-UE_.js";
+import { A as Cb, C as wb, D as Tb, E as Eb, O as Db, S as Ob, T as kb, _ as Ab, a as jb, b as Mb, c as Nb, d as Pb, f as Fb, g as Ib, h as Lb, i as Rb, k as zb, l as Bb, m as Vb, n as Hb, o as Ub, p as Wb, r as Gb, s as Kb, t as qb, u as Jb, v as Yb, w as Xb, x as Zb, y as Qb } from "./identity-Qg62w-0e.js";
+import { $ as $b, A as ex, At as tx, B as nx, Bt as rx, C as ix, Ct as ax, D as ox, Dt as sx, E as cx, Et as lx, F as ux, Ft as dx, G as fx, Gt as px, H as mx, Ht as hx, I as gx, It as _x, J as vx, K as yx, L as bx, Lt as xx, M as Sx, Mt as Cx, N as wx, Nt as Tx, O as Ex, Ot as Dx, P as Ox, Pt as kx, Q as Ax, R as jx, Rt as Mx, S as Nx, St as Px, T as Fx, Tt as Ix, U as Lx, Ut as Rx, V as zx, Vt as Bx, W as Vx, Wt as Hx, X as Ux, Y as Wx, Z as Gx, _ as Kx, _t as qx, a as Jx, at as Yx, b as Xx, bt as Zx, c as Qx, ct as $x, d as eS, dt as tS, et as nS, f as rS, ft as iS, g as aS, gt as oS, h as sS, ht as cS, i as lS, it as uS, j as dS, jt as fS, k as pS, kt as mS, l as hS, lt as gS, m as _S, mt as vS, n as yS, nt as bS, o as K, ot as xS, p as SS, pt as CS, q as wS, r as TS, rt as ES, s as DS, st as OS, t as kS, tt as AS, u as jS, ut as MS, v as NS, vt as PS, w as FS, wt as IS, x as LS, xt as RS, y as zS, yt as BS, z as VS, zt as HS } from "./graph-BP57pJmo.js";
+import { n as US, t as WS } from "./WorkInspector-B7cERWZ7.js";
+import { a as GS, i as KS, n as qS, r as JS, t as YS } from "./composerContext-BLn1-Nao.js";
+import { Suspense as XS, createContext as ZS, lazy as QS, useCallback as q, useContext as $S, useEffect as J, useId as eC, useMemo as tC, useRef as Y, useState as X } from "react";
+import { Fragment as nC, jsx as Z, jsxs as Q } from "react/jsx-runtime";
+import { Outlet as rC, useLocation as iC, useNavigate as aC } from "react-router";
 //#region src/contexts/ThemeContext.tsx
-var iC = YS({
+var oC = ZS({
 	theme: "light",
 	toggleTheme: () => {}
-}), aC = "wsg-theme";
-function oC({ children: e }) {
+}), sC = "wsg-theme";
+function cC({ children: e }) {
 	let [t, n] = X(() => {
 		try {
-			let e = localStorage.getItem(aC);
+			let e = localStorage.getItem(sC);
 			if (e === "dark" || e === "light") return e;
 		} catch {}
 		return "light";
 	});
 	J(() => {
 		try {
-			localStorage.setItem(aC, t);
+			localStorage.setItem(sC, t);
 		} catch {}
 		document.documentElement.setAttribute("data-theme", t);
 	}, [t]);
 	let r = q(() => {
 		n((e) => e === "light" ? "dark" : "light");
-	}, []), i = $S(() => ({
+	}, []), i = tC(() => ({
 		theme: t,
 		toggleTheme: r
 	}), [t, r]);
-	return /* @__PURE__ */ Z(iC.Provider, {
+	return /* @__PURE__ */ Z(oC.Provider, {
 		value: i,
 		children: e
 	});
 }
-function sC() {
-	return ZS(iC);
+function lC() {
+	return $S(oC);
 }
 //#endregion
 //#region src/theme/shadows.ts
-var cC = {
+var uC = {
 	sm: "0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.08)",
 	md: "0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06)",
 	lg: "0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05)",
 	xl: "0 20px 25px rgba(0,0,0,0.15), 0 10px 10px rgba(0,0,0,0.04)"
-}, lC = {
+}, dC = {
 	sticky: 20,
 	dropdown: 50,
 	modal: 100,
 	toast: 200
-}, uC = {
+}, fC = {
 	"doc.finalize": "document.finalize",
 	"doc.comment": "document.comment",
 	"doc.add_item": "document.submit"
-}, dC = 500;
-function fC(e) {
-	let { triggerRun: t } = rg(), n = Y(null), r = Y(!1), i = Y(/* @__PURE__ */ new Map());
+}, pC = 500;
+function mC(e) {
+	let { triggerRun: t } = ag(), n = Y(null), r = Y(!1), i = Y(/* @__PURE__ */ new Map());
 	J(() => {
 		if (e.length === 0) return;
 		if (!r.current) {
@@ -198,16 +199,16 @@ function fC(e) {
 		}
 		if (a.length === 0) return;
 		n.current = e[0].id, a.reverse();
-		let o = Gh().filter((e) => e.status === "published").map((e) => qh(e.id)).filter((e) => e !== null);
+		let o = qh().filter((e) => e.status === "published").map((e) => Yh(e.id)).filter((e) => e !== null);
 		for (let e of a) {
-			let n = uC[e.eventType];
+			let n = fC[e.eventType];
 			if (!n) continue;
 			let r = e.detail ?? {}, a = typeof r.documentId == "string" ? r.documentId : void 0, s = typeof r.documentTypeId == "string" ? r.documentTypeId : void 0;
 			for (let r of o) {
 				let o = r.triggerBinding;
 				if (!o || o.event !== n || o.documentTypeId && o.documentTypeId !== s) continue;
 				let c = Date.now();
-				if (c - (i.current.get(r.id) ?? 0) < dC) continue;
+				if (c - (i.current.get(r.id) ?? 0) < pC) continue;
 				i.current.set(r.id, c);
 				let l = {
 					event: n,
@@ -224,19 +225,19 @@ function fC(e) {
 }
 //#endregion
 //#region src/components/pipelines/hooks/useWebhookTriggers.ts
-var pC = 500;
-function mC() {
-	let { triggerRun: e } = rg(), t = Y(/* @__PURE__ */ new Map());
-	Bh("pipeline.webhook.triggered", (n) => {
+var hC = 500;
+function gC() {
+	let { triggerRun: e } = ag(), t = Y(/* @__PURE__ */ new Map());
+	Hh("pipeline.webhook.triggered", (n) => {
 		let r = n && typeof n == "object" && "webhookPath" in n ? n : n.payload;
 		if (!r || typeof r.webhookPath != "string") return;
 		let i = r.webhookPath, a = Date.now();
-		if (a - (t.current.get(i) ?? 0) < pC) return;
+		if (a - (t.current.get(i) ?? 0) < hC) return;
 		t.current.set(i, a);
-		let o = Gh();
+		let o = qh();
 		for (let t of o) {
 			if (t.status !== "published") continue;
-			let n = qh(t.id);
+			let n = Yh(t.id);
 			if (!n) continue;
 			let a = n.triggerBinding;
 			a && a.event === "webhook" && a.webhookPath === i && e(n.id, {
@@ -252,13 +253,13 @@ function mC() {
 }
 //#endregion
 //#region src/components/pipelines/hooks/usePipelineActivityRelay.ts
-var hC = /* @__PURE__ */ new Set([
+var _C = /* @__PURE__ */ new Set([
 	"pipeline.run.started",
 	"pipeline.run.completed",
 	"pipeline.run.failed",
 	"pipeline.approval.requested"
 ]);
-function gC(e, t) {
+function vC(e, t) {
 	let n = t;
 	if (!n) return null;
 	switch (e) {
@@ -295,20 +296,20 @@ function gC(e, t) {
 		default: return null;
 	}
 }
-function _C(e) {
-	let { subscribe: t } = Vh(), n = Y(e);
+function yC(e) {
+	let { subscribe: t } = Uh(), n = Y(e);
 	J(() => {
 		n.current = e;
 	}, [e]), J(() => t("*", (e) => {
 		let t = e, r = t.eventType;
-		if (!hC.has(r)) return;
-		let i = gC(r, t.payload);
+		if (!_C.has(r)) return;
+		let i = vC(r, t.payload);
 		i && n.current(r, i);
 	}), [t]);
 }
 //#endregion
 //#region src/components/observability/hooks/useAlertToasts.ts
-var vC = {
+var bC = {
 	info: {
 		type: "info",
 		durationMs: 4e3
@@ -326,19 +327,19 @@ var vC = {
 		durationMs: 1e4
 	}
 };
-function yC(e, t) {
+function xC(e, t) {
 	return `${e}:${t}`;
 }
-function bC() {
-	let { dashboard: e } = lg(), { toast: t } = mt(), n = rC(), r = Y(/* @__PURE__ */ new Set());
+function SC() {
+	let { dashboard: e } = dg(), { toast: t } = mt(), n = aC(), r = Y(/* @__PURE__ */ new Set());
 	J(() => {
 		if (!e) return;
 		let i = Array.isArray(e.alerts) ? e.alerts : [], a = /* @__PURE__ */ new Set();
 		for (let e of i) {
 			if (!e) continue;
-			let i = yC(e.severity, e.message);
+			let i = xC(e.severity, e.message);
 			if (a.add(i), r.current.has(i)) continue;
-			let o = vC[e.severity] ?? vC.error, s = {
+			let o = bC[e.severity] ?? bC.error, s = {
 				type: o.type,
 				durationMs: o.durationMs
 			};
@@ -353,8 +354,8 @@ function bC() {
 }
 //#endregion
 //#region src/components/layout/AppLayout.tsx
-var xC = XS(() => import("./DocumentEditorPage-ezZlGEu7.js").then((e) => e.n));
-function SC({ notifications: e, onDismiss: t, onClick: n }) {
+var CC = QS(() => import("./DocumentEditorPage-CjvzpHL1.js").then((e) => e.n));
+function wC({ notifications: e, onDismiss: t, onClick: n }) {
 	if (e.length === 0) return null;
 	let r = (e) => (e.type === "mention" || e.type === "assignment") && !!e.sectionId;
 	return /* @__PURE__ */ Z("div", {
@@ -380,15 +381,15 @@ function SC({ notifications: e, onDismiss: t, onClick: n }) {
 		}, e.id))
 	});
 }
-function CC(e) {
-	let t = sg();
-	return /* @__PURE__ */ Z(Hh, {
+function TC(e) {
+	let t = lg();
+	return /* @__PURE__ */ Z(Wh, {
 		channelTransport: t,
-		children: /* @__PURE__ */ Z(Qh, { children: /* @__PURE__ */ Z(ug, { children: /* @__PURE__ */ Z(wC, { ...e }) }) })
+		children: /* @__PURE__ */ Z(eg, { children: /* @__PURE__ */ Z(fg, { children: /* @__PURE__ */ Z(EC, { ...e }) }) })
 	});
 }
-function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReactions: r, logEntries: i, errors: a, lastError: o, activityEvents: s, activityPublish: c, defaultSidebarOpen: l = !0, identity: u, presenceUsers: d }) {
-	let { connectionState: f, sendMessage: p, onMessage: m, ws: h, clientId: g, sessionToken: _ } = Xe(), ee = Se(), v = u ?? ee, y = v?.userId ?? "", b = v?.displayName ?? "", ne = v?.userEmail ?? null, re = v?.idToken ?? null, ie = v?.onSignOut ?? (() => {}), ae = $t(), oe = d ?? ae?.presenceUsers ?? [], se = ae?.currentClientId ?? null, x = rC(), S = nC(), ce = ve(), { toast: le } = mt(), fe = Mt(n), pe = Y(null);
+function EC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReactions: r, logEntries: i, errors: a, lastError: o, activityEvents: s, activityPublish: c, defaultSidebarOpen: l = !0, identity: u, presenceUsers: d }) {
+	let { connectionState: f, sendMessage: p, onMessage: m, ws: h, clientId: g, sessionToken: _ } = Xe(), ee = Se(), v = u ?? ee, y = v?.userId ?? "", b = v?.displayName ?? "", ne = v?.userEmail ?? null, re = v?.idToken ?? null, ie = v?.onSignOut ?? (() => {}), ae = $t(), oe = d ?? ae?.presenceUsers ?? [], se = ae?.currentClientId ?? null, x = aC(), S = iC(), ce = ve(), { toast: le } = mt(), fe = Mt(n), pe = Y(null);
 	J(() => {
 		let e = o ? `${o.code}@${o.timestamp}` : null;
 		o?.code === "RECONNECT_EXHAUSTED" && pe.current !== e && le(o.message, {
@@ -411,20 +412,20 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 	}), [De, Oe] = X([]);
 	J(() => {
 		let e = !1;
-		return Jh().then((t) => {
+		return Xh().then((t) => {
 			e || Oe(t);
 		}), () => {
 			e = !0;
 		};
-	}, []), fC(s), mC();
-	let { dispatchEnvelope: ke } = Vh();
-	Xh({
+	}, []), mC(s), gC();
+	let { dispatchEnvelope: ke } = Uh();
+	Qh({
 		channel: "pipeline:all",
 		onEvent: (e) => ke(e),
 		enabled: !0
 	});
-	let Ae = eg().length;
-	_C(c), bC();
+	let Ae = ng().length;
+	yC(c), SC();
 	let [A, j] = X([]), je = Y(w);
 	J(() => {
 		je.current = w;
@@ -528,8 +529,8 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 	return /* @__PURE__ */ Q("div", {
 		className: "relative min-h-screen font-sans bg-surface-panel",
 		children: [
-			/* @__PURE__ */ Z(im, { reactions: r }),
-			/* @__PURE__ */ Z(SC, {
+			/* @__PURE__ */ Z(om, { reactions: r }),
+			/* @__PURE__ */ Z(wC, {
 				notifications: A,
 				onDismiss: Fe,
 				onClick: Ie
@@ -543,7 +544,7 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 					}),
 					/* @__PURE__ */ Q("div", {
 						className: "flex items-center gap-4 flex-1 justify-center",
-						children: [/* @__PURE__ */ Z(Xa, { state: f }), /* @__PURE__ */ Z("span", {
+						children: [/* @__PURE__ */ Z(Ya, { state: f }), /* @__PURE__ */ Z("span", {
 							className: "text-sm text-neutral font-mono bg-surface-hover border border-border rounded-md px-2.5 py-1",
 							children: k.find((e) => e.roomId === w)?.name ?? e
 						})]
@@ -574,7 +575,7 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 									"aria-label": "Open app menu",
 									"aria-haspopup": "menu",
 									"aria-expanded": T,
-									children: /* @__PURE__ */ Z(es, { size: 18 })
+									children: /* @__PURE__ */ Z(tc, { size: 18 })
 								}), T && /* @__PURE__ */ Q("div", {
 									"data-testid": "app-menu",
 									className: "absolute top-[calc(100%+6px)] right-0 bg-surface border border-border rounded-lg shadow-md z-[100] min-w-[180px] overflow-hidden",
@@ -589,7 +590,7 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 												x("/document-types"), E(!1);
 											},
 											className: F(C === "doc-types"),
-											children: [/* @__PURE__ */ Z(Uo, {}), "Document Types"]
+											children: [/* @__PURE__ */ Z(Ho, {}), "Document Types"]
 										}),
 										/* @__PURE__ */ Q("button", {
 											"data-ui-part": "",
@@ -597,7 +598,7 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 												x("/field-types"), E(!1);
 											},
 											className: F(C === "field-types"),
-											children: [/* @__PURE__ */ Z(cc, {}), "Data Types"]
+											children: [/* @__PURE__ */ Z(Ms, {}), "Data Types"]
 										}),
 										/* @__PURE__ */ Z("div", { className: "border-t border-surface-hover my-1" }),
 										/* @__PURE__ */ Z("div", {
@@ -610,7 +611,7 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 												x("/pipelines"), E(!1);
 											},
 											className: F(C === "pipelines"),
-											children: [/* @__PURE__ */ Z(Ws, {}), "Pipelines"]
+											children: [/* @__PURE__ */ Z(Gs, {}), "Pipelines"]
 										}),
 										/* @__PURE__ */ Q("button", {
 											"data-ui-part": "",
@@ -618,7 +619,7 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 												x("/observability"), E(!1);
 											},
 											className: F(C === "observability"),
-											children: [/* @__PURE__ */ Z(ac, {}), "Observability"]
+											children: [/* @__PURE__ */ Z(oc, {}), "Observability"]
 										}),
 										/* @__PURE__ */ Z("div", { className: "border-t border-surface-hover my-1" }),
 										/* @__PURE__ */ Z("div", {
@@ -631,7 +632,7 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 												x("/dashboard"), E(!1);
 											},
 											className: F(C === "dashboard"),
-											children: [/* @__PURE__ */ Z(As, {}), "Live Activity"]
+											children: [/* @__PURE__ */ Z(js, {}), "Live Activity"]
 										}),
 										/* @__PURE__ */ Z("div", { className: "border-t border-surface-hover my-1" }),
 										/* @__PURE__ */ Z("div", {
@@ -644,7 +645,7 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 												he((e) => !e), E(!1);
 											},
 											className: F(me),
-											children: [/* @__PURE__ */ Z(lc, {}), "Dev Tools"]
+											children: [/* @__PURE__ */ Z(uc, {}), "Dev Tools"]
 										})
 									]
 								})]
@@ -662,7 +663,7 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 						width: we,
 						padding: O ? "1rem" : "0.5rem 0"
 					},
-					children: O ? /* @__PURE__ */ Z(_a, {
+					children: O ? /* @__PURE__ */ Z(ga, {
 						connectionState: f,
 						onDisconnect: t,
 						onReconnect: n,
@@ -680,7 +681,7 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 						onOpenPipeline: (e) => x(`/pipelines/${e}`),
 						onSeeAllPipelines: () => x("/pipelines"),
 						videoSlot: D ? /* @__PURE__ */ Z("div", { id: "sidebar-video-slot" }) : void 0
-					}) : /* @__PURE__ */ Z(ki, {
+					}) : /* @__PURE__ */ Z(Oi, {
 						connectionState: f,
 						onExpand: () => Re(!0),
 						onPipelines: () => x("/pipelines"),
@@ -899,24 +900,24 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 						})(),
 						/* @__PURE__ */ Q("div", {
 							className: "px-8 pt-4 pb-6 flex flex-col gap-4 flex-1 min-h-0",
-							children: [/* @__PURE__ */ Z(ja, { health: ce }), /* @__PURE__ */ Z(Gc, {
+							children: [/* @__PURE__ */ Z(Aa, { health: ce }), /* @__PURE__ */ Z(Kc, {
 								name: "RouteContent",
-								children: /* @__PURE__ */ Z(JS, {
+								children: /* @__PURE__ */ Z(XS, {
 									fallback: /* @__PURE__ */ Z("div", { children: "Loading..." }),
-									children: /* @__PURE__ */ Z(tC, { context: {
+									children: /* @__PURE__ */ Z(rC, { context: {
 										dockedVideoDocId: D,
 										setDockedVideoDocId: xe
 									} })
 								})
 							})]
 						}),
-						D && S.pathname !== `/documents/${D}` && /* @__PURE__ */ Z(Gc, {
+						D && S.pathname !== `/documents/${D}` && /* @__PURE__ */ Z(Kc, {
 							name: "DockedVideoEditor",
-							children: /* @__PURE__ */ Z(JS, {
+							children: /* @__PURE__ */ Z(XS, {
 								fallback: /* @__PURE__ */ Z("div", { children: "Loading..." }),
 								children: /* @__PURE__ */ Z("div", {
 									className: "hidden",
-									children: /* @__PURE__ */ Z(xC, {
+									children: /* @__PURE__ */ Z(CC, {
 										documentId: D,
 										ws: h,
 										userId: y,
@@ -951,9 +952,9 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 				}), /* @__PURE__ */ Q("div", {
 					className: "flex-1 overflow-auto p-4",
 					children: [
-						/* @__PURE__ */ Z(no, { error: o }),
-						/* @__PURE__ */ Z(pa, { errors: a }),
-						/* @__PURE__ */ Z(Ka, { entries: i }),
+						/* @__PURE__ */ Z(to, { error: o }),
+						/* @__PURE__ */ Z(fa, { errors: a }),
+						/* @__PURE__ */ Z(Ga, { entries: i }),
 						/* @__PURE__ */ Q("div", {
 							className: "text-xs text-text-tertiary font-mono mt-2",
 							children: [
@@ -966,7 +967,7 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 					]
 				})]
 			}),
-			/* @__PURE__ */ Z(ch, {
+			/* @__PURE__ */ Z(uh, {
 				open: ge,
 				onClose: () => _e(!1),
 				onCreate: (e) => {
@@ -982,9 +983,9 @@ function wC({ currentChannel: e, onDisconnect: t, onReconnect: n, activeReaction
 }
 //#endregion
 //#region src/components/search/RecordResultList.tsx
-var TC = (e) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
-function EC({ group: e }) {
-	let t = `See all ${e.count}`, n = /* @__PURE__ */ Q(eC, { children: [t, /* @__PURE__ */ Z(Js, {
+var DC = (e) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+function OC({ group: e }) {
+	let t = `See all ${e.count}`, n = /* @__PURE__ */ Q(nC, { children: [t, /* @__PURE__ */ Z(Ys, {
 		size: 14,
 		"aria-hidden": !0
 	})] });
@@ -992,7 +993,7 @@ function EC({ group: e }) {
 		href: H(e.seeAllHref) ?? void 0,
 		className: "inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline",
 		onClick: (t) => {
-			e.onSeeAll && TC(t) && (t.preventDefault(), e.onSeeAll());
+			e.onSeeAll && DC(t) && (t.preventDefault(), e.onSeeAll());
 		},
 		children: n
 	}) : e.onSeeAll ? /* @__PURE__ */ Z(R, {
@@ -1003,7 +1004,7 @@ function EC({ group: e }) {
 		children: n
 	}) : null;
 }
-function DC({ group: e, onToggleGroup: t }) {
+function kC({ group: e, onToggleGroup: t }) {
 	let n = e.count > e.records.length && !e.collapsed, r = /* @__PURE__ */ Q(B, {
 		gap: "sm",
 		align: "baseline",
@@ -1044,7 +1045,7 @@ function DC({ group: e, onToggleGroup: t }) {
 			"aria-label": `Show ${e.label}`,
 			className: "inline-flex items-center text-text-secondary hover:text-text-primary",
 			onClick: (t) => {
-				e.onSeeAll && TC(t) && (t.preventDefault(), e.onSeeAll());
+				e.onSeeAll && DC(t) && (t.preventDefault(), e.onSeeAll());
 			},
 			children: /* @__PURE__ */ Z(G, {
 				size: 14,
@@ -1077,12 +1078,12 @@ function DC({ group: e, onToggleGroup: t }) {
 		align: "center",
 		className: "min-h-9 py-1",
 		wrap: !1,
-		children: [i, n && /* @__PURE__ */ Z(EC, { group: e })]
+		children: [i, n && /* @__PURE__ */ Z(OC, { group: e })]
 	});
 }
-function OC({ record: e, selected: t, terms: n, onToggleSelect: r, onOpen: i, openLabel: a }) {
+function AC({ record: e, selected: t, terms: n, onToggleSelect: r, onOpen: i, openLabel: a }) {
 	let o = e.highlights?.length ? [...n, ...e.highlights] : n, s = [e.subtitle, e.matchReason].filter(Boolean), c = a?.(e), l = (t) => {
-		t.stopPropagation(), TC(t) && (t.preventDefault(), i(e));
+		t.stopPropagation(), DC(t) && (t.preventDefault(), i(e));
 	};
 	return /* @__PURE__ */ Q("li", {
 		className: L("group flex cursor-pointer items-start gap-3 border-b border-border px-2 py-3 last:border-b-0 hover:bg-surface-hover", t && "bg-primary/5 hover:bg-primary/10"),
@@ -1093,13 +1094,13 @@ function OC({ record: e, selected: t, terms: n, onToggleSelect: r, onOpen: i, op
 			/* @__PURE__ */ Z("span", {
 				className: "flex h-8 items-center",
 				onClick: (e) => e.stopPropagation(),
-				children: /* @__PURE__ */ Z(Bp, {
+				children: /* @__PURE__ */ Z(Hp, {
 					checked: t,
 					onChange: () => r(e),
 					"aria-label": `Select ${e.title}`
 				})
 			}),
-			/* @__PURE__ */ Z(sS, { record: e }),
+			/* @__PURE__ */ Z(lS, { record: e }),
 			/* @__PURE__ */ Q(z, {
 				gap: "none",
 				className: "min-w-0 flex-1",
@@ -1108,12 +1109,12 @@ function OC({ record: e, selected: t, terms: n, onToggleSelect: r, onOpen: i, op
 						href: H(e.href) ?? void 0,
 						onClick: l,
 						className: "truncate text-sm font-medium text-text-primary hover:text-primary",
-						children: /* @__PURE__ */ Z(Vi, {
+						children: /* @__PURE__ */ Z(Bi, {
 							text: e.title,
 							terms: o
 						})
 					}),
-					e.description && /* @__PURE__ */ Z(Vi, {
+					e.description && /* @__PURE__ */ Z(Bi, {
 						text: e.description,
 						terms: o,
 						className: "mt-0.5 line-clamp-2 text-sm text-text-secondary"
@@ -1124,7 +1125,7 @@ function OC({ record: e, selected: t, terms: n, onToggleSelect: r, onOpen: i, op
 					})
 				]
 			}),
-			e.status && /* @__PURE__ */ Z(Kx, {
+			e.status && /* @__PURE__ */ Z(Jx, {
 				status: e.status,
 				className: "flex h-8 shrink-0 items-center"
 			}),
@@ -1132,7 +1133,7 @@ function OC({ record: e, selected: t, terms: n, onToggleSelect: r, onOpen: i, op
 				href: H(e.href) ?? void 0,
 				onClick: l,
 				className: "flex h-8 shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline",
-				children: [c, /* @__PURE__ */ Z(qo, {
+				children: [c, /* @__PURE__ */ Z(Ko, {
 					size: 14,
 					"aria-hidden": !0
 				})]
@@ -1151,18 +1152,18 @@ function OC({ record: e, selected: t, terms: n, onToggleSelect: r, onOpen: i, op
 		]
 	});
 }
-function kC({ groups: e, selectedKeys: t, onToggleSelect: n, onOpen: r, openLabel: i, highlightTerms: a = [], onToggleGroup: o, loading: s = !1, error: c, onRetry: l, emptyState: u, footer: d, hint: f, "aria-label": p = "Search results", className: m, "data-testid": h = "record-result-list" }) {
+function jC({ groups: e, selectedKeys: t, onToggleSelect: n, onOpen: r, openLabel: i, highlightTerms: a = [], onToggleGroup: o, loading: s = !1, error: c, onRetry: l, emptyState: u, footer: d, hint: f, "aria-label": p = "Search results", className: m, "data-testid": h = "record-result-list" }) {
 	let g;
-	if (c) g = /* @__PURE__ */ Z(Pl, {
+	if (c) g = /* @__PURE__ */ Z(Al, {
 		title: "Search results could not be read",
 		description: c,
 		actionLabel: l ? "Try again" : void 0,
 		onAction: l
 	});
-	else if (s) g = /* @__PURE__ */ Z(Vl, { label: "Searching…" });
+	else if (s) g = /* @__PURE__ */ Z(Ll, { label: "Searching…" });
 	else if (!e.some((e) => e.count > 0 || e.records.length > 0)) g = /* @__PURE__ */ Z(st, {
 		density: "compact",
-		children: /* @__PURE__ */ Z(Nl, {
+		children: /* @__PURE__ */ Z(kl, {
 			title: u?.title ?? "No matching records",
 			description: u?.description
 		})
@@ -1174,12 +1175,12 @@ function kC({ groups: e, selectedKeys: t, onToggleSelect: n, onOpen: r, openLabe
 			"aria-label": e.label,
 			"data-group": e.id,
 			className: "border-b border-border last:border-b-0",
-			children: [/* @__PURE__ */ Z(DC, {
+			children: [/* @__PURE__ */ Z(kC, {
 				group: e,
 				onToggleGroup: o
 			}), !e.collapsed && e.records.length > 0 && /* @__PURE__ */ Z("ul", {
 				className: "m-0 list-none border-t border-border p-0",
-				children: e.records.map((e) => /* @__PURE__ */ Z(OC, {
+				children: e.records.map((e) => /* @__PURE__ */ Z(AC, {
 					record: e,
 					selected: s.has(K(e)),
 					terms: a,
@@ -1209,7 +1210,7 @@ function kC({ groups: e, selectedKeys: t, onToggleSelect: n, onOpen: r, openLabe
 				gap: "sm",
 				align: "center",
 				className: "border-t border-border pt-3 text-sm text-text-secondary",
-				children: [/* @__PURE__ */ Z(ts, {
+				children: [/* @__PURE__ */ Z(fs, {
 					size: 16,
 					"aria-hidden": !0
 				}), /* @__PURE__ */ Z("span", { children: f })]
@@ -1219,17 +1220,17 @@ function kC({ groups: e, selectedKeys: t, onToggleSelect: n, onOpen: r, openLabe
 }
 //#endregion
 //#region src/components/search/CitedRecordList.tsx
-function AC(e) {
+function MC(e) {
 	return e.sourceTitle ?? (e.subtitle ? `${e.title} · ${e.subtitle}` : e.title);
 }
-var jC = [{
+var NC = [{
 	type: "person",
 	title: "People in context"
 }, {
 	type: "work",
 	title: "Work to coordinate"
-}], MC = (e) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
-function NC({ numbers: e, byNumber: t, onOpen: n }) {
+}], PC = (e) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+function FC({ numbers: e, byNumber: t, onOpen: n }) {
 	return /* @__PURE__ */ Z(B, {
 		gap: "xs",
 		wrap: !1,
@@ -1242,7 +1243,7 @@ function NC({ numbers: e, byNumber: t, onOpen: n }) {
 				"aria-label": `Source ${e}: ${r.title}`,
 				className: L(i, "hover:bg-primary-bg"),
 				onClick: (e) => {
-					e.stopPropagation(), MC(e) && (e.preventDefault(), n(r));
+					e.stopPropagation(), PC(e) && (e.preventDefault(), n(r));
 				},
 				children: [
 					"[",
@@ -1260,14 +1261,14 @@ function NC({ numbers: e, byNumber: t, onOpen: n }) {
 		})
 	});
 }
-function PC({ record: e, byNumber: t, onOpen: n }) {
+function IC({ record: e, byNumber: t, onOpen: n }) {
 	let r = e.type === "person", i = r ? e.description : e.subtitle;
 	return /* @__PURE__ */ Q("li", {
 		className: "flex cursor-pointer items-center gap-3 border-b border-border px-3 py-2.5 last:border-b-0 hover:bg-surface-hover",
 		onClick: () => n(e),
 		"data-record-key": K(e),
 		children: [
-			/* @__PURE__ */ Z(sS, {
+			/* @__PURE__ */ Z(lS, {
 				record: e,
 				size: r ? 36 : 32
 			}),
@@ -1276,12 +1277,12 @@ function PC({ record: e, byNumber: t, onOpen: n }) {
 				className: "min-w-0 flex-1",
 				children: [/* @__PURE__ */ Q("span", {
 					className: "truncate text-sm",
-					title: AC(e),
+					title: MC(e),
 					children: [/* @__PURE__ */ Z("a", {
 						href: H(e.href) ?? void 0,
 						className: "font-medium text-text-primary hover:text-primary",
 						onClick: (t) => {
-							t.stopPropagation(), MC(t) && (t.preventDefault(), n(e));
+							t.stopPropagation(), PC(t) && (t.preventDefault(), n(e));
 						},
 						children: e.title
 					}), r && e.subtitle && /* @__PURE__ */ Q("span", {
@@ -1294,11 +1295,11 @@ function PC({ record: e, byNumber: t, onOpen: n }) {
 					children: i
 				})]
 			}),
-			!r && e.status && /* @__PURE__ */ Z(Kx, {
+			!r && e.status && /* @__PURE__ */ Z(Jx, {
 				status: e.status,
 				className: "shrink-0"
 			}),
-			/* @__PURE__ */ Z(NC, {
+			/* @__PURE__ */ Z(FC, {
 				numbers: e.citations?.length ? e.citations : [e.n],
 				byNumber: t,
 				onOpen: n
@@ -1318,7 +1319,7 @@ function PC({ record: e, byNumber: t, onOpen: n }) {
 		]
 	});
 }
-function FC({ records: e, sections: t = jC, onOpen: n, onViewConnections: r, viewConnectionsLabel: i = "View these connections", sourcesLabel: a = "Sources", footnote: o, className: s, "data-testid": c = "cited-record-list" }) {
+function LC({ records: e, sections: t = NC, onOpen: n, onViewConnections: r, viewConnectionsLabel: i = "View these connections", sourcesLabel: a = "Sources", footnote: o, className: s, "data-testid": c = "cited-record-list" }) {
 	if (!e.length) return null;
 	let l = /* @__PURE__ */ new Map();
 	for (let t of e) l.has(t.n) || l.set(t.n, t);
@@ -1334,7 +1335,7 @@ function FC({ records: e, sections: t = jC, onOpen: n, onViewConnections: r, vie
 					children: t.title
 				}), /* @__PURE__ */ Z("ul", {
 					className: "m-0 list-none overflow-hidden rounded-md border border-border p-0",
-					children: r.map((e) => /* @__PURE__ */ Z(PC, {
+					children: r.map((e) => /* @__PURE__ */ Z(IC, {
 						record: e,
 						byNumber: l,
 						onOpen: n
@@ -1369,7 +1370,7 @@ function FC({ records: e, sections: t = jC, onOpen: n, onViewConnections: r, vie
 								className: "gap-2",
 								onClick: () => n(e),
 								"aria-label": `Source ${e.n}: ${e.title}`,
-								title: AC(e),
+								title: MC(e),
 								children: [/* @__PURE__ */ Z(kt, {
 									size: "xs",
 									tone: "neutral",
@@ -1384,7 +1385,7 @@ function FC({ records: e, sections: t = jC, onOpen: n, onViewConnections: r, vie
 							size: "sm",
 							className: "inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-primary",
 							onClick: r,
-							children: [i, /* @__PURE__ */ Z(Js, {
+							children: [i, /* @__PURE__ */ Z(Ys, {
 								size: 14,
 								"aria-hidden": !0
 							})]
@@ -1401,7 +1402,7 @@ function FC({ records: e, sections: t = jC, onOpen: n, onViewConnections: r, vie
 }
 //#endregion
 //#region src/styles/tokens.ts
-var IC = {
+var RC = {
 	primary: "#3b82f6",
 	primaryDark: "#1d4ed8",
 	primaryLight: "#93c5fd",
@@ -1423,30 +1424,30 @@ var IC = {
 	surface: "#ffffff",
 	surfaceRaised: "#ffffff",
 	surfaceOverlay: "rgba(15, 23, 42, 0.5)"
-}, LC = {
+}, zC = {
 	xs: 4,
 	sm: 8,
 	md: 16,
 	lg: 24,
 	xl: 32
-}, RC = {
+}, BC = {
 	xs: 11,
 	sm: 13,
 	md: 14,
 	lg: 16,
 	xl: 22
-}, zC = {
+}, VC = {
 	sm: 4,
 	md: 6,
 	lg: 8,
 	xl: 12,
 	full: 9999
-}, BC = {
-	colors: IC,
-	spacing: LC,
-	fontSize: RC,
-	borderRadius: zC
-}, VC = {
+}, HC = {
+	colors: RC,
+	spacing: zC,
+	fontSize: BC,
+	borderRadius: VC
+}, UC = {
 	primary: U("primary"),
 	primaryDark: U("primaryDark"),
 	primaryLight: U("primaryLight"),
@@ -1468,19 +1469,19 @@ var IC = {
 	surface: U("surface"),
 	surfaceRaised: U("surfaceRaised"),
 	surfaceOverlay: U("surfaceOverlay")
-}, HC = {
+}, WC = {
 	xs: U("spaceXs"),
 	sm: U("spaceSm"),
 	md: U("spaceMd"),
 	lg: U("spaceLg"),
 	xl: U("spaceXl")
-}, UC = {
+}, GC = {
 	xs: U("fontXs"),
 	sm: U("fontSm"),
 	md: U("fontMd"),
 	lg: U("fontLg"),
 	xl: U("fontXl")
-}, WC = {
+}, KC = {
 	sm: U("radiusSm"),
 	md: U("radiusMd"),
 	lg: U("radiusLg"),
@@ -1489,7 +1490,7 @@ var IC = {
 };
 //#endregion
 //#region src/api/pipelineDLQ.ts
-async function GC(e) {
+async function qC(e) {
 	let t = new URLSearchParams();
 	e?.limit && t.set("limit", String(e.limit)), e?.cursor && t.set("cursor", e.cursor), e?.errorKind && t.set("errorKind", e.errorKind), e?.sinceMs && t.set("sinceMs", String(e.sinceMs));
 	let n = `/api/pipelines/dlq${t.toString() ? `?${t}` : ""}`, r = await fetch(n, {
@@ -1503,7 +1504,7 @@ async function GC(e) {
 	}
 	return r.json();
 }
-async function KC(e, t) {
+async function JC(e, t) {
 	let n = await fetch("/api/pipelines/dlq/redrive", {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
@@ -1520,7 +1521,7 @@ async function KC(e, t) {
 	}
 	return n.json();
 }
-async function qC(e, t) {
+async function YC(e, t) {
 	let n = await fetch("/api/pipelines/dlq/purge", {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
@@ -1538,26 +1539,26 @@ async function qC(e, t) {
 }
 //#endregion
 //#region src/components/social/AgentComposerDockLazy.tsx
-var JC = XS(() => import("./AgentComposerDock-DjCBrJYm.js").then((e) => e.n).then((e) => ({ default: e.AgentComposerDock })));
-function YC(e) {
-	return /* @__PURE__ */ Z(JS, {
-		fallback: null,
-		children: /* @__PURE__ */ Z(JC, { ...e })
-	});
-}
-//#endregion
-//#region src/components/social/ContextComposerLazy.tsx
-var XC = XS(() => import("./ContextComposer-DJcdSMCY.js").then((e) => e.r).then((e) => ({ default: e.ContextComposer })));
+var XC = QS(() => import("./AgentComposerDock-BLBsnx-S.js").then((e) => e.n).then((e) => ({ default: e.AgentComposerDock })));
 function ZC(e) {
-	return /* @__PURE__ */ Z(JS, {
+	return /* @__PURE__ */ Z(XS, {
 		fallback: null,
 		children: /* @__PURE__ */ Z(XC, { ...e })
 	});
 }
 //#endregion
+//#region src/components/social/ContextComposerLazy.tsx
+var QC = QS(() => import("./ContextComposer-Bv_H68vX.js").then((e) => e.r).then((e) => ({ default: e.ContextComposer })));
+function $C(e) {
+	return /* @__PURE__ */ Z(XS, {
+		fallback: null,
+		children: /* @__PURE__ */ Z(QC, { ...e })
+	});
+}
+//#endregion
 //#region src/components/forms/DateTimeField.tsx
 var $ = (e) => String(e).padStart(2, "0");
-function QC(e, t) {
+function ew(e, t) {
 	let n = new Intl.DateTimeFormat("en-US", {
 		timeZone: t,
 		hourCycle: "h23",
@@ -1577,46 +1578,46 @@ function QC(e, t) {
 		s: r("second")
 	};
 }
-function $C(e, t) {
+function tw(e, t) {
 	if (!e) return "";
 	let n = Date.parse(e);
 	if (Number.isNaN(n)) return "";
-	let r = QC(n, t);
+	let r = ew(n, t);
 	return `${String(r.y).padStart(4, "0")}-${$(r.mo)}-${$(r.d)}T${$(r.h)}:${$(r.mi)}`;
 }
-function ew(e, t) {
+function nw(e, t) {
 	let n = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(e);
 	if (!n) return null;
 	let r = Date.UTC(+n[1], n[2] - 1, +n[3], +n[4], +n[5]), i = r;
 	for (let e = 0; e < 2; e++) {
-		let e = QC(i, t);
+		let e = ew(i, t);
 		i += r - Date.UTC(e.y, e.mo - 1, e.d, e.h, e.mi, e.s);
 	}
 	let a = new Date(i);
 	return Number.isNaN(a.getTime()) ? null : a.toISOString();
 }
-function tw(e, t) {
+function rw(e, t) {
 	let n = e && !Number.isNaN(Date.parse(e)) ? new Date(e) : /* @__PURE__ */ new Date();
 	return new Intl.DateTimeFormat(void 0, {
 		timeZone: t,
 		timeZoneName: "short"
 	}).formatToParts(n).find((e) => e.type === "timeZoneName")?.value ?? t ?? "local time";
 }
-function nw({ label: e, value: t, onChange: n, min: r, hint: i, error: a, required: o, disabled: s, timeZone: c, minMessage: l = "Choose a time that is not in the past.", "data-testid": u }) {
-	let d = $C(t, c), [f, p] = X(d), [m, h] = X(!1);
+function iw({ label: e, value: t, onChange: n, min: r, hint: i, error: a, required: o, disabled: s, timeZone: c, minMessage: l = "Choose a time that is not in the past.", "data-testid": u }) {
+	let d = tw(t, c), [f, p] = X(d), [m, h] = X(!1);
 	J(() => {
-		p((e) => ew(e, c) === t ? e : d), h(!1);
+		p((e) => nw(e, c) === t ? e : d), h(!1);
 	}, [
 		t,
 		d,
 		c
 	]);
-	let g = $S(() => r ? $C(r, c) : void 0, [r, c]), _ = r ? Date.parse(r) : NaN, ee = (e) => {
+	let g = tC(() => r ? tw(r, c) : void 0, [r, c]), _ = r ? Date.parse(r) : NaN, ee = (e) => {
 		if (p(e), e === "") {
 			h(!1), n(null);
 			return;
 		}
-		let t = ew(e, c);
+		let t = nw(e, c);
 		if (t) {
 			if (!Number.isNaN(_) && Date.parse(t) < _) {
 				h(!0);
@@ -1625,13 +1626,13 @@ function nw({ label: e, value: t, onChange: n, min: r, hint: i, error: a, requir
 			h(!1), n(t);
 		}
 	}, v = a ?? (m ? l : void 0);
-	return /* @__PURE__ */ Z(Sl, {
+	return /* @__PURE__ */ Z(vl, {
 		label: e,
 		hint: i,
 		error: v,
 		required: o,
 		"data-testid": u,
-		children: (e) => /* @__PURE__ */ Z(pl, {
+		children: (e) => /* @__PURE__ */ Z(ll, {
 			...e,
 			type: "datetime-local",
 			value: f,
@@ -1642,7 +1643,7 @@ function nw({ label: e, value: t, onChange: n, min: r, hint: i, error: a, requir
 			suffix: /* @__PURE__ */ Z(V, {
 				size: "xs",
 				tone: "tertiary",
-				children: tw(t, c)
+				children: rw(t, c)
 			}),
 			"data-testid": u ? `${u}-input` : void 0
 		})
@@ -1650,8 +1651,8 @@ function nw({ label: e, value: t, onChange: n, min: r, hint: i, error: a, requir
 }
 //#endregion
 //#region src/components/forms/RatingInput.tsx
-function rw({ label: e, value: t, onChange: n, options: r, hint: i, error: a, required: o, disabled: s = !1, readOnly: c = !1, notRatedLabel: l = "Not rated", "data-testid": u }) {
-	let d = QS(), f = Y([]), p = [{
+function aw({ label: e, value: t, onChange: n, options: r, hint: i, error: a, required: o, disabled: s = !1, readOnly: c = !1, notRatedLabel: l = "Not rated", "data-testid": u }) {
+	let d = eC(), f = Y([]), p = [{
 		value: null,
 		label: l
 	}, ...r], m = Math.max(0, p.findIndex((e) => e.value === t)), h = (e, t) => {
@@ -1660,7 +1661,7 @@ function rw({ label: e, value: t, onChange: n, options: r, hint: i, error: a, re
 	}, g = (e, t) => {
 		s || (e.key === "ArrowRight" || e.key === "ArrowDown" ? (e.preventDefault(), h(t, 1)) : e.key === "ArrowLeft" || e.key === "ArrowUp" ? (e.preventDefault(), h(t, -1)) : e.key === "Home" ? (e.preventDefault(), h(t, -t)) : e.key === "End" && (e.preventDefault(), h(t, p.length - 1 - t)));
 	};
-	return /* @__PURE__ */ Z(Sl, {
+	return /* @__PURE__ */ Z(vl, {
 		label: e,
 		hint: i,
 		error: a,
@@ -1709,12 +1710,12 @@ function rw({ label: e, value: t, onChange: n, options: r, hint: i, error: a, re
 }
 //#endregion
 //#region src/components/forms/StarRating.tsx
-var iw = {
+var ow = {
 	sm: "h-4 w-4",
 	md: "h-5 w-5",
 	lg: "h-7 w-7"
-}, aw = "M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z";
-function ow({ fill: e, size: t }) {
+}, sw = "M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z";
+function cw({ fill: e, size: t }) {
 	let n = [
 		"w-0",
 		"w-1/4",
@@ -1723,26 +1724,26 @@ function ow({ fill: e, size: t }) {
 		"w-full"
 	][Math.round(Math.max(0, Math.min(1, e)) * 4)];
 	return /* @__PURE__ */ Q("span", {
-		className: L("relative inline-block", iw[t]),
+		className: L("relative inline-block", ow[t]),
 		"aria-hidden": "true",
 		children: [/* @__PURE__ */ Z("svg", {
 			viewBox: "0 0 24 24",
 			className: "absolute inset-0 h-full w-full fill-none stroke-border-emphasis",
 			strokeWidth: 1.5,
-			children: /* @__PURE__ */ Z("path", { d: aw })
+			children: /* @__PURE__ */ Z("path", { d: sw })
 		}), /* @__PURE__ */ Z("span", {
 			className: L("absolute inset-y-0 left-0 overflow-hidden", n),
 			children: /* @__PURE__ */ Z("svg", {
 				viewBox: "0 0 24 24",
-				className: L("fill-warning stroke-warning", iw[t], "max-w-none"),
+				className: L("fill-warning stroke-warning", ow[t], "max-w-none"),
 				strokeWidth: 1.5,
-				children: /* @__PURE__ */ Z("path", { d: aw })
+				children: /* @__PURE__ */ Z("path", { d: sw })
 			})
 		})]
 	});
 }
-function sw({ value: e, onChange: t, max: n = 5, readOnly: r = !1, disabled: i = !1, label: a, size: o = "md", className: s, "data-testid": c = "star-rating" }) {
-	let l = QS(), u = Y([]), d = Array.from({ length: n }, (e, t) => t + 1);
+function lw({ value: e, onChange: t, max: n = 5, readOnly: r = !1, disabled: i = !1, label: a, size: o = "md", className: s, "data-testid": c = "star-rating" }) {
+	let l = eC(), u = Y([]), d = Array.from({ length: n }, (e, t) => t + 1);
 	if (r || !t) {
 		let t = e === null ? null : Math.round(e * 10) / 10, r = t === null ? `${a}: not rated` : `${a}: ${t} of ${n} stars`;
 		return /* @__PURE__ */ Z("span", {
@@ -1750,7 +1751,7 @@ function sw({ value: e, onChange: t, max: n = 5, readOnly: r = !1, disabled: i =
 			"aria-label": r,
 			"data-testid": c,
 			className: L("inline-flex items-center gap-0.5", s),
-			children: d.map((t) => /* @__PURE__ */ Z(ow, {
+			children: d.map((t) => /* @__PURE__ */ Z(cw, {
 				size: o,
 				fill: e === null ? 0 : e - (t - 1)
 			}, t))
@@ -1782,7 +1783,7 @@ function sw({ value: e, onChange: t, max: n = 5, readOnly: r = !1, disabled: i =
 			onClick: () => t(e),
 			onKeyDown: (t) => h(t, e),
 			className: L("rounded-sm p-0.5 outline-none focus-visible:ring-2 focus-visible:ring-info/40", i && "cursor-not-allowed opacity-50"),
-			children: /* @__PURE__ */ Z(ow, {
+			children: /* @__PURE__ */ Z(cw, {
 				size: o,
 				fill: +(e <= f)
 			})
@@ -1791,7 +1792,7 @@ function sw({ value: e, onChange: t, max: n = 5, readOnly: r = !1, disabled: i =
 }
 //#endregion
 //#region src/components/ui/InlinePanel.tsx
-function cw({ children: e, variant: t = "light", className: n, "data-testid": r = "inline-panel", ref: i }) {
+function uw({ children: e, variant: t = "light", className: n, "data-testid": r = "inline-panel", ref: i }) {
 	return /* @__PURE__ */ Z("div", {
 		ref: i,
 		"data-testid": r,
@@ -1800,4 +1801,4 @@ function cw({ children: e, variant: t = "light", className: n, "data-testid": r 
 	});
 }
 //#endregion
-export { up as ACTIVITY_RIPPLE_GRID, pp as ACTIVITY_RIPPLE_GRID_DARK, op as AGENT_PARTICLE_COLORS, Ud as AGENT_RUN_STEP_DOT, Gp as AGENT_TASK_STATUS_DOT, Kp as AGENT_TASK_STATUS_LABELS, D_ as ALL_CONVERSATION_FEATURES, xo as APP_SHELL_FOLDED_RAIL_WIDTH, Yu as AVATAR_PALETTE, Di as AccentStripe, hr as AccessNotice, qr as ActionRowList, Wn as ActionRowPerson, Wi as ActiveCallBanner, Ug as ActivePeopleGrid, xp as ActivityFeed, ac as ActivityIcon, fu as ActivityPanel, On as ActivityResumeChip, ka as ActivityTicker, o_ as AddPeoplePicker, i_ as AddToChatDialog, xb as AdminDashboardPage, YC as AgentComposerDock, va as AgentProposalCard, Vf as AgentRunCard, Vn as AgentTaskCard, zr as AmbientSurface, ja as ApiDegradedBanner, Sa as AppBrand, CC as AppLayout, Fr as AppShell, Xb as ApplicationFormPage, Ab as ApplicationListPage, qb as ApplicationPoolFormPage, Js as ArrowRightIcon, tc as ArrowUpIcon, ua as ArtifactTile, go as AssetGallery, Uv as AssistantBar, od as AssistantMark, Rs as AtIcon, lo as AttachToggle, kf as AttachmentBubble, u_ as AttachmentImageViewer, nb as AudioLevelMeter, G_ as AudioPlayer, qy as AudioVideoSettingsForm, zb as AuditPage, zb as IdentityAuditPage, oy as AuthedAudio, J_ as AutoplayGate, Ku as Avatar, Ju as AvatarGroup, ct as BUTTON_WEIGHT, bp as Badge, qc as Banner, Xc as BarChart, ws as BellIcon, Xs as BellMutedIcon, Da as BigBrotherPanel, Pn as BoardColumn, rc as BookOpenIcon, Lm as BooleanEditorRenderer, Mm as BooleanReaderRenderer, Os as BotIcon, Ws as BranchIcon, xd as Breadcrumbs, eb as BreakoutRoomBanner, ub as BreakoutRoomsPanel, sc as BulletListIcon, R as Button, Kv as CALL_CARD_WIDTH, $v as CALL_DOCK_DRAG_TYPE, wv as CALL_DOCK_ROW_HEIGHT, Bv as CALL_STAGE_DOCKED_WIDTH, $n as CANVAS_PANE_RAIL_PX, Dt as CODE_TONE_SOFT, Ct as CODE_TONE_SOLID, Tt as CODE_TONE_SOLID_BG, bt as CODE_TONE_TEXT, qS as COMPOSER_CONTEXT_KINDS, GS as COMPOSER_CONTEXT_REASONS, nx as CONNECTION_TYPE_LABELS, Hu as CONTAINER_COMPACT_BELOW, Jr as CONTEXT_COLUMN_INSET_VAR, d as CUSTOM_FIELD_TYPE_STORAGE_KEY, Qd as CallActivityCard, Vv as CallCaptionsSettings, Sv as CallControls, hb as CallDock, cy as CallInterruptedNotice, Jg as CallLogList, sv as CallNoticePill, mb as CallNounProvider, ly as CallParticipantStrip, Av as CallPeopleList, so as CallPresenceIndicator, z_ as CallSettingsDialog, Mv as CallSettingsDrawer, Hv as CallSidePanel, Nv as CallSidePanelToggles, bv as CallStartedBanner, dy as CallStatsOverlay, by as CallTileRow, ry as CallWidget, Y_ as CallingStatusPill, gp as CanvasPaneInsetContext, La as CanvasPaneLayout, fS as CanvasZoomControls, Fi as CapabilityDeniedFallback, ar as CaptionedAvatar, Nc as CaptionsIcon, jo as Card, vd as CardHeader, Fa as CatalogGrid, Lp as ChangeDiff, Fp as ChangeLocation, Yp as ChangeReviewCard, Jp as ChangeReviewList, zg as ChannelBindingStrip, T_ as ChannelDocumentsPanel, x_ as ChannelFilesPanel, Tf as ChannelHeader, v_ as ChannelMentionsPanel, w_ as ChannelRecordingsPanel, As as ChartIcon, Oc as ChatBubbleIcon, p_ as ChatBubbleStack, Cg as ChatColumnBackdrop, g_ as ChatCommandProvider, tl as ChatComposer, Qp as ChatDropZone, Ns as ChatIcon, kg as ChatLabPill, __ as ChatLabShell, Rf as ChatPanel, s_ as ChatRoom, Ru as ChatSidePanel, Fu as ChatSidePanelFrame, Lu as ChatSidePanelProvider, Qs as CheckIcon, Bp as Checkbox, om as ChecklistEditorRenderer, Ks as ChecklistIcon, _m as ChecklistReaderRenderer, sr as ChecklistSection, G as ChevronIcon, kt as Chip, md as ChoiceList, fd as ChoiceOption, pd as ChoiceRow, fy as CircularIconToggle, FC as CitedRecordList, Fs as CloseIcon, Ss as CloudIcon, nl as CodeBlock, Jt as CodeEditor, lc as CodeIcon, jb as CodeInput, iy as CollaboratorCheckList, ki as CollapsedIconStrip, pi as CollapsibleSection, _a as CollapsibleSidebar, Ua as CollectionPage, Ol as CollectionToolbar, hi as ColorInput, oC as ColorSchemeProvider, Ii as ColumnDock, ml as Combobox, Oa as CommandPalette, qa as CommandPaletteHint, Ei as CommandPaletteProvider, hc as CommentIcon, la as CommentList, dg as CommentThread, dg as CommentThreadPanel, k_ as ComposerReferences, L_ as ComposerSendError, Mn as ComposerSurface, cl as ConfirmButton, fl as ConfirmDialog, Qx as ConnectionPathStrip, Kf as ConnectionPill, Xa as ConnectionStatus, Kb as ConsentPage, lp as ConsoleSurfaceContext, Dn as ConsultCard, Ln as ContextColumn, ZC as ContextComposer, Yg as ConversationList, Mg as ConversationRail, Ig as ConversationShelf, Rg as ConversationStart, C_ as ConversationSurface, Es as CopyIcon, qn as CopyIdButton, Qg as CreateChannelDialog, c_ as CreateTeamDialog, ha as DATA_ACCENT_SLOTS, Wm as DECK_CHART_KINDS, hh as DECK_CHART_KIND_LABELS, jh as DECK_EMPHASES, bh as DECK_STYLES, Mh as DECK_THEMES, jy as DEFAULT_CALL_NOUN, jC as DEFAULT_CITED_SECTIONS, pn as DEFAULT_LINK_RELATIONS, $p as DEFAULT_PICKER_EMOJIS, Gt as DEFAULT_PIPELINE_ICONS, Co as DEMO_DATA_LABEL, xi as DEMO_DATA_SENTENCE, at as DENSITIES, l as DOCUMENT_TYPE_ICONS, Qn as DashboardPage, Al as DataTable, xm as DateEditorRenderer, Nm as DateReaderRenderer, nw as DateTimeField, Nf as DaySeparator, qp as DecisionPath, Em as DecisionsEditorRenderer, Dm as DecisionsReaderRenderer, Xm as DeckIconGlyph, Qm as DeckIconPicker, wh as DeckStylePicker, xh as DeckTextField, mm as DefaultRenderer, vo as DemoDataMark, st as DensityProvider, kS as DepartmentChips, pS as DepartmentInsightStrip, pc as DesktopIcon, fr as DetailHeader, ai as DetailPage, Qt as DetailSection, nv as DeviceSettingsPanel, hy as DeviceToggleSelect, Nb as DiagnosticsPage, Tm as DiagramEditorRenderer, wm as DiagramReaderRenderer, e_ as DialogueSegment, Rr as DiffViewer, Kc as Disclosure, Va as DisconnectReconnect, cn as Divider, Xf as DockedAside, $a as DockedColumn, id as DockedPanelProvider, Ga as DocsShell, Ea as DocsSidebar, to as DocsTopNav, uf as DocumentActivityCard, fs as DocumentAddIcon, Tv as DocumentCallPanel, cf as DocumentChip, Uo as DocumentIcon, Ki as DocumentResultList, ld as DotMeter, dc as DownloadIcon, Bl as Drawer, Ml as DropdownMenu, ci as EMBEDDED_TOOL_LEAVE, Tr as EMBEDDED_TOOL_SANDBOX, A_ as EMOJI_SHORTCODES, Ai as ERROR_CODE_DESCRIPTIONS, ma as EXACT_MATCH_SCORE, ms as EditIcon, zl as EditableHeading, Pb as EmailTemplateFormPage, Ob as EmailTemplateListPage, V_ as EmbeddedCallPanel, dn as EmbeddedToolFrame, th as EmphasisToolbar, Nl as EmptyState, uo as EntityCell, Lb as EntityTable, Gc as ErrorBoundary, no as ErrorDisplay, Ub as ErrorPage, pa as ErrorPanel, Pl as ErrorState, ol as EstimateRow, Ti as EventLog, Wl as EventRow, Gi as EvidenceLine, jc as ExpandIcon, dv as ExpandableCallWidget, _r as ExpertCard, Er as ExplorerLayout, qo as ExternalLinkIcon, Go as EyeIcon, os as EyeOffIcon, Hp as FILE_KIND_LABELS, jp as FLOATING_PANEL_ANCHORS, S_ as FeedRow, Xp as FileInput, Vp as FileKindMark, Zi as FilePickerButton, yp as FileUploadDrop, jm as FileUploadEditorRenderer, Pm as FileUploadReaderRenderer, ta as FilterBand, Zu as FilterChip, Hs as FilterIcon, xl as FilterPopover, qf as FloatingCard, kp as FloatingPanel, Bo as FolderIcon, Bc as FollowBanner, _p as FollowUpChips, Sl as FormField, br as FormRow, Si as FormWizard, Bs as ForwardIcon, ko as FrameStrip, sa as FullscreenToggle, ap as GRAPHITE_PARTICLE_COLORS, Cy as GRID_FIT_ASPECT, on as GenerativeImagePreview, Lv as GoLiveButton, ns as GraphIcon, $b as GraphPanelBody, aS as GraphSearchBox, sh as GraphicPicker, is as GripIcon, Yb as GroupFormPage, Eb as GroupListPage, Lg as GroupPanel, Zt as GroupedList, Md as HEADER_COLLAPSE_BELOW_PX, Fd as HEADER_COMPACT_BELOW_PX, kd as HEADER_DENSITY_STORAGE_PREFIX, Qi as HEADER_SCROLL_COLLAPSE_PX, Ci as HEATMAP_BUCKET_CLASSES, $g as HISTORY_DAYS_DEFAULT, qg as HISTORY_DAYS_MAX, Kg as HISTORY_DAYS_MIN, Od as HOVER_CARD_CLOSE_MS, Dd as HOVER_CARD_OPEN_MS, ev as HUDDLE_BAR_PRIORITY, _b as HangoutGrid, Ty as HangoutLayout, ov as HangoutPreJoinShell, q_ as HangoutRoomHeader, Dy as HangoutSpotlight, Cd as HeaderCollapseToggle, Nd as HeaderDescriptionInfo, Id as HeaderPeople, wd as HeaderTrailFold, bo as Heatmap, Vi as Highlight, cs as HighlighterIcon, Ja as Histogram, Yo as HistoryIcon, Pv as HoldToTalkButton, Sd as HoverCard, tv as HuddleBar, m as IDENTITY_BASE_URL, ph as IMAGE_LAYOUTS, W as IconButton, qt as IconPicker, Bb as IdentityAdminLayout, Cb as IdentityFormField, Ce as IdentityProvider, Yl as ImageCompare, Fn as ImageFilmstrip, Qo as ImageIcon, ql as ImageLightbox, en as ImageThumbnail, rn as ImageUploader, Vc as InboxSection, Uc as InboxSectionRow, Ov as IncomingCallPopover, ts as InfoIcon, B as Inline, _d as InlineAlert, yd as InlineEditableText, ir as InlineMenu, Uf as InlineMessageEditor, cw as InlinePanel, Ep as InlinePlaceholder, bl as InlinePopover, pl as Input, cu as InviteCandidateList, So as InviteToCallDialog, ds as ItalicIcon, ht as JOB_TOAST_DISMISS_MS, ut as JobToast, og as JsonPathInput, ho as KPIGrid, jl as KeyValue, _c as KeyboardIcon, Ho as LaptopIcon, Ni as LayerStack, ah as LayoutGallery, Jc as LineChart, Fl as Link, Rm as LinkBlockEditorRenderer, Am as LinkBlockReaderRenderer, P_ as LinkDialog, _s as LinkIcon, aa as LinkedItemsSection, Zo as ListIcon, li as ListRailLayout, gs as ListStyleIcon, td as LiveRegion, Vl as LoadingState, vs as LockIcon, ep as LogStream, Mb as LoginPage, Ib as LogoutPage, Zm as MAX_DECK_SLIDES, Cv as MEETING_TOOLBAR_BUTTON, yn as MODEL_CHANNEL_LABEL, Kr as MODEL_CHANNEL_ORDER, al as MarkdownView, Sn as MasterDetail, ti as MasterDetailPage, Xo as MaximizeIcon, wn as MediaCollectionCard, Iv as MediaControlsBar, Iy as MediaEffectsPreviewPanel, gb as MediaEffectsTray, yv as MediaPlaybackDock, xv as MediaPrecheckRow, py as MeetingAppsIcon, Uy as MeetingHandIcon, db as MeetingNotesIcon, tb as MeetingReactIcon, sb as MeetingRecordingIcon, Jy as MeetingRoomsIcon, Ry as MeetingShareIcon, rb as MeetingShieldIcon, Qv as MeetingStatusCluster, zv as MeetingToolbar, lb as MeetingViewIcon, Gg as MembersPanel, $d as MembershipNotice, es as MenuIcon, If as MessageActionBar, Zd as MessageBody, Oi as MessageBubble, d_ as MessageGroup, mf as MessageRemoveConfirm, Pf as MessageRow, zp as MetaLine, mp as MeterRow, kb as MfaDashboardPage, Fb as MfaManagementPage, Wb as MfaSetupPage, Vb as MfaVerifyPage, Tc as MicIcon, yc as MicOffIcon, ec as MinimizeIcon, $o as MinusIcon, sl as Modal, Un as ModelViewer, kc as MonitorIcon, bs as MoonIcon, Wr as MoreContextDisclosure, Mc as MoreHorizontalIcon, ys as MoreIcon, xs as MusicIcon, fv as MuteWhileTalkingToast, yx as NODE_GRAPH_VIEW_WIDTH, Or as NavRail, Oo as NavRailStack, ia as NavTabs, uv as NetworkQualityBadge, Hg as NewChatDialog, Bg as NewConversationPanel, Hc as NoAccessState, Kn as NodeCard, Ax as NodeGraph, Yf as NotificationBell, Zf as NotificationCenter, Fm as NumberEditorRenderer, bd as NumberInput, Om as NumberReaderRenderer, us as NumberedListIcon, Vx as ORG_CONTROLS_SIZE, Ux as ORG_FIT_ALL_MIN_ZOOM, Ox as ORG_FIT_MIN_ZOOM, jS as ORG_LEGEND_INSET, rS as OrgGraph, LS as OrgGraphLegend, dr as OutcomeSection, tS as PATH_TYPE_LABELS, Cx as PEOPLE_GRAPH_QUERY_NODE_ID, vl as POPOVER_BOUNDARY_ATTR, yl as POPOVER_KEEPOUT_ATTR, Jx as PRESENCE_DOT, xn as PROCEDURE_STEP_STATUS_LABELS, Ut as PROMPT_CONTEXT_DRAG_TYPE, zt as PROMPT_CONTEXT_LIMIT, fn as PageFrame, fa as PageFromSpec, Ld as PageHeader, Ro as PageSection, or as PageSpecProvider, nu as PaneHeader, ea as PanelsView, zo as PaperclipIcon, Vy as ParticipantAccessBadge, Ny as ParticipantTile, cp as ParticlesBackground, Yh as PatchHttpError, ng as PatchValidationRejectedError, Ms as PauseCircleIcon, xc as PauseIcon, Dx as PeopleGraph, oc as PeopleIcon, Rl as PermissionDeniedCard, hS as PersonDetailCard, mo as PersonHoverCard, Ys as PersonIcon, Mi as PersonPicker, Ec as PhoneCallIcon, nc as PhoneIcon, Pc as PhoneOffIcon, gv as PiPButton, gi as PickerDialog, zs as PinIcon, E_ as PinnedMessagesPanel, Gf as PinnedSlot, an as PipelineEditorServicesProvider, Ts as PlayCircleIcon, Sc as PlayIcon, H_ as PlaybackReactionsLayer, Zs as PlusCircleIcon, ic as PlusIcon, wb as PoolFormPage, Tb as PoolListPage, Gb as PoolScopedLayout, ks as PopOutIcon, Op as PopoverField, Dp as PopoverForm, Og as PostFeed, vp as PresenceAvatars, dd as PresenceDot, O_ as PresencePanel, Wt as PresenceProvider, uh as PresentationEditor, Gs as PrinterIcon, po as ProcedureSteps, At as ProgressBar, ra as ProjectCard, n_ as PromptContextPicker, Nh as ProposedEditStrip, Cn as Prose, cc as PuzzleIcon, Rb as QrCodeDisplay, Aa as QuickPromptGrid, nm as QuoteBlock, js as QuoteIcon, ku as RAIL_CAPTION, Pg as RAIL_CHANNELS_SECTION, Tu as RAIL_CURRENT_FILL, vg as RAIL_DMS_SECTION, Yr as RAIL_FOLD_PRIMARY_BELOW, Rn as RAIL_FOLD_SECTION_BELOW, Du as RAIL_GROUP_COUNT, Cu as RAIL_GROUP_LABEL, yu as RAIL_GROUP_LABEL_INK, Eu as RAIL_GROUP_PAD_Y, Ou as RAIL_ITEM_COUNT, bu as RAIL_ITEM_TEXT, wu as RAIL_ROW_PAD_Y, Au as RAIL_ROW_PITCH, Sg as RAIL_SECTION_CONTENT_INSET, a_ as RAIL_SECTION_GUTTER, NS as RARE_SKILL_FINDINGS_PATH, Nx as RARE_SKILL_SWEEP, ox as RARE_THRESHOLD, X_ as RECORDING_CHIP_TITLES, bb as RECORDING_CONSENT_TITLES, ex as RECORD_GRAPH_MAX_FIT_ZOOM, Lx as RECORD_GRAPH_MIN_FIT_ZOOM, fx as RECORD_GRAPH_NODE_HEIGHT, Fx as RECORD_GRAPH_NODE_WIDTH, zx as RECORD_GRAPH_TYPES, CS as RECORD_TYPE_LABELS, FS as RELATIONSHIP_STYLES, mn as REVIEW_KIND_LABELS, oa as REVIEW_KIND_TONES, Ad as RICH_HEADER_CONTENT, Ca as ROW_ACTIONS_MAX, kn as RUN_DRAFT_STATUS_LABELS, nn as RadioGroup, er as RailBandProvider, xu as RailCaretIcon, En as RailLayout, Vr as RailNavList, gr as RailSection, b_ as RailSectionHeader, Fy as RaisedHandBadge, cS as RangeSlider, rw as RatingInput, _f as ReactionChips, Sy as ReactionOverlay, ab as ReactionPicker, xy as ReactionPickerButton, Zp as ReactionPickerPopover, Fg as ReactionsBar, gy as ReconnectingBanner, zS as RecordGraph, DS as RecordGraphCard, sS as RecordMark, kC as RecordResultList, Kx as RecordStatus, Kd as RecordingActivityCard, $_ as RecordingChip, vb as RecordingConsentNotice, Dv as RecordingExpiryDialog, Wv as RecordingList, Fv as RecordingPlayer, Zv as RecordingRow, Ps as RedoIcon, $s as RelaunchIcon, Ey as RemoteTileSlot, qs as RepeatIcon, Ls as ReplyIcon, Yi as ResumeCallDialog, uy as ReviewDocumentList, cr as ReviewThread, sm as RichTextEditorRenderer, cm as RichTextReaderRenderer, hp as RippleGridBackground, tp as RisingParticles, Wg as RoomList, hv as RosterPanel, gd as RovingToolbar, Ha as RowActions, Tn as RunDraftPanel, Xg as RunPanelBody, ll as RunProgressPanel, wg as RunSummaryPanel, uu as SIDE_PANE_BOUNDS, mh as SLIDE_LAYOUTS, _h as SLIDE_LAYOUT_DESCRIPTIONS, kh as SLIDE_LAYOUT_GROUPS, Eh as SLIDE_LAYOUT_LABELS, vn as STACKED_RAIL_GROUP_ACTIONS_CLASS, Gr as STACKED_RAIL_ROW_CLASS, ou as SUBJECT_FRAME_MAX_FACTS, Ma as ScenarioControls, na as ScopeHeader, Xu as ScoreBarGauge, Ac as ScreenShareIcon, Dc as ScreenShareOffIcon, Is as SearchIcon, Cl as SearchInput, $c as SectionLabel, Ur as SectionLayout, Mr as SectionStack, ju as SegmentedControl, hl as Select, zc as SelectableCard, kr as SelectionBar, Cs as SendIcon, zi as SessionTimeline, wc as SettingsGearIcon, Ba as SettingsLayout, nr as SettingsPage, Hb as SetupGuidePage, uc as ShareIcon, Ra as ShellFocusModeProvider, Xn as ShellRailFoldProvider, xr as ShortcutsHelp, su as SidePane, iu as SidePaneProvider, ru as SidePaneSplit, Qf as SidebarRow, Jf as SidebarSection, An as SignoffPanel, Qu as SkeletonCard, gc as SkipIcon, pr as SkipLink, Km as SlideLayoutSchematic, dh as SlidePictureArea, gh as SlideRegionsOverlay, vu as Slider, Ds as SlidersIcon, mc as SmileyIcon, l_ as SocialPanel, t_ as SocialTabContent, bi as SourceCard, _o as SourceList, ps as SparkleIcon, Cc as SparklesIcon, Kl as Sparkline, vc as SpeakerIcon, ur as SpecLeaf, Il as Spinner, Xl as SplitPane, Wo as SplitViewIcon, ey as SpokenCaption, z as Stack, Hi as StackDiagram, Yc as StackedAreaChart, Hn as StackedRail, sw as StarRating, qv as StartCallDrawer, lr as StatCard, Lr as StatStrip, K_ as StatsCard, Db as StatusBadge, ud as StatusDot, Mu as StatusPill, cv as StatusStrip, fc as StopCircleIcon, ib as StreamAudioOnly, Zy as StreamChatTicker, cb as StreamStage, Xy as StreamVideo, Ql as SubNavLayout, pu as SubjectFrame, tu as SubjectHero, hn as SuggestionCard, dp as SuggestionRow, av as SummaryPanel, hs as SunIcon, nd as Switch, V as T, Ia as THEME_TOKEN_ALIASES, wt as TONES, Et as TONE_BG, gt as TONE_BORDER, xt as TONE_SOFT, Ot as TONE_SOLID, _t as TONE_SOLID_BG, vt as TONE_TEXT, Uu as TabPanel, Ka as TabbedEventLog, Lo as Table, Po as TableBody, Io as TableHead, No as TableRow, Mo as TableTd, Fo as TableTh, Vu as Tabs, rd as TagEditor, ba as TakeRow, da as TaskComposer, Wp as TaskStrip, vm as TasksEditorRenderer, Bm as TasksReaderRenderer, f_ as TeamChannelTree, Ll as TechnicalDetails, yh as TemplateGallery, Jo as TemplateIcon, wo as TenantSwitcher, $f as TerminalLog, jt as Text, Im as TextEditorRenderer, Cm as TextReaderRenderer, sd as Textarea, Za as ThemeModeToggle, Pi as ThemeProvider, Ya as ThinkingBlock, zd as ThinkingDots, xa as ThumbnailCard, Qa as TitleCard, cd as TitledFrame, pt as Toast, ft as ToastProvider, ga as ToolCallPill, ao as ToolCallStrip, Dl as Toolbar, Tl as ToolbarGroup, El as ToolbarLabel, wl as ToolbarSeparator, Qc as Tooltip, yi as TopNav, Ko as TranscribeIcon, B_ as TranscriptOverlay, R_ as TranscriptPanel, Cf as TransferBubble, ss as TrashIcon, Nr as TreeView, Xt as TrendSparkline, sx as TypedNodeCanvas, gf as TypingIndicator, Us as UndoIcon, Vo as UploadIcon, To as UserChip, Sb as UserFormPage, Jb as UserListPage, vi as UserMenu, Yt as UserPicker, Fc as UserPlusIcon, Lc as UsersIcon, Pp as VERDICT_GLYPH, Ip as VERDICT_LABEL, Np as VERDICT_TONE, ed as VISUALLY_HIDDEN_STYLE, Rp as VerdictChip, Vs as VideoCallIcon, sy as VideoGrid, bc as VideoIcon, Ic as VideoOffIcon, Q_ as VideoOverlayChip, rv as VideoPlayer, W_ as VideoPlayerModal, Yv as VideoSurface, My as ViewerCount, Zr as ViewportFillRegion, $u as VisuallyHidden, lv as VoicemailRecorder, Ly as VolumeSlider, Tp as WORKAREA_DOCK_HEIGHT_VAR, xS as WORK_ACTIVITY_ALL_EFFORTS, gS as WORK_ACTIVITY_DEFAULT_MAX_EFFORTS, Yx as WORK_NODE_KIND_LABELS, rs as WarningIcon, as as WaveformIcon, Ze as WebSocketProvider, ls as WhiteboardIcon, yo as Wizard, $x as WorkActivityHeader, bn as WorkActivityList, Cp as WorkArea, mS as WorkArtifactInspector, Zx as WorkComputePane, MS as WorkEdge, VS as WorkEntityList, wS as WorkGraph, HS as WorkInspector, yr as WorkItemMetaBar, IS as WorkKindLabelsContext, AS as WorkKindLegend, rr as WorkListFilters, Dr as WorkListToolbar, Do as WorkListView, RS as WorkNode, qx as WorkNodePane, nS as WorkOmittedGroup, yS as WorkPaneBanner, iS as WorkReferenceCard, Nn as WorkSearchPicker, Gx as WorkSharingControls, PS as WorkStatus, Gn as WorkTableView, ES as WorkTranscriptPanel, Br as Workbench, dl as WorkflowStepper, au as WorkspaceRail, ui as activeCallParticipantsLabel, lu as activeNavItemClassName, du as activeNavItemStyle, vr as activityAge, vh as addSlide, lh as addSlideRow, sf as agentRunRefFromMetadata, Gd as agentRunResultFromMetadata, Wd as agentRunTimings, Hr as applyModelChannel, ag as applyPatch, xg as arrangeRailSections, Xv as assistantFloorWords, km as booleanFieldType, WC as borderRadius, Zl as boundedSidePaneRatio, pg as buildRailSection, ot as buttonClasses, _v as callPersonStatus, Af as callRefFromMetadata, jv as callSidePanelBodyTestId, vv as callSidePanelPlacement, ay as callSidePanelToggleTestId, Ph as canSaveDeck, Yn as canvasPaneGeometry, m_ as chatChannelKindOf, jg as chatCommandScopeHint, gg as chatCommandsToComposer, Pu as chatSidePanelKindLabel, gm as checklistFieldType, AC as citedSourceTitle, kl as collectionToolbarFitsHeader, VC as colors, nt as compileProgram, F_ as composerCommandArgumentText, KS as composerContextPreset, US as composerDraftOf, N_ as composerSendErrorReason, rl as confidenceNote, il as confidenceOf, Bu as containerDensity, ff as conversationStamp, et as createArrayBuffer, uS as createGraphPanelRenderer, Tg as createRunPanelRenderer, tt as createWebGLContext, U as cssVar, Eo as darkTheme, io as dataAccentProps, pm as dateFieldType, df as dayKeyOf, pf as dayLabel, Um as decisionsFieldType, Oh as deckFontStack, Rh as deckForEngine, gn as definePage, ix as degreeMap, wx as departmentInsight, tf as describeAgentLoop, Df as describeAgentRunFailure, Vd as describeAgentRunOp, ef as describeMembership, nf as describeMembershipHistory, af as describeOutcome, Wf as describeParticipants, Hf as describeReactors, Yd as describeRecordingParticipants, ny as deviceMenuSections, um as diagramFieldType, fi as documentAgeLabel, Ff as documentRefFromMetadata, wf as documentRefsFromMetadata, qd as documentUnavailableLabel, rp as drawnParticles, fh as duplicateSlide, Th as emphasisBarPlacement, tx as estimateGraphLabelWidth, Gl as eventGlyphs, di as evidenceFigureText, co as evidenceSentenceText, tm as excerpt, dm as fileUploadFieldType, Bn as fillHeight, ux as filterRecordGraph, bS as findConnectionPath, dS as findingForSkill, Qb as firstName, iv as fitByPriority, Zb as fitTransform, mu as floorSidePaneRatio, Wx as focusOrgGraph, Rd as foldTitleIntoTrail, UC as fontSize, Wh as forceFail, eS as forceParamsFor, U_ as formatAudioTime, rm as formatBytes, Hd as formatCallDuration, Ay as formatCallElapsed, Xd as formatChatTime, Rv as formatClipTime, Ir as formatCompactAge, y_ as formatDuration, lf as formatElapsed, el as formatEstimate, Ef as formatLoopClock, ul as formatRunDuration, jr as formatSourceAge, _i as formatSpend, em as formatTokens, Mf as formatTypingBanner, hf as forwardAttributionLine, jf as forwardOriginLabel, Lf as forwardedFromMetadata, rf as fullDateLabel, Bd as fullTimestampLabel, xe as fullscreenSupported, _e as getApiBaseUrl, bm as getApprovalApiBase, E as getDocumentTypeApiBaseUrl, Ul as getEventCategory, Hl as getEventGlyph, a as getFieldType, n as getFieldTypes, s as getPageConfig, c as getPagesView, cg as getPipelineRun, i as getRenderer, tg as getRunAuditLog, Rx as graphCenterNode, BS as graphGroupPalette, px as graphGroups, my as gridCols, ky as gridFit, of as groupReactions, pb as guardedSelection, Td as headerDefaults, Ed as headerDensityStorageKey, Pr as heatmapBucket, Xr as highlightModelPart, Pa as highlightSegments, Ky as hlsFailureText, p as identityApiFetch, WS as identityDisplayName, eu as inactiveNavItemClassName, lS as indexBusFactorFindings, $i as injectThemeVars, Ar as isBuiltinLeafKind, hg as isChatCommandInScope, Lh as isDeckThemeRef, Sf as isImageAttachment, yy as isKnownViewerCount, bf as isNewDay, xx as isPeopleGraphData, Vt as isPromptContextDrag, Pd as isRichHeaderContent, Dg as isRunPanelLive, Zc as isTextCut, u as isValidCustomFieldType, zn as isolateModelPart, Ix as layoutFlow, Bx as layoutGraph, _x as layoutRecordGraph, ax as layoutTypedNodes, wi as lightTheme, oS as limitWorkEfforts, lm as linkBlockFieldType, GC as listDLQEntries, Uh as listPipelineRuns, t as listRegisteredRenderers, tr as loadModelViewerElement, o as makeEmptyField, qm as makeSlide, zm as mapStatusToDecision, j_ as matchComposerCommand, ro as matchHotkey, ji as matchTokens, Ng as matchesRailQuery, lx as matchingTag, bx as maxDegree, Sx as membersByDepartment, vf as membershipRefFromMetadata, Vg as mergeChatCommands, Ev as modeFromMinimized, za as modelAnimationsOf, Zn as modelChannelsOf, ii as modelSceneOf, D as modelUnavailableMessage, Bf as moderationFromMetadata, Fh as moveSlide, oh as moveSlideRow, Gu as nameToColor, Wu as nameToInitials, Ym as nextRevisionLabel, Jm as nextSlideId, Wc as noAccessMessage, Ex as nodeRadius, ye as normalizeApiHealth, I_ as normalizeHref, fm as numberFieldType, mv as orderRosterByHands, OS as orgDepartmentCells, cx as orgInsight, ni as paneRecordKey, Eg as parseChatCommand, mx as parseFocusIds, Qr as parsePaneRecord, _g as parseRunPanelId, jn as parseUnifiedDiff, Qy as participantAccessInfo, jx as passesPresenceFilter, hx as peopleToGraph, Ft as pickRecordingMimeType, Ih as pictureFileAccepted, Ch as plainText, dx as planFlow, _l as popoverBounds, gl as popoverFloor, Hm as postApproval, Rt as promptContextStore, Dh as proposedEditPlacement, Ah as proposedEditPreview, qC as purgeDLQEntries, ri as railBand, $r as railDepth, si as railFoldKey, Su as railType, Oy as raisedHandLabel, Bi as rankPaletteItem, Tx as rankTypedNodes, vx as rareSkillFindingsUrl, zC as rawBorderRadius, IC as rawColors, RC as rawFontSize, LC as rawSpacing, BC as rawTokens, Py as reactionEmojiName, Sm as readDocumentIdFromUrl, oi as readPaneState, It as readPromptContextDrag, wr as readRailFold, _u as readSidePaneOpen, $l as readSidePaneRatio, qu as readableAvatarForeground, SS as recordForceParams, gx as recordGraphFitKeys, Hx as recordGraphKey, _S as recordGraphSummary, K as recordResultKey, TS as recordStatusLabel, Xx as recordStatusTone, Of as recordingRefFromMetadata, KC as redriveDLQEntries, e as registerFieldType, Ao as registerLeafKind, r as registerRenderer, Gm as removeSlide, Sh as removeSlideRow, zf as removedByLabel, mr as renderLeaf, Sr as renderLeaves, In as renderSection, Jn as renderSections, eh as replaceSlide, Bt as resetPromptContextStores, Ap as resolveAnchorPosition, sp as resolveBackdropTone, ty as resolveExpiryChoice, Mp as resolveVerdictState, $h as resumeFromStep, Kh as retryFromNode, Zh as revertPatch, am as richTextFieldType, bg as runPanelId, ig as searchAudit, M_ as searchEmoji, kx as searchGraph, ge as setApiBaseUrl, Vm as setApprovalApiBase, T as setDocumentTypeApiBaseUrl, ei as setModelWireframe, nh as setSlidePath, cC as shadows, gu as sidePaneFits, Zg as sidePanelFromSearch, fg as sidePanelToSearch, rh as slideForEngine, HC as spacing, zy as splitEffectLabel, fb as stagePhaseIsLive, Hy as stagePhaseIsShowingLiveMedia, Yy as streamHasUsableVideo, By as streamIsAudioOnly, Wy as streamStagePhase, ca as tableLeaf, Up as taskPercent, ym as tasksFieldType, hm as textFieldType, Ji as themeToCssVars, kv as toCanonicalMode, r_ as toChannelName, Jv as toLegacyMode, _n as toWorkListRows, mi as tokenToCssVarName, fo as toneCssVarName, St as toneKey, yt as toneVar, yf as truncationFromMetadata, $m as uncitedSlideIds, oe as useActivityBus, h as useApiCall, ve as useApiHealth, $y as useAudioLevel, Nt as useAudioRecorder, le as useAuth, je as useAwareness, Ae as useAwarenessState, pe as useCRDT, _y as useCallNoun, pv as useCallWidgetPersistence, fp as useCanvasPaneInset, ne as useChat, h_ as useChatCommands, Nu as useChatSidePanelRenderer, Iu as useChatSidePanelRenderers, te as useClickOutside, ke as useCollaborativeDoc, sC as useColorScheme, Na as useCommandPalette, Re as useComments, yb as useConsentDismissal, zu as useContainerDensity, ob as useCountdown, se as useCursors, b as useCustomFieldTypes, rt as useDensity, it as useDensityForm, lt as useDensitySize, Je as useDocTypeProposals, ad as useDockedPanel, k as useDocumentComments, Pe as useDocumentExport, Me as useDocumentItems, Ee as useDocumentMetadata, j as useDocumentReviews, Ye as useDocumentTypes, de as useDocuments, Jd as useElapsedMs, ip as useEnclosingConsoleSurface, Mt as useEventCallback, Rc as useFollowAutoStop, vS as useForceLayout, Ie as useFriends, be as useFullscreen, Le as useGroups, qi as useHeaderDensity, Gy as useHlsSource, _ as useIdentityAdmin, w as useIdentityAudit, g as useIdentityClients, O as useIdentityContext, me as useIdentityDiagnostics, y as useIdentityEmailTemplates, he as useIdentityGroups, C as useIdentityMfa, ee as useIdentityMfaAdmin, re as useIdentityPools, f as useIdentityResource, ie as useIdentitySetupStatus, x as useIdentityUsers, De as useIdleDetector, tn as useImageUrl, wa as useInDockedColumn, wp as useInFloatingFooter, I as useIngestAudit, F as useIngestDLQ, Ke as useIngestItems, We as useIngestProgress, Ve as useIngestSources, ce as useKeyboardShortcuts, ze as useLikes, He as useMappingReviewQueue, Sp as useMeasuredWidth, Pt as useMediaDevices, Gv as useMediaPlayback, we as useMentionUsers, Z_ as useMuteWhileTalking, Oe as useMyMentionsAndTasks, Se as useOptionalIdentityContext, $t as useOptionalPresenceContext, Cr as usePaneState, Ge as usePipelineDefs, sn as usePipelineEditorServices, P as usePosts, Qe as usePrefersReducedMotion, v as usePresence, Kt as usePresenceContext, Ht as usePromptContext, un as useRailBand, Li as useRailFold, yg as useRailSectionMemory, ae as useReactions, Ag as useRegisterChatCommands, ya as useRegisterCommand, Xi as useRegisterCommands, np as useResolvedBackdropTone, ue as useRooms, hd as useRovingToolbar, mg as useRunChatCommand, Te as useSectionList, eo as useShellFocusMode, Ta as useShellRailFold, Jl as useSidePane, hu as useSidePaneHost, Be as useSocialProfile, Ue as useSourceSloMetrics, vy as useStableActiveSpeaker, qe as useSyncConflicts, oo as useTheme, Ui as useThemeContext, mt as useToast, dt as useToastOptional, wy as useTrackStateBump, S as useTypedDocuments, fe as useUrlFilterState, M as useVersionHistory, A as useVideoCall, Ne as useVideoSessions, Wa as useViewportWidth, $e as useWebGLCanvas, N as useWebSocket, Xe as useWebSocketContext, Mx as useWorkKindLabels, Fe as useYjsDoc, ih as validateDeckSpec, jd as visibleHeaderPeople, ln as visiblePaneTabs, zh as withLayoutDefaults, xf as withoutForwardAttribution, rx as workNodeKindCounts, Px as workPauseLabel, Ri as writePaneState, Lt as writePromptContextDrag, lC as zIndex };
+export { dp as ACTIVITY_RIPPLE_GRID, mp as ACTIVITY_RIPPLE_GRID_DARK, sp as AGENT_PARTICLE_COLORS, Wd as AGENT_RUN_STEP_DOT, qp as AGENT_TASK_STATUS_DOT, Jp as AGENT_TASK_STATUS_LABELS, k_ as ALL_CONVERSATION_FEATURES, bo as APP_SHELL_FOLDED_RAIL_WIDTH, Ku as AVATAR_PALETTE, Ei as AccentStripe, hr as AccessNotice, Kr as ActionRowList, Wn as ActionRowPerson, Ui as ActiveCallBanner, Gg as ActivePeopleGrid, Dp as ActivityFeed, oc as ActivityIcon, wu as ActivityPanel, On as ActivityResumeChip, Oa as ActivityTicker, c_ as AddPeoplePicker, o_ as AddToChatDialog, Cb as AdminDashboardPage, ZC as AgentComposerDock, _a as AgentProposalCard, Hf as AgentRunCard, Vn as AgentTaskCard, Rr as AmbientSurface, Aa as ApiDegradedBanner, xa as AppBrand, TC as AppLayout, Pr as AppShell, Qb as ApplicationFormPage, Mb as ApplicationListPage, Yb as ApplicationPoolFormPage, Ys as ArrowRightIcon, nc as ArrowUpIcon, la as ArtifactTile, ho as AssetGallery, Gv as AssistantBar, sd as AssistantMark, zs as AtIcon, co as AttachToggle, Af as AttachmentBubble, f_ as AttachmentImageViewer, ib as AudioLevelMeter, q_ as AudioPlayer, Yy as AudioVideoSettingsForm, Vb as AuditPage, Vb as IdentityAuditPage, cy as AuthedAudio, X_ as AutoplayGate, Uu as Avatar, Gu as AvatarGroup, ct as BUTTON_WEIGHT, Ep as Badge, Jc as Banner, Zc as BarChart, Ts as BellIcon, Zs as BellMutedIcon, Ea as BigBrotherPanel, Pn as BoardColumn, ic as BookOpenIcon, zm as BooleanEditorRenderer, Pm as BooleanReaderRenderer, ks as BotIcon, Gs as BranchIcon, Sd as Breadcrumbs, nb as BreakoutRoomBanner, fb as BreakoutRoomsPanel, cc as BulletListIcon, R as Button, Jv as CALL_CARD_WIDTH, ty as CALL_DOCK_DRAG_TYPE, Ev as CALL_DOCK_ROW_HEIGHT, Hv as CALL_STAGE_DOCKED_WIDTH, $n as CANVAS_PANE_RAIL_PX, Dt as CODE_TONE_SOFT, Ct as CODE_TONE_SOLID, Tt as CODE_TONE_SOLID_BG, bt as CODE_TONE_TEXT, YS as COMPOSER_CONTEXT_KINDS, qS as COMPOSER_CONTEXT_REASONS, ix as CONNECTION_TYPE_LABELS, zu as CONTAINER_COMPACT_BELOW, qr as CONTEXT_COLUMN_INSET_VAR, d as CUSTOM_FIELD_TYPE_STORAGE_KEY, $d as CallActivityCard, Uv as CallCaptionsSettings, wv as CallControls, _b as CallDock, uy as CallInterruptedNotice, Xg as CallLogList, lv as CallNoticePill, gb as CallNounProvider, dy as CallParticipantStrip, Mv as CallPeopleList, oo as CallPresenceIndicator, V_ as CallSettingsDialog, Pv as CallSettingsDrawer, Wv as CallSidePanel, Fv as CallSidePanelToggles, Sv as CallStartedBanner, py as CallStatsOverlay, Sy as CallTileRow, ay as CallWidget, Z_ as CallingStatusPill, _p as CanvasPaneInsetContext, Ia as CanvasPaneLayout, mS as CanvasZoomControls, dn as CapabilityDeniedFallback, qn as CaptionedAvatar, Pc as CaptionsIcon, Ao as Card, yd as CardHeader, Pa as CatalogGrid, zp as ChangeDiff, Lp as ChangeLocation, Zp as ChangeReviewCard, Xp as ChangeReviewList, Vg as ChannelBindingStrip, D_ as ChannelDocumentsPanel, C_ as ChannelFilesPanel, Ef as ChannelHeader, b_ as ChannelMentionsPanel, E_ as ChannelRecordingsPanel, js as ChartIcon, kc as ChatBubbleIcon, h_ as ChatBubbleStack, Tg as ChatColumnBackdrop, v_ as ChatCommandProvider, xp as ChatComposer, em as ChatDropZone, Ps as ChatIcon, jg as ChatLabPill, y_ as ChatLabShell, zf as ChatPanel, l_ as ChatRoom, Fu as ChatSidePanel, Mu as ChatSidePanelFrame, Pu as ChatSidePanelProvider, $s as CheckIcon, Hp as Checkbox, cm as ChecklistEditorRenderer, qs as ChecklistIcon, ym as ChecklistReaderRenderer, sr as ChecklistSection, G as ChevronIcon, kt as Chip, hd as ChoiceList, pd as ChoiceOption, md as ChoiceRow, my as CircularIconToggle, LC as CitedRecordList, Is as CloseIcon, Cs as CloudIcon, tl as CodeBlock, Jt as CodeEditor, uc as CodeIcon, Nb as CodeInput, oy as CollaboratorCheckList, Oi as CollapsedIconStrip, fi as CollapsibleSection, ga as CollapsibleSidebar, Ha as CollectionPage, wl as CollectionToolbar, mi as ColorInput, cC as ColorSchemeProvider, Fi as ColumnDock, ul as Combobox, hi as CommandPalette, Da as CommandPaletteHint, Ka as CommandPaletteProvider, gc as CommentIcon, ca as CommentList, pg as CommentThread, pg as CommentThreadPanel, j_ as ComposerReferences, z_ as ComposerSendError, Mn as ComposerSurface, il as ConfirmButton, cl as ConfirmDialog, eS as ConnectionPathStrip, qf as ConnectionPill, Ya as ConnectionStatus, Jb as ConsentPage, up as ConsoleSurfaceContext, Dn as ConsultCard, Ln as ContextColumn, $C as ContextComposer, Zg as ConversationList, Pg as ConversationRail, Rg as ConversationShelf, Bg as ConversationStart, T_ as ConversationSurface, Ds as CopyIcon, Fn as CopyIdButton, e_ as CreateChannelDialog, u_ as CreateTeamDialog, ma as DATA_ACCENT_SLOTS, Km as DECK_CHART_KINDS, _h as DECK_CHART_KIND_LABELS, Nh as DECK_EMPHASES, Sh as DECK_STYLES, Ph as DECK_THEMES, Ny as DEFAULT_CALL_NOUN, NC as DEFAULT_CITED_SECTIONS, pn as DEFAULT_LINK_RELATIONS, tm as DEFAULT_PICKER_EMOJIS, Gt as DEFAULT_PIPELINE_ICONS, so as DEMO_DATA_LABEL, So as DEMO_DATA_SENTENCE, at as DENSITIES, l as DOCUMENT_TYPE_ICONS, Qn as DashboardPage, El as DataTable, Cm as DateEditorRenderer, Fm as DateReaderRenderer, iw as DateTimeField, Pf as DaySeparator, Yp as DecisionPath, Om as DecisionsEditorRenderer, km as DecisionsReaderRenderer, Qm as DeckIconGlyph, eh as DeckIconPicker, Eh as DeckStylePicker, Ch as DeckTextField, gm as DefaultRenderer, bi as DemoDataMark, st as DensityProvider, jS as DepartmentChips, hS as DepartmentInsightStrip, mc as DesktopIcon, fr as DetailHeader, ii as DetailPage, Qt as DetailSection, iv as DeviceSettingsPanel, _y as DeviceToggleSelect, Fb as DiagnosticsPage, Dm as DiagramEditorRenderer, Em as DiagramReaderRenderer, n_ as DialogueSegment, Lr as DiffViewer, qc as Disclosure, Ba as DisconnectReconnect, cn as Divider, Zf as DockedAside, Qa as DockedColumn, ad as DockedPanelProvider, Wa as DocsShell, Ta as DocsSidebar, eo as DocsTopNav, df as DocumentActivityCard, ps as DocumentAddIcon, Dv as DocumentCallPanel, lf as DocumentChip, Ho as DocumentIcon, Gi as DocumentResultList, ud as DotMeter, fc as DownloadIcon, Il as Drawer, Ol as DropdownMenu, $r as EMBEDDED_TOOL_LEAVE, si as EMBEDDED_TOOL_SANDBOX, M_ as EMOJI_SHORTCODES, ki as ERROR_CODE_DESCRIPTIONS, Ti as EXACT_MATCH_SCORE, hs as EditIcon, Fl as EditableHeading, Ib as EmailTemplateFormPage, Ab as EmailTemplateListPage, U_ as EmbeddedCallPanel, Tr as EmbeddedToolFrame, rh as EmphasisToolbar, kl as EmptyState, lo as EntityCell, zb as EntityTable, Kc as ErrorBoundary, to as ErrorDisplay, Gb as ErrorPage, fa as ErrorPanel, Al as ErrorState, Sp as EstimateRow, wi as EventLog, Bl as EventRow, Yi as EvidenceLine, Mc as ExpandIcon, pv as ExpandableCallWidget, _r as ExpertCard, Er as ExplorerLayout, Ko as ExternalLinkIcon, Wo as EyeIcon, ss as EyeOffIcon, Wp as FILE_KIND_LABELS, Xu as FLOATING_PANEL_ANCHORS, w_ as FeedRow, Qp as FileInput, Up as FileKindMark, Xi as FilePickerButton, Tp as FileUploadDrop, Nm as FileUploadEditorRenderer, Im as FileUploadReaderRenderer, Va as FilterBand, Qu as FilterChip, Us as FilterIcon, _l as FilterPopover, Jf as FloatingCard, Ju as FloatingPanel, zo as FolderIcon, Vc as FollowBanner, Cp as FollowUpChips, vl as FormField, br as FormRow, xi as FormWizard, Vs as ForwardIcon, kr as FrameStrip, oa as FullscreenToggle, op as GRAPHITE_PARTICLE_COLORS, Ty as GRID_FIT_ASPECT, on as GenerativeImagePreview, rs as GlobeIcon, zv as GoLiveButton, as as GraphIcon, tx as GraphPanelBody, sS as GraphSearchBox, lh as GraphicPicker, ls as GripIcon, Zb as GroupFormPage, Ob as GroupListPage, zg as GroupPanel, Zt as GroupedList, Nd as HEADER_COLLAPSE_BELOW_PX, Id as HEADER_COMPACT_BELOW_PX, Ad as HEADER_DENSITY_STORAGE_PREFIX, Zi as HEADER_SCROLL_COLLAPSE_PX, Si as HEATMAP_BUCKET_CLASSES, t_ as HISTORY_DAYS_DEFAULT, Yg as HISTORY_DAYS_MAX, Jg as HISTORY_DAYS_MIN, kd as HOVER_CARD_CLOSE_MS, Od as HOVER_CARD_OPEN_MS, nv as HUDDLE_BAR_PRIORITY, yb as HangoutGrid, Dy as HangoutLayout, cv as HangoutPreJoinShell, Y_ as HangoutRoomHeader, ky as HangoutSpotlight, wd as HeaderCollapseToggle, Pd as HeaderDescriptionInfo, Ld as HeaderPeople, Td as HeaderTrailFold, yo as Heatmap, Bi as Highlight, Jo as HighlighterIcon, qa as Histogram, Qo as HistoryIcon, Iv as HoldToTalkButton, Cd as HoverCard, rv as HuddleBar, m as IDENTITY_BASE_URL, hh as IMAGE_LAYOUTS, W as IconButton, qt as IconPicker, Hb as IdentityAdminLayout, Tb as IdentityFormField, Ce as IdentityProvider, Wl as ImageCompare, qu as ImageFilmstrip, ns as ImageIcon, Ul as ImageLightbox, en as ImageThumbnail, rn as ImageUploader, Hc as InboxSection, Wc as InboxSectionRow, Av as IncomingCallPopover, fs as InfoIcon, B as Inline, vd as InlineAlert, bd as InlineEditableText, ir as InlineMenu, Wf as InlineMessageEditor, uw as InlinePanel, Gl as InlinePlaceholder, gl as InlinePopover, ll as Input, bu as InviteCandidateList, xo as InviteToCallDialog, vc as ItalicIcon, ht as JOB_TOAST_DISMISS_MS, ut as JobToast, cg as JsonPathInput, mo as KPIGrid, Dl as KeyValue, Vo as KeyboardIcon, vs as LaptopIcon, Mi as LayerStack, sh as LayoutGallery, Yc as LineChart, jl as Link, Bm as LinkBlockEditorRenderer, Mm as LinkBlockReaderRenderer, I_ as LinkDialog, Zo as LinkIcon, ia as LinkedItemsSection, _s as ListIcon, ci as ListRailLayout, ys as ListStyleIcon, nd as LiveRegion, Ll as LoadingState, Xo as LockIcon, tp as LogStream, Pb as LoginPage, Rb as LogoutPage, $m as MAX_DECK_SLIDES, Tv as MEETING_TOOLBAR_BUTTON, Oo as MODEL_CHANNEL_LABEL, yn as MODEL_CHANNEL_ORDER, nl as MarkdownView, Sn as MasterDetail, ei as MasterDetailPage, ts as MaximizeIcon, wn as MediaCollectionCard, Rv as MediaControlsBar, Ry as MediaEffectsPreviewPanel, vb as MediaEffectsTray, xv as MediaPlaybackDock, Cv as MediaPrecheckRow, hy as MeetingAppsIcon, Gy as MeetingHandIcon, pb as MeetingNotesIcon, rb as MeetingReactIcon, lb as MeetingRecordingIcon, Xy as MeetingRoomsIcon, By as MeetingShareIcon, ab as MeetingShieldIcon, ey as MeetingStatusCluster, Vv as MeetingToolbar, db as MeetingViewIcon, qg as MembersPanel, ef as MembershipNotice, tc as MenuIcon, Lf as MessageActionBar, Qd as MessageBody, Di as MessageBubble, p_ as MessageGroup, hf as MessageRemoveConfirm, Ff as MessageRow, Vp as MetaLine, hp as MeterRow, jb as MfaDashboardPage, Lb as MfaManagementPage, Kb as MfaSetupPage, Ub as MfaVerifyPage, Ec as MicIcon, bc as MicOffIcon, es as MinimizeIcon, xs as MinusIcon, rl as Modal, Gr as ModelViewer, Ac as MonitorIcon, bs as MoonIcon, Ur as MoreContextDisclosure, Nc as MoreHorizontalIcon, Ss as MoreIcon, ds as MusicIcon, mv as MuteWhileTalkingToast, xx as NODE_GRAPH_VIEW_WIDTH, Or as NavRail, Do as NavRailStack, ra as NavTabs, fv as NetworkQualityBadge, Wg as NewChatDialog, Hg as NewConversationPanel, Uc as NoAccessState, Kn as NodeCard, Mx as NodeGraph, Xf as NotificationBell, Qf as NotificationCenter, Lm as NumberEditorRenderer, xd as NumberInput, Am as NumberReaderRenderer, Ro as NumberedListIcon, Ux as ORG_CONTROLS_SIZE, Gx as ORG_FIT_ALL_MIN_ZOOM, Ax as ORG_FIT_MIN_ZOOM, NS as ORG_LEGEND_INSET, aS as OrgGraph, zS as OrgGraphLegend, dr as OutcomeSection, rS as PATH_TYPE_LABELS, Tx as PEOPLE_GRAPH_QUERY_NODE_ID, ml as POPOVER_BOUNDARY_ATTR, hl as POPOVER_KEEPOUT_ATTR, Xx as PRESENCE_DOT, xn as PROCEDURE_STEP_STATUS_LABELS, Ut as PROMPT_CONTEXT_DRAG_TYPE, zt as PROMPT_CONTEXT_LIMIT, fn as PageFrame, da as PageFromSpec, Rd as PageHeader, Lo as PageSection, or as PageSpecProvider, mu as PaneHeader, $i as PanelsView, Ns as PaperclipIcon, Uy as ParticipantAccessBadge, Fy as ParticipantTile, lp as ParticlesBackground, Zh as PatchHttpError, ig as PatchValidationRejectedError, sc as PauseCircleIcon, Sc as PauseIcon, kx as PeopleGraph, Xs as PeopleIcon, Pl as PermissionDeniedCard, _S as PersonDetailCard, po as PersonHoverCard, rc as PersonIcon, ji as PersonPicker, Dc as PhoneCallIcon, Bs as PhoneIcon, Fc as PhoneOffIcon, vv as PiPButton, ea as PickerDialog, Es as PinIcon, O_ as PinnedMessagesPanel, Kf as PinnedSlot, an as PipelineEditorServicesProvider, Qs as PlayCircleIcon, Cc as PlayIcon, W_ as PlaybackReactionsLayer, ac as PlusCircleIcon, As as PlusIcon, Eb as PoolFormPage, Db as PoolListPage, qb as PoolScopedLayout, Ks as PopOutIcon, Np as PopoverField, Mp as PopoverForm, Ag as PostFeed, wp as PresenceAvatars, fd as PresenceDot, A_ as PresencePanel, Wt as PresenceProvider, fh as PresentationEditor, lc as PrinterIcon, fo as ProcedureSteps, At as ProgressBar, na as ProjectCard, i_ as PromptContextPicker, Fh as ProposedEditStrip, Cn as Prose, Ms as PuzzleIcon, Bb as QrCodeDisplay, ka as QuickPromptGrid, im as QuoteBlock, Fs as QuoteIcon, ru as RAIL_CAPTION, Ig as RAIL_CHANNELS_SECTION, $l as RAIL_CURRENT_FILL, bg as RAIL_DMS_SECTION, Jr as RAIL_FOLD_PRIMARY_BELOW, Rn as RAIL_FOLD_SECTION_BELOW, tu as RAIL_GROUP_COUNT, Zl as RAIL_GROUP_LABEL, ql as RAIL_GROUP_LABEL_INK, eu as RAIL_GROUP_PAD_Y, nu as RAIL_ITEM_COUNT, Jl as RAIL_ITEM_TEXT, Ql as RAIL_ROW_PAD_Y, iu as RAIL_ROW_PITCH, wg as RAIL_SECTION_CONTENT_INSET, s_ as RAIL_SECTION_GUTTER, FS as RARE_SKILL_FINDINGS_PATH, Fx as RARE_SKILL_SWEEP, cx as RARE_THRESHOLD, Q_ as RECORDING_CHIP_TITLES, Sb as RECORDING_CONSENT_TITLES, nx as RECORD_GRAPH_MAX_FIT_ZOOM, zx as RECORD_GRAPH_MIN_FIT_ZOOM, mx as RECORD_GRAPH_NODE_HEIGHT, Lx as RECORD_GRAPH_NODE_WIDTH, Vx as RECORD_GRAPH_TYPES, TS as RECORD_TYPE_LABELS, LS as RELATIONSHIP_STYLES, mn as REVIEW_KIND_LABELS, aa as REVIEW_KIND_TONES, jd as RICH_HEADER_CONTENT, Za as ROW_ACTIONS_MAX, kn as RUN_DRAFT_STATUS_LABELS, nn as RadioGroup, er as RailBandProvider, Yl as RailCaretIcon, En as RailLayout, Br as RailNavList, gr as RailSection, S_ as RailSectionHeader, Ly as RaisedHandBadge, uS as RangeSlider, aw as RatingInput, vf as ReactionChips, wy as ReactionOverlay, sb as ReactionPicker, Cy as ReactionPickerButton, $p as ReactionPickerPopover, Lg as ReactionsBar, vy as ReconnectingBanner, VS as RecordGraph, kS as RecordGraphCard, lS as RecordMark, jC as RecordResultList, Jx as RecordStatus, qd as RecordingActivityCard, tv as RecordingChip, bb as RecordingConsentNotice, kv as RecordingExpiryDialog, Kv as RecordingList, Lv as RecordingPlayer, $v as RecordingRow, ec as RedoIcon, Js as RefreshIcon, Rs as RelaunchIcon, Oy as RemoteTileSlot, Ls as RepeatIcon, ws as ReplyIcon, Ji as ResumeCallDialog, fy as ReviewDocumentList, cr as ReviewThread, lm as RichTextEditorRenderer, um as RichTextReaderRenderer, gp as RippleGridBackground, np as RisingParticles, Kg as RoomList, _v as RosterPanel, _d as RovingToolbar, Sa as RowActions, Tn as RunDraftPanel, Qg as RunPanelBody, al as RunProgressPanel, Eg as RunSummaryPanel, Su as SIDE_PANE_BOUNDS, gh as SLIDE_LAYOUTS, yh as SLIDE_LAYOUT_DESCRIPTIONS, jh as SLIDE_LAYOUT_GROUPS, Oh as SLIDE_LAYOUT_LABELS, vn as STACKED_RAIL_GROUP_ACTIONS_CLASS, Wr as STACKED_RAIL_ROW_CLASS, vu as SUBJECT_FRAME_MAX_FACTS, ja as ScenarioControls, ta as ScopeHeader, Zu as ScoreBarGauge, jc as ScreenShareIcon, Oc as ScreenShareOffIcon, dc as SearchIcon, yl as SearchInput, el as SectionLabel, Hr as SectionLayout, _o as SectionStack, au as SegmentedControl, dl as Select, Bc as SelectableCard, ar as SelectionBar, _c as SendIcon, Ri as SessionTimeline, Tc as SettingsGearIcon, za as SettingsLayout, nr as SettingsPage, Wb as SetupGuidePage, Os as ShareIcon, La as ShellFocusModeProvider, Xn as ShellRailFoldProvider, xr as ShortcutsHelp, yu as SidePane, gu as SidePaneProvider, hu as SidePaneSplit, $f as SidebarRow, Yf as SidebarSection, An as SignoffPanel, $u as SkeletonCard, hc as SkipIcon, pr as SkipLink, Jm as SlideLayoutSchematic, ph as SlidePictureArea, vh as SlideRegionsOverlay, Kl as Slider, ms as SlidersIcon, Uo as SmileyIcon, d_ as SocialPanel, r_ as SocialTabContent, yi as SourceCard, go as SourceList, pc as SparkleIcon, wc as SparklesIcon, Hl as Sparkline, yc as SpeakerIcon, ur as SpecLeaf, Ml as Spinner, cu as SplitPane, gs as SplitViewIcon, ny as SpokenCaption, z as Stack, Vi as StackDiagram, Xc as StackedAreaChart, Hn as StackedRail, lw as StarRating, Yv as StartCallDrawer, lr as StatCard, Ir as StatStrip, J_ as StatsCard, kb as StatusBadge, dd as StatusDot, ou as StatusPill, uv as StatusStrip, qo as StopCircleIcon, ob as StreamAudioOnly, $y as StreamChatTicker, ub as StreamStage, Qy as StreamVideo, uu as SubNavLayout, Tu as SubjectFrame, pu as SubjectHero, hn as SuggestionCard, fp as SuggestionRow, sv as SummaryPanel, Go as SunIcon, rd as Switch, V as T, Fa as THEME_TOKEN_ALIASES, wt as TONES, Et as TONE_BG, gt as TONE_BORDER, xt as TONE_SOFT, Ot as TONE_SOLID, _t as TONE_SOLID_BG, vt as TONE_TEXT, Bu as TabPanel, Ga as TabbedEventLog, Io as Table, No as TableBody, Fo as TableHead, Mo as TableRow, jo as TableTd, Po as TableTh, Ru as Tabs, id as TagEditor, ya as TakeRow, ua as TaskComposer, Kp as TaskStrip, bm as TasksEditorRenderer, Hm as TasksReaderRenderer, m_ as TeamChannelTree, Nl as TechnicalDetails, xh as TemplateGallery, cs as TemplateIcon, Co as TenantSwitcher, ep as TerminalLog, jt as Text, Rm as TextEditorRenderer, Tm as TextReaderRenderer, cd as Textarea, Xa as ThemeModeToggle, Ni as ThemeProvider, Ja as ThinkingBlock, Bd as ThinkingDots, ba as ThumbnailCard, Pi as TitleCard, ld as TitledFrame, pt as Toast, ft as ToastProvider, ha as ToolCallPill, io as ToolCallStrip, Cl as Toolbar, xl as ToolbarGroup, Sl as ToolbarLabel, bl as ToolbarSeparator, $c as Tooltip, vi as TopNav, Ws as TranscribeIcon, H_ as TranscriptOverlay, B_ as TranscriptPanel, wf as TransferBubble, Bo as TrashIcon, Mr as TreeView, Xt as TrendSparkline, lx as TypedNodeCanvas, _f as TypingIndicator, Hs as UndoIcon, is as UploadIcon, wo as UserChip, wb as UserFormPage, Xb as UserListPage, _i as UserMenu, Yt as UserPicker, Ic as UserPlusIcon, Rc as UsersIcon, Ip as VERDICT_GLYPH, Rp as VERDICT_LABEL, Fp as VERDICT_TONE, td as VISUALLY_HIDDEN_STYLE, Bp as VerdictChip, os as VideoCallIcon, ly as VideoGrid, xc as VideoIcon, Lc as VideoOffIcon, ev as VideoOverlayChip, av as VideoPlayer, K_ as VideoPlayerModal, Zv as VideoSurface, Py as ViewerCount, Xr as ViewportFillRegion, ed as VisuallyHidden, dv as VoicemailRecorder, zy as VolumeSlider, jp as WORKAREA_DOCK_HEIGHT_VAR, CS as WORK_ACTIVITY_ALL_EFFORTS, vS as WORK_ACTIVITY_DEFAULT_MAX_EFFORTS, Zx as WORK_NODE_KIND_LABELS, us as WarningIcon, Yo as WaveformIcon, Ze as WebSocketProvider, $o as WhiteboardIcon, vo as Wizard, tS as WorkActivityHeader, bn as WorkActivityList, kp as WorkArea, gS as WorkArtifactInspector, $x as WorkComputePane, PS as WorkEdge, US as WorkEntityList, ES as WorkGraph, WS as WorkInspector, yr as WorkItemMetaBar, RS as WorkKindLabelsContext, MS as WorkKindLegend, rr as WorkListFilters, Dr as WorkListToolbar, Eo as WorkListView, BS as WorkNode, Yx as WorkNodePane, iS as WorkOmittedGroup, xS as WorkPaneBanner, oS as WorkReferenceCard, Nn as WorkSearchPicker, qx as WorkSharingControls, IS as WorkStatus, Gn as WorkTableView, OS as WorkTranscriptPanel, zr as Workbench, sl as WorkflowStepper, _u as WorkspaceRail, li as activeCallParticipantsLabel, xu as activeNavItemClassName, Cu as activeNavItemStyle, vr as activityAge, bh as addSlide, dh as addSlideRow, cf as agentRunRefFromMetadata, Kd as agentRunResultFromMetadata, Gd as agentRunTimings, Un as applyModelChannel, sg as applyPatch, Cg as arrangeRailSections, Qv as assistantFloorWords, jm as booleanFieldType, KC as borderRadius, lu as boundedSidePaneRatio, hg as buildRailSection, ot as buttonClasses, yv as callPersonStatus, jf as callRefFromMetadata, Nv as callSidePanelBodyTestId, bv as callSidePanelPlacement, sy as callSidePanelToggleTestId, Ih as canSaveDeck, Yn as canvasPaneGeometry, g_ as chatChannelKindOf, Ng as chatCommandScopeHint, vg as chatCommandsToComposer, ju as chatSidePanelKindLabel, vm as checklistFieldType, MC as citedSourceTitle, Tl as collectionToolbarFitsHeader, UC as colors, nt as compileProgram, L_ as composerCommandArgumentText, JS as composerContextPreset, GS as composerDraftOf, F_ as composerSendErrorReason, yp as confidenceNote, bp as confidenceOf, Lu as containerDensity, pf as conversationStamp, et as createArrayBuffer, fS as createGraphPanelRenderer, Dg as createRunPanelRenderer, tt as createWebGLContext, U as cssVar, To as darkTheme, ro as dataAccentProps, hm as dateFieldType, ff as dayKeyOf, mf as dayLabel, Gm as decisionsFieldType, Ah as deckFontStack, Bh as deckForEngine, gn as definePage, ox as degreeMap, Ex as departmentInsight, nf as describeAgentLoop, Of as describeAgentRunFailure, Hd as describeAgentRunOp, tf as describeMembership, rf as describeMembershipHistory, of as describeOutcome, Gf as describeParticipants, Uf as describeReactors, Xd as describeRecordingParticipants, iy as deviceMenuSections, fm as diagramFieldType, di as documentAgeLabel, If as documentRefFromMetadata, Tf as documentRefsFromMetadata, Jd as documentUnavailableLabel, ip as drawnParticles, mh as duplicateSlide, Dh as emphasisBarPlacement, rx as estimateGraphLabelWidth, Vl as eventGlyphs, Wi as evidenceFigureText, ui as evidenceSentenceText, rm as excerpt, pm as fileUploadFieldType, Bn as fillHeight, fx as filterRecordGraph, SS as findConnectionPath, pS as findingForSkill, ex as firstName, ov as fitByPriority, $b as fitTransform, Eu as floorSidePaneRatio, Kx as focusOrgGraph, zd as foldTitleIntoTrail, GC as fontSize, Kh as forceFail, nS as forceParamsFor, G_ as formatAudioTime, am as formatBytes, Ud as formatCallDuration, My as formatCallElapsed, Zd as formatChatTime, Bv as formatClipTime, Fr as formatCompactAge, x_ as formatDuration, uf as formatElapsed, vp as formatEstimate, Df as formatLoopClock, ol as formatRunDuration, jr as formatSourceAge, gi as formatSpend, nm as formatTokens, Nf as formatTypingBanner, gf as forwardAttributionLine, Mf as forwardOriginLabel, Rf as forwardedFromMetadata, af as fullDateLabel, Vd as fullTimestampLabel, xe as fullscreenSupported, _e as getApiBaseUrl, Sm as getApprovalApiBase, E as getDocumentTypeApiBaseUrl, zl as getEventCategory, Rl as getEventGlyph, a as getFieldType, n as getFieldTypes, s as getPageConfig, c as getPagesView, ug as getPipelineRun, i as getRenderer, rg as getRunAuditLog, Bx as graphCenterNode, HS as graphGroupPalette, hx as graphGroups, gy as gridCols, jy as gridFit, sf as groupReactions, hb as guardedSelection, Ed as headerDefaults, Dd as headerDensityStorageKey, Nr as heatmapBucket, Vr as highlightModelPart, Na as highlightSegments, Jy as hlsFailureText, p as identityApiFetch, KS as identityDisplayName, fu as inactiveNavItemClassName, dS as indexBusFactorFindings, Qi as injectThemeVars, Ar as isBuiltinLeafKind, _g as isChatCommandInScope, zh as isDeckThemeRef, Cf as isImageAttachment, xy as isKnownViewerCount, xf as isNewDay, Cx as isPeopleGraphData, Vt as isPromptContextDrag, Fd as isRichHeaderContent, kg as isRunPanelLive, Qc as isTextCut, u as isValidCustomFieldType, Yr as isolateModelPart, Rx as layoutFlow, Hx as layoutGraph, yx as layoutRecordGraph, sx as layoutTypedNodes, Ci as lightTheme, cS as limitWorkEfforts, dm as linkBlockFieldType, qC as listDLQEntries, Gh as listPipelineRuns, t as listRegisteredRenderers, zn as loadModelViewerElement, o as makeEmptyField, Ym as makeSlide, Vm as mapStatusToDecision, N_ as matchComposerCommand, pa as matchHotkey, no as matchTokens, Fg as matchesRailQuery, dx as matchingTag, Sx as maxDegree, wx as membersByDepartment, yf as membershipRefFromMetadata, Ug as mergeChatCommands, Ov as modeFromMinimized, tr as modelAnimationsOf, Ra as modelChannelsOf, Zn as modelSceneOf, D as modelUnavailableMessage, Vf as moderationFromMetadata, Lh as moveSlide, ch as moveSlideRow, Hu as nameToColor, Vu as nameToInitials, Zm as nextRevisionLabel, Xm as nextSlideId, Gc as noAccessMessage, Ox as nodeRadius, ye as normalizeApiHealth, R_ as normalizeHref, mm as numberFieldType, gv as orderRosterByHands, AS as orgDepartmentCells, ux as orgInsight, ti as paneRecordKey, Og as parseChatCommand, gx as parseFocusIds, Zr as parsePaneRecord, yg as parseRunPanelId, jn as parseUnifiedDiff, eb as participantAccessInfo, Nx as passesPresenceFilter, _x as peopleToGraph, Ft as pickRecordingMimeType, Rh as pictureFileAccepted, Th as plainText, px as planFlow, pl as popoverBounds, fl as popoverFloor, Wm as postApproval, Rt as promptContextStore, kh as proposedEditPlacement, Mh as proposedEditPreview, YC as purgeDLQEntries, ni as railBand, Qr as railDepth, oi as railFoldKey, Xl as railType, Ay as raisedHandLabel, Ai as rankPaletteItem, Dx as rankTypedNodes, bx as rareSkillFindingsUrl, VC as rawBorderRadius, RC as rawColors, BC as rawFontSize, zC as rawSpacing, HC as rawTokens, Iy as reactionEmojiName, wm as readDocumentIdFromUrl, ai as readPaneState, It as readPromptContextDrag, wr as readRailFold, ku as readSidePaneOpen, du as readSidePaneRatio, Wu as readableAvatarForeground, wS as recordForceParams, vx as recordGraphFitKeys, Wx as recordGraphKey, yS as recordGraphSummary, K as recordResultKey, DS as recordStatusLabel, Qx as recordStatusTone, kf as recordingRefFromMetadata, JC as redriveDLQEntries, e as registerFieldType, ko as registerLeafKind, r as registerRenderer, qm as removeSlide, wh as removeSlideRow, Bf as removedByLabel, mr as renderLeaf, Sr as renderLeaves, In as renderSection, Jn as renderSections, nh as replaceSlide, Bt as resetPromptContextStores, Yu as resolveAnchorPosition, cp as resolveBackdropTone, ry as resolveExpiryChoice, Pp as resolveVerdictState, tg as resumeFromStep, Jh as retryFromNode, $h as revertPatch, sm as richTextFieldType, Sg as runPanelId, og as searchAudit, P_ as searchEmoji, jx as searchGraph, ge as setApiBaseUrl, Um as setApprovalApiBase, T as setDocumentTypeApiBaseUrl, ri as setModelWireframe, ih as setSlidePath, uC as shadows, Ou as sidePaneFits, $g as sidePanelFromSearch, mg as sidePanelToSearch, ah as slideForEngine, WC as spacing, Vy as splitEffectLabel, mb as stagePhaseIsLive, Wy as stagePhaseIsShowingLiveMedia, Zy as streamHasUsableVideo, Hy as streamIsAudioOnly, Ky as streamStagePhase, sa as tableLeaf, Gp as taskPercent, xm as tasksFieldType, _m as textFieldType, qi as themeToCssVars, jv as toCanonicalMode, a_ as toChannelName, Xv as toLegacyMode, _n as toWorkListRows, pi as tokenToCssVarName, uo as toneCssVarName, St as toneKey, yt as toneVar, bf as truncationFromMetadata, th as uncitedSlideIds, oe as useActivityBus, h as useApiCall, ve as useApiHealth, tb as useAudioLevel, Nt as useAudioRecorder, le as useAuth, je as useAwareness, Ae as useAwarenessState, pe as useCRDT, yy as useCallNoun, hv as useCallWidgetPersistence, pp as useCanvasPaneInset, ne as useChat, __ as useChatCommands, Au as useChatSidePanelRenderer, Nu as useChatSidePanelRenderers, te as useClickOutside, ke as useCollaborativeDoc, lC as useColorScheme, zi as useCommandPalette, Re as useComments, xb as useConsentDismissal, Iu as useContainerDensity, cb as useCountdown, se as useCursors, b as useCustomFieldTypes, rt as useDensity, it as useDensityForm, lt as useDensitySize, Je as useDocTypeProposals, od as useDockedPanel, k as useDocumentComments, Pe as useDocumentExport, Me as useDocumentItems, Ee as useDocumentMetadata, j as useDocumentReviews, Ye as useDocumentTypes, de as useDocuments, Yd as useElapsedMs, ap as useEnclosingConsoleSurface, Mt as useEventCallback, zc as useFollowAutoStop, bS as useForceLayout, Ie as useFriends, be as useFullscreen, Le as useGroups, Ki as useHeaderDensity, qy as useHlsSource, _ as useIdentityAdmin, w as useIdentityAudit, g as useIdentityClients, O as useIdentityContext, me as useIdentityDiagnostics, y as useIdentityEmailTemplates, he as useIdentityGroups, C as useIdentityMfa, ee as useIdentityMfaAdmin, re as useIdentityPools, f as useIdentityResource, ie as useIdentitySetupStatus, x as useIdentityUsers, De as useIdleDetector, tn as useImageUrl, Ca as useInDockedColumn, Ap as useInFloatingFooter, I as useIngestAudit, F as useIngestDLQ, Ke as useIngestItems, We as useIngestProgress, Ve as useIngestSources, ce as useKeyboardShortcuts, ze as useLikes, He as useMappingReviewQueue, Op as useMeasuredWidth, Pt as useMediaDevices, qv as useMediaPlayback, we as useMentionUsers, $_ as useMuteWhileTalking, Oe as useMyMentionsAndTasks, Se as useOptionalIdentityContext, $t as useOptionalPresenceContext, Cr as usePaneState, Ge as usePipelineDefs, sn as usePipelineEditorServices, P as usePosts, Qe as usePrefersReducedMotion, v as usePresence, Kt as usePresenceContext, Ht as usePromptContext, un as useRailBand, Ii as useRailFold, xg as useRailSectionMemory, ae as useReactions, Mg as useRegisterChatCommands, Ma as useRegisterCommand, va as useRegisterCommands, rp as useResolvedBackdropTone, ue as useRooms, gd as useRovingToolbar, gg as useRunChatCommand, Te as useSectionList, $a as useShellFocusMode, wa as useShellRailFold, su as useSidePane, Du as useSidePaneHost, Be as useSocialProfile, Ue as useSourceSloMetrics, by as useStableActiveSpeaker, qe as useSyncConflicts, ao as useTheme, Hi as useThemeContext, mt as useToast, dt as useToastOptional, Ey as useTrackStateBump, S as useTypedDocuments, fe as useUrlFilterState, M as useVersionHistory, A as useVideoCall, Ne as useVideoSessions, Ua as useViewportWidth, $e as useWebGLCanvas, N as useWebSocket, Xe as useWebSocketContext, Px as useWorkKindLabels, Fe as useYjsDoc, oh as validateDeckSpec, Md as visibleHeaderPeople, ln as visiblePaneTabs, Vh as withLayoutDefaults, Sf as withoutForwardAttribution, ax as workNodeKindCounts, Ix as workPauseLabel, Li as writePaneState, Lt as writePromptContextDrag, dC as zIndex };

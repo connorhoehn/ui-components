@@ -41,7 +41,36 @@ export declare function agentElapsedMs(node: Pick<AgentRunNode, 'startedAt' | 'e
 /** How much of an agent's log a pane keeps. See `ComputerLabProps.agentLog`. */
 export declare type AgentLogDetail = 'steps' | 'results';
 
-export declare function AgentPane({ computer, registerPane, events, log, subject, paneId, colored, bare, reply, className }: AgentPaneProps): JSX.Element;
+/** Something an agent made that a person can look at. */
+export declare interface AgentOutput {
+    id: string;
+    kind: AgentOutputKind;
+    title: string;
+    /** ISO timestamp. */
+    updatedAt?: string | null;
+    /** A new one loads it again, without a blank in between. */
+    version?: string | number | null;
+    /**
+     * What a pane shows: a page in a sandboxed frame, an image. Built by the
+     * server from the output's id, never from what the agent wrote. A report
+     * needs none (see `PanePreview.load`).
+     */
+    url?: string | null;
+    /**
+     * Where "Open in a browser tab" goes; without it there is no such button. In
+     * a tab of its own nothing here holds the page back any more, so set it only
+     * for a route that itself answers with `Content-Security-Policy: sandbox
+     * allow-scripts`. That goes for an image too: an SVG can hold a script.
+     */
+    openUrl?: string | null;
+}
+
+export declare type AgentOutputKind = 'page' | 'image' | 'report';
+
+/** A pane for what an agent made, of one kind. One agent and kind is one pane. */
+export declare function agentOutputPane(node: AgentRunNode, kind: AgentOutputKind, options?: Pick<PanePreview, 'outputId' | 'onOutputChange' | 'load'>): LabPaneSpec;
+
+export declare function AgentPane({ computer, registerPane, events, log, subject, paneId, colored, bare, reply, prompt, className }: AgentPaneProps): JSX.Element;
 
 export declare interface AgentPaneProps {
     computer: Computer;
@@ -64,6 +93,8 @@ export declare interface AgentPaneProps {
     bare?: boolean | undefined;
     /** False says what is asked with no field to answer in. Default true. */
     reply?: boolean | undefined;
+    /** A prompt after the last line, to type to the agent. Default false. */
+    prompt?: boolean | undefined;
     className?: string;
 }
 
@@ -82,7 +113,8 @@ export declare interface AgentRunEvent {
     seq: number;
     /** ISO timestamp. */
     at: string;
-    kind: 'tool' | 'result' | 'text' | 'state';
+    /** `said`: the owner's own words to it. */
+    kind: 'tool' | 'result' | 'text' | 'state' | 'said';
     tool?: string;
     /** The tool's input: its argument object, or just the command or path. */
     input?: string | Record<string, unknown>;
@@ -93,7 +125,7 @@ export declare interface AgentRunEvent {
     callId?: string;
     /** `result`: false when the call failed. */
     ok?: boolean;
-    /** `result`: what it printed. `text`: what the agent said. `state`: the new state. */
+    /** `result`: what it printed. `text`: what the agent said. `said`: what it was told. `state`: the new state. */
     text?: string;
 }
 
@@ -140,6 +172,8 @@ export declare interface AgentRunNode {
     fact?: string | null;
     /** What it waits for while its state is `waiting`. */
     waiting?: AgentWaiting | null;
+    /** What it made that can be looked at. */
+    outputs?: readonly AgentOutput[] | null;
 }
 
 export declare type AgentRunNodeKind = 'coordinator' | 'agent' | 'step';
@@ -149,6 +183,7 @@ export declare function agentRunPane(node: AgentRunNode, options?: {
     events?: PaneEventSource;
     kindId?: string;
     context?: readonly string[];
+    prompt?: boolean;
 }): LabPaneSpec;
 
 /** How far a run is, in one line: the criteria met, and a thin grey bar. */
@@ -208,6 +243,8 @@ export declare interface AgentRunTreeProps {
     now?: number;
     /** Buttons at a row's end, shown on hover and focus; with `criteria`, always on the selected row. */
     rowActions?: (node: AgentRunNode) => ReactNode;
+    /** A click on the mark of what an agent made (`AgentRunNode.outputs`). Without it the marks are only marks. */
+    onOpenOutput?: (node: AgentRunNode, kind: AgentOutputKind) => void;
     /**
      * The work item's acceptance criteria. The tree is then two levels: the
      * coordinator, and a row per criterion with the agent on it (`criterionId`)
@@ -248,7 +285,9 @@ export declare function appendTailFrame(steps: readonly TaskStep[], event: Strea
  * terminal reattaches to the same PTY and focus stays where it was. Returns
  * the root unchanged for a single pane, which has nothing to arrange.
  */
-export declare function arrangePanes(root: PaneNode, arrangement: PaneArrangement, nextSplitId: () => string): PaneNode;
+export declare function arrangePanes(root: PaneNode, arrangement: PaneArrangement, nextSplitId: () => string, 
+/** `lead`: panes that share the row of another one, by id. */
+beside?: ReadonlyMap<string, string>): PaneNode;
 
 /** Boxes that want attention first, then busy ones, then the rest. */
 export declare const ATTENTION_ORDER: Record<ComputeStatus, number>;
@@ -655,7 +694,7 @@ export declare interface Computer {
 /** See `Computer.kind`. */
 export declare type ComputerKind = 'microvm' | 'local';
 
-export declare function ComputerLab({ open, onClose, focusComputerId, variant, chrome: chromeTone, keymap, leader, idleWindowMs, appearance, title, headerActions, onInstruct, single, view: hostView, onViewChange, emptyPanes, agentLog, showUnknownFacts, showPaneMode, instructionAccessory, instructionText, onInstructionTextChange, instructionTarget, paneHeader, terminalTone, instructionBar, panePulse, onDecide, paneActions, className, }: ComputerLabProps): JSX.Element | null;
+export declare function ComputerLab({ open, onClose, focusComputerId, variant, chrome: chromeTone, keymap, leader, idleWindowMs, appearance, title, headerActions, onInstruct, single, view: hostView, onViewChange, emptyPanes, agentLog, showUnknownFacts, showPaneMode, instructionAccessory, instructionText, onInstructionTextChange, instructionTarget, paneHeader, terminalTone, instructionBar, panePulse, onDecide, paneActions, onOpenOutput, className, }: ComputerLabProps): JSX.Element | null;
 
 export declare interface ComputerLabProps {
     open: boolean;
@@ -822,6 +861,8 @@ export declare interface ComputerLabProps {
     panePulse?: Readonly<Record<string, AgentPulse | undefined>>;
     /** With `paneHeader="compact"`: the host's own icon button in a pane's header, always there, left of the time. */
     paneActions?: (pane: LabPaneSpec) => ReactNode;
+    /** With `paneHeader="compact"`: a click on the mark of what a pane's agent made (`LabPaneSpec.outputs`). `openBeside` with `agentOutputPane` is the usual answer. */
+    onOpenOutput?: (pane: LabPaneSpec, kind: AgentOutputKind) => void;
     /** Workspace: puts Approve and Reject beside a command a pane waits with (`PaneSubject.waiting`). */
     onDecide?: (pane: LabPaneSpec, decision: 'approve' | 'reject') => void | Promise<void>;
     className?: string;
@@ -1329,7 +1370,7 @@ export declare function kindsFor(registry: PaneKindRegistry, computer: Computer 
 /** Lab windows and their pane trees. */
 export declare const LAB_LAYOUT_STORAGE_KEY = "ui-components.computerLab.v1";
 
-/** `custom` is the person's own splits; the others are laid out from the list of panes. */
+/** `lead` has the first pane large and the others beside it. `custom` is the person's own splits; the others are laid out from the list of panes. */
 export declare type LabArrangement = PaneArrangement | 'custom';
 
 export declare function LabChooser({ open, onClose, computers, panes, onJumpToPane, onRetarget, onOpenInSplit, projects, onSelectProject, chrome: chromeTone, }: LabChooserProps): JSX.Element | null;
@@ -1483,12 +1524,24 @@ export declare interface LabPaneSpec {
     /**
      * With `paneHeader="compact"`: a small faint mark over the pane's top right
      * corner. It takes no room and is hidden while the newest line is under it.
-     * Default: the subject's model. Null leaves it out.
+     * Default: the subject's model, but none on a pane with a `prompt`. Null leaves it out.
      */
     overlay?: ReactNode;
+    /**
+     * A prompt at the end of the agent's log, as in a shell: Enter hands the line
+     * to the lab's `onInstruct` with this pane. For the one agent a person
+     * drives; the others are watched. Agent panes only.
+     */
+    prompt?: boolean;
+    /** Marks in a compact header: a globe, a picture, a document. */
+    outputs?: readonly AgentOutput[];
+    /** The id of the pane it belongs next to. */
+    beside?: string;
+    /** Shows what an agent made in place of a pane kind. See `agentOutputPane`. */
+    preview?: PanePreview;
 }
 
-export declare function LabPaneToolbar({ panes, onFocusPane, onAddPane, canAddPane, shellsOpen, maxShells, onArrange, zoomed, onToggleZoom, moreSections, field, }: LabPaneToolbarProps): JSX.Element;
+export declare function LabPaneToolbar({ panes, onFocusPane, onAddPane, canAddPane, shellsOpen, maxShells, onArrange, zoomed, onToggleZoom, moreSections, field, quiet, }: LabPaneToolbarProps): JSX.Element;
 
 export declare interface LabPaneToolbarProps {
     panes: {
@@ -1514,6 +1567,8 @@ export declare interface LabPaneToolbarProps {
         onToggle: () => void;
         content: ReactNode;
     };
+    /** A pane has its own prompt: no field, and no count of shells while none is open. */
+    quiet?: boolean;
 }
 
 export declare function LabRail({ computers, activeComputerId, openComputerIds, onSelect, onOpenInPane, onWatch, onCreate, onOpenMenu, showAllActivity, onToggleShowAll, canManage, models, className, }: LabRailProps): JSX.Element;
@@ -1832,6 +1887,9 @@ export declare function neighborPane(root: PaneNode, paneId: string, direction: 
 /** The next kind in registration order — what the toggle key cycles through. */
 export declare function nextKind(registry: PaneKindRegistry, id: string, computer?: Computer | null): PaneKind | null;
 
+/** The view with this pane right after the one it belongs beside, and in focus. One already open is only focused. */
+export declare function openBeside(view: LabView, pane: LabPaneSpec): LabView;
+
 /**
  * Open a read-only tab of captured command output, or update and focus the one
  * already open under the same `id`.
@@ -1886,7 +1944,7 @@ export declare type OpenShellOutcome = {
  * most often, and the one the workspace lab's split toggle means. `grid` is
  * two across, as many rows as it takes, an odd last one full width.
  */
-export declare type PaneArrangement = 'rows' | 'columns' | 'main' | 'grid';
+export declare type PaneArrangement = 'rows' | 'columns' | 'main' | 'grid' | 'lead';
 
 /** Where a pane sends what it hears from its source. */
 export declare interface PaneEventSink {
@@ -1935,6 +1993,8 @@ export declare interface PaneHandle {
      * click — which defeats the point of moving by keyboard at all.
      */
     focus?: () => void;
+    /** Put the keyboard at the pane's prompt. Only a pane with one has this. */
+    prompt?: () => void;
 }
 
 /**
@@ -2013,6 +2073,8 @@ export declare interface PaneKindContext {
     bare?: boolean | undefined;
     /** False where answers are not typed into the pane. Default true. */
     reply?: boolean | undefined;
+    /** End the agent's log with a prompt (`LabPaneSpec.prompt`). Default false. */
+    prompt?: boolean | undefined;
 }
 
 export declare type PaneKindRegistry = readonly PaneKind[];
@@ -2033,6 +2095,18 @@ export declare interface PaneLeaf {
 }
 
 export declare type PaneNode = PaneLeaf | PaneSplit;
+
+/** What a preview pane shows: an agent's outputs of one kind. */
+export declare interface PanePreview {
+    kind: AgentOutputKind;
+    outputs: readonly AgentOutput[];
+    /** The one shown, held by the host; null is the newest. Leave out and the pane holds it, starting with the newest. */
+    outputId?: string | null;
+    /** A person picked another one; null when that is the newest, which is then followed. */
+    onOutputChange?: (outputId: string | null) => void;
+    /** A report's text, as Markdown. Called again for a new `version`. */
+    load?: (output: AgentOutput, signal: AbortSignal) => Promise<string>;
+}
 
 /**
  * Scarce resources a pane kind can consume.
@@ -2151,6 +2225,18 @@ export declare interface PlanItem {
     /** Present-tense wording for the item in flight ("Running the tests"). */
     activeForm?: string;
     status: 'pending' | 'in_progress' | 'completed';
+}
+
+/** The kind of every pane with a `preview`. The lab draws its body itself, so it is not in a registry or a kind menu. */
+export declare const PREVIEW_PANE_KIND: PaneKind;
+
+declare interface PreviewHeader {
+    kind: AgentOutputKind;
+    output: AgentOutput | null;
+    /** All of this kind, to pick one from; the images have their strip instead. */
+    outputs: readonly AgentOutput[];
+    onPick: (outputId: string | null) => void;
+    onReload: () => void;
 }
 
 /** A project with the live fleet folded in. */
@@ -2481,7 +2567,7 @@ export declare interface TaskStep {
     at: number;
 }
 
-export declare type TaskStepKind = 'text' | 'tool' | 'result' | 'error' | 'meta' | 'job' | 'job_end' | 'gate' | 'delivery';
+export declare type TaskStepKind = 'text' | 'tool' | 'result' | 'error' | 'meta' | 'job' | 'job_end' | 'gate' | 'delivery' | 'said';
 
 /** tmux's prefix, for a host that wants to switch leader mode on. */
 export declare const TMUX_LEADER: LeaderConfig;
@@ -2703,7 +2789,7 @@ export declare interface WorkspaceNode {
     children: WorkspaceNode[];
 }
 
-export declare function WorkspacePane({ computer, kind, kinds, onSwitchKind, active, zoomed, broadcasting, models, onFocus, onClose, onToggleZoom, moreSections, state, showUnknown, mode, compact, graphite, number, context, actions, startedAt, endedAt, stuck, overlay, pulse, waiting, onDecide, children, }: WorkspacePaneProps): JSX.Element;
+export declare function WorkspacePane({ computer, kind, kinds, onSwitchKind, active, zoomed, broadcasting, models, onFocus, onClose, onToggleZoom, moreSections, state, showUnknown, mode, compact, graphite, number, context, actions, outputs, preview, startedAt, endedAt, stuck, overlay, pulse, waiting, onDecide, children, }: WorkspacePaneProps): JSX.Element;
 
 export declare interface WorkspacePaneProps {
     computer: Computer;
@@ -2737,6 +2823,10 @@ export declare interface WorkspacePaneProps {
     /** Compact: the clock at the right. Without a start there is none. */
     startedAt?: string | null | undefined;
     endedAt?: string | null | undefined;
+    /** Compact: what the agent made, left of the host's action. */
+    outputs?: ReactNode;
+    /** The pane shows something an agent made: its own short header, whatever the others have. */
+    preview?: PreviewHeader | undefined;
     /** Says "Stuck" in amber in place of the state. */
     stuck?: boolean;
     /** Compact: over the top right corner of the body. */

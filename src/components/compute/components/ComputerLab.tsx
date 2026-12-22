@@ -44,8 +44,10 @@ import {
 } from '../lib/keymap';
 import { chromeVarsFor, type ChromeTone } from '../lib/chromeTokens';
 import type { Direction, PaneLeaf } from '../lib/paneTree';
-import { viewRows, type LabPaneSpec, type LabView, type LabViewChange } from '../lib/labView';
-import { AGENT_RUN_STATUS, type AgentPulse } from '../lib/agentRun';
+import { previewedOutput, viewRows, type LabPaneSpec, type LabView, type LabViewChange } from '../lib/labView';
+import { AGENT_RUN_STATUS, outputsOf, type AgentOutputKind, type AgentPulse } from '../lib/agentRun';
+import { OutputMarks } from './AgentMarks';
+import { PREVIEW_PANE_KIND, PreviewPane } from './PreviewPane';
 import { PaneField } from './PaneField';
 import { LabRail } from './LabRail';
 import { LabChooser } from './LabChooser';
@@ -244,6 +246,8 @@ export interface ComputerLabProps {
   panePulse?: Readonly<Record<string, AgentPulse | undefined>>;
   /** With `paneHeader="compact"`: the host's own icon button in a pane's header, always there, left of the time. */
   paneActions?: (pane: LabPaneSpec) => ReactNode;
+  /** With `paneHeader="compact"`: a click on the mark of what a pane's agent made (`LabPaneSpec.outputs`). `openBeside` with `agentOutputPane` is the usual answer. */
+  onOpenOutput?: (pane: LabPaneSpec, kind: AgentOutputKind) => void;
   /** Workspace: puts Approve and Reject beside a command a pane waits with (`PaneSubject.waiting`). */
   onDecide?: (pane: LabPaneSpec, decision: 'approve' | 'reject') => void | Promise<void>;
   className?: string;
@@ -279,6 +283,7 @@ export function ComputerLab({
   panePulse,
   onDecide,
   paneActions,
+  onOpenOutput,
   className,
 }: ComputerLabProps) {
   const { client, computers, canManage, create, models, notify, refresh, paneKinds, projects } = useCompute();
@@ -312,10 +317,24 @@ export function ComputerLab({
 
   const [fieldOpen, setFieldOpen] = useState(false);
   /** Without a bar, the keyboard's way to the prompt opens the field first. */
+  const { zoomedPaneId, toggleZoom } = layout;
   const toPrompt = useCallback(() => {
+    // A pane with a prompt of its own is what the words are for.
+    for (const [paneId, { handle }] of panesRef.current) {
+      if (!handle.prompt) continue;
+      if (zoomedPaneId && zoomedPaneId !== paneId) {
+        // Nothing behind an expanded pane can take the keyboard.
+        toggleZoom();
+        requestAnimationFrame(() => panesRef.current.get(paneId)?.handle.prompt?.());
+      } else handle.prompt();
+      return;
+    }
     setFieldOpen(true);
     if (composerRef.current) composerRef.current.focus();
-  }, []);
+  }, [zoomedPaneId, toggleZoom]);
+  /** Preview panes: which of its outputs a person picked, and how often it was reloaded. */
+  const [picked, setPicked] = useState<Readonly<Record<string, string | null>>>({});
+  const [reloads, setReloads] = useState<Readonly<Record<string, number>>>({});
   const onDemand = workspace && !instructionBar;
   useEffect(() => { if (onDemand && fieldOpen) composerRef.current?.focus(); }, [onDemand, fieldOpen]);
   useEffect(() => {
@@ -373,6 +392,7 @@ export function ComputerLab({
   // runtime's quota. Which kinds cost one is declared by the kind itself, so
   // a host-registered kind is metered without this file knowing about it.
   const paneKindOf = (pane: PaneLeaf): PaneKind | null => {
+    if (specs.get(pane.id)?.preview) return PREVIEW_PANE_KIND;
     const computer = paneComputer(pane);
     const resolved = view && !pane.kindId ? defaultKindFor(paneKinds, computer) : resolveKind(paneKinds, pane.kindId);
     if (resolved && computer && resolved.appliesTo && !resolved.appliesTo(computer)) {
@@ -380,7 +400,7 @@ export function ComputerLab({
     }
     return resolved;
   };
-  const shellPanes = quotaUsage(paneKinds, layout.panes.map((p) => (view ? paneKindOf(p)?.id ?? p.kindId : p.kindId)), 'shell');
+  const shellPanes = quotaUsage(paneKinds, layout.panes.filter((p) => !specs.get(p.id)?.preview).map((p) => (view ? paneKindOf(p)?.id ?? p.kindId : p.kindId)), 'shell');
 
   // Seed once the fleet is actually known. Keyed on `open` alone this fired
   // before the first fetch resolved, seeded with null, and never ran again —
@@ -777,6 +797,8 @@ export function ComputerLab({
       if (command === 'exit') {
         const target = event.target as HTMLElement | null;
         if (target?.closest?.('.xterm')) return;
+        // A pane's prompt lets go of the keyboard; a card that asks something over the page is cancelled.
+        if (target?.closest?.('[data-takes-escape]')) return;
         if (target && target === composerRef.current) { composerRef.current.blur(); setFieldOpen(false); event.preventDefault(); return; }
         if (showChooser || showHelp) { setShowChooser(false); setShowHelp(false); event.preventDefault(); return; }
       }
@@ -871,7 +893,10 @@ export function ComputerLab({
       }]),
       {
         items: [
-          ...(view && layout.panes.length > 1 ? [{ label: 'Arrange as a grid', onSelect: () => layout.arrange('grid') }] : []),
+          ...(view && layout.panes.length > 1 ? [
+            { label: 'Arrange as a grid', onSelect: () => layout.arrange('grid') },
+            { label: 'Arrange with the first pane large', onSelect: () => layout.arrange('lead') },
+          ] : []),
           ...(single ? [] : [{ label: 'Jump to a computer…', trailing: chord('jump') ?? undefined, onSelect: () => setShowChooser(true) }]),
           { label: 'Arrange side by side', onSelect: () => layout.arrange('columns') },
           { label: 'Keyboard shortcuts', trailing: chord('help') ?? undefined, onSelect: () => setShowHelp(true) },
@@ -893,6 +918,7 @@ export function ComputerLab({
 
     const compact = paneHeader === 'compact';
     const graphite = terminalTone === 'graphite';
+    const hasPrompt = layout.panes.some((p) => specs.get(p.id)?.prompt && paneKindOf(p)?.id === 'agent');
 
     const renderPane = (pane: PaneLeaf) => {
       const computer = paneComputer(pane);
@@ -906,10 +932,16 @@ export function ComputerLab({
           </div>
         );
       }
+      const preview = spec?.preview;
+      const output = preview ? previewedOutput(preview, picked[pane.id]) : null;
+      const onPick = (id: string | null) => {
+        setPicked((was) => ({ ...was, [pane.id]: id }));
+        preview?.onOutputChange?.(id);
+      };
       return (
         <WorkspacePane
           key={pane.id}
-          computer={computer}
+          computer={output ? { ...computer, label: output.title } : computer}
           kind={kind}
           kinds={kindsFor(paneKinds, computer)}
           onSwitchKind={(target) => {
@@ -940,7 +972,12 @@ export function ComputerLab({
           // Nothing to answer, yet it stands still: a word says so, not the colour alone.
           stuck={panePulse?.[pane.id]?.kind === 'stuck' && !spec?.subject?.waiting}
           context={spec?.context}
-          actions={spec && paneActions?.(spec)}
+          actions={spec && !preview && paneActions?.(spec)}
+          outputs={spec?.outputs?.length ? <OutputMarks tone="code" outputs={spec.outputs} name={computer.label} onOpen={onOpenOutput && ((made) => onOpenOutput(spec, made))} /> : undefined}
+          preview={preview && {
+            kind: preview.kind, output, outputs: outputsOf(preview.outputs, preview.kind), onPick,
+            onReload: () => setReloads((was) => ({ ...was, [pane.id]: (was[pane.id] ?? 0) + 1 })),
+          }}
           startedAt={spec?.subject?.startedAt}
           endedAt={spec?.subject?.endedAt}
           showUnknown={showUnknownFacts}
@@ -949,7 +986,7 @@ export function ComputerLab({
           graphite={graphite}
           number={spec?.number}
           // A shell has no model; what the agent runs says nothing about it.
-          overlay={spec?.overlay !== undefined ? spec.overlay : kind.quota || !computer.activeModel ? null : shortModelName(computer.activeModel).replace(/^claude-/, '')}
+          overlay={spec?.overlay !== undefined ? spec.overlay : kind.quota || spec?.prompt || !computer.activeModel ? null : shortModelName(computer.activeModel).replace(/^claude-/, '')}
           pulse={panePulse?.[pane.id]}
           waiting={spec?.subject?.waiting && (spec.subject.waiting.kind === 'approval' || onDemand) ? spec.subject.waiting : null}
           onDecide={spec && onDecide ? async (decision) => {
@@ -958,7 +995,7 @@ export function ComputerLab({
             }
           } : undefined}
         >
-          <WorkspacePaneBody
+          {preview ? <PreviewPane preview={preview} output={output} reloads={reloads[pane.id] ?? 0} onPick={onPick} /> : <WorkspacePaneBody
             kind={kind}
             paneId={pane.id}
             computer={computer}
@@ -971,8 +1008,9 @@ export function ComputerLab({
             colored={graphite}
             bare={compact}
             reply={!onDemand}
+            prompt={!!spec?.prompt}
             held={!!view}
-          />
+          />}
         </WorkspacePane>
       );
     };
@@ -1076,7 +1114,7 @@ export function ComputerLab({
               zoomed={!!layout.zoomedPaneId}
               onToggleZoom={layout.toggleZoom}
               moreSections={windowSections}
-              {...(onDemand ? {
+              {...(onDemand && hasPrompt ? { quiet: true } : onDemand ? {
                 field: {
                   open: fieldOpen,
                   onToggle: () => setFieldOpen((v) => !v),
@@ -1091,7 +1129,9 @@ export function ComputerLab({
                   className="flex-1 h-full"
                   node={layout.activeWindow.root}
                   expandedPaneId={layout.zoomedPaneId}
-                  rows={viewRows(view.arrangement ?? 'grid', layout.panes.length)}
+                  rows={viewRows(view.arrangement ?? 'grid', layout.panes.length, view)}
+                  dense={view.arrangement === 'lead'}
+                  pinnedPaneId={view.arrangement === 'lead' ? view.panes[0]?.id ?? null : null}
                   onRatioChange={layout.resize}
                   renderLeaf={renderPane}
                 />
@@ -1721,7 +1761,7 @@ function LabPane({
 
 // ── Workspace pane body ─────────────────────────────────────────────────────
 
-type WorkspacePaneBodyProps = Pick<PaneKindContext, 'events' | 'subject' | 'log' | 'colored' | 'bare' | 'reply'> & {
+type WorkspacePaneBodyProps = Pick<PaneKindContext, 'events' | 'subject' | 'log' | 'colored' | 'bare' | 'reply' | 'prompt'> & {
   /** The host holds the layout and renders often: draw the body again only for a change in what it shows. */
   held: boolean;
   kind: PaneKind;
@@ -1751,13 +1791,13 @@ function sameBody(a: WorkspacePaneBodyProps, b: WorkspacePaneBodyProps): boolean
 
 /** A kind's body, publishing its handle under the kind it was rendered as. */
 const WorkspacePaneBody = memo(function WorkspacePaneBody({
-  kind, paneId, computer, active, onRegisterPane, onSettled, events, subject, log, colored, bare, reply,
+  kind, paneId, computer, active, onRegisterPane, onSettled, events, subject, log, colored, bare, reply, prompt,
 }: WorkspacePaneBodyProps) {
   const registerPane = useCallback(
     (handle: PaneHandle | null) => onRegisterPane(paneId, kind, handle),
     [onRegisterPane, paneId, kind],
   );
-  return <>{kind.render({ computer, paneId, active, registerPane, onSettled, events, subject, log, colored, bare, reply })}</>;
+  return <>{kind.render({ computer, paneId, active, registerPane, onSettled, events, subject, log, colored, bare, reply, prompt })}</>;
 }, sameBody);
 
 // ── Key reference ───────────────────────────────────────────────────────────

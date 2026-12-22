@@ -99,6 +99,13 @@
 }
 /* In the tree a message is news like any other: grey. Amber stays. */
 .uic-agent-pulse-quiet[data-pulse="message"] { --uic-pulse: #9ca3af; --uic-pulse-fill: 8%; --uic-pulse-ring: 36%; }
+/* What an agent made, just added: one quiet swell behind its mark. */
+.uic-agent-output[data-new] { animation: uic-agent-output 1800ms ease-in-out 1; }
+@keyframes uic-agent-output {
+  0%, 100% { background: transparent; box-shadow: 0 0 0 2px transparent; }
+  35%      { background: color-mix(in srgb, currentColor 26%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 26%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .uic-agent-output[data-new] { animation: none; } }
 .uic-agent-breath { animation: uic-agent-breath 3.2s ease-in-out infinite; }
 @keyframes uic-agent-breath { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) { .uic-agent-breath { animation: none; } }

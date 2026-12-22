@@ -157,7 +157,9 @@ export function useLabLayout(control?: LabLayoutControl): UseLabLayoutResult {
       return;
     }
     if (next === prev) return;
-    if (root && (shape === 'custom' || reason === 'arrange')) setHeld({ root, arrangement: shape });
+    // `lead` is laid out from the panes themselves: which belongs beside which is not in the tree.
+    if (reason === 'arrange' && shape === 'lead') setHeld(null);
+    else if (root && (shape === 'custom' || reason === 'arrange')) setHeld({ root, arrangement: shape });
     const nextView = viewOf(next, prev, now.view, shape);
     live.current = { ...now, layout: next, view: nextView };
     const gone = now.view.panes.find((p) => !nextView.panes.some((q) => q.id === p.id));

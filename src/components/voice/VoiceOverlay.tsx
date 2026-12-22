@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { cn } from '../../lib/cn';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { BubbleField, type BubbleMood, type BubblePalette } from './voiceBubbleEngine';
@@ -13,6 +13,13 @@ export interface VoiceOverlayProps {
   words?: string;
   /** The short reply. It takes the place of the words. */
   answer?: string | null;
+  /**
+   * Something only a person can answer: a `VoiceConfirmCard` or a
+   * `VoiceChoiceCard`. It stands where the words were, whatever the `state`,
+   * and takes the pointer and the keyboard; the words or the answer are one
+   * line over it, and the bubbles rest until it is gone. One at a time.
+   */
+  card?: ReactNode;
   /** The most the band may climb at the side walls, in CSS px. By itself a third of the container, up to 26rem. */
   height?: number;
   className?: string;
@@ -31,12 +38,12 @@ function paletteOf(element: Element): BubblePalette {
   return { ground: token('--uic-voice-ground'), hues: [token('--uic-bubble-grey'), token('--uic-bubble-slate'), token('--uic-bubble-stone')], core: token('--uic-bubble-core') };
 }
 
-function Field({ state, level, textRef, still }: { state: VoiceWaveState; level: VoiceLevel | undefined; textRef: RefObject<HTMLElement | null>; still: boolean }) {
+function Field({ state, level, textRef, still, resting }: { resting: boolean; state: VoiceWaveState; level: VoiceLevel | undefined; textRef: RefObject<HTMLElement | null>; still: boolean }) {
   const fieldRef = useRef<BubbleField | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pictureRef = useRef<(() => void) | null>(null);
-  const now = useRef({ state, level });
-  now.current = { state, level };
+  const now = useRef({ state, level, resting });
+  now.current = { state, level, resting };
   useEffect(() => {
     const canvas = canvasRef.current;
     const context = canvas?.getContext('2d');
@@ -58,8 +65,9 @@ function Field({ state, level, textRef, still }: { state: VoiceWaveState; level:
     const sizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
     sizes?.observe(canvas);
     const leave = still ? null : joinFrameLoop((time) => {
-      field.mood = MOOD[now.current.state];
-      field.advance(time, readLevel(now.current.level));
+      const { resting: waits, state: does, level: loud } = now.current;
+      field.mood = waits ? 'settle' : MOOD[does];
+      field.advance(time, waits ? 0 : readLevel(loud));
       field.draw(context, ratio, palette);
     });
     return () => { leave?.(); sizes?.disconnect(); };
@@ -87,16 +95,18 @@ function Field({ state, level, textRef, still }: { state: VoiceWaveState; level:
  * soft grey bubbles going slowly up through it and the words in the middle as a
  * line of a shell. A voice makes it swell; while it thinks a slow light goes
  * left to right; the answer takes the words' place; then all of it fades. It
- * takes no room and no pointer.
+ * takes no room, and no pointer but for a `card` that asks something.
  *
  * Make it the last child of a `relative` box. Its motion is one canvas of its
  * own that exists only while the band shows, so nothing under it is drawn
  * again. With reduced motion it is a still picture.
  */
 export function VoiceOverlay({
-  state, level, words = '', answer = null, height, className, 'data-testid': testId = 'voice-overlay',
+  state, level, words = '', answer = null, card = null, height, className, 'data-testid': testId = 'voice-overlay',
 }: VoiceOverlayProps) {
-  const on = state === 'listening' || state === 'thinking' || state === 'speaking';
+  const talks = state === 'listening' || state === 'thinking' || state === 'speaking';
+  const asks = card != null && card !== false;
+  const on = talks || asks;
   const [mounted, setMounted] = useState(on);
   const reduced = usePrefersReducedMotion();
   useEffect(() => {
@@ -108,24 +118,14 @@ export function VoiceOverlay({
   // The host may clear the text as it lets go; the band leaves with it still there.
   const textRef = useRef<HTMLParagraphElement>(null);
   const held = useRef({ words: '', answer: null as string | null });
-  if (on) held.current = { words, answer };
+  if (on) held.current = talks || !asks ? { words, answer } : { words: '', answer };
   const said = held.current;
   const reply = said.answer?.trim() || null;
   const text = reply ?? said.words.trim();
 
   const size: CSSProperties | undefined = height == null ? undefined : { height };
   if (!on && !mounted) return null;
-  return (
-    <div
-      data-testid={testId}
-      data-state={on ? state : 'leaving'}
-      data-motion={reduced ? 'still' : 'moving'}
-      className={cn('uic-voice-overlay absolute inset-x-0 bottom-0 z-20 h-[min(34%,26rem)] overflow-hidden pointer-events-none', !on && 'uic-voice-overlay-out', className)}
-      style={size}
-    >
-      <Field state={state} level={level} textRef={textRef} still={reduced} />
-      <div className="absolute inset-x-0 bottom-0 flex justify-center px-4 pb-7">
-        {text && (
+  const line = text && (
           <p
             ref={textRef}
             key={reply ? 'answer' : 'words'}
@@ -140,9 +140,31 @@ export function VoiceOverlay({
             ))}
             {!reply && state === 'listening' && <span aria-hidden="true" className="uic-voice-overlay-caret" />}
           </p>
-        )}
-      </div>
+        );
+  const band = (
+    <div
+      data-testid={testId}
+      data-state={on ? state : 'leaving'}
+      {...(asks ? { 'data-asks': '' } : {})}
+      data-motion={reduced ? 'still' : 'moving'}
+      className={cn('uic-voice-overlay absolute inset-x-0 bottom-0 z-20 h-[min(34%,26rem)] overflow-hidden pointer-events-none', !on && 'uic-voice-overlay-out', className)}
+      style={size}
+    >
+      <Field state={state} level={level} textRef={textRef} still={reduced} resting={asks} />
+      {!asks && <div className="absolute inset-x-0 bottom-0 flex justify-center px-4 pb-7">{line}</div>}
     </div>
+  );
+  if (!asks) return band;
+  return (
+    <>
+      {band}
+      {/* Outside the band, which is cut at its height: a card is as tall as what it asks. */}
+      <div data-testid={`${testId}-card`} data-takes-escape="" className="uic-voice-overlay uic-voice-overlay-card absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-3 px-4 pb-7 pointer-events-none">
+        {/* Its own ground: a card can be taller than the scrim behind it. */}
+        {line && <div className="rounded-md px-2.5 py-0.5 bg-(--uic-voice-ground)">{line}</div>}
+        <div className="w-full max-w-[34rem] max-h-[60vh] overflow-y-auto rounded-md p-0.5 pointer-events-auto">{card}</div>
+      </div>
+    </>
   );
 }
 

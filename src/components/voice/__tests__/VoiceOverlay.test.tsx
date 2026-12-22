@@ -1,5 +1,6 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { VoiceConfirmCard } from '../VoiceTurnStrip';
 import { VoiceOverlay } from '../VoiceOverlay';
 import { BubbleField, bubbleCount, flameHeight } from '../voiceBubbleEngine';
 import { animatedWaves } from '../voiceWaveEngine';
@@ -36,6 +37,30 @@ describe('VoiceOverlay', () => {
     act(() => { vi.advanceTimersByTime(700); });
     expect(screen.queryByTestId('voice-overlay')).toBeNull();
     expect(animatedWaves()).toBe(0);
+  });
+
+  it('holds a card in the words\' place whatever the state, with the exact command, and goes with it', () => {
+    const onConfirm = vi.fn();
+    const onCancel = vi.fn();
+    const command = 'node compact.mjs --drop-segments';
+    const card = <VoiceConfirmCard pending={{ title: 'Let 2 run this?', command, onConfirm, onCancel }} />;
+    const level = vi.fn(() => 1);
+    const { rerender } = render(<VoiceOverlay state="rest" level={level} card={card} />);
+    expect(screen.getByTestId('voice-overlay')).toHaveAttribute('data-asks');
+    expect(screen.getByTestId('voice-confirm-card-command')).toHaveTextContent(command);
+    expect(screen.getByRole('group')).toHaveFocus();
+    // The bubbles rest: nobody's voice moves them.
+    act(() => { vi.advanceTimersByTime(100); });
+    expect(level).not.toHaveBeenCalled();
+    rerender(<VoiceOverlay state="speaking" answer="Yes or no?" card={card} />);
+    expect(screen.getByTestId('voice-overlay-card')).toHaveTextContent('Yes or no?');
+    fireEvent.keyDown(screen.getByRole('group'), { key: 'Escape' });
+    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(onConfirm).not.toHaveBeenCalled();
+    rerender(<VoiceOverlay state="rest" />);
+    expect(screen.queryByTestId('voice-overlay-card')).toBeNull();
+    act(() => { vi.advanceTimersByTime(700); });
+    expect(screen.queryByTestId('voice-overlay')).toBeNull();
   });
 
   it('is a still picture with the words for someone who asked for less motion', () => {

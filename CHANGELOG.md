@@ -1,3 +1,19 @@
+## 2.575.0
+
+A coordinator to type to, and a look at what its agents make.
+
+- **A pane with a prompt**: `LabPaneSpec.prompt` (an option of `agentRunPane`) ends the agent's log with a prompt, as in a shell. Enter hands the line to the lab's `onInstruct` with that pane; what is not taken stays, with the reason under it. Up and Down bring back earlier lines, Escape lets go of the keyboard. `/` goes there, and the toolbar has no field. An `AgentRunEvent` of kind `said` is the owner's own line in the log; `TaskStepKind` has `said` too.
+- **`LabView.arrangement: 'lead'`**: the first pane large and always in view, the others beside it. A pane with `beside` shares the row of the one it belongs to, twice as high.
+- **What an agent made**: `AgentRunNode.outputs` (pages, images, reports) are marks on its row in `AgentRunTree` and in its compact pane header: a globe, a picture, a document, with a count from two on and one quiet pulse for a new one. `onOpenOutput` on both makes them buttons.
+- **Preview panes**: `agentOutputPane(node, kind)` and `openBeside(view, pane)` show one next to its agent. A page runs in a sandboxed frame that allows scripts and nothing else, never the origin, and changes without a blank when its `version` does. Images show the newest, with the earlier ones in a strip. A report is drawn by `MarkdownView` from the text `load` returns. One header row with expand, reload, a browser tab (only where `openUrl` is given; read its note first) and close.
+- **`VoiceOverlay` `card`**: a `VoiceConfirmCard` or `VoiceChoiceCard` in the words' place while the bubbles rest.
+- **`VoicePending.command`**: the exact command on a confirmation card, whole, in the code face.
+- **`ImageFilmstrip` `fill`**: fills a pane, with no frame and no lightbox. **`MarkdownView` `images={false}`**: alt text in place of images, for text by an agent or a stranger.
+- **`GlobeIcon`**, **`RefreshIcon`**.
+- Fixed: Escape inside a pane's prompt or an overlay card no longer closes the lab.
+
+Everything new is a prop with the old behaviour as its default.
+
 ## 2.574.0
 
 The pieces for a page of agents that is spoken to.

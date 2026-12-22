@@ -21,7 +21,7 @@ import type { ComputeRunResult } from '../types';
 // `gate` / `delivery` are also tail-only: a governed dispatch refused at a
 // budget gate (`gate_refused`, the 409 body verbatim) and a run's change
 // captured for review (`delivery`). See `gateStep` / `deliveryStep`.
-export type TaskStepKind = 'text' | 'tool' | 'result' | 'error' | 'meta' | 'job' | 'job_end' | 'gate' | 'delivery';
+export type TaskStepKind = 'text' | 'tool' | 'result' | 'error' | 'meta' | 'job' | 'job_end' | 'gate' | 'delivery' | 'said';
 
 /** One item of an agent's plan — the `TodoWrite` tool's own input shape. */
 export interface PlanItem {

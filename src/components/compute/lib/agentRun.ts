@@ -51,6 +51,38 @@ export interface AgentPulse {
   at: number;
 }
 
+export type AgentOutputKind = 'page' | 'image' | 'report';
+
+/** Something an agent made that a person can look at. */
+export interface AgentOutput {
+  id: string;
+  kind: AgentOutputKind;
+  title: string;
+  /** ISO timestamp. */
+  updatedAt?: string | null;
+  /** A new one loads it again, without a blank in between. */
+  version?: string | number | null;
+  /**
+   * What a pane shows: a page in a sandboxed frame, an image. Built by the
+   * server from the output's id, never from what the agent wrote. A report
+   * needs none (see `PanePreview.load`).
+   */
+  url?: string | null;
+  /**
+   * Where "Open in a browser tab" goes; without it there is no such button. In
+   * a tab of its own nothing here holds the page back any more, so set it only
+   * for a route that itself answers with `Content-Security-Policy: sandbox
+   * allow-scripts`. That goes for an image too: an SVG can hold a script.
+   */
+  openUrl?: string | null;
+}
+
+/** The outputs of one kind, the newest first; those without a time come last, as given. */
+export function outputsOf(outputs: readonly AgentOutput[] | null | undefined, kind: AgentOutputKind): AgentOutput[] {
+  const at = (o: AgentOutput) => Date.parse(o.updatedAt ?? '') || 0;
+  return (outputs ?? []).filter((o) => o.kind === kind).sort((a, b) => at(b) - at(a));
+}
+
 /** One agent of a run. A number nobody knows is null, and is not drawn. */
 export interface AgentRunNode {
   id: string;
@@ -78,6 +110,8 @@ export interface AgentRunNode {
   fact?: string | null;
   /** What it waits for while its state is `waiting`. */
   waiting?: AgentWaiting | null;
+  /** What it made that can be looked at. */
+  outputs?: readonly AgentOutput[] | null;
 }
 
 /** One thing a node did. */
@@ -87,7 +121,8 @@ export interface AgentRunEvent {
   seq: number;
   /** ISO timestamp. */
   at: string;
-  kind: 'tool' | 'result' | 'text' | 'state';
+  /** `said`: the owner's own words to it. */
+  kind: 'tool' | 'result' | 'text' | 'state' | 'said';
   tool?: string;
   /** The tool's input: its argument object, or just the command or path. */
   input?: string | Record<string, unknown>;
@@ -98,7 +133,7 @@ export interface AgentRunEvent {
   callId?: string;
   /** `result`: false when the call failed. */
   ok?: boolean;
-  /** `result`: what it printed. `text`: what the agent said. `state`: the new state. */
+  /** `result`: what it printed. `text`: what the agent said. `said`: what it was told. `state`: the new state. */
   text?: string;
 }
 
@@ -143,6 +178,8 @@ export function agentRunFrame(event: AgentRunEvent): StreamEvent {
           }],
         },
       };
+    case 'said':
+      return { ts, type: 'agent_said', text: event.text ?? '' };
     case 'state':
       return { ts, type: 'agent_state', state: event.text ?? '' };
     default:
