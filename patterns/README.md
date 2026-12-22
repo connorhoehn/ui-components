@@ -4,17 +4,10 @@ A modular React component library for building real-time collaborative applicati
 
 ## Installation
 
-The package is published to GitHub Packages. Configure your `.npmrc` first:
-
-```
-@connorhoehn:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-```
-
-Then install:
+Install it from GitHub. No account or token is needed:
 
 ```bash
-npm install @connorhoehn/ui-components
+npm install github:connorhoehn/ui-components
 ```
 
 ### Peer Dependencies
@@ -23,7 +16,7 @@ Depending on which modules you use, install the relevant peers:
 
 ```bash
 # Core (always required)
-npm install react react-dom
+npm install react react-dom react-router yjs recharts @dnd-kit/core @dnd-kit/sortable
 
 # Pipeline editor
 npm install @xyflow/react

@@ -151,6 +151,7 @@
     "docs/COMPONENT_INDEX.md",
     "docs/consumer-adoption.md",
     "docs/page-spec.md",
+    "docs/surfaces.md",
     "docs/integrations/document-workspace.md",
     "docs/chat-draft-continuity.md",
     "docs/bundle-side-effects.md",

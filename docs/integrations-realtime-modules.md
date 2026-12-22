@@ -30,7 +30,7 @@ on ChatMessage) and ending up with a custom inline panel instead of
 install it if you use this subpath:
 
 ```sh
-npm install @connorhoehn/realtime-modules
+npm install github:connorhoehn/realtime-modules
 ```
 
 ## Usage

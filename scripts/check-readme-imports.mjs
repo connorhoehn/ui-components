@@ -8,13 +8,13 @@
 // errors on their first try — the README lying is worse than no README.
 //
 // Checks every `import { … } from '@connorhoehn/ui-components…'` in
-// README.md against the barrel that subpath maps to.
+// README.md and docs/surfaces.md against the barrel that subpath maps to.
 
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
-const readme = readFileSync(resolve(ROOT, 'README.md'), 'utf8');
+const readme = ['README.md', 'docs/surfaces.md'].map((f) => readFileSync(resolve(ROOT, f), 'utf8')).join('\n');
 
 /** Subpath -> the barrel file that defines its exports. */
 const BARREL = {
@@ -85,4 +85,4 @@ if (errors.length) {
   for (const e of errors) console.error('  ' + e);
   process.exit(1);
 }
-console.log('ok check-readme-imports: every README import resolves to a real export.');
+console.log('ok check-readme-imports: every import in README.md and docs/surfaces.md resolves to a real export.');

@@ -10,32 +10,17 @@ export default function InstallationPage() {
       </p>
 
       <h2 className="text-[18px] font-semibold mb-3 text-text-primary">
-        1. Configure registry (if private)
-      </h2>
-      <p className="text-[14px] text-text-secondary mb-3">
-        Add to your project's <code className="bg-surface-hover py-[2px] px-[6px] rounded text-[13px]">.npmrc</code>:
-      </p>
-      <CodeBlock
-        className="mb-6"
-        language="text"
-        theme="dark"
-        code={`@connorhoehn:registry=https://npm.pkg.github.com
-@connorhoehn:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=\${GITHUB_TOKEN}`}
-      />
-
-      <h2 className="text-[18px] font-semibold mb-3 text-text-primary">
-        2. Install the package
+        1. Install the package
       </h2>
       <CodeBlock
         className="mb-6"
         language="bash"
         theme="dark"
-        code={`npm install @connorhoehn/ui-components`}
+        code={`npm install github:connorhoehn/ui-components`}
       />
 
       <h2 className="text-[18px] font-semibold mb-3 text-text-primary">
-        3. Peer dependencies
+        2. Peer dependencies
       </h2>
       <p className="text-[14px] text-text-secondary mb-3">
         Ensure the following are installed in your project:
@@ -49,9 +34,13 @@ export default function InstallationPage() {
         </thead>
         <tbody>
           {[
-            ['react', '^18.0.0 || ^19.0.0'],
-            ['react-dom', '^18.0.0 || ^19.0.0'],
-            ['react-router', '^7.0.0'],
+            ['react', '^19.0.0'],
+            ['react-dom', '^19.0.0'],
+            ['react-router', '^7.0.0 || ^8.0.0'],
+            ['yjs', '^13.6.0'],
+            ['recharts', '^3.0.0'],
+            ['@dnd-kit/core', '^6.3.1'],
+            ['@dnd-kit/sortable', '^10.0.0'],
           ].map(([pkg, version]) => (
             <tr className="border-b border-surface-hover" key={pkg}>
               <td className="py-2 px-3 font-mono text-[13px]">{pkg}</td>
@@ -62,13 +51,13 @@ export default function InstallationPage() {
       </table>
 
       <h2 className="text-[18px] font-semibold mb-3 text-text-primary">
-        4. Verify installation
+        3. Verify installation
       </h2>
       <CodeBlock
         className="mb-6"
         language="tsx"
         theme="dark"
-        code={`import { Button } from '@connorhoehn/ui-components';
+        code={`import { Button } from '@connorhoehn/ui-components/shared';
 
 // If this compiles, you're good to go!
 console.log(Button);`}

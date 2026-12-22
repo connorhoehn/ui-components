@@ -28,6 +28,7 @@ Start every routed page from a template inside one `AppShell`; see the canonical
 
 ## Optional
 
-- [README](README.md): install, the per-subpath surfaces table, realtime integrations under another install scope.
+- [README](README.md): install, and a first page.
+- [Entry points](docs/surfaces.md): what each subpath holds, optional peers, realtime integrations under another install scope.
 - [Patterns](patterns/README.md): WebSocket provider, auth integration, theming, custom renderers, simulations, embedding modules.
 - [Realtime-modules adapters](docs/integrations-realtime-modules.md): prop-shape contract for `/integrations/realtime-modules`.
