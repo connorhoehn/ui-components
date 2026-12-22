@@ -100,7 +100,7 @@ export function paintStillFlow(
     const width = 2 + 2 * rate;
     const lane = side * (width / 2 + 1.5);
     const failing = share(flow.failing);
-    const turn = failing === 0 ? 1 : 1 - clamp(failing, 0.15, 0.6);
+    const turn = failing === 0 ? 1 : 1 - clamp(failing, 0.15, 0.94);
     const stroke = (from: number, to: number, color: string) => {
         ctx.beginPath();
         sliceLine(line, from, to).forEach((point, i, points) => {

@@ -125,6 +125,8 @@ describe('advanceDots', () => {
         const all = run(startDots(), { failing: 1 }).dots;
         expect(all.every((dot) => dot.at < FAIL_GONE)).toBe(true);
         expect(all.filter((dot) => dot.at >= FAIL_FROM).every((dot) => dot.fails)).toBe(true);
+        // With everything failing, nearly every dot on the arrow shows it.
+        expect(all.filter((dot) => dot.fails).length / all.length).toBeGreaterThan(0.85);
         expect(dotSize({ at: FAIL_GONE - 0.01, fails: true })).toBeLessThan(0.2);
         expect(dotSize({ at: FAIL_GONE - 0.01, fails: false })).toBe(1);
     });

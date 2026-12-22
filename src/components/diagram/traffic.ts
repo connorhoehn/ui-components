@@ -16,8 +16,11 @@ import type { DiagramTrafficFlow } from './types';
 /** Most dots on the board at once, over every arrow. */
 export const TRAFFIC_DOT_CAP = 480;
 
-/** Where along its arrow a dot that fails turns to the error colour. */
-export const FAIL_FROM = 0.42;
+/**
+ * Where along its arrow a dot that fails turns to the error colour: almost at
+ * once, so an arrow on which everything fails does not look half successful.
+ */
+export const FAIL_FROM = 0.06;
 /** Where it starts to shrink, and where it is gone: short of the far end. */
 const FAIL_SHRINK_FROM = 0.8;
 export const FAIL_GONE = 0.94;
