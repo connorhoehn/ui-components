@@ -23,7 +23,7 @@ export interface SpeechBubbleProps {
   /** The words. */
   text: string;
   /** Something they sent with it. */
-  file?: { title: string; onOpen: () => void };
+  file?: { title: string; onOpen: () => void; testId?: string };
   /**
    * The picture it belongs to, asked for again as the page moves (a dragged
    * group, a resize). Null: the bubble stands in the page's top right corner.
@@ -109,7 +109,7 @@ export function SpeechBubble({ name, text, file, anchor, side = 'below', onOpen,
           <CloseIcon size={12} />
         </button>
       </div>
-      {file && <div className="relative px-3.5 pb-3"><Button variant="secondary" size="sm" onClick={file.onOpen} aria-label={`Open ${file.title}`} data-testid={`${testId}-file`}>Open</Button></div>}
+      {file && <div className="relative px-3.5 pb-3"><Button variant="secondary" size="sm" onClick={file.onOpen} aria-label={`Open ${file.title}`} data-testid={file.testId ?? `${testId}-file`}>Open</Button></div>}
     </div>,
     document.body,
   );

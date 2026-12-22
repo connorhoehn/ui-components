@@ -68,9 +68,12 @@ export function CallFaces({
         </span>
       ))}
       {rest.length > 0 && (
-        <span title={rest.join(', ')} data-testid={`${testId}-more`} className="inline-flex shrink-0">
-          <Avatar name={`${rest.length} more`} initials={`+${rest.length}`} size={size} showTitle={false} />
-        </span>
+        <span
+          title={rest.join(', ')}
+          data-testid={`${testId}-more`}
+          className="grid shrink-0 place-items-center rounded-full bg-surface-hover text-xs font-medium tabular-nums text-text-secondary"
+          style={{ width: size, height: size }}
+        >{`+${rest.length}`}</span>
       )}
     </>
   );
