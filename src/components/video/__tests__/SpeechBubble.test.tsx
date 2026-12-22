@@ -21,6 +21,11 @@ describe('SpeechBubble (2.573.0)', () => {
     expect(speechBubblePlace({ left: 1384, top: 60, right: 1424, bottom: 100 }, 'above', 90, view)).toMatchObject({ top: 110, tip: { top: -6 } });
   });
 
+  it('says what they are after their name', () => {
+    render(<SpeechBubble name="Arun Pillai" role="Tester" text="Hi." anchor={() => null} onClose={vi.fn()} />);
+    expect(screen.getByTestId('speech-bubble')).toHaveTextContent('Arun Pillai, TesterHi.');
+  });
+
   it('is cut at four lines unless every word is wanted', () => {
     const { rerender } = render(<SpeechBubble name="Milo" text="Tell me about a time." anchor={() => null} onClose={vi.fn()} />);
     expect(screen.getByTestId('speech-bubble-words')).toHaveClass('line-clamp-4');

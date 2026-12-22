@@ -30,6 +30,8 @@ export interface PeopleGridPerson {
   speaking?: boolean;
   /** One thing to do with them, under their name: "Ask Arun". Since 2.573.0. */
   action?: { label: string; onPress: () => void; disabled?: boolean; title?: string };
+  /** How they are now, in the action's place: "In the room". Since 2.573.0. */
+  state?: string;
 }
 
 export interface PeopleGridProps {
@@ -52,7 +54,8 @@ export function PeopleGrid({ people, size = 64, 'aria-label': ariaLabel = 'Peopl
           <T as="p" size="sm" weight="semibold" wrap className="mt-3">{p.name}</T>
           {p.role != null && <T as="p" size="sm" tone="secondary" wrap>{p.role}</T>}
           {p.line != null && <T as="p" size="sm" wrap className="mt-1.5">{p.line}</T>}
-          {p.action && <Button variant="link" size="sm" className="mt-1" disabled={p.action.disabled} title={p.action.title} onClick={p.action.onPress} data-testid={`${testId}-ask`}>{p.action.label}</Button>}
+          {p.state ? <T size="xs" weight="medium" tone="success" className="mt-1">{p.state}</T>
+            : p.action && <Button variant="link" size="sm" className="mt-1" disabled={p.action.disabled} title={p.action.title} onClick={p.action.onPress} data-testid={`${testId}-ask`}>{p.action.label}</Button>}
         </li>
       ))}
     </ul>

@@ -150,13 +150,15 @@ function Row({ row, busy, refusal, occupied, onAction, onLetIn, onLater, onSkip,
   const name = visit ? firstName(visit.visitor.name) : '';
   const word = visit?.status === 'in' && visit.leaving ? 'Leaving' : visit ? VISIT_WORD[visit.status] || visit.waitsFor || (row.state === 'now' ? STATE_WORD.now : '') : row.word ?? (row.state === 'now' ? STATE_WORD.now : '');
   const title = <T as="span" size="sm" weight={row.state === 'now' || live ? 'semibold' : 'medium'} tone={row.state === 'skipped' ? 'tertiary' : 'primary'} truncate>{row.title}</T>;
+  // A row with nobody and nothing beside its title: the title has their place too.
+  const alone = !visit && !row.people?.length && !row.figures?.length;
   const full = occupied ? `${occupied} is still in the room` : undefined;
   return (
-    <li data-testid={testId} data-state={row.state} data-visit={status} className={cn('px-3 py-2', status === 'waiting' && 'bg-primary-bg')}>
+    <li data-testid={testId} data-state={row.state} data-visit={status} className={cn('px-3 py-2', status === 'waiting' && 'bg-primary/5')}>
       <div className={COLUMNS}>
         <RowMark state={row.state} />
         <T size="xs" tone="secondary" tabular className="justify-end whitespace-nowrap">{row.atMs === undefined ? '' : `${Math.floor(row.atMs / MINUTE_MS)} min`}</T>
-        <div className="flex h-7 min-w-0 items-center">
+        <div className={cn('flex h-7 min-w-0 items-center', alone && '@2xl:col-span-2')}>
           {visit
             ? (
               <button
@@ -174,8 +176,8 @@ function Row({ row, busy, refusal, occupied, onAction, onLetIn, onLater, onSkip,
             )
             : title}
         </div>
-        <Who row={row} />
-        {!row.figures?.length && <T size="xs" weight={live ? 'medium' : 'normal'} tone={status === 'in' ? 'success' : live ? 'inherit' : 'secondary'} className={cn('whitespace-nowrap empty:hidden @max-2xl:order-1 @2xl:empty:block', status === 'waiting' && 'text-primary-fg')} data-testid={`${testId}-word`}>{word}</T>}
+        {!alone && <Who row={row} />}
+        {!row.figures?.length && <T size="xs" weight={live ? 'medium' : 'normal'} tone={status === 'in' ? 'success' : live ? 'inherit' : 'secondary'} className={cn('whitespace-nowrap empty:hidden @max-2xl:order-1 @2xl:empty:block', status === 'waiting' && 'text-primary')} data-testid={`${testId}-word`}>{word}</T>}
         <div className="flex items-center gap-1.5 empty:hidden @max-2xl:order-3 @max-2xl:col-span-2 @max-2xl:col-start-3 @max-2xl:pt-1.5 @2xl:justify-end @2xl:empty:flex">
           {row.action && onAction && <Button variant="primary" size="sm" disabled={busy || row.action.disabled} onClick={() => onAction()} data-testid={`${testId}-action`}>{row.action.label}</Button>}
           {status === 'waiting' && onLater && <Button variant="ghost" size="sm" disabled={busy} title={laterTitle} aria-label={`Later, ${name}`} onClick={() => onLater()} data-testid={`${testId}-later`}>Later</Button>}
@@ -247,7 +249,6 @@ function Who({ row }: { row: RunSheetRow }) {
     );
   }
   const people = row.visit ? [row.visit.visitor] : row.people ?? [];
-  if (people.length === 0) return <span className="hidden @2xl:block" />;
   const [only] = people;
   const faces = people.map((p) => <Avatar key={p.id} name={p.name} {...(p.pictureUrl ? { src: p.pictureUrl } : {})} size={24} />);
   return (

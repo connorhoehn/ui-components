@@ -20,6 +20,8 @@ import { T } from '../shared/Text';
 export interface SpeechBubbleProps {
   /** Who says it. */
   name: string;
+  /** What they are, after the name: "Tester". Since 2.573.0. */
+  role?: string;
   /** The words. */
   text: string;
   /** Something they sent with it. */
@@ -70,7 +72,7 @@ export function speechBubblePlace(at: { left: number; top: number; right: number
   return { left, top: at.bottom + GAP, tip: { ...tip, top: -TIP / 2 } };
 }
 
-export function SpeechBubble({ name, text, file, anchor, side = 'below', whole = false, onOpen, openLabel = 'Open the chat', onClose, onHold, className, 'data-testid': testId = 'speech-bubble' }: SpeechBubbleProps) {
+export function SpeechBubble({ name, role, text, file, anchor, side = 'below', whole = false, onOpen, openLabel = 'Open the chat', onClose, onHold, className, 'data-testid': testId = 'speech-bubble' }: SpeechBubbleProps) {
   const root = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<Place | null>(null);
   const find = useRef(anchor);
@@ -92,7 +94,7 @@ export function SpeechBubble({ name, text, file, anchor, side = 'below', whole =
 
   const words = (
     <>
-      <T as="p" size="sm" weight="semibold" truncate>{name}</T>
+      <T as="p" size="sm" weight="semibold" truncate>{name}{role && <span className="font-normal text-text-secondary">{`, ${role}`}</span>}</T>
       <T as="p" size="sm" className={whole ? undefined : 'line-clamp-4'} data-testid={`${testId}-words`}>{text}</T>
     </>
   );

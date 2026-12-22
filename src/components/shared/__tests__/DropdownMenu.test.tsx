@@ -160,3 +160,14 @@ describe('DropdownMenu', () => {
     ref.forEach((c) => expect(cls).toContain(c));
   });
 });
+
+describe('DropdownMenu onOpenChange (2.573.0)', () => {
+  it('says when it opened and when it closed, and nothing before', () => {
+    const onOpenChange = vi.fn();
+    render(<DropdownMenu trigger="Ask" sections={[{ items: [{ label: 'Ask Arun', onSelect: () => undefined }] }]} onOpenChange={onOpenChange} />);
+    expect(onOpenChange).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button'));
+    fireEvent.click(screen.getByText('Ask Arun'));
+    expect(onOpenChange.mock.calls).toEqual([[true], [false]]);
+  });
+});

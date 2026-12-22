@@ -49,12 +49,14 @@ export interface CallFacesProps {
   onOpen?: () => void;
   /** The button's name and tooltip. Default "Show the call". */
   openLabel?: string;
+  /** False while something else says who has just come in (their first words, in a bubble under the same face). Default true. Since 2.573.0. */
+  arrivals?: boolean;
   className?: string;
   'data-testid'?: string;
 }
 
 export function CallFaces({
-  people, rest = [], size = 28, onOpen, openLabel = 'Show the call', className, 'data-testid': testId = 'call-faces',
+  people, rest = [], size = 28, onOpen, openLabel = 'Show the call', arrivals = true, className, 'data-testid': testId = 'call-faces',
 }: CallFacesProps) {
   const arrived = useArrival(people);
   if (people.length === 0) return null;
@@ -83,7 +85,7 @@ export function CallFaces({
               <WaveformIcon size={9} />
             </span>
           )}
-          {arrived === p.id && <Arrival name={p.name} role={p.role} testId={`${testId}-arrival`} />}
+          {arrivals && arrived === p.id && <Arrival name={p.name} role={p.role} testId={`${testId}-arrival`} />}
         </span>
       ))}
       {rest.length > 0 && (

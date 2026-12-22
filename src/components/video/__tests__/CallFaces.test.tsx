@@ -25,6 +25,12 @@ describe('CallFaces', () => {
     vi.useRealTimers();
   });
 
+  it('leaves it to whatever else says who came in', () => {
+    const { rerender } = render(<CallFaces people={[lead]} arrivals={false} />);
+    rerender(<CallFaces people={[lead, arun]} arrivals={false} />);
+    expect(screen.queryByTestId('call-faces-arrival')).toBeNull();
+  });
+
   it('does so for nobody when several come in at once, or for those already there', () => {
     const { rerender } = render(<CallFaces people={[lead, arun]} />);
     expect(screen.queryByTestId('call-faces-arrival')).toBeNull();

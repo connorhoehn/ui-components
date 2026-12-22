@@ -155,6 +155,8 @@ export interface DropdownMenuProps {
    */
   zIndex?: number;
   sections: DropdownMenuSection[];
+  /** The menu opened or closed, for a host with something else over the same place. Since 2.573.0. */
+  onOpenChange?: (open: boolean) => void;
   /** Optional className for the dropdown panel. */
   className?: string;
   /** Optional testid for the panel. Default 'dropdown-menu'. */
@@ -194,6 +196,7 @@ export function DropdownMenu({
   align = 'start',
   zIndex,
   sections,
+  onOpenChange,
   className,
   'data-testid': testId = 'dropdown-menu',
 }: DropdownMenuProps) {
@@ -203,6 +206,12 @@ export function DropdownMenu({
   const menuRef = useRef<HTMLDivElement | null>(null);
 
   const close = useCallback(() => setOpen(false), []);
+  const told = useRef(false);
+  useEffect(() => {
+    if (told.current === open) return;
+    told.current = open;
+    onOpenChange?.(open);
+  }, [open, onOpenChange]);
 
   // ArrowUp/ArrowDown/Home/End move focus across menu items.
   // (Escape, Tab cycling, and outside-click come from InlinePopover.)
