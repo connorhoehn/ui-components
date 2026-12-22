@@ -51,6 +51,7 @@ export { default as CapabilityDeniedFallback } from './CapabilityDeniedFallback'
 export * from './CapabilityDeniedFallback';
 export { default as ErrorState } from './ErrorState';
 export * from './ErrorState';
+export * from './EmbeddedToolFrame';
 export { default as TechnicalDetails } from './TechnicalDetails';
 export * from './TechnicalDetails';
 export { default as LoadingState } from './LoadingState';
@@ -668,6 +669,7 @@ export * from '../sidebar';
 export * from '../hangout';
 export * from '../inbox';
 export * from '../change-review';
+export * from '../session';
 // The search workspace pieces stay root-only for now: the bundler merges their
 // record marks into the graph chunk, which would add @xyflow/react and d3-force
 // to /shared's static peers. RecordGraphCard is on /graph.

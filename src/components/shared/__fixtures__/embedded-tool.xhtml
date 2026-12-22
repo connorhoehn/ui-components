@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- XHTML, because the Storybook dev server answers any other .html with 404. Stands in for a notebook server in the EmbeddedToolFrame stories: a page of its own with something to lose if it were reloaded. -->
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Notebook</title>
+    <style>
+      :root { color-scheme: light; font: 14px/1.5 system-ui, sans-serif; }
+      body { margin: 0; padding: 20px; }
+      textarea { box-sizing: border-box; width: 100%; height: 96px; padding: 10px; font: 13px/1.5 ui-monospace, monospace; }
+      pre { font: 13px/1.5 ui-monospace, monospace; }
+    </style>
+  </head>
+  <body>
+    <h1 style="font-size: 18px">Teams by region</h1>
+    <label for="cell">Cell 1</label>
+    <textarea id="cell">teams.groupby("region").headcount.sum()</textarea>
+    <pre>region
+North    412
+South    388
+West     301</pre>
+    <p>Edit the cell, then drop the connection and bring it back: the edit is still here. Escape hands the keyboard back.</p>
+    <script>
+      addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') parent.postMessage({ type: 'embedded-tool:leave' }, '*');
+      });
+    </script>
+  </body>
+</html>
