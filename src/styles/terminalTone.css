@@ -55,9 +55,8 @@
   filter: opacity(0.35);
 }
 
-/* An agent's pulse: opacity alone, so the text under it is composited, not
-   drawn again. Once for news; about one slow breath in three seconds for an
-   agent that waits, never a strobe. */
+/* An agent's pulse: once for news, opacity alone, so the text under it is
+   composited and not drawn again. */
 .uic-agent-pulse {
   opacity: 0;
   animation: uic-agent-pulse 900ms ease-out;
@@ -66,19 +65,23 @@
 }
 .uic-agent-pulse[data-pulse="message"] { --uic-pulse: var(--color-primary); }
 .uic-agent-pulse[data-pulse="activity"] { --uic-pulse: #9ca3af; --uic-pulse-fill: 6%; --uic-pulse-ring: 32%; }
+/* Waiting: one swell as it starts, then a thin amber edge that stays and stands still. */
 .uic-agent-pulse[data-pulse="stuck"] {
-  --uic-pulse-fill: 5%;
   --uic-pulse: var(--color-warning);
-  animation: uic-agent-pulse-slow 2800ms ease-in-out infinite;
+  --uic-pulse-ring: 55%;
+  opacity: 1;
+  background: none;
+  animation: uic-agent-pulse-start 1600ms ease-out;
 }
 @keyframes uic-agent-pulse {
   0%   { opacity: 0; }
   18%  { opacity: 1; }
   100% { opacity: 0; }
 }
-@keyframes uic-agent-pulse-slow {
-  0%, 100% { opacity: 0.25; }
-  50%      { opacity: 1; }
+@keyframes uic-agent-pulse-start {
+  0%   { opacity: 0; background: color-mix(in srgb, var(--uic-pulse) 8%, transparent); }
+  35%  { opacity: 1; background: color-mix(in srgb, var(--uic-pulse) 8%, transparent); }
+  100% { background: transparent; }
 }
 /* Less motion: a ring that is there for a second and gone; it stays while a person is waited for. */
 @media (prefers-reduced-motion: reduce) {

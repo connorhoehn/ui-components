@@ -197,7 +197,7 @@ const Run = memo(function Run({ open, everyMs = 0, stuck, news, shell }: Pick<Pa
     </ComputeProvider>
   );
   return wide
-    ? <SplitPane className="h-full" defaultRatio={0.28} dividerLabel="Resize agents and lab" primary={tree} secondary={lab} />
+    ? <SplitPane className="h-full" defaultRatio={0.31} dividerLabel="Resize agents and lab" primary={tree} secondary={lab} />
     : <div className="h-full flex flex-col"><div className="shrink-0 max-h-1/2 overflow-y-auto border-b border-border">{tree}</div><div className="flex-1 min-h-0">{lab}</div></div>;
 });
 
