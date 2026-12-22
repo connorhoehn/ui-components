@@ -111,7 +111,7 @@ export function useSheetCommands(host: SheetCommandHost): SheetCommands {
   const commitEdit = useEventCallback((next?: { along: 'row' | 'col'; by: 1 | -1 }) => {
     const edit = editing.end();
     if (!edit) return;
-    const column = columns.find((candidate) => candidate.id === edit.colId);
+    const column = columns.find((one) => one.id === edit.colId);
     if (column && edit.text !== cellSource(surface, edit.rowId, edit.colId)) {
       set([{ rowId: edit.rowId, colId: edit.colId, value: readInput(column, edit.text) }]);
     }

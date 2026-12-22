@@ -26,7 +26,7 @@ export interface SheetToolbarProps {
 }
 
 export function SheetToolbar({ ref, columns, view, onViewChange, onLeaveFind, onApplyForEveryone, onUndo, onRedo }: SheetToolbarProps) {
-  const column = (id: string) => columns.find((candidate) => candidate.id === id);
+  const column = (id: string) => columns.find((one) => one.id === id);
   const sorts = view.sort.flatMap((sort) => {
     const of = column(sort.colId);
     return of ? [{ key: `sort-${sort.colId}`, label: sortLabel(of, sort), rest: { ...view, sort: view.sort.filter((other) => other !== sort) } }] : [];

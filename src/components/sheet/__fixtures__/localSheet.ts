@@ -16,7 +16,7 @@ export function snapshotOf({ columns, rowIds, cells }: LocalSheetState): SheetSn
     const raw = cells.get(cellKey(rowId, colId));
     if (raw === undefined || raw === null) return undefined;
     if (typeof raw === 'string' && raw.startsWith('=')) return { v: null, f: raw };
-    const column = columns.find((candidate) => candidate.id === colId);
+    const column = columns.find((one) => one.id === colId);
     // A column's type is how its cells are read, so changing it rewrites nothing.
     return { v: column ? COLUMN_KINDS[column.type].parse(valueToText(raw), column) : raw };
   };
