@@ -5,7 +5,7 @@
 
 Every component-shaped (PascalCase, runtime) export of `@connorhoehn/ui-components`, grouped by job. Before writing any page or hand-rolling markup, find the component here. Import paths are the ones to use: each names a subpath where one exports the component, because a root import pulls the whole library into a consumer bundle. `AppShell` and `ThemeProvider` are on `/shared`; other layout components (`AppLayout`, `CollapsibleSidebar`) are root-only; there is no `/layout` subpath.
 
-1066 components across 24 entry points; 921 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
+1067 components across 24 entry points; 922 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
 
 Also read: [`docs/consumer-adoption.md`](consumer-adoption.md) (decision tree and refactors), [`patterns/`](../patterns/README.md), [`skills/ui-page-build/SKILL.md`](../skills/ui-page-build/SKILL.md) (building a page) and [`skills/ui-dom-audit/SKILL.md`](../skills/ui-dom-audit/SKILL.md) (auditing one).
 
@@ -65,7 +65,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 - [Buttons & actions](#buttons--actions) (19)
 - [Feedback & states](#feedback--states) (27)
 - [Chat & social](#chat--social) (112)
-- [Video](#video) (117)
+- [Video](#video) (118)
 - [Live sessions](#live-sessions) (7)
 - [Docs & editor](#docs--editor) (163)
 - [Diagram, graph & pipelines](#diagram-graph--pipelines) (142)
@@ -499,6 +499,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `DocumentCallPanel` | `@connorhoehn/ui-components/video` | The call's side panel in the page's right column: the call (title and "4 people · 09:41"), People (CallPeopleList, with Invite...), Review documents (ReviewDocumentList — "Presenting · Alice", "Up next"), Present this… | `video-document-calls-documentcallpanel` |  |
 | `EmbeddedCallPanel` | `@connorhoehn/ui-components/video` | A live call as a BLOCK in somebody else's layout. |  |  |
 | `ExpandableCallWidget` | `@connorhoehn/ui-components/video` | Three-mode floating call widget that fills the gap between the current fixed-size <CallWidget> and a full-screen stage. |  |  |
+| `FloatingAssistant` | `@connorhoehn/ui-components/video` | A call's assistant as one round button over the page: its mark, and what may be asked of it by hand in a small popover from the button (a few requests, and the hold-to-talk control for somebody allowed to take its ear). |  |  |
 | `GoLiveButton` | `@connorhoehn/ui-components/video` | The smallest honest way to START a broadcast on purpose. | `video-golivebutton` |  |
 | `HangoutGrid` | `@connorhoehn/ui-components/video` | Auto-grid layout for a hangout call. | `video-hangoutgrid` |  |
 | `HangoutLayout` | `@connorhoehn/ui-components/video` | Orchestrator that picks the right sub-layout for a hangout call. | `video-hangoutlayout` |  |

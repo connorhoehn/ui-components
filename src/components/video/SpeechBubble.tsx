@@ -29,8 +29,10 @@ export interface SpeechBubbleProps {
    * group, a resize). Null: the bubble stands in the page's top right corner.
    */
   anchor: () => Element | null;
-  /** `below` (default) the picture, or `beside` it, on the side with the room. */
-  side?: 'below' | 'beside';
+  /** `below` (default) the picture, `above` it (below where there is no room), or `beside` it, on the side with the room. */
+  side?: 'below' | 'above' | 'beside';
+  /** Every word, on as many lines as it takes: for a question somebody has to answer. Default: four lines. */
+  whole?: boolean;
   /** A press on the words: the whole conversation. */
   onOpen?: () => void;
   openLabel?: string;
@@ -43,14 +45,14 @@ export interface SpeechBubbleProps {
 
 const WIDTH = 320;
 const GAP = 10;
-const EDGE = 12;
+const EDGE = 16;
 const TIP = 12;
 const between = (n: number, low: number, high: number) => Math.min(Math.max(n, low), Math.max(low, high));
 
-interface Place { left: number; top: number; tip: { left?: number; top?: number; right?: number } | null }
+interface Place { left: number; top: number; tip: { left?: number; top?: number; right?: number; bottom?: number } | null }
 
 /** Where the bubble stands, from the picture's box, the bubble's height and the window. Exported for its test. */
-export function speechBubblePlace(at: { left: number; top: number; right: number; bottom: number } | null, side: 'below' | 'beside', height: number, view: { width: number; height: number }, width = WIDTH): Place {
+export function speechBubblePlace(at: { left: number; top: number; right: number; bottom: number } | null, side: 'below' | 'above' | 'beside', height: number, view: { width: number; height: number }, width = WIDTH): Place {
   if (!at) return { left: view.width - width - EDGE, top: EDGE, tip: null };
   if (side === 'beside') {
     const left = at.left - GAP - width >= EDGE;
@@ -59,11 +61,16 @@ export function speechBubblePlace(at: { left: number; top: number; right: number
     return { left: left ? at.left - GAP - width : between(at.right + GAP, EDGE, view.width - width - EDGE), top, tip: left ? { right: -TIP / 2, top: tipTop } : { left: -TIP / 2, top: tipTop } };
   }
   const middle = (at.left + at.right) / 2;
-  const left = between(middle - width / 2, EDGE, view.width - width - EDGE);
-  return { left, top: at.bottom + GAP, tip: { left: between(middle - left - TIP / 2, TIP, width - 2 * TIP), top: -TIP / 2 } };
+  // Over a button in a corner of something, its edge in line with the button's: the words stay over what the button stands on.
+  const wanted = side === 'above' ? (middle > view.width / 2 ? at.right - width : at.left) : middle - width / 2;
+  const left = between(wanted, EDGE, view.width - width - EDGE);
+  const tip = { left: between(middle - left - TIP / 2, TIP, width - 2 * TIP) };
+  const over = at.top - GAP - height;
+  if (side === 'above' && over >= EDGE) return { left, top: over, tip: { ...tip, bottom: -TIP / 2 } };
+  return { left, top: at.bottom + GAP, tip: { ...tip, top: -TIP / 2 } };
 }
 
-export function SpeechBubble({ name, text, file, anchor, side = 'below', onOpen, openLabel = 'Open the chat', onClose, onHold, className, 'data-testid': testId = 'speech-bubble' }: SpeechBubbleProps) {
+export function SpeechBubble({ name, text, file, anchor, side = 'below', whole = false, onOpen, openLabel = 'Open the chat', onClose, onHold, className, 'data-testid': testId = 'speech-bubble' }: SpeechBubbleProps) {
   const root = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<Place | null>(null);
   const find = useRef(anchor);
@@ -86,7 +93,7 @@ export function SpeechBubble({ name, text, file, anchor, side = 'below', onOpen,
   const words = (
     <>
       <T as="p" size="sm" weight="semibold" truncate>{name}</T>
-      <T as="p" size="sm" className="line-clamp-4" data-testid={`${testId}-words`}>{text}</T>
+      <T as="p" size="sm" className={whole ? undefined : 'line-clamp-4'} data-testid={`${testId}-words`}>{text}</T>
     </>
   );
   return createPortal(
@@ -100,7 +107,7 @@ export function SpeechBubble({ name, text, file, anchor, side = 'below', onOpen,
       data-testid={testId}
       data-side={side}
     >
-      {place?.tip && <span aria-hidden="true" className={cn('absolute h-3 w-3 rotate-45 border-border bg-surface', side === 'below' ? 'border-l border-t' : place.tip.right !== undefined ? 'border-r border-t' : 'border-b border-l')} style={place.tip} />}
+      {place?.tip && <span aria-hidden="true" className={cn('absolute h-3 w-3 rotate-45 border-border bg-surface', side === 'beside' ? (place.tip.right !== undefined ? 'border-r border-t' : 'border-b border-l') : place.tip.bottom !== undefined ? 'border-b border-r' : 'border-l border-t')} style={place.tip} />}
       <div className="relative flex items-start gap-1 py-2.5 pl-3.5 pr-1.5">
         {onOpen
           ? <button data-ui-part="" type="button" onClick={onOpen} title={openLabel} className="min-w-0 flex-1 cursor-pointer rounded border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-testid={`${testId}-open`}>{words}</button>

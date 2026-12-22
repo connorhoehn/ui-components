@@ -385,6 +385,8 @@ export type { AssistantBarProps, AssistantBarFloor, AssistantBarHold } from './A
 
 export { SpokenCaption } from './SpokenCaption';
 export type { SpokenCaptionProps } from './SpokenCaption';
+export { FloatingAssistant } from './FloatingAssistant';
+export type { FloatingAssistantProps, FloatingAssistantOption } from './FloatingAssistant';
 export { SpeechBubble } from './SpeechBubble';
 export type { SpeechBubbleProps } from './SpeechBubble';
 export { CallFaces } from './CallFaces';

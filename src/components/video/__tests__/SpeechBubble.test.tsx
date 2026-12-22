@@ -7,10 +7,25 @@ const view = { width: 1440, height: 900 };
 
 describe('SpeechBubble (2.573.0)', () => {
   it('stands under a face and inside the window, or beside a tile on the side with the room', () => {
-    expect(speechBubblePlace({ left: 1380, top: 8, right: 1408, bottom: 36 }, 'below', 90, view)).toMatchObject({ left: 1108, top: 46 });
+    expect(speechBubblePlace({ left: 1380, top: 8, right: 1408, bottom: 36 }, 'below', 90, view)).toMatchObject({ left: 1104, top: 46 });
     expect(speechBubblePlace({ left: 1280, top: 52, right: 1424, bottom: 133 }, 'beside', 90, view)).toMatchObject({ left: 950, top: 52, tip: { right: -6 } });
-    expect(speechBubblePlace({ left: 16, top: 840, right: 160, bottom: 884 }, 'beside', 90, view)).toMatchObject({ left: 170, top: 798 });
-    expect(speechBubblePlace(null, 'below', 90, view)).toEqual({ left: 1108, top: 12, tip: null });
+    expect(speechBubblePlace({ left: 16, top: 840, right: 160, bottom: 884 }, 'beside', 90, view)).toMatchObject({ left: 170, top: 794 });
+    expect(speechBubblePlace(null, 'below', 90, view)).toEqual({ left: 1104, top: 16, tip: null });
+  });
+
+  it('stands over a button at the foot of the page, and under it where there is no room', () => {
+    expect(speechBubblePlace({ left: 1384, top: 800, right: 1424, bottom: 840 }, 'above', 90, view)).toMatchObject({ left: 1104, top: 700, tip: { left: 294, bottom: -6 } });
+    // Beside an open pane, in line with the button rather than over the pane.
+    expect(speechBubblePlace({ left: 1044, top: 800, right: 1084, bottom: 840 }, 'above', 90, view)).toMatchObject({ left: 764, tip: { left: 294 } });
+    expect(speechBubblePlace({ left: 40, top: 800, right: 80, bottom: 840 }, 'above', 90, view)).toMatchObject({ left: 40, tip: { left: 14 } });
+    expect(speechBubblePlace({ left: 1384, top: 60, right: 1424, bottom: 100 }, 'above', 90, view)).toMatchObject({ top: 110, tip: { top: -6 } });
+  });
+
+  it('is cut at four lines unless every word is wanted', () => {
+    const { rerender } = render(<SpeechBubble name="Milo" text="Tell me about a time." anchor={() => null} onClose={vi.fn()} />);
+    expect(screen.getByTestId('speech-bubble-words')).toHaveClass('line-clamp-4');
+    rerender(<SpeechBubble name="Milo" text="Tell me about a time." anchor={() => null} onClose={vi.fn()} whole />);
+    expect(screen.getByTestId('speech-bubble-words')).not.toHaveClass('line-clamp-4');
   });
 
   it('the words open the chat, a file has Open, × closes, and the pointer holds it', () => {
