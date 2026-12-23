@@ -48,7 +48,10 @@ export function shortWords(text: string, sentences = 2, most = 220): string {
   }
   const cut = end > 0 && end <= most ? all.slice(0, end) : all;
   if (cut.length <= most) return cut;
-  return `${cut.slice(0, most).replace(/\s+\S*$/, '').replace(/[,;:.]+$/, '')}…`;
+  // At the last whole part of a list or a clause, when most of the room is used by then; else at a word.
+  const room = cut.slice(0, most);
+  const clause = Math.max(room.lastIndexOf('; '), room.lastIndexOf(', '));
+  return `${(clause > most * 0.6 ? room.slice(0, clause) : room.replace(/\s+\S*$/, '')).replace(/[,;:.]+$/, '')}…`;
 }
 
 /** Oldest first. At the same moment, and for a row without a time, the order they were given in stays. */

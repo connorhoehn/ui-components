@@ -127,7 +127,7 @@ function Row({ item: { row, depth }, fresh }: { item: VoiceDialogueItem; fresh: 
   const [arrived] = useState(fresh);
   const time = clock(row.at);
   return (
-    <div className="uic-voice-dialogue-row" data-depth={depth} data-kind={row.kind} data-new={arrived ? '' : undefined} aria-hidden={depth === 'gone' || depth === 'ahead' ? true : undefined} data-testid="voice-dialogue-row">
+    <div className="uic-voice-dialogue-row" data-depth={depth} data-kind={row.kind === 'speech' && row.speaker.role === 'person' ? 'request' : row.kind} data-new={arrived ? '' : undefined} aria-hidden={depth === 'gone' || depth === 'ahead' ? true : undefined} data-testid="voice-dialogue-row">
       <div className="min-h-0 overflow-hidden">
         <div className="uic-voice-dialogue-cols py-1">
           {row.kind === 'speech' ? <Speech row={row} /> : <Activity row={row} />}
@@ -317,8 +317,8 @@ export function VoiceDialogue({
             <Inline gap="md" wrap={false} className={cn('uic-voice-dialogue-line mb-1.5 min-h-8 min-w-0 max-w-full self-center')} data-testid={`${testId}-line`}>
               {exchange.length > 0 && (
                 <button type="button" aria-label="Show the dialogue" onClick={() => { setOpened(true); setOver(true); }} className="flex min-w-0 cursor-pointer items-center gap-3 border-0 bg-transparent p-0 pointer-events-auto">
-                  {exchange.map((r) => (
-                    <Inline key={r.id} gap="xs" wrap={false} className="min-w-0">
+                  {exchange.map((r, i) => (
+                    <Inline key={r.id} gap="xs" wrap={false} className={i === 0 && exchange.length > 1 ? 'max-w-1/2 shrink-0' : 'min-w-0'}>
                       {r.kind === 'speech' ? <Mark speaker={r.speaker} /> : <span aria-hidden="true" className="inline-flex shrink-0 text-text-tertiary"><CheckIcon size={13} /></span>}
                       <T size="xs" tone="secondary" truncate>{shortWords(r.text, 1, 90)}</T>
                     </Inline>
