@@ -5,7 +5,7 @@ import { IconButton } from '../ui/IconButton';
 import { SplitPane } from '../layout/SplitPane';
 import { VoiceChoiceCard } from '../voice/VoiceChoiceCard';
 import { VoiceConfirmCard } from '../voice/VoiceTurnStrip';
-import { VoiceOverlay } from '../voice/VoiceOverlay';
+import { VoiceDialogue } from '../voice/VoiceDialogue';
 import { simulateVoiceLevel, type VoiceWaveState } from '../voice/voiceWaveEngine';
 import latencyPage from './__fixtures__/read-latency.xhtml?url&no-inline';
 import { AgentRunProgress } from './components/AgentRunProgress';
@@ -294,10 +294,10 @@ function useWide(): boolean {
 
 const SAID = 'approve on two and open a shell on four';
 
-/** The cards the voice dock has, in the overlay's place. */
+/** The cards the voice dock has, as the last row of the dialogue. */
 const CARD = {
-  yes: (done: () => void) => <VoiceConfirmCard pending={{ title: 'Let 2 compaction run this?', command: 'node scripts/compact.mjs --table orders --drop-segments', confirmLabel: 'Yes, run it', cancelLabel: 'No', hint: 'Say yes or no.', onConfirm: done, onCancel: done }} />,
-  which: (done: () => void) => <VoiceChoiceCard choice={{ title: 'Which backup?', candidates: [{ title: '4 backup', subtitle: 'the agent, editing restore.ts' }, { title: 'A backup restores into an empty table', subtitle: 'the criterion' }], onChoose: done, onCancel: done }} />,
+  yes: (done: () => void) => <VoiceConfirmCard flush pending={{ title: 'Let 2 compaction run this?', command: 'node scripts/compact.mjs --table orders --drop-segments', confirmLabel: 'Yes, run it', cancelLabel: 'No', hint: 'Say yes or no.', onConfirm: done, onCancel: done }} />,
+  which: (done: () => void) => <VoiceChoiceCard flush choice={{ title: 'Which backup?', candidates: [{ title: '4 backup', subtitle: 'the agent, editing restore.ts' }, { title: 'A backup restores into an empty table', subtitle: 'the criterion' }], onChoose: done, onCancel: done }} />,
 };
 
 function AgentsPage({ voice = 'rest', words = '', answer, level: fixed, asks, ...run }: PageProps) {
@@ -336,7 +336,10 @@ function AgentsPage({ voice = 'rest', words = '', answer, level: fixed, asks, ..
   return (
     <div className="relative h-screen bg-surface">
       <Run {...run} />
-      <VoiceOverlay state={now.state} level={level} words={now.words} answer={now.answer ?? null} card={open && CARD[open](() => setOpen(undefined))} />
+      <VoiceDialogue state={now.state} level={level} card={open && CARD[open](() => setOpen(undefined))} rows={[
+        ...(now.words.trim() ? [{ id: 'said', kind: 'speech' as const, speaker: { name: 'You', role: 'person' as const }, text: now.words, arriving: now.state === 'listening' }] : []),
+        ...(now.answer ? [{ id: 'answer', kind: 'speech' as const, speaker: { name: 'Coordinator', role: 'coordinator' as const }, text: now.answer }] : []),
+      ]} />
     </div>
   );
 }

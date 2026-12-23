@@ -139,7 +139,8 @@ export interface VoiceDockProps {
    * `VoiceDialogue`: the row holds a small wave that moves with the state, one
    * word for it, the clock and End; before a session, only Start. No transcript,
    * no last line, no budget, no mute, no captions or history, whatever else is
-   * passed; `pending` and `pendingChoice` still open their cards. Since 2.579.0.
+   * passed; `pending` and `pendingChoice` still open their cards. With `density`
+   * `compact` the word is only read out. Since 2.579.0.
    */
   quiet?: boolean;
   /** With `quiet`: another word for the state than the phase's own, such as "Ready" while the microphone waits for a key. */
@@ -332,7 +333,7 @@ export function VoiceDock({
         title={pillTitle}
         role="status"
         aria-live="polite"
-        className={quietIdle ? 'sr-only' : undefined}
+        className={quietIdle || (quiet && dense) ? 'sr-only' : undefined}
         data-testid={`${testId}-phase`}
       >
         {footer

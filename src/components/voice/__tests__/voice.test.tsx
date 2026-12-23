@@ -103,6 +103,12 @@ describe('VoiceDock size', () => {
     expect(screen.getByTestId('voice-dock-mute')).toBeInTheDocument();
   });
 
+  it('quiet and compact leaves the word to the screen reader', () => {
+    render(<VoiceDock {...dockBase} phase="listening" size="footer" quiet density="compact" stateWord="Ready" data-testid="q" />);
+    expect(screen.getByTestId('q-phase').className).toContain('sr-only');
+    expect(screen.getByTestId('q-phase').textContent).toBe('Ready');
+  });
+
   it('quiet shows the wave, one word, the clock and End, whatever else it is given', () => {
     const all = { ...dockBase, size: 'footer' as const, quiet: true, elapsedSeconds: 14, lastLine: { role: 'you' as const, text: 'open atlas' }, onToggleTranscript: () => {}, onOpenLog: () => {}, transcriptOpen: true };
     const { rerender } = render(<VoiceDock {...all} phase="listening" />);
