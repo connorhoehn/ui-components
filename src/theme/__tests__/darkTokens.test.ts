@@ -213,7 +213,8 @@ describe('dark token block — built artifact (dist/ui-components.css)', () => {
 
   it('ships the [data-theme="dark"] block with the dark values', () => {
     // Lightning CSS drops the attribute quotes when minifying.
-    const marker = distCss.includes('[data-theme=dark]') ? '[data-theme=dark]' : '[data-theme="dark"]';
+    // The whole selector: the editor's tone has a dark block of its own, [data-theme=dark][data-editor-tone=dark].
+    const marker = distCss.includes('[data-theme=dark]{') ? '[data-theme=dark]{' : '[data-theme="dark"] {';
     expect(distCss).toContain(marker);
     const distDark = blockBody(distCss, marker);
     expect(tokenValue(distDark, '--color-surface')).toBe('#1e293b');
