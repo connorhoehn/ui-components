@@ -5,7 +5,7 @@ A room where people work: the call floats, the assistant is one round, and peopl
 Room:
 
 - **`FloatingAssistant`**: a call's assistant as one round, draggable button over the page, with a popover of requests and the hold-to-talk control, and a ring for its state.
-- **`CallFaces`** and **`useCallSelfView`**: the call as a few small faces in a title row, with a name and a role as somebody arrives (`arrivals`). Also in `createCallBlockHost`.
+- **`CallFaces`**: the call as a few small faces in a title row, with a name and a role as somebody arrives (`arrivals`). `createCallBlockHost` has one bound to its call, and `useCallSelfView`.
 - **`SpeechBubble`**: what somebody just said, beside their face; `side="above"`, `whole`, `role`, never nearer than 16 px to the window's edges.
 - **`CallTileRow` `variant="column"`**, **`CallDock`** and **`CallBlock`** `fit="column"` with `shownIds`: a few tiles over a page, the rest as a count.
 - **A simulated person** is marked "Simulated" in every tile. A small tile shows a portrait whole.
