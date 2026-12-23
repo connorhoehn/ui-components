@@ -1,0 +1,125 @@
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { VoiceDialogue } from '../VoiceDialogue';
+import { VoiceConfirmCard } from '../VoiceTurnStrip';
+import { dialogueStand, dialogueWindow, inTime, lastExchange, mostBack, shortWords, type VoiceDialogueRow } from '../voiceDialogueModel';
+
+const you = (id: string, text: string, at?: number, arriving = false): VoiceDialogueRow => ({ id, kind: 'speech', speaker: { name: 'You', role: 'person' }, text, at, arriving });
+const coordinator = (id: string, text: string, at?: number): VoiceDialogueRow => ({ id, kind: 'speech', speaker: { name: 'Coordinator', role: 'coordinator' }, text, at });
+const did = (id: string, text: string, at?: number): VoiceDialogueRow => ({ id, kind: 'activity', text, at });
+const ids = (rows: readonly { id: string }[]) => rows.map((r) => r.id);
+const SIX = [you('a', 'One.', 1), did('b', 'Did it', 2), coordinator('c', 'Two.', 3), you('d', 'Three.', 4), did('e', 'Did more', 5), coordinator('f', 'Four.', 6)];
+
+describe('the rows of a dialogue', () => {
+  it('stand by their time; at the same moment, and without a time, as they were given', () => {
+    expect(ids(inTime([coordinator('late', 'x', 9), you('a', 'x', 5), did('b', 'x', 5), you('c', 'x')]))).toEqual(['a', 'b', 'c', 'late']);
+  });
+
+  it('grow paler upward, four at a time', () => {
+    expect(dialogueWindow(SIX).map((i) => i.depth)).toEqual(['gone', 'gone', 3, 2, 1, 0]);
+    expect(dialogueWindow(SIX.slice(0, 2)).map((i) => i.depth)).toEqual([1, 0]);
+  });
+
+  it('leave the last place to a card that waits', () => {
+    expect(dialogueWindow(SIX, { waiting: true }).map((i) => i.depth)).toEqual(['gone', 'gone', 'gone', 3, 2, 1]);
+  });
+
+  it('roll back until the oldest stand in a full window, and no further', () => {
+    expect(mostBack(6)).toBe(2);
+    expect(dialogueWindow(SIX, { back: 1 }).map((i) => i.depth)).toEqual(['gone', 3, 2, 1, 0, 'ahead']);
+    expect(dialogueWindow(SIX, { back: 9 }).map((i) => i.depth)).toEqual([3, 2, 1, 0, 'ahead', 'ahead']);
+  });
+
+  it('leave the last exchange at rest: the words, not what was done for them', () => {
+    expect(ids(lastExchange(SIX))).toEqual(['d', 'f']);
+    expect(ids(lastExchange(SIX.slice(0, 5)))).toEqual(['d', 'e']);
+    expect(ids(lastExchange([coordinator('c', 'Hello.')]))).toEqual(['c']);
+  });
+
+  it('stand open for a voice, a card or what is still being read; else one line or nothing', () => {
+    const still = { busy: false, waiting: false, reading: false, opened: false, hasRows: true, hint: false, rest: 'line' as const };
+    expect(dialogueStand(still)).toBe('rest');
+    expect(dialogueStand({ ...still, rest: 'away' })).toBe('away');
+    expect(dialogueStand({ ...still, hasRows: false })).toBe('away');
+    for (const on of ['busy', 'waiting', 'reading', 'opened'] as const) expect(dialogueStand({ ...still, [on]: true })).toBe('open');
+    expect(dialogueStand({ ...still, hasRows: false, reading: true })).toBe('away');
+  });
+
+  it('are one or two sentences long', () => {
+    expect(shortWords('One. Two! Three?')).toBe('One. Two!');
+    expect(shortWords('v1.2 is out')).toBe('v1.2 is out');
+    const long = `${'word '.repeat(80)}end.`;
+    expect(shortWords(long).length).toBeLessThanOrEqual(221);
+    expect(shortWords(long)).toMatch(/word…$/);
+  });
+});
+
+describe('VoiceDialogue', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null as never);
+  });
+  afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
+  const shown = () => screen.getAllByTestId('voice-dialogue-row').filter((r) => !r.hasAttribute('aria-hidden')).map((r) => within(r).getByTestId('voice-dialogue-words').textContent);
+
+  it('grows the person\'s row, rolls in the answer, and shrinks to one line when it was read', () => {
+    const { rerender } = render(<VoiceDialogue state="listening" rows={[you('a', 'How far', 1, true)]} />);
+    expect(shown()).toEqual(['How far']);
+    rerender(<VoiceDialogue state="listening" rows={[you('a', 'How far is two?', 1, true)]} />);
+    expect(shown()).toEqual(['How far is two?']);
+    rerender(<VoiceDialogue state="speaking" rows={[you('a', 'How far is two?', 1), coordinator('b', 'Two runs its tests.', 2)]} />);
+    const rows = screen.getAllByTestId('voice-dialogue-row');
+    expect(rows.map((r) => r.dataset.depth)).toEqual(['1', '0']);
+    expect(rows[1]).toHaveAttribute('data-new');
+    expect(screen.getByRole('status')).toHaveTextContent('Coordinator: Two runs its tests.');
+    rerender(<VoiceDialogue state="rest" rows={[you('a', 'How far is two?', 1), coordinator('b', 'Two runs its tests.', 2)]} />);
+    expect(screen.getByTestId('voice-dialogue')).toHaveAttribute('data-stand', 'open');
+    act(() => { vi.advanceTimersByTime(3_300); });
+    expect(screen.getByTestId('voice-dialogue')).toHaveAttribute('data-stand', 'rest');
+    act(() => { vi.advanceTimersByTime(700); });
+    expect(screen.queryByTestId('voice-dialogue-band')).toBeNull();
+    expect(screen.getByTestId('voice-dialogue-line')).toHaveTextContent('How far is two?');
+    fireEvent.click(screen.getByRole('button', { name: 'Show the dialogue' }));
+    expect(shown()).toHaveLength(2);
+  });
+
+  it('keeps the dialogue over a card that asks, which is its last row', () => {
+    const onConfirm = vi.fn();
+    render(<VoiceDialogue state="rest" rows={SIX} card={<VoiceConfirmCard pending={{ title: 'Let 2 run this?', onConfirm, onCancel: () => {} }} />} />);
+    expect(shown()).toEqual(['Three.', 'Did more', 'Four.']);
+    const card = screen.getByTestId('voice-dialogue-card');
+    expect(screen.getByRole('log').compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.click(within(card).getByRole('button', { name: 'Confirm' }));
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+  });
+
+  it('rolls back with the wheel and the arrow keys, and comes back for something new', () => {
+    const { rerender } = render(<VoiceDialogue state="speaking" rows={SIX} />);
+    const log = screen.getByRole('log');
+    fireEvent.wheel(log, { deltaY: -50 });
+    expect(shown()).toEqual(['Did it', 'Two.', 'Three.', 'Did more']);
+    fireEvent.pointerEnter(log.parentElement!.parentElement!.parentElement!);
+    fireEvent.keyDown(document.body, { key: 'ArrowUp' });
+    expect(shown()[0]).toBe('One.');
+    fireEvent.keyDown(document.body, { key: 'ArrowDown' });
+    expect(shown()[0]).toBe('Did it');
+    rerender(<VoiceDialogue state="speaking" rows={[...SIX, you('g', 'New.', 7)]} />);
+    expect(shown().at(-1)).toBe('New.');
+  });
+
+  it('goes away at rest where the page wants its foot, at once or after a while, and takes no pointer then', () => {
+    const { rerender, container } = render(<VoiceDialogue state="rest" rest="away" rows={SIX} />);
+    expect(container).toBeEmptyDOMElement();
+    rerender(<VoiceDialogue state="rest" restForMs={5_000} rows={SIX} />);
+    expect(screen.getByTestId('voice-dialogue-line')).toBeInTheDocument();
+    act(() => { vi.advanceTimersByTime(5_100); });
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('has no field to type in, but for what a host puts at its foot', () => {
+    const { rerender, container } = render(<VoiceDialogue state="listening" rows={SIX} hint="Listening" />);
+    expect(container.querySelector('input, textarea')).toBeNull();
+    rerender(<VoiceDialogue state="rest" rest="away" rows={[]} foot={<input aria-label="Write, or ask" />} />);
+    expect(screen.getByLabelText('Write, or ask')).toBeInTheDocument();
+  });
+});
