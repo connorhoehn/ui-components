@@ -42,6 +42,17 @@ export interface DiffViewerProps {
   maxLinesPerFile?: number;
   /** Note rendered when the caller knows the diff itself was truncated upstream. */
   truncatedNote?: ReactNode;
+  /**
+   * Only the lines: no strip of files and no header per file, for a host whose
+   * own row already names the file and counts its lines. Since NEXT.
+   */
+  bare?: boolean;
+  /**
+   * `both` (default): the old and the new number of each line. `new`: one
+   * column, for a narrow pane. `none`: a piece of a file whose place in it is
+   * not known. Since NEXT.
+   */
+  lineNumbers?: 'both' | 'new' | 'none';
   className?: string;
   'data-testid'?: string;
 }
@@ -144,12 +155,16 @@ function AnnotationRow({ a }: { a: DiffAnnotation }) {
   );
 }
 
-function FileSection({ file, annotations, collapsed, onToggle, maxLines }: {
+const GUTTER = 'w-[3.2em] px-1.5 text-right text-xs leading-[1.5] text-text-tertiary select-none align-top tabular-nums border-r border-border/60';
+
+function FileSection({ file, annotations, collapsed, onToggle, maxLines, bare, lineNumbers }: {
   file: DiffFile;
   annotations: DiffAnnotation[];
   collapsed: boolean;
   onToggle: () => void;
   maxLines: number;
+  bare: boolean;
+  lineNumbers: NonNullable<DiffViewerProps['lineNumbers']>;
 }) {
   // line number → annotations pinned there; the rest render at the top so a
   // finding about a line the (possibly truncated) diff lacks still shows.
@@ -171,10 +186,11 @@ function FileSection({ file, annotations, collapsed, onToggle, maxLines }: {
 
   const shown = file.lines.slice(0, maxLines);
   const truncated = file.lines.length > maxLines;
+  const columns = { both: 3, new: 2, none: 1 }[lineNumbers];
 
   return (
-    <div className="border border-border rounded-lg overflow-hidden bg-surface">
-      <button
+    <div className={cn('overflow-hidden bg-surface', !bare && 'border border-border rounded-lg')}>
+      {!bare && <button
         data-ui-part=""
         type="button"
         onClick={onToggle}
@@ -194,7 +210,7 @@ function FileSection({ file, annotations, collapsed, onToggle, maxLines }: {
           <span className="text-success-fg">+{file.adds}</span>{' '}
           <span className="text-danger-fg">−{file.dels}</span>
         </span>
-      </button>
+      </button>}
 
       {!collapsed && (
         <div data-ui-diff-scroll="" className="overflow-x-auto">
@@ -205,19 +221,16 @@ function FileSection({ file, annotations, collapsed, onToggle, maxLines }: {
             <table data-ui-part="" data-ui-table-rows="code-diff" className="w-full border-collapse font-mono text-xs leading-[1.5]">
               <tbody>
                 {shown.map((l, i) => (
-                  l.kind === 'hunk' ? (
+                  // With no numbers to say, a hunk's row is only the gap before it.
+                  l.kind === 'hunk' && bare && i === 0 ? null : l.kind === 'hunk' ? (
                     <tr key={i} className={LINE_BG.hunk}>
-                      <td colSpan={3} className="px-3 py-0.5 text-xs text-text-tertiary select-none">{l.text}</td>
+                      <td colSpan={columns} className={cn('px-3 py-0.5 text-xs text-text-tertiary select-none', columns < 3 && 'h-2 p-0')}>{columns < 3 ? null : l.text}</td>
                     </tr>
                   ) : (
                     <Fragment key={i}>
                       <tr data-diff-line={l.kind} className={LINE_BG[l.kind]}>
-                        <td data-diff-cell="gutter" className="w-[3.2em] px-1.5 text-right text-xs leading-[1.5] text-text-tertiary select-none align-top tabular-nums border-r border-border/60">
-                          {l.oldNo ?? ''}
-                        </td>
-                        <td data-diff-cell="gutter" className="w-[3.2em] px-1.5 text-right text-xs leading-[1.5] text-text-tertiary select-none align-top tabular-nums border-r border-border/60">
-                          {l.newNo ?? ''}
-                        </td>
+                        {lineNumbers === 'both' && <td data-diff-cell="gutter" className={GUTTER}>{l.oldNo ?? ''}</td>}
+                        {lineNumbers !== 'none' && <td data-diff-cell="gutter" className={GUTTER}>{l.newNo ?? ''}</td>}
                         <td data-diff-cell="code" className={cn(
                           'px-2 whitespace-pre align-top',
                           l.kind === 'add' && 'text-success-fg',
@@ -232,7 +245,7 @@ function FileSection({ file, annotations, collapsed, onToggle, maxLines }: {
                       </tr>
                       {l.newNo != null && pinned.get(l.newNo)?.map((a, j) => (
                         <tr key={`${i}-a${j}`}>
-                          <td colSpan={3} className="p-0"><AnnotationRow a={a} /></td>
+                          <td colSpan={columns} className="p-0"><AnnotationRow a={a} /></td>
                         </tr>
                       ))}
                     </Fragment>
@@ -240,7 +253,7 @@ function FileSection({ file, annotations, collapsed, onToggle, maxLines }: {
                 ))}
                 {truncated && (
                   <tr>
-                    <td colSpan={3} className="px-3 py-1.5 text-xs text-text-tertiary">
+                    <td colSpan={columns} className="px-3 py-1.5 text-xs text-text-tertiary">
                       … {file.lines.length - maxLines} more lines in this file not shown.
                     </td>
                   </tr>
@@ -260,6 +273,8 @@ export function DiffViewer({
   defaultCollapsed = false,
   maxLinesPerFile = 800,
   truncatedNote,
+  bare = false,
+  lineNumbers = 'both',
   className,
   'data-testid': testId,
 }: DiffViewerProps) {
@@ -313,7 +328,7 @@ export function DiffViewer({
   return (
     <div data-testid={testId} className={cn('flex flex-col gap-2 min-w-0', className)}>
       {/* File strip — the change at a glance, and the way around a big one. */}
-      <div className="flex items-center gap-1.5 flex-wrap">
+      {!bare && <div className="flex items-center gap-1.5 flex-wrap">
         <span className="text-xs text-text-secondary font-medium whitespace-nowrap">
           {files.length} file{files.length === 1 ? '' : 's'}
           {' '}<span className="font-mono tabular-nums"><span className="text-success-fg">+{totalAdds}</span> <span className="text-danger-fg">−{totalDels}</span></span>
@@ -334,7 +349,7 @@ export function DiffViewer({
             <code className="font-mono">{f.path.split('/').pop()}</code>
           </button>
         ))}
-      </div>
+      </div>}
 
       {truncatedNote && (
         <div className="text-xs text-warning">{truncatedNote}</div>
@@ -348,6 +363,8 @@ export function DiffViewer({
             collapsed={collapsed.has(f.path)}
             onToggle={() => toggle(f.path)}
             maxLines={maxLinesPerFile}
+            bare={bare}
+            lineNumbers={lineNumbers}
           />
         </div>
       ))}

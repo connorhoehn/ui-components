@@ -92,6 +92,8 @@ export interface AgUiTextMessageStartEvent extends AgUiEventBase {
   role: AgUiRole;
   /** Who wrote it, when several people share one conversation. */
   name?: string;
+  /** The files a person sent with it, by their paths. */
+  context?: string[];
 }
 export interface AgUiTextMessageContentEvent extends AgUiEventBase {
   type: 'TEXT_MESSAGE_CONTENT';
@@ -294,6 +296,8 @@ export interface AgUiMessage {
   role: AgUiRole;
   /** Who wrote it, when several people share one conversation. */
   name?: string;
+  /** The files a person sent with it, by their paths. */
+  context?: string[];
   content: string;
   isStreaming: boolean;
   toolCalls: AgUiToolCall[];

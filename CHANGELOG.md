@@ -1,6 +1,12 @@
 ## Unreleased
 
 - **`ShellTerminal` `getUrl`** (`/compute`): a terminal for any host whose socket speaks the shell protocol, without a `ComputeProvider`; asked for a new address at every connection. **`fontSize`**, 12 by default.
+- **`CodingAgentPanel`** (`/agents`): a coding agent beside an editor. The request stands in a box with the files that went with it, the answer is text over the whole width, each tool call is one quiet line ("Edited src/App.tsx +12 -3"), reads in a row fold into one, a command is a small terminal that opens to its output, and a refused step says why. Over the input, "3 files changed +48 -9" opens to each file's diff, computed from the calls. The input holds the open file, a mode, the model and one round Send that becomes Stop. `tone="dark"` is dark on any page.
+- **`describeCodingStep`**, **`changedFilesOf`**, **`partialToolArgs`** (`/agents`): what a call did, the files a conversation changed, and a call's arguments while they still arrive.
+- **`AgUiMessage.context`** and the same on `TEXT_MESSAGE_START`: the files a person sent with a request.
+- **`CodeBlock` `title`** and **`MarkdownView` `codeBlocks="titled"`**: a row with the language and a copy icon over the code. Python is coloured.
+- **`DiffViewer` `bare`** and **`lineNumbers`**: one file's lines without its header, for a host whose own row names it.
+- A menu opened inside a pane with `data-editor-tone` keeps that tone.
 
 ## 2.576.0
 

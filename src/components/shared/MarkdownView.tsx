@@ -40,15 +40,21 @@ export interface MarkdownViewProps {
    * Since 2.575.0.
    */
   images?: boolean;
+  /**
+   * `titled` puts a row with the language and a copy icon over each fenced
+   * block, on the page's own surface, for prose in a narrow pane. Default
+   * `inverse`: the block as it always was. Since NEXT.
+   */
+  codeBlocks?: 'inverse' | 'titled';
   className?: string;
   'data-testid'?: string;
 }
 
-const CODE_BLOCK_LANGUAGES: readonly CodeBlockLanguage[] = ['tsx', 'ts', 'jsx', 'js', 'json', 'bash', 'sh', 'text'];
+const CODE_BLOCK_LANGUAGES: readonly CodeBlockLanguage[] = ['tsx', 'ts', 'jsx', 'js', 'json', 'bash', 'sh', 'python', 'text'];
 
 function languageFromClassName(className: string | undefined): CodeBlockLanguage {
-  const match = /language-(\w+)/.exec(className ?? '');
-  const lang = match?.[1]?.toLowerCase();
+  const given = /language-(\w+)/.exec(className ?? '')?.[1]?.toLowerCase();
+  const lang = given === 'py' ? 'python' : given;
   return (CODE_BLOCK_LANGUAGES as readonly string[]).includes(lang ?? '') ? (lang as CodeBlockLanguage) : 'text';
 }
 
@@ -198,7 +204,7 @@ const COMPONENTS: Record<MarkdownViewScale, Components> = {
   lg: buildComponents('lg'),
 };
 
-function CodeBlockFromPre({ children, className }: { children?: ReactNode; className?: string }) {
+function CodeBlockFromPre({ children, className, titled = false }: { children?: ReactNode; className?: string; titled?: boolean }) {
   void className;
   const codeEl = Array.isArray(children) ? children[0] : children;
   const codeClassName =
@@ -207,16 +213,18 @@ function CodeBlockFromPre({ children, className }: { children?: ReactNode; class
       : undefined;
   const language = languageFromClassName(codeClassName);
   const code = textContent(children).replace(/\n$/, '');
+  if (titled) return <CodeBlock code={code} language={language} theme="light" title={/language-([\w+#.-]+)/.exec(codeClassName ?? '')?.[1] ?? 'text'} className="mb-3" />;
   return <CodeBlock code={code} language={language} className="mb-3" copyButton />;
 }
 
-export function MarkdownView({ markdown, scale = 'md', headingOffset = 0, images = true, className, 'data-testid': testId = 'markdown-view' }: MarkdownViewProps) {
+export function MarkdownView({ markdown, scale = 'md', headingOffset = 0, images = true, codeBlocks = 'inverse', className, 'data-testid': testId = 'markdown-view' }: MarkdownViewProps) {
   const offset = Number.isFinite(headingOffset) ? Math.max(0, Math.min(5, Math.trunc(headingOffset))) : 0;
   const known = SCALES[scale] ? scale : 'md';
   const components = useMemo(() => {
     const all = offset ? buildComponents(known, offset) : COMPONENTS[known];
-    return images ? all : { ...all, img: ({ alt }: { alt?: string | undefined }) => <span data-ui-part="" className="text-text-tertiary">{alt ? `[image: ${alt}]` : '[image]'}</span> };
-  }, [known, offset, images]);
+    const titled: Components = codeBlocks === 'titled' ? { ...all, pre: ({ children }) => <CodeBlockFromPre titled>{children}</CodeBlockFromPre> } : all;
+    return images ? titled : { ...titled, img: ({ alt }: { alt?: string | undefined }) => <span data-ui-part="" className="text-text-tertiary">{alt ? `[image: ${alt}]` : '[image]'}</span> };
+  }, [known, offset, images, codeBlocks]);
   return (
     <div className={cn('min-w-0', className)} data-scale={scale} data-heading-offset={offset || undefined} data-testid={testId}>
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>

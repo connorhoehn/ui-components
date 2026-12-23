@@ -104,7 +104,7 @@ export function withMessages(conversation: AgUiConversation, messages: AgUiMessa
   return { ...conversation, messages, openMessageId: messages.filter((message) => message.isStreaming).at(-1)?.id ?? null };
 }
 
-function openMessage(conversation: AgUiConversation, id: string, role: AgUiRole, name?: string): AgUiConversation {
+function openMessage(conversation: AgUiConversation, id: string, role: AgUiRole, { name, context }: Pick<AgUiMessage, 'name' | 'context'> = {}): AgUiConversation {
   const existing = conversation.messages.find((message) => message.id === id);
   // Only a message that has said nothing yet (it was made to hold a tool call) can still be opened.
   if (existing && (existing.isStreaming || existing.content !== '')) return conversation;
@@ -113,7 +113,7 @@ function openMessage(conversation: AgUiConversation, id: string, role: AgUiRole,
     openMessageId: id,
     messages: existing
       ? conversation.messages.map((message) => (message === existing ? { ...message, isStreaming: true } : message))
-      : [...conversation.messages, { id, role, ...(name ? { name } : {}), content: '', isStreaming: true, toolCalls: [] }],
+      : [...conversation.messages, { id, role, ...(name ? { name } : {}), ...(context?.length ? { context } : {}), content: '', isStreaming: true, toolCalls: [] }],
   };
 }
 
@@ -164,7 +164,7 @@ export function applyAgUiEvent(conversation: AgUiConversation, event: AgUiEvent)
       return { ...settleAgUiTurn(conversation, at), error: event.message };
 
     case 'TEXT_MESSAGE_START':
-      return openMessage(conversation, event.messageId ?? createMessageId(), event.role as AgUiRole, event.name);
+      return openMessage(conversation, event.messageId ?? createMessageId(), event.role as AgUiRole, event);
     case 'TEXT_MESSAGE_CONTENT':
       return appendText(conversation, writtenMessage(conversation, event.messageId), event.delta);
     case 'TEXT_MESSAGE_END':
