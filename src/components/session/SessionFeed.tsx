@@ -112,7 +112,7 @@ function FeedRow({ item, arrives, busy, refusal, onTake, testId }: { item: Sessi
       data-item={item.id}
       data-state={state}
     >
-      <T size="xs" tone="tertiary" tabular className="leading-5">{formatClock(atMs)}</T>
+      <T size="xs" tone="tertiary" tabular className="self-start leading-5">{formatClock(atMs)}</T>
       <span aria-hidden className={cn('flex h-5 items-center', quiet ? 'text-text-tertiary' : 'text-text-secondary')}>{icon}</span>
       {/* What was typed keeps its place, and what it printed takes what is left of the line; words that leave no room have theirs below. */}
       <div className={cn('flex min-w-0 items-baseline gap-x-2', !code && 'flex-wrap')}>
