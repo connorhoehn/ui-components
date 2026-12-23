@@ -1,7 +1,7 @@
 /* ===========================================================================
    VoiceOverlay (2.574.0): the band a voice raises over the foot of a page.
    =========================================================================== */
-.uic-voice-overlay {
+.uic-voice-overlay, .uic-voice-dialogue {
   --uic-voice-ground: #f1f2f4;
   --uic-bubble-grey: #98a0ab;
   --uic-bubble-slate: #8c99aa;
@@ -14,7 +14,7 @@
 /* The theme is an attribute here: there is no `.dark` class. `^=`, since this
    file is built in ahead of the dark token block, which is looked up as the
    first `[data-theme=dark]` of the stylesheet. */
-[data-theme^="dark"] .uic-voice-overlay {
+[data-theme^="dark"] :is(.uic-voice-overlay, .uic-voice-dialogue) {
   --uic-voice-ground: #161b22;
   --uic-bubble-grey: #87909c;
   --uic-bubble-slate: #7b8a9e;
@@ -64,46 +64,63 @@
 .uic-voice-dialogue-mark { width: 1.375rem; height: 1.375rem; margin-top: 0.0625rem; color: var(--color-text-secondary); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text-secondary) 45%, transparent); }
 .uic-voice-dialogue-mark[data-role='person'] { color: var(--color-surface); background: var(--color-text-secondary); box-shadow: none; }
 
-/* The band: the page's own surface, whole, so that the words read the same over anything. The shadow only marks its edge. */
-.uic-voice-dialogue { --uic-bubble-grey: var(--color-text-tertiary); --uic-bubble-slate: var(--color-primary); --uic-bubble-stone: var(--color-info); --uic-bubble-core: var(--color-primary); --uic-voice-caret: var(--color-text-primary); box-shadow: 0 -4px 16px -8px rgb(0 0 0 / 0.18); animation: uic-voice-band-in 240ms ease-out; }
-.uic-voice-dialogue-out { opacity: 0; pointer-events: none; transition: opacity 280ms ease-in; }
-@keyframes uic-voice-band-in { from { opacity: 0; transform: translateY(0.75rem); } }
-/* The bubbles are something to notice, not to look at. */
-.uic-voice-dialogue-field { opacity: 0.45; animation: uic-voice-field-in 500ms ease-out; }
-@keyframes uic-voice-field-in { from { opacity: 0; } }
-/* It opens and folds down to its line. */
-.uic-voice-dialogue-fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 300ms cubic-bezier(0.22, 0.8, 0.3, 1), opacity 200ms ease-out; animation: uic-voice-row-in 300ms cubic-bezier(0.22, 0.8, 0.3, 1); }
-.uic-voice-dialogue-folds { grid-template-rows: 0fr; opacity: 0; }
+.uic-voice-dialogue { --uic-voice-caret: var(--color-text-primary); }
+.uic-voice-dialogue-out > .uic-voice-dialogue-place { opacity: 0; pointer-events: none; transition: opacity 280ms ease-in; }
+/* The place of the rows: one height, whatever is said, so that nothing moves for a new line. */
+.uic-voice-dialogue-space { height: min(15rem, 45vh); }
+/* Each part fades by itself: under a see-through parent the shade's blur would go with a jump. */
+.uic-voice-dialogue-leaves > * { opacity: 0; transition: opacity 300ms ease-out; }
 
-.uic-voice-dialogue-rows { max-height: 11rem; }
-.uic-voice-dialogue[data-asks] .uic-voice-dialogue-rows { max-height: 5.5rem; }
-.uic-voice-dialogue-rows[data-cut] { mask-image: linear-gradient(to bottom, transparent 0.5rem, #000 1.75rem); }
+/* What a caption has instead of a box: the page's own colour behind the words,
+   going to nothing on all four sides along a curve. Over a plain page nobody sees
+   it; over a terminal it is a haze with no edge. As tall as the rows, it takes no room. */
+.uic-voice-dialogue-shade {
+  position: absolute; inset: -8rem -14rem -3.5rem; pointer-events: none;
+  background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+  backdrop-filter: blur(3px);
+  mask-image:
+    linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.05) 1.5rem, rgb(0 0 0 / 0.2) 3rem, rgb(0 0 0 / 0.5) 5rem, rgb(0 0 0 / 0.8) 6.75rem, rgb(0 0 0 / 0.95) 8.25rem, #000 9.5rem, #000 calc(100% - 3.5rem), rgb(0 0 0 / 0.5) calc(100% - 1.75rem), transparent),
+    linear-gradient(to right, transparent, rgb(0 0 0 / 0.05) 2.5rem, rgb(0 0 0 / 0.2) 5rem, rgb(0 0 0 / 0.5) 8rem, rgb(0 0 0 / 0.8) 11rem, rgb(0 0 0 / 0.95) 14rem, #000 16rem, #000 calc(100% - 16rem), rgb(0 0 0 / 0.95) calc(100% - 14rem), rgb(0 0 0 / 0.8) calc(100% - 11rem), rgb(0 0 0 / 0.5) calc(100% - 8rem), rgb(0 0 0 / 0.2) calc(100% - 5rem), rgb(0 0 0 / 0.05) calc(100% - 2.5rem), transparent);
+  mask-composite: intersect;
+  animation: uic-overlay-in 400ms ease-out;
+}
+.uic-voice-dialogue-line > .uic-voice-dialogue-shade {
+  inset: -2rem -7rem; backdrop-filter: none;
+  mask-image:
+    linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.5) 1.25rem, #000 2.25rem, #000 calc(100% - 2.25rem), rgb(0 0 0 / 0.5) calc(100% - 1.25rem), transparent),
+    linear-gradient(to right, transparent, rgb(0 0 0 / 0.5) 3.5rem, #000 7rem, #000 calc(100% - 7rem), rgb(0 0 0 / 0.5) calc(100% - 3.5rem), transparent);
+}
+
+.uic-voice-dialogue-rows[data-cut] { mask-image: linear-gradient(to bottom, transparent 0.25rem, #000 1.75rem); }
+.uic-voice-dialogue-rows, .uic-voice-dialogue-line { text-shadow: 0 0 3px var(--color-surface), 0 0 6px var(--color-surface), 0 0 12px var(--color-surface); }
+/* The page under it stays in reach beside the words, and where there are none yet. */
+.uic-voice-dialogue-row:not([aria-hidden]) { pointer-events: auto; }
 .uic-voice-dialogue-rows:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 0.375rem; }
 /* What asks stands on a mark of its own instead of in a box. */
-.uic-voice-dialogue-card { border-left: 3px solid var(--color-warning); padding: 0.125rem 0.125rem 0.125rem 0.875rem; }
+.uic-voice-dialogue-card { max-height: min(11.5rem, 34vh); border-left: 3px solid var(--color-warning); padding: 0.125rem 0.125rem 0.125rem 0.875rem; }
 .uic-voice-dialogue-card:has(:focus-visible) { border-left-color: var(--color-primary); }
 
 /* A row takes its room as it comes, and so rolls those over it upward. */
 .uic-voice-dialogue-row { display: grid; flex: none; grid-template-rows: 1fr; transition: grid-template-rows 420ms cubic-bezier(0.22, 0.8, 0.3, 1), opacity 420ms ease-out; }
 .uic-voice-dialogue-row[data-new] { animation: uic-voice-row-in 420ms cubic-bezier(0.22, 0.8, 0.3, 1); }
-.uic-voice-dialogue-row[data-depth='1'] { opacity: 0.88; }
-.uic-voice-dialogue-row[data-depth='2'] { opacity: 0.76; }
-.uic-voice-dialogue-row[data-depth='3'] { opacity: 0.66; }
+.uic-voice-dialogue-row[data-depth='1'] { opacity: 0.92; }
+.uic-voice-dialogue-row[data-depth='2'] { opacity: 0.84; }
+.uic-voice-dialogue-row[data-depth='3'] { opacity: 0.76; }
 /* Past the window at either end it gives its room up, as the one at the other end takes it. */
 .uic-voice-dialogue-row:is([data-depth='gone'], [data-depth='ahead']) { grid-template-rows: 0fr; opacity: 0; }
 /* Rolled back to, they are there to be read. */
-.uic-voice-dialogue-rows[data-rolled] > :is([data-depth='1'], [data-depth='2'], [data-depth='3']) { opacity: 0.92; }
+.uic-voice-dialogue-rows[data-rolled] .uic-voice-dialogue-row:is([data-depth='1'], [data-depth='2'], [data-depth='3']) { opacity: 0.92; }
 @keyframes uic-voice-row-in { from { grid-template-rows: 0fr; opacity: 0; } }
-.uic-voice-dialogue-ask { animation: uic-overlay-in 420ms ease-out; }
+.uic-voice-dialogue-ask { display: grid; flex: none; grid-template-rows: 1fr; animation: uic-voice-row-in 420ms cubic-bezier(0.22, 0.8, 0.3, 1); }
 
 /* The one line comes as the rows go. */
 .uic-voice-dialogue-line { animation: uic-overlay-in 300ms ease-out 120ms backwards; }
 /* A phone has no room for two columns beside the words: the mark says who, the name is read out. */
 @media (width < 40rem) {
   .uic-voice-dialogue-cols { grid-template-columns: 1.375rem 0 minmax(0, 1fr) 2.5rem; column-gap: 0.375rem; }
-  .uic-voice-dialogue-ask > .uic-voice-dialogue-card { grid-column: 1 / -1; }
+  .uic-voice-dialogue-ask .uic-voice-dialogue-card { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .uic-voice-dialogue-row, .uic-voice-dialogue-fold, .uic-voice-dialogue-out { transition: none; }
-  .uic-voice-dialogue, .uic-voice-dialogue-field, .uic-voice-dialogue-fold, .uic-voice-dialogue-row[data-new], .uic-voice-dialogue-ask, .uic-voice-dialogue-line { animation: none; }
+  .uic-voice-dialogue-row, .uic-voice-dialogue-leaves > *, .uic-voice-dialogue-out > .uic-voice-dialogue-place { transition: none; }
+  .uic-voice-dialogue-shade, .uic-voice-dialogue-row[data-new], .uic-voice-dialogue-ask, .uic-voice-dialogue-line { animation: none; }
 }

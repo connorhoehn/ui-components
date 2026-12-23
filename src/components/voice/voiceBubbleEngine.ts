@@ -122,6 +122,8 @@ const COVER_WORDS = 0.95;
 /** Seconds the light takes to follow a voice, and the shape after it: they swell, they never jump. */
 const SWELL = 0.6;
 const SHAPE_SWELL = 1.4;
+/** What is left of the shape's height, and of its ground, at rest. */
+const EMBER = 0.4;
 /** Seconds the swell of thinking takes across the band. */
 const CROSSING = 4.5;
 const THREAD_FADE = 0.5;
@@ -149,8 +151,10 @@ export class BubbleField {
   private room = { middle: 0, half: 0, top: 0 };
   private coarse: { canvas: HTMLCanvasElement; context: CanvasRenderingContext2D; image: ImageData; color: string } | null = null;
   mood: BubbleMood = 'hear';
-  /** `calm`: on a band with a ground of its own. No ground is drawn, and the bubbles are small and faint. */
-  constructor(private readonly calm = false) {}
+  /** Burnt down to an ember: nobody speaks, and it stays for a while, low and faint. */
+  ember = false;
+  /** 1 the whole fire, `EMBER` what is left of it at rest. */
+  private stature = 1;
   /** Where the words are: the ground stands high enough behind them and the bubbles stay back. None yet: room for a first line is kept. */
   words: WordsBox | null = null;
 
@@ -163,7 +167,7 @@ export class BubbleField {
     const side = Math.min(width * 0.26, 460) * next() ** 1.2;
     b.x = next() < 0.45 ? next() * width : next() < 0.5 ? side : width - side;
     b.speed = (5 + next() * 5) * (1 + 1.1 * wallAt(b.x, width));
-    b.size = this.calm ? 3 + next() ** 2 * 7 : 7 + next() ** 1.5 * 18;
+    b.size = 7 + next() ** 1.5 * 18;
     b.y = -b.size;
     b.hue = Math.floor(next() * 3);
     b.sway = 5 + next() * 9;
@@ -220,7 +224,7 @@ export class BubbleField {
       // Far to the sides, so that it is a level middle and not a hill of its own.
       const over = this.overWords(x, Math.max(260, width * 0.32));
       const lifted = over > 0.001 ? flame + (softMax(flame, this.room.top * 2.4) - flame) * over : flame;
-      flames[i] = Math.min(height, lifted);
+      flames[i] = Math.max(1, Math.min(height, lifted) * this.stature);
     }
   }
 
@@ -250,6 +254,7 @@ export class BubbleField {
     // It starts a little way in, so that letting go is answered soon.
     if (this.mood === 'think' || this.think > 0.02) this.crossing = (this.crossing + dt / CROSSING) % 1;
     else this.crossing = 0.12;
+    this.stature += ((this.ember ? EMBER : 1) - this.stature) * ease(dt, 0.9);
     this.followWords(ease(dt, 0.45));
     this.takeShape();
     const pace = dt * (1 + 0.45 * this.level) * (0.75 + 0.25 * this.light);
@@ -308,7 +313,7 @@ export class BubbleField {
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.globalAlpha = 1;
     context.clearRect(0, 0, width, height);
-    if (!this.calm) this.drawGround(context, palette.ground);
+    this.drawGround(context, palette.ground);
     const images = palette.hues.map(bubbleStamp);
     for (const b of this.bubbles) {
       const image = images[b.hue];
@@ -344,7 +349,7 @@ export class BubbleField {
     for (let i = 0; i < columns; i++) {
       const flame = this.flames[i]!;
       const over = this.overWords(i * STEP);
-      const cover = 255 * (COVER + (COVER_WORDS - COVER) * over);
+      const cover = 255 * (COVER + (COVER_WORDS - COVER) * over) * this.stature;
       // Whole for the first tenth, under the words as high as they stand, then away with no edge at either end.
       const whole = 0.08 + 0.2 * over;
       for (let row = 0; row < rows; row++) {

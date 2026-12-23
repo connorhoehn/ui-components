@@ -78,7 +78,7 @@ describe('VoiceDialogue', () => {
     act(() => { vi.advanceTimersByTime(3_300); });
     expect(screen.getByTestId('voice-dialogue')).toHaveAttribute('data-stand', 'rest');
     act(() => { vi.advanceTimersByTime(700); });
-    expect(screen.queryByTestId('voice-dialogue-band')).toBeNull();
+    expect(screen.queryByRole('log')).toBeNull();
     expect(screen.getByTestId('voice-dialogue-line')).toHaveTextContent('How far is two?');
     fireEvent.click(screen.getByRole('button', { name: 'Show the dialogue' }));
     expect(shown()).toHaveLength(2);
@@ -114,7 +114,7 @@ describe('VoiceDialogue', () => {
     rerender(<VoiceDialogue state="rest" restForMs={5_000} rows={SIX} />);
     expect(screen.getByTestId('voice-dialogue-line')).toBeInTheDocument();
     act(() => { vi.advanceTimersByTime(5_100); });
-    act(() => { vi.advanceTimersByTime(400); });
+    act(() => { vi.advanceTimersByTime(700); });
     expect(container).toBeEmptyDOMElement();
   });
 
@@ -142,10 +142,34 @@ describe('VoiceDialogue', () => {
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function rect(this: HTMLElement) { return this.dataset.uicKeepout ? box(700, 790) : box(0, 800); });
     const page = (inert: boolean) => <div><div inert={inert}><div data-uic-keepout="bottom" /></div><VoiceDialogue state="listening" rows={SIX} /></div>;
     const { unmount } = render(page(false));
-    expect(screen.getByTestId('voice-dialogue')).toHaveStyle({ bottom: '108px' });
+    expect(screen.getByTestId('voice-dialogue-place')).toHaveStyle({ bottom: '108px' });
     unmount();
     render(page(true));
-    expect(screen.getByTestId('voice-dialogue').style.bottom).toBe('');
+    expect(screen.getByTestId('voice-dialogue-place').style.bottom).toBe('');
+  });
+
+  it('floats: no edge, no ground of its own, nothing in the way of the page, the same box whatever it says', () => {
+    const { rerender } = render(<VoiceDialogue state="listening" rows={[you('a', 'One', 1, true)]} />);
+    const box = screen.getByTestId('voice-dialogue');
+    const fire = screen.getByTestId('voice-dialogue-band');
+    const classes = () => [box.className, fire.className, screen.getByTestId('voice-dialogue-place').className].join(' ');
+    const first = classes();
+    expect(first).not.toMatch(/\b(border|bg-|shadow)/);
+    expect(box).toHaveClass('pointer-events-none', 'absolute', 'inset-0');
+    rerender(<VoiceDialogue state="speaking" rows={SIX} card={<p>Sure?</p>} hint="Answering" />);
+    expect(classes()).toBe(first);
+    expect(box.getAttribute('style')).toBeNull();
+  });
+
+  it('burns down to an ember at rest, and goes with the words', () => {
+    const { rerender } = render(<VoiceDialogue state="speaking" rows={SIX} />);
+    expect(screen.getByTestId('voice-dialogue-band')).toHaveAttribute('data-state', 'speaking');
+    rerender(<VoiceDialogue state="rest" rows={SIX} />);
+    act(() => { vi.advanceTimersByTime(13_000); });
+    expect(screen.getByTestId('voice-dialogue-band')).toHaveAttribute('data-state', 'ember');
+    rerender(<VoiceDialogue state="rest" rest="away" rows={SIX} />);
+    act(() => { vi.advanceTimersByTime(700); });
+    expect(screen.queryByTestId('voice-dialogue-band')).toBeNull();
   });
 
   it('gives a flush card its frame: the buttons beside the title, after a note when there is one', () => {

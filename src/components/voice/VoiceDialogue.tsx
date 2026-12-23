@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
 import { cn } from '../../lib/cn';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { Button } from '../ui/Button';
@@ -46,6 +46,8 @@ export interface VoiceDialogueProps {
 }
 
 const FOLD_MS = 320;
+/** The fire goes slower than the words. */
+const FIRE_MS = 600;
 /** Of a wheel, for one row. */
 const WHEEL_STEP = 44;
 /** A dialogue rolled open by hand closes this long after the pointer left it. */
@@ -146,6 +148,33 @@ function told(rows: readonly VoiceDialogueRow[]): string {
   return row.kind === 'speech' ? `${row.speaker.name}: ${shortWords(row.text)}` : row.text;
 }
 
+/**
+ * Rows over one that grew by a line, or over a card that went, glide to their new
+ * place. Returns the box that glides; it and what clips it are watched, so that
+ * words cut at the top fade out there (`data-cut`).
+ */
+function useGlide(newest: string | undefined, card: RefObject<HTMLElement | null>, still: boolean, shown: boolean) {
+  const rows = useRef<HTMLDivElement>(null);
+  const was = useRef({ newest, line: 0, card: 0 });
+  useLayoutEffect(() => {
+    const line = rows.current?.querySelector<HTMLElement>(':scope > :last-child .uic-voice-dialogue-cols')?.offsetHeight ?? 0;
+    const now = { newest, line, card: card.current?.offsetHeight ?? 0 };
+    const by = (was.current.newest === newest && was.current.line ? line - was.current.line : 0) - (now.card ? 0 : was.current.card);
+    was.current = now;
+    if (by !== 0 && !still) rows.current?.animate?.([{ transform: `translateY(${by}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.22, 0.8, 0.3, 1)' });
+  });
+  useEffect(() => {
+    const el = rows.current;
+    const place = el?.parentElement;
+    if (!el || !place || typeof ResizeObserver === 'undefined') return;
+    const sizes = new ResizeObserver(() => { place.toggleAttribute('data-cut', el.offsetHeight > place.clientHeight + 1); });
+    sizes.observe(el);
+    sizes.observe(place);
+    return () => sizes.disconnect();
+  }, [shown]);
+  return rows;
+}
+
 /** Whether the last words are still being read: from the moment nobody speaks any more, for as long as they take. */
 function useReading(rows: readonly VoiceDialogueRow[], busy: boolean): boolean {
   const last = rows.at(-1);
@@ -176,20 +205,21 @@ function useReading(rows: readonly VoiceDialogueRow[], busy: boolean): boolean {
 }
 
 /**
- * A voice conversation over the foot of a page: a band as wide as the page, with
- * an edge and a ground of its own, a few slow bubbles inside it, and in the middle
- * what is said, row by row. Speech has a mark, a name and a time; what was done is
- * one line with an icon. The newest stands at the bottom, the earlier ones roll up
- * and grow paler, four at a time; the wheel or the arrow keys over the band roll
- * back to them. While somebody speaks their row grows; a card that waits for the
- * person is the last row, best with `flush`. There is nothing to type in. The band
- * is as high as what it holds; when the last words have been read it folds down to
- * one line, which opens it again.
+ * A voice conversation that floats over the foot of a page, in the fire of
+ * `VoiceOverlay`: it climbs the side walls, fades out upward and has no edge. In
+ * the middle is what is said, row by row. Speech has a mark, a name and a time;
+ * what was done is one line with an icon. The newest stands at the bottom, the
+ * earlier ones roll up and grow paler, four at a time; the wheel or the arrow keys
+ * over them roll back. While somebody speaks their row grows; a card that waits
+ * for the person is the last row, best with `flush`. There is nothing to type in.
+ * The rows have a place of a fixed size, so a line more or a card moves nothing
+ * around them; a soft shade behind them keeps them readable over any page. When
+ * the last words have been read one line is left over an ember, and opens it again.
  *
- * Make it the last child of a `relative` box; one for a whole app is enough. It
- * takes no room and changes no size under it, and stands on a composer that is
- * docked at the foot of that box. With reduced motion nothing rolls or folds and
- * the bubbles are a picture.
+ * Make it the last child of a `relative` box; one for a whole app is enough, in a
+ * box as wide as the screen. It takes no room, lets the pointer through but for its
+ * rows, and its words stand over a composer docked at the foot of that box. With
+ * reduced motion there is no fire and nothing rolls.
  */
 export function VoiceDialogue({
   state, level, rows: given, card = null, hint, control, foot, rest = 'line', restForMs, label = 'Voice dialogue', className, 'data-testid': testId = 'voice-dialogue',
@@ -222,10 +252,10 @@ export function VoiceDialogue({
     return () => clearTimeout(timer);
   }, [open, restForMs, over]);
 
-  // It folds, and goes, with its last rows in it.
+  // It fades with its last rows in it.
   const shows = useStay(open, FOLD_MS);
   const there = stand !== 'away' || !!foot;
-  const mounted = useStay(there, FOLD_MS);
+  const mounted = useStay(there, FIRE_MS);
 
   const most = mostBack(rows.length, waiting);
   const roll = useCallback((by: number) => {
@@ -276,16 +306,14 @@ export function VoiceDialogue({
 
   const items = dialogueWindow(rows, { back, waiting });
   const from = Math.max(0, items.findIndex((i) => i.depth !== 'gone') - OVER);
-  const words = useRef<HTMLDivElement>(null);
-  const exchange = stand === 'open' ? [] : lastExchange(rows);
+  const exchange = open ? [] : lastExchange(rows);
   const section = useRef<HTMLDivElement>(null);
   const docked = useDockedHeight(section, mounted);
-  // More words than the band has room for: the topmost fade at its edge instead of being cut.
-  const log = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const el = log.current;
-    if (el) el.toggleAttribute('data-cut', el.scrollHeight > el.clientHeight + 1);
-  });
+  const asks = useRef<HTMLDivElement>(null);
+  const glides = useGlide(newest, asks, reduced, shows);
+  // At rest an ember is left, but not over a composer, which is to be read then.
+  const burns = !reduced && (open || (stand === 'rest' && docked === 0));
+  const fire = useStay(burns, FIRE_MS) && !reduced;
   if (!mounted) return null;
 
   return (
@@ -294,48 +322,57 @@ export function VoiceDialogue({
       data-testid={testId}
       data-stand={stand}
       {...(waiting ? { 'data-asks': '', 'data-takes-escape': '' } : {})}
-      style={docked ? { bottom: docked } : undefined}
-      className={cn('uic-voice-dialogue absolute inset-x-0 bottom-0 z-20 max-h-[70%] overflow-hidden border-0 border-t border-solid border-border bg-surface', docked > 0 && 'border-b', !there && 'uic-voice-dialogue-out', className)}
+      className={cn('uic-voice-dialogue pointer-events-none absolute inset-0 z-20 overflow-hidden', !there && 'uic-voice-dialogue-out', className)}
     >
-      {shows && (
-        <div data-testid={`${testId}-band`} data-state={open ? state : 'leaving'} data-motion={reduced ? 'still' : 'moving'} className="uic-voice-dialogue-field pointer-events-none absolute inset-0 overflow-hidden">
-          <VoiceField calm state={state} level={level} textRef={words} still={reduced} resting={waiting} />
+      {fire && (
+        // The same box as `VoiceOverlay`: one fire, whichever of the two raises it.
+        <div data-testid={`${testId}-band`} data-state={open ? state : burns ? 'ember' : 'leaving'} className={cn('uic-voice-overlay absolute inset-x-0 bottom-0 h-[min(34%,26rem)] overflow-hidden', !burns && 'uic-voice-overlay-out')}>
+          <VoiceField state={state} level={level} still={false} resting={waiting} ember={!open} />
         </div>
       )}
       <div
         ref={box}
+        style={docked ? { bottom: docked } : undefined}
         onPointerEnter={() => setOver(true)}
         onPointerLeave={() => setOver(false)}
         onKeyDown={onKeyDown}
-        className="relative mx-auto w-full max-w-[56rem] px-4"
+        className="uic-voice-dialogue-place absolute inset-x-0 bottom-0 mx-auto w-full max-w-[56rem] px-4"
+        data-testid={`${testId}-place`}
       >
-        <div className="flex items-end gap-3">
-          <div className="min-w-0 flex-1">
-            {shows && (
-              <div className={cn('uic-voice-dialogue-fold', !open && 'uic-voice-dialogue-folds')}>
-                <div ref={words} className="min-h-0 overflow-hidden">
-                  <div className="py-2">
-                    <div ref={log} role="log" aria-label={label} aria-live="off" tabIndex={rolls ? 0 : undefined} data-rolled={back > 0 ? '' : undefined} className="uic-voice-dialogue-rows flex flex-col justify-end overflow-hidden outline-none" data-testid={`${testId}-rows`}>
-                      {items.slice(from).map((item) => <Row key={item.row.id} item={item} fresh={!known.has(item.row.id)} />)}
+        <div className="uic-voice-dialogue-space flex flex-col justify-end">
+          {shows && (
+            <div className={cn('uic-voice-dialogue-stack relative flex min-h-0 flex-col', !open && 'uic-voice-dialogue-leaves')}>
+              {(items.length > 0 || waiting) && <div aria-hidden="true" className="uic-voice-dialogue-shade" />}
+              <div role="log" aria-label={label} aria-live="off" tabIndex={rolls ? 0 : undefined} data-rolled={back > 0 ? '' : undefined} className="uic-voice-dialogue-rows relative flex min-h-0 flex-col justify-end overflow-hidden outline-none" data-testid={`${testId}-rows`}>
+                <div ref={glides} className="flex flex-none flex-col">
+                  {items.slice(from).map((item) => <Row key={item.row.id} item={item} fresh={!known.has(item.row.id)} />)}
+                </div>
+              </div>
+              {waiting && (
+                <div data-voice-dialogue-card="" className="uic-voice-dialogue-ask pointer-events-auto relative" data-testid={`${testId}-card`}>
+                  <div className="min-h-0 overflow-hidden">
+                    <div ref={asks} className="uic-voice-dialogue-cols pb-1 pt-2">
+                      <div className="uic-voice-dialogue-card col-start-3 col-end-5 min-w-0 overflow-y-auto">{card}</div>
                     </div>
-                    {waiting && (
-                      <div data-voice-dialogue-card="" className="uic-voice-dialogue-ask uic-voice-dialogue-cols pb-1 pt-2" data-testid={`${testId}-card`}>
-                        <div className="uic-voice-dialogue-card col-start-3 col-end-5 max-h-[40vh] min-w-0 overflow-y-auto">{card}</div>
-                      </div>
-                    )}
-                    {(hint || back > 0) && (
-                      <div className="uic-voice-dialogue-cols min-h-6 items-center">
-                        <T size="xs" tone="tertiary" truncate className="col-start-3" data-testid={`${testId}-hint`}>{back > 0 ? 'Earlier. Roll down for the newest' : hint}</T>
-                      </div>
-                    )}
                   </div>
                 </div>
+              )}
+            </div>
+          )}
+        </div>
+        {/* Its height is kept whatever stands in it, so that nothing over it moves. */}
+        <div className="relative flex h-10 items-center gap-3">
+          <div className="min-w-0 flex-1">
+            {open && (hint || back > 0) && (
+              <div className="uic-voice-dialogue-cols items-center">
+                <T size="xs" tone="tertiary" truncate className="col-start-3" data-testid={`${testId}-hint`}>{back > 0 ? 'Earlier. Roll down for the newest' : hint}</T>
               </div>
             )}
             {!open && (exchange.length > 0 || hint || control) && (stand === 'rest' || !there) && (
-              <Inline gap="md" justify={exchange.length > 0 ? 'between' : 'center'} wrap={false} className="uic-voice-dialogue-line min-h-10 min-w-0" data-testid={`${testId}-line`}>
+              <Inline gap="md" justify={exchange.length > 0 ? 'between' : 'center'} wrap={false} className="uic-voice-dialogue-line relative min-w-0" data-testid={`${testId}-line`}>
+                <div aria-hidden="true" className="uic-voice-dialogue-shade" />
                 {exchange.length > 0 && (
-                  <button type="button" aria-label="Show the dialogue" onClick={() => { setOpened(true); setOver(true); }} className="flex min-w-0 cursor-pointer items-center gap-4 border-0 bg-transparent p-0">
+                  <button type="button" aria-label="Show the dialogue" onClick={() => { setOpened(true); setOver(true); }} className="pointer-events-auto relative flex min-w-0 cursor-pointer items-center gap-4 border-0 bg-transparent p-0">
                     {exchange.map((r, i) => (
                       <Inline key={r.id} gap="sm" wrap={false} className={i === 0 && exchange.length > 1 ? 'max-w-1/2 shrink-0' : 'min-w-0'}>
                         {r.kind === 'speech' ? <Mark speaker={r.speaker} /> : <span aria-hidden="true" className="inline-flex shrink-0 text-text-tertiary"><CheckIcon size={13} /></span>}
@@ -344,13 +381,13 @@ export function VoiceDialogue({
                     ))}
                   </button>
                 )}
-                {hint ? <T size="xs" tone="tertiary" className="shrink-0">{hint}</T> : null}
+                {hint ? <T size="xs" tone="tertiary" className="relative shrink-0">{hint}</T> : null}
               </Inline>
             )}
           </div>
-          {control && there ? <span className="inline-flex min-h-10 shrink-0 items-center" data-testid={`${testId}-control`}>{control}</span> : null}
+          {control && there ? <span className="pointer-events-auto relative inline-flex shrink-0 items-center" data-testid={`${testId}-control`}>{control}</span> : null}
         </div>
-        {foot ? <Stack gap="none" className="pb-3 pt-1" data-testid={`${testId}-foot`}>{foot}</Stack> : null}
+        {foot ? <Stack gap="none" className="pointer-events-auto relative pb-3 pt-1" data-testid={`${testId}-foot`}>{foot}</Stack> : null}
       </div>
       <T className="sr-only" role="status">{open ? told(rows) : ''}</T>
     </div>
