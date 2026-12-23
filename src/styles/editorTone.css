@@ -1,0 +1,50 @@
+/* ===========================================================================
+   The editor's dark (CodingAgentPanel `tone="dark"`): neutral greys, for a
+   pane beside a code editor that is dark whatever the page around it is.
+   ===========================================================================
+   It stands on the element together with `data-theme="dark"`, which brings
+   every token this file leaves alone. A menu opened from inside takes both
+   along (InlinePopover). Inks are at least 4.5:1 on the lightest ground they
+   stand on, `--color-surface-inset`.
+   =========================================================================== */
+[data-theme="dark"][data-editor-tone="dark"] {
+  --color-surface: #181818;
+  --color-surface-panel: #1f1f1f;
+  --color-surface-inset: #242424;
+  --color-surface-hover: #2d2d2d;
+  --color-surface-emphasis: #3a3a3a;
+  --color-border: #333333;
+  --color-border-subtle: #2b2b2b;
+  --color-border-emphasis: #4a4a4a;
+  --color-border-field: #454545;
+  --color-text-primary: #e4e4e4;
+  --color-text-secondary: #cccccc;
+  --color-text-tertiary: #a0a0a0;
+  --color-text-placeholder: #a0a0a0;
+  --color-text-disabled: #6e6e6e;
+  --color-primary: #1177cc;
+  --color-primary-hover: #1583dc;
+  --color-on-primary: #ffffff;
+  --color-info-fg: #6cb6ff;
+  --color-success-fg: #7fc98f;
+  --color-success-bg: #23422b;
+  --color-danger-fg: #f28b82;
+  --color-danger-bg: #55282a;
+  --color-danger-border: #7a3b3b;
+  --color-warning-fg: #e2b86b;
+  --color-neutral: #8f9a8a;
+  --color-terminal-bg: #1f1f1f;
+  --color-terminal-fg: #d4d4d4;
+}
+
+/* The words for work that is going on: a light that passes over them. */
+.uic-agent-working {
+  background: linear-gradient(90deg, var(--color-text-tertiary) 35%, var(--color-text-primary) 50%, var(--color-text-tertiary) 65%) 100% 0 / 250% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: uic-agent-working 2s linear infinite;
+}
+@keyframes uic-agent-working { to { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .uic-agent-working { background: none; color: var(--color-text-tertiary); animation: none; }
+}

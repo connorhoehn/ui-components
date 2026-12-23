@@ -1,11 +1,12 @@
 import { useState, useCallback, useMemo, Fragment, type CSSProperties } from 'react';
 import { cn } from '../../lib/cn';
+import { CheckIcon, CopyIcon } from '../ui/Icons';
 
 /**
  * `template` (since 2.561.0): a prompt or message template, plain text with
  * its `{{variables}}` picked out in the palette's variable colour.
  */
-export type CodeBlockLanguage = 'tsx' | 'ts' | 'jsx' | 'js' | 'json' | 'bash' | 'sh' | 'text' | 'template';
+export type CodeBlockLanguage = 'tsx' | 'ts' | 'jsx' | 'js' | 'json' | 'bash' | 'sh' | 'python' | 'text' | 'template';
 /**
  * `light` / `dark` follow the app theme (`dark` is the INVERSE surface, so it
  * flips to a light box in dark mode). `console` is the theme-invariant code
@@ -28,6 +29,12 @@ export interface CodeBlockProps {
    * block comment, a multi-line string) is coloured per line.
    */
   wrap?: boolean;
+  /**
+   * A row over the code with this in it (its language, a file's name) and the
+   * copy control as an icon, so the code keeps the whole width. For a narrow
+   * pane: an assistant's answer beside an editor. Since NEXT.
+   */
+  title?: string;
   className?: string;
   style?: CSSProperties;
   'data-testid'?: string;
@@ -53,6 +60,12 @@ const BASH_BUILTINS = [
   'cd', 'ls', 'echo', 'cat', 'grep', 'sed', 'awk', 'find', 'cp', 'mv',
   'rm', 'mkdir', 'rmdir', 'touch', 'chmod', 'chown', 'pwd', 'which',
   'npm', 'yarn', 'pnpm', 'npx', 'git', 'node', 'curl', 'wget',
+];
+
+const KEYWORDS_PYTHON = [
+  'import', 'from', 'as', 'def', 'class', 'return', 'yield', 'lambda', 'if', 'elif', 'else', 'for', 'while', 'break',
+  'continue', 'pass', 'with', 'try', 'except', 'finally', 'raise', 'assert', 'in', 'is', 'not', 'and', 'or', 'del',
+  'global', 'nonlocal', 'async', 'await', 'True', 'False', 'None',
 ];
 
 function escapeHtml(s: string): string {
@@ -112,6 +125,15 @@ function highlightBash(code: string): string {
   ]);
 }
 
+function highlightPython(code: string): string {
+  return tokenize(code, [
+    ['#[^\\n]*', 'comment'],
+    ['"""[\\s\\S]*?"""|\'\'\'[\\s\\S]*?\'\'\'|"(?:[^"\\\\\\n]|\\\\.)*"|\'(?:[^\'\\\\\\n]|\\\\.)*\'', 'string'],
+    [words(KEYWORDS_PYTHON), 'keyword'],
+    ['\\b\\d+(?:\\.\\d+)?\\b', 'number'],
+  ]);
+}
+
 /** A template is text; only its `{{…}}` placeholders (on one line each) are coloured. */
 function highlightTemplate(code: string): string {
   return tokenize(code, [['\\{\\{[^{}\\n]+\\}\\}', 'variable']]);
@@ -129,6 +151,8 @@ function highlight(code: string, language: CodeBlockLanguage): string {
     case 'bash':
     case 'sh':
       return highlightBash(code);
+    case 'python':
+      return highlightPython(code);
     case 'text':
       return escapeHtml(code);
     case 'template':
@@ -149,6 +173,7 @@ export function CodeBlock({
   copyButton = true,
   showLineNumbers = false,
   wrap = false,
+  title,
   className,
   style,
   'data-testid': testId,
@@ -190,6 +215,7 @@ export function CodeBlock({
         // Reserve its own column so horizontally scrolling code never sits
         // underneath the action, including a long first line.
         'relative flex rounded-lg border overflow-hidden',
+        title !== undefined && 'flex-col',
         isConsole
           ? 'bg-code-bg text-code-text border-code-border'
           : isDark
@@ -200,7 +226,25 @@ export function CodeBlock({
       style={style}
       aria-label={ariaLabel ?? `Code (${language})`}
     >
-      {copyButton && (
+      {title !== undefined && (
+        <div className={cn('flex h-7 shrink-0 items-center justify-between border-b pl-3 pr-1 text-xs', isConsole ? 'border-code-border text-code-subtle' : isDark ? 'border-border-emphasis' : 'border-border text-text-tertiary')}>
+          <span className="min-w-0 truncate">{title}</span>
+          {copyButton && (
+            <button
+              data-ui-part=""
+              type="button"
+              onClick={handleCopy}
+              aria-label={copied ? 'Copied' : 'Copy code'}
+              title={copied ? 'Copied' : 'Copy'}
+              data-copied={copied ? 'true' : 'false'}
+              className="grid h-6 w-6 shrink-0 cursor-pointer place-items-center rounded border-0 bg-transparent text-inherit hover:bg-current/10"
+            >
+              {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
+            </button>
+          )}
+        </div>
+      )}
+      {copyButton && title === undefined && (
         <button
           data-ui-part=""
           type="button"

@@ -557,6 +557,8 @@ export function InlinePopover({
 
   if (!open || !position) return null;
   if (typeof document === 'undefined') return null;
+  // A pane with a tone of its own keeps it in what opens from it, though the panel hangs on the body.
+  const editorTone = trigger.current?.closest('[data-editor-tone]')?.getAttribute('data-editor-tone');
 
   return createPortal(
     <div
@@ -569,6 +571,7 @@ export function InlinePopover({
       data-ui-dialog={panelRole === 'dialog' ? kind : undefined}
       data-ui-popover={kind}
       data-uic-popover-seq={seqRef.current || undefined}
+      {...(editorTone ? { 'data-editor-tone': editorTone, 'data-theme': editorTone } : {})}
       className={cn(
         // `bg-surface`, NOT `bg-white`. This panel is PORTALLED to
         // document.body and its text is `text-text-primary`, which flips to
