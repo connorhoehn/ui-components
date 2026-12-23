@@ -2,6 +2,22 @@ import { JSX } from 'react';
 import { ReactNode } from 'react';
 
 /**
+ * The rows with their strength, `back` rows rolled up from the newest. A card
+ * that waits is the last row, so the newest of the others is one step paler.
+ */
+export declare function dialogueWindow(rows: readonly VoiceDialogueRow[], { back, waiting, visible }?: {
+    back?: number;
+    waiting?: boolean;
+    visible?: number;
+}): VoiceDialogueItem[];
+
+/** At rest one line is left: the person's last words and what came of them. */
+export declare function lastExchange(rows: readonly VoiceDialogueRow[]): VoiceDialogueRow[];
+
+/** The first sentences of an answer, whole; a text with none that end soon is cut at a word. */
+export declare function shortWords(text: string, sentences?: number, most?: number): string;
+
+/**
  * A believable loudness of someone talking at `ms`: syllables inside phrases,
  * with a breath between them. The same time always gives the same level, so a
  * story and a picture can use it in place of a microphone.
@@ -10,6 +26,9 @@ export declare function simulateVoiceLevel(ms: number): number;
 
 /** Most candidates a choice card shows. */
 export declare const VOICE_CHOICE_MAX = 10;
+
+/** How many rows stand at once; a waiting card takes the room of two. */
+export declare const VOICE_DIALOGUE_VISIBLE = 4;
 
 /** Longest note the confirm card passes on. */
 export declare const VOICE_NOTE_MAX = 200;
@@ -68,6 +87,8 @@ export declare interface VoiceChoiceCardProps {
     autoFocus?: boolean;
     /** Footer size: tighter padding and xs type. Default false. */
     compact?: boolean;
+    /** No frame of its own, for a host that draws one, such as `VoiceDialogue`; Cancel stands on the title's line. Default false. */
+    flush?: boolean;
     className?: string;
     'data-testid'?: string;
 }
@@ -105,6 +126,12 @@ export declare interface VoiceConfirmCardProps extends VoiceConfirmCardOptions {
      * `ConfirmDialog`: a danger edge and a danger Confirm. Default `default`.
      */
     tone?: 'default' | 'destructive';
+    /**
+     * No frame of its own, for a host that draws one, such as `VoiceDialogue`:
+     * the buttons stand beside the title and its detail (under them where there
+     * is no room), and `hint` under the detail. Default false.
+     */
+    flush?: boolean;
     className?: string;
     'data-testid'?: string;
 }
@@ -126,7 +153,109 @@ export declare interface VoiceConfirmResult {
 
 export declare type VoiceDecision = 'approve' | 'reject';
 
-export declare function VoiceDock({ phase, level, outputLevel, elapsedSeconds, budget, pending, pendingChoice, lastLine, onStart, onStop, onMute, muted, unavailableReason, compact, size, startLabel, transcriptOpen, onToggleTranscript, onOpenLog, turns, keepTranscript, onKeepTranscriptChange, pulse, cardPlacement: cardPlacementProp, cardPresentation, density, className, ref, 'data-testid': testId, }: VoiceDockProps): JSX.Element;
+/**
+ * A voice conversation that floats over the foot of a page, in the fire of
+ * `VoiceOverlay`: it climbs the side walls, fades out upward and has no edge. In
+ * the middle is what is said, row by row. Speech has a mark, a name and a time;
+ * what was done is one line with an icon. The newest stands at the bottom, the
+ * earlier ones roll up and grow paler, four at a time; the wheel or the arrow keys
+ * over them roll back. While somebody speaks their row grows; a card that waits
+ * for the person is the last row, best with `flush`. There is nothing to type in.
+ * The rows have a place of a fixed size, so a line more or a card moves nothing
+ * around them; a soft shade behind them keeps them readable over any page. When
+ * the last words have been read one line is left over an ember, and opens it again.
+ *
+ * Make it the last child of a `relative` box; one for a whole app is enough, in a
+ * box as wide as the screen. It takes no room, lets the pointer through but for its
+ * rows, and its words stand over a composer docked at the foot of that box. With
+ * reduced motion there is no fire and nothing rolls.
+ */
+export declare function VoiceDialogue({ state, level, rows: given, card, hint, control, foot, rest, restForMs, label, className, 'data-testid': testId, }: VoiceDialogueProps): JSX.Element | null;
+
+/** Something that was done, or is being done: an icon and one line. */
+export declare interface VoiceDialogueActivity extends VoiceDialogueRowBase {
+    kind: 'activity';
+    status?: 'running' | 'done' | 'failed';
+    icon?: ReactNode;
+}
+
+/** 0 is the newest shown and whole; each one over it is paler. `gone`: past the window. `ahead`: newer than what was rolled back to. */
+export declare type VoiceDialogueDepth = 0 | 1 | 2 | 3 | 'gone' | 'ahead';
+
+export declare interface VoiceDialogueItem {
+    row: VoiceDialogueRow;
+    depth: VoiceDialogueDepth;
+}
+
+export declare interface VoiceDialogueProps {
+    /** `listening`, `thinking` and `speaking` raise the band. At `rest` and `off` it stays until the last words were read, then it shrinks. */
+    state: VoiceWaveState;
+    /** Loudness 0 to 1. Pass a function: it is read once per frame and React does nothing. */
+    level?: VoiceLevel;
+    /** What was said and done, in any order: they are shown by their time, the newest at the bottom. Keep a row's `id` while its words grow. */
+    rows: readonly VoiceDialogueRow[];
+    /**
+     * What waits for the person, as the last row: a `VoiceConfirmCard`, a
+     * `VoiceChoiceCard`, or a card of the host's. It raises the band whatever the
+     * `state`, and the bubbles rest until it is gone. One at a time.
+     */
+    card?: ReactNode;
+    /** One quiet line at the foot, for what nothing else on the screen says: "Hold Space to talk" at rest. */
+    hint?: string;
+    /** At the band's right end, in one place whatever it shows: a `VoiceHoldButton` for a finger or a mouse. */
+    control?: ReactNode;
+    /** Always there, under everything: what a host offers where no voice can start. */
+    foot?: ReactNode;
+    /** What is left when nothing happens: the last exchange in one `line` (default), or nothing (`away`). */
+    rest?: 'line' | 'away';
+    /** The line goes too after this long, in ms, for a page whose foot has something of its own. By itself it stays. */
+    restForMs?: number;
+    /** Names the rows for a screen reader. Default `Voice dialogue`. */
+    label?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
+export declare type VoiceDialogueRow = VoiceDialogueSpeech | VoiceDialogueActivity;
+
+declare interface VoiceDialogueRowBase {
+    id: string;
+    /** One or two sentences: a longer text is cut to its first ones (`shortWords`). */
+    text: string;
+    /** When: epoch ms, which also orders the rows, or a text shown as it is. */
+    at?: number | string;
+    /** Something to press at the end of the row, such as "Undo" or "Stop". */
+    action?: {
+        label: string;
+        onAction: () => void;
+    };
+    /** What was made, to go to. */
+    link?: {
+        label: string;
+        href: string;
+        onOpen?: () => void;
+    };
+    /** It did not work: the text says why. */
+    bad?: boolean;
+}
+
+export declare interface VoiceDialogueSpeaker {
+    /** "You", "Coordinator", "compaction", "Milo". */
+    name: string;
+    /** `person` is whoever holds the key; every other voice is not. */
+    role: 'person' | 'coordinator' | 'agent' | 'assistant';
+    /** What stands in the round mark: an agent's number. By itself the first letter of the name. */
+    mark?: string;
+}
+
+/** Somebody's words. `arriving`: they are still coming in. */
+export declare interface VoiceDialogueSpeech extends VoiceDialogueRowBase {
+    kind: 'speech';
+    speaker: VoiceDialogueSpeaker;
+    arriving?: boolean;
+}
+
+export declare function VoiceDock({ phase, level, outputLevel, elapsedSeconds, budget, pending, pendingChoice, lastLine, onStart, onStop, onMute, muted, unavailableReason, compact, size, startLabel, transcriptOpen, onToggleTranscript, onOpenLog, turns, keepTranscript, onKeepTranscriptChange, pulse, cardPlacement: cardPlacementProp, cardPresentation, density, quiet, stateWord, waveState, className, ref, 'data-testid': testId, }: VoiceDockProps): JSX.Element;
 
 /** Where the dock's cards open against its row. Since 2.517.0. */
 export declare type VoiceDockCardPlacement = 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end';
@@ -225,6 +354,19 @@ export declare interface VoiceDockProps {
      * text. `data-density` on the root.
      */
     density?: VoiceDockDensity;
+    /**
+     * For a host that shows the words and the cards elsewhere, in a
+     * `VoiceDialogue`: the row holds a small wave that moves with the state, one
+     * word for it, the clock and End; before a session, only Start. No transcript,
+     * no last line, no budget, no mute, no captions or history, whatever else is
+     * passed; `pending` and `pendingChoice` still open their cards. With `density`
+     * `compact` the word is only read out. Since 2.580.0.
+     */
+    quiet?: boolean;
+    /** With `quiet`: another word for the state than the phase's own, such as "Ready" while the microphone waits for a key. */
+    stateWord?: string;
+    /** With `quiet`: what the wave does, where the phase does not say it. By itself it follows the phase. */
+    waveState?: VoiceWaveState;
     className?: string;
     /** The dock's root element. */
     ref?: React.Ref<HTMLDivElement>;

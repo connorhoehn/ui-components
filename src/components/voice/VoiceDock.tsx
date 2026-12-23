@@ -140,7 +140,7 @@ export interface VoiceDockProps {
    * word for it, the clock and End; before a session, only Start. No transcript,
    * no last line, no budget, no mute, no captions or history, whatever else is
    * passed; `pending` and `pendingChoice` still open their cards. With `density`
-   * `compact` the word is only read out. Since 2.579.0.
+   * `compact` the word is only read out. Since 2.580.0.
    */
   quiet?: boolean;
   /** With `quiet`: another word for the state than the phase's own, such as "Ready" while the microphone waits for a key. */

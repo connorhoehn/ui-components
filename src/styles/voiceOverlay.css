@@ -55,7 +55,7 @@
 }
 
 /* ===========================================================================
-   VoiceDialogue (2.579.0): the conversation in the band, row by row.
+   VoiceDialogue (2.580.0): the conversation in the band, row by row.
    =========================================================================== */
 .uic-voice-dialogue-cols { display: grid; grid-template-columns: 1.375rem 6rem minmax(0, 1fr) 2.75rem; column-gap: 0.625rem; align-items: start; }
 .uic-voice-dialogue-cols > .uic-voice-dialogue-did { grid-column: 3; }

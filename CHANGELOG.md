@@ -1,3 +1,12 @@
+## 2.580.0
+
+A voice conversation in the particle band: the fire of `VoiceOverlay` with the last lines floating in it.
+
+- **`VoiceDialogue`** (`/voice`): a voice conversation that floats over the foot of a page. The particles climb the side walls and fade out upward, with no panel and no edge; what was said and done stands in it row by row, the newest at the bottom, in a place of one size, so a new line moves nothing on the page. A row that leaves at the top fades out whole, never cut through its letters. `card` holds what waits for the person (a `VoiceConfirmCard`, a `VoiceChoiceCard`); `hint`, `control` and `foot` are its quiet line, its hold button and what a host offers where no voice can start; `rest` says what is left when nothing happens (the last exchange in one line, or nothing).
+- **`dialogueWindow`**, **`lastExchange`**, **`shortWords`** and **`VOICE_DIALOGUE_VISIBLE`** (`/voice`), with the types `VoiceDialogueRow`, `VoiceDialogueItem`, `VoiceDialogueSpeech`, `VoiceDialogueActivity`, `VoiceDialogueSpeaker` and `VoiceDialogueDepth`: which rows are shown, the last question with its answer, and a clause short enough for one row.
+- **`VoiceDock` `quiet`**: the footer keeps only the wave, one word for the state, the clock and End (before a session, only Start): no transcript and no last line there. `stateWord` and `waveState` say the word and what the wave does where the phase does not. With `density="compact"` the word is only read out.
+- `VoiceOverlay` draws the same fire as before, now from a part it shares with `VoiceDialogue`. `VoiceChoiceCard` and `VoiceTurnStrip` sit flush in a band.
+
 ## 2.579.0
 
 - **`ScenarioDesk`**: a round may begin quietly. With `groundwork` (what the facilitator says, the steps, and the minute it ends at the latest) its steps stand in the team's place, and `onBringIn` ends it.
