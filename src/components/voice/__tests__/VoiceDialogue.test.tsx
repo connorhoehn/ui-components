@@ -116,6 +116,16 @@ describe('VoiceDialogue', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it('stands open for another conversation until all that shows of it can have been read', () => {
+    const { rerender } = render(<VoiceDialogue state="rest" rows={[you('x', 'Now.', 9)]} />);
+    const earlier = [you('a', 'Add that the compaction test has to pass twice in a row before the merge.', 1), did('b', 'Added to the note', 2), you('c', 'Ask Priya who signs off the release.', 3), did('d', 'Added', 4)];
+    rerender(<VoiceDialogue state="rest" rows={earlier} />);
+    act(() => { vi.advanceTimersByTime(5_000); });
+    expect(shown()).toHaveLength(4);
+    act(() => { vi.advanceTimersByTime(8_000); });
+    expect(screen.getByTestId('voice-dialogue-line')).toBeInTheDocument();
+  });
+
   it('has no field to type in, but for what a host puts at its foot', () => {
     const { rerender, container } = render(<VoiceDialogue state="listening" rows={SIX} hint="Listening" />);
     expect(container.querySelector('input, textarea')).toBeNull();

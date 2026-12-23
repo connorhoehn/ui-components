@@ -11,7 +11,7 @@ import { VoiceField } from './VoiceField';
 import { isEditableElement } from './voiceFocus';
 import type { VoiceLevel, VoiceWaveState } from './voiceWaveEngine';
 import {
-  dialogueStand, dialogueWindow, inTime, lastExchange, mostBack, readingMs, shortWords,
+  VOICE_DIALOGUE_VISIBLE, dialogueStand, dialogueWindow, inTime, lastExchange, mostBack, readingMs, shortWords,
   type VoiceDialogueActivity, type VoiceDialogueDepth, type VoiceDialogueItem, type VoiceDialogueRow, type VoiceDialogueSpeaker, type VoiceDialogueSpeech, type VoiceDialogueStand,
 } from './voiceDialogueModel';
 
@@ -150,10 +150,16 @@ function useReading(rows: readonly VoiceDialogueRow[], busy: boolean): boolean {
   const last = rows.at(-1);
   const key = last ? `${last.id} ${last.text}` : '';
   const [reading, setReading] = useState(false);
-  const before = useRef({ key, busy });
+  /** Another conversation was opened: all that stands of it is to be read, not its last words. */
+  const [whole, setWhole] = useState('');
+  const before = useRef({ key, busy, id: last?.id });
+  const now = useRef(rows);
+  now.current = rows;
   useEffect(() => {
     const was = before.current;
-    before.current = { key, busy };
+    before.current = { key, busy, id: last?.id };
+    const all = now.current;
+    setWhole(!busy && was.id !== undefined && was.id !== last?.id && !all.some((r) => r.id === was.id) ? all.slice(-VOICE_DIALOGUE_VISIBLE).map((r) => shortWords(r.text)).join(' ') : '');
     if (busy) { setReading(true); return; }
     // What was there when the page opened is not news.
     if (was.key === key && !was.busy) return;
@@ -162,9 +168,9 @@ function useReading(rows: readonly VoiceDialogueRow[], busy: boolean): boolean {
   }, [key, busy]);
   useEffect(() => {
     if (!reading || busy) return;
-    const timer = setTimeout(() => setReading(false), readingMs(shortWords(key)));
+    const timer = setTimeout(() => setReading(false), readingMs(whole || shortWords(key)));
     return () => clearTimeout(timer);
-  }, [reading, busy, key]);
+  }, [reading, busy, key, whole]);
   return reading;
 }
 
