@@ -107,27 +107,27 @@ function FeedRow({ item, arrives, busy, refusal, onTake, testId }: { item: Sessi
   const { atMs, icon, what, code, mark, state, detail, times = 1, quiet, reply, offer } = item;
   return (
     <li
-      className={cn('grid grid-cols-[2.75rem_1rem_minmax(0,1fr)_1rem] gap-x-2 px-3 py-1.5', arrives && 'transcript-line-enter', offer && 'bg-primary-bg')}
+      className={cn('grid grid-cols-[2rem_1rem_minmax(0,1fr)_1rem] gap-x-2 px-3 py-1.5', arrives && 'transcript-line-enter', offer && 'bg-primary-bg')}
       data-testid={`${testId}-item`}
       data-item={item.id}
       data-state={state}
     >
-      <T size="xs" tone="tertiary" tabular className="text-right leading-5">{formatClock(atMs)}</T>
+      <T size="xs" tone="tertiary" tabular className="leading-5">{formatClock(atMs)}</T>
       <span aria-hidden className={cn('flex h-5 items-center', quiet ? 'text-text-tertiary' : 'text-text-secondary')}>{icon}</span>
-      {/* What was typed keeps its place; what it printed takes what is left of the line. */}
-      <div className="flex min-w-0 items-baseline gap-2">
+      {/* What was typed keeps its place, and what it printed takes what is left of the line; words that leave no room have theirs below. */}
+      <div className={cn('flex min-w-0 items-baseline gap-x-2', !code && 'flex-wrap')}>
         <T
           size={code ? 'xs' : 'sm'}
           tone={quiet ? 'secondary' : 'primary'}
           weight={code ? 'medium' : 'normal'}
           {...(code ? { truncate: true, title: what } : { clamp: 2 })}
-          className={cn('min-w-0 leading-5', code && 'font-mono', detail && 'max-w-[60%] shrink-0')}
+          className={cn('min-w-0 leading-5', code && 'font-mono', code && detail && 'max-w-[60%] shrink-0')}
         >
           {what}
         </T>
         {mark && <T size="xs" tone="secondary" className="shrink-0 rounded-sm border border-border px-1 leading-4">{mark}</T>}
         {times > 1 && <T size="xs" tone="secondary" tabular className="shrink-0">{`×${times}`}</T>}
-        {detail && <T size="xs" tone={state === 'failed' ? 'danger' : 'secondary'} truncate title={detail} className={cn('min-w-0 flex-1 leading-5', code && 'font-mono')}>{detail}</T>}
+        {detail && <T size="xs" tone={state === 'failed' ? 'danger' : 'secondary'} truncate title={detail} className={cn('min-w-0 grow leading-5', code ? 'basis-0 font-mono' : 'basis-40')}>{detail}</T>}
       </div>
       <span className="flex h-5 items-center">{state && <><CheckMark state={MARK[state]} /><VisuallyHidden>{SAID[state]}</VisuallyHidden></>}</span>
       {reply && (

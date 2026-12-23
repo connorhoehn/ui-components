@@ -77,12 +77,12 @@ export function ScenarioDesk({
               onDeflect={onDeflect && ((id) => run(deflectKey(id), () => onDeflect(id)))}
             />
           )}
-          <Part title="Now" />
-          <SessionFeed items={feed} aria-label="Now" className="pb-2" data-testid={feedTestId} />
+          <Part title={ended ? 'What happened' : 'Now'} />
+          <SessionFeed items={feed} aria-label={ended ? 'What happened' : 'Now'} className="pb-2" data-testid={feedTestId} />
         </div>
         <div className="min-w-0 border-t border-border @[40rem]:border-l @[40rem]:border-t-0">
           {checks.length > 0 && (
-            <div className="border-b border-border pb-2">
+            <div className={cn('pb-2', !ended && 'border-b border-border')}>
               <Part title="Checks" />
               <CheckResults checks={checks} label="Checks" words={CHECKS_SEEN} wrap className="px-3" data-testid={`${testId}-checks`} />
             </div>

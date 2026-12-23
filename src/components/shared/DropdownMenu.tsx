@@ -348,7 +348,7 @@ function RowBody({ item, open = false, labelId, reasonId }: { item: DropdownMenu
           {item.checked ? '✓' : ''}
         </span>
       ) : item.icon ? (
-        <span className={cn('flex w-4 shrink-0 items-center justify-center text-base leading-none', item.danger || open ? 'text-current' : 'text-[var(--color-text-secondary)]', item.disabled && 'opacity-60')} aria-hidden="true">
+        <span className={cn('flex min-w-4 shrink-0 items-center justify-center text-base leading-none', item.danger || open ? 'text-current' : 'text-[var(--color-text-secondary)]', item.disabled && 'opacity-60')} aria-hidden="true">
           {item.icon}
         </span>
       ) : null}

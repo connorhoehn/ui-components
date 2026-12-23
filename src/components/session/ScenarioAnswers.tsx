@@ -25,8 +25,8 @@ export function matchingFacts(facts: readonly ScenarioControlFact[], query: stri
     return { fact, score: words.filter((word) => text.includes(word)).length };
   });
   const best = Math.max(...scored.map(({ score }) => score), 0);
-  // Every word found somewhere: nothing that lacks one of them is a match.
-  const least = best === words.length ? best : 1;
+  // Every word found somewhere: nothing that lacks one of them is a match. Else what has most of what the best one has.
+  const least = best === words.length ? best : Math.max(1, Math.ceil(best * 0.6));
   return scored.filter(({ score }) => score >= least).sort((a, b) => b.score - a.score).map(({ fact }) => fact);
 }
 
