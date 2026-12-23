@@ -27,6 +27,8 @@ export interface VoiceChoiceCardProps {
   autoFocus?: boolean;
   /** Footer size: tighter padding and xs type. Default false. */
   compact?: boolean;
+  /** No frame of its own, for a host that draws one, such as `VoiceDialogue`; Cancel stands on the title's line. Default false. */
+  flush?: boolean;
   className?: string;
   'data-testid'?: string;
 }
@@ -42,6 +44,7 @@ function VoiceChoiceCardBody({
   handleEscape = true,
   autoFocus = true,
   compact = false,
+  flush = false,
   className,
   'data-testid': testId = 'voice-choice-card',
 }: VoiceChoiceCardProps) {
@@ -103,23 +106,27 @@ function VoiceChoiceCardBody({
     }
   };
 
+  const cancel = <Button variant="secondary" size="sm" onClick={choice.onCancel} data-testid={`${testId}-cancel`}>Cancel</Button>;
+  const title = <T size={compact && !flush ? 'xs' : 'sm'} weight="semibold" tone="primary" as="p">{choice.title}</T>;
   return (
     <Stack
       ref={ref}
-      gap={compact ? 'xs' : 'sm'}
+      gap={compact || flush ? 'xs' : 'sm'}
       tabIndex={0}
       role="group"
       aria-label={`Choose: ${choice.title}`}
       onKeyDown={onKeyDown}
       data-testid={testId}
       data-compact={compact ? 'true' : undefined}
+      data-flush={flush ? '' : undefined}
       className={cn(
-        'rounded-md border border-solid border-warning/40 bg-surface outline-none focus-visible:ring-2 focus-visible:ring-primary',
-        compact ? 'p-2' : 'p-3',
+        'outline-none',
+        flush ? '' : 'rounded-md border border-solid border-warning/40 bg-surface focus-visible:ring-2 focus-visible:ring-primary',
+        flush ? '' : compact ? 'p-2' : 'p-3',
         className,
       )}
     >
-      <T size={compact ? 'xs' : 'sm'} weight="semibold" tone="primary" as="p">{choice.title}</T>
+      {flush ? <Inline gap="md" justify="between" wrap={false}>{title}{cancel}</Inline> : title}
       <Stack gap="xs" role="listbox" aria-label={choice.title}>
         {candidates.map((c, i) => {
           const selected = i === active;
@@ -155,9 +162,7 @@ function VoiceChoiceCardBody({
           );
         })}
       </Stack>
-      <Inline gap="sm" justify="end">
-        <Button variant="secondary" size="sm" onClick={choice.onCancel} data-testid={`${testId}-cancel`}>Cancel</Button>
-      </Inline>
+      {flush ? null : <Inline gap="sm" justify="end">{cancel}</Inline>}
     </Stack>
   );
 }

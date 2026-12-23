@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { Button } from '../ui/Button';
@@ -7,6 +7,7 @@ import { Inline, Stack } from '../ui/Stack';
 import { Link } from '../shared/Link';
 import { Spinner } from '../shared/Spinner';
 import { T } from '../shared/Text';
+import { useDockedHeight, useStay } from './useBandPlace';
 import { VoiceField } from './VoiceField';
 import { isEditableElement } from './voiceFocus';
 import type { VoiceLevel, VoiceWaveState } from './voiceWaveEngine';
@@ -28,9 +29,9 @@ export interface VoiceDialogueProps {
    * `state`, and the bubbles rest until it is gone. One at a time.
    */
   card?: ReactNode;
-  /** One quiet line at the foot: "Hold Space to talk" at rest, "Listening", "Thinking". */
+  /** One quiet line at the foot, for what nothing else on the screen says: "Hold Space to talk" at rest. */
   hint?: string;
-  /** Beside the hint: a `VoiceHoldButton` for a finger or a mouse. */
+  /** At the band's right end, in one place whatever it shows: a `VoiceHoldButton` for a finger or a mouse. */
   control?: ReactNode;
   /** Always there, under everything: what a host offers where no voice can start. */
   foot?: ReactNode;
@@ -44,7 +45,7 @@ export interface VoiceDialogueProps {
   'data-testid'?: string;
 }
 
-const FADE_MS = 600;
+const FOLD_MS = 320;
 /** Of a wheel, for one row. */
 const WHEEL_STEP = 44;
 /** A dialogue rolled open by hand closes this long after the pointer left it. */
@@ -99,8 +100,8 @@ function Speech({ row }: { row: VoiceDialogueSpeech }) {
   return (
     <>
       <Mark speaker={speaker} />
-      <T size="xs" weight="semibold" tone={speaker.role === 'person' ? 'secondary' : 'primary'} truncate>{speaker.name}</T>
-      <T size="sm" tone={row.bad ? 'danger' : 'primary'} as="p" wrap title={text === whole ? undefined : whole} data-testid="voice-dialogue-words">
+      <T size="sm" weight="semibold" tone={speaker.role === 'person' ? 'secondary' : 'primary'} truncate>{speaker.name}</T>
+      <T size="base" tone={row.bad ? 'danger' : 'primary'} as="p" wrap title={text === whole ? undefined : whole} data-testid="voice-dialogue-words">
         {arriving ? text.split(/\s+/).filter(Boolean).map((word, i) => (
           // By place and word: a word heard again as another one comes in anew, the rest stand still.
           <span key={`${i}-${word}`} className="uic-voice-overlay-word">{i > 0 ? ' ' : ''}{word}</span>
@@ -118,7 +119,7 @@ function Activity({ row }: { row: VoiceDialogueActivity }) {
   return (
     <Inline gap="xs" wrap={false} className="uic-voice-dialogue-did min-w-0" data-status={status}>
       <span aria-hidden="true" className="inline-flex shrink-0 items-center">{icon}</span>
-      <T size="xs" tone={status === 'failed' ? 'danger' : 'secondary'} truncate title={row.text} data-testid="voice-dialogue-words">{shortWords(row.text, 1, 160)}<RowEnd row={row} /></T>
+      <T size="sm" tone={status === 'failed' ? 'danger' : 'secondary'} truncate title={row.text} data-testid="voice-dialogue-words">{shortWords(row.text, 1, 160)}<RowEnd row={row} /></T>
     </Inline>
   );
 }
@@ -175,17 +176,20 @@ function useReading(rows: readonly VoiceDialogueRow[], busy: boolean): boolean {
 }
 
 /**
- * A voice conversation over the foot of a page: the scrim and the slow bubbles
- * of `VoiceOverlay`, and in the middle of it what is said, row by row. Speech
- * has a mark, a name and a time; what was done is one small line with an icon.
- * The newest stands at the bottom, the earlier ones roll up and grow paler, four
- * at a time; the wheel or the arrow keys over the band roll back to them. While
- * somebody speaks their row grows; a card that waits for the person is the last
- * row. There is nothing to type in. When the last words have been read it shrinks
- * to one line, which opens it again.
+ * A voice conversation over the foot of a page: a band as wide as the page, with
+ * an edge and a ground of its own, a few slow bubbles inside it, and in the middle
+ * what is said, row by row. Speech has a mark, a name and a time; what was done is
+ * one line with an icon. The newest stands at the bottom, the earlier ones roll up
+ * and grow paler, four at a time; the wheel or the arrow keys over the band roll
+ * back to them. While somebody speaks their row grows; a card that waits for the
+ * person is the last row, best with `flush`. There is nothing to type in. The band
+ * is as high as what it holds; when the last words have been read it folds down to
+ * one line, which opens it again.
  *
- * Make it the last child of a `relative` box. It takes no room and changes no
- * size under it. With reduced motion nothing rolls and the ground is a picture.
+ * Make it the last child of a `relative` box; one for a whole app is enough. It
+ * takes no room and changes no size under it, and stands on a composer that is
+ * docked at the foot of that box. With reduced motion nothing rolls or folds and
+ * the bubbles are a picture.
  */
 export function VoiceDialogue({
   state, level, rows: given, card = null, hint, control, foot, rest = 'line', restForMs, label = 'Voice dialogue', className, 'data-testid': testId = 'voice-dialogue',
@@ -218,13 +222,10 @@ export function VoiceDialogue({
     return () => clearTimeout(timer);
   }, [open, restForMs, over]);
 
-  // The band fades with its last rows in it.
-  const [mounted, setMounted] = useState(open);
-  useEffect(() => {
-    if (open) { setMounted(true); return; }
-    const timer = setTimeout(() => setMounted(false), FADE_MS);
-    return () => clearTimeout(timer);
-  }, [open]);
+  // It folds, and goes, with its last rows in it.
+  const shows = useStay(open, FOLD_MS);
+  const there = stand !== 'away' || !!foot;
+  const mounted = useStay(there, FOLD_MS);
 
   const most = mostBack(rows.length, waiting);
   const roll = useCallback((by: number) => {
@@ -271,76 +272,88 @@ export function VoiceDialogue({
   const seen = useRef<Set<string> | null>(null);
   seen.current ??= new Set(rows.map((r) => r.id));
   const known = seen.current;
-  useEffect(() => { if (mounted) for (const r of rows) known.add(r.id); });
+  useEffect(() => { if (shows) for (const r of rows) known.add(r.id); });
 
   const items = dialogueWindow(rows, { back, waiting });
   const from = Math.max(0, items.findIndex((i) => i.depth !== 'gone') - OVER);
   const words = useRef<HTMLDivElement>(null);
-  const exchange = stand === 'rest' ? lastExchange(rows) : [];
-  const shows = open || mounted;
-  if (!shows && stand === 'away' && !foot) return null;
+  const exchange = stand === 'open' ? [] : lastExchange(rows);
+  const section = useRef<HTMLDivElement>(null);
+  const docked = useDockedHeight(section, mounted);
+  // More words than the band has room for: the topmost fade at its edge instead of being cut.
+  const log = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = log.current;
+    if (el) el.toggleAttribute('data-cut', el.scrollHeight > el.clientHeight + 1);
+  });
+  if (!mounted) return null;
 
   return (
-    <>
+    <div
+      ref={section}
+      data-testid={testId}
+      data-stand={stand}
+      {...(waiting ? { 'data-asks': '', 'data-takes-escape': '' } : {})}
+      style={docked ? { bottom: docked } : undefined}
+      className={cn('uic-voice-dialogue absolute inset-x-0 bottom-0 z-20 max-h-[70%] overflow-hidden border-0 border-t border-solid border-border bg-surface', docked > 0 && 'border-b', !there && 'uic-voice-dialogue-out', className)}
+    >
       {shows && (
-        <div data-testid={`${testId}-band`} data-state={open ? state : 'leaving'} data-motion={reduced ? 'still' : 'moving'} className={cn('uic-voice-overlay absolute inset-x-0 bottom-0 z-20 h-[min(34%,26rem)] overflow-hidden pointer-events-none', !open && 'uic-voice-overlay-out')}>
-          <VoiceField state={state} level={level} textRef={words} still={reduced} resting={waiting} />
+        <div data-testid={`${testId}-band`} data-state={open ? state : 'leaving'} data-motion={reduced ? 'still' : 'moving'} className="uic-voice-dialogue-field pointer-events-none absolute inset-0 overflow-hidden">
+          <VoiceField calm state={state} level={level} textRef={words} still={reduced} resting={waiting} />
         </div>
       )}
       <div
-        data-testid={testId}
-        data-stand={stand}
-        {...(waiting ? { 'data-asks': '', 'data-takes-escape': '' } : {})}
-        className={cn('uic-voice-overlay uic-voice-dialogue absolute inset-x-0 bottom-0 z-20 flex max-h-[80%] flex-col items-center justify-end pointer-events-none', className)}
+        ref={box}
+        onPointerEnter={() => setOver(true)}
+        onPointerLeave={() => setOver(false)}
+        onKeyDown={onKeyDown}
+        className="relative mx-auto w-full max-w-[56rem] px-4"
       >
-        <div
-          ref={box}
-          onPointerEnter={() => setOver(true)}
-          onPointerLeave={() => setOver(false)}
-          onKeyDown={onKeyDown}
-          className={cn('relative flex min-h-0 w-full max-w-[46rem] flex-col justify-end px-4', (rolls || waiting) && shows && 'pointer-events-auto')}
-        >
-          <div className="relative flex min-h-0 flex-col justify-end">
-          {shows && (
-            <div ref={words} className={cn('uic-voice-dialogue-body flex min-h-0 flex-col justify-end', !open && 'uic-voice-dialogue-leaves')}>
-              <div role="log" aria-label={label} aria-live="off" tabIndex={rolls ? 0 : undefined} data-rolled={back > 0 ? '' : undefined} className="uic-voice-dialogue-rows flex min-h-0 flex-col justify-end overflow-hidden outline-none" data-testid={`${testId}-rows`}>
-                {items.slice(from).map((item) => <Row key={item.row.id} item={item} fresh={!known.has(item.row.id)} />)}
+        <div className="flex items-end gap-3">
+          <div className="min-w-0 flex-1">
+            {shows && (
+              <div className={cn('uic-voice-dialogue-fold', !open && 'uic-voice-dialogue-folds')}>
+                <div ref={words} className="min-h-0 overflow-hidden">
+                  <div className="py-2">
+                    <div ref={log} role="log" aria-label={label} aria-live="off" tabIndex={rolls ? 0 : undefined} data-rolled={back > 0 ? '' : undefined} className="uic-voice-dialogue-rows flex flex-col justify-end overflow-hidden outline-none" data-testid={`${testId}-rows`}>
+                      {items.slice(from).map((item) => <Row key={item.row.id} item={item} fresh={!known.has(item.row.id)} />)}
+                    </div>
+                    {waiting && (
+                      <div data-voice-dialogue-card="" className="uic-voice-dialogue-ask uic-voice-dialogue-cols pb-1 pt-2" data-testid={`${testId}-card`}>
+                        <div className="uic-voice-dialogue-card col-start-3 col-end-5 max-h-[40vh] min-w-0 overflow-y-auto">{card}</div>
+                      </div>
+                    )}
+                    {(hint || back > 0) && (
+                      <div className="uic-voice-dialogue-cols min-h-6 items-center">
+                        <T size="xs" tone="tertiary" truncate className="col-start-3" data-testid={`${testId}-hint`}>{back > 0 ? 'Earlier. Roll down for the newest' : hint}</T>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
-              {waiting && (
-                <div data-voice-dialogue-card="" className="uic-voice-dialogue-ask uic-voice-dialogue-cols shrink-0 pt-1.5" data-testid={`${testId}-card`}>
-                  <div className="col-start-3 col-end-5 max-h-[45vh] min-w-0 overflow-y-auto p-0.5 pointer-events-auto">{card}</div>
-                </div>
-              )}
-              {(hint || control) && (
-                <div className="uic-voice-dialogue-cols min-h-8 shrink-0 items-center">
-                  <T size="xs" tone="tertiary" truncate className="col-start-3" data-testid={`${testId}-hint`}>{back > 0 ? 'Earlier. Roll down for the newest' : hint}</T>
-                  {control ? <span className="justify-self-end pointer-events-auto">{control}</span> : null}
-                </div>
-              )}
-            </div>
-          )}
-          {stand === 'rest' && (
-            <Inline gap="md" wrap={false} className={cn('uic-voice-dialogue-line mb-1.5 min-h-8 min-w-0 max-w-full self-center')} data-testid={`${testId}-line`}>
-              {exchange.length > 0 && (
-                <button type="button" aria-label="Show the dialogue" onClick={() => { setOpened(true); setOver(true); }} className="flex min-w-0 cursor-pointer items-center gap-3 border-0 bg-transparent p-0 pointer-events-auto">
-                  {exchange.map((r, i) => (
-                    <Inline key={r.id} gap="xs" wrap={false} className={i === 0 && exchange.length > 1 ? 'max-w-1/2 shrink-0' : 'min-w-0'}>
-                      {r.kind === 'speech' ? <Mark speaker={r.speaker} /> : <span aria-hidden="true" className="inline-flex shrink-0 text-text-tertiary"><CheckIcon size={13} /></span>}
-                      <T size="xs" tone="secondary" truncate>{shortWords(r.text, 1, 90)}</T>
-                    </Inline>
-                  ))}
-                </button>
-              )}
-              {hint ? <T size="xs" tone="tertiary" className="shrink-0">{hint}</T> : null}
-              {control ? <span className="shrink-0 pointer-events-auto">{control}</span> : null}
-            </Inline>
-          )}
+            )}
+            {!open && (exchange.length > 0 || hint || control) && (stand === 'rest' || !there) && (
+              <Inline gap="md" justify={exchange.length > 0 ? 'between' : 'center'} wrap={false} className="uic-voice-dialogue-line min-h-10 min-w-0" data-testid={`${testId}-line`}>
+                {exchange.length > 0 && (
+                  <button type="button" aria-label="Show the dialogue" onClick={() => { setOpened(true); setOver(true); }} className="flex min-w-0 cursor-pointer items-center gap-4 border-0 bg-transparent p-0">
+                    {exchange.map((r, i) => (
+                      <Inline key={r.id} gap="sm" wrap={false} className={i === 0 && exchange.length > 1 ? 'max-w-1/2 shrink-0' : 'min-w-0'}>
+                        {r.kind === 'speech' ? <Mark speaker={r.speaker} /> : <span aria-hidden="true" className="inline-flex shrink-0 text-text-tertiary"><CheckIcon size={13} /></span>}
+                        <T size="sm" tone="secondary" truncate>{shortWords(r.text, 1, 90)}</T>
+                      </Inline>
+                    ))}
+                  </button>
+                )}
+                {hint ? <T size="xs" tone="tertiary" className="shrink-0">{hint}</T> : null}
+              </Inline>
+            )}
           </div>
-          {foot ? <Stack gap="none" className="shrink-0 pb-3 pointer-events-auto" data-testid={`${testId}-foot`}>{foot}</Stack> : null}
+          {control && there ? <span className="inline-flex min-h-10 shrink-0 items-center" data-testid={`${testId}-control`}>{control}</span> : null}
         </div>
-        <T className="sr-only" role="status">{open ? told(rows) : ''}</T>
+        {foot ? <Stack gap="none" className="pb-3 pt-1" data-testid={`${testId}-foot`}>{foot}</Stack> : null}
       </div>
-    </>
+      <T className="sr-only" role="status">{open ? told(rows) : ''}</T>
+    </div>
   );
 }
 

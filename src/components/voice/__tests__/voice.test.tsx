@@ -103,6 +103,23 @@ describe('VoiceDock size', () => {
     expect(screen.getByTestId('voice-dock-mute')).toBeInTheDocument();
   });
 
+  it('quiet shows the wave, one word, the clock and End, whatever else it is given', () => {
+    const all = { ...dockBase, size: 'footer' as const, quiet: true, elapsedSeconds: 14, lastLine: { role: 'you' as const, text: 'open atlas' }, onToggleTranscript: () => {}, onOpenLog: () => {}, transcriptOpen: true };
+    const { rerender } = render(<VoiceDock {...all} phase="listening" />);
+    expect(screen.getByTestId('voice-dock')).toHaveTextContent(/^Listening00:14End$/);
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.getByTestId('voice-dock-wave')).toHaveAttribute('data-state', 'listening');
+    rerender(<VoiceDock {...all} phase="confirming" />);
+    expect(screen.getByTestId('voice-dock-phase')).toHaveTextContent('Waiting');
+    rerender(<VoiceDock {...all} phase="listening" stateWord="Ready" waveState="rest" />);
+    expect(screen.getByTestId('voice-dock-phase')).toHaveTextContent('Ready');
+    expect(screen.getByTestId('voice-dock-wave')).toHaveAttribute('data-state', 'rest');
+    rerender(<VoiceDock {...all} phase="off" />);
+    expect(screen.queryByTestId('voice-dock-wave')).toBeNull();
+    expect(screen.getByTestId('voice-dock-phase')).toHaveClass('sr-only');
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+  });
+
   it('footer Start takes a custom label and stays disabled when unavailable', () => {
     render(<VoiceDock {...dockBase} phase="unavailable" size="footer" startLabel="Talk" unavailableReason="No grant" />);
     expect(screen.getByTestId('voice-dock-start')).toHaveTextContent('Talk');

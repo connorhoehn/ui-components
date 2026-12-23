@@ -14,12 +14,13 @@ function paletteOf(element: Element): BubblePalette {
 }
 
 /**
- * What stands behind the words of `VoiceOverlay` and `VoiceDialogue`: the scrim
- * and its bubbles, one canvas over the whole of a `uic-voice-overlay` box.
- * `textRef` is where the words are, so that the ground stands behind them;
- * `resting` holds the bubbles while something is asked; `still` is one picture.
+ * What stands behind the words of `VoiceOverlay` and `VoiceDialogue`: bubbles
+ * on one canvas, with a scrim under them unless `calm`, where the box has a
+ * ground of its own and cuts them at its edge. `textRef` is where the words
+ * are, so that the bubbles stay back there; `resting` holds the bubbles while
+ * something is asked; `still` is one picture.
  */
-export function VoiceField({ state, level, textRef, still, resting }: { resting: boolean; state: VoiceWaveState; level: VoiceLevel | undefined; textRef: RefObject<HTMLElement | null>; still: boolean }) {
+export function VoiceField({ state, level, textRef, still, resting, calm = false }: { calm?: boolean; resting: boolean; state: VoiceWaveState; level: VoiceLevel | undefined; textRef: RefObject<HTMLElement | null>; still: boolean }) {
   const fieldRef = useRef<BubbleField | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pictureRef = useRef<(() => void) | null>(null);
@@ -29,7 +30,7 @@ export function VoiceField({ state, level, textRef, still, resting }: { resting:
     const canvas = canvasRef.current;
     const context = canvas?.getContext('2d');
     if (!canvas || !context) return;
-    const field = new BubbleField();
+    const field = new BubbleField(calm);
     fieldRef.current = field;
     const palette = paletteOf(canvas);
     let ratio = 1;
@@ -52,7 +53,7 @@ export function VoiceField({ state, level, textRef, still, resting }: { resting:
       field.draw(context, ratio, palette);
     });
     return () => { leave?.(); sizes?.disconnect(); };
-  }, [still]);
+  }, [still, calm]);
   // The words change only with a render, so they are measured then and not per frame.
   useEffect(() => {
     const field = fieldRef.current;
@@ -62,6 +63,8 @@ export function VoiceField({ state, level, textRef, still, resting }: { resting:
     field.words = band && text ? { left: text.left - band.left, right: text.right - band.left, top: band.bottom - text.top } : null;
     pictureRef.current?.();
   });
+  // Taller than any band and cut by it: a row that comes or goes does not resize the canvas.
+  if (calm) return <canvas ref={canvasRef} aria-hidden="true" data-testid="voice-overlay-bubbles" className="absolute inset-x-0 bottom-0 block w-full h-80 pointer-events-none" />;
   return (
     <>
       <div aria-hidden="true" className="absolute inset-0 uic-voice-overlay-blur" />

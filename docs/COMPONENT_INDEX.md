@@ -570,7 +570,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `VoiceActivityRing` | `@connorhoehn/ui-components/voice` | The "it is active" visualization for a voice session. |  |  |
 | `VoiceChoiceCard` | `@connorhoehn/ui-components/voice` | The answer to an `ambiguous` result. |  |  |
 | `VoiceConfirmCard` | `@connorhoehn/ui-components/voice` | The confirmation card: a title, optional detail, a note that can open pre-filled (`noteDefault`), renameable Confirm / Cancel, and an optional muted `hint` line. |  |  |
-| `VoiceDialogue` | `@connorhoehn/ui-components/voice` | A voice conversation over the foot of a page: the scrim and the slow bubbles of `VoiceOverlay`, and in the middle of it what is said, row by row. | `voice-voicedialogue` |  |
+| `VoiceDialogue` | `@connorhoehn/ui-components/voice` | A voice conversation over the foot of a page: a band as wide as the page, with an edge and a ground of its own, a few slow bubbles inside it, and in the middle what is said, row by row. | `voice-voicedialogue` |  |
 | `VoiceDock` | `@connorhoehn/ui-components/voice` | The voice navigator's footer row. | `voice-voicedock` |  |
 | `VoiceHoldButton` | `@connorhoehn/ui-components/voice` | Hold to talk, with the living wave in it. |  |  |
 | `VoicemailRecorder` | `@connorhoehn/ui-components/video` | The dialog a caller gets when nobody picked up. |  |  |

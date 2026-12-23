@@ -47,8 +47,8 @@ export const Answering: Story = { args: { state: 'speaking', hint: 'Answering' }
 /** The card is the last row; what led to it stands over it. */
 export const Asks: Story = {
   args: {
-    hint: 'Waiting for your answer',
-    card: <VoiceConfirmCard autoFocus={false} pending={{ title: 'Let 2 run this?', command: 'npm run migrate -- --drop-old', confirmLabel: 'Run it', hint: 'Say "yes" or "no", or click.', onConfirm: () => {}, onCancel: () => {} }} />,
+    hint: undefined,
+    card: <VoiceConfirmCard flush autoFocus={false} pending={{ title: 'Let 2 run this?', command: 'npm run migrate -- --drop-old', confirmLabel: 'Run it', hint: 'Say "yes" or "no", or click.', onConfirm: () => {}, onCancel: () => {} }} />,
   },
 };
 

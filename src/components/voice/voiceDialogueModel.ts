@@ -32,8 +32,9 @@ export interface VoiceDialogueSpeech extends VoiceDialogueRowBase { kind: 'speec
 export interface VoiceDialogueActivity extends VoiceDialogueRowBase { kind: 'activity'; status?: 'running' | 'done' | 'failed'; icon?: ReactNode }
 export type VoiceDialogueRow = VoiceDialogueSpeech | VoiceDialogueActivity;
 
-/** How many rows stand at once; a waiting card counts as one. */
+/** How many rows stand at once; a waiting card takes the room of two. */
 export const VOICE_DIALOGUE_VISIBLE = 4;
+const CARD_ROWS = 2;
 
 const SENTENCE = /[.!?…]+["')\]]*(?=\s|$)/g;
 /** The first sentences of an answer, whole; a text with none that end soon is cut at a word. */
@@ -68,7 +69,7 @@ export type VoiceDialogueDepth = 0 | 1 | 2 | 3 | 'gone' | 'ahead';
 export interface VoiceDialogueItem { row: VoiceDialogueRow; depth: VoiceDialogueDepth }
 
 /** The furthest one can roll back: the window stays full. */
-export const mostBack = (count: number, waiting = false, visible = VOICE_DIALOGUE_VISIBLE): number => Math.max(0, count - (visible - (waiting ? 1 : 0)));
+export const mostBack = (count: number, waiting = false, visible = VOICE_DIALOGUE_VISIBLE): number => Math.max(0, count - (visible - (waiting ? CARD_ROWS : 0)));
 
 /**
  * The rows with their strength, `back` rows rolled up from the newest. A card
@@ -80,7 +81,7 @@ export function dialogueWindow(rows: readonly VoiceDialogueRow[], { back = 0, wa
   const end = all.length - 1 - Math.min(Math.max(0, back), mostBack(all.length, waiting, visible));
   return all.map((row, i) => {
     const depth = end - i + from;
-    return { row, depth: i > end ? 'ahead' : depth < visible ? (Math.min(3, depth) as 0 | 1 | 2 | 3) : 'gone' };
+    return { row, depth: i > end ? 'ahead' : depth < visible - (waiting ? CARD_ROWS - 1 : 0) ? (Math.min(3, depth) as 0 | 1 | 2 | 3) : 'gone' };
   });
 }
 

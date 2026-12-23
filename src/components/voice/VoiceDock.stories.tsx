@@ -56,6 +56,9 @@ export const Compact: Story = { args: { compact: true } };
 /** `size="footer"`: the footer's metrics (sm ring, xs labels, ghost "Voice" / "End"). */
 export const FooterOff: Story = { args: { size: 'footer', phase: 'off', level: 0, lastLine: null, budget: null } };
 export const FooterListening: Story = { args: { size: 'footer' } };
+/** Where a `VoiceDialogue` over the page has the words: the wave, one word, the clock and End. */
+export const FooterQuiet: Story = { args: { size: 'footer', quiet: true } };
+export const FooterQuietWaiting: Story = { args: { size: 'footer', quiet: true, phase: 'confirming' } };
 export const Muted: Story = { args: { muted: true } };
 
 /** Every phase of the ring, side by side. */

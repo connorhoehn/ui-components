@@ -31,6 +31,8 @@ import { CaptionsIcon, MicIcon, MicOffIcon, PhoneOffIcon } from '../video/MediaI
 import { HistoryIcon, MoreIcon } from '../ui/Icons';
 import { DropdownMenu } from '../shared/DropdownMenu';
 import { VoiceActivityRing } from './VoiceActivityRing';
+import { VoiceWave } from './VoiceWave';
+import { voiceWaveState, type VoiceWaveState } from './voiceWaveEngine';
 import { VoiceConfirmCard, VoiceTurnStrip } from './VoiceTurnStrip';
 import { VoiceChoiceCard } from './VoiceChoiceCard';
 import {
@@ -132,6 +134,18 @@ export interface VoiceDockProps {
    * text. `data-density` on the root.
    */
   density?: VoiceDockDensity;
+  /**
+   * For a host that shows the words and the cards elsewhere, in a
+   * `VoiceDialogue`: the row holds a small wave that moves with the state, one
+   * word for it, the clock and End; before a session, only Start. No transcript,
+   * no last line, no budget, no mute, no captions or history, whatever else is
+   * passed; `pending` and `pendingChoice` still open their cards. Since 2.579.0.
+   */
+  quiet?: boolean;
+  /** With `quiet`: another word for the state than the phase's own, such as "Ready" while the microphone waits for a key. */
+  stateWord?: string;
+  /** With `quiet`: what the wave does, where the phase does not say it. By itself it follows the phase. */
+  waveState?: VoiceWaveState;
   className?: string;
   /** The dock's root element. */
   ref?: React.Ref<HTMLDivElement>;
@@ -222,6 +236,9 @@ export function VoiceDock({
   cardPlacement: cardPlacementProp,
   cardPresentation = 'auto',
   density = 'default',
+  quiet = false,
+  stateWord,
+  waveState,
   className,
   ref,
   'data-testid': testId = 'voice-dock',
@@ -251,11 +268,11 @@ export function VoiceDock({
   const showChoice = mounted && Boolean(pendingChoice);
   const showCard = mounted && Boolean(pending) && !pendingChoice;
   const pillTitle = phase === 'unavailable' ? unavailableReason : undefined;
-  const label = VOICE_PHASE_LABEL[phase];
+  const label = quiet ? stateWord ?? (phase === 'confirming' ? 'Waiting' : VOICE_PHASE_LABEL[phase]) : VOICE_PHASE_LABEL[phase];
   const footer = size === 'footer';
   const dense = density === 'compact';
   // Compact: the phase text shows only while something is happening.
-  const quietIdle = dense && !live && !pending && !pendingChoice;
+  const quietIdle = (dense || quiet) && !live && !pending && !pendingChoice;
   const narrowWindow = useMatchMedia(VOICE_SHEET_QUERY, cardPresentation === 'auto');
   const sheet = cardPresentation === 'sheet' || (cardPresentation === 'auto' && narrowWindow);
   const cardPlacement = sheet ? 'sheet' : cardPlacementProp ?? (footer ? 'top-start' : 'bottom-start');
@@ -276,8 +293,9 @@ export function VoiceDock({
       data-size={size}
       data-density={density}
       data-voice-dock=""
+      data-quiet={quiet ? '' : undefined}
     >
-      {transcriptOpen ? (
+      {transcriptOpen && !quiet ? (
         <div
           className={cn('min-w-0 border-0 border-b border-solid border-border', footer ? 'px-1 py-1' : 'px-2 py-1')}
           data-testid={`${testId}-transcript`}
@@ -299,7 +317,9 @@ export function VoiceDock({
       className={cn('min-w-0', footer ? 'px-1' : 'px-2 py-1')}
       data-testid={`${testId}-row`}
     >
-      {quietIdle ? null : (
+      {quietIdle ? null : quiet ? (
+        <VoiceWave state={waveState ?? voiceWaveState(phase)} level={phase === 'speaking' ? outputLevel : level} width={30} height={18} className="shrink-0" data-testid={`${testId}-wave`} />
+      ) : (
         <VoiceActivityRing
           level={level}
           outputLevel={outputLevel}
@@ -319,7 +339,7 @@ export function VoiceDock({
           ? <T size="xs" tone="secondary" className="whitespace-nowrap">{label}</T>
           : <StatusPill size="sm" tone={TONE[phase]} label={label} />}
       </T>
-      {!compact && lastLine ? (
+      {quiet ? null : !compact && lastLine ? (
         <T
           size={footer ? 'xs' : 'sm'}
           tone={lastLine.role === 'you' ? 'secondary' : 'primary'}
@@ -333,7 +353,7 @@ export function VoiceDock({
       ) : (
         <T className="min-w-0 flex-1" aria-hidden="true">{''}</T>
       )}
-      {!compact && budget && live ? (
+      {!compact && !quiet && budget && live ? (
         <DotMeter
           value={budget.holdUsd > 0 ? budget.usedUsd / budget.holdUsd : 0}
           segments={5}
@@ -346,7 +366,7 @@ export function VoiceDock({
       {live && elapsedSeconds !== undefined ? (
         <T size="xs" tone="tertiary" tabular data-testid={`${testId}-elapsed`}>{formatElapsed(elapsedSeconds)}</T>
       ) : null}
-      {live && onMute ? (
+      {live && onMute && !quiet ? (
         <IconButton
           aria-label={muted ? 'Unmute microphone' : 'Mute microphone'}
           aria-pressed={muted}
@@ -357,7 +377,7 @@ export function VoiceDock({
           data-testid={`${testId}-mute`}
         />
       ) : null}
-      {dense && (onToggleTranscript || onOpenLog) ? (
+      {dense && !quiet && (onToggleTranscript || onOpenLog) ? (
         <DropdownMenu
           trigger={<MoreIcon size={16} />}
           triggerLabel="More voice controls"
@@ -385,7 +405,7 @@ export function VoiceDock({
           }]}
         />
       ) : null}
-      {!dense && onToggleTranscript ? (
+      {!dense && !quiet && onToggleTranscript ? (
         <IconButton
           aria-label={transcriptOpen ? 'Hide transcript' : 'Show transcript'}
           aria-pressed={transcriptOpen}
@@ -396,7 +416,7 @@ export function VoiceDock({
           data-testid={`${testId}-cc`}
         />
       ) : null}
-      {!dense && onOpenLog ? (
+      {!dense && !quiet && onOpenLog ? (
         <IconButton
           aria-label="Open voice history"
           size="sm"

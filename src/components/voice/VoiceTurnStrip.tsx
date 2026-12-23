@@ -71,6 +71,12 @@ export interface VoiceConfirmCardProps extends VoiceConfirmCardOptions {
    * `ConfirmDialog`: a danger edge and a danger Confirm. Default `default`.
    */
   tone?: 'default' | 'destructive';
+  /**
+   * No frame of its own, for a host that draws one, such as `VoiceDialogue`:
+   * the buttons stand beside the title and its detail (under them where there
+   * is no room), and `hint` under the detail. Default false.
+   */
+  flush?: boolean;
   className?: string;
   'data-testid'?: string;
 }
@@ -104,6 +110,7 @@ function VoiceConfirmCardBody({
   confirmDisabled = pending.confirmDisabled ?? false,
   submitOnEnter = pending.submitOnEnter ?? false,
   tone = 'default',
+  flush = false,
   className,
   'data-testid': testId = 'voice-confirm-card',
 }: VoiceConfirmCardProps) {
@@ -154,10 +161,20 @@ function VoiceConfirmCardBody({
 
   const lines = Array.isArray(pending.detail) ? pending.detail.filter(Boolean) : pending.detail ? [pending.detail] : [];
 
+  // With a note or a choice to fill in, the buttons come after it.
+  const beside = flush && !showNote;
+  const buttons = (
+    <Inline gap="sm" justify="end" wrap={false} className={flush ? 'shrink-0' : undefined}>
+      <Button variant="secondary" size="sm" onClick={pending.onCancel} data-testid={`${testId}-cancel`}>{cancelLabel}</Button>
+      {nothingToConfirm ? null : <Button variant={tone === 'destructive' ? 'danger-solid' : 'primary'} size="sm" onClick={confirm} disabled={confirmDisabled} aria-describedby={hint ? hintId : undefined} data-testid={`${testId}-confirm`}>{confirmLabel}</Button>}
+    </Inline>
+  );
+  const hintLine = hint ? <T size="xs" tone="secondary" as="p" id={hintId} clamp={2} data-testid={`${testId}-hint`}>{hint}</T> : null;
+
   return (
     <Stack
       ref={ref}
-      gap="sm"
+      gap={flush ? 'xs' : 'sm'}
       tabIndex={0}
       role="group"
       aria-label={nothingToConfirm ? `Nothing to confirm: ${pending.title}` : `Confirm: ${pending.title}`}
@@ -167,11 +184,17 @@ function VoiceConfirmCardBody({
       data-nothing-to-confirm={nothingToConfirm ? '' : undefined}
       data-confirm-disabled={confirmDisabled && !nothingToConfirm ? '' : undefined}
       data-tone={tone}
-      className={cn('rounded-md border border-solid bg-surface p-3', tone === 'destructive' ? 'border-danger-border' : 'border-warning/40', 'outline-none focus-visible:ring-2 focus-visible:ring-primary', className)}
+      data-flush={flush ? '' : undefined}
+      className={cn(!flush && ['rounded-md border border-solid bg-surface p-3', tone === 'destructive' ? 'border-danger-border' : 'border-warning/40', 'focus-visible:ring-2 focus-visible:ring-primary'], 'outline-none', className)}
     >
       {/* Two lines, then an ellipsis: never a hard cut, never a wall of text. */}
-      <T size="sm" weight="semibold" tone="primary" as="p" clamp={2} data-testid={`${testId}-title`}>{pending.title}</T>
-      {lines.length === 1 ? <T size="xs" tone="secondary" as="p">{lines[0]}</T> : null}
+      {beside ? (
+        <Inline gap="md" justify="between" align="start" wrap className="sm:flex-nowrap">
+          <T size="sm" weight="semibold" tone="primary" as="p" clamp={2} className="min-w-0" data-testid={`${testId}-title`}>{pending.title}</T>
+          {buttons}
+        </Inline>
+      ) : <T size="sm" weight="semibold" tone="primary" as="p" clamp={2} data-testid={`${testId}-title`}>{pending.title}</T>}
+      {lines.length === 1 ? <T size={flush ? 'sm' : 'xs'} tone="secondary" as="p">{lines[0]}</T> : null}
       {lines.length > 1 ? (
         <Stack as="ul" gap="xs" data-testid={`${testId}-detail`} className="m-0 list-none p-0">
           {lines.map((line, i) => (
@@ -227,11 +250,8 @@ function VoiceConfirmCardBody({
           />
         </Stack>
       ) : null}
-      <Inline gap="sm" justify="end">
-        <Button variant="secondary" size="sm" onClick={pending.onCancel} data-testid={`${testId}-cancel`}>{cancelLabel}</Button>
-        {nothingToConfirm ? null : <Button variant={tone === 'destructive' ? 'danger-solid' : 'primary'} size="sm" onClick={confirm} disabled={confirmDisabled} aria-describedby={hint ? hintId : undefined} data-testid={`${testId}-confirm`}>{confirmLabel}</Button>}
-      </Inline>
-      {hint ? <T size="xs" tone="secondary" as="p" id={hintId} clamp={2} data-testid={`${testId}-hint`}>{hint}</T> : null}
+      {beside ? null : buttons}
+      {hintLine}
       <T className="sr-only" role="status" aria-live="polite" data-testid={`${testId}-announce`}>{announcement}</T>
     </Stack>
   );

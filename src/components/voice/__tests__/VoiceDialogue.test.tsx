@@ -20,8 +20,9 @@ describe('the rows of a dialogue', () => {
     expect(dialogueWindow(SIX.slice(0, 2)).map((i) => i.depth)).toEqual([1, 0]);
   });
 
-  it('leave the last place to a card that waits', () => {
-    expect(dialogueWindow(SIX, { waiting: true }).map((i) => i.depth)).toEqual(['gone', 'gone', 'gone', 3, 2, 1]);
+  it('leave the last place, and the room of two, to a card that waits', () => {
+    expect(dialogueWindow(SIX, { waiting: true }).map((i) => i.depth)).toEqual(['gone', 'gone', 'gone', 'gone', 2, 1]);
+    expect(mostBack(6, true)).toBe(4);
   });
 
   it('roll back until the oldest stand in a full window, and no further', () => {
@@ -86,7 +87,7 @@ describe('VoiceDialogue', () => {
   it('keeps the dialogue over a card that asks, which is its last row', () => {
     const onConfirm = vi.fn();
     render(<VoiceDialogue state="rest" rows={SIX} card={<VoiceConfirmCard pending={{ title: 'Let 2 run this?', onConfirm, onCancel: () => {} }} />} />);
-    expect(shown()).toEqual(['Three.', 'Did more', 'Four.']);
+    expect(shown()).toEqual(['Did more', 'Four.']);
     const card = screen.getByTestId('voice-dialogue-card');
     expect(screen.getByRole('log').compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     fireEvent.click(within(card).getByRole('button', { name: 'Confirm' }));
@@ -98,7 +99,7 @@ describe('VoiceDialogue', () => {
     const log = screen.getByRole('log');
     fireEvent.wheel(log, { deltaY: -50 });
     expect(shown()).toEqual(['Did it', 'Two.', 'Three.', 'Did more']);
-    fireEvent.pointerEnter(log.parentElement!.parentElement!.parentElement!);
+    fireEvent.pointerOver(log);
     fireEvent.keyDown(document.body, { key: 'ArrowUp' });
     expect(shown()[0]).toBe('One.');
     fireEvent.keyDown(document.body, { key: 'ArrowDown' });
@@ -113,6 +114,7 @@ describe('VoiceDialogue', () => {
     rerender(<VoiceDialogue state="rest" restForMs={5_000} rows={SIX} />);
     expect(screen.getByTestId('voice-dialogue-line')).toBeInTheDocument();
     act(() => { vi.advanceTimersByTime(5_100); });
+    act(() => { vi.advanceTimersByTime(400); });
     expect(container).toBeEmptyDOMElement();
   });
 
@@ -124,6 +126,35 @@ describe('VoiceDialogue', () => {
     expect(shown()).toHaveLength(4);
     act(() => { vi.advanceTimersByTime(8_000); });
     expect(screen.getByTestId('voice-dialogue-line')).toBeInTheDocument();
+  });
+
+  it('keeps its control in one place while a hold raises it, so that the hold is not lost', () => {
+    const { rerender } = render(<VoiceDialogue state="rest" rows={[]} hint="Hold Space to talk" control={<button type="button">Hold</button>} />);
+    const button = screen.getByRole('button', { name: 'Hold' });
+    expect(screen.getByTestId('voice-dialogue')).toHaveAttribute('data-stand', 'rest');
+    rerender(<VoiceDialogue state="listening" rows={[you('a', 'Add', 1, true)]} control={<button type="button">Hold</button>} />);
+    expect(screen.getByRole('button', { name: 'Hold' })).toBe(button);
+  });
+
+  it('stands on a composer docked at the foot of its page, and on none that is out of reach', () => {
+    const box = (top: number, bottom: number) => ({ top, bottom, left: 0, right: 800, width: 800, height: bottom - top, x: 0, y: top, toJSON: () => ({}) }) as DOMRect;
+    vi.spyOn(HTMLElement.prototype, 'offsetParent', 'get').mockImplementation(function parent(this: HTMLElement) { return this.parentElement; });
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function rect(this: HTMLElement) { return this.dataset.uicKeepout ? box(700, 790) : box(0, 800); });
+    const page = (inert: boolean) => <div><div inert={inert}><div data-uic-keepout="bottom" /></div><VoiceDialogue state="listening" rows={SIX} /></div>;
+    const { unmount } = render(page(false));
+    expect(screen.getByTestId('voice-dialogue')).toHaveStyle({ bottom: '108px' });
+    unmount();
+    render(page(true));
+    expect(screen.getByTestId('voice-dialogue').style.bottom).toBe('');
+  });
+
+  it('gives a flush card its frame: the buttons beside the title, after a note when there is one', () => {
+    const pending = { title: 'Let 2 run this?', detail: 'npm test', onConfirm: () => {}, onCancel: () => {} };
+    const { rerender } = render(<VoiceConfirmCard flush pending={pending} />);
+    const before = (a: HTMLElement, b: HTMLElement) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(before(screen.getByRole('button', { name: 'Confirm' }), screen.getByText('npm test'))).toBe(true);
+    rerender(<VoiceConfirmCard flush pending={{ ...pending, noteDefault: 'Yes' }} />);
+    expect(before(screen.getByRole('textbox'), screen.getByRole('button', { name: 'Confirm' }))).toBe(true);
   });
 
   it('has no field to type in, but for what a host puts at its foot', () => {

@@ -149,6 +149,8 @@ export class BubbleField {
   private room = { middle: 0, half: 0, top: 0 };
   private coarse: { canvas: HTMLCanvasElement; context: CanvasRenderingContext2D; image: ImageData; color: string } | null = null;
   mood: BubbleMood = 'hear';
+  /** `calm`: on a band with a ground of its own. No ground is drawn, and the bubbles are small and faint. */
+  constructor(private readonly calm = false) {}
   /** Where the words are: the ground stands high enough behind them and the bubbles stay back. None yet: room for a first line is kept. */
   words: WordsBox | null = null;
 
@@ -161,7 +163,7 @@ export class BubbleField {
     const side = Math.min(width * 0.26, 460) * next() ** 1.2;
     b.x = next() < 0.45 ? next() * width : next() < 0.5 ? side : width - side;
     b.speed = (5 + next() * 5) * (1 + 1.1 * wallAt(b.x, width));
-    b.size = 7 + next() ** 1.5 * 18;
+    b.size = this.calm ? 3 + next() ** 2 * 7 : 7 + next() ** 1.5 * 18;
     b.y = -b.size;
     b.hue = Math.floor(next() * 3);
     b.sway = 5 + next() * 9;
@@ -306,7 +308,7 @@ export class BubbleField {
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.globalAlpha = 1;
     context.clearRect(0, 0, width, height);
-    this.drawGround(context, palette.ground);
+    if (!this.calm) this.drawGround(context, palette.ground);
     const images = palette.hues.map(bubbleStamp);
     for (const b of this.bubbles) {
       const image = images[b.hue];
