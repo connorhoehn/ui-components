@@ -7,6 +7,11 @@ export type {
   ScenarioControlFact,
   ScenarioEventStatus,
 } from './ScenarioControls';
+// The same round while somebody works in it: what they do as it happens, what has been seen of them, and what comes next.
+export { ScenarioDesk } from './ScenarioDesk';
+export type { ScenarioDeskProps } from './ScenarioDesk';
+export { SessionFeed } from './SessionFeed';
+export type { SessionFeedProps, SessionFeedItem, SessionFeedPerson } from './SessionFeed';
 export { SessionTimeline } from './SessionTimeline';
 export type {
   SessionTimelineProps,
