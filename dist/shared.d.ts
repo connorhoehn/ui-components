@@ -1124,6 +1124,10 @@ export declare interface BoardColumnProps {
     'data-testid'?: string;
 }
 
+/** A page with a folded corner: a document, a file. */
+/** An open book: read this. */
+export declare function BookOpenIcon({ size, ...rest }: GlyphProps): JSX.Element;
+
 /** A robot head: an agent at work on a computer. Since 2.411.0. */
 export declare function BotIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
@@ -2039,6 +2043,12 @@ export declare interface ChecklistItem {
     text: string;
     done: boolean;
     pending?: boolean;
+    /** A quiet second line: its state, how it is checked. */
+    note?: ReactNode;
+    /** Between the box and the text: a number, a button. */
+    lead?: ReactNode;
+    /** The row somebody asked for, on a quiet ground. */
+    marked?: boolean;
 }
 
 export declare function ChecklistSection({ title, items, onToggle, onAdd, onEdit, onRemove, onMove, readOnlyReason, emptyLabel, addPlaceholder, first, as, variant, strikeDone, className, 'data-testid': testId, }: ChecklistSectionProps): JSX.Element;
@@ -4095,7 +4105,6 @@ export declare function DocumentAddIcon({ size, ...rest }: GlyphProps): JSX.Elem
 /** "just now", "15m ago", "2h ago", "Yesterday", "3d ago", "Sep 12". */
 export declare function documentAgeLabel(value: string | number | Date | null | undefined, now?: number): string | null;
 
-/** A page with a folded corner: a document, a file. */
 export declare function DocumentIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
 declare interface DocumentInfo {
@@ -5769,6 +5778,9 @@ export declare function getEventCategory(type: string): 'lifecycle' | 'step' | '
  */
 export declare function getEventGlyph(type: string): EventGlyph;
 
+/** A globe: a web page, running. Since 2.575.0. */
+export declare function GlobeIcon({ size, ...rest }: GlyphProps): JSX.Element;
+
 export declare interface GlyphProps extends Omit<SVGProps<SVGSVGElement>, 'children'> {
     /** Rendered size in px. Default 16 — sized for an `IconButton size="sm"`. */
     size?: number;
@@ -6275,7 +6287,7 @@ export declare interface ImageCompareProps {
     'data-testid'?: string;
 }
 
-export declare function ImageFilmstrip({ items, value, defaultValue, onValueChange, caption, aspect, maxThumbs, onMore, label, maxWidth, navigation, showPosition, className, 'data-testid': testId, }: ImageFilmstripProps): JSX.Element | null;
+export declare function ImageFilmstrip({ items, value, defaultValue, onValueChange, caption, aspect, maxThumbs, onMore, label, maxWidth, navigation, showPosition, fill, className, 'data-testid': testId, }: ImageFilmstripProps): JSX.Element | null;
 
 export declare interface ImageFilmstripItem {
     id: string;
@@ -6322,6 +6334,12 @@ export declare interface ImageFilmstripProps {
     navigation?: boolean;
     /** With `navigation`: show the position ("2 of 8") after the label. Default true. */
     showPosition?: boolean;
+    /**
+     * Fill the container's height, for a pane: the picture takes what the strip
+     * leaves, with no frame, no caption and no lightbox. `aspect` and `maxWidth`
+     * do not apply. Since 2.575.0.
+     */
+    fill?: boolean;
     className?: string;
     'data-testid'?: string;
 }
@@ -7294,7 +7312,7 @@ export declare interface LogStreamProps {
     'data-testid'?: string;
 }
 
-export declare function MarkdownView({ markdown, scale, headingOffset, className, 'data-testid': testId }: MarkdownViewProps): JSX.Element;
+export declare function MarkdownView({ markdown, scale, headingOffset, images, className, 'data-testid': testId }: MarkdownViewProps): JSX.Element;
 
 export declare interface MarkdownViewProps {
     markdown: string;
@@ -7317,6 +7335,12 @@ export declare interface MarkdownViewProps {
      * Default `0`.
      */
     headingOffset?: number;
+    /**
+     * False draws no image, only its alt text: fetching one tells its host who
+     * reads, which text by an agent or a stranger must not decide. Default true.
+     * Since 2.575.0.
+     */
+    images?: boolean;
     className?: string;
     'data-testid'?: string;
 }
@@ -9643,6 +9667,9 @@ export declare function readSidePaneRatio(stored: string | null | undefined, bou
 
 /** A curved arrow forward: "redo". Since 2.386.5. */
 export declare function RedoIcon({ size, ...rest }: GlyphProps): JSX.Element;
+
+/** An arrow going round: load it again. Since 2.575.0. */
+export declare function RefreshIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
 export declare type RegisteredLeafSpec = {
     [K in keyof PageSpecLeafKinds]: {

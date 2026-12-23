@@ -115,6 +115,7 @@ demo/src/demos/collaboration/index.tsx           # live cursor/selection overlay
 demo/src/demos/ingest-dashboard/IngestActivityLog.tsx  # per-entry accent color from activity data
 demo/src/demos/node-editor-live/index.tsx        # node x/y positions and computed SVG canvas size
 demo/src/demos/observability-shell/index.tsx     # bar heights from live metric values
+src/components/compute/components/PaneField.tsx  # each pane is placed by its rectangle, in percent of the field
 src/components/compute/components/PaneTreeView.tsx  # split ratio -> flex-basis percentage; the pane geometry IS the state
 src/components/social/ChatAttachment.tsx  # upload progress bar width — a percentage of transferred bytes
 src/components/compute/components/ComputeDock.tsx  # status colour from SHELL_STATUS, pane visibility, and the user-dragged dock height

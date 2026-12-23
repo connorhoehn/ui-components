@@ -131,6 +131,35 @@ export function HistoryIcon({ size = 16, ...rest }: GlyphProps) {
 }
 
 /** A page with a folded corner: a document, a file. */
+/** An open book: read this. */
+export function BookOpenIcon({ size = 16, ...rest }: GlyphProps) {
+  return (
+    <svg {...base(size, rest)}>
+      <path d="M8 4.5C6.6 3.4 4.7 3 2 3v9.2c2.7 0 4.6.4 6 1.5 1.4-1.1 3.3-1.5 6-1.5V3c-2.7 0-4.6.4-6 1.5zM8 4.5v9.2" />
+    </svg>
+  );
+}
+
+/** A globe: a web page, running. Since 2.575.0. */
+export function GlobeIcon({ size = 16, ...rest }: GlyphProps) {
+  return (
+    <svg {...base(size, rest)}>
+      <circle cx="8" cy="8" r="6" />
+      <path d="M2 8h12M8 2c1.8 1.7 2.6 3.7 2.6 6S9.8 12.3 8 14c-1.8-1.7-2.6-3.7-2.6-6S6.2 3.7 8 2z" />
+    </svg>
+  );
+}
+
+/** An arrow going round: load it again. Since 2.575.0. */
+export function RefreshIcon({ size = 16, ...rest }: GlyphProps) {
+  return (
+    <svg {...base(size, rest)}>
+      <path d="M13.2 6.5A5.5 5.5 0 1 0 13.5 8.7" />
+      <path d="M13.5 2.8v3.7H9.8" />
+    </svg>
+  );
+}
+
 export function DocumentIcon({ size = 16, ...rest }: GlyphProps) {
   return (
     <svg {...base(size, rest)}>

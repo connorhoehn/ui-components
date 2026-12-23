@@ -207,6 +207,78 @@ import { ComputerLab } from '@connorhoehn/ui-components/compute';
 <ComputerLab open variant="inline" appearance="workspace" title={null} onClose={() => {}} />
 ```
 
+## A page of agents that is spoken to
+
+`AgentsPage.stories.tsx` is the whole page. `AgentRunProgress` over
+`AgentRunTree criteria={...}` on one side; on the other a lab with
+`paneHeader="compact"`, `terminalTone="graphite"` and `instructionBar={false}`;
+`VoiceOverlay` (`/voice`) as the last child of the `relative` box around both.
+Pass `context` (`['orders-store', 'coordinator']`) to `agentRunPane` and each pane
+says what it belongs to after its state. A criterion's `steps` are what its row
+shows when it is open, and a node's `fact` is what its row says now.
+An agent's `number` is in the tree and on its pane; keep it for the whole run.
+`pulse` and `panePulse` take the same record. An agent that waits carries
+`waiting`, and `onDecide` puts Approve and Reject beside its command.
+
+### The coordinator, and what the agents make
+
+`agentRunPane(coordinator, { events, prompt: true })` as the first pane of a view with
+`arrangement: 'lead'` is the one a person types to; the others are watched. The
+line arrives in `onInstruct` with that `pane`. The lab does not echo it: send an
+event of kind `said`. An instruction is never an approval; that stays `onDecide`.
+
+A node's `outputs` are marks on its row and pane. `onOpenOutput` answers a click:
+
+```tsx
+onOpenOutput={(pane, kind) => setView((v) => openBeside(v, agentOutputPane(nodeOf(pane.id), kind, { load: readReport })))}
+```
+
+Rebuild preview panes from the node on each render, as with `agentRunPane`, so a
+new `version` arrives. For the tree, the selected id is the focused pane's `beside ?? id`.
+
+A page an agent made is untrusted code. In the pane it has a sandbox with scripts
+and no origin, so it reaches no session. What the server must do:
+
+- build `url` from the output's id, and check that the viewer may see the run;
+- put no token in the address;
+- answer with `Content-Security-Policy: sandbox allow-scripts`, for images too (an
+  SVG can hold a script). Only then set `openUrl`: a browser tab has no sandbox of ours;
+- change the address with the version, or answer with `Cache-Control: no-store`.
+
+Keys pressed inside a page stay there. When a voice needs an answer, give
+`VoiceOverlay` a `card`: `VoiceConfirmCard` with the exact `command`, or `VoiceChoiceCard`.
+
+Keep the overlay's words in a component of their own, or memo the lab: a word
+heard should not render the page.
+
+## A lab the host controls
+
+With `view`, the page holds which panes are open, and the lab reports what a
+person does in it through `onViewChange(next, { reason, paneId })`. Nothing is
+read from or written to the saved layout. A pane is a `LabPaneSpec`: its own
+`id`, a computer (or none), a kind, a `subject` (name, state, model, times) and
+its own `events`. So several agents of one machine each get a pane.
+
+```tsx
+import { AgentRunTree, ComputerLab, agentRunPane } from '@connorhoehn/ui-components/compute';
+
+<AgentRunTree nodes={nodes} openIds={view.panes.map((p) => p.id)} selectedId={view.focusedPaneId}
+  onSelect={(node) => setView({ panes: [agentRunPane(node, { events: eventsOf(node.id) })] })} />
+<ComputerLab open variant="inline" appearance="workspace" single onClose={() => {}}
+  view={view} onViewChange={setView} agentLog="results" showUnknownFacts={false} showPaneMode={false} />
+```
+
+- Panes stay mounted while others open, close or cover them, so a terminal
+  keeps its connection. More than two rows scroll. A focus set by the host does
+  not take the keyboard.
+- `events` is read again only when its `id` changes. `agentRunEventSource(id, start)`
+  makes one from `AgentRunEvent`s and drops repeats by `seq`.
+- `agentLog="results"` keeps what each call printed: a failure in the error
+  colour, a finished call shown finished, a command on one line that opens whole.
+- `instructionAccessory`, `instructionText` with `onInstructionTextChange`, and
+  `instructionTarget` (someone with no pane, such as a coordinator) shape the
+  instruction line. `onInstruct` receives the `pane` or the `target`.
+
 ## Exports
 
 ### Components
@@ -214,6 +286,8 @@ import { ComputerLab } from '@connorhoehn/ui-components/compute';
 | Export | Description |
 |--------|-------------|
 | `ComputerLab` | The multiplexer: rail, windows, split panes, broadcast, keyboard |
+| `AgentRunTree` | An agent run as a tree: state, name, task, elapsed, tokens; `narrow` leaves out task and tokens |
+| `agentOutputPane`, `openBeside` | A pane for the pages, images or reports of an agent, and a view with it next to that agent |
 | `LabRail` | The two-section fleet rail (`computers` over `agents`) |
 | `LabChooser` | Fuzzy jump across on-screen panes and the rest of the fleet |
 | `PaneTreeView` | Renders a `PaneNode` tree with draggable, keyboard-nudgeable dividers |

@@ -16,6 +16,11 @@
 
 import type { ReactNode } from 'react';
 import type { Computer } from '../types';
+import type { PaneEventSource } from './agentRun';
+import type { PaneSubject } from './labView';
+
+/** How much of an agent's log a pane keeps. See `ComputerLabProps.agentLog`. */
+export type AgentLogDetail = 'steps' | 'results';
 
 /**
  * A pane's input sink, published by the kind so broadcast can reach it.
@@ -52,6 +57,8 @@ export interface PaneHandle {
    * click — which defeats the point of moving by keyboard at all.
    */
   focus?: () => void;
+  /** Put the keyboard at the pane's prompt. Only a pane with one has this. */
+  prompt?: () => void;
 }
 
 export interface PaneKindContext {
@@ -68,6 +75,20 @@ export interface PaneKindContext {
   registerPane: (handle: PaneHandle | null) => void;
   /** Tell the surface something finished, so the fleet can be re-read. */
   onSettled: () => void;
+  /** The pane's own events, to read in place of the computer's `/tail`. */
+  events?: PaneEventSource | undefined;
+  /** Who the pane is about, when that is not simply its computer. */
+  subject?: PaneSubject | undefined;
+  /** Default `steps`. */
+  log?: AgentLogDetail | undefined;
+  /** Paths, results, measures and flags each in their own colour. */
+  colored?: boolean | undefined;
+  /** The lab says a pane's state and numbers elsewhere: leave out the kind's own bars. */
+  bare?: boolean | undefined;
+  /** False where answers are not typed into the pane. Default true. */
+  reply?: boolean | undefined;
+  /** End the agent's log with a prompt (`LabPaneSpec.prompt`). Default false. */
+  prompt?: boolean | undefined;
 }
 
 /**

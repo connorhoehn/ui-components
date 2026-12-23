@@ -52,7 +52,9 @@ export const TAIL_PANE_KIND: PaneKind = {
   statusMode: 'read-only',
   icon: <ActivityIcon size={14} />,
   title: 'Activity',
-  render: ({ computer, registerPane }) => <TailPane computer={computer} registerPane={registerPane} />,
+  render: ({ computer, registerPane, events, log, colored, bare }) => (
+    <TailPane computer={computer} registerPane={registerPane} events={events} log={log} colored={colored} bare={bare} />
+  ),
 };
 
 /**
@@ -66,7 +68,7 @@ export const LOGS_PANE_KIND: PaneKind = {
   description: 'Follow this computer’s output as log lines. Pause, filter and search. Costs no shell slot.',
   statusMode: 'read-only',
   icon: <DocumentIcon size={14} />,
-  render: ({ computer, registerPane }) => <LogsPane computer={computer} registerPane={registerPane} />,
+  render: ({ computer, registerPane, events, log }) => <LogsPane computer={computer} registerPane={registerPane} events={events} log={log} />,
 };
 
 /**
@@ -80,7 +82,12 @@ export const AGENT_PANE_KIND: PaneKind = {
   description: 'Watch the agent’s current run step by step. Costs no shell slot.',
   statusMode: 'watching',
   icon: <BotIcon size={14} />,
-  render: ({ computer, registerPane }) => <AgentPane computer={computer} registerPane={registerPane} />,
+  render: ({ computer, registerPane, events, log, subject, paneId, colored, bare, reply, prompt }) => (
+    <AgentPane
+      computer={computer} registerPane={registerPane} events={events} log={log} subject={subject} paneId={paneId}
+      colored={colored} bare={bare} reply={reply} prompt={prompt}
+    />
+  ),
 };
 
 /**

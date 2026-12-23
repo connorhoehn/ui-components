@@ -59,6 +59,8 @@ export interface VoicePending {
   requestId?: string | number;
   /** One line of text, or a list of lines (an estimate, the fields a create will set). */
   detail?: string | string[];
+  /** The exact command that will run, whole, in the code face under the detail. Since 2.575.0. */
+  command?: string;
   /** A muted one-line note under Confirm / Cancel ("Say yes to confirm"). */
   hint?: string;
   /** With `fields` set, an approve / reject toggle and a note input show. */

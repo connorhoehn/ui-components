@@ -16,8 +16,21 @@ export type { ComputeClient, ComputeClientOptions, CreateComputerInput, StreamEv
 // Computer Lab
 export { ComputerLab } from './components/ComputerLab';
 export type {
-  ComputerLabProps, LabInstruction, LabInstructionOutcome, LabInstructionScope,
+  ComputerLabProps, LabInstruction, LabInstructionOutcome, LabInstructionScope, LabInstructionTarget,
 } from './components/ComputerLab';
+
+// The lab's layout held by a host, and panes for the agents of a run
+export { agentRunPane, agentOutputPane, openBeside } from './lib/labView';
+export type { LabView, LabViewChange, LabPaneSpec, LabArrangement, PaneSubject, PanePreview } from './lib/labView';
+export {
+  agentRunEventSource, agentRunFrame, agentRunRows, formatAgentElapsed, formatAgentTokens, agentElapsedMs,
+} from './lib/agentRun';
+export type {
+  AgentRunNode, AgentRunNodeKind, AgentRunState, AgentRunEvent, AgentRunEventSink, AgentRunRow, PaneEventSource, PaneEventSink,
+  AgentCriterion, AgentCriterionStep, AgentOutput, AgentOutputKind, AgentPulse, AgentStepId, AgentWaiting,
+} from './lib/agentRun';
+export { AgentRunTree } from './components/AgentRunTree';
+export type { AgentRunTreeProps } from './components/AgentRunTree';
 export { ComputerWorkspace } from './components/ComputerWorkspace';
 export type { ComputerWorkspaceProps, ComputerWorkspaceSize } from './components/ComputerWorkspace';
 export { LabFleetRail, groupQuickLine } from './components/LabFleetRail';
@@ -61,6 +74,8 @@ export { ShellTerminal } from './components/ShellTerminal';
 export type { ShellTerminalProps, ShellTerminalHandle } from './components/ShellTerminal';
 export { TailPane } from './components/TailPane';
 export type { TailPaneProps } from './components/TailPane';
+export { AgentRunProgress } from './components/AgentRunProgress';
+export type { AgentRunProgressProps } from './components/AgentRunProgress';
 
 // Hooks
 export { useComputeFleet } from './hooks/useComputeFleet';
@@ -68,7 +83,7 @@ export type { UseComputeFleetOptions, UseComputeFleetResult } from './hooks/useC
 export {
   useComputeTask, summarizeTool, parsePlan, toolStep, gateStep, deliveryStep,
 } from './hooks/useComputeTask';
-export { useComputeTail, reduceTailFrame } from './hooks/useComputeTail';
+export { useComputeTail, reduceTailFrame, appendTailFrame } from './hooks/useComputeTail';
 export {
   useComputeProjects, useProjectRollups, rollUpProjects, formatTokens,
   UNASSIGNED_PROJECT_ID,
@@ -78,10 +93,10 @@ export type {
 } from './hooks/useComputeProjects';
 export type { UseComputeTailOptions, UseComputeTailResult } from './hooks/useComputeTail';
 export type {
-  UseComputeTaskOptions, UseComputeTaskResult, TaskStep, TaskStepKind, PlanItem, GateRefusal, RunDelivery,
+  UseComputeTaskOptions, UseComputeTaskResult, TaskStep, TaskStepKind, ToolOutcome, PlanItem, GateRefusal, RunDelivery,
 } from './hooks/useComputeTask';
 export { useLabLayout } from './hooks/useLabLayout';
-export type { UseLabLayoutResult, LabWindow } from './hooks/useLabLayout';
+export type { UseLabLayoutResult, LabWindow, LabLayoutControl } from './hooks/useLabLayout';
 
 // Pane tree
 export {
@@ -101,10 +116,12 @@ export type { KeyBinding, LabCommand, LeaderConfig } from './lib/keymap';
 // Pane kinds — the open registry that decides what a pane can be. Register
 // alongside the built-ins to add a kind of your own.
 export { resolveKind, nextKind, quotaUsage, kindsFor, defaultKindFor } from './lib/paneKinds';
-export type { PaneKind, PaneKindContext, PaneKindRegistry, PaneHandle, PaneInput, PaneQuota } from './lib/paneKinds';
+export type { PaneKind, PaneKindContext, PaneKindRegistry, PaneHandle, PaneInput, PaneQuota, AgentLogDetail } from './lib/paneKinds';
 export {
   DEFAULT_PANE_KINDS, SHELL_PANE_KIND, TAIL_PANE_KIND, LOGS_PANE_KIND, AGENT_PANE_KIND,
 } from './components/defaultPaneKinds';
+
+export { PREVIEW_PANE_KIND } from './components/PreviewPane';
 
 export { CommandOutputPane } from './components/CommandOutputPane';
 export type { CommandOutputPaneProps } from './components/CommandOutputPane';

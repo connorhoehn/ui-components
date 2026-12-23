@@ -117,6 +117,12 @@ export interface ShellTerminalProps {
   className?: string;
 }
 
+/** The names of xterm's colours a tone may set; black and white stay xterm's. */
+const ANSI = [
+  'red', 'green', 'yellow', 'blue', 'magenta', 'cyan',
+  'brightBlack', 'brightRed', 'brightGreen', 'brightYellow', 'brightBlue', 'brightMagenta', 'brightCyan',
+] as const;
+
 /**
  * Read the terminal palette out of the theme.
  *
@@ -161,6 +167,8 @@ function themePalette(override?: string, from?: Element | null): Record<string, 
     foreground: token('--color-terminal-fg', fallback.foreground),
     cursor: token('--color-terminal-cursor', fallback.cursor),
     selectionBackground: token('--color-terminal-selection', fallback.selectionBackground),
+    // A tone that names the sixteen colours has them; without, xterm's own.
+    ...Object.fromEntries(ANSI.map((name) => [name, token(`--color-terminal-ansi-${name.toLowerCase()}`, '')]).filter(([, value]) => value)),
   };
 }
 

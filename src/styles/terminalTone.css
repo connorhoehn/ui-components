@@ -1,0 +1,111 @@
+/* ===========================================================================
+   Graphite terminals (2.574.0): dark grey in the light AND the dark theme.
+   ===========================================================================
+   `ComputerLab terminalTone="graphite"` puts the attribute on a pane. The code
+   family is re-pointed here, below the lab's own `app` remap, and the surface
+   roles follow it so that a chip or a full header inside reads on the same
+   ground. Every ink is at least 4.5:1 on `--color-code-surface`, the lightest
+   ground text stands on.
+   =========================================================================== */
+[data-terminal-tone="graphite"] {
+  color-scheme: dark;
+  --color-code-bg: #3e4146;
+  --color-code-panel: #474a4e;
+  --color-code-surface: #4c4e53;
+  --color-code-border: #575a5e;
+  --color-code-raised: #5b5e62;
+  --color-code-text: #d5d8dc;
+  --color-code-subtle: #c0c4ca;
+  --color-code-comment: #bec1c8;
+  --color-code-muted: #bec1c8;
+  --color-code-red: #ecb2b4;
+  --color-code-green: #9fcca6;
+  --color-code-blue: #a8c3e7;
+  --color-code-yellow: #dcc88c;
+  --color-code-peach: #eac19d;
+  --color-code-mauve: #cdbbe5;
+  --color-terminal-bg: var(--color-code-bg);
+  --color-terminal-fg: var(--color-code-text);
+  --color-terminal-cursor: var(--color-code-green);
+  --color-terminal-selection: #505a6e;
+  /* A shell's own colours: xterm's green and blue are too dark on this grey. */
+  --color-terminal-ansi-red: var(--color-code-red);
+  --color-terminal-ansi-green: var(--color-code-green);
+  --color-terminal-ansi-yellow: var(--color-code-yellow);
+  --color-terminal-ansi-blue: var(--color-code-blue);
+  --color-terminal-ansi-magenta: var(--color-code-mauve);
+  --color-terminal-ansi-brightblack: var(--color-code-comment);
+  --color-terminal-ansi-brightred: var(--color-code-red);
+  --color-terminal-ansi-brightgreen: var(--color-code-green);
+  --color-terminal-ansi-brightyellow: var(--color-code-yellow);
+  --color-terminal-ansi-brightblue: var(--color-code-blue);
+  --color-terminal-ansi-brightmagenta: var(--color-code-mauve);
+  --color-terminal-ansi-cyan: #9ccdd2;
+  --color-terminal-ansi-brightcyan: #9ccdd2;
+  --color-surface: var(--color-code-bg);
+  --color-surface-hover: var(--color-code-surface);
+  --color-border: var(--color-code-border);
+  --color-text-primary: var(--color-code-text);
+  --color-text-secondary: var(--color-code-subtle);
+  --color-text-tertiary: var(--color-code-comment);
+}
+/* A log that is working draws a sky of its own; on graphite the grey stays. */
+[data-lab-chrome] section[data-terminal-tone="graphite"] .uic-rising-particles {
+  background: none;
+  filter: opacity(0.35);
+}
+
+/* An agent's pulse: once for news, opacity alone, so the text under it is
+   composited and not drawn again. */
+.uic-agent-pulse {
+  opacity: 0;
+  animation: uic-agent-pulse 900ms ease-out;
+  background: color-mix(in srgb, var(--uic-pulse) var(--uic-pulse-fill, 12%), transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--uic-pulse) var(--uic-pulse-ring, 65%), transparent);
+}
+.uic-agent-pulse[data-pulse="message"] { --uic-pulse: var(--color-primary); }
+.uic-agent-pulse[data-pulse="activity"] { --uic-pulse: #9ca3af; --uic-pulse-fill: 6%; --uic-pulse-ring: 32%; }
+/* Waiting: one swell as it starts, then a thin amber edge that stays and stands still. */
+.uic-agent-pulse[data-pulse="stuck"] {
+  --uic-pulse: var(--color-warning);
+  --uic-pulse-ring: 55%;
+  opacity: 1;
+  background: none;
+  animation: uic-agent-pulse-start 1600ms ease-out;
+}
+@keyframes uic-agent-pulse {
+  0%   { opacity: 0; }
+  18%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes uic-agent-pulse-start {
+  0%   { opacity: 0; background: color-mix(in srgb, var(--uic-pulse) 8%, transparent); }
+  35%  { opacity: 1; background: color-mix(in srgb, var(--uic-pulse) 8%, transparent); }
+  100% { background: transparent; }
+}
+/* Less motion: a ring that is there for a second and gone; it stays while a person is waited for. */
+@media (prefers-reduced-motion: reduce) {
+  .uic-agent-pulse,
+  .uic-agent-pulse[data-pulse="stuck"] {
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--uic-pulse);
+    animation: uic-agent-ring 1s step-end;
+  }
+  .uic-agent-pulse[data-pulse="stuck"] { opacity: 1; animation: none; }
+}
+@keyframes uic-agent-ring {
+  0%   { opacity: 1; }
+  100% { opacity: 0; }
+}
+/* In the tree a message is news like any other: grey. Amber stays. */
+.uic-agent-pulse-quiet[data-pulse="message"] { --uic-pulse: #9ca3af; --uic-pulse-fill: 8%; --uic-pulse-ring: 36%; }
+/* What an agent made, just added: one quiet swell behind its mark. */
+.uic-agent-output[data-new] { animation: uic-agent-output 1800ms ease-in-out 1; }
+@keyframes uic-agent-output {
+  0%, 100% { background: transparent; box-shadow: 0 0 0 2px transparent; }
+  35%      { background: color-mix(in srgb, currentColor 26%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 26%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .uic-agent-output[data-new] { animation: none; } }
+.uic-agent-breath { animation: uic-agent-breath 3.2s ease-in-out infinite; }
+@keyframes uic-agent-breath { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .uic-agent-breath { animation: none; } }

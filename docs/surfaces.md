@@ -53,7 +53,8 @@ import '@connorhoehn/ui-components/styles.css';
 | `/sheet` | `SheetGrid`, a spreadsheet of free cells in typed columns (keyboard, Excel copy and paste, formulas, sort, filter, peers' cursors, 5,000 rows), with its types; controlled, no store and no realtime import | **In-flux** — first release |
 | `/pipelines` | Pipeline editor, canvas, runs, approvals, LLM nodes, DLQ | **Stable — API frozen** 2026-06-10 (hub #1062) |
 | `/agents` | AG-UI v0.1.x streaming chat, reasoning blocks, A2A flow canvas | **Stable API** (AG-UI v0.1.x types frozen 2026-06-06) |
-| `/compute` | Computer Lab — a tmux-style tiling workspace over AgentCore microVM sessions: pane-kind registry, `ShellTerminal` (xterm.js, optional peer dep), fleet/tail/task hooks, `ComputeClient` transport seam, project cost centres | **In-flux** — transport seam settled, pane-kind registry open by design |
+| `/compute` | Computer Lab — a tmux-style tiling workspace over AgentCore microVM sessions: pane-kind registry, `ShellTerminal` (xterm.js, optional peer dep), fleet/tail/task hooks, `ComputeClient` transport seam, project cost centres; a lab whose panes the host holds (`view`), one per agent, and `AgentRunTree` | **In-flux** — transport seam settled, pane-kind registry open by design |
+| `/voice` | The voice assistant's stage and bar, `VoiceWave` (dots along a moving wave that follow a voice) and `VoiceHoldButton` (hold to talk, by pointer or keyboard) | **In-flux** |
 | `/observability` | Dashboard, events, metrics, node pages | **In-flux** — graduation-prepped v2.72.0; freezes when a real consumer and the distributed-core `ClusterDashboard` type exist |
 | `/ingest` | Data-ingest UI primitives | **In-flux** |
 

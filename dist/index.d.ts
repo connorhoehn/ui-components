@@ -2624,6 +2624,10 @@ export declare interface BoardColumnProps {
     'data-testid'?: string;
 }
 
+/** A page with a folded corner: a document, a file. */
+/** An open book: read this. */
+export declare function BookOpenIcon({ size, ...rest }: GlyphProps): JSX.Element;
+
 export declare function BooleanEditorRenderer(props: SectionRendererProps): JSX.Element;
 
 export declare const booleanFieldType: FieldTypeDefinition;
@@ -5880,6 +5884,12 @@ export declare interface ChecklistItem {
     text: string;
     done: boolean;
     pending?: boolean;
+    /** A quiet second line: its state, how it is checked. */
+    note?: ReactNode;
+    /** Between the box and the text: a number, a button. */
+    lead?: ReactNode;
+    /** The row somebody asked for, on a quiet ground. */
+    marked?: boolean;
 }
 
 export declare function ChecklistReaderRenderer({ section, fragment, ydoc, provider, onUpdateItem, onNavigateToEditor, extensions, editorComponent, }: SectionRendererProps): JSX.Element;
@@ -10575,7 +10585,6 @@ export declare interface DocumentData {
     sections: Section[];
 }
 
-/** A page with a folded corner: a document, a file. */
 export declare function DocumentIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
 declare interface DocumentInfo {
@@ -13162,6 +13171,9 @@ export declare function getRenderer(sectionType: string | null | undefined, view
  */
 export declare function getRunAuditLog(pipelineId: string, runId: string, filters?: AuditFilters): Promise<AuditPage>;
 
+/** A globe: a web page, running. Since 2.575.0. */
+export declare function GlobeIcon({ size, ...rest }: GlyphProps): JSX.Element;
+
 export declare interface GlyphProps extends Omit<SVGProps<SVGSVGElement>, 'children'> {
     /** Rendered size in px. Default 16 — sized for an `IconButton size="sm"`. */
     size?: number;
@@ -14723,7 +14735,7 @@ export declare interface ImageEditPromptNodeData {
     model?: string;
 }
 
-export declare function ImageFilmstrip({ items, value, defaultValue, onValueChange, caption, aspect, maxThumbs, onMore, label, maxWidth, navigation, showPosition, className, 'data-testid': testId, }: ImageFilmstripProps): JSX.Element | null;
+export declare function ImageFilmstrip({ items, value, defaultValue, onValueChange, caption, aspect, maxThumbs, onMore, label, maxWidth, navigation, showPosition, fill, className, 'data-testid': testId, }: ImageFilmstripProps): JSX.Element | null;
 
 export declare interface ImageFilmstripItem {
     id: string;
@@ -14770,6 +14782,12 @@ export declare interface ImageFilmstripProps {
     navigation?: boolean;
     /** With `navigation`: show the position ("2 of 8") after the label. Default true. */
     showPosition?: boolean;
+    /**
+     * Fill the container's height, for a pane: the picture takes what the strip
+     * leaves, with no frame, no caption and no lightbox. `aspect` and `maxWidth`
+     * do not apply. Since 2.575.0.
+     */
+    fill?: boolean;
     className?: string;
     'data-testid'?: string;
 }
@@ -16564,7 +16582,7 @@ export declare interface MappingRule {
 
 export declare function mapStatusToDecision(status: string): ApprovalDecision | null;
 
-export declare function MarkdownView({ markdown, scale, headingOffset, className, 'data-testid': testId }: MarkdownViewProps): JSX.Element;
+export declare function MarkdownView({ markdown, scale, headingOffset, images, className, 'data-testid': testId }: MarkdownViewProps): JSX.Element;
 
 export declare interface MarkdownViewProps {
     markdown: string;
@@ -16587,6 +16605,12 @@ export declare interface MarkdownViewProps {
      * Default `0`.
      */
     headingOffset?: number;
+    /**
+     * False draws no image, only its alt text: fetching one tells its host who
+     * reads, which text by an agent or a stranger must not decide. Default true.
+     * Since 2.575.0.
+     */
+    images?: boolean;
     className?: string;
     'data-testid'?: string;
 }
@@ -23007,6 +23031,9 @@ export declare function redriveDLQEntries(ids: string[], options?: {
     resetAttempts?: boolean;
     preview?: boolean;
 }): Promise<DLQRedriveResponse>;
+
+/** An arrow going round: load it again. Since 2.575.0. */
+export declare function RefreshIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
 export declare type RegisteredLeafSpec = {
     [K in keyof PageSpecLeafKinds]: {

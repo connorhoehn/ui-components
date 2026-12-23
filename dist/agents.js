@@ -1,9 +1,10 @@
 import { f as e } from "./Button-CNs6s-fA.js";
-import { s as t } from "./Icons-DlKPtH0n.js";
-import { t as n } from "./Banner-DX3rRXo4.js";
-import { c as r, i, s as a } from "./EstimateRow-CQdTu5nW.js";
-import { t as o } from "./Input-CGBClXJ7.js";
-import { n as s } from "./Avatar-DbK3VfHy.js";
+import { c as t } from "./Icons-189DcrPS.js";
+import { t as n } from "./Banner-D4D3oJmY.js";
+import { t as r } from "./MarkdownView-sFXCkgue.js";
+import { t as i } from "./Input-CGBClXJ7.js";
+import { n as a } from "./Avatar-DbK3VfHy.js";
+import { i as o, s } from "./EstimateRow-DJ0DYcT0.js";
 /* empty css               */
 import { t as c } from "./TraceTimeline-iyDePJCL.js";
 import { createContext as l, useCallback as u, useContext as d, useEffect as f, useId as p, useMemo as m, useRef as h, useState as g } from "react";
@@ -1278,17 +1279,17 @@ var _e = {
 	}
 };
 function ve({ toolCall: t, summary: n, className: r }) {
-	let [a, o] = g(!1), s = p(), c = t.endedAt == null ? null : t.endedAt - t.startedAt, l = _e[t.refusal === void 0 ? t.status : "refused"], u = t.refusal ?? t.failure;
+	let [i, a] = g(!1), s = p(), c = t.endedAt == null ? null : t.endedAt - t.startedAt, l = _e[t.refusal === void 0 ? t.status : "refused"], u = t.refusal ?? t.failure;
 	return /* @__PURE__ */ y("div", {
 		className: e("border rounded text-xs overflow-hidden", l.box, r),
 		children: [
 			/* @__PURE__ */ y("button", {
 				"data-ui-part": "",
 				type: "button",
-				"aria-expanded": a,
-				"aria-controls": a ? s : void 0,
+				"aria-expanded": i,
+				"aria-controls": i ? s : void 0,
 				className: "flex items-center gap-2 w-full px-2 py-1.5 text-left hover:bg-surface-hover/50 transition-colors",
-				onClick: () => o(!a),
+				onClick: () => a(!i),
 				children: [
 					/* @__PURE__ */ v("span", {
 						role: "img",
@@ -1303,12 +1304,12 @@ function ve({ toolCall: t, summary: n, className: r }) {
 					}),
 					c != null && /* @__PURE__ */ v("span", {
 						className: "text-text-tertiary ml-auto shrink-0 tabular-nums",
-						children: c < 1e3 ? `${c}ms` : i(c)
+						children: c < 1e3 ? `${c}ms` : o(c)
 					}),
 					/* @__PURE__ */ v("span", {
 						"aria-hidden": "true",
 						className: e("text-text-tertiary shrink-0", c == null && "ml-auto"),
-						children: a ? "▾" : "▸"
+						children: i ? "▾" : "▸"
 					})
 				]
 			}),
@@ -1316,7 +1317,7 @@ function ve({ toolCall: t, summary: n, className: r }) {
 				className: "m-0 pb-1.5 pl-7 pr-2 text-text-secondary",
 				children: u
 			}),
-			a && /* @__PURE__ */ y("div", {
+			i && /* @__PURE__ */ y("div", {
 				id: s,
 				className: "px-2 pb-2 space-y-1 border-t border-border-subtle font-mono",
 				children: [
@@ -1399,7 +1400,7 @@ function Se({ reasoning: t, isStreaming: n = !1, defaultOpen: r = !1, className:
 }
 //#endregion
 //#region src/components/agents/components/StreamingChatPanel.tsx
-var Ce = 28, we = "mt-1 py-2 px-3 text-sm text-text-primary leading-normal break-words", Te = ({ text: t, more: n }) => /* @__PURE__ */ y(_, { children: [/* @__PURE__ */ v(a, {
+var Ce = 28, we = "mt-1 py-2 px-3 text-sm text-text-primary leading-normal break-words", Te = ({ text: t, more: n }) => /* @__PURE__ */ y(_, { children: [/* @__PURE__ */ v(r, {
 	scale: "sm",
 	className: e("[&>*:last-child]:mb-0", n && "inline [&>p:last-child]:inline"),
 	markdown: t
@@ -1407,7 +1408,7 @@ var Ce = 28, we = "mt-1 py-2 px-3 text-sm text-text-primary leading-normal break
 	className: "inline-block animate-pulse ml-0.5 text-info-fg",
 	children: "▊"
 })] }), Ee = 48;
-function De({ messages: n, isStreaming: i, streamingText: a = "", activeToolCalls: o = [], error: c, onSend: l, onCancel: u, placeholder: d = "Send a message to the agent...", title: p = "Agent Chat", agentName: _ = "Agent", personName: b = "You", fill: x = !1, aboveComposer: S, describeToolCall: C, className: w }) {
+function De({ messages: n, isStreaming: r, streamingText: i = "", activeToolCalls: o = [], error: c, onSend: l, onCancel: u, placeholder: d = "Send a message to the agent...", title: p = "Agent Chat", agentName: _ = "Agent", personName: b = "You", fill: x = !1, aboveComposer: S, describeToolCall: C, className: w }) {
 	let [T, E] = g(""), D = h(null), O = h(null), k = m(() => new Set(n.flatMap((e) => e.toolCalls.map((e) => e.id))), [n]), A = m(() => o.filter((e) => !k.has(e.id)), [o, k]), j = h(!0), M = () => {
 		let e = D.current;
 		e && (j.current = e.scrollHeight - e.scrollTop - e.clientHeight < Ee);
@@ -1417,17 +1418,17 @@ function De({ messages: n, isStreaming: i, streamingText: a = "", activeToolCall
 	}, [
 		n,
 		o,
-		a
+		i
 	]);
 	let N = h(!1);
 	f(() => {
-		i || !N.current || (N.current = !1, document.activeElement === document.body && O.current?.querySelector("textarea")?.focus());
-	}, [i]);
+		r || !N.current || (N.current = !1, document.activeElement === document.body && O.current?.querySelector("textarea")?.focus());
+	}, [r]);
 	function P() {
 		let e = T.trim();
-		!e || i || !l || (j.current = !0, N.current = !0, l(e), E(""));
+		!e || r || !l || (j.current = !0, N.current = !0, l(e), E(""));
 	}
-	let F = /* @__PURE__ */ v(s, {
+	let F = /* @__PURE__ */ v(a, {
 		name: _,
 		icon: /* @__PURE__ */ v(t, {}),
 		tone: "accent",
@@ -1448,7 +1449,7 @@ function De({ messages: n, isStreaming: i, streamingText: a = "", activeToolCall
 				children: [/* @__PURE__ */ v("span", {
 					className: "font-semibold text-sm text-text-primary",
 					children: p
-				}), i && /* @__PURE__ */ y("span", {
+				}), r && /* @__PURE__ */ y("span", {
 					className: "flex items-center gap-1.5 text-xs text-info-fg",
 					children: [/* @__PURE__ */ v("span", { className: "w-1.5 h-1.5 rounded-full bg-info animate-pulse" }), "Streaming"]
 				})]
@@ -1458,18 +1459,18 @@ function De({ messages: n, isStreaming: i, streamingText: a = "", activeToolCall
 				onScroll: M,
 				className: e("flex-1 overflow-y-auto p-4 flex flex-col gap-4", x ? "min-h-0" : "min-h-[300px] max-h-[500px]"),
 				children: [
-					n.length === 0 && !i && /* @__PURE__ */ v("div", {
+					n.length === 0 && !r && /* @__PURE__ */ v("div", {
 						className: "text-sm text-text-tertiary text-center mt-[60px]",
 						children: "Messages will appear here as you interact with the agent..."
 					}),
-					n.map((t, r) => {
-						let a = t.role === "user", o = I(t), c = n[r - 1], l = !!c && c.role === "user" === a && I(c) === o;
+					n.map((t, i) => {
+						let o = t.role === "user", s = I(t), c = n[i - 1], l = !!c && c.role === "user" === o && I(c) === s;
 						return /* @__PURE__ */ y("div", {
 							className: e("flex gap-2.5", l && "-mt-2"),
 							children: [/* @__PURE__ */ v("div", {
 								className: "w-7 shrink-0",
-								children: !l && (a ? /* @__PURE__ */ v(s, {
-									name: o,
+								children: !l && (o ? /* @__PURE__ */ v(a, {
+									name: s,
 									size: Ce,
 									showTitle: !1
 								}) : F)
@@ -1478,16 +1479,16 @@ function De({ messages: n, isStreaming: i, streamingText: a = "", activeToolCall
 								children: [
 									!l && /* @__PURE__ */ v("div", {
 										className: "font-semibold text-xs leading-7 text-text-primary",
-										children: o
+										children: s
 									}),
 									t.role === "assistant" && t.reasoning && /* @__PURE__ */ v(Se, {
 										reasoning: t.reasoning,
-										isStreaming: t.isStreaming && i,
+										isStreaming: t.isStreaming && r,
 										defaultOpen: !1
 									}),
 									(t.content || t.isStreaming) && /* @__PURE__ */ v("div", {
-										className: e(we, l && "mt-0", a ? "whitespace-pre-wrap bg-primary-bg rounded-[12px_4px_12px_12px]" : "bg-surface-hover rounded-[4px_12px_12px_12px]"),
-										children: a ? t.content : /* @__PURE__ */ v(Te, {
+										className: e(we, l && "mt-0", o ? "whitespace-pre-wrap bg-primary-bg rounded-[12px_4px_12px_12px]" : "bg-surface-hover rounded-[4px_12px_12px_12px]"),
+										children: o ? t.content : /* @__PURE__ */ v(Te, {
 											text: t.content,
 											more: !!t.isStreaming
 										})
@@ -1504,17 +1505,17 @@ function De({ messages: n, isStreaming: i, streamingText: a = "", activeToolCall
 							children: L(A)
 						})]
 					}),
-					a && !n.some((e) => e.isStreaming) && /* @__PURE__ */ y("div", {
+					i && !n.some((e) => e.isStreaming) && /* @__PURE__ */ y("div", {
 						className: "flex gap-2.5",
 						children: [F, /* @__PURE__ */ v("div", {
 							className: e(we, "flex-1 bg-surface-hover rounded-[4px_12px_12px_12px]"),
 							children: /* @__PURE__ */ v(Te, {
-								text: a,
+								text: i,
 								more: !0
 							})
 						})]
 					}),
-					i && o.length === 0 && !a && n.length > 0 && !n[n.length - 1]?.isStreaming && /* @__PURE__ */ y("div", {
+					r && o.length === 0 && !i && n.length > 0 && !n[n.length - 1]?.isStreaming && /* @__PURE__ */ y("div", {
 						className: "flex items-center gap-2 py-1",
 						children: [/* @__PURE__ */ y("div", {
 							className: "flex gap-[3px] py-1.5 px-3 bg-surface-hover rounded-xl",
@@ -1541,14 +1542,14 @@ function De({ messages: n, isStreaming: i, streamingText: a = "", activeToolCall
 			}),
 			l && /* @__PURE__ */ v("div", {
 				ref: O,
-				children: /* @__PURE__ */ v(r, {
+				children: /* @__PURE__ */ v(s, {
 					multiline: !0,
 					value: T,
 					onChange: E,
 					onSubmit: P,
-					onStop: i ? u : void 0,
-					disabled: i,
-					placeholder: i ? "Waiting for response..." : d,
+					onStop: r ? u : void 0,
+					disabled: r,
+					placeholder: r ? "Waiting for response..." : d,
 					submitLabel: "Send"
 				})
 			})
@@ -1817,7 +1818,7 @@ var Ne = [
 	"offline",
 	"deploying"
 ];
-function Pe({ agents: t, metricsById: n, filters: r = Ne, selectedId: i = null, onSelect: a, emptyMessage: s = "No agents match your filter.", className: c }) {
+function Pe({ agents: t, metricsById: n, filters: r = Ne, selectedId: a = null, onSelect: o, emptyMessage: s = "No agents match your filter.", className: c }) {
 	let [l, u] = g(""), [d, f] = g(null), p = m(() => {
 		let e = l.trim().toLowerCase();
 		return t.filter((t) => d && t.status !== d ? !1 : !e || t.name.toLowerCase().includes(e) || t.id.toLowerCase().includes(e) || (t.description?.toLowerCase().includes(e) ?? !1));
@@ -1830,7 +1831,7 @@ function Pe({ agents: t, metricsById: n, filters: r = Ne, selectedId: i = null, 
 		className: e("flex flex-col gap-3", c),
 		children: [/* @__PURE__ */ y("div", {
 			className: "flex flex-col gap-2 sm:flex-row sm:items-center",
-			children: [/* @__PURE__ */ v(o, {
+			children: [/* @__PURE__ */ v(i, {
 				type: "search",
 				value: l,
 				onChange: (e) => u(e.target.value),
@@ -1864,8 +1865,8 @@ function Pe({ agents: t, metricsById: n, filters: r = Ne, selectedId: i = null, 
 			children: p.map((e) => /* @__PURE__ */ v(F, {
 				agent: e,
 				metrics: n?.[e.id],
-				selected: i === e.id,
-				onClick: a ? () => a(e) : void 0
+				selected: a === e.id,
+				onClick: o ? () => o(e) : void 0
 			}, e.id))
 		})]
 	});
@@ -2014,7 +2015,7 @@ function ze(e) {
 //#endregion
 //#region src/components/agents/components/MemoryInspector.tsx
 function Be({ entries: t, className: n, onDelete: r }) {
-	let [i, a] = g("all"), [s, c] = g(""), l = t.filter((e) => !(i !== "all" && e.scope !== i || s && !e.key.toLowerCase().includes(s.toLowerCase()) && !e.value.toLowerCase().includes(s.toLowerCase()))), u = t.filter((e) => e.scope === "session").length, d = t.filter((e) => e.scope === "long-term").length;
+	let [a, o] = g("all"), [s, c] = g(""), l = t.filter((e) => !(a !== "all" && e.scope !== a || s && !e.key.toLowerCase().includes(s.toLowerCase()) && !e.value.toLowerCase().includes(s.toLowerCase()))), u = t.filter((e) => e.scope === "session").length, d = t.filter((e) => e.scope === "long-term").length;
 	return /* @__PURE__ */ y("div", {
 		className: e("border border-border rounded-lg overflow-hidden bg-surface", n),
 		children: [
@@ -2035,7 +2036,7 @@ function Be({ entries: t, className: n, onDelete: r }) {
 			}),
 			/* @__PURE__ */ y("div", {
 				className: "flex items-center gap-2 px-3 py-2 border-b border-border-subtle",
-				children: [/* @__PURE__ */ v(o, {
+				children: [/* @__PURE__ */ v(i, {
 					"aria-label": "Search keys/values",
 					size: "sm",
 					value: s,
@@ -2050,8 +2051,8 @@ function Be({ entries: t, className: n, onDelete: r }) {
 						"long-term"
 					].map((t) => /* @__PURE__ */ v("button", {
 						"data-ui-part": "",
-						className: e("px-2 py-0.5 transition-colors", i === t ? "bg-info text-white" : "text-neutral hover:bg-surface-hover"),
-						onClick: () => a(t),
+						className: e("px-2 py-0.5 transition-colors", a === t ? "bg-info text-white" : "text-neutral hover:bg-surface-hover"),
+						onClick: () => o(t),
 						children: t
 					}, t))
 				})]

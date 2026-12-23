@@ -1,7 +1,7 @@
 import { f as e, n as t } from "./Button-CNs6s-fA.js";
 import { n } from "./Text-CNzUNZwm.js";
 import { t as r } from "./IconButton-DBa7thdk.js";
-import { m as i, ot as a, q as o } from "./Icons-DlKPtH0n.js";
+import { Y as i, ct as a, h as o } from "./Icons-189DcrPS.js";
 import { i as s, n as c, t as l } from "./Toolbar-HDtIb8XR.js";
 import { t as ee } from "./ErrorState-B40eqNYZ.js";
 import { t as te } from "./LoadingState-C5N6X2jX.js";
@@ -153,7 +153,7 @@ function C({ src: v, data: y, withCredentials: C, workerSrc: w, title: T = "Docu
 						/* @__PURE__ */ m(r, {
 							"aria-label": "Previous page",
 							size: "sm",
-							icon: /* @__PURE__ */ m(i, { dir: "left" }),
+							icon: /* @__PURE__ */ m(o, { dir: "left" }),
 							disabled: !Y || L <= 1,
 							onClick: () => Z(L - 1)
 						}),
@@ -168,7 +168,7 @@ function C({ src: v, data: y, withCredentials: C, workerSrc: w, title: T = "Docu
 						/* @__PURE__ */ m(r, {
 							"aria-label": "Next page",
 							size: "sm",
-							icon: /* @__PURE__ */ m(i, { dir: "right" }),
+							icon: /* @__PURE__ */ m(o, { dir: "right" }),
 							disabled: !Y || L >= X,
 							onClick: () => Z(L + 1)
 						})
@@ -181,7 +181,7 @@ function C({ src: v, data: y, withCredentials: C, workerSrc: w, title: T = "Docu
 						/* @__PURE__ */ m(r, {
 							"aria-label": "Zoom out",
 							size: "sm",
-							icon: /* @__PURE__ */ m(o, {}),
+							icon: /* @__PURE__ */ m(i, {}),
 							disabled: !Y || !oe,
 							onClick: () => $(-1)
 						}),

@@ -5,7 +5,7 @@
 
 Every component-shaped (PascalCase, runtime) export of `@connorhoehn/ui-components`, grouped by job. Before writing any page or hand-rolling markup, find the component here. Import paths are the ones to use: each names a subpath where one exports the component, because a root import pulls the whole library into a consumer bundle. `AppShell` and `ThemeProvider` are on `/shared`; other layout components (`AppLayout`, `CollapsibleSidebar`) are root-only; there is no `/layout` subpath.
 
-1067 components across 24 entry points; 922 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
+1075 components across 24 entry points; 929 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
 
 Also read: [`docs/consumer-adoption.md`](consumer-adoption.md) (decision tree and refactors), [`patterns/`](../patterns/README.md), [`skills/ui-page-build/SKILL.md`](../skills/ui-page-build/SKILL.md) (building a page) and [`skills/ui-dom-audit/SKILL.md`](../skills/ui-dom-audit/SKILL.md) (auditing one).
 
@@ -65,16 +65,16 @@ One component per common job. Reach for these first; the "don't use for" column 
 - [Buttons & actions](#buttons--actions) (19)
 - [Feedback & states](#feedback--states) (27)
 - [Chat & social](#chat--social) (112)
-- [Video](#video) (118)
+- [Video](#video) (121)
 - [Live sessions](#live-sessions) (7)
 - [Docs & editor](#docs--editor) (163)
 - [Diagram, graph & pipelines](#diagram-graph--pipelines) (142)
-- [Agents & compute](#agents--compute) (37)
+- [Agents & compute](#agents--compute) (39)
 - [Identity](#identity) (28)
 - [Observability](#observability) (12)
 - [Charts & data display](#charts--data-display) (10)
 - [Other](#other) (88)
-- [Icons](#icons) (119)
+- [Icons](#icons) (122)
 
 ## Page templates
 
@@ -569,8 +569,11 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `VoiceChoiceCard` | `@connorhoehn/ui-components/voice` | The answer to an `ambiguous` result. |  |  |
 | `VoiceConfirmCard` | `@connorhoehn/ui-components/voice` | The confirmation card: a title, optional detail, a note that can open pre-filled (`noteDefault`), renameable Confirm / Cancel, and an optional muted `hint` line. |  |  |
 | `VoiceDock` | `@connorhoehn/ui-components/voice` | The voice navigator's footer row. | `voice-voicedock` |  |
+| `VoiceHoldButton` | `@connorhoehn/ui-components/voice` | Hold to talk, with the living wave in it. |  |  |
 | `VoicemailRecorder` | `@connorhoehn/ui-components/video` | The dialog a caller gets when nobody picked up. |  |  |
+| `VoiceOverlay` | `@connorhoehn/ui-components/voice` | A voice over the page: a scrim in the page's own ground colour rises from the foot of its container, low in the middle and higher at the side walls, with soft grey bubbles going slowly up through it and the words in t… |  |  |
 | `VoiceTurnStrip` | `@connorhoehn/ui-components/voice` | What was said and what ran. |  |  |
+| `VoiceWave` | `@connorhoehn/ui-components/voice` | The living mark of a voice: soft dots along a moving wave that fades out along its length. | `voice-voicewave` |  |
 | `VolumeSlider` | `@connorhoehn/ui-components/video` | Output volume for a call: a speaker glyph, a slider, and an optional "Test sound" button. |  |  |
 | `WrappedAudioVideoSettingsForm` | `@connorhoehn/ui-components/integrations/realtime-modules` | AudioVideoSettingsForm bound to realtime-modules' device hooks: devices = useMediaDevices() — the lists, permission, setSinkId support settings = useAudioVideoSettings() — the chosen values, level, preview, tests Type… |  |  |
 | `WrappedBreakoutRoomBanner` | `@connorhoehn/ui-components/integrations/realtime-modules` | The in-room banner, or nothing in the main meeting. |  |  |
@@ -920,6 +923,8 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `AgentFlowPage` | `@connorhoehn/ui-components/agents` | — |  |  |
 | `AgentInvokePage` | `@connorhoehn/ui-components/agents` | — |  |  |
 | `AgentPane` | `@connorhoehn/ui-components/compute` | — | `compute-agentpane` |  |
+| `AgentRunProgress` | `@connorhoehn/ui-components/compute` | How far a run is, in one line: the criteria met, and a thin grey bar. |  |  |
+| `AgentRunTree` | `@connorhoehn/ui-components/compute` | The agents of a run as a tree: who sent whom, what state each is in, what it was sent to do, for how long and with how many tokens. |  |  |
 | `AgentsDashboardPage` | `@connorhoehn/ui-components/agents` | — |  |  |
 | `AgentsLayout` | `@connorhoehn/ui-components/agents` | — |  |  |
 | `AgentsProvider` | `@connorhoehn/ui-components/agents` | — |  |  |
@@ -1111,6 +1116,6 @@ One component per common job. Reach for these first; the "don't use for" column 
 
 ## Icons
 
-From `@connorhoehn/ui-components/shared`: `ActivityIcon`, `ArrowRightIcon`, `ArrowUpIcon`, `AtIcon`, `BellIcon`, `BellMutedIcon`, `BotIcon`, `BranchIcon`, `BulletListIcon`, `ChartIcon`, `ChatIcon`, `CheckIcon`, `ChecklistIcon`, `ChevronIcon`, `CloseIcon`, `CloudIcon`, `CodeIcon`, `CommentIcon`, `CopyIcon`, `DesktopIcon`, `DocumentAddIcon`, `DocumentIcon`, `DownloadIcon`, `EditIcon`, `ExternalLinkIcon`, `EyeIcon`, `EyeOffIcon`, `FilterIcon`, `FolderIcon`, `ForwardIcon`, `GraphIcon`, `GripIcon`, `HighlighterIcon`, `HistoryIcon`, `ImageIcon`, `InfoIcon`, `ItalicIcon`, `KeyboardIcon`, `LaptopIcon`, `LinkIcon`, `ListIcon`, `ListStyleIcon`, `LockIcon`, `MaximizeIcon`, `MenuIcon`, `MinimizeIcon`, `MinusIcon`, `MonitorIcon`, `MoonIcon`, `MoreIcon`, `MusicIcon`, `NumberedListIcon`, `PaperclipIcon`, `PauseCircleIcon`, `PeopleIcon`, `PersonIcon`, `PhoneIcon`, `PinIcon`, `PlayCircleIcon`, `PlusCircleIcon`, `PlusIcon`, `PopOutIcon`, `PrinterIcon`, `PuzzleIcon`, `QuoteIcon`, `RailCaretIcon`, `RedoIcon`, `RelaunchIcon`, `RepeatIcon`, `ReplyIcon`, `SearchIcon`, `SendIcon`, `ShareIcon`, `SkipIcon`, `SlidersIcon`, `SmileyIcon`, `SparkleIcon`, `SplitViewIcon`, `StopCircleIcon`, `SunIcon`, `SystemPartIcon`, `TemplateIcon`, `TranscribeIcon`, `TrashIcon`, `UndoIcon`, `UploadIcon`, `VideoCallIcon`, `WarningIcon`, `WaveformIcon`, `WhiteboardIcon`
+From `@connorhoehn/ui-components/shared`: `ActivityIcon`, `ArrowRightIcon`, `ArrowUpIcon`, `AtIcon`, `BellIcon`, `BellMutedIcon`, `BookOpenIcon`, `BotIcon`, `BranchIcon`, `BulletListIcon`, `ChartIcon`, `ChatIcon`, `CheckIcon`, `ChecklistIcon`, `ChevronIcon`, `CloseIcon`, `CloudIcon`, `CodeIcon`, `CommentIcon`, `CopyIcon`, `DesktopIcon`, `DocumentAddIcon`, `DocumentIcon`, `DownloadIcon`, `EditIcon`, `ExternalLinkIcon`, `EyeIcon`, `EyeOffIcon`, `FilterIcon`, `FolderIcon`, `ForwardIcon`, `GlobeIcon`, `GraphIcon`, `GripIcon`, `HighlighterIcon`, `HistoryIcon`, `ImageIcon`, `InfoIcon`, `ItalicIcon`, `KeyboardIcon`, `LaptopIcon`, `LinkIcon`, `ListIcon`, `ListStyleIcon`, `LockIcon`, `MaximizeIcon`, `MenuIcon`, `MinimizeIcon`, `MinusIcon`, `MonitorIcon`, `MoonIcon`, `MoreIcon`, `MusicIcon`, `NumberedListIcon`, `PaperclipIcon`, `PauseCircleIcon`, `PeopleIcon`, `PersonIcon`, `PhoneIcon`, `PinIcon`, `PlayCircleIcon`, `PlusCircleIcon`, `PlusIcon`, `PopOutIcon`, `PrinterIcon`, `PuzzleIcon`, `QuoteIcon`, `RailCaretIcon`, `RedoIcon`, `RefreshIcon`, `RelaunchIcon`, `RepeatIcon`, `ReplyIcon`, `SearchIcon`, `SendIcon`, `ShareIcon`, `SkipIcon`, `SlidersIcon`, `SmileyIcon`, `SparkleIcon`, `SplitViewIcon`, `StopCircleIcon`, `SunIcon`, `SystemPartIcon`, `TemplateIcon`, `TranscribeIcon`, `TrashIcon`, `UndoIcon`, `UploadIcon`, `VideoCallIcon`, `WarningIcon`, `WaveformIcon`, `WhiteboardIcon`
 
 From `@connorhoehn/ui-components/video`: `CaptionsIcon`, `ChatBubbleIcon`, `ExpandIcon`, `MeetingAppsIcon`, `MeetingHandIcon`, `MeetingNotesIcon`, `MeetingReactIcon`, `MeetingRecordingIcon`, `MeetingRoomsIcon`, `MeetingShareIcon`, `MeetingShieldIcon`, `MeetingViewIcon`, `MicIcon`, `MicOffIcon`, `MoreHorizontalIcon`, `PauseIcon`, `PhoneCallIcon`, `PhoneOffIcon`, `PlayIcon`, `PopOutIcon`, `ScreenShareIcon`, `ScreenShareOffIcon`, `SettingsGearIcon`, `SparklesIcon`, `SpeakerIcon`, `UserPlusIcon`, `UsersIcon`, `VideoIcon`, `VideoOffIcon`

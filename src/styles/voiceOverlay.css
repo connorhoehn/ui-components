@@ -1,0 +1,55 @@
+/* ===========================================================================
+   VoiceOverlay (2.574.0): the band a voice raises over the foot of a page.
+   =========================================================================== */
+.uic-voice-overlay {
+  --uic-voice-ground: #f1f2f4;
+  --uic-bubble-grey: #98a0ab;
+  --uic-bubble-slate: #8c99aa;
+  --uic-bubble-stone: #a0a3a9;
+  --uic-bubble-core: #6f7f96;
+  --uic-voice-text: #4b515a;
+  --uic-voice-answer: #4b515a;
+  --uic-voice-caret: #2c3036;
+}
+/* The theme is an attribute here: there is no `.dark` class. `^=`, since this
+   file is built in ahead of the dark token block, which is looked up as the
+   first `[data-theme=dark]` of the stylesheet. */
+[data-theme^="dark"] .uic-voice-overlay {
+  --uic-voice-ground: #161b22;
+  --uic-bubble-grey: #87909c;
+  --uic-bubble-slate: #7b8a9e;
+  --uic-bubble-stone: #8f9298;
+  --uic-bubble-core: #b4c0d2;
+  --uic-voice-text: #b6bac2;
+  --uic-voice-answer: #b6bac2;
+  --uic-voice-caret: #d0d4da;
+}
+/* Each part comes and goes by itself: under a see-through parent the blur would
+   be off, and come on with a jump. */
+.uic-voice-overlay > * { animation: uic-overlay-in 300ms ease-out; transition: opacity 600ms ease-in-out; }
+.uic-voice-overlay-out > * { opacity: 0; }
+/* The page goes a little soft under the scrim, in the same shape: low in the
+   middle, higher at the walls. It stands still, so it costs no repaint. */
+.uic-voice-overlay-blur {
+  backdrop-filter: blur(4px);
+  mask-image:
+    linear-gradient(to top, #000, transparent 38%),
+    radial-gradient(30% 80% at 0 100%, #000 30%, transparent),
+    radial-gradient(30% 80% at 100% 100%, #000 30%, transparent);
+}
+.uic-voice-overlay-text { color: var(--uic-voice-text); }
+.uic-voice-overlay-text[data-answer] { color: var(--uic-voice-answer); }
+.uic-voice-overlay-text > span { transition: opacity 400ms ease-out, color 400ms ease-out; }
+.uic-voice-overlay-text[data-settled] > span { opacity: 0.92; }
+/* The word just heard and the caret after it are a little stronger. */
+.uic-voice-overlay-word:has(+ .uic-voice-overlay-caret) { color: var(--uic-voice-caret); }
+.uic-voice-overlay-caret {
+  display: inline-block; width: 0.5em; height: 1.05em; margin-left: 0.4em; vertical-align: -0.16em;
+  background: var(--uic-voice-caret); opacity: 0.45;
+}
+.uic-voice-overlay-word { animation: uic-overlay-in 400ms ease-out; }
+.uic-voice-overlay-text[data-answer] > span { animation: uic-overlay-in 500ms ease-out; }
+@keyframes uic-overlay-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .uic-voice-overlay > *, .uic-voice-overlay-word, .uic-voice-overlay-text[data-answer] > span { animation: none; }
+}

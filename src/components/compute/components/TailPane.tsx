@@ -10,15 +10,18 @@
 // started: a cron bot, the job dispatcher, another operator. It costs no
 // shell slot, so you can keep six of them open and watch the fleet.
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { cn } from '../../../lib/cn';
 import Chip from '../../shared/Chip';
 import { Link } from '../../shared/Link';
 import RisingParticles from '../../shared/RisingParticles';
 import { useCompute } from '../context/ComputeContext';
 import { useComputeTail } from '../hooks/useComputeTail';
+import { withOutputLines } from '../lib/outputLines';
 import type { TaskStep } from '../hooks/useComputeTask';
-import type { PaneKindContext } from '../lib/paneKinds';
+import type { AgentLogDetail, PaneKindContext } from '../lib/paneKinds';
+import type { PaneEventSource } from '../lib/agentRun';
+import { LogText } from './LogText';
 import { statusOf } from '../lib/status';
 import type { Computer } from '../types';
 
@@ -35,6 +38,7 @@ const STEP_TONE: Record<TaskStep['kind'], string> = {
   job_end: 'text-code-green',
   gate: 'text-code-peach',
   delivery: 'text-code-green',
+  said: 'text-code-text',
 };
 
 const STEP_GLYPH: Record<TaskStep['kind'], string> = {
@@ -47,6 +51,7 @@ const STEP_GLYPH: Record<TaskStep['kind'], string> = {
   job_end: '✓',
   gate: '⚠',
   delivery: '⇪',
+  said: '❯',
 };
 
 // A long-running bot can produce thousands of tool steps; keeping every one
@@ -70,12 +75,22 @@ export interface TailPaneProps {
   computer: Computer;
   /** Publish a handle so the lab can put the keyboard here. */
   registerPane?: PaneKindContext['registerPane'];
+  /** The pane's own events, in place of the computer's `/tail`. */
+  events?: PaneEventSource | undefined;
+  /** `results` keeps what each tool call printed and whether it failed. Default `steps`. */
+  log?: AgentLogDetail | undefined;
+  /** Paths, results, measures and flags each in their own colour. */
+  colored?: boolean | undefined;
+  /** Without the bar that says whether it is tailing. */
+  bare?: boolean | undefined;
   className?: string;
 }
 
-export function TailPane({ computer, registerPane, className }: TailPaneProps) {
+export function TailPane({ computer, registerPane, events, log = 'steps', colored = false, bare = false, className }: TailPaneProps) {
   const { client } = useCompute();
-  const tail = useComputeTail({ client, boxId: computer.id });
+  const heard = useComputeTail({ client, boxId: computer.id, source: events, results: log === 'results' });
+  const steps = useMemo(() => withOutputLines(heard.steps), [heard.steps]);
+  const tail = { ...heard, steps };
   const logRef = useRef<HTMLDivElement>(null);
   const pinnedRef = useRef(true);
   const prevLenRef = useRef(0);
@@ -140,7 +155,7 @@ export function TailPane({ computer, registerPane, className }: TailPaneProps) {
       className={cn('flex flex-col h-full min-h-0 bg-code-bg', className)}
       data-testid="tail-pane-particles"
     >
-      <div className="shrink-0 flex items-center gap-2 px-2 py-1 border-b border-code-border">
+      {!bare && <div className="shrink-0 flex items-center gap-2 px-2 py-1 border-b border-code-border">
         <Chip size="xs" mono tone={tail.connected ? 'success' : 'neutral'} dot="static">
           {tail.connected ? 'tailing' : 'not connected'}
         </Chip>
@@ -151,7 +166,7 @@ export function TailPane({ computer, registerPane, className }: TailPaneProps) {
         )}
         <span className="flex-1" />
         <span className="text-[10px] font-mono text-code-raised">read-only</span>
-      </div>
+      </div>}
 
       {/* Relative wrapper so the follow affordance can float over the scroll
           region's bottom edge without becoming scrollable content itself —
@@ -180,7 +195,7 @@ export function TailPane({ computer, registerPane, className }: TailPaneProps) {
           role="log"
           aria-label={`Activity on ${computer.label}`}
           data-testid="tail-pane-log"
-          className="h-full overflow-y-auto px-2 py-1.5 font-mono text-[11px] leading-[1.5] flex flex-col gap-0.5 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset"
+          className="relative h-full overflow-y-auto px-2 py-1.5 font-mono text-[11px] leading-[1.5] flex flex-col gap-0.5 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset"
         >
           {trimmed > 0 && (
             <div data-testid="tail-pane-trimmed" className="text-center text-code-raised py-0.5">
@@ -318,9 +333,11 @@ export function TailPane({ computer, registerPane, className }: TailPaneProps) {
                     <Chip size="xs" mono palette="code" tone="neutral" className="tabular-nums">
                       {(durationMs / 1000).toFixed(0)}s
                     </Chip>
-                    <Chip size="xs" mono palette="code" tone="accent" className="tabular-nums">
-                      ${costUsd.toFixed(4)}
-                    </Chip>
+                    {(log !== 'results' || costUsd > 0) && (
+                      <Chip size="xs" mono palette="code" tone="accent" className="tabular-nums">
+                        ${costUsd.toFixed(4)}
+                      </Chip>
+                    )}
                   </div>
                 );
               }
@@ -330,8 +347,8 @@ export function TailPane({ computer, registerPane, className }: TailPaneProps) {
                   <span aria-hidden="true" className={cn('shrink-0 w-3', STEP_TONE[step.kind])}>
                     {STEP_GLYPH[step.kind]}
                   </span>
-                  {step.tool && <span className="shrink-0 text-code-comment">{step.tool}</span>}
-                  <span className={cn('min-w-0 break-words', STEP_TONE[step.kind])}>{step.text}</span>
+                  {step.tool && <span className={cn('shrink-0', colored ? 'text-code-mauve' : 'text-code-comment')}>{step.tool}</span>}
+                  <span className={cn('min-w-0 break-words', step.output && 'whitespace-pre-wrap', step.output === 'failed' && !colored ? 'text-code-red' : colored ? (step.output || step.tool ? 'text-code-subtle' : 'text-code-text') : STEP_TONE[step.kind])}>{colored ? <LogText text={step.text} /> : step.text}</span>
                 </div>
               );
             })

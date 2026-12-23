@@ -1,26 +1,29 @@
 import { f as e, n as t } from "./Button-CNs6s-fA.js";
 import { t as n } from "./Chip-BiUAnVG4.js";
-import { t as r } from "./Stack-BH1bSV8v.js";
-import { t as i } from "./Text-CNzUNZwm.js";
-import { O as a, R as o, St as s, V as c, W as l, Y as u, b as d, et as f, h as p, m, ot as h, st as g, z as _ } from "./Icons-DlKPtH0n.js";
-import { t as v } from "./SectionLabel-BcmPjgwG.js";
-import { t as y } from "./InlinePopover-DdtJXDV7.js";
-import { t as b } from "./SearchInput-1acRYODq.js";
-import { t as x } from "./DropdownMenu-DIfbQBJz.js";
-import { t as S } from "./TitledFrame-Bi35FF7j.js";
-import { t as C } from "./DotMeter-DmKV4V_H.js";
-import { t as w } from "./StatusDot-Bewx0y-8.js";
-import { t as ee } from "./LogStream-D9wW0f7_.js";
-import { t as te } from "./InlinePlaceholder-CXgfNNGz.js";
-import { n as T } from "./FloatingPanel-DCa0kgSF.js";
-import { a as E, i as D, n as ne, r as re, t as O } from "./useComputeProjects-ZSazDRet.js";
-import { a as ie, i as k, n as ae, o as A, r as oe, s as j, t as se } from "./PaneStatusLine-BI0PlDOv.js";
-import { $ as ce, A as le, B as ue, C as de, Ct as fe, D as pe, E as me, F as he, G as M, H as N, I as ge, J as _e, K as ve, L as ye, M as be, N as xe, O as Se, P as Ce, Q as we, R as P, S as F, St as I, T as Te, U as Ee, V as De, W as Oe, X as ke, Y as Ae, Z as je, _ as Me, _t as Ne, a as Pe, at as Fe, b as Ie, bt as Le, c as Re, ct as ze, d as L, dt as Be, et as Ve, f as R, ft as z, g as He, gt as Ue, h as We, ht as Ge, i as Ke, it as qe, j as Je, k as Ye, l as Xe, lt as B, m as V, mt as Ze, n as Qe, nt as $e, o as et, ot as tt, p as nt, pt as rt, q as it, r as at, rt as ot, s as st, st as ct, t as lt, tt as ut, u as dt, ut as ft, v as pt, vt as mt, w as ht, wt as gt, x as _t, xt as vt, y as yt, yt as bt, z as xt } from "./ComputeContext-Cun1GFyr.js";
-import { Fragment as St, useCallback as H, useEffect as U, useMemo as W, useRef as G, useState as K, useSyncExternalStore as Ct } from "react";
-import { Fragment as wt, jsx as q, jsxs as J } from "react/jsx-runtime";
+import { t as r } from "./ProgressBar-CDn7np23.js";
+import { t as i } from "./Stack-BH1bSV8v.js";
+import { t as a } from "./Text-CNzUNZwm.js";
+import { n as o, t as s } from "./safeHref-dF2rw8EK.js";
+import { B as c, E as l, J as u, K as d, M as f, Tt as p, U as m, V as h, Z as g, ct as _, g as v, h as y, k as b, lt as x, mt as S, nt as C, p as w, x as ee } from "./Icons-189DcrPS.js";
+import { t as te } from "./SectionLabel-BcmPjgwG.js";
+import { t as ne } from "./MarkdownView-sFXCkgue.js";
+import { t as T } from "./InlinePopover-DdtJXDV7.js";
+import { t as re } from "./SearchInput-eFNVpwVZ.js";
+import { t as ie } from "./DropdownMenu-CQ3AyMmI.js";
+import { t as E } from "./InlinePlaceholder-DmBCrUDF.js";
+import { i as D, n as ae } from "./FloatingPanel-C8Mek1Gj.js";
+import { t as O } from "./TitledFrame-Bi35FF7j.js";
+import { t as oe } from "./DotMeter-DmKV4V_H.js";
+import { t as k } from "./StatusDot-Bewx0y-8.js";
+import { t as se } from "./LogStream-D9wW0f7_.js";
+import { a as ce, i as A, n as le, r as j, t as ue } from "./useComputeProjects-ZSazDRet.js";
+import { a as de, i as M, n as N, o as P, r as fe, s as F, t as pe } from "./PaneStatusLine-BBCWpzyK.js";
+import { $ as I, A as me, At as he, B as ge, Bt as _e, C as ve, Ct as ye, D as L, Dt as be, E as xe, Et as Se, F as Ce, Ft as we, G as Te, H as Ee, Ht as De, I as Oe, It as ke, J as Ae, K as je, L as R, Lt as Me, M as z, Mt as Ne, N as Pe, Nt as Fe, O as Ie, Ot as Le, P as Re, Pt as ze, Q as Be, R as Ve, Rt as He, S as Ue, St as We, T as Ge, Tt as Ke, U as qe, V as Je, Vt as Ye, W as Xe, X as Ze, Y as Qe, Z as $e, _ as B, _t as V, a as et, at as tt, b as nt, bt as rt, c as it, ct as at, d as ot, dt as st, et as ct, f as lt, ft as ut, g as dt, gt as ft, h as pt, ht as mt, i as ht, it as gt, j as _t, jt as vt, k as yt, kt as bt, l as xt, lt as St, m as H, mt as Ct, n as wt, nt as Tt, o as Et, ot as Dt, p as Ot, pt as kt, q as At, r as jt, rt as Mt, s as Nt, st as Pt, t as Ft, tt as It, u as Lt, ut as Rt, v as zt, vt as U, w as Bt, wt as Vt, x as Ht, xt as Ut, y as Wt, yt as Gt, z as Kt, zt as qt } from "./ComputeContext-DREiw5l0.js";
+import { Fragment as Jt, memo as Yt, useCallback as W, useEffect as G, useMemo as K, useRef as q, useState as J, useSyncExternalStore as Xt } from "react";
+import { Fragment as Zt, jsx as Y, jsxs as X } from "react/jsx-runtime";
 //#region src/components/compute/lib/paneTree.ts
-var Tt = .1, Et = .9;
-function Dt(e, t, n) {
+var Qt = .1, $t = .9;
+function en(e, t, n) {
 	return {
 		kind: "leaf",
 		id: e,
@@ -28,16 +31,16 @@ function Dt(e, t, n) {
 		kindId: n
 	};
 }
-function Y(e) {
-	return e.kind === "leaf" ? [e] : [...Y(e.a), ...Y(e.b)];
+function Z(e) {
+	return e.kind === "leaf" ? [e] : [...Z(e.a), ...Z(e.b)];
 }
-function Ot(e, t) {
-	return Y(e).find((e) => e.id === t) ?? null;
+function tn(e, t) {
+	return Z(e).find((e) => e.id === t) ?? null;
 }
-function kt(e) {
-	return Y(e).length;
+function nn(e) {
+	return Z(e).length;
 }
-function At(e, t, n, r, i) {
+function rn(e, t, n, r, i) {
 	let a = (e) => e.kind === "leaf" ? e.id === t ? {
 		kind: "split",
 		id: i,
@@ -52,7 +55,7 @@ function At(e, t, n, r, i) {
 	};
 	return a(e);
 }
-function jt(e, t) {
+function an(e, t) {
 	if (e.kind === "leaf") return e;
 	let n = (e) => {
 		if (e.kind === "leaf") return e.id === t ? null : e;
@@ -65,8 +68,8 @@ function jt(e, t) {
 	};
 	return n(e) ?? e;
 }
-function Mt(e, t, n) {
-	let r = Math.min(Et, Math.max(Tt, n)), i = (e) => e.kind === "leaf" ? e : e.id === t ? {
+function on(e, t, n) {
+	let r = Math.min($t, Math.max(Qt, n)), i = (e) => e.kind === "leaf" ? e : e.id === t ? {
 		...e,
 		ratio: r
 	} : {
@@ -76,7 +79,7 @@ function Mt(e, t, n) {
 	};
 	return i(e);
 }
-function Nt(e, t, n) {
+function sn(e, t, n) {
 	let r = (e) => e.kind === "leaf" ? e.id === t ? {
 		...e,
 		...n
@@ -87,7 +90,7 @@ function Nt(e, t, n) {
 	};
 	return r(e);
 }
-function Pt(e, t = {
+function cn(e, t = {
 	x: 0,
 	y: 0,
 	width: 1,
@@ -100,27 +103,60 @@ function Pt(e, t = {
 	let { direction: n, ratio: r } = e;
 	if (n === "row") {
 		let n = t.width * r;
-		return [...Pt(e.a, {
+		return [...cn(e.a, {
 			...t,
 			width: n
-		}), ...Pt(e.b, {
+		}), ...cn(e.b, {
 			...t,
 			x: t.x + n,
 			width: t.width - n
 		})];
 	}
 	let i = t.height * r;
-	return [...Pt(e.a, {
+	return [...cn(e.a, {
 		...t,
 		height: i
-	}), ...Pt(e.b, {
+	}), ...cn(e.b, {
 		...t,
 		y: t.y + i,
 		height: t.height - i
 	})];
 }
-function Ft(e, t, n) {
-	let r = Pt(e), i = r.find((e) => e.id === t);
+function ln(e, t = {
+	x: 0,
+	y: 0,
+	width: 1,
+	height: 1
+}) {
+	if (e.kind === "leaf") return [];
+	let { direction: n, ratio: r } = e, i = n === "row", a = (i ? t.width : t.height) * r, o = i ? {
+		...t,
+		width: a
+	} : {
+		...t,
+		height: a
+	}, s = i ? {
+		...t,
+		x: t.x + a,
+		width: t.width - a
+	} : {
+		...t,
+		y: t.y + a,
+		height: t.height - a
+	};
+	return [
+		{
+			id: e.id,
+			direction: n,
+			ratio: r,
+			...t
+		},
+		...ln(e.a, o),
+		...ln(e.b, s)
+	];
+}
+function un(e, t, n) {
+	let r = cn(e), i = r.find((e) => e.id === t);
 	if (!i) return null;
 	let a = {
 		x: i.x + i.width / 2,
@@ -141,13 +177,13 @@ function Ft(e, t, n) {
 	};
 	return s.reduce((e, t) => c(t) < c(e) ? t : e).id;
 }
-function It(e, t, n) {
-	let r = Pt(e);
+function dn(e, t, n) {
+	let r = cn(e);
 	if (r.length < 2) return null;
 	let i = r.findIndex((e) => e.id === t);
 	return i < 0 ? r[0]?.id ?? null : r[(i + n + r.length) % r.length]?.id ?? null;
 }
-function Lt(e, t, n) {
+function fn(e, t, n) {
 	let r = null, i = (e, a) => {
 		if (e.kind === "leaf") {
 			e.id === t && (r = a);
@@ -164,42 +200,196 @@ function Lt(e, t, n) {
 	};
 	return i(e, null), r;
 }
-function Rt(e, t) {
-	return e.kind === "leaf" ? null : e.id === t ? e.ratio : Rt(e.a, t) ?? Rt(e.b, t);
+function pn(e, t) {
+	return e.kind === "leaf" ? null : e.id === t ? e.ratio : pn(e.a, t) ?? pn(e.b, t);
 }
-function zt(e, t, n) {
+var mn = .42, hn = 4;
+function gn(e, t) {
+	let n = e.slice(1), r = new Set(n.map((e) => e.id)), i = (e) => {
+		let n = t?.get(e);
+		return n !== void 0 && n !== e && r.has(n) && !r.has(t?.get(n) ?? "") ? n : null;
+	}, a = n.filter((e) => i(e.id) === null).map((e) => [e, ...n.filter((t) => i(t.id) === e.id)]), o = a.filter((e) => e.length === 1).length > hn ? 2 : 1, s = [];
+	for (let e of a) {
+		let t = s[s.length - 1];
+		e.length > 1 ? s.push({
+			panes: e,
+			weight: 2
+		}) : t && t.weight === 1 && t.panes.length < o ? t.panes.push(e[0]) : s.push({
+			panes: e,
+			weight: 1
+		});
+	}
+	return s;
+}
+function _n(e, t, n) {
+	let r = (e) => Math.min($t, Math.max(Qt, e)), i = gn(e, n).map(({ panes: e, weight: n }) => {
+		let [i, ...a] = e;
+		return {
+			node: n === 1 ? vn(e, "row", t) : {
+				kind: "split",
+				id: t(),
+				direction: "row",
+				ratio: r(.84 / e.length),
+				a: i,
+				b: vn(a, "row", t)
+			},
+			weight: n
+		};
+	}), a = (e) => {
+		let n = i[e];
+		if (e === i.length - 1) return n.node;
+		let o = i.slice(e).reduce((e, t) => e + t.weight, 0);
+		return {
+			kind: "split",
+			id: t(),
+			direction: "column",
+			ratio: r(n.weight / o),
+			a: n.node,
+			b: a(e + 1)
+		};
+	};
+	return {
+		kind: "split",
+		id: t(),
+		direction: "row",
+		ratio: mn,
+		a: e[0],
+		b: a(0)
+	};
+}
+function vn(e, t, n) {
 	let [r, ...i] = e;
 	if (!r) throw Error("chain() needs at least one pane");
 	if (i.length === 0) return r;
-	let a = Math.min(Et, Math.max(Tt, 1 / e.length));
+	let a = Math.min($t, Math.max(Qt, 1 / e.length));
 	return {
 		kind: "split",
 		id: n(),
 		direction: t,
 		ratio: a,
 		a: r,
-		b: zt(i, t, n)
+		b: vn(i, t, n)
 	};
 }
-function Bt(e, t, n) {
-	let r = Y(e);
-	if (r.length < 2) return e;
-	if (t === "rows") return zt(r, "column", n);
-	if (t === "columns") return zt(r, "row", n);
-	let [i, ...a] = r;
+function yn(e, t, n, r) {
+	let i = Z(e);
+	if (i.length < 2) return e;
+	if (t === "lead") return _n(i, n, r);
+	if (t === "rows") return vn(i, "column", n);
+	if (t === "columns") return vn(i, "row", n);
+	if (t === "grid") {
+		let e = [];
+		for (let t = 0; t < i.length; t += 2) e.push(vn(i.slice(t, t + 2), "row", n));
+		return vn(e, "column", n);
+	}
+	let [a, ...o] = i;
 	return {
 		kind: "split",
 		id: n(),
 		direction: "row",
 		ratio: .5,
-		a: i,
-		b: zt(a, "column", n)
+		a,
+		b: vn(o, "column", n)
 	};
 }
 //#endregion
+//#region src/components/compute/lib/labView.ts
+function bn(e, t) {
+	let n = At(e.outputs, e.kind), r = e.outputId === void 0 ? t : e.outputId;
+	return n.find((e) => e.id === r) ?? n[0] ?? null;
+}
+function xn(e, t = {}) {
+	return {
+		id: e.id,
+		computerId: e.machineId ?? null,
+		kindId: t.kindId ?? "agent",
+		subject: {
+			name: e.name,
+			state: e.state,
+			model: e.model ?? null,
+			costUsd: e.costUsd ?? null,
+			startedAt: e.startedAt ?? null,
+			endedAt: e.endedAt ?? null,
+			toolCalls: e.toolCalls ?? null,
+			...e.waiting ? { waiting: e.waiting } : {}
+		},
+		...e.number == null ? {} : { number: e.number },
+		...t.context?.length ? { context: t.context } : {},
+		...t.events ? { events: t.events } : {},
+		...t.prompt ? { prompt: !0 } : {},
+		...e.outputs?.length ? { outputs: e.outputs } : {}
+	};
+}
+function Sn(e, t, n = {}) {
+	let r = {
+		kind: t,
+		outputs: e.outputs ?? [],
+		...n
+	};
+	return {
+		id: `${e.id}:${t}`,
+		computerId: e.machineId ?? null,
+		kindId: "preview",
+		subject: { name: bn(r, null)?.title ?? e.name },
+		...e.number == null ? {} : { number: e.number },
+		context: [e.name],
+		overlay: null,
+		beside: e.id,
+		preview: r
+	};
+}
+function Cn(e, t) {
+	let n = {
+		...e,
+		focusedPaneId: t.id,
+		expandedPaneId: e.expandedPaneId === t.id ? t.id : null
+	};
+	if (e.panes.some((e) => e.id === t.id)) return n;
+	let r = e.panes.findIndex((e) => e.id === t.beside), i = [...e.panes];
+	return i.splice(r < 0 ? i.length : r + 1, 0, t), {
+		...n,
+		panes: i
+	};
+}
+var wn = (e) => new Map(e.panes.flatMap((e) => e.beside ? [[e.id, e.beside]] : []));
+function Tn(e, t) {
+	let n = e.panes.filter((e, t, n) => n.findIndex((t) => t.id === e.id) === t).map((e) => en(e.id, e.computerId ?? "", e.kindId ?? "")), r = n[0];
+	if (!r) return null;
+	let i = e.arrangement ?? "grid", a = t ? Z(t.root).map((e) => e.id) : [], o = a.length === n.length && n.every((e) => a.includes(e.id)), s = null;
+	if (t && t.arrangement === i && o) s = t.root;
+	else if (t && i === "custom") {
+		s = t.root;
+		for (let e of a) !n.some((t) => t.id === e) && Z(s).length > 1 && (s = an(s, e));
+		n.some((e) => tn(s, e.id)) || (s = r);
+		for (let e of n) {
+			if (tn(s, e.id)) continue;
+			let t = Z(s);
+			s = rn(s, t[t.length - 1].id, t.length % 2 ? "row" : "column", e, `split-${e.id}`);
+		}
+	} else {
+		let t = n.slice(1).reduce((e, t, n) => ({
+			kind: "split",
+			id: `line-${n}`,
+			direction: "row",
+			ratio: .5,
+			a: e,
+			b: t
+		}), r), a = 0;
+		s = yn(t, i === "custom" ? "grid" : i, () => `view-${i}-${a++}`, wn(e));
+	}
+	for (let e of n) s = sn(s, e.id, {
+		computerId: e.computerId,
+		kindId: e.kindId
+	});
+	return s;
+}
+function En(e, t, n) {
+	return e === "lead" ? n ? Math.max(1, gn(n.panes, wn(n)).reduce((e, t) => e + t.weight, 0)) : Math.max(1, t - 1) : e === "rows" ? t : e === "columns" ? 1 : e === "main" ? Math.max(1, t - 1) : Math.ceil(t / 2);
+}
+//#endregion
 //#region src/components/compute/hooks/useLabLayout.ts
-var Vt = 0, Ht = (e) => `${e}-${(Vt += 1).toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-function Ut() {
+var Dn = 0, On = (e) => `${e}-${(Dn += 1).toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+function kn() {
 	let e = {
 		windows: [],
 		activeWindowId: null,
@@ -207,7 +397,7 @@ function Ut() {
 		zoomedPaneId: null
 	};
 	try {
-		let t = globalThis.localStorage?.getItem(I);
+		let t = globalThis.localStorage?.getItem(_e);
 		if (!t) return e;
 		let n = JSON.parse(t);
 		return Array.isArray(n.windows) ? {
@@ -219,15 +409,103 @@ function Ut() {
 		return e;
 	}
 }
-function Wt() {
-	let [e, t] = K(Ut);
-	U(() => {
-		try {
-			globalThis.localStorage?.setItem(I, JSON.stringify(e));
+function An(e, t) {
+	let n = Tn(e, t);
+	if (!n) return {
+		windows: [],
+		activeWindowId: null,
+		activePaneId: null,
+		zoomedPaneId: null
+	};
+	let r = Z(n).map((e) => e.id), i = (e) => e != null && r.includes(e) ? e : null;
+	return {
+		windows: [{
+			id: "view",
+			root: n
+		}],
+		activeWindowId: "view",
+		activePaneId: i(e.focusedPaneId) ?? e.panes[0]?.id ?? null,
+		zoomedPaneId: i(e.expandedPaneId)
+	};
+}
+function jn(e, t, n, r) {
+	let i = new Map(n.panes.map((e) => [e.id, e])), a = n.panes.find((e) => e.id === t.activePaneId), o = e.windows.flatMap((e) => Z(e.root)), s = (e) => {
+		let t = i.get(e.id), n = t ?? a;
+		return t && (t.computerId ?? "") === e.computerId && (t.kindId ?? "") === e.kindId ? t : n && (n.computerId ?? "") === e.computerId ? {
+			...n,
+			id: e.id,
+			kindId: e.kindId
+		} : {
+			id: e.id,
+			computerId: e.computerId,
+			kindId: e.kindId
+		};
+	}, c = new Map(n.panes.map((e, t) => [e.id, t])), l = o.map(s);
+	return r !== "custom" && l.sort((e, t) => (c.get(e.id) ?? Infinity) - (c.get(t.id) ?? Infinity) || 0), {
+		...n,
+		panes: l,
+		focusedPaneId: e.activePaneId,
+		expandedPaneId: e.zoomedPaneId,
+		arrangement: r
+	};
+}
+function Mn(e) {
+	let [t, n] = J(kn), [r, i] = J(null), a = e?.view, o = K(() => a ? An(a, r) : t, [
+		a,
+		r,
+		t
+	]), s = q({
+		layout: o,
+		view: a,
+		onViewChange: e?.onViewChange
+	});
+	s.current = {
+		layout: o,
+		view: a,
+		onViewChange: e?.onViewChange
+	};
+	let c = W((e, t, r) => {
+		let a = s.current;
+		if (!a.view) {
+			n(e);
+			return;
+		}
+		if (t === "ignore") return;
+		let o = a.layout, c = e(o), l = a.view.arrangement ?? "grid", u = r ?? l, d = c.windows[0]?.root;
+		if (t === "resize") {
+			d && (s.current = {
+				...a,
+				layout: c
+			}, i({
+				root: d,
+				arrangement: l
+			}));
+			return;
+		}
+		if (c === o) return;
+		t === "arrange" && u === "lead" ? i(null) : d && (u === "custom" || t === "arrange") && i({
+			root: d,
+			arrangement: u
+		});
+		let f = jn(c, o, a.view, u);
+		s.current = {
+			...a,
+			layout: c,
+			view: f
+		};
+		let p = a.view.panes.find((e) => !f.panes.some((t) => t.id === e.id));
+		a.onViewChange?.(f, {
+			reason: t,
+			paneId: t === "close" ? p?.id ?? null : c.activePaneId
+		});
+	}, []);
+	G(() => {
+		if (!a) try {
+			globalThis.localStorage?.setItem(_e, JSON.stringify(o));
 		} catch {}
-	}, [e]);
-	let n = W(() => e.windows.find((t) => t.id === e.activeWindowId) ?? e.windows[0] ?? null, [e.windows, e.activeWindowId]), r = W(() => n ? Y(n.root) : [], [n]), i = W(() => [...new Set(r.map((e) => e.computerId))], [r]), a = H((e, n) => {
-		t((t) => {
+	}, [o, a]);
+	let l = K(() => o.windows.find((e) => e.id === o.activeWindowId) ?? o.windows[0] ?? null, [o.windows, o.activeWindowId]), u = K(() => l ? Z(l.root) : [], [l]), d = K(() => [...new Set(u.map((e) => e.computerId))], [u]), f = W((e, t, n, r) => {
+		c((t) => {
 			let r = t.windows.find((e) => e.id === t.activeWindowId) ?? t.windows[0];
 			if (!r) return t;
 			let i = e(r.root);
@@ -239,35 +517,35 @@ function Wt() {
 				} : e),
 				...n?.(i) ?? {}
 			};
-		});
-	}, []), o = H((e) => {
-		t((t) => ({
+		}, t, r);
+	}, [c]), p = W((e) => {
+		c((t) => ({
 			...t,
 			activePaneId: e
-		}));
-	}, []), s = H((t, n, r) => {
-		let i = Dt(Ht("pane"), n, r);
-		a((n) => {
-			let r = e.activePaneId && Ot(n, e.activePaneId) ? e.activePaneId : Y(n)[0]?.id;
-			return r ? At(n, r, t, i, Ht("split")) : n;
-		}, () => ({
-			activePaneId: i.id,
+		}), "focus");
+	}, [c]), m = W((e, t, n) => {
+		let r = en(On("pane"), t, n);
+		f((t) => {
+			let n = o.activePaneId && tn(t, o.activePaneId) ? o.activePaneId : Z(t)[0]?.id;
+			return n ? rn(t, n, e, r, On("split")) : t;
+		}, "add", () => ({
+			activePaneId: r.id,
 			zoomedPaneId: null
-		}));
-	}, [a, e.activePaneId]), c = H(() => {
-		t((e) => {
+		}), "custom");
+	}, [f, o.activePaneId]), h = W(() => {
+		c((e) => {
 			let t = e.windows.find((t) => t.id === e.activeWindowId) ?? e.windows[0];
 			if (!t || !e.activePaneId) return e;
-			if (kt(t.root) <= 1) {
+			if (nn(t.root) <= 1) {
 				let n = e.windows.filter((e) => e.id !== t.id), r = n[0] ?? null;
 				return {
 					windows: n,
 					activeWindowId: r?.id ?? null,
-					activePaneId: r ? Y(r.root)[0]?.id ?? null : null,
+					activePaneId: r ? Z(r.root)[0]?.id ?? null : null,
 					zoomedPaneId: null
 				};
 			}
-			let n = jt(t.root, e.activePaneId), r = Y(n);
+			let n = an(t.root, e.activePaneId), r = Z(n);
 			return {
 				...e,
 				windows: e.windows.map((e) => e.id === t.id ? {
@@ -277,47 +555,47 @@ function Wt() {
 				activePaneId: r[r.length - 1]?.id ?? null,
 				zoomedPaneId: null
 			};
-		});
-	}, []), l = H((e, t) => a((n) => Nt(n, e, { computerId: t })), [a]), u = H((e, t) => a((n) => Nt(n, e, { kindId: t })), [a]), d = H((e, t) => a((n) => Mt(n, e, t)), [a]), f = H((e) => {
-		t((t) => {
+		}, "close");
+	}, [c]), g = W((e, t) => f((n) => sn(n, e, { computerId: t }), "computer"), [f]), _ = W((e, t) => f((n) => sn(n, e, { kindId: t }), "kind"), [f]), v = W((e, t) => f((n) => on(n, e, t), "resize"), [f]), y = W((e) => {
+		c((t) => {
 			let n = t.windows.find((e) => e.id === t.activeWindowId) ?? t.windows[0];
 			if (!n || !t.activePaneId) return t;
-			let r = Ft(n.root, t.activePaneId, e);
+			let r = un(n.root, t.activePaneId, e);
 			return r ? {
 				...t,
 				activePaneId: r,
 				zoomedPaneId: null
 			} : t;
-		});
-	}, []), p = H((e) => {
-		t((t) => {
+		}, "focus");
+	}, [c]), b = W((e) => {
+		c((t) => {
 			let n = t.windows.find((e) => e.id === t.activeWindowId) ?? t.windows[0];
 			if (!n || !t.activePaneId) return t;
-			let r = It(n.root, t.activePaneId, e);
+			let r = dn(n.root, t.activePaneId, e);
 			return r ? {
 				...t,
 				activePaneId: r,
 				zoomedPaneId: null
 			} : t;
-		});
-	}, []), m = H(() => {
-		t((e) => ({
+		}, "focus");
+	}, [c]), x = W(() => {
+		c((e) => ({
 			...e,
 			zoomedPaneId: e.zoomedPaneId ? null : e.activePaneId
-		}));
-	}, []), h = H((e) => a((t) => Bt(t, e, () => Ht("split")), () => ({ zoomedPaneId: null })), [a]), g = H((e, n) => {
-		let r = Dt(Ht("pane"), e, n), i = {
-			id: Ht("win"),
-			root: r
+		}), "expand");
+	}, [c]), S = W((e) => f((t) => yn(t, e, () => On("split")), "arrange", () => ({ zoomedPaneId: null }), e), [f]), C = W((e, t) => {
+		let n = en(On("pane"), e, t), r = {
+			id: On("win"),
+			root: n
 		};
-		t((e) => ({
-			windows: [...e.windows, i],
-			activeWindowId: i.id,
-			activePaneId: r.id,
+		c((e) => ({
+			windows: [...e.windows, r],
+			activeWindowId: r.id,
+			activePaneId: n.id,
 			zoomedPaneId: null
-		}));
-	}, []), _ = H((e) => {
-		t((t) => {
+		}), "add");
+	}, [c]), w = W((e) => {
+		c((t) => {
 			let n = t.windows.filter((t) => t.id !== e);
 			if (t.activeWindowId !== e) return {
 				...t,
@@ -327,44 +605,44 @@ function Wt() {
 			return {
 				windows: n,
 				activeWindowId: r?.id ?? null,
-				activePaneId: r ? Y(r.root)[0]?.id ?? null : null,
+				activePaneId: r ? Z(r.root)[0]?.id ?? null : null,
 				zoomedPaneId: null
 			};
-		});
-	}, []), v = H((e) => {
-		t((t) => {
+		}, "ignore");
+	}, [c]), ee = W((e) => {
+		c((t) => {
 			let n = t.windows.find((t) => t.id === e);
 			return n ? {
 				...t,
 				activeWindowId: e,
-				activePaneId: Y(n.root)[0]?.id ?? null,
+				activePaneId: Z(n.root)[0]?.id ?? null,
 				zoomedPaneId: null
 			} : t;
-		});
-	}, []), y = H((e) => {
-		t((t) => {
+		}, "ignore");
+	}, [c]), te = W((e) => {
+		c((t) => {
 			if (t.windows.length < 2) return t;
 			let n = t.windows.findIndex((e) => e.id === t.activeWindowId), r = t.windows[(n + e + t.windows.length) % t.windows.length];
 			return r ? {
 				...t,
 				activeWindowId: r.id,
-				activePaneId: Y(r.root)[0]?.id ?? null,
+				activePaneId: Z(r.root)[0]?.id ?? null,
 				zoomedPaneId: null
 			} : t;
-		});
-	}, []), b = H((e, n) => {
-		e && t((t) => {
-			if (t.windows.length > 0) {
-				if (t.activePaneId) return t;
-				let e = t.windows.find((e) => e.id === t.activeWindowId) ?? t.windows[0];
+		}, "ignore");
+	}, [c]), ne = W((e, t) => {
+		e && c((n) => {
+			if (n.windows.length > 0) {
+				if (n.activePaneId) return n;
+				let e = n.windows.find((e) => e.id === n.activeWindowId) ?? n.windows[0];
 				return e ? {
-					...t,
+					...n,
 					activeWindowId: e.id,
-					activePaneId: Y(e.root)[0]?.id ?? null
-				} : t;
+					activePaneId: Z(e.root)[0]?.id ?? null
+				} : n;
 			}
-			let r = Dt(Ht("pane"), e, n), i = {
-				id: Ht("win"),
+			let r = en(On("pane"), e, t), i = {
+				id: On("win"),
 				root: r
 			};
 			return {
@@ -373,16 +651,16 @@ function Wt() {
 				activePaneId: r.id,
 				zoomedPaneId: null
 			};
-		});
-	}, []), x = H((e) => {
-		let n = new Set(e);
-		t((e) => {
-			let t = !1, r = [];
+		}, "ignore");
+	}, [c]), T = W((e) => {
+		let t = new Set(e);
+		c((e) => {
+			let n = !1, r = [];
 			for (let i of e.windows) {
 				let e = i.root;
-				for (let r of Y(i.root)) n.has(r.computerId) || (t = !0, e = kt(e) <= 1 ? e : jt(e, r.id));
-				if (kt(e) === 1 && !n.has(Y(e)[0].computerId)) {
-					t = !0;
+				for (let r of Z(i.root)) t.has(r.computerId) || (n = !0, e = nn(e) <= 1 ? e : an(e, r.id));
+				if (nn(e) === 1 && !t.has(Z(e)[0].computerId)) {
+					n = !0;
 					continue;
 				}
 				r.push(e === i.root ? i : {
@@ -390,62 +668,62 @@ function Wt() {
 					root: e
 				});
 			}
-			if (!t) return e;
-			let i = r.find((t) => t.id === e.activeWindowId) ?? r[0] ?? null, a = i ? Y(i.root) : [];
+			if (!n) return e;
+			let i = r.find((t) => t.id === e.activeWindowId) ?? r[0] ?? null, a = i ? Z(i.root) : [];
 			return {
 				windows: r,
 				activeWindowId: i?.id ?? null,
 				activePaneId: a.some((t) => t.id === e.activePaneId) ? e.activePaneId : a[0]?.id ?? null,
 				zoomedPaneId: null
 			};
-		});
-	}, []);
+		}, "ignore");
+	}, [c]);
 	return {
-		windows: e.windows,
-		activeWindow: n,
-		activePaneId: e.activePaneId,
-		zoomedPaneId: e.zoomedPaneId,
-		panes: r,
-		openComputerIds: i,
-		focusPane: o,
-		split: s,
-		closeActivePane: c,
-		setPaneComputer: l,
-		setPaneKind: u,
-		resize: d,
-		move: f,
-		cycle: p,
-		toggleZoom: m,
-		arrange: h,
-		newWindow: g,
-		closeWindow: _,
-		selectWindow: v,
-		stepWindow: y,
-		ensureSeeded: b,
-		reconcile: x
+		windows: o.windows,
+		activeWindow: l,
+		activePaneId: o.activePaneId,
+		zoomedPaneId: o.zoomedPaneId,
+		panes: u,
+		openComputerIds: d,
+		focusPane: p,
+		split: m,
+		closeActivePane: h,
+		setPaneComputer: g,
+		setPaneKind: _,
+		resize: v,
+		move: y,
+		cycle: b,
+		toggleZoom: x,
+		arrange: S,
+		newWindow: C,
+		closeWindow: w,
+		selectWindow: ee,
+		stepWindow: te,
+		ensureSeeded: ne,
+		reconcile: T
 	};
 }
 //#endregion
 //#region src/components/compute/lib/paneKinds.ts
-function Gt(e, t) {
+function Nn(e, t) {
 	return e.find((e) => e.id === t) ?? e[0] ?? null;
 }
-function Kt(e, t) {
+function Pn(e, t) {
 	return t ? e.filter((e) => !e.appliesTo || e.appliesTo(t)) : [...e];
 }
-function qt(e, t) {
-	return Kt(e, t)[0] ?? e[0] ?? null;
+function Fn(e, t) {
+	return Pn(e, t)[0] ?? e[0] ?? null;
 }
-function Jt(e, t, n) {
-	let r = n ? Kt(e, n) : e;
+function In(e, t, n) {
+	let r = n ? Pn(e, n) : e;
 	return r.length === 0 ? null : r[(r.findIndex((e) => e.id === t) + 1) % r.length] ?? null;
 }
-function Yt(e, t, n) {
-	return t.filter((t) => Gt(e, t)?.quota === n).length;
+function Ln(e, t, n) {
+	return t.filter((t) => Nn(e, t)?.quota === n).length;
 }
 //#endregion
 //#region src/components/compute/components/LabFleetRail.tsx
-var Xt = {
+var Rn = {
 	provisioning: "text-info",
 	waiting: "text-warning",
 	running: "text-primary",
@@ -453,19 +731,19 @@ var Xt = {
 	idle: "text-success",
 	stopped: "text-text-tertiary"
 };
-function Zt(e, t) {
+function zn(e, t) {
 	return t || !Number.isInteger(e) ? `$${e.toFixed(2)}` : `$${e.toFixed(0)}`;
 }
-function Qt(e, t) {
+function Bn(e, t) {
 	let n = [`${t} ${t === 1 ? "computer" : "computers"}`], r = e.spentUsd ?? e.liveSpendUsd;
-	return typeof e.budgetUsd == "number" && e.budgetUsd > 0 ? n.push(`${Zt(r, !0)} / ${Zt(e.budgetUsd, !1)}`) : r > 0 && n.push(Zt(r, !0)), e.botCount && n.push(`${e.botCount} ${e.botCount === 1 ? "bot" : "bots"}`), n.join(" · ");
+	return typeof e.budgetUsd == "number" && e.budgetUsd > 0 ? n.push(`${zn(r, !0)} / ${zn(e.budgetUsd, !1)}`) : r > 0 && n.push(zn(r, !0)), e.botCount && n.push(`${e.botCount} ${e.botCount === 1 ? "bot" : "bots"}`), n.join(" · ");
 }
-function $t({ computers: t, activeComputerId: n, openComputerIds: r, selectedIds: i, onSelect: o, onOpenInPane: s, statusFilter: c = null, onStatusFilterChange: l, tab: u, onTabChange: p, onCreate: h, className: g }) {
-	let [_, v] = K("computers"), y = u ?? _, S = (e) => {
-		v(e), p?.(e);
-	}, [C, w] = K(""), [ee, te] = K(/* @__PURE__ */ new Set()), T = W(() => new Set(r), [r]), E = at(), D = E?.projects ?? [], ne = E?.projectsAbsent ?? !0, re = W(() => {
-		let e = D.filter((e) => e.id !== "__unassigned__" && e.computers.length > 0);
-		if (ne || e.length === 0) return [{
+function Vn({ computers: t, activeComputerId: n, openComputerIds: r, selectedIds: i, onSelect: a, onOpenInPane: o, statusFilter: s = null, onStatusFilterChange: c, tab: l, onTabChange: u, onCreate: d, className: f }) {
+	let [p, m] = J("computers"), h = l ?? p, g = (e) => {
+		m(e), u?.(e);
+	}, [_, v] = J(""), [x, S] = J(/* @__PURE__ */ new Set()), w = K(() => new Set(r), [r]), te = jt(), ne = te?.projects ?? [], T = te?.projectsAbsent ?? !0, E = K(() => {
+		let e = ne.filter((e) => e.id !== "__unassigned__" && e.computers.length > 0);
+		if (T || e.length === 0) return [{
 			id: "__all",
 			name: "",
 			quickLine: "",
@@ -474,15 +752,15 @@ function $t({ computers: t, activeComputerId: n, openComputerIds: r, selectedIds
 		let n = e.map((e) => ({
 			id: e.id,
 			name: e.name,
-			quickLine: Qt(e, e.computers.length),
+			quickLine: Bn(e, e.computers.length),
 			computers: e.computers
 		})), r = new Set(n.flatMap((e) => e.computers.map((e) => e.id))), i = t.filter((e) => !r.has(e.id));
 		if (i.length > 0) {
-			let e = D.find((e) => e.id === O);
+			let e = ne.find((e) => e.id === ue);
 			n.push({
-				id: O,
+				id: ue,
 				name: "Unassigned",
-				quickLine: Qt({
+				quickLine: Bn({
 					budgetUsd: void 0,
 					spentUsd: void 0,
 					liveSpendUsd: 0,
@@ -493,19 +771,19 @@ function $t({ computers: t, activeComputerId: n, openComputerIds: r, selectedIds
 		}
 		return n;
 	}, [
-		D,
 		ne,
+		T,
 		t
-	]), ie = W(() => {
+	]), D = K(() => {
 		let e = /* @__PURE__ */ new Map(), t = 0;
-		for (let n of re) for (let r of n.computers) e.set(r.id, t += 1);
+		for (let n of E) for (let r of n.computers) e.set(r.id, t += 1);
 		return e;
-	}, [re]), ae = H((e) => xt(e, C) && (!c || j(e) === c), [C, c]), A = W(() => t.filter(ye).sort(ge), [t]), oe = [{
+	}, [E]), ae = W((e) => Tt(e, _) && (!s || F(e) === s), [_, s]), O = K(() => t.filter(ct).sort(I), [t]), oe = [{
 		label: "Show",
 		items: [{
 			label: "Every status",
-			checked: !c,
-			onSelect: () => l?.(null)
+			checked: !s,
+			onSelect: () => c?.(null)
 		}, ...[
 			"waiting",
 			"running",
@@ -514,134 +792,134 @@ function $t({ computers: t, activeComputerId: n, openComputerIds: r, selectedIds
 			"idle",
 			"stopped"
 		].map((e) => ({
-			label: k[e].label,
-			checked: c === e,
-			onSelect: () => l?.(c === e ? null : e)
+			label: M[e].label,
+			checked: s === e,
+			onSelect: () => c?.(s === e ? null : e)
 		}))]
-	}], se = t.length === 0, ce = /* @__PURE__ */ J("div", {
+	}], k = t.length === 0, se = /* @__PURE__ */ X("div", {
 		"data-testid": "lab-fleet-empty",
 		className: "px-3 py-4 flex flex-col items-start gap-2",
 		children: [
-			/* @__PURE__ */ q("div", {
+			/* @__PURE__ */ Y("div", {
 				className: "text-[13px] font-semibold text-text-primary",
 				children: "No computers in the lab"
 			}),
-			/* @__PURE__ */ q("div", {
+			/* @__PURE__ */ Y("div", {
 				className: "text-[12px] text-text-secondary",
-				children: h ? "Start a computer and it opens here in a pane." : "Nothing in the fleet is shared with you yet."
+				children: d ? "Start a computer and it opens here in a pane." : "Nothing in the fleet is shared with you yet."
 			}),
-			h && /* @__PURE__ */ q("button", {
+			d && /* @__PURE__ */ Y("button", {
 				"data-ui-part": "",
 				type: "button",
-				onClick: h,
+				onClick: d,
 				"data-testid": "lab-fleet-empty-create",
 				className: "text-[12px] font-semibold rounded-md px-3 py-1 cursor-pointer border border-primary text-primary bg-transparent hover:bg-surface-hover",
 				children: "+ New computer"
 			})
 		]
 	});
-	return /* @__PURE__ */ J("div", {
+	return /* @__PURE__ */ X("div", {
 		"data-testid": "lab-fleet-rail",
-		className: e("flex flex-col h-full min-h-0 border-r border-border bg-surface", g),
+		className: e("flex flex-col h-full min-h-0 border-r border-border bg-surface", f),
 		children: [
-			/* @__PURE__ */ J("div", {
+			/* @__PURE__ */ X("div", {
 				role: "tablist",
 				"aria-label": "Fleet",
 				className: "flex shrink-0 border-b border-border",
-				children: [/* @__PURE__ */ q(en, {
-					selected: y === "computers",
-					onSelect: () => S("computers"),
-					icon: /* @__PURE__ */ q(d, { size: 14 }),
+				children: [/* @__PURE__ */ Y(Hn, {
+					selected: h === "computers",
+					onSelect: () => g("computers"),
+					icon: /* @__PURE__ */ Y(ee, { size: 14 }),
 					label: "Computers",
 					count: t.length
-				}), /* @__PURE__ */ q(en, {
-					selected: y === "agents",
-					onSelect: () => S("agents"),
-					icon: /* @__PURE__ */ q(f, { size: 14 }),
+				}), /* @__PURE__ */ Y(Hn, {
+					selected: h === "agents",
+					onSelect: () => g("agents"),
+					icon: /* @__PURE__ */ Y(C, { size: 14 }),
 					label: "Agents",
-					count: A.length
+					count: O.length
 				})]
 			}),
-			/* @__PURE__ */ J("div", {
+			/* @__PURE__ */ X("div", {
 				className: "flex items-center gap-1.5 px-2 py-2 shrink-0",
-				children: [/* @__PURE__ */ q(b, {
-					value: C,
-					onChange: w,
-					onClear: () => w(""),
+				children: [/* @__PURE__ */ Y(re, {
+					value: _,
+					onChange: v,
+					onClear: () => v(""),
 					placeholder: "Find computer or agent…",
 					className: "flex-1 min-w-0"
-				}), l && /* @__PURE__ */ q(x, {
-					trigger: /* @__PURE__ */ q(a, { size: 14 }),
+				}), c && /* @__PURE__ */ Y(ie, {
+					trigger: /* @__PURE__ */ Y(b, { size: 14 }),
 					triggerLabel: "Filter by status",
-					triggerTitle: c ? `Showing ${k[c].label}` : "Filter by status",
-					triggerClassName: e(c && "text-primary border-primary"),
+					triggerTitle: s ? `Showing ${M[s].label}` : "Filter by status",
+					triggerClassName: e(s && "text-primary border-primary"),
 					align: "end",
 					sections: oe,
 					"data-testid": "lab-fleet-filter"
 				})]
 			}),
-			y === "computers" ? /* @__PURE__ */ q(tn, {
+			h === "computers" ? /* @__PURE__ */ Y(Un, {
 				label: "computers",
-				emptyState: se ? ce : void 0,
-				children: re.map((t) => {
+				emptyState: k ? se : void 0,
+				children: E.map((t) => {
 					let r = t.computers.filter(ae);
 					if (r.length === 0) return null;
-					let a = ee.has(t.id) && !C;
-					return /* @__PURE__ */ J("div", {
+					let s = x.has(t.id) && !_;
+					return /* @__PURE__ */ X("div", {
 						role: "presentation",
-						children: [t.name && /* @__PURE__ */ J("button", {
+						children: [t.name && /* @__PURE__ */ X("button", {
 							"data-ui-part": "",
 							type: "button",
 							tabIndex: -1,
-							"aria-expanded": !a,
-							onClick: () => te((e) => {
+							"aria-expanded": !s,
+							onClick: () => S((e) => {
 								let n = new Set(e);
 								return n.has(t.id) ? n.delete(t.id) : n.add(t.id), n;
 							}),
 							"data-testid": "lab-fleet-group",
 							className: "w-full flex items-start gap-1.5 px-2 pt-2.5 pb-1 text-left bg-transparent border-none cursor-pointer hover:bg-surface-hover",
-							children: [/* @__PURE__ */ q(m, {
+							children: [/* @__PURE__ */ Y(y, {
 								size: 12,
-								className: e("mt-0.5 shrink-0 text-text-tertiary transition-transform", a && "-rotate-90")
-							}), /* @__PURE__ */ J("span", {
+								className: e("mt-0.5 shrink-0 text-text-tertiary transition-transform", s && "-rotate-90")
+							}), /* @__PURE__ */ X("span", {
 								className: "min-w-0 flex-1",
-								children: [/* @__PURE__ */ q("span", {
+								children: [/* @__PURE__ */ Y("span", {
 									className: "block text-sm font-semibold text-text-primary truncate",
 									children: t.name
-								}), /* @__PURE__ */ q("span", {
+								}), /* @__PURE__ */ Y("span", {
 									className: "block text-xs text-text-tertiary truncate tabular-nums",
 									children: t.quickLine
 								})]
 							})]
-						}), !a && r.map((e) => /* @__PURE__ */ q(nn, {
+						}), !s && r.map((e) => /* @__PURE__ */ Y(Wn, {
 							computer: e,
-							number: ie.get(e.id) ?? 0,
+							number: D.get(e.id) ?? 0,
 							active: e.id === n,
 							selected: i?.has(e.id) ?? !1,
-							open: T.has(e.id),
-							onSelect: o,
-							onOpenInPane: s
+							open: w.has(e.id),
+							onSelect: a,
+							onOpenInPane: o
 						}, e.id))]
 					}, t.id);
 				})
-			}) : /* @__PURE__ */ q(tn, {
+			}) : /* @__PURE__ */ Y(Un, {
 				label: "agents",
-				children: A.filter(ae).map((e) => /* @__PURE__ */ q(nn, {
+				children: O.filter(ae).map((e) => /* @__PURE__ */ Y(Wn, {
 					computer: e,
-					number: ie.get(e.id) ?? 0,
+					number: D.get(e.id) ?? 0,
 					active: e.id === n,
 					selected: i?.has(e.id) ?? !1,
-					open: T.has(e.id),
-					onSelect: o,
-					onOpenInPane: s,
+					open: w.has(e.id),
+					onSelect: a,
+					onOpenInPane: o,
 					showTask: !0
 				}, e.id))
 			})
 		]
 	});
 }
-function en({ selected: t, onSelect: n, icon: r, label: i, count: a }) {
-	return /* @__PURE__ */ J("button", {
+function Hn({ selected: t, onSelect: n, icon: r, label: i, count: a }) {
+	return /* @__PURE__ */ X("button", {
 		"data-ui-part": "",
 		type: "button",
 		role: "tab",
@@ -651,15 +929,15 @@ function en({ selected: t, onSelect: n, icon: r, label: i, count: a }) {
 		children: [
 			r,
 			i,
-			/* @__PURE__ */ q("span", {
+			/* @__PURE__ */ Y("span", {
 				className: "text-xs font-normal text-text-tertiary tabular-nums",
 				children: a
 			})
 		]
 	});
 }
-function tn({ label: e, children: t, emptyState: n }) {
-	let r = G(null), i = H((e) => {
+function Un({ label: e, children: t, emptyState: n }) {
+	let r = q(null), i = W((e) => {
 		if (![
 			"ArrowDown",
 			"ArrowUp",
@@ -672,25 +950,25 @@ function tn({ label: e, children: t, emptyState: n }) {
 		let n = t.findIndex((e) => e === document.activeElement);
 		t[e.key === "Home" ? 0 : e.key === "End" ? t.length - 1 : n < 0 ? 0 : (n + (e.key === "ArrowDown" ? 1 : -1) + t.length) % t.length]?.focus();
 	}, []), a = Array.isArray(t) ? t.every((e) => !e) : !t;
-	return /* @__PURE__ */ q("div", {
+	return /* @__PURE__ */ Y("div", {
 		ref: r,
 		role: "listbox",
 		"data-ui-listbox": "lab-fleet",
 		"aria-label": e,
 		onKeyDown: i,
 		className: "flex-1 min-h-0 overflow-y-auto pb-2",
-		children: a ? n ?? /* @__PURE__ */ q("div", {
+		children: a ? n ?? /* @__PURE__ */ Y("div", {
 			className: "px-3 py-2 text-[12px] text-text-tertiary",
 			children: "Nothing matches."
 		}) : t
 	});
 }
-function nn({ computer: t, number: n, active: r, selected: i, open: a, onSelect: o, onOpenInPane: s, showTask: c = !1 }) {
-	let l = j(t), u = k[l], d = P(t);
-	return /* @__PURE__ */ J("div", {
+function Wn({ computer: t, number: n, active: r, selected: i, open: a, onSelect: o, onOpenInPane: s, showTask: c = !1 }) {
+	let l = F(t), u = M[l], d = It(t);
+	return /* @__PURE__ */ X("div", {
 		role: "presentation",
 		className: e("group relative flex items-stretch", r ? "bg-primary-bg" : i ? "bg-surface-hover" : "hover:bg-surface-hover"),
-		children: [/* @__PURE__ */ J("button", {
+		children: [/* @__PURE__ */ X("button", {
 			"data-ui-part": "",
 			"data-rail-row": !0,
 			type: "button",
@@ -708,49 +986,49 @@ function nn({ computer: t, number: n, active: r, selected: i, open: a, onSelect:
 			},
 			className: e("min-w-0 flex-1 text-left flex items-start gap-2 pl-2 pr-1 py-1.5 border-l-2 cursor-pointer bg-transparent border-y-0 border-r-0", "focus:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-inset", r ? "border-primary" : i ? "border-border-emphasis" : "border-transparent"),
 			children: [
-				/* @__PURE__ */ q("span", {
+				/* @__PURE__ */ Y("span", {
 					className: "w-5 shrink-0 text-right text-xs text-text-tertiary tabular-nums leading-5",
 					children: n
 				}),
-				/* @__PURE__ */ q("span", {
+				/* @__PURE__ */ Y("span", {
 					className: "w-3.5 shrink-0 flex justify-center leading-5 pt-[5px]",
-					children: d ? /* @__PURE__ */ q(_, {
+					children: d ? /* @__PURE__ */ Y(h, {
 						size: 14,
 						"aria-label": `laptop · ${u.label}`,
-						className: e("-mt-[2px]", Xt[l])
-					}) : /* @__PURE__ */ q(w, {
+						className: e("-mt-[2px]", Rn[l])
+					}) : /* @__PURE__ */ Y(k, {
 						size: "xs",
 						color: u.color,
 						pulse: u.pulse,
 						"aria-label": u.label
 					})
 				}),
-				/* @__PURE__ */ J("span", {
+				/* @__PURE__ */ X("span", {
 					className: "min-w-0 flex-1",
-					children: [/* @__PURE__ */ q("span", {
+					children: [/* @__PURE__ */ Y("span", {
 						className: e("block text-sm leading-5 truncate font-mono", r ? "text-text-primary font-semibold" : "text-text-secondary"),
 						children: t.label
-					}), c && /* @__PURE__ */ J("span", {
+					}), c && /* @__PURE__ */ X("span", {
 						className: "block text-xs text-text-tertiary truncate",
-						children: [/* @__PURE__ */ q("span", {
-							className: e("font-semibold", Xt[l]),
+						children: [/* @__PURE__ */ Y("span", {
+							className: e("font-semibold", Rn[l]),
 							children: u.label
 						}), t.currentTask ? ` · ${t.currentTask}` : ""]
 					})]
 				}),
-				i && /* @__PURE__ */ q("span", {
+				i && /* @__PURE__ */ Y("span", {
 					"aria-label": "selected as a target",
 					className: "text-xs text-primary leading-5",
 					children: "✓"
 				}),
-				a && /* @__PURE__ */ q("span", {
+				a && /* @__PURE__ */ Y("span", {
 					"aria-label": "open in a pane",
 					title: "Open in a pane",
 					className: "text-xs text-primary leading-5",
 					children: "▣"
 				})
 			]
-		}), s && /* @__PURE__ */ q("button", {
+		}), s && /* @__PURE__ */ Y("button", {
 			"data-ui-part": "",
 			type: "button",
 			tabIndex: -1,
@@ -758,13 +1036,13 @@ function nn({ computer: t, number: n, active: r, selected: i, open: a, onSelect:
 			"aria-label": `Open ${t.label} in a new pane`,
 			title: "Open in a new pane",
 			className: e("px-2 shrink-0 bg-transparent border-none cursor-pointer text-text-tertiary hover:text-primary", r ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100"),
-			children: /* @__PURE__ */ q(g, { size: 13 })
+			children: /* @__PURE__ */ Y(x, { size: 13 })
 		})]
 	});
 }
 //#endregion
 //#region src/components/compute/components/LabWorkspaceChrome.tsx
-var rn = [
+var Gn = [
 	{
 		status: "waiting",
 		word: (e) => e === 1 ? "needs you" : "need you",
@@ -790,27 +1068,27 @@ var rn = [
 		tone: "danger",
 		hint: "Show only computers whose last run failed"
 	}
-], an = {
+], Kn = {
 	waiting: "needsYou",
 	running: "running",
 	provisioning: "provisioning",
 	error: "error"
 };
-function on({ title: r, summary: i, statusFilter: a, onStatusFilter: s, canCreate: c, onCreate: l, onKeys: u, keysOpen: d, keysChord: f, actions: p, leaderLabel: m }) {
-	return /* @__PURE__ */ J("div", {
+function qn({ title: r, summary: i, statusFilter: a, onStatusFilter: o, canCreate: s, onCreate: l, onKeys: u, keysOpen: d, keysChord: f, actions: p, leaderLabel: m }) {
+	return /* @__PURE__ */ X("div", {
 		"data-testid": "lab-header",
 		className: "flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 shrink-0 border-b border-border bg-surface",
 		children: [
-			/* @__PURE__ */ J("div", {
+			/* @__PURE__ */ X("div", {
 				className: "flex items-baseline gap-2 min-w-0",
-				children: [r !== null && /* @__PURE__ */ q("span", {
+				children: [r !== null && /* @__PURE__ */ Y("span", {
 					className: "text-[14px] font-semibold text-text-primary truncate",
 					children: r
-				}), /* @__PURE__ */ J("span", {
+				}), /* @__PURE__ */ X("span", {
 					"data-testid": "lab-summary",
 					className: "text-[12px] text-text-tertiary tabular-nums whitespace-nowrap",
 					children: [
-						r !== null && /* @__PURE__ */ q("span", {
+						r !== null && /* @__PURE__ */ Y("span", {
 							"aria-hidden": "true",
 							children: "· "
 						}),
@@ -824,24 +1102,24 @@ function on({ title: r, summary: i, statusFilter: a, onStatusFilter: s, canCreat
 					]
 				})]
 			}),
-			/* @__PURE__ */ q("span", { className: "flex-1" }),
-			/* @__PURE__ */ q("div", {
+			/* @__PURE__ */ Y("span", { className: "flex-1" }),
+			/* @__PURE__ */ Y("div", {
 				role: "group",
 				"aria-label": "Fleet status",
 				className: "flex items-center gap-1.5",
-				children: rn.map(({ status: t, word: r, tone: o, hint: c, onlyWhenPresent: l }) => {
-					let u = i[an[t]] ?? 0, d = a === t;
-					return l && u === 0 && !d ? null : /* @__PURE__ */ q("button", {
+				children: Gn.map(({ status: t, word: r, tone: s, hint: c, onlyWhenPresent: l }) => {
+					let u = i[Kn[t]] ?? 0, d = a === t;
+					return l && u === 0 && !d ? null : /* @__PURE__ */ Y("button", {
 						"data-ui-part": "",
 						type: "button",
 						"aria-pressed": d,
-						onClick: () => s(d ? null : t),
+						onClick: () => o(d ? null : t),
 						title: d ? "Show every computer" : c,
 						"data-testid": `lab-pill-${t}`,
 						className: e("rounded-full p-0 bg-transparent border-none cursor-pointer", "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary", u === 0 && !d && "opacity-60"),
-						children: /* @__PURE__ */ J(n, {
+						children: /* @__PURE__ */ X(n, {
 							size: "md",
-							tone: o,
+							tone: s,
 							dot: "static",
 							outline: d ? void 0 : "soft",
 							solid: d,
@@ -855,37 +1133,37 @@ function on({ title: r, summary: i, statusFilter: a, onStatusFilter: s, canCreat
 					}, t);
 				})
 			}),
-			m && /* @__PURE__ */ q("span", {
+			m && /* @__PURE__ */ Y("span", {
 				"data-testid": "leader-armed",
 				className: "animate-pulse",
-				children: /* @__PURE__ */ J(n, {
+				children: /* @__PURE__ */ X(n, {
 					size: "sm",
 					tone: "caution",
 					children: [m, " …"]
 				})
 			}),
-			c && /* @__PURE__ */ J(t, {
+			s && /* @__PURE__ */ X(t, {
 				size: "sm",
 				variant: "primary",
 				onClick: l,
 				"data-testid": "lab-create",
-				children: [/* @__PURE__ */ q(h, { size: 14 }), " Computer"]
+				children: [/* @__PURE__ */ Y(_, { size: 14 }), " Computer"]
 			}),
-			/* @__PURE__ */ J(t, {
+			/* @__PURE__ */ X(t, {
 				size: "sm",
 				variant: "secondary",
 				onClick: u,
 				"aria-pressed": d,
 				title: `Keyboard shortcuts${f ? ` · ${f}` : ""}`,
 				"data-testid": "lab-keys",
-				children: [/* @__PURE__ */ q(o, { size: 14 }), " Keys"]
+				children: [/* @__PURE__ */ Y(c, { size: 14 }), " Keys"]
 			}),
 			p
 		]
 	});
 }
-function sn({ label: t, onClick: n, pressed: r, disabled: i, children: a, testId: o }) {
-	return /* @__PURE__ */ q("button", {
+function Jn({ label: t, onClick: n, pressed: r, disabled: i, children: a, testId: o }) {
+	return /* @__PURE__ */ Y("button", {
 		"data-ui-part": "",
 		type: "button",
 		onClick: n,
@@ -898,13 +1176,13 @@ function sn({ label: t, onClick: n, pressed: r, disabled: i, children: a, testId
 		children: a
 	});
 }
-function cn({ panes: t, onFocusPane: n, onAddPane: r, canAddPane: i, shellsOpen: a, maxShells: o, onArrange: d, zoomed: f, onToggleZoom: p, moreSections: m }) {
-	return /* @__PURE__ */ J("div", {
+function Yn({ panes: t, onFocusPane: n, onAddPane: r, canAddPane: i, shellsOpen: a, maxShells: o, onArrange: s, zoomed: l, onToggleZoom: u, moreSections: f, field: h, quiet: v = !1 }) {
+	return /* @__PURE__ */ X("div", {
 		"data-testid": "lab-pane-toolbar",
 		className: "flex items-center gap-1.5 px-2 py-1.5 shrink-0",
 		children: [
-			/* @__PURE__ */ q(x, {
-				trigger: /* @__PURE__ */ J("span", {
+			/* @__PURE__ */ Y(ie, {
+				trigger: /* @__PURE__ */ X("span", {
 					className: "text-[12px]",
 					children: [
 						t.length,
@@ -918,22 +1196,33 @@ function cn({ panes: t, onFocusPane: n, onAddPane: r, canAddPane: i, shellsOpen:
 				sections: [{
 					label: "Panes in this window",
 					items: t.map((e, t) => ({
-						label: `${t + 1}. ${e.label}`,
+						label: `${e.number ?? t + 1}. ${e.label}`,
 						trailing: e.kind,
 						active: e.active,
 						onSelect: () => n(e.id)
 					}))
 				}]
 			}),
-			/* @__PURE__ */ q(sn, {
+			/* @__PURE__ */ Y(Jn, {
 				label: "Add a pane",
 				onClick: r,
 				disabled: !i,
 				testId: "lab-add-pane",
-				children: /* @__PURE__ */ q(h, { size: 14 })
+				children: /* @__PURE__ */ Y(_, { size: 14 })
 			}),
-			/* @__PURE__ */ q("span", { className: "flex-1" }),
-			/* @__PURE__ */ J("span", {
+			h?.open ? /* @__PURE__ */ Y("div", {
+				"data-testid": "lab-instruction-field",
+				className: "flex-1 min-w-0 h-6.5 flex items-center gap-1.5 px-2 rounded-md border border-border bg-surface focus-within:border-primary",
+				children: h.content
+			}) : /* @__PURE__ */ Y("span", { className: "flex-1" }),
+			h && /* @__PURE__ */ Y(Jn, {
+				label: "Type an instruction ( / )",
+				onClick: h.onToggle,
+				pressed: h.open,
+				testId: "lab-instruction-toggle",
+				children: /* @__PURE__ */ Y(c, { size: 14 })
+			}),
+			(!h && !v || a > 0) && /* @__PURE__ */ X("span", {
 				"data-testid": "lab-shell-count",
 				title: "Open terminals hold a real shell against the runtime's limit",
 				className: e("text-[12px] tabular-nums", a >= o ? "text-warning" : "text-text-tertiary"),
@@ -944,36 +1233,36 @@ function cn({ panes: t, onFocusPane: n, onAddPane: r, canAddPane: i, shellsOpen:
 					" shells"
 				]
 			}),
-			/* @__PURE__ */ q(sn, {
+			/* @__PURE__ */ Y(Jn, {
 				label: "Arrange as a list",
-				onClick: () => d("rows"),
+				onClick: () => s("rows"),
 				testId: "lab-arrange-rows",
-				children: /* @__PURE__ */ q(c, { size: 14 })
+				children: /* @__PURE__ */ Y(m, { size: 14 })
 			}),
-			/* @__PURE__ */ q(sn, {
+			/* @__PURE__ */ Y(Jn, {
 				label: "Arrange as a split",
-				onClick: () => d("main"),
+				onClick: () => s("main"),
 				testId: "lab-arrange-main",
-				children: /* @__PURE__ */ q(s, { size: 14 })
+				children: /* @__PURE__ */ Y(p, { size: 14 })
 			}),
-			/* @__PURE__ */ q(sn, {
-				label: f ? "Restore panes" : "Expand the focused pane",
-				onClick: p,
-				pressed: f,
+			/* @__PURE__ */ Y(Jn, {
+				label: l ? "Restore panes" : "Expand the focused pane",
+				onClick: u,
+				pressed: l,
 				testId: "lab-zoom",
-				children: /* @__PURE__ */ q(l, { size: 14 })
+				children: /* @__PURE__ */ Y(d, { size: 14 })
 			}),
-			/* @__PURE__ */ q(x, {
-				trigger: /* @__PURE__ */ q(u, { size: 14 }),
+			/* @__PURE__ */ Y(ie, {
+				trigger: /* @__PURE__ */ Y(g, { size: 14 }),
 				triggerLabel: "More lab commands",
 				align: "end",
-				sections: m,
+				sections: f,
 				"data-testid": "lab-more-menu"
 			})
 		]
 	});
 }
-var ln = {
+var Xn = {
 	provisioning: {
 		label: "Provisioning",
 		tone: "info"
@@ -998,126 +1287,455 @@ var ln = {
 		label: "Stopped",
 		tone: "neutral"
 	}
-};
-function un({ computer: t, kind: r, kinds: i, onSwitchKind: a, active: o, zoomed: s, broadcasting: c, models: d, onFocus: f, onClose: m, onToggleZoom: h, moreSections: g, children: _ }) {
-	let v = j(t), y = k[v], b = ln[v];
-	return /* @__PURE__ */ J("section", {
-		"data-ui-part": "",
-		"aria-label": `${r.title ?? r.label} · ${t.label}`,
-		"data-testid": "lab-pane",
-		"data-active": o || void 0,
-		onMouseDown: f,
-		onFocusCapture: f,
-		className: e("@container flex flex-col flex-1 min-w-0 min-h-0 h-full rounded-lg border overflow-hidden bg-surface", o ? "border-primary" : "border-border"),
-		children: [/* @__PURE__ */ J("header", {
-			className: "shrink-0 flex flex-col gap-0.5 px-2.5 py-1.5 border-b border-border",
-			children: [/* @__PURE__ */ J("div", {
-				className: "flex items-center gap-1.5 min-w-0",
+}, Zn = {
+	queued: {
+		label: "Queued",
+		tone: "neutral"
+	},
+	running: Xn.running,
+	waiting: Xn.waiting,
+	done: {
+		label: "Done",
+		tone: "success"
+	},
+	failed: {
+		label: "Failed",
+		tone: "danger"
+	},
+	stopped: Xn.stopped
+}, Qn = {
+	queued: "text-code-comment",
+	running: "text-code-blue",
+	waiting: "text-code-peach",
+	done: "text-code-green",
+	failed: "text-code-red",
+	stopped: "text-code-comment"
+}, $n = {
+	provisioning: "queued",
+	running: "running",
+	waiting: "waiting",
+	idle: "done",
+	error: "failed",
+	stopped: "stopped"
+}, er = "h-6 w-6 inline-flex items-center justify-center rounded bg-transparent border-none cursor-pointer text-code-comment hover:text-code-text hover:bg-code-raised focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-code-blue";
+function tr({ state: e, startedAt: t, endedAt: n }) {
+	let r = _t(!n), i = Kt({
+		state: e,
+		startedAt: t,
+		endedAt: n
+	}, r);
+	return i == null ? null : /* @__PURE__ */ Y("span", {
+		"data-testid": "lab-pane-time",
+		className: "tabular-nums text-code-subtle",
+		children: Xe(i)
+	});
+}
+function nr({ parts: e }) {
+	let [t, ...n] = e;
+	return t === void 0 ? null : /* @__PURE__ */ X("span", {
+		className: "grow basis-20 min-w-0 h-7 flex flex-wrap content-start overflow-hidden text-code-comment",
+		children: [/* @__PURE__ */ X("span", {
+			"data-testid": "lab-pane-context",
+			className: "min-w-0 max-w-full truncate",
+			children: [/* @__PURE__ */ Y("span", {
+				"aria-hidden": "true",
+				className: "px-2",
+				children: "·"
+			}), t]
+		}), /* @__PURE__ */ Y(nr, { parts: n })]
+	});
+}
+function rr({ at: e }) {
+	let t = _t(!0, 1e4), n = Date.parse(e);
+	if (!Number.isFinite(n)) return null;
+	let r = Math.max(0, t - n);
+	return /* @__PURE__ */ Y("span", {
+		"data-testid": "lab-preview-updated",
+		title: "Last changed",
+		className: "shrink-0 pl-2 pr-1 tabular-nums text-code-subtle @max-[16rem]:hidden",
+		children: r < 6e4 ? "now" : `${Te(r)} ago`
+	});
+}
+function ir({ name: t, number: n, active: r, zoomed: i, context: a = [], onClose: s, onToggleZoom: c, preview: f }) {
+	let { output: p, outputs: m, onPick: h, onReload: g } = f, _ = Oe(f.kind), y = o(p?.openUrl);
+	return /* @__PURE__ */ X("header", {
+		"data-testid": "lab-pane-header",
+		title: [t, ...a].join(" · "),
+		className: "relative shrink-0 h-7 flex items-center pl-2 pr-0.5 border-b border-code-border bg-code-panel text-[12px] leading-none whitespace-nowrap",
+		children: [
+			n != null && /* @__PURE__ */ Y(z, {
+				value: n,
+				active: r,
+				tone: "code"
+			}),
+			/* @__PURE__ */ Y(_, {
+				size: 13,
+				className: "shrink-0 ml-2 text-code-subtle"
+			}),
+			/* @__PURE__ */ Y("span", {
+				className: "min-w-0 truncate leading-5 ml-1.5 font-semibold text-code-text",
+				children: t
+			}),
+			/* @__PURE__ */ X("span", {
+				className: "flex-1 min-w-0 h-7 flex flex-wrap content-start overflow-hidden leading-7",
+				children: [/* @__PURE__ */ Y("span", {
+					"aria-hidden": "true",
+					className: "w-0 h-7"
+				}), /* @__PURE__ */ Y(nr, { parts: a })]
+			}),
+			m.length > 1 && f.kind !== "image" && /* @__PURE__ */ Y(ie, {
+				trigger: /* @__PURE__ */ X("span", {
+					className: "tabular-nums",
+					children: [
+						Math.max(0, m.findIndex((e) => e.id === p?.id)) + 1,
+						" of ",
+						m.length,
+						" ▾"
+					]
+				}),
+				triggerLabel: `Pick another ${f.kind}`,
+				triggerVariant: "link",
+				triggerClassName: e(er, "w-auto px-1.5 text-[12px]"),
+				align: "end",
+				sections: [{ items: m.map((e, t) => ({
+					label: e.title,
+					active: e.id === p?.id,
+					onSelect: () => h(t === 0 ? null : e.id)
+				})) }]
+			}),
+			p?.updatedAt && /* @__PURE__ */ Y(rr, { at: p.updatedAt }),
+			/* @__PURE__ */ Y("button", {
+				"data-ui-part": "",
+				type: "button",
+				onClick: c,
+				className: e(er, "shrink-0"),
+				"aria-label": i ? `Restore ${t}` : `Expand ${t}`,
+				title: i ? "Restore" : "Expand",
+				children: Y(i ? u : d, { size: 13 })
+			}),
+			/* @__PURE__ */ Y("button", {
+				"data-ui-part": "",
+				type: "button",
+				onClick: g,
+				className: e(er, "shrink-0"),
+				"aria-label": `Reload ${t}`,
+				title: "Reload",
+				children: /* @__PURE__ */ Y(S, { size: 13 })
+			}),
+			y && /* @__PURE__ */ Y("a", {
+				"data-ui-part": "",
+				href: y,
+				target: "_blank",
+				rel: "noopener noreferrer",
+				className: e(er, "shrink-0"),
+				"aria-label": `Open ${t} in a browser tab`,
+				title: "Open in a browser tab",
+				children: /* @__PURE__ */ Y(l, { size: 13 })
+			}),
+			/* @__PURE__ */ Y("button", {
+				"data-ui-part": "",
+				type: "button",
+				onClick: s,
+				className: e(er, "shrink-0"),
+				"aria-label": `Close ${t}`,
+				title: `Close ${t}`,
+				children: /* @__PURE__ */ Y(v, { size: 13 })
+			})
+		]
+	});
+}
+function ar({ computer: t, kind: n, kinds: r, onSwitchKind: i, active: a, zoomed: o, onClose: s, onToggleZoom: c, moreSections: l, state: f, badge: p, number: m, context: h = [], actions: _, outputs: y, startedAt: b, endedAt: x, stuck: S = !1 }) {
+	let C = S ? "Stuck" : p, w = S ? "text-code-peach" : Qn[f];
+	return /* @__PURE__ */ X("header", {
+		"data-testid": "lab-pane-header",
+		title: [
+			t.label,
+			C,
+			...h
+		].join(" · "),
+		className: "relative shrink-0 h-7 flex items-center pl-2 pr-0.5 border-b border-code-border bg-code-panel text-[12px] leading-none whitespace-nowrap",
+		children: [
+			m != null && /* @__PURE__ */ Y(z, {
+				value: m,
+				active: a,
+				tone: "code"
+			}),
+			/* @__PURE__ */ Y("span", {
+				className: "min-w-0 truncate leading-5 mx-2 font-semibold text-code-text",
+				children: t.label
+			}),
+			/* @__PURE__ */ Y("span", {
+				"aria-hidden": "true",
+				className: e("shrink-0 h-1.5 w-1.5 rounded-full bg-current", w, f === "running" && !S && "animate-pulse motion-reduce:animate-none")
+			}),
+			/* @__PURE__ */ X("span", {
+				className: "flex-1 min-w-0 h-7 flex flex-wrap content-start overflow-hidden leading-7",
 				children: [
-					/* @__PURE__ */ q(x, {
-						trigger: /* @__PURE__ */ J("span", {
-							className: "inline-flex items-center gap-1 text-[12px] font-semibold text-text-primary whitespace-nowrap",
-							children: [
-								r.icon,
-								/* @__PURE__ */ q("span", {
-									className: "hidden @[18rem]:inline",
-									children: r.title ?? r.label
-								}),
-								" ▾"
-							]
-						}),
-						triggerLabel: "Pane kind",
-						triggerVariant: "link",
-						triggerTestId: "lab-pane-kind",
-						sections: [{
-							label: "Show this computer as",
-							items: i.map((e) => ({
-								label: e.title ?? e.label,
-								icon: e.icon,
-								description: e.description,
-								active: e.id === r.id,
-								onSelect: () => a(e)
-							}))
-						}]
-					}),
-					/* @__PURE__ */ q("span", {
+					/* @__PURE__ */ Y("span", {
 						"aria-hidden": "true",
-						className: "text-xs text-text-tertiary",
-						children: "·"
+						className: "w-0 h-7"
 					}),
-					/* @__PURE__ */ q(w, {
-						size: "xs",
-						color: y.color,
-						pulse: y.pulse,
-						"aria-label": y.label
-					}),
-					/* @__PURE__ */ q("span", {
-						className: "min-w-[3rem] text-[12px] font-mono text-text-primary truncate",
-						title: t.project ?? t.label,
-						children: t.label
-					}),
-					/* @__PURE__ */ q("span", {
-						className: "hidden @[20rem]:inline-flex shrink-0",
+					/* @__PURE__ */ Y("span", {
 						"data-testid": "lab-pane-status",
-						children: /* @__PURE__ */ q(n, {
-							size: "xs",
-							tone: b.tone,
-							outline: "soft",
-							children: b.label
+						className: e("shrink-0 pl-1.5", w),
+						children: C
+					}),
+					/* @__PURE__ */ Y(nr, { parts: h })
+				]
+			}),
+			/* @__PURE__ */ X("span", {
+				className: "relative shrink-0 inline-flex items-center pl-2",
+				children: [
+					/* @__PURE__ */ X("span", {
+						className: e("shrink-0 inline-flex items-center rounded bg-code-panel transition-opacity duration-100", "[@media(hover:hover)]:absolute [@media(hover:hover)]:right-full [@media(hover:hover)]:-mr-2 [@media(hover:hover)]:px-1 [@media(hover:hover)]:opacity-0", "[@media(hover:hover)]:group-hover/pane:opacity-100 [@media(hover:hover)]:focus-within:opacity-100 [@media(hover:hover)]:has-[[aria-expanded=true]]:opacity-100"),
+						children: [/* @__PURE__ */ Y("button", {
+							"data-ui-part": "",
+							type: "button",
+							onClick: c,
+							className: er,
+							"aria-label": o ? `Restore ${t.label}` : `Expand ${t.label}`,
+							title: o ? "Restore" : "Expand",
+							children: Y(o ? u : d, { size: 13 })
+						}), /* @__PURE__ */ Y(ie, {
+							trigger: /* @__PURE__ */ Y(g, { size: 13 }),
+							triggerLabel: `More for ${t.label}`,
+							triggerVariant: "link",
+							triggerClassName: er,
+							align: "end",
+							sections: [{
+								label: "Show as",
+								items: r.map((e) => ({
+									label: e.title ?? e.label,
+									icon: e.icon,
+									active: e.id === n.id,
+									onSelect: () => i(e)
+								}))
+							}, ...l]
+						})]
+					}),
+					y,
+					_ != null && _ !== !1 && /* @__PURE__ */ Y("span", {
+						className: "inline-flex items-center pr-1.5 text-code-comment [&_button]:h-6 [&_button]:w-6 [&_button]:min-h-0 [&_svg]:size-3.5",
+						children: _
+					}),
+					b && /* @__PURE__ */ Y("span", {
+						className: e(y != null && "@max-[18rem]:hidden"),
+						children: /* @__PURE__ */ Y(tr, {
+							state: f,
+							startedAt: b,
+							endedAt: x ?? null
 						})
-					}),
-					s && /* @__PURE__ */ q("span", {
-						className: "text-[11px] text-text-tertiary",
-						children: "expanded"
-					}),
-					/* @__PURE__ */ q("span", { className: "flex-1" }),
-					/* @__PURE__ */ q("button", {
-						"data-ui-part": "",
-						type: "button",
-						onClick: h,
-						"aria-label": s ? `Restore ${t.label}` : `Expand ${t.label}`,
-						title: s ? "Restore" : "Expand",
-						className: "hidden @[16rem]:inline-flex p-1 rounded bg-transparent border-none cursor-pointer text-text-tertiary hover:text-text-primary hover:bg-surface-hover",
-						children: /* @__PURE__ */ q(l, { size: 13 })
-					}),
-					/* @__PURE__ */ q(x, {
-						trigger: /* @__PURE__ */ q(u, { size: 13 }),
-						triggerLabel: `More for ${t.label}`,
-						triggerVariant: "link",
-						align: "end",
-						sections: g
-					}),
-					/* @__PURE__ */ q("button", {
-						"data-ui-part": "",
-						type: "button",
-						onClick: m,
-						"aria-label": `Close pane ${t.label}`,
-						title: "Close pane",
-						className: "p-1 rounded bg-transparent border-none cursor-pointer text-text-tertiary hover:text-danger hover:bg-surface-hover",
-						children: /* @__PURE__ */ q(p, { size: 13 })
 					})
 				]
-			}), /* @__PURE__ */ q(ae, {
-				variant: "meta",
+			}),
+			/* @__PURE__ */ Y("button", {
+				"data-ui-part": "",
+				type: "button",
+				onClick: s,
+				className: e(er, "shrink-0 ml-1"),
+				"aria-label": `Close ${t.label}`,
+				title: `Close ${t.label}`,
+				children: /* @__PURE__ */ Y(v, { size: 13 })
+			})
+		]
+	});
+}
+function or({ children: e }) {
+	let t = q(null);
+	return G(() => {
+		let e = t.current, n = e?.parentElement;
+		if (!e || !n || typeof MutationObserver > "u") return;
+		let r = 0, i = () => {
+			r = 0;
+			let t = n.querySelector("ol, [role=\"log\"]")?.lastElementChild, i = !1;
+			if (t) {
+				let n = e.getBoundingClientRect();
+				if (t.getBoundingClientRect().top < n.bottom) {
+					let e = document.createRange();
+					e.selectNodeContents(t), i = [...e.getClientRects()].some((e) => e.top < n.bottom && e.bottom > n.top && e.right > n.left);
+				}
+			}
+			e.toggleAttribute("data-under-text", i);
+		}, a = () => {
+			r ||= requestAnimationFrame(i);
+		}, o = new MutationObserver(a);
+		o.observe(n, {
+			childList: !0,
+			subtree: !0
+		}), n.addEventListener("scroll", a, !0);
+		let s = typeof ResizeObserver > "u" ? null : new ResizeObserver(a);
+		return s?.observe(n), a(), () => {
+			o.disconnect(), s?.disconnect(), n.removeEventListener("scroll", a, !0), cancelAnimationFrame(r);
+		};
+	}, []), /* @__PURE__ */ Y("span", {
+		ref: t,
+		"data-testid": "lab-pane-overlay",
+		className: "absolute top-1 right-3 z-1 pointer-events-none rounded px-1.5 leading-4.5 text-[11px] font-mono text-code-comment bg-code-bg/85 @max-[24rem]:hidden transition-opacity duration-150 data-under-text:opacity-0",
+		children: e
+	});
+}
+function sr({ computer: t, kind: r, kinds: i, onSwitchKind: a, active: o, zoomed: s, broadcasting: c, models: l, onFocus: u, onClose: f, onToggleZoom: p, moreSections: m, state: h, showUnknown: _ = !0, mode: y, compact: b = !1, graphite: x = !1, number: S, context: C, actions: w, outputs: ee, preview: te, startedAt: ne, endedAt: T, stuck: re, overlay: E, pulse: D, waiting: ae, onDecide: O, children: oe }) {
+	let se = F(t), ce = M[se], A = h ? Zn[h] : Xn[se];
+	return /* @__PURE__ */ X("section", {
+		"data-ui-part": "",
+		"aria-label": [
+			r.title ?? r.label,
+			t.label,
+			...b ? C ?? [] : []
+		].join(" · "),
+		"data-testid": "lab-pane",
+		"data-active": o || void 0,
+		...x ? { "data-terminal-tone": "graphite" } : {},
+		onMouseDown: u,
+		onFocusCapture: u,
+		className: e("@container flex flex-col flex-1 min-w-0 min-h-0 h-full rounded-lg border overflow-hidden bg-surface", o ? "border-primary" : "border-border", (b || te || D) && "group/pane relative", (b || x) && "bg-code-bg"),
+		children: [
+			te ? /* @__PURE__ */ Y(ir, {
+				number: S,
+				active: o,
+				zoomed: s,
+				context: C,
+				onClose: f,
+				onToggleZoom: p,
+				preview: te,
+				name: t.label
+			}) : b ? /* @__PURE__ */ Y(ar, {
 				computer: t,
-				models: d,
-				broadcasting: c,
-				mode: r.statusMode ?? r.label,
-				"data-testid": "lab-pane-meta"
-			})]
-		}), /* @__PURE__ */ q("div", {
-			className: "flex-1 min-h-0 flex flex-col",
-			children: _
-		})]
+				kind: r,
+				kinds: i,
+				onSwitchKind: a,
+				active: o,
+				zoomed: s,
+				onClose: f,
+				onToggleZoom: p,
+				moreSections: m,
+				number: S,
+				context: C,
+				actions: w,
+				outputs: ee,
+				startedAt: ne,
+				endedAt: T,
+				stuck: re,
+				state: h ?? $n[se],
+				badge: A.label
+			}) : /* @__PURE__ */ X("header", {
+				className: "shrink-0 flex flex-col gap-0.5 px-2.5 py-1.5 border-b border-border",
+				children: [/* @__PURE__ */ X("div", {
+					className: "flex items-center gap-1.5 min-w-0",
+					children: [
+						/* @__PURE__ */ Y(ie, {
+							trigger: /* @__PURE__ */ X("span", {
+								className: "inline-flex items-center gap-1 text-[12px] font-semibold text-text-primary whitespace-nowrap",
+								children: [
+									r.icon,
+									/* @__PURE__ */ Y("span", {
+										className: "hidden @[18rem]:inline",
+										children: r.title ?? r.label
+									}),
+									" ▾"
+								]
+							}),
+							triggerLabel: "Pane kind",
+							triggerVariant: "link",
+							triggerTestId: "lab-pane-kind",
+							sections: [{
+								label: "Show this computer as",
+								items: i.map((e) => ({
+									label: e.title ?? e.label,
+									icon: e.icon,
+									description: e.description,
+									active: e.id === r.id,
+									onSelect: () => a(e)
+								}))
+							}]
+						}),
+						/* @__PURE__ */ Y("span", {
+							"aria-hidden": "true",
+							className: "text-xs text-text-tertiary",
+							children: "·"
+						}),
+						/* @__PURE__ */ Y(k, {
+							size: "xs",
+							color: h === "queued" ? "var(--color-text-tertiary)" : ce.color,
+							pulse: h !== "queued" && ce.pulse,
+							"aria-label": h ? A.label : ce.label
+						}),
+						/* @__PURE__ */ Y("span", {
+							className: "min-w-[3rem] text-[12px] font-mono text-text-primary truncate",
+							title: t.project ?? t.label,
+							children: t.label
+						}),
+						/* @__PURE__ */ Y("span", {
+							className: "hidden @[20rem]:inline-flex shrink-0",
+							"data-testid": "lab-pane-status",
+							children: /* @__PURE__ */ Y(n, {
+								size: "xs",
+								tone: A.tone,
+								outline: "soft",
+								children: A.label
+							})
+						}),
+						s && /* @__PURE__ */ Y("span", {
+							className: "text-[11px] text-text-tertiary",
+							children: "expanded"
+						}),
+						/* @__PURE__ */ Y("span", { className: "flex-1" }),
+						/* @__PURE__ */ Y("button", {
+							"data-ui-part": "",
+							type: "button",
+							onClick: p,
+							"aria-label": s ? `Restore ${t.label}` : `Expand ${t.label}`,
+							title: s ? "Restore" : "Expand",
+							className: "hidden @[16rem]:inline-flex p-1 rounded bg-transparent border-none cursor-pointer text-text-tertiary hover:text-text-primary hover:bg-surface-hover",
+							children: /* @__PURE__ */ Y(d, { size: 13 })
+						}),
+						/* @__PURE__ */ Y(ie, {
+							trigger: /* @__PURE__ */ Y(g, { size: 13 }),
+							triggerLabel: `More for ${t.label}`,
+							triggerVariant: "link",
+							align: "end",
+							sections: m
+						}),
+						/* @__PURE__ */ Y("button", {
+							"data-ui-part": "",
+							type: "button",
+							onClick: f,
+							"aria-label": `Close pane ${t.label}`,
+							title: "Close pane",
+							className: "p-1 rounded bg-transparent border-none cursor-pointer text-text-tertiary hover:text-danger hover:bg-surface-hover",
+							children: /* @__PURE__ */ Y(v, { size: 13 })
+						})
+					]
+				}), /* @__PURE__ */ Y(N, {
+					variant: "meta",
+					computer: t,
+					models: l,
+					broadcasting: c,
+					showUnknown: _,
+					mode: y === null ? "" : y ?? r.statusMode ?? r.label,
+					"data-testid": "lab-pane-meta"
+				})]
+			}),
+			/* @__PURE__ */ X("div", {
+				className: e("flex-1 min-h-0 flex flex-col", b && "relative"),
+				children: [oe, b && E != null && E !== !1 && /* @__PURE__ */ Y(or, { children: E })]
+			}),
+			ae && /* @__PURE__ */ Y(Ce, {
+				waiting: ae,
+				name: t.label,
+				onDecide: O
+			}),
+			/* @__PURE__ */ Y(Re, { pulse: D })
+		]
 	});
 }
 //#endregion
 //#region src/components/compute/lib/keymap.ts
-var dn = {
+var cr = {
 	key: "b",
 	ctrl: !0,
 	label: "⌃B"
-}, fn = [
+}, lr = [
 	{
 		command: "focus-left",
 		leaderKey: "h",
@@ -1272,19 +1890,19 @@ var dn = {
 		group: "lab"
 	}
 ];
-function pn(e, t) {
+function ur(e, t) {
 	return !e || e.key.toLowerCase() !== t.key.toLowerCase() ? !1 : !!e.ctrl === t.ctrlKey && !!e.meta === t.metaKey && !!e.alt === t.altKey;
 }
-function mn(e, t) {
+function dr(e, t) {
 	let n = t.key.toLowerCase();
 	return e.find((e) => e.leaderKey && e.leaderKey.toLowerCase() === n)?.command ?? null;
 }
-function hn(e, t) {
+function fr(e, t) {
 	let n = t.metaKey || t.ctrlKey;
 	for (let r of e) if (r.key.toLowerCase() === t.key.toLowerCase() && !!(r.meta || r.ctrl) === n && !!r.shift === t.shiftKey && !!r.alt === t.altKey) return r.command;
 	return null;
 }
-function gn(e) {
+function pr(e) {
 	return [
 		"panes",
 		"navigate",
@@ -1294,12 +1912,12 @@ function gn(e) {
 		bindings: e.filter((e) => e.group === t)
 	})).filter((e) => e.bindings.length > 0);
 }
-function _n(e, t) {
+function mr(e, t) {
 	return e.find((e) => e.command === t)?.label ?? null;
 }
 //#endregion
 //#region src/components/compute/lib/chromeTokens.ts
-var vn = {
+var hr = {
 	"--color-code-bg": "var(--color-surface)",
 	"--color-code-panel": "var(--color-surface-panel)",
 	"--color-code-surface": "var(--color-surface-hover)",
@@ -1316,56 +1934,278 @@ var vn = {
 	"--color-code-mauve": "var(--color-primary)",
 	"--color-code-yellow": "var(--color-warning)"
 };
-function yn(e) {
-	return e === "app" ? vn : void 0;
+function gr(e) {
+	return e === "app" ? hr : void 0;
+}
+//#endregion
+//#region src/components/compute/components/PreviewPane.tsx
+var _r = "allow-scripts";
+function vr({ children: e, alert: t = !1 }) {
+	return /* @__PURE__ */ Y("p", {
+		role: t ? "alert" : "status",
+		className: "m-0 p-4 text-sm text-text-secondary",
+		children: e
+	});
+}
+function yr({ output: t, reloads: n }) {
+	let r = o(t.url), i = `${r}|${t.version ?? ""}|${n}`, [a, s] = J(null), [c, l] = J(null);
+	if (G(() => {
+		r && !c && a?.key !== i && l({
+			key: i,
+			src: r
+		});
+	}, [
+		r,
+		i,
+		a,
+		c
+	]), !r) return /* @__PURE__ */ Y(vr, { children: "No page to show yet." });
+	let u = [a, c].filter((e) => e !== null);
+	return /* @__PURE__ */ Y("div", {
+		className: "relative h-full bg-white",
+		children: u.map((n) => {
+			let r = n === c;
+			return /* @__PURE__ */ Y("iframe", {
+				title: r && a ? `${t.title}, loading` : t.title,
+				src: o(n.src) ?? void 0,
+				sandbox: _r,
+				allow: "",
+				referrerPolicy: "no-referrer",
+				"data-testid": "preview-page",
+				"data-loading": r || void 0,
+				...r ? {
+					"aria-hidden": !0,
+					tabIndex: -1
+				} : {},
+				onLoad: () => {
+					r && (s(n), l(null));
+				},
+				className: e("absolute inset-0 block h-full w-full border-0", r && "invisible")
+			}, n.key);
+		})
+	});
+}
+var br = (e) => {
+	let t = new Date(e ?? "");
+	return Number.isNaN(t.getTime()) ? null : t.toLocaleTimeString([], {
+		hour: "2-digit",
+		minute: "2-digit"
+	});
+};
+function xr({ output: e, outputs: t, reloads: n, onPick: r }) {
+	let i = t.flatMap((e) => {
+		let t = s(e.url);
+		return t ? [{
+			id: e.id,
+			src: t,
+			label: [e.title, br(e.updatedAt)].filter(Boolean).join(", "),
+			alt: e.title
+		}] : [];
+	});
+	return i.length ? /* @__PURE__ */ Y(D, {
+		fill: !0,
+		label: "Images, newest first",
+		maxThumbs: i.length,
+		items: i,
+		value: e.id,
+		onValueChange: (e) => r(e === t[0]?.id ? null : e),
+		className: "p-3",
+		"data-testid": "preview-image"
+	}, n) : /* @__PURE__ */ Y(vr, { children: "No image to show yet." });
+}
+function Sr({ output: e, reloads: t, load: n }) {
+	let [r, i] = J(null), [a, o] = J(!1), s = q({
+		load: n,
+		output: e
+	});
+	s.current = {
+		load: n,
+		output: e
+	};
+	let c = !!n;
+	return G(() => {
+		let { load: e, output: t } = s.current;
+		if (!e) return;
+		let n = new AbortController();
+		return Promise.resolve().then(() => e(t, n.signal)).then((e) => {
+			n.signal.aborted || (i(e), o(!1));
+		}, () => {
+			n.signal.aborted || o(!0);
+		}), () => n.abort();
+	}, [
+		e.version,
+		t,
+		c
+	]), c ? /* @__PURE__ */ X("div", {
+		tabIndex: 0,
+		role: "document",
+		"aria-label": e.title,
+		"data-testid": "preview-report",
+		className: "h-full overflow-y-auto outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-border-field",
+		children: [a && /* @__PURE__ */ Y(vr, {
+			alert: !0,
+			children: r === null ? "The report did not load." : "The newer version did not load."
+		}), r === null ? !a && /* @__PURE__ */ Y(vr, { children: "Loading the report" }) : /* @__PURE__ */ Y(ne, {
+			markdown: r,
+			images: !1,
+			headingOffset: 1,
+			className: "max-w-[72ch] px-5 py-4"
+		})]
+	}) : /* @__PURE__ */ Y(vr, { children: "No report to show yet." });
+}
+function Cr({ preview: e, output: t, reloads: n, onPick: r }) {
+	let i;
+	return i = t ? e.kind === "page" ? /* @__PURE__ */ Y(yr, {
+		output: t,
+		reloads: n
+	}, t.id) : e.kind === "image" ? /* @__PURE__ */ Y(xr, {
+		output: t,
+		outputs: At(e.outputs, "image"),
+		reloads: n,
+		onPick: r
+	}) : /* @__PURE__ */ Y(Sr, {
+		output: t,
+		reloads: n,
+		load: e.load
+	}, t.id) : /* @__PURE__ */ Y(vr, { children: "Nothing to show yet." }), /* @__PURE__ */ Y("div", {
+		"data-testid": "preview-pane",
+		"data-preview": e.kind,
+		className: "h-full min-h-0 overflow-hidden bg-surface text-text-primary",
+		children: i
+	});
+}
+var wr = {
+	id: "preview",
+	label: "preview",
+	title: "Preview",
+	description: "What an agent made.",
+	statusMode: "read-only",
+	icon: /* @__PURE__ */ Y(f, { size: 14 }),
+	render: () => null
+}, Tr = 4, Er = 17, Dr = 10, Or = (e) => `${Math.round(e * 1e5) / 1e3}%`;
+function kr({ node: t, expandedPaneId: n = null, renderLeaf: r, onRatioChange: i, rows: a = 1, dense: o = !1, pinnedPaneId: s = null, className: c }) {
+	let l = q(null), u = new Map(Z(t).map((e) => [e.id, e])), d = cn(t).sort((e, t) => e.id < t.id ? -1 : 1), f = n != null && u.has(n) ? n : null, p = W((e, t) => {
+		e.preventDefault();
+		let n = t.direction === "row", r = (e) => {
+			let r = l.current?.getBoundingClientRect();
+			if (!r?.width || !r.height) return;
+			let a = n ? (e.clientX - r.left) / r.width - t.x : (e.clientY - r.top) / r.height - t.y;
+			i(t.id, Math.min($t, Math.max(Qt, a / (n ? t.width : t.height))));
+		}, a = () => {
+			globalThis.removeEventListener("pointermove", r), globalThis.removeEventListener("pointerup", a), globalThis.removeEventListener("pointercancel", a);
+		};
+		globalThis.addEventListener("pointermove", r), globalThis.addEventListener("pointerup", a), globalThis.addEventListener("pointercancel", a);
+	}, [i]), m = a > 2 && !f, h = m ? s : null;
+	return /* @__PURE__ */ Y("div", {
+		"data-testid": "lab-pane-field",
+		className: e("min-h-0 min-w-0 overflow-x-hidden", m ? "overflow-y-auto" : "overflow-hidden", h != null && "[container-type:size]", c),
+		children: /* @__PURE__ */ X("div", {
+			ref: l,
+			className: "relative w-full",
+			style: { height: m ? `max(100%, ${a * (a > 3 && !o ? Er : Dr)}rem)` : "100%" },
+			children: [d.map((t) => {
+				let n = t.id === f, i = f != null && !n, a = (e, t) => {
+					let n = e > 1e-6 ? Tr : 0, r = e + t < 1 - 1e-6 ? Tr : 0;
+					return {
+						start: `calc(${Or(e)} + ${n}px)`,
+						size: `calc(${Or(t)} - ${n + r}px)`
+					};
+				}, o = a(t.x, t.width), s = a(t.y, t.height);
+				return /* @__PURE__ */ Y("div", {
+					className: e("flex", t.id === h ? "sticky" : "absolute", i && "invisible"),
+					style: t.id === h ? {
+						left: 0,
+						top: 0,
+						width: o.size,
+						height: "100cqh"
+					} : n ? { inset: 0 } : {
+						left: o.start,
+						width: o.size,
+						top: s.start,
+						height: s.size
+					},
+					children: r(u.get(t.id))
+				}, t.id);
+			}), !f && ln(t).map((t) => {
+				let n = t.direction === "row", r = Math.round(t.ratio * 1e3) / 10;
+				return /* @__PURE__ */ Y("div", {
+					role: "separator",
+					"aria-orientation": n ? "vertical" : "horizontal",
+					"aria-label": `Resize ${n ? "columns" : "rows"}`,
+					"aria-valuenow": r,
+					"aria-valuemin": 10,
+					"aria-valuemax": 90,
+					tabIndex: 0,
+					onPointerDown: (e) => p(e, t),
+					onKeyDown: (e) => {
+						let r = n ? "ArrowLeft" : "ArrowUp", a = n ? "ArrowRight" : "ArrowDown";
+						if (e.key !== r && e.key !== a) return;
+						e.preventDefault();
+						let o = (e.shiftKey ? .1 : .02) * (e.key === a ? 1 : -1);
+						i(t.id, Math.min(.9, Math.max(.1, t.ratio + o)));
+					},
+					className: e("absolute rounded-sm bg-transparent hover:bg-primary/40 focus-visible:bg-primary/60 focus:outline-none transition-colors", n ? "w-2 cursor-col-resize" : "h-2 cursor-row-resize"),
+					style: n ? {
+						left: `calc(${Or(t.x + t.width * t.ratio)} - ${Tr}px)`,
+						top: Or(t.y),
+						height: Or(t.height)
+					} : {
+						top: `calc(${Or(t.y + t.height * t.ratio)} - ${Tr}px)`,
+						left: Or(t.x),
+						width: Or(t.width)
+					}
+				}, t.id);
+			})]
+		})
+	});
 }
 //#endregion
 //#region src/components/compute/components/ProjectSummary.tsx
-function bn(e) {
+function Ar(e) {
 	let t = Math.max(0, Math.round(e / 6e4));
 	return t < 60 ? `${t}m` : `${Math.floor(t / 60)}h ${String(t % 60).padStart(2, "0")}m`;
 }
-function xn({ project: t, showMeter: r = !0, className: i, "data-testid": a }) {
-	let { budgetUsd: o, spentUsd: s, maintenanceUsd: c, tokensUsed: l, tokenBudget: u } = t, d = typeof o == "number" && o > 0, f = s ?? t.liveSpendUsd, p = d ? f / o : 0, m = d && c ? c / o : null, h = t.computers.length, g = t.id === O;
-	return /* @__PURE__ */ J("div", {
+function jr({ project: t, showMeter: r = !0, className: i, "data-testid": a }) {
+	let { budgetUsd: o, spentUsd: s, maintenanceUsd: c, tokensUsed: l, tokenBudget: u } = t, d = typeof o == "number" && o > 0, f = s ?? t.liveSpendUsd, p = d ? f / o : 0, m = d && c ? c / o : null, h = t.computers.length, g = t.id === ue;
+	return /* @__PURE__ */ X("div", {
 		"data-testid": a,
 		className: e("flex flex-col gap-1 font-mono min-w-0", i),
 		children: [
-			/* @__PURE__ */ J("div", {
+			/* @__PURE__ */ X("div", {
 				className: "flex items-center gap-2 text-[10px] leading-none min-w-0 flex-wrap",
 				children: [
-					d ? /* @__PURE__ */ J("span", {
+					d ? /* @__PURE__ */ X("span", {
 						className: "text-code-subtle tabular-nums shrink-0",
 						children: [
 							"$",
 							f.toFixed(2),
-							/* @__PURE__ */ J("span", {
+							/* @__PURE__ */ X("span", {
 								className: "text-code-muted",
 								children: [" / $", o.toFixed(0)]
 							})
 						]
-					}) : /* @__PURE__ */ q("span", {
+					}) : /* @__PURE__ */ Y("span", {
 						className: "text-code-subtle tabular-nums shrink-0",
 						children: f > 0 ? `$${f.toFixed(2)}` : "$—"
 					}),
-					l != null && /* @__PURE__ */ J(wt, { children: [/* @__PURE__ */ q("span", {
+					l != null && /* @__PURE__ */ X(Zt, { children: [/* @__PURE__ */ Y("span", {
 						"aria-hidden": "true",
 						className: "text-code-raised",
 						children: "│"
-					}), /* @__PURE__ */ J("span", {
+					}), /* @__PURE__ */ X("span", {
 						className: "text-code-muted tabular-nums shrink-0",
 						title: u ? `${l} of ${u} tokens` : `${l} tokens`,
 						children: [
-							ne(l),
-							u ? /* @__PURE__ */ J("span", {
+							le(l),
+							u ? /* @__PURE__ */ X("span", {
 								className: "text-code-raised",
-								children: ["/", ne(u)]
+								children: ["/", le(u)]
 							}) : null,
 							" tok"
 						]
 					})] }),
-					/* @__PURE__ */ q("span", { className: "flex-1 min-w-0" }),
-					t.botCount != null && t.botCount > 0 && /* @__PURE__ */ J(n, {
+					/* @__PURE__ */ Y("span", { className: "flex-1 min-w-0" }),
+					t.botCount != null && t.botCount > 0 && /* @__PURE__ */ X(n, {
 						size: "xs",
 						mono: !0,
 						tone: "neutral",
@@ -1376,7 +2216,7 @@ function xn({ project: t, showMeter: r = !0, className: i, "data-testid": a }) {
 							t.botCount === 1 ? "bot" : "bots"
 						]
 					}),
-					h > 0 && /* @__PURE__ */ J(n, {
+					h > 0 && /* @__PURE__ */ X(n, {
 						size: "xs",
 						mono: !0,
 						tone: t.activeCount > 0 ? "info" : "neutral",
@@ -1384,22 +2224,22 @@ function xn({ project: t, showMeter: r = !0, className: i, "data-testid": a }) {
 						title: t.activeCount > 0 ? `${t.activeCount} of ${h} doing something right now` : `${h} idle`,
 						children: [t.activeCount > 0 ? `${t.activeCount}/${h}` : h, " ▣"]
 					}),
-					t.soonestExpiryMs != null && /* @__PURE__ */ J(n, {
+					t.soonestExpiryMs != null && /* @__PURE__ */ X(n, {
 						size: "xs",
 						mono: !0,
 						tone: t.soonestExpiryMs < 3e5 ? "warning" : "neutral",
 						title: "Time until the first of these computers stops on its own",
-						children: ["⟳ ", bn(t.soonestExpiryMs)]
+						children: ["⟳ ", Ar(t.soonestExpiryMs)]
 					})
 				]
 			}),
-			r && d && /* @__PURE__ */ q(C, {
+			r && d && /* @__PURE__ */ Y(oe, {
 				label: "budget",
 				value: p,
 				note: m == null ? t.periodResetsAt ? `⟳ ${new Date(t.periodResetsAt).toLocaleDateString()}` : void 0 : `${Math.round(m * 100)}% is upkeep`,
 				tone: "code"
 			}),
-			g && /* @__PURE__ */ q("span", {
+			g && /* @__PURE__ */ Y("span", {
 				className: "text-[10px] text-code-raised",
 				children: "not charged to any project"
 			})
@@ -1408,45 +2248,45 @@ function xn({ project: t, showMeter: r = !0, className: i, "data-testid": a }) {
 }
 //#endregion
 //#region src/components/compute/components/LabRail.tsx
-var Sn = {
+var Mr = {
 	waiting: 0,
 	error: 1,
 	running: 2,
 	idle: 3,
 	stopped: 4
 };
-function Cn({ computers: t, activeComputerId: r, openComputerIds: i, onSelect: a, onOpenInPane: o, onWatch: s, onCreate: c, onOpenMenu: l, showAllActivity: u, onToggleShowAll: d, canManage: f = !1, models: p = [], className: m }) {
+function Nr({ computers: t, activeComputerId: r, openComputerIds: i, onSelect: a, onOpenInPane: o, onWatch: s, onCreate: c, onOpenMenu: l, showAllActivity: u, onToggleShowAll: d, canManage: f = !1, models: p = [], className: m }) {
 	let h = new Set(i), g = t.filter((e) => {
-		let t = j(e);
+		let t = F(e);
 		return t === "running" || t === "waiting" || t === "error" || t === "provisioning";
-	}), _ = [...u ? t : g].sort((e, t) => (Sn[j(e)] ?? 9) - (Sn[j(t)] ?? 9)), v = at(), y = v?.projects ?? [], b = v?.projectsAbsent ?? !0, x = y.filter((e) => e.id !== "__unassigned__" && e.computers.length > 0), S = y.find((e) => e.id === O), C = !b && x.length > 0 ? [...x.map((e) => ({
+	}), _ = [...u ? t : g].sort((e, t) => (Mr[F(e)] ?? 9) - (Mr[F(t)] ?? 9)), v = jt(), y = v?.projects ?? [], b = v?.projectsAbsent ?? !0, x = y.filter((e) => e.id !== "__unassigned__" && e.computers.length > 0), S = y.find((e) => e.id === ue), C = !b && x.length > 0 ? [...x.map((e) => ({
 		id: e.id,
 		computers: e.computers,
-		heading: /* @__PURE__ */ J("div", {
+		heading: /* @__PURE__ */ X("div", {
 			role: "presentation",
 			className: "px-3 pt-2 pb-1 border-t border-code-border first:border-t-0 first:pt-1",
-			children: [/* @__PURE__ */ q("span", {
+			children: [/* @__PURE__ */ Y("span", {
 				className: "block text-[11px] font-mono text-code-subtle truncate",
 				children: e.name
-			}), /* @__PURE__ */ q(xn, {
+			}), /* @__PURE__ */ Y(jr, {
 				project: e,
 				showMeter: !1,
 				className: "mt-0.5"
 			})]
 		})
 	})), ...S && S.computers.length > 0 ? [{
-		id: O,
+		id: ue,
 		computers: S.computers,
-		heading: /* @__PURE__ */ q("div", {
+		heading: /* @__PURE__ */ Y("div", {
 			role: "presentation",
 			className: "px-3 pt-2 pb-1 text-[10px] font-mono text-code-raised lowercase tracking-wide border-t border-code-border",
 			children: "unassigned"
 		})
 	}] : []] : null;
-	return /* @__PURE__ */ J("div", {
+	return /* @__PURE__ */ X("div", {
 		className: e("flex flex-col h-full min-h-0 bg-code-panel border-r border-code-border", m),
 		children: [
-			/* @__PURE__ */ q(wn, {
+			/* @__PURE__ */ Y(Pr, {
 				title: "computers",
 				count: t.length,
 				rows: t,
@@ -1457,21 +2297,21 @@ function Cn({ computers: t, activeComputerId: r, openComputerIds: i, onSelect: a
 				open: h,
 				renderSub: null
 			}),
-			/* @__PURE__ */ J("div", {
+			/* @__PURE__ */ X("div", {
 				className: "flex items-center px-3 py-1.5 border-y border-code-border shrink-0",
 				children: [
-					f && c ? /* @__PURE__ */ q("button", {
+					f && c ? /* @__PURE__ */ Y("button", {
 						"data-ui-part": "",
 						type: "button",
 						onClick: c,
 						className: "text-[11px] font-mono text-code-green bg-transparent border-none cursor-pointer p-0 hover:underline",
 						children: "new"
-					}) : /* @__PURE__ */ q("span", {
+					}) : /* @__PURE__ */ Y("span", {
 						className: "text-[11px] font-mono text-code-raised",
 						children: "new"
 					}),
-					/* @__PURE__ */ q("span", { className: "flex-1" }),
-					/* @__PURE__ */ q("button", {
+					/* @__PURE__ */ Y("span", { className: "flex-1" }),
+					/* @__PURE__ */ Y("button", {
 						"data-ui-part": "",
 						type: "button",
 						onClick: l,
@@ -1482,7 +2322,7 @@ function Cn({ computers: t, activeComputerId: r, openComputerIds: i, onSelect: a
 					})
 				]
 			}),
-			/* @__PURE__ */ q(wn, {
+			/* @__PURE__ */ Y(Pr, {
 				title: "agents",
 				count: g.length,
 				rows: _,
@@ -1490,7 +2330,7 @@ function Cn({ computers: t, activeComputerId: r, openComputerIds: i, onSelect: a
 				onSelect: a,
 				onOpenInPane: o ?? null,
 				open: h,
-				action: /* @__PURE__ */ q("button", {
+				action: /* @__PURE__ */ Y("button", {
 					"data-ui-part": "",
 					type: "button",
 					onClick: d,
@@ -1501,30 +2341,30 @@ function Cn({ computers: t, activeComputerId: r, openComputerIds: i, onSelect: a
 				}),
 				onWatch: s ?? null,
 				renderSub: (e) => {
-					let t = j(e), r = e.lastResult ? oe(null, p) : null;
-					return /* @__PURE__ */ J("span", {
+					let t = F(e), r = e.lastResult ? fe(null, p) : null;
+					return /* @__PURE__ */ X("span", {
 						className: "flex items-center gap-1 truncate",
 						children: [
-							/* @__PURE__ */ q(n, {
+							/* @__PURE__ */ Y(n, {
 								size: "xs",
 								mono: !0,
-								tone: k[t].tone,
+								tone: M[t].tone,
 								className: "bg-transparent px-0",
-								children: k[t].label
+								children: M[t].label
 							}),
-							e.currentTask && /* @__PURE__ */ J(wt, { children: [/* @__PURE__ */ q("span", {
+							e.currentTask && /* @__PURE__ */ X(Zt, { children: [/* @__PURE__ */ Y("span", {
 								"aria-hidden": "true",
 								className: "text-code-raised",
 								children: "·"
-							}), /* @__PURE__ */ q("span", {
+							}), /* @__PURE__ */ Y("span", {
 								className: "truncate text-code-comment",
 								children: e.currentTask
 							})] }),
-							!e.currentTask && r && /* @__PURE__ */ J(wt, { children: [/* @__PURE__ */ q("span", {
+							!e.currentTask && r && /* @__PURE__ */ X(Zt, { children: [/* @__PURE__ */ Y("span", {
 								"aria-hidden": "true",
 								className: "text-code-raised",
 								children: "·"
-							}), /* @__PURE__ */ q("span", {
+							}), /* @__PURE__ */ Y("span", {
 								className: "text-code-comment",
 								children: r
 							})] })
@@ -1535,8 +2375,8 @@ function Cn({ computers: t, activeComputerId: r, openComputerIds: i, onSelect: a
 		]
 	});
 }
-function wn({ title: t, count: n, rows: r, activeId: i, open: a, onSelect: o, onOpenInPane: s, action: c, renderSub: l, onWatch: u = null, groups: d = null }) {
-	let f = G(null), p = H((e) => {
+function Pr({ title: t, count: n, rows: r, activeId: i, open: a, onSelect: o, onOpenInPane: s, action: c, renderSub: l, onWatch: u = null, groups: d = null }) {
+	let f = q(null), p = W((e) => {
 		if (![
 			"ArrowDown",
 			"ArrowUp",
@@ -1548,44 +2388,44 @@ function wn({ title: t, count: n, rows: r, activeId: i, open: a, onSelect: o, on
 		let n = t.findIndex((e) => e === document.activeElement);
 		e.preventDefault(), t[e.key === "Home" ? 0 : e.key === "End" ? t.length - 1 : n < 0 ? 0 : (n + (e.key === "ArrowDown" ? 1 : -1) + t.length) % t.length]?.focus();
 	}, []);
-	return /* @__PURE__ */ J("div", {
+	return /* @__PURE__ */ X("div", {
 		className: "flex flex-col min-h-0 flex-1",
-		children: [/* @__PURE__ */ J("div", {
+		children: [/* @__PURE__ */ X("div", {
 			className: "flex items-center gap-2 px-3 py-2 shrink-0",
 			children: [
-				/* @__PURE__ */ q("span", {
+				/* @__PURE__ */ Y("span", {
 					className: "text-[11px] font-mono text-code-subtle lowercase tracking-wide",
 					children: t
 				}),
-				/* @__PURE__ */ q("span", {
+				/* @__PURE__ */ Y("span", {
 					className: "text-[10px] font-mono text-code-raised tabular-nums",
 					children: n
 				}),
-				/* @__PURE__ */ q("span", { className: "flex-1" }),
+				/* @__PURE__ */ Y("span", { className: "flex-1" }),
 				c
 			]
-		}), r.length === 0 ? /* @__PURE__ */ q("div", {
+		}), r.length === 0 ? /* @__PURE__ */ Y("div", {
 			className: "px-3 pb-3 text-[11px] font-mono text-code-raised",
 			children: "nothing here"
-		}) : /* @__PURE__ */ q("div", {
+		}) : /* @__PURE__ */ Y("div", {
 			ref: f,
 			role: "listbox",
 			"data-ui-listbox": "lab-rail",
 			"aria-label": t,
 			onKeyDown: p,
 			className: "flex-1 min-h-0 overflow-y-auto pb-1",
-			children: d ? d.map((e) => /* @__PURE__ */ J("div", {
+			children: d ? d.map((e) => /* @__PURE__ */ X("div", {
 				role: "presentation",
 				children: [e.heading, e.computers.map(m)]
 			}, e.id)) : r.map(m)
 		})]
 	});
 	function m(t) {
-		let n = j(t), r = k[n], c = t.id === i;
-		return /* @__PURE__ */ J("div", {
+		let n = F(t), r = M[n], c = t.id === i;
+		return /* @__PURE__ */ X("div", {
 			role: "presentation",
 			className: e("group relative flex items-stretch", c ? "bg-code-surface" : "hover:bg-code-surface/60"),
-			children: [/* @__PURE__ */ J("button", {
+			children: [/* @__PURE__ */ X("button", {
 				"data-ui-part": "",
 				"data-rail-row": !0,
 				type: "button",
@@ -1602,31 +2442,31 @@ function wn({ title: t, count: n, rows: r, activeId: i, open: a, onSelect: o, on
 				},
 				className: e("min-w-0 flex-1 text-left flex items-start gap-2 px-3 py-1.5 border-l-2 cursor-pointer bg-transparent transition-colors", "focus:outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset", c ? "border-code-blue" : "border-transparent"),
 				children: [
-					/* @__PURE__ */ q(w, {
+					/* @__PURE__ */ Y(k, {
 						size: "xs",
 						color: r.color,
 						pulse: r.pulse,
 						className: "mt-[5px]",
 						"aria-label": r.label
 					}),
-					/* @__PURE__ */ J("span", {
+					/* @__PURE__ */ X("span", {
 						className: "min-w-0 flex-1",
-						children: [/* @__PURE__ */ q("span", {
+						children: [/* @__PURE__ */ Y("span", {
 							className: e("block text-[12px] font-mono truncate", c ? "text-code-text" : "text-code-subtle"),
 							children: t.label
-						}), l && /* @__PURE__ */ q("span", {
+						}), l && /* @__PURE__ */ Y("span", {
 							className: "block text-[10px] font-mono truncate",
 							children: l(t)
 						})]
 					}),
-					a.has(t.id) && /* @__PURE__ */ q("span", {
+					a.has(t.id) && /* @__PURE__ */ Y("span", {
 						"aria-label": "open in a pane",
 						title: "Open in a pane",
 						className: "mt-[3px] text-[9px] font-mono text-code-blue shrink-0",
 						children: "▣"
 					})
 				]
-			}), u && /* @__PURE__ */ q("button", {
+			}), u && /* @__PURE__ */ Y("button", {
 				"data-ui-part": "",
 				type: "button",
 				tabIndex: -1,
@@ -1641,7 +2481,7 @@ function wn({ title: t, count: n, rows: r, activeId: i, open: a, onSelect: o, on
 }
 //#endregion
 //#region src/components/compute/components/LabChooser.tsx
-function Tn(e, t) {
+function Fr(e, t) {
 	if (!t) return 0;
 	let n = e.toLowerCase(), r = t.toLowerCase(), i = 0, a = 0, o = -1;
 	for (let e of r) {
@@ -1651,13 +2491,13 @@ function Tn(e, t) {
 	}
 	return a;
 }
-function En({ open: t, onClose: r, computers: i, panes: a, onJumpToPane: o, onRetarget: s, onOpenInSplit: c, projects: l = [], onSelectProject: u, chrome: d = "code" }) {
-	let [f, p] = K(""), [m, h] = K(0), g = G(null), _ = G(null), v = W(() => new Map(i.map((e) => [e.id, e])), [i]), y = W(() => {
+function Ir({ open: t, onClose: r, computers: i, panes: a, onJumpToPane: o, onRetarget: s, onOpenInSplit: c, projects: l = [], onSelectProject: u, chrome: d = "code" }) {
+	let [f, p] = J(""), [m, h] = J(0), g = q(null), _ = q(null), v = K(() => new Map(i.map((e) => [e.id, e])), [i]), y = K(() => {
 		let e = [];
 		for (let t of a) {
 			let n = v.get(t.computerId);
 			if (!n) continue;
-			let r = Tn(`${n.label} ${t.kindId}`, f);
+			let r = Fr(`${n.label} ${t.kindId}`, f);
 			r != null && e.push({
 				row: {
 					kind: "pane",
@@ -1671,7 +2511,7 @@ function En({ open: t, onClose: r, computers: i, panes: a, onJumpToPane: o, onRe
 		let t = new Set(a.map((e) => e.computerId)), n = [];
 		for (let e of i) {
 			if (t.has(e.id)) continue;
-			let r = Tn(`${e.label} ${e.sessionId}`, f);
+			let r = Fr(`${e.label} ${e.sessionId}`, f);
 			r != null && n.push({
 				row: {
 					kind: "computer",
@@ -1683,7 +2523,7 @@ function En({ open: t, onClose: r, computers: i, panes: a, onJumpToPane: o, onRe
 		}
 		let r = [];
 		if (u && f.trim()) for (let e of l) {
-			let t = Tn(e.name, f);
+			let t = Fr(e.name, f);
 			t != null && r.push({
 				row: {
 					kind: "project",
@@ -1707,38 +2547,38 @@ function En({ open: t, onClose: r, computers: i, panes: a, onJumpToPane: o, onRe
 		l,
 		u
 	]);
-	if (U(() => {
+	if (G(() => {
 		if (t) {
 			p(""), h(0);
 			let e = setTimeout(() => g.current?.focus(), 0);
 			return () => clearTimeout(e);
 		}
-	}, [t]), U(() => {
+	}, [t]), G(() => {
 		h((e) => Math.min(e, Math.max(0, y.length - 1)));
-	}, [y.length]), U(() => {
+	}, [y.length]), G(() => {
 		_.current?.querySelector("[data-highlighted=\"true\"]")?.scrollIntoView({ block: "nearest" });
 	}, [m]), !t) return null;
 	let b = (e, t) => {
 		e && (e.kind === "project" ? u?.(e.project) : e.kind === "pane" ? o(e.pane.id) : t ? c(e.computer) : s(e.computer), r());
 	};
-	return /* @__PURE__ */ q("div", {
+	return /* @__PURE__ */ Y("div", {
 		className: "absolute inset-0 z-20 flex items-start justify-center pt-[12vh] bg-code-bg/70",
 		onClick: r,
-		children: /* @__PURE__ */ J("div", {
-			style: yn(d),
+		children: /* @__PURE__ */ X("div", {
+			style: gr(d),
 			onClick: (e) => e.stopPropagation(),
 			role: "dialog",
 			"aria-label": "Jump to a computer, pane or project",
 			className: "w-[480px] max-w-[92vw] rounded-lg border border-code-border bg-code-panel overflow-hidden font-mono shadow-2xl",
-			children: [/* @__PURE__ */ J("div", {
+			children: [/* @__PURE__ */ X("div", {
 				className: "flex items-center gap-2 px-3 py-2 border-b border-code-border",
 				children: [
-					/* @__PURE__ */ q("span", {
+					/* @__PURE__ */ Y("span", {
 						"aria-hidden": "true",
 						className: "text-code-green text-[12px]",
 						children: "/"
 					}),
-					/* @__PURE__ */ q("input", {
+					/* @__PURE__ */ Y("input", {
 						"data-ui-part": "",
 						ref: g,
 						value: f,
@@ -1752,18 +2592,18 @@ function En({ open: t, onClose: r, computers: i, panes: a, onJumpToPane: o, onRe
 						"aria-label": "Filter computers, panes and projects",
 						className: "flex-1 min-w-0 bg-transparent border-none outline-none text-[12px] text-code-text placeholder:text-code-raised"
 					}),
-					/* @__PURE__ */ q("span", {
+					/* @__PURE__ */ Y("span", {
 						className: "text-[10px] text-code-raised shrink-0 hidden sm:inline",
 						children: "⏎ jump · ⇧⏎ split"
 					})
 				]
-			}), /* @__PURE__ */ q("div", {
+			}), /* @__PURE__ */ Y("div", {
 				ref: _,
 				role: "listbox",
 				"data-ui-listbox": "lab-chooser",
 				"aria-label": "Results",
 				className: "max-h-[46vh] overflow-y-auto",
-				children: y.length === 0 ? /* @__PURE__ */ J("div", {
+				children: y.length === 0 ? /* @__PURE__ */ X("div", {
 					className: "px-3 py-4 text-[11px] text-code-raised",
 					children: [
 						"nothing matches “",
@@ -1772,33 +2612,33 @@ function En({ open: t, onClose: r, computers: i, panes: a, onJumpToPane: o, onRe
 					]
 				}) : y.map((t, r) => {
 					let i = r === m;
-					if (t.kind === "project") return /* @__PURE__ */ J("div", {
+					if (t.kind === "project") return /* @__PURE__ */ X("div", {
 						role: "option",
 						"aria-selected": i,
 						"data-highlighted": i,
 						onMouseEnter: () => h(r),
 						onClick: () => b(t, !1),
 						className: e("flex flex-col gap-0.5 px-3 py-1.5 cursor-pointer border-l-2", i ? "bg-code-surface border-code-mauve" : "bg-transparent border-transparent"),
-						children: [/* @__PURE__ */ J("div", {
+						children: [/* @__PURE__ */ X("div", {
 							className: "flex items-center gap-2 min-w-0",
-							children: [/* @__PURE__ */ q(n, {
+							children: [/* @__PURE__ */ Y(n, {
 								size: "xs",
 								mono: !0,
 								tone: "accent",
 								className: "shrink-0",
 								children: "project"
-							}), /* @__PURE__ */ q("span", {
+							}), /* @__PURE__ */ Y("span", {
 								className: e("text-[12px] truncate", i ? "text-code-text" : "text-code-subtle"),
 								children: t.project.name
 							})]
-						}), /* @__PURE__ */ q(xn, {
+						}), /* @__PURE__ */ Y(jr, {
 							project: t.project,
 							showMeter: !1,
 							className: "pl-1"
 						})]
 					}, t.id);
-					let a = j(t.computer), o = k[a];
-					return /* @__PURE__ */ J("div", {
+					let a = F(t.computer), o = M[a];
+					return /* @__PURE__ */ X("div", {
 						role: "option",
 						"aria-selected": i,
 						"data-highlighted": i,
@@ -1806,24 +2646,24 @@ function En({ open: t, onClose: r, computers: i, panes: a, onJumpToPane: o, onRe
 						onClick: (e) => b(t, e.shiftKey),
 						className: e("flex items-center gap-2 px-3 py-1.5 cursor-pointer border-l-2", i ? "bg-code-surface border-code-blue" : "bg-transparent border-transparent"),
 						children: [
-							/* @__PURE__ */ q(w, {
+							/* @__PURE__ */ Y(k, {
 								size: "xs",
 								color: o.color,
 								pulse: o.pulse,
 								"aria-label": o.label
 							}),
-							/* @__PURE__ */ q("span", {
+							/* @__PURE__ */ Y("span", {
 								className: e("text-[12px] truncate", i ? "text-code-text" : "text-code-subtle"),
 								children: t.computer.label
 							}),
-							/* @__PURE__ */ q("span", { className: "flex-1" }),
-							t.kind === "pane" ? /* @__PURE__ */ J(n, {
+							/* @__PURE__ */ Y("span", { className: "flex-1" }),
+							t.kind === "pane" ? /* @__PURE__ */ X(n, {
 								size: "xs",
 								mono: !0,
 								tone: "info",
 								className: "shrink-0",
 								children: ["on screen · ", t.pane.kindId]
-							}) : /* @__PURE__ */ q(n, {
+							}) : /* @__PURE__ */ Y(n, {
 								size: "xs",
 								mono: !0,
 								tone: o.tone,
@@ -1839,17 +2679,17 @@ function En({ open: t, onClose: r, computers: i, panes: a, onJumpToPane: o, onRe
 }
 //#endregion
 //#region src/components/compute/components/PaneTreeView.tsx
-function Dn({ node: t, activePaneId: n, zoomedPaneId: r = null, renderLeaf: i, onRatioChange: a, gutter: o = "tight", className: s }) {
+function Lr({ node: t, activePaneId: n, zoomedPaneId: r = null, renderLeaf: i, onRatioChange: a, gutter: o = "tight", className: s }) {
 	if (r) {
-		let n = On(t, r);
-		if (n) return /* @__PURE__ */ q("div", {
+		let n = Rr(t, r);
+		if (n) return /* @__PURE__ */ Y("div", {
 			className: e("flex min-h-0 min-w-0", s),
 			children: i(n)
 		});
 	}
-	return /* @__PURE__ */ q("div", {
+	return /* @__PURE__ */ Y("div", {
 		className: e("flex min-h-0 min-w-0", s),
-		children: /* @__PURE__ */ q(kn, {
+		children: /* @__PURE__ */ Y(zr, {
 			node: t,
 			activePaneId: n,
 			renderLeaf: i,
@@ -1858,11 +2698,11 @@ function Dn({ node: t, activePaneId: n, zoomedPaneId: r = null, renderLeaf: i, o
 		})
 	});
 }
-function On(e, t) {
-	return e.kind === "leaf" ? e.id === t ? e : null : On(e.a, t) ?? On(e.b, t);
+function Rr(e, t) {
+	return e.kind === "leaf" ? e.id === t ? e : null : Rr(e.a, t) ?? Rr(e.b, t);
 }
-function kn({ node: t, activePaneId: n, renderLeaf: r, onRatioChange: i, gutter: a }) {
-	let o = G(null), s = H((e) => {
+function zr({ node: t, activePaneId: n, renderLeaf: r, onRatioChange: i, gutter: a }) {
+	let o = q(null), s = W((e) => {
 		if (t.kind !== "split") return;
 		let n = o.current;
 		if (!n) return;
@@ -1871,12 +2711,12 @@ function kn({ node: t, activePaneId: n, renderLeaf: r, onRatioChange: i, gutter:
 			let a = n.getBoundingClientRect(), o = r ? a.width : a.height;
 			if (o <= 0) return;
 			let s = r ? e.clientX - a.left : e.clientY - a.top;
-			i(t.id, Math.min(Et, Math.max(Tt, s / o)));
+			i(t.id, Math.min($t, Math.max(Qt, s / o)));
 		}, s = () => {
 			globalThis.removeEventListener("pointermove", a), globalThis.removeEventListener("pointerup", s), globalThis.removeEventListener("pointercancel", s);
 		};
 		globalThis.addEventListener("pointermove", a), globalThis.addEventListener("pointerup", s), globalThis.addEventListener("pointercancel", s);
-	}, [t, i]), c = H((e) => {
+	}, [t, i]), c = W((e) => {
 		if (t.kind !== "split") return;
 		let n = t.direction === "row", r = n ? "ArrowLeft" : "ArrowUp", a = n ? "ArrowRight" : "ArrowDown";
 		if (e.key !== r && e.key !== a) return;
@@ -1884,23 +2724,23 @@ function kn({ node: t, activePaneId: n, renderLeaf: r, onRatioChange: i, gutter:
 		let o = e.shiftKey ? .1 : .02;
 		i(t.id, t.ratio + (e.key === a ? o : -o));
 	}, [t, i]);
-	if (t.kind === "leaf") return /* @__PURE__ */ q("div", {
+	if (t.kind === "leaf") return /* @__PURE__ */ Y("div", {
 		className: "flex-1 min-w-0 min-h-0 flex",
 		children: r(t)
 	});
 	let l = t.direction === "row", u = Math.round(t.ratio * 1e3) / 10;
-	return /* @__PURE__ */ J("div", {
+	return /* @__PURE__ */ X("div", {
 		ref: o,
 		className: e("flex flex-1 min-w-0 min-h-0", l ? "flex-row" : "flex-col"),
 		children: [
-			/* @__PURE__ */ q("div", {
+			/* @__PURE__ */ Y("div", {
 				className: "flex min-w-0 min-h-0",
 				style: {
 					flexBasis: `${u}%`,
 					flexGrow: 0,
 					flexShrink: 0
 				},
-				children: /* @__PURE__ */ q(kn, {
+				children: /* @__PURE__ */ Y(zr, {
 					node: t.a,
 					activePaneId: n,
 					renderLeaf: r,
@@ -1908,21 +2748,21 @@ function kn({ node: t, activePaneId: n, renderLeaf: r, onRatioChange: i, gutter:
 					gutter: a
 				})
 			}),
-			/* @__PURE__ */ q("div", {
+			/* @__PURE__ */ Y("div", {
 				role: "separator",
 				"aria-orientation": l ? "vertical" : "horizontal",
 				"aria-label": `Resize ${l ? "columns" : "rows"}`,
 				"aria-valuenow": u,
-				"aria-valuemin": Tt * 100,
-				"aria-valuemax": Et * 100,
+				"aria-valuemin": Qt * 100,
+				"aria-valuemax": $t * 100,
 				tabIndex: 0,
 				onPointerDown: s,
 				onKeyDown: c,
 				className: e("shrink-0 bg-transparent hover:bg-code-blue/40 focus-visible:bg-code-blue/60 focus:outline-none transition-colors", l ? e(a === "roomy" ? "w-2" : "w-1", "cursor-col-resize my-0.5") : e(a === "roomy" ? "h-2" : "h-1", "cursor-row-resize mx-0.5"))
 			}),
-			/* @__PURE__ */ q("div", {
+			/* @__PURE__ */ Y("div", {
 				className: "flex flex-1 min-w-0 min-h-0",
-				children: /* @__PURE__ */ q(kn, {
+				children: /* @__PURE__ */ Y(zr, {
 					node: t.b,
 					activePaneId: n,
 					renderLeaf: r,
@@ -1935,239 +2775,305 @@ function kn({ node: t, activePaneId: n, renderLeaf: r, onRatioChange: i, gutter:
 }
 //#endregion
 //#region src/components/compute/components/ComputerLab.tsx
-function An({ open: t, onClose: n, focusComputerId: r = null, variant: i = "overlay", chrome: a = "app", keymap: o = fn, leader: s = null, idleWindowMs: c = se, appearance: l = "classic", title: u = "Computer Lab", headerActions: d, onInstruct: f, single: p = !1, className: m }) {
-	let { client: h, computers: g, canManage: _, create: v, models: y, notify: b, refresh: S, paneKinds: w, projects: ee } = Qe(), te = w[0]?.id ?? "agent", T = H((e) => qt(w, e)?.id ?? te, [w, te]), E = Wt(), D = l === "workspace", [ne, re] = K(null), [O, ie] = K(() => /* @__PURE__ */ new Set()), [k, ae] = K("nudge"), [A, oe] = K("focused"), [j, ce] = K(!1), [le, de] = K(!1), [fe, pe] = K(""), [me, he] = K(!1), [M, N] = K(!1), [ge, _e] = K(!1), [ve, ye] = K(!1), xe = G(/* @__PURE__ */ new Map()), Se = G(null), Ce = G(null), we = G(null), P = W(() => new Map(g.map((e) => [e.id, e])), [g]), F = E.panes.find((e) => e.id === E.activePaneId) ?? E.panes[0] ?? null, I = F ? P.get(F.computerId) ?? null : null, Te = Yt(w, E.panes.map((e) => e.kindId), "shell"), Ee = E.windows.length > 0, De = r && P.has(r) ? r : null, Oe = De ?? g[0]?.id ?? null, ke = T(Oe ? P.get(Oe) : null);
-	U(() => {
-		!t || Ee || !Oe || E.ensureSeeded(Oe, ke);
+function Br({ open: t, onClose: n, focusComputerId: r = null, variant: i = "overlay", chrome: a = "app", keymap: o = lr, leader: s = null, idleWindowMs: c = pe, appearance: l = "classic", title: u = "Computer Lab", headerActions: d, onInstruct: f, single: p = !1, view: m, onViewChange: h, emptyPanes: g, agentLog: _ = "steps", showUnknownFacts: v = !0, showPaneMode: y = !0, instructionAccessory: b, instructionText: x, onInstructionTextChange: S, instructionTarget: C = null, paneHeader: w = "full", terminalTone: ee = "theme", instructionBar: te = !0, panePulse: ne, onDecide: T, paneActions: re, onOpenOutput: E, className: D }) {
+	let { client: ae, computers: O, canManage: k, create: se, models: ce, notify: A, refresh: le, paneKinds: j, projects: ue } = wt(), de = j[0]?.id ?? "agent", M = W((e) => Fn(j, e)?.id ?? de, [j, de]), N = l === "workspace", P = N ? m : void 0, I = Mn(P ? {
+		view: P,
+		onViewChange: h
+	} : void 0), [me, he] = J(null), [ge, _e] = J(() => /* @__PURE__ */ new Set()), [ve, ye] = J("nudge"), [L, be] = J("focused"), [xe, Se] = J(!1), [Ce, we] = J(!1), [Te, Ee] = J(""), De = x ?? Te, Oe = W((e) => {
+		Ee(e), S?.(e);
+	}, [S]), [ke, je] = J(!1), [R, Me] = J(!1), [z, Ne] = J(!1), [Fe, Ie] = J(!1), [Le, Re] = J(!1), { zoomedPaneId: ze, toggleZoom: Be } = I, He = W(() => {
+		for (let [e, { handle: t }] of Je.current) if (t.prompt) {
+			ze && ze !== e ? (Be(), requestAnimationFrame(() => Je.current.get(e)?.handle.prompt?.())) : t.prompt();
+			return;
+		}
+		Re(!0), Ye.current && Ye.current.focus();
+	}, [ze, Be]), [Ue, We] = J({}), [Ge, Ke] = J({}), qe = N && !te;
+	G(() => {
+		qe && Le && Ye.current?.focus();
+	}, [qe, Le]), G(() => {
+		if (!t || !qe) return;
+		let e = (e) => {
+			e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented || (e.target instanceof Element ? e.target : null)?.closest("input, textarea, select, [contenteditable=\"\"], [contenteditable=\"true\"], .xterm") || (e.preventDefault(), He());
+		};
+		return globalThis.addEventListener("keydown", e), () => globalThis.removeEventListener("keydown", e);
 	}, [
 		t,
-		Ee,
-		Oe,
-		ke,
-		E.ensureSeeded
+		qe,
+		He
 	]);
-	let Ae = G(null), { focusPane: je, setPaneComputer: Me, panes: Ne, activePaneId: Pe } = E;
-	U(() => {
-		if (!t || !De || Ae.current === De) return;
-		let e = Ne.find((e) => e.computerId === De);
-		if (e) je(e.id);
-		else if (Pe) Me(Pe, De);
+	let Je = q(/* @__PURE__ */ new Map()), Ye = q(null), Xe = q(null), Ze = q(null), $e = q(!1), B = K(() => new Map(O.map((e) => [e.id, e])), [O]), V = I.panes.find((e) => e.id === I.activePaneId) ?? I.panes[0] ?? null, et = K(() => new Map((P?.panes ?? []).map((e) => [e.id, e])), [P]), tt = W((e) => {
+		let t = B.get(e.computerId) ?? null, n = et.get(e.id)?.subject;
+		return n ? {
+			id: t?.id ?? e.id,
+			sessionId: t?.sessionId ?? "",
+			createdAt: n.startedAt ?? t?.createdAt ?? "",
+			kind: t ? t.kind ?? "microvm" : "local",
+			label: n.name,
+			status: n.state ? Ve[n.state] : t ? F(t) : "idle",
+			...n.model ? { activeModel: n.model } : {},
+			...n.costUsd == null ? {} : { spendUsd: n.costUsd },
+			...n.task ? { currentTask: n.task } : {}
+		} : t;
+	}, [B, et]), nt = V ? tt(V) : null, rt = V ? B.get(V.computerId) ?? null : null, it = (e) => {
+		if (et.get(e.id)?.preview) return wr;
+		let t = tt(e), n = P && !e.kindId ? Fn(j, t) : Nn(j, e.kindId);
+		return n && t && n.appliesTo && !n.appliesTo(t) ? Fn(j, t) : n;
+	}, at = Ln(j, I.panes.filter((e) => !et.get(e.id)?.preview).map((e) => P ? it(e)?.id ?? e.kindId : e.kindId), "shell"), ot = I.windows.length > 0, st = r && B.has(r) ? r : null, ct = st ?? O[0]?.id ?? null, lt = M(ct ? B.get(ct) : null);
+	G(() => {
+		!t || P || ot || !ct || I.ensureSeeded(ct, lt);
+	}, [
+		t,
+		P,
+		ot,
+		ct,
+		lt,
+		I.ensureSeeded
+	]);
+	let ut = q(null), { focusPane: dt, setPaneComputer: ft, panes: pt, activePaneId: mt } = I;
+	G(() => {
+		if (!t || P || !st || ut.current === st) return;
+		let e = pt.find((e) => e.computerId === st);
+		if (e) dt(e.id);
+		else if (mt) ft(mt, st);
 		else return;
-		Ae.current = De;
+		ut.current = st;
 	}, [
 		t,
-		De,
-		Ne,
-		Pe,
-		je,
-		Me
-	]), U(() => {
-		t || (Ae.current = null);
+		P,
+		st,
+		pt,
+		mt,
+		dt,
+		ft
+	]), G(() => {
+		t || (ut.current = null);
 	}, [t]);
-	let Fe = E.reconcile, Ie = W(() => g.map((e) => e.id), [g]);
-	U(() => {
-		!t || Ie.length === 0 || Fe(Ie);
+	let ht = I.reconcile, gt = K(() => O.map((e) => e.id), [O]);
+	G(() => {
+		!t || gt.length === 0 || ht(gt);
 	}, [
 		t,
-		Ie,
-		Fe
+		gt,
+		ht
 	]);
-	let Le = H((e, t) => {
-		let n = E.panes.find((t) => t.id === e);
-		E.setPaneComputer(e, t.id);
-		let r = n ? Gt(w, n.kindId) : null;
-		r?.appliesTo && !r.appliesTo(t) && E.setPaneKind(e, T(t));
+	let _t = W((e, t) => {
+		let n = I.panes.find((t) => t.id === e);
+		I.setPaneComputer(e, t.id);
+		let r = n ? Nn(j, n.kindId) : null;
+		r?.appliesTo && !r.appliesTo(t) && I.setPaneKind(e, M(t));
 	}, [
-		E,
-		w,
-		T
-	]), Re = H((e) => {
-		let t = F ? Gt(w, F.kindId) : null;
-		return t && e && (!t.appliesTo || t.appliesTo(e)) ? t.id : T(e);
+		I,
+		j,
+		M
+	]), vt = W((e) => {
+		let t = V ? Nn(j, V.kindId) : null;
+		return t && e && (!t.appliesTo || t.appliesTo(e)) ? t.id : M(e);
 	}, [
-		F,
-		w,
-		T
-	]), ze = H((e, t, n) => {
-		n ? xe.current.set(e, {
+		V,
+		j,
+		M
+	]), yt = W((e, t, n) => {
+		n ? Je.current.set(e, {
 			handle: n,
 			kind: t
-		}) : xe.current.delete(e);
-	}, []), L = le ? E.panes : F ? [F] : [], Be = H((e, t) => {
+		}) : Je.current.delete(e);
+	}, []), bt = Ce ? I.panes : V ? [V] : [], xt = W((e, t) => {
 		let n = 0;
 		for (let r of t) {
-			let t = xe.current.get(r.id);
+			let t = Je.current.get(r.id);
 			t?.handle.send && t.handle.send(`${e}${t.kind.inputSuffix ?? ""}`) && (n += 1);
 		}
 		return n;
-	}, []), Ve = H(() => {
-		let e = fe.trim();
-		if (!e || L.length === 0) return;
-		let t = Be(e, L);
+	}, []), St = W(() => {
+		let e = De.trim();
+		if (!e || bt.length === 0) return;
+		let t = xt(e, bt);
 		if (t === 0) {
-			b({
+			A({
 				tone: "error",
 				title: "Nothing received that",
 				detail: "No pane was ready to accept input."
 			});
 			return;
 		}
-		pe(""), t < L.length && b({
+		Oe(""), t < bt.length && A({
 			tone: "info",
-			title: `Sent to ${t} of ${L.length} panes`,
+			title: `Sent to ${t} of ${bt.length} panes`,
 			detail: "The rest were not connected."
 		});
 	}, [
-		fe,
+		De,
+		Oe,
+		bt,
+		A,
+		xt
+	]), H = K(() => L === "all" ? O : L === "selected" ? O.filter((e) => ge.has(e.id)) : C ? [] : rt ? [rt] : [], [
 		L,
-		b,
-		Be
-	]), R = W(() => A === "all" ? g : A === "selected" ? g.filter((e) => O.has(e.id)) : I ? [I] : [], [
-		A,
-		g,
 		O,
-		I
-	]), z = W(() => {
-		if (A === "focused") return F ? [F] : [];
-		let e = new Set(R.map((e) => e.id));
-		return E.panes.filter((t) => e.has(t.computerId));
+		ge,
+		rt,
+		C
+	]), Ct = K(() => {
+		if (L === "focused") return V ? [V] : [];
+		let e = new Set(H.map((e) => e.id));
+		return I.panes.filter((t) => e.has(t.computerId));
 	}, [
-		A,
-		F,
-		R,
-		E.panes
-	]), He = H((e, t) => be(h, e, t), [h]), Ue = H((e, t) => f ? f({
-		text: e,
-		computers: [...t],
-		scope: "focused"
-	}) : He(e, t), [f, He]), We = H(async () => {
-		let e = fe.trim();
-		if (!(!e || j)) {
-			if (k === "type") {
-				if (z.length === 0) {
-					b({
+		L,
+		V,
+		H,
+		I.panes
+	]), Tt = W((e, t) => Qe(ae, e, t), [ae]), Et = W((e, t, n) => {
+		if (!f) return Tt(e, t);
+		let r = n ? et.get(n) : void 0, i = r ? B.get(r.computerId ?? "") : void 0;
+		return f({
+			text: e,
+			computers: r ? i ? [i] : [] : [...t],
+			scope: "focused",
+			...r ? { pane: r } : {}
+		});
+	}, [
+		f,
+		Tt,
+		et,
+		B
+	]), Dt = L === "focused" && V ? et.get(V.id) : void 0, Ot = L === "focused" ? C?.label ?? Dt?.subject?.name ?? null : null, kt = ve === "type" && !(L === "focused" && C), jt = W(async () => {
+		let e = De.trim();
+		if (!(!e || xe)) {
+			if (kt) {
+				if (Ct.length === 0) {
+					A({
 						tone: "info",
 						title: "No open pane to type into",
 						detail: "Open a pane on one of these computers first."
 					});
 					return;
 				}
-				let t = Be(e, z);
+				let t = xt(e, Ct);
 				if (t === 0) {
-					b({
+					A({
 						tone: "error",
 						title: "Nothing received that",
 						detail: "No pane was ready to accept input."
 					});
 					return;
 				}
-				pe(""), t < z.length && b({
+				Oe(""), t < Ct.length && A({
 					tone: "info",
-					title: `Typed into ${t} of ${z.length} panes`,
+					title: `Typed into ${t} of ${Ct.length} panes`,
 					detail: "The rest do not take input."
 				});
 				return;
 			}
-			if (R.length !== 0) {
-				ce(!0);
+			if (H.length !== 0 || Ot != null) {
+				Se(!0);
 				try {
 					let t = f ? await f({
 						text: e,
-						computers: R,
-						scope: A
-					}) : await He(e, R), n = t?.delivered ?? R.length;
-					n > 0 && pe(""), b({
+						computers: H,
+						scope: L,
+						...L === "focused" && C ? { target: C } : Dt ? { pane: Dt } : {}
+					}) : await Tt(e, H), n = t?.delivered ?? (Ot == null ? H.length : 1);
+					if (n > 0 && (Oe(""), Re(!1)), t?.announced) return;
+					A({
 						tone: n > 0 ? "success" : "error",
-						title: n > 0 ? `Sent to ${n} of ${R.length} ${R.length === 1 ? "computer" : "computers"}` : "No computer took that",
+						title: Ot == null ? n > 0 ? `Sent to ${n} of ${H.length} ${H.length === 1 ? "computer" : "computers"}` : "No computer took that" : n > 0 ? `Sent to ${Ot}` : `${Ot} did not take that`,
 						...t?.detail ? { detail: t.detail } : {}
 					});
 				} catch (e) {
-					b({
+					A({
 						tone: "error",
 						title: "Instruction not sent",
 						detail: e instanceof Error ? e.message : void 0
 					});
 				} finally {
-					ce(!1);
+					Se(!1);
 				}
 			}
 		}
 	}, [
-		fe,
-		j,
-		k,
-		z,
-		R,
-		A,
+		De,
+		Oe,
+		xe,
+		kt,
+		Ct,
+		H,
+		L,
 		f,
-		He,
-		Be,
-		b
-	]), Ge = H((e) => {
-		let t = F?.computerId ?? g[0]?.id;
-		t && E.split(e, t, F?.kindId ?? T(P.get(t)));
+		Tt,
+		xt,
+		A,
+		Ot,
+		C,
+		Dt
+	]), Nt = q(le);
+	Nt.current = le;
+	let Pt = W(() => void Nt.current(), []), Ft = W((e) => {
+		let t = V?.computerId ?? O[0]?.id;
+		t && I.split(e, t, V?.kindId ?? M(B.get(t)));
 	}, [
-		F,
-		g,
-		E,
-		T,
-		P
-	]), Ke = H((e, t, n) => {
+		V,
+		O,
+		I,
+		M,
+		B
+	]), It = W((e, t, n) => {
 		if (!n || n.id === t) return;
-		let r = Gt(w, t);
-		if (n.quota === "shell" && r?.quota !== "shell" && Te >= 8) {
-			b({
+		let r = Nn(j, t);
+		if (n.quota === "shell" && r?.quota !== "shell" && at >= 8) {
+			A({
 				tone: "error",
 				title: "No shell slots left",
 				detail: "8 open terminals is the limit here. Close one, or use a pane kind that costs nothing."
 			});
 			return;
 		}
-		E.setPaneKind(e, n.id);
+		I.setPaneKind(e, n.id);
 	}, [
-		E,
-		w,
-		Te,
-		b
-	]), qe = H(() => {
-		F && Ke(F.id, F.kindId, Jt(w, F.kindId, P.get(F.computerId)));
+		I,
+		j,
+		at,
+		A
+	]), Lt = W(() => {
+		V && It(V.id, V.kindId, In(j, V.kindId, B.get(V.computerId)));
 	}, [
-		F,
-		w,
-		Ke,
-		P
-	]), Ye = H((e) => {
-		v(e ? { projectId: e } : void 0).then((e) => {
-			E.newWindow(e.id, T(e)), b({
+		V,
+		j,
+		It,
+		B
+	]), Rt = W((e) => {
+		se(e ? { projectId: e } : void 0).then((e) => {
+			I.newWindow(e.id, M(e)), A({
 				tone: "success",
 				title: `${e.label} ready`,
 				detail: "microVM session live · workspace persists"
 			});
 		}).catch((e) => {
-			b({
+			A({
 				tone: "error",
 				title: "Provisioning failed",
 				detail: e instanceof Error ? e.message : void 0
 			});
 		});
 	}, [
-		v,
-		E,
-		b,
-		T
+		se,
+		I,
+		A,
+		M
 	]);
-	U(() => {
-		if (!t || !E.activePaneId || ge || M) return;
-		let e = E.activePaneId, n = requestAnimationFrame(() => xe.current.get(e)?.handle.focus?.());
+	G(() => {
+		if (!t || !I.activePaneId || z || R || P && !$e.current) return;
+		$e.current = !1;
+		let e = I.activePaneId, n = requestAnimationFrame(() => Je.current.get(e)?.handle.focus?.());
 		return () => cancelAnimationFrame(n);
 	}, [
 		t,
-		E.activePaneId,
-		E.zoomedPaneId,
-		ge,
-		M
+		I.activePaneId,
+		I.zoomedPaneId,
+		z,
+		R
 	]);
-	let Xe = H((e) => {
+	let zt = W((e) => {
+		$e.current = !0;
 		let t = {
 			"focus-left": "left",
 			"focus-right": "right",
@@ -2175,101 +3081,102 @@ function An({ open: t, onClose: n, focusComputerId: r = null, variant: i = "over
 			"focus-down": "down"
 		}[e];
 		if (t) {
-			E.move(t);
+			I.move(t);
 			return;
 		}
 		switch (e) {
 			case "split-right":
-				Ge("row");
+				Ft("row");
 				return;
 			case "split-down":
-				Ge("column");
+				Ft("column");
 				return;
 			case "close-pane":
-				E.closeActivePane();
+				I.closeActivePane();
 				return;
 			case "zoom-pane":
-				E.toggleZoom();
+				I.toggleZoom();
 				return;
 			case "next-kind":
-				qe();
+				Lt();
 				return;
 			case "jump":
-				_e(!0);
+				Ne(!0);
 				return;
 			case "focus-composer":
-				Se.current?.focus();
+				He();
 				return;
 			case "leave-pane":
-				Se.current?.focus();
+				He();
 				return;
 			case "focus-rail": {
-				let e = Ce.current;
+				let e = Xe.current;
 				if (!e) return;
 				let t = (t) => e.querySelector(`[role="listbox"][aria-label="${t}"] [data-rail-row][tabindex="0"]`) ?? e.querySelector(`[role="listbox"][aria-label="${t}"] [data-rail-row]`), n = document.activeElement, r = (t) => !!n && !!e.querySelector(`[role="listbox"][aria-label="${t}"]`)?.contains(n);
 				if (r("computers")) {
 					let e = t("agents");
-					e ? e.focus() : F && xe.current.get(F.id)?.handle.focus?.();
+					e ? e.focus() : V && Je.current.get(V.id)?.handle.focus?.();
 					return;
 				}
 				if (r("agents")) {
-					F && xe.current.get(F.id)?.handle.focus?.();
+					V && Je.current.get(V.id)?.handle.focus?.();
 					return;
 				}
 				(t("computers") ?? t("agents"))?.focus();
 				return;
 			}
 			case "toggle-broadcast":
-				D ? p || oe((e) => e === "all" ? "focused" : "all") : de((e) => !e);
+				N ? p || be((e) => e === "all" ? "focused" : "all") : we((e) => !e);
 				return;
 			case "help":
-				N((e) => !e);
+				Me((e) => !e);
 				return;
 			case "exit":
-				if (Ce.current?.contains(document.activeElement)) {
-					F && xe.current.get(F.id)?.handle.focus?.();
+				if (Xe.current?.contains(document.activeElement)) {
+					V && Je.current.get(V.id)?.handle.focus?.();
 					return;
 				}
 				i === "overlay" && n();
 				return;
 		}
 	}, [
-		E,
-		Ge,
-		qe,
+		I,
+		Ft,
+		Lt,
 		n,
 		i,
-		F,
-		D
+		V,
+		N,
+		He
 	]);
-	if (U(() => {
+	if (G(() => {
 		if (!t) return;
 		let e = (e) => {
-			if (ve) {
-				e.preventDefault(), e.stopPropagation(), ye(!1);
-				let t = mn(o, e);
-				t && Xe(t);
+			if (Fe) {
+				e.preventDefault(), e.stopPropagation(), Ie(!1);
+				let t = dr(o, e);
+				t && zt(t);
 				return;
 			}
-			if (pn(s, e)) {
-				e.preventDefault(), e.stopPropagation(), ye(!0);
+			if (ur(s, e)) {
+				e.preventDefault(), e.stopPropagation(), Ie(!0);
 				return;
 			}
-			let t = hn(o, e);
+			let t = fr(o, e);
 			if (t) {
 				if (t === "exit") {
 					let t = e.target;
-					if (t?.closest?.(".xterm")) return;
-					if (t === Se.current) {
-						Se.current?.blur(), e.preventDefault();
+					if (t?.closest?.(".xterm") || t?.closest?.("[data-takes-escape]")) return;
+					if (t && t === Ye.current) {
+						Ye.current.blur(), Re(!1), e.preventDefault();
 						return;
 					}
-					if (ge || M) {
-						_e(!1), N(!1), e.preventDefault();
+					if (z || R) {
+						Ne(!1), Me(!1), e.preventDefault();
 						return;
 					}
 				}
-				e.preventDefault(), e.stopPropagation(), Xe(t);
+				e.preventDefault(), e.stopPropagation(), zt(t);
 			}
 		};
 		return globalThis.addEventListener("keydown", e, !0), () => globalThis.removeEventListener("keydown", e, !0);
@@ -2277,234 +3184,320 @@ function An({ open: t, onClose: n, focusComputerId: r = null, variant: i = "over
 		t,
 		o,
 		s,
-		ve,
-		Xe,
-		ge,
-		M
-	]), U(() => {
-		if (!ve) return;
-		let e = setTimeout(() => ye(!1), s?.timeoutMs ?? 3e3);
+		Fe,
+		zt,
+		z,
+		R
+	]), G(() => {
+		if (!Fe) return;
+		let e = setTimeout(() => Ie(!1), s?.timeoutMs ?? 3e3);
 		return () => clearTimeout(e);
-	}, [ve, s?.timeoutMs]), !t) return null;
-	let B = (e) => _n(o, e), V = yn(a), Ze = a === "app", $e = i === "inline", et = k === "type" ? `Type into ${z.length} ${z.length === 1 ? "pane" : "panes"} — ⏎ to send` : A === "focused" ? `Instruction for ${I?.label ?? "the focused computer"} — ⏎ to send` : `Instruction for ${R.length} ${R.length === 1 ? "computer" : "computers"} — ⏎ to send`, tt = /* @__PURE__ */ q("textarea", {
+	}, [Fe, s?.timeoutMs]), !t) return null;
+	let U = (e) => mr(o, e), Bt = gr(a), Vt = a === "app", Ht = i === "inline", Ut = kt ? `Type into ${Ct.length} ${Ct.length === 1 ? "pane" : "panes"} — ⏎ to send` : L === "focused" ? `Instruction for ${Ot ?? nt?.label ?? "the focused computer"} — ⏎ to send` : `Instruction for ${H.length} ${H.length === 1 ? "computer" : "computers"} — ⏎ to send`, Wt = /* @__PURE__ */ Y("textarea", {
 		"data-ui-part": "",
-		ref: Se,
+		ref: Ye,
 		rows: 1,
-		value: fe,
-		onChange: (e) => pe(e.target.value),
+		value: De,
+		onChange: (e) => Oe(e.target.value),
 		onKeyDown: (e) => {
-			e.key === "Enter" && !e.shiftKey && (e.preventDefault(), D ? We() : Ve()), e.key === "Escape" && e.currentTarget.blur();
+			e.key === "Enter" && !e.shiftKey && (e.preventDefault(), N ? jt() : St()), e.key === "Escape" && (e.currentTarget.blur(), Re(!1));
 		},
-		placeholder: D ? et : le ? `instruction for all ${L.length} panes — ⏎ to send` : `instruction for ${I?.label ?? "the focused pane"} — ⏎ to send`,
-		"aria-label": D ? "Instruction" : "Broadcast instruction",
-		disabled: D && j,
-		className: e("flex-1 min-w-0 resize-none bg-transparent border-none outline-none text-[12px] leading-6", D ? "font-[inherit] text-text-primary caret-primary placeholder:text-text-tertiary disabled:opacity-60" : "text-code-text caret-code-blue placeholder:text-code-raised")
+		placeholder: N ? Ut : Ce ? `instruction for all ${bt.length} panes — ⏎ to send` : `instruction for ${nt?.label ?? "the focused pane"} — ⏎ to send`,
+		"aria-label": N ? "Instruction" : "Broadcast instruction",
+		disabled: N && xe,
+		className: e("flex-1 min-w-0 resize-none bg-transparent border-none outline-none text-[12px] leading-6", N ? "font-[inherit] text-text-primary caret-primary placeholder:text-text-tertiary disabled:opacity-60" : "text-code-text caret-code-blue placeholder:text-code-raised")
 	});
-	if (D) {
-		let t = ue(g), r = (e) => P.get(e.computerId) ?? null, c = (e) => {
-			let t = r(e), n = Gt(w, e.kindId);
-			return n && t && n.appliesTo && !n.appliesTo(t) ? qt(w, t) : n;
-		}, l = [{
+	if (N) {
+		let t = Mt(O), r = [...P ? [] : [{
 			label: "Windows",
-			items: [...E.windows.map((e, t) => ({
+			items: [...I.windows.map((e, t) => ({
 				label: e.name ?? `Window ${t + 1}`,
-				active: e.id === E.activeWindow?.id,
-				onSelect: () => E.selectWindow(e.id)
+				active: e.id === I.activeWindow?.id,
+				onSelect: () => I.selectWindow(e.id)
 			})), {
 				label: "New window",
-				disabled: !F,
+				disabled: !V,
 				onSelect: () => {
-					F && E.newWindow(F.computerId, T(P.get(F.computerId)));
+					V && I.newWindow(V.computerId, M(B.get(V.computerId)));
 				}
 			}]
-		}, { items: [
+		}], { items: [
+			...P && I.panes.length > 1 ? [{
+				label: "Arrange as a grid",
+				onSelect: () => I.arrange("grid")
+			}, {
+				label: "Arrange with the first pane large",
+				onSelect: () => I.arrange("lead")
+			}] : [],
 			...p ? [] : [{
 				label: "Jump to a computer…",
-				trailing: B("jump") ?? void 0,
-				onSelect: () => _e(!0)
+				trailing: U("jump") ?? void 0,
+				onSelect: () => Ne(!0)
 			}],
 			{
 				label: "Arrange side by side",
-				onSelect: () => E.arrange("columns")
+				onSelect: () => I.arrange("columns")
 			},
 			{
 				label: "Keyboard shortcuts",
-				trailing: B("help") ?? void 0,
-				onSelect: () => N(!0)
+				trailing: U("help") ?? void 0,
+				onSelect: () => Me(!0)
 			}
-		] }], h = {
+		] }], c = {
 			focused: "Focused pane",
 			selected: "Selected",
 			all: "All computers"
-		}, v = {
-			focused: +!!I,
-			selected: O.size,
-			all: g.length
-		}, b = k === "type" ? z.length : R.length, C = new Set(R.map((e) => e.id));
-		return /* @__PURE__ */ q(Je.Provider, {
-			value: Ue,
-			children: /* @__PURE__ */ J("div", {
-				ref: we,
+		}, l = {
+			focused: +!!nt,
+			selected: ge.size,
+			all: O.length
+		}, m = kt ? Ct.length : Ot == null ? H.length : 1, h = new Set(H.map((e) => e.id)), x = w === "compact", S = ee === "graphite", te = I.panes.some((e) => et.get(e.id)?.prompt && it(e)?.id === "agent"), ae = (e) => {
+			let t = tt(e), n = it(e), r = e.id === I.activePaneId && !(L === "focused" && C), i = et.get(e.id);
+			if (!t || !n) return /* @__PURE__ */ Y("div", {
+				className: "flex-1 flex items-center justify-center rounded-lg border border-border bg-surface text-[12px] text-text-tertiary",
+				children: t ? "No pane kind is registered." : "This computer is gone."
+			});
+			let a = i?.preview, o = a ? bn(a, Ue[e.id]) : null, s = (t) => {
+				We((n) => ({
+					...n,
+					[e.id]: t
+				})), a?.onOutputChange?.(t);
+			};
+			return /* @__PURE__ */ Y(sr, {
+				computer: o ? {
+					...t,
+					label: o.title
+				} : t,
+				kind: n,
+				kinds: Pn(j, t),
+				onSwitchKind: (t) => {
+					I.activePaneId !== e.id && I.focusPane(e.id), It(e.id, n.id, t);
+				},
+				active: r,
+				zoomed: I.zoomedPaneId === e.id,
+				broadcasting: L !== "focused" && h.has(t.id),
+				models: ce,
+				onFocus: () => {
+					r || I.focusPane(e.id);
+				},
+				onClose: () => {
+					I.activePaneId !== e.id && I.focusPane(e.id), I.closeActivePane();
+				},
+				onToggleZoom: () => {
+					I.activePaneId !== e.id && I.focusPane(e.id), I.toggleZoom();
+				},
+				moreSections: [{ items: [
+					{
+						label: "Split right",
+						onSelect: () => I.split("row", e.computerId, n.id)
+					},
+					{
+						label: "Split down",
+						onSelect: () => I.split("column", e.computerId, n.id)
+					},
+					...P ? [] : [{
+						label: "Open in a new window",
+						onSelect: () => I.newWindow(e.computerId, n.id)
+					}]
+				] }],
+				state: i?.subject?.state,
+				stuck: ne?.[e.id]?.kind === "stuck" && !i?.subject?.waiting,
+				context: i?.context,
+				actions: i && !a && re?.(i),
+				outputs: i?.outputs?.length ? /* @__PURE__ */ Y(Pe, {
+					tone: "code",
+					outputs: i.outputs,
+					name: t.label,
+					onOpen: E && ((e) => E(i, e))
+				}) : void 0,
+				preview: a && {
+					kind: a.kind,
+					output: o,
+					outputs: At(a.outputs, a.kind),
+					onPick: s,
+					onReload: () => Ke((t) => ({
+						...t,
+						[e.id]: (t[e.id] ?? 0) + 1
+					}))
+				},
+				startedAt: i?.subject?.startedAt,
+				endedAt: i?.subject?.endedAt,
+				showUnknown: v,
+				mode: y || n.quota ? void 0 : null,
+				compact: x,
+				graphite: S,
+				number: i?.number,
+				overlay: i?.overlay === void 0 ? n.quota || i?.prompt || !t.activeModel ? null : fe(t.activeModel).replace(/^claude-/, "") : i.overlay,
+				pulse: ne?.[e.id],
+				waiting: i?.subject?.waiting && (i.subject.waiting.kind === "approval" || qe) ? i.subject.waiting : null,
+				onDecide: i && T ? async (e) => {
+					try {
+						await T(i, e);
+					} catch (t) {
+						A({
+							tone: "error",
+							title: e === "approve" ? "Not approved" : "Not rejected",
+							detail: t instanceof Error ? t.message : void 0
+						});
+					}
+				} : void 0,
+				children: a ? /* @__PURE__ */ Y(Cr, {
+					preview: a,
+					output: o,
+					reloads: Ge[e.id] ?? 0,
+					onPick: s
+				}) : /* @__PURE__ */ Y(Wr, {
+					kind: n,
+					paneId: e.id,
+					computer: t,
+					active: r,
+					onRegisterPane: yt,
+					onSettled: Pt,
+					events: i?.events,
+					subject: i?.subject,
+					log: _,
+					colored: S,
+					bare: x,
+					reply: !qe,
+					prompt: !!i?.prompt,
+					held: !!P
+				})
+			}, e.id);
+		};
+		return /* @__PURE__ */ Y(Ae.Provider, {
+			value: Et,
+			children: /* @__PURE__ */ X("div", {
+				ref: Ze,
 				...i === "overlay" ? {
 					role: "dialog",
 					"aria-modal": !0
 				} : { role: "region" },
 				"aria-label": "Computer Lab",
 				"data-appearance": "workspace",
+				"data-lab-chrome": a,
 				...p ? { "data-single": "" } : {},
-				style: V,
-				className: e("flex flex-col bg-surface text-text-primary", i === "overlay" ? "fixed inset-0 z-[150]" : "relative h-full min-h-0 w-full rounded-lg border border-border overflow-hidden", m),
+				style: Bt,
+				className: e("flex flex-col bg-surface text-text-primary", i === "overlay" ? "fixed inset-0 z-[150]" : "relative h-full min-h-0 w-full rounded-lg border border-border overflow-hidden", D),
 				children: [
-					!p && /* @__PURE__ */ q(on, {
+					!p && /* @__PURE__ */ Y(qn, {
 						title: u,
 						summary: t,
-						statusFilter: ne,
-						onStatusFilter: re,
-						canCreate: _,
-						onCreate: () => Ye(),
-						onKeys: () => N((e) => !e),
-						keysOpen: M,
-						keysChord: B("help"),
-						actions: /* @__PURE__ */ J(wt, { children: [d, i === "overlay" && /* @__PURE__ */ q("button", {
+						statusFilter: me,
+						onStatusFilter: he,
+						canCreate: k,
+						onCreate: () => Rt(),
+						onKeys: () => Me((e) => !e),
+						keysOpen: R,
+						keysChord: U("help"),
+						actions: /* @__PURE__ */ X(Zt, { children: [d, i === "overlay" && /* @__PURE__ */ Y("button", {
 							"data-ui-part": "",
 							type: "button",
 							onClick: n,
-							title: `Leave the lab${B("exit") ? ` · ${B("exit")}` : ""}`,
+							title: `Leave the lab${U("exit") ? ` · ${U("exit")}` : ""}`,
 							className: "text-[12px] text-text-tertiary bg-transparent border-none cursor-pointer hover:text-danger",
 							children: "✕"
 						})] }),
-						leaderLabel: ve && s ? s.label : null
+						leaderLabel: Fe && s ? s.label : null
 					}),
-					/* @__PURE__ */ J("div", {
+					/* @__PURE__ */ X("div", {
 						className: "flex flex-1 min-h-0",
-						children: [!p && /* @__PURE__ */ q("div", {
-							ref: Ce,
+						children: [!p && /* @__PURE__ */ Y("div", {
+							ref: Xe,
 							className: "contents",
-							children: /* @__PURE__ */ q($t, {
+							children: /* @__PURE__ */ Y(Vn, {
 								className: "w-[224px] xl:w-[300px] shrink-0",
-								computers: g,
-								activeComputerId: I?.id ?? null,
-								openComputerIds: E.openComputerIds,
-								selectedIds: O,
-								statusFilter: ne,
-								onStatusFilterChange: re,
-								onCreate: _ ? () => Ye() : void 0,
+								computers: O,
+								activeComputerId: nt?.id ?? null,
+								openComputerIds: I.openComputerIds,
+								selectedIds: ge,
+								statusFilter: me,
+								onStatusFilterChange: he,
+								onCreate: k ? () => Rt() : void 0,
 								onSelect: (e, { toggle: t }) => {
 									if (t) {
-										ie((t) => {
+										_e((t) => {
 											let n = new Set(t);
 											return n.has(e.id) ? n.delete(e.id) : n.add(e.id), n;
 										});
 										return;
 									}
-									let n = E.panes.find((t) => t.computerId === e.id);
+									let n = I.panes.find((t) => t.computerId === e.id);
 									if (n) {
-										E.focusPane(n.id);
+										I.focusPane(n.id);
 										return;
 									}
-									F && Le(F.id, e);
+									V && _t(V.id, e);
 								},
-								onOpenInPane: (e) => E.split("row", e.id, Re(e))
+								onOpenInPane: (e) => I.split("row", e.id, vt(e))
 							})
-						}), /* @__PURE__ */ J("div", {
+						}), /* @__PURE__ */ X("div", {
 							className: "flex flex-col flex-1 min-w-0 min-h-0 bg-surface-inset",
 							children: [
-								/* @__PURE__ */ q(cn, {
-									panes: E.panes.map((e) => ({
+								/* @__PURE__ */ Y(Yn, {
+									panes: I.panes.map((e) => ({
 										id: e.id,
-										label: P.get(e.computerId)?.label ?? "gone",
-										kind: c(e)?.title ?? c(e)?.label ?? e.kindId,
-										active: e.id === E.activePaneId
+										number: x ? et.get(e.id)?.number ?? null : null,
+										label: tt(e)?.label ?? "gone",
+										kind: it(e)?.title ?? it(e)?.label ?? e.kindId,
+										active: e.id === I.activePaneId
 									})),
-									onFocusPane: E.focusPane,
-									onAddPane: () => Ge(E.panes.length % 2 == 1 ? "row" : "column"),
-									canAddPane: !!F,
-									shellsOpen: Te,
+									onFocusPane: I.focusPane,
+									onAddPane: () => {
+										P && V ? I.newWindow(V.computerId, V.kindId) : Ft(I.panes.length % 2 == 1 ? "row" : "column");
+									},
+									canAddPane: !!V,
+									shellsOpen: at,
 									maxShells: 8,
-									onArrange: E.arrange,
-									zoomed: !!E.zoomedPaneId,
-									onToggleZoom: E.toggleZoom,
-									moreSections: l
+									onArrange: I.arrange,
+									zoomed: !!I.zoomedPaneId,
+									onToggleZoom: I.toggleZoom,
+									moreSections: r,
+									...qe && te ? { quiet: !0 } : qe ? { field: {
+										open: Le,
+										onToggle: () => Re((e) => !e),
+										content: /* @__PURE__ */ X(Zt, { children: [Wt, b] })
+									} } : {}
 								}),
-								/* @__PURE__ */ q("div", {
+								/* @__PURE__ */ Y("div", {
 									className: "flex-1 min-h-0 flex px-2 pb-2",
-									children: E.activeWindow && F ? /* @__PURE__ */ q(Dn, {
+									children: I.activeWindow && V ? P ? /* @__PURE__ */ Y(kr, {
+										className: "flex-1 h-full",
+										node: I.activeWindow.root,
+										expandedPaneId: I.zoomedPaneId,
+										rows: En(P.arrangement ?? "grid", I.panes.length, P),
+										dense: P.arrangement === "lead",
+										pinnedPaneId: P.arrangement === "lead" ? P.panes[0]?.id ?? null : null,
+										onRatioChange: I.resize,
+										renderLeaf: ae
+									}) : /* @__PURE__ */ Y(Lr, {
 										className: "flex-1 h-full",
 										gutter: "roomy",
-										node: E.activeWindow.root,
-										activePaneId: E.activePaneId,
-										zoomedPaneId: E.zoomedPaneId,
-										onRatioChange: E.resize,
-										renderLeaf: (e) => {
-											let t = r(e), n = c(e), i = e.id === E.activePaneId;
-											return !t || !n ? /* @__PURE__ */ q("div", {
-												className: "flex-1 flex items-center justify-center rounded-lg border border-border bg-surface text-[12px] text-text-tertiary",
-												children: t ? "No pane kind is registered." : "This computer is gone."
-											}) : /* @__PURE__ */ q(un, {
-												computer: t,
-												kind: n,
-												kinds: Kt(w, t),
-												onSwitchKind: (t) => {
-													E.focusPane(e.id), Ke(e.id, n.id, t);
-												},
-												active: i,
-												zoomed: E.zoomedPaneId === e.id,
-												broadcasting: A !== "focused" && C.has(t.id),
-												models: y,
-												onFocus: () => {
-													i || E.focusPane(e.id);
-												},
-												onClose: () => {
-													E.focusPane(e.id), E.closeActivePane();
-												},
-												onToggleZoom: () => {
-													E.focusPane(e.id), E.toggleZoom();
-												},
-												moreSections: [{ items: [
-													{
-														label: "Split right",
-														onSelect: () => E.split("row", t.id, n.id)
-													},
-													{
-														label: "Split down",
-														onSelect: () => E.split("column", t.id, n.id)
-													},
-													{
-														label: "Open in a new window",
-														onSelect: () => E.newWindow(t.id, n.id)
-													}
-												] }],
-												children: /* @__PURE__ */ q(Mn, {
-													kind: n,
-													paneId: e.id,
-													computer: t,
-													active: i,
-													onRegisterPane: ze,
-													onSettled: () => void S()
-												})
-											}, e.id);
-										}
-									}) : /* @__PURE__ */ J("div", {
+										node: I.activeWindow.root,
+										activePaneId: I.activePaneId,
+										zoomedPaneId: I.zoomedPaneId,
+										onRatioChange: I.resize,
+										renderLeaf: ae
+									}) : P && g != null ? g : /* @__PURE__ */ X("div", {
 										className: "flex-1 flex flex-col items-center justify-center gap-3 text-center rounded-lg border border-dashed border-border",
-										children: [/* @__PURE__ */ q("div", {
+										children: [/* @__PURE__ */ Y("div", {
 											className: "text-[14px] font-semibold text-text-primary",
-											children: "No computers in the lab"
-										}), /* @__PURE__ */ q("div", {
+											children: P ? "No pane open" : "No computers in the lab"
+										}), /* @__PURE__ */ Y("div", {
 											className: "text-[12px] text-text-secondary max-w-sm",
-											children: _ ? "Start a computer and it opens here in a pane." : "Nothing in the fleet is shared with you yet."
+											children: P ? "What you open appears here." : k ? "Start a computer and it opens here in a pane." : "Nothing in the fleet is shared with you yet."
 										})]
 									})
 								}),
-								/* @__PURE__ */ J("div", {
+								!qe && /* @__PURE__ */ X("div", {
 									"data-testid": "lab-instruction-bar",
 									className: "shrink-0 border-t border-border bg-surface px-2 pt-1.5 pb-1",
-									children: [/* @__PURE__ */ J("div", {
+									children: [/* @__PURE__ */ X("div", {
 										className: "flex items-center gap-1.5 rounded-lg border border-border bg-surface px-1.5 py-1 focus-within:border-primary",
 										children: [
-											/* @__PURE__ */ q(x, {
-												trigger: /* @__PURE__ */ J("span", {
+											/* @__PURE__ */ Y(ie, {
+												trigger: /* @__PURE__ */ X("span", {
 													className: "text-[12px] font-semibold",
-													children: [k === "nudge" ? "Nudge" : "Type", " ▾"]
+													children: [ve === "nudge" ? "Nudge" : "Type", " ▾"]
 												}),
 												triggerLabel: "Instruction mode",
 												triggerVariant: "link",
@@ -2512,27 +3505,27 @@ function An({ open: t, onClose: n, focusComputerId: r = null, variant: i = "over
 												sections: [{ items: [{
 													label: "Nudge",
 													description: "An instruction for each computer's agent",
-													active: k === "nudge",
-													disabled: !_ && !f,
+													active: ve === "nudge",
+													disabled: !k && !f,
 													disabledReason: "Needs permission to run work on these computers",
-													onSelect: () => ae("nudge")
+													onSelect: () => ye("nudge")
 												}, {
 													label: "Type",
 													description: "Keystrokes into the panes open on them",
-													active: k === "type",
-													onSelect: () => ae("type")
+													active: ve === "type",
+													onSelect: () => ye("type")
 												}] }]
 											}),
-											!p && /* @__PURE__ */ J(wt, { children: [/* @__PURE__ */ q("span", {
+											!p && /* @__PURE__ */ X(Zt, { children: [/* @__PURE__ */ Y("span", {
 												"aria-hidden": "true",
 												className: "h-4 w-px bg-border"
-											}), /* @__PURE__ */ q(x, {
-												trigger: /* @__PURE__ */ J("span", {
+											}), /* @__PURE__ */ Y(ie, {
+												trigger: /* @__PURE__ */ X("span", {
 													className: "text-[12px] tabular-nums",
 													children: [
-														h[A],
+														c[L],
 														" · ",
-														v[A],
+														l[L],
 														" ▾"
 													]
 												}),
@@ -2546,249 +3539,251 @@ function An({ open: t, onClose: n, focusComputerId: r = null, variant: i = "over
 														"selected",
 														"all"
 													].map((e) => ({
-														label: `${h[e]} · ${v[e]}`,
-														active: A === e,
-														...e === "selected" && O.size === 0 ? {
+														label: `${c[e]} · ${l[e]}`,
+														active: L === e,
+														...e === "selected" && ge.size === 0 ? {
 															disabled: !0,
 															disabledReason: "⌘-click computers in the rail to select them"
 														} : {},
-														onSelect: () => oe(e)
+														onSelect: () => be(e)
 													}))
 												}]
 											})] }),
-											/* @__PURE__ */ q("span", {
+											/* @__PURE__ */ Y("span", {
 												"aria-hidden": "true",
 												className: "font-mono text-[12px] text-text-tertiary pl-1",
 												children: ">"
 											}),
-											tt,
-											/* @__PURE__ */ q("button", {
+											Wt,
+											b,
+											/* @__PURE__ */ Y("button", {
 												"data-ui-part": "",
 												type: "button",
-												onClick: () => void We(),
-												disabled: !fe.trim() || b === 0 || j,
+												onClick: () => void jt(),
+												disabled: !De.trim() || m === 0 || xe,
 												"aria-label": "Send instruction",
 												title: "Send · ⏎",
 												className: "shrink-0 h-6.5 px-2 rounded-md border-none bg-primary text-on-primary text-[12px] cursor-pointer hover:bg-primary-hover disabled:opacity-40 disabled:cursor-not-allowed",
 												children: "⏎"
 											})
 										]
-									}), /* @__PURE__ */ J("div", {
+									}), /* @__PURE__ */ X("div", {
 										"data-testid": "lab-instruction-caption",
 										className: "px-1 pt-0.5 text-xs text-text-tertiary tabular-nums",
 										children: [
-											k === "type" ? "Shell input" : "Agent instruction",
+											kt ? "Shell input" : "Agent instruction",
 											" · ",
-											b,
+											m,
 											" ",
-											b === 1 ? "target" : "targets",
-											j && " · sending…"
+											m === 1 ? "target" : "targets",
+											xe && " · sending…"
 										]
 									})]
 								})
 							]
 						})]
 					}),
-					/* @__PURE__ */ q(En, {
-						open: ge,
-						onClose: () => _e(!1),
+					/* @__PURE__ */ Y(Ir, {
+						open: z,
+						onClose: () => Ne(!1),
 						chrome: a,
-						computers: g,
-						panes: E.panes,
-						onJumpToPane: E.focusPane,
+						computers: O,
+						panes: I.panes,
+						onJumpToPane: I.focusPane,
 						onRetarget: (e) => {
-							F && Le(F.id, e);
+							V && _t(V.id, e);
 						},
-						onOpenInSplit: (e) => E.split("row", e.id, Re(e)),
-						projects: ee,
+						onOpenInSplit: (e) => I.split("row", e.id, vt(e)),
+						projects: ue,
 						onSelectProject: (e) => {
 							let t = e.computers[0];
 							if (t) {
-								F && Le(F.id, t);
+								V && _t(V.id, t);
 								return;
 							}
-							_ && Ye(e.id);
+							k && Rt(e.id);
 						}
 					}),
-					M && /* @__PURE__ */ q(Nn, {
+					R && /* @__PURE__ */ Y(Gr, {
 						keymap: o,
 						leader: s,
 						chrome: a,
-						onClose: () => N(!1)
+						onClose: () => Me(!1)
 					})
 				]
 			})
 		});
 	}
-	return /* @__PURE__ */ q(Je.Provider, {
-		value: Ue,
-		children: /* @__PURE__ */ J("div", {
-			ref: we,
+	return /* @__PURE__ */ Y(Ae.Provider, {
+		value: Et,
+		children: /* @__PURE__ */ X("div", {
+			ref: Ze,
 			...i === "overlay" ? {
 				role: "dialog",
 				"aria-modal": !0
 			} : { role: "region" },
 			"aria-label": "Computer Lab",
-			style: V,
-			className: e("flex flex-col", Ze ? "bg-surface text-text-primary" : "bg-code-bg text-code-text", i === "overlay" ? "fixed inset-0 z-[150]" : e("relative h-full min-h-0 w-full", Ze && "rounded-lg border border-border overflow-hidden"), m),
+			"data-lab-chrome": a,
+			style: Bt,
+			className: e("flex flex-col", Vt ? "bg-surface text-text-primary" : "bg-code-bg text-code-text", i === "overlay" ? "fixed inset-0 z-[150]" : e("relative h-full min-h-0 w-full", Vt && "rounded-lg border border-border overflow-hidden"), D),
 			children: [
-				/* @__PURE__ */ J("div", {
-					className: e("flex items-center gap-3 px-3 shrink-0 border-b border-code-border bg-code-panel", $e ? "h-9" : "h-10"),
+				/* @__PURE__ */ X("div", {
+					className: e("flex items-center gap-3 px-3 shrink-0 border-b border-code-border bg-code-panel", Ht ? "h-9" : "h-10"),
 					children: [
-						/* @__PURE__ */ q("span", {
+						/* @__PURE__ */ Y("span", {
 							className: "text-[11px] font-mono font-semibold tracking-wide text-code-mauve select-none",
 							children: "LAB"
 						}),
-						/* @__PURE__ */ J("span", {
+						/* @__PURE__ */ X("span", {
 							"data-testid": "lab-summary",
 							className: "text-[10px] font-mono text-code-muted tabular-nums",
 							children: [
-								g.length,
+								O.length,
 								" ",
-								g.length === 1 ? "computer" : "computers",
+								O.length === 1 ? "computer" : "computers",
 								" · ",
-								E.panes.length,
+								I.panes.length,
 								" ",
-								E.panes.length === 1 ? "pane" : "panes"
+								I.panes.length === 1 ? "pane" : "panes"
 							]
 						}),
-						/* @__PURE__ */ J("div", {
+						/* @__PURE__ */ X("div", {
 							className: "flex items-center gap-1 ml-2",
-							children: [E.windows.map((t, n) => {
-								let r = t.id === E.activeWindow?.id;
-								return /* @__PURE__ */ q("button", {
+							children: [I.windows.map((t, n) => {
+								let r = t.id === I.activeWindow?.id;
+								return /* @__PURE__ */ Y("button", {
 									"data-ui-part": "",
 									type: "button",
-									onClick: () => E.selectWindow(t.id),
+									onClick: () => I.selectWindow(t.id),
 									title: `Window ${n + 1}`,
 									"aria-current": r ? "true" : void 0,
 									className: e("px-2 py-0.5 rounded-sm text-[11px] font-mono cursor-pointer border-none transition-colors", r ? "bg-code-blue text-code-bg font-semibold" : "bg-code-surface text-code-muted hover:text-code-text"),
 									children: t.name ?? n + 1
 								}, t.id);
-							}), /* @__PURE__ */ q("button", {
+							}), /* @__PURE__ */ Y("button", {
 								"data-ui-part": "",
 								type: "button",
-								onClick: () => F && E.newWindow(F.computerId, T(P.get(F.computerId))),
-								disabled: !F,
+								onClick: () => V && I.newWindow(V.computerId, M(B.get(V.computerId))),
+								disabled: !V,
 								title: "New window",
 								"aria-label": "New window",
 								className: "px-1.5 py-0.5 text-[11px] font-mono text-code-muted bg-transparent border-none cursor-pointer hover:text-code-text disabled:opacity-40 disabled:cursor-not-allowed",
 								children: "+"
 							})]
 						}),
-						/* @__PURE__ */ q("span", { className: "flex-1" }),
-						/* @__PURE__ */ q(C, {
+						/* @__PURE__ */ Y("span", { className: "flex-1" }),
+						/* @__PURE__ */ Y(oe, {
 							label: "shells",
-							value: Te / 8,
+							value: at / 8,
 							segments: 8,
 							showPercent: !1,
-							note: `${Te} of 8 open`,
+							note: `${at} of 8 open`,
 							warnAbove: .74,
-							tone: Ze ? "surface" : "code",
+							tone: Vt ? "surface" : "code",
 							className: "hidden md:flex"
 						}),
-						ve && s && /* @__PURE__ */ J("span", {
+						Fe && s && /* @__PURE__ */ X("span", {
 							"data-testid": "leader-armed",
 							className: "px-2 py-0.5 rounded-sm text-[10px] font-mono font-semibold bg-code-peach text-code-bg animate-pulse",
 							children: [s.label, " …"]
 						}),
-						/* @__PURE__ */ q("button", {
+						/* @__PURE__ */ Y("button", {
 							"data-ui-part": "",
 							type: "button",
-							onClick: () => N((e) => !e),
-							"aria-pressed": M,
-							title: `Shortcuts${B("help") ? ` · ${B("help")}` : ""}`,
+							onClick: () => Me((e) => !e),
+							"aria-pressed": R,
+							title: `Shortcuts${U("help") ? ` · ${U("help")}` : ""}`,
 							className: "text-[11px] font-mono text-code-muted bg-transparent border-none cursor-pointer hover:text-code-text",
 							children: "?"
 						}),
-						i === "overlay" && /* @__PURE__ */ q("button", {
+						i === "overlay" && /* @__PURE__ */ Y("button", {
 							"data-ui-part": "",
 							type: "button",
 							onClick: n,
-							title: `Leave the lab${B("exit") ? ` · ${B("exit")}` : ""}`,
+							title: `Leave the lab${U("exit") ? ` · ${U("exit")}` : ""}`,
 							className: "text-[11px] font-mono text-code-muted bg-transparent border-none cursor-pointer hover:text-code-red",
 							children: "✕"
 						})
 					]
 				}),
-				/* @__PURE__ */ J("div", {
+				/* @__PURE__ */ X("div", {
 					className: "flex flex-1 min-h-0",
-					children: [/* @__PURE__ */ q("div", {
-						ref: Ce,
+					children: [/* @__PURE__ */ Y("div", {
+						ref: Xe,
 						className: "contents",
-						children: /* @__PURE__ */ q(Cn, {
+						children: /* @__PURE__ */ Y(Nr, {
 							className: "w-[210px] shrink-0",
-							computers: g,
-							activeComputerId: I?.id ?? null,
-							openComputerIds: E.openComputerIds,
-							showAllActivity: me,
-							onToggleShowAll: () => he((e) => !e),
-							canManage: _,
-							models: y,
-							onCreate: () => Ye(),
-							onOpenMenu: () => N((e) => !e),
+							computers: O,
+							activeComputerId: nt?.id ?? null,
+							openComputerIds: I.openComputerIds,
+							showAllActivity: ke,
+							onToggleShowAll: () => je((e) => !e),
+							canManage: k,
+							models: ce,
+							onCreate: () => Rt(),
+							onOpenMenu: () => Me((e) => !e),
 							onSelect: (e) => {
-								F && Le(F.id, e);
+								V && _t(V.id, e);
 							},
-							onOpenInPane: (e) => E.split("row", e.id, Re(e)),
+							onOpenInPane: (e) => I.split("row", e.id, vt(e)),
 							onWatch: (e) => {
-								let t = w.find((e) => e.id === "tail");
+								let t = j.find((e) => e.id === "tail");
 								if (!t) {
-									F && Le(F.id, e);
+									V && _t(V.id, e);
 									return;
 								}
-								let n = E.panes.find((n) => n.computerId === e.id && n.kindId === t.id);
+								let n = I.panes.find((n) => n.computerId === e.id && n.kindId === t.id);
 								if (n) {
-									E.focusPane(n.id);
+									I.focusPane(n.id);
 									return;
 								}
-								E.split("row", e.id, t.id);
+								I.split("row", e.id, t.id);
 							}
 						})
-					}), /* @__PURE__ */ q("div", {
-						className: e("flex-1 min-w-0 min-h-0", $e ? "p-1.5" : "p-2", Ze ? "bg-surface" : "bg-code-bg"),
-						children: E.activeWindow && F ? /* @__PURE__ */ q(Dn, {
+					}), /* @__PURE__ */ Y("div", {
+						className: e("flex-1 min-w-0 min-h-0", Ht ? "p-1.5" : "p-2", Vt ? "bg-surface" : "bg-code-bg"),
+						children: I.activeWindow && V ? /* @__PURE__ */ Y(Lr, {
 							className: "flex-1 h-full",
-							node: E.activeWindow.root,
-							activePaneId: E.activePaneId,
-							zoomedPaneId: E.zoomedPaneId,
-							onRatioChange: E.resize,
+							node: I.activeWindow.root,
+							activePaneId: I.activePaneId,
+							zoomedPaneId: I.zoomedPaneId,
+							onRatioChange: I.resize,
 							renderLeaf: (e) => {
-								let t = P.get(e.computerId), n = e.id === E.activePaneId;
-								return /* @__PURE__ */ q(jn, {
+								let t = B.get(e.computerId), n = e.id === I.activePaneId;
+								return /* @__PURE__ */ Y(Vr, {
 									pane: e,
 									computer: t ?? null,
 									active: n,
-									broadcasting: le,
+									broadcasting: Ce,
 									idleWindowMs: c,
-									zoomed: E.zoomedPaneId === e.id,
-									onFocus: () => E.focusPane(e.id),
+									zoomed: I.zoomedPaneId === e.id,
+									onFocus: () => I.focusPane(e.id),
 									onClose: () => {
-										E.focusPane(e.id), E.closeActivePane();
+										I.focusPane(e.id), I.closeActivePane();
 									},
-									kinds: w,
+									kinds: j,
 									onToggleKind: () => {
-										E.focusPane(e.id), Ke(e.id, e.kindId, Jt(w, e.kindId, t));
+										I.focusPane(e.id), It(e.id, e.kindId, In(j, e.kindId, t));
 									},
-									onRegisterPane: ze,
-									onSettled: () => void S()
+									onRegisterPane: yt,
+									onSettled: () => void le()
 								}, e.id);
 							}
-						}) : /* @__PURE__ */ J("div", {
+						}) : /* @__PURE__ */ X("div", {
 							className: "h-full flex flex-col items-center justify-center gap-3 text-center",
 							children: [
-								/* @__PURE__ */ q("div", {
+								/* @__PURE__ */ Y("div", {
 									className: "text-[13px] font-mono text-code-subtle",
 									children: "No computers to lab"
 								}),
-								/* @__PURE__ */ q("div", {
+								/* @__PURE__ */ Y("div", {
 									className: "text-[11px] font-mono text-code-muted max-w-sm",
 									children: "Computer Lab multiplexes a fleet. Provision at least one computer and it will open in a pane."
 								}),
-								_ && /* @__PURE__ */ q("button", {
+								k && /* @__PURE__ */ Y("button", {
 									"data-ui-part": "",
 									type: "button",
-									onClick: () => Ye(),
+									onClick: () => Rt(),
 									className: "text-[11px] font-mono rounded px-3 py-1 cursor-pointer border border-code-green/60 bg-code-green/15 text-code-green hover:bg-code-green/30",
 									children: "+ new computer"
 								})
@@ -2796,127 +3791,127 @@ function An({ open: t, onClose: n, focusComputerId: r = null, variant: i = "over
 						})
 					})]
 				}),
-				/* @__PURE__ */ J("div", {
-					className: e("flex items-center gap-2 px-3 shrink-0 border-t font-mono transition-colors", $e ? "py-1" : "py-1.5", le ? "border-code-peach bg-code-peach/10" : "border-code-border bg-code-panel focus-within:border-code-blue"),
+				/* @__PURE__ */ X("div", {
+					className: e("flex items-center gap-2 px-3 shrink-0 border-t font-mono transition-colors", Ht ? "py-1" : "py-1.5", Ce ? "border-code-peach bg-code-peach/10" : "border-code-border bg-code-panel focus-within:border-code-blue"),
 					children: [
-						/* @__PURE__ */ q("button", {
+						/* @__PURE__ */ Y("button", {
 							"data-ui-part": "",
 							type: "button",
-							onClick: () => de((e) => !e),
-							"aria-pressed": le,
-							title: `Send the prompt to every pane${B("toggle-broadcast") ? ` · ${B("toggle-broadcast")}` : ""}`,
-							className: e("text-[10px] px-1.5 py-0.5 rounded-sm cursor-pointer border transition-colors shrink-0", le ? "border-code-peach bg-code-peach/25 text-code-peach font-semibold" : "border-code-border text-code-muted bg-transparent hover:text-code-text"),
-							children: le ? "▶▶ all panes" : "▶ focused pane"
+							onClick: () => we((e) => !e),
+							"aria-pressed": Ce,
+							title: `Send the prompt to every pane${U("toggle-broadcast") ? ` · ${U("toggle-broadcast")}` : ""}`,
+							className: e("text-[10px] px-1.5 py-0.5 rounded-sm cursor-pointer border transition-colors shrink-0", Ce ? "border-code-peach bg-code-peach/25 text-code-peach font-semibold" : "border-code-border text-code-muted bg-transparent hover:text-code-text"),
+							children: Ce ? "▶▶ all panes" : "▶ focused pane"
 						}),
-						/* @__PURE__ */ J("span", {
+						/* @__PURE__ */ X("span", {
 							className: "text-[10px] text-code-muted tabular-nums shrink-0 hidden sm:inline",
 							children: [
-								L.length,
+								bt.length,
 								" ",
-								L.length === 1 ? "target" : "targets"
+								bt.length === 1 ? "target" : "targets"
 							]
 						}),
-						tt,
-						/* @__PURE__ */ q("button", {
+						Wt,
+						/* @__PURE__ */ Y("button", {
 							"data-ui-part": "",
 							type: "button",
-							onClick: Ve,
-							disabled: !fe.trim() || L.length === 0,
+							onClick: St,
+							disabled: !De.trim() || bt.length === 0,
 							className: e("shrink-0 text-[11px] px-2 py-0.5 rounded-sm border cursor-pointer transition-colors", "border-code-green/60 bg-code-green/15 text-code-green hover:bg-code-green/30", "disabled:border-code-border disabled:bg-transparent disabled:opacity-50 disabled:cursor-not-allowed"),
 							children: "send"
 						})
 					]
 				}),
-				/* @__PURE__ */ q(En, {
-					open: ge,
-					onClose: () => _e(!1),
+				/* @__PURE__ */ Y(Ir, {
+					open: z,
+					onClose: () => Ne(!1),
 					chrome: a,
-					computers: g,
-					panes: E.panes,
-					onJumpToPane: E.focusPane,
+					computers: O,
+					panes: I.panes,
+					onJumpToPane: I.focusPane,
 					onRetarget: (e) => {
-						F && Le(F.id, e);
+						V && _t(V.id, e);
 					},
-					onOpenInSplit: (e) => E.split("row", e.id, Re(e)),
-					projects: ee,
+					onOpenInSplit: (e) => I.split("row", e.id, vt(e)),
+					projects: ue,
 					onSelectProject: (e) => {
 						let t = e.computers[0];
 						if (t) {
-							F && Le(F.id, t);
+							V && _t(V.id, t);
 							return;
 						}
-						if (!_) {
-							b({
+						if (!k) {
+							A({
 								tone: "info",
 								title: `${e.name} has no computers`,
 								detail: "You do not have permission to start one."
 							});
 							return;
 						}
-						Ye(e.id);
+						Rt(e.id);
 					}
 				}),
-				M && /* @__PURE__ */ q(Nn, {
+				R && /* @__PURE__ */ Y(Gr, {
 					keymap: o,
 					leader: s,
 					chrome: a,
-					onClose: () => N(!1)
+					onClose: () => Me(!1)
 				})
 			]
 		})
 	});
 }
-function jn({ pane: e, computer: t, active: n, broadcasting: r, zoomed: i, idleWindowMs: a, kinds: o, onFocus: s, onClose: c, onToggleKind: l, onRegisterPane: u, onSettled: d }) {
-	let f = Gt(o, e.kindId), p = f && t && f.appliesTo && !f.appliesTo(t) ? qt(o, t) : f, m = H((t) => {
+function Vr({ pane: e, computer: t, active: n, broadcasting: r, zoomed: i, idleWindowMs: a, kinds: o, onFocus: s, onClose: c, onToggleKind: l, onRegisterPane: u, onSettled: d }) {
+	let f = Nn(o, e.kindId), p = f && t && f.appliesTo && !f.appliesTo(t) ? Fn(o, t) : f, m = W((t) => {
 		p && u(e.id, p, t);
 	}, [
 		u,
 		e.id,
 		p
 	]);
-	if (!t || !p) return /* @__PURE__ */ q(S, {
+	if (!t || !p) return /* @__PURE__ */ Y(O, {
 		title: "unbound",
 		active: n,
 		className: "flex-1 min-w-0",
 		onActivate: s,
-		children: /* @__PURE__ */ q("div", {
+		children: /* @__PURE__ */ Y("div", {
 			className: "h-full flex items-center justify-center text-[11px] font-mono text-code-subtle",
 			children: t ? "no pane kind registered" : "this computer is gone"
 		})
 	});
-	let h = j(t), g = k[h];
-	return /* @__PURE__ */ J(S, {
+	let h = F(t), g = M[h];
+	return /* @__PURE__ */ X(O, {
 		active: n,
 		onActivate: s,
 		className: "flex-1 min-w-0",
 		bodyClassName: "flex flex-col min-h-0",
-		title: /* @__PURE__ */ J("span", {
+		title: /* @__PURE__ */ X("span", {
 			className: "inline-flex items-center gap-1.5",
 			children: [
-				/* @__PURE__ */ q(w, {
+				/* @__PURE__ */ Y(k, {
 					size: "xs",
 					color: g.color,
 					pulse: g.pulse,
 					"aria-label": g.label
 				}),
 				t.label,
-				i && /* @__PURE__ */ q("span", {
+				i && /* @__PURE__ */ Y("span", {
 					className: "text-code-peach",
 					title: "Zoomed",
 					children: "⤢"
 				})
 			]
 		}),
-		titleAction: /* @__PURE__ */ J("span", {
+		titleAction: /* @__PURE__ */ X("span", {
 			className: "inline-flex items-center gap-1.5",
-			children: [/* @__PURE__ */ q("button", {
+			children: [/* @__PURE__ */ Y("button", {
 				"data-ui-part": "",
 				type: "button",
 				onClick: l,
-				title: Jt(o, e.kindId)?.description ?? "Switch pane kind",
+				title: In(o, e.kindId)?.description ?? "Switch pane kind",
 				className: "text-[9px] font-mono text-code-muted bg-transparent border-none cursor-pointer hover:text-code-text",
 				children: p.label
-			}), /* @__PURE__ */ q("button", {
+			}), /* @__PURE__ */ Y("button", {
 				"data-ui-part": "",
 				type: "button",
 				onClick: c,
@@ -2925,7 +3920,7 @@ function jn({ pane: e, computer: t, active: n, broadcasting: r, zoomed: i, idleW
 				children: "×"
 			})]
 		}),
-		children: [/* @__PURE__ */ q("div", {
+		children: [/* @__PURE__ */ Y("div", {
 			className: "flex-1 min-h-0",
 			children: p.render({
 				computer: t,
@@ -2934,7 +3929,7 @@ function jn({ pane: e, computer: t, active: n, broadcasting: r, zoomed: i, idleW
 				registerPane: m,
 				onSettled: d
 			})
-		}), /* @__PURE__ */ q(ae, {
+		}), /* @__PURE__ */ Y(N, {
 			className: "rounded-b-[3px]",
 			computer: t,
 			idleWindowMs: a,
@@ -2943,49 +3938,70 @@ function jn({ pane: e, computer: t, active: n, broadcasting: r, zoomed: i, idleW
 		})]
 	});
 }
-function Mn({ kind: e, paneId: t, computer: n, active: r, onRegisterPane: i, onSettled: a }) {
-	let o = H((n) => i(t, e, n), [
+var Hr = (e, t) => {
+	if (e === t) return !0;
+	if (!e || !t) return !1;
+	let [n, r] = [e, t];
+	return Object.keys({
+		...e,
+		...t
+	}).every((e) => n[e] === r[e] || e === "waiting" && Hr(n[e], r[e]));
+};
+function Ur(e, t) {
+	if (!e.held || !t.held) return !1;
+	let { computer: n, subject: r, events: i, ...a } = e, { computer: o, subject: s, events: c, ...l } = t;
+	return i?.id === c?.id && Hr(n, o) && Hr(r, s) && Hr(a, l);
+}
+var Wr = Yt(function({ kind: e, paneId: t, computer: n, active: r, onRegisterPane: i, onSettled: a, events: o, subject: s, log: c, colored: l, bare: u, reply: d, prompt: f }) {
+	let p = W((n) => i(t, e, n), [
 		i,
 		t,
 		e
 	]);
-	return /* @__PURE__ */ q(wt, { children: e.render({
+	return /* @__PURE__ */ Y(Zt, { children: e.render({
 		computer: n,
 		paneId: t,
 		active: r,
-		registerPane: o,
-		onSettled: a
+		registerPane: p,
+		onSettled: a,
+		events: o,
+		subject: s,
+		log: c,
+		colored: l,
+		bare: u,
+		reply: d,
+		prompt: f
 	}) });
-}
-function Nn({ keymap: e, leader: t, chrome: n = "app", onClose: r }) {
+}, Ur);
+function Gr({ keymap: e, leader: t, chrome: n = "app", onClose: r }) {
 	let i = {
 		panes: "Panes",
 		navigate: "Getting around",
 		lab: "The lab"
 	};
-	return /* @__PURE__ */ q("div", {
+	return /* @__PURE__ */ Y("div", {
 		role: "dialog",
 		"aria-label": "Keyboard shortcuts",
 		className: "absolute inset-0 z-10 flex items-center justify-center bg-code-bg/80",
 		onClick: r,
-		children: /* @__PURE__ */ J("div", {
-			style: yn(n),
+		children: /* @__PURE__ */ X("div", {
+			style: gr(n),
 			onClick: (e) => e.stopPropagation(),
 			className: "w-[560px] max-w-[92vw] max-h-[80vh] overflow-y-auto rounded-lg border border-code-border bg-code-panel p-5 shadow-2xl",
 			children: [
-				/* @__PURE__ */ J("div", {
+				/* @__PURE__ */ X("div", {
 					className: "flex items-baseline gap-2 mb-4",
 					children: [
-						/* @__PURE__ */ q("span", {
+						/* @__PURE__ */ Y("span", {
 							className: "text-[13px] font-semibold text-code-text",
 							children: "Keyboard shortcuts"
 						}),
-						t && /* @__PURE__ */ J("span", {
+						t && /* @__PURE__ */ X("span", {
 							className: "text-[10px] font-mono text-code-muted",
 							children: [t.label, " prefix is on"]
 						}),
-						/* @__PURE__ */ q("span", { className: "flex-1" }),
-						/* @__PURE__ */ q("button", {
+						/* @__PURE__ */ Y("span", { className: "flex-1" }),
+						/* @__PURE__ */ Y("button", {
 							"data-ui-part": "",
 							type: "button",
 							onClick: r,
@@ -2994,16 +4010,16 @@ function Nn({ keymap: e, leader: t, chrome: n = "app", onClose: r }) {
 						})
 					]
 				}),
-				/* @__PURE__ */ q("div", {
+				/* @__PURE__ */ Y("div", {
 					className: "flex flex-col gap-4",
-					children: gn(e).map(({ group: e, bindings: n }) => /* @__PURE__ */ J("div", { children: [/* @__PURE__ */ q("div", {
+					children: pr(e).map(({ group: e, bindings: n }) => /* @__PURE__ */ X("div", { children: [/* @__PURE__ */ Y("div", {
 						className: "text-[10px] uppercase tracking-wide text-code-mauve mb-1.5",
 						children: i[e]
-					}), /* @__PURE__ */ q("dl", {
+					}), /* @__PURE__ */ Y("dl", {
 						className: "grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 m-0",
-						children: n.map((e) => /* @__PURE__ */ J(St, { children: [/* @__PURE__ */ J("dt", {
+						children: n.map((e) => /* @__PURE__ */ X(Jt, { children: [/* @__PURE__ */ X("dt", {
 							className: "m-0 font-mono text-[11px] text-code-green whitespace-nowrap",
-							children: [e.label, t && e.leaderKey && /* @__PURE__ */ J("span", {
+							children: [e.label, t && e.leaderKey && /* @__PURE__ */ X("span", {
 								className: "text-code-muted",
 								children: [
 									" or ",
@@ -3012,13 +4028,13 @@ function Nn({ keymap: e, leader: t, chrome: n = "app", onClose: r }) {
 									e.leaderKey
 								]
 							})]
-						}), /* @__PURE__ */ q("dd", {
+						}), /* @__PURE__ */ Y("dd", {
 							className: "m-0 text-[11px] text-code-subtle",
 							children: e.description
 						})] }, `${e.command}-${e.label}`))
 					})] }, e))
 				}),
-				/* @__PURE__ */ J("div", {
+				/* @__PURE__ */ X("div", {
 					className: "mt-4 pt-3 border-t border-code-border text-[10px] text-code-muted leading-relaxed",
 					children: [
 						"⌘T, ⌘N and ⌘W are not available — the browser keeps those for its own tabs and windows, and never forwards them to a page. Agent panes stream over SSE and are free to keep open; terminal panes hold a real shell against the runtime's limit of ",
@@ -3031,14 +4047,569 @@ function Nn({ keymap: e, leader: t, chrome: n = "app", onClose: r }) {
 	});
 }
 //#endregion
+//#region src/components/compute/components/AgentCriteriaTree.tsx
+var Kr = {
+	done: "done",
+	running: "running",
+	waiting: "needs you",
+	stuck: "stuck",
+	failed: "failed",
+	stopped: "stopped"
+};
+function qr({ mark: t }) {
+	return t ? t === "done" ? /* @__PURE__ */ Y(w, {
+		size: 14,
+		"aria-hidden": "true",
+		className: "text-text-secondary"
+	}) : t === "running" ? /* @__PURE__ */ Y("span", {
+		"aria-hidden": "true",
+		className: "uic-agent-breath h-1.5 w-1.5 m-1 rounded-full bg-text-secondary"
+	}) : /* @__PURE__ */ Y("span", {
+		className: e("text-xs font-medium whitespace-nowrap", t === "waiting" || t === "stuck" ? "text-warning-fg" : t === "failed" ? "text-danger-fg" : "text-text-secondary"),
+		children: Kr[t]
+	}) : null;
+}
+var Jr = "hidden group-hover:inline-flex group-focus-within:inline-flex [@media(hover:none)]:inline-flex", Yr = "w-14 shrink-0 text-right whitespace-nowrap tabular-nums text-text-secondary";
+function Xr(e, t, n) {
+	let r = new Set(t.map((e) => e.id));
+	return [...t.map((t) => ({
+		id: t.id,
+		criterion: t,
+		agents: e.filter((e) => e !== n && e.criterionId === t.id),
+		steps: qe(t)
+	})), ...e.filter((e) => e !== n && !(e.criterionId != null && r.has(e.criterionId))).map((e) => ({
+		id: `agent:${e.id}`,
+		criterion: null,
+		agents: [e],
+		steps: []
+	}))];
+}
+var Zr = /* @__PURE__ */ new Set([
+	"done",
+	"failed",
+	"stopped"
+]);
+function Qr(e, t, n) {
+	return t?.state === "met" ? "done" : e?.waiting || e?.state === "waiting" ? "waiting" : n ? "stuck" : e?.state === "failed" || t?.state === "failed" && (!e || Zr.has(e.state)) ? "failed" : e?.state === "running" ? "running" : e?.state === "done" ? t ? null : "done" : e?.state === "stopped" ? "stopped" : null;
+}
+var $r = (e) => e.replace(/^(?:node|npx|bash|sh|python3?)\s+/, "").replace(/^\S*\//, "");
+function ei(e, t, n) {
+	if (n === "done") return null;
+	if (!t) return "not started";
+	if (t.waiting) return t.waiting.kind === "approval" ? `wants to run ${$r(t.waiting.text)}` : t.waiting.text;
+	let r = e.steps.find((e) => e.state === "current" || e.state === "failed");
+	return [r?.label, t.fact ?? r?.detail].filter(Boolean).join(" · ") || t.task || (t.state === "queued" ? "not started" : null);
+}
+function ti({ nodes: t, criteria: n, pulse: r, selectedId: i = null, openIds: a, onSelect: o, now: s, rowActions: c, criterionActions: l, onOpenOutput: u, label: d = "Agents", className: f, "data-testid": m = "agent-run-tree" }) {
+	let h = t.find((e) => e.kind === "coordinator"), g = K(() => Xr(t, n, h), [
+		t,
+		n,
+		h
+	]), _ = (e) => g.find((t) => t.agents.some((t) => t.id === e))?.id ?? null, v = K(() => new Set(a), [a]), b = ci(s, t.some((e) => Kt(e, 0) != null && !e.endedAt)), x = q(null), [S, C] = J(null), [w, ee] = J(() => _(i)), [te, ne] = J(i);
+	te !== i && (ne(i), ee(_(i)));
+	let T = [...h ? [h.id] : [], ...g.map((e) => e.id)], re = h && i === h.id ? h.id : _(i), ie = S != null && T.includes(S) ? S : re ?? T[0], E = (e) => {
+		let t = Math.max(0, Math.min(T.length - 1, e));
+		C(T[t] ?? null), x.current?.querySelectorAll("[role=\"treeitem\"]")[t]?.focus();
+	}, D = (e) => e.steps.length > 0 || e.agents.length > 1, ae = (e, t) => {
+		let n = e.agents.find((e) => e.id === i) ?? e.agents[0];
+		n && o?.(n, { toggle: t }), !t && D(e) && ee(e.id);
+	}, O = (e, t, n) => {
+		if (e.target !== e.currentTarget) return;
+		let r = T.indexOf(t);
+		switch (e.key) {
+			case "ArrowDown":
+				E(r + 1);
+				break;
+			case "ArrowUp":
+				E(r - 1);
+				break;
+			case "Home":
+				E(0);
+				break;
+			case "End":
+				E(T.length - 1);
+				break;
+			case "ArrowRight":
+				n && D(n) ? ee(n.id) : n || E(r + 1);
+				break;
+			case "ArrowLeft":
+				n && w === n.id ? ee(null) : n && E(0);
+				break;
+			case "Enter":
+			case " ": {
+				let t = e.metaKey || e.ctrlKey;
+				n ? ae(n, t) : h && o?.(h, { toggle: t });
+				break;
+			}
+			default: return;
+		}
+		e.preventDefault(), e.stopPropagation();
+	}, oe = (t, n) => ({
+		role: "treeitem",
+		tabIndex: t === ie ? 0 : -1,
+		"aria-selected": t === re,
+		onFocus: (e) => {
+			e.target === e.currentTarget && C(t);
+		},
+		onKeyDown: (e) => O(e, t, n),
+		className: e("group relative px-2 rounded-md cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-field", t === re ? "bg-text-primary/5" : "hover:bg-text-primary/3")
+	}), k = (e) => {
+		let t = e ? Kt(e, b) : null;
+		return t == null ? null : Te(t);
+	}, se = (e) => /* @__PURE__ */ Y(Pe, {
+		outputs: e.outputs,
+		name: e.name,
+		onOpen: u && ((t) => u(e, t))
+	}), ce = h ? Qr(h, null, r?.[h.id]?.kind === "stuck") : null;
+	return /* @__PURE__ */ X("div", {
+		ref: x,
+		role: "tree",
+		"aria-label": d,
+		"data-testid": m,
+		className: e("flex flex-col w-full min-w-0 text-sm", f),
+		children: [h && /* @__PURE__ */ X("div", {
+			...oe(h.id, null),
+			"aria-level": 1,
+			"aria-label": [
+				h.name,
+				ce && Kr[ce],
+				R(h.outputs),
+				k(h)
+			].filter(Boolean).join(", "),
+			onClick: (e) => o?.(h, { toggle: e.metaKey || e.ctrlKey }),
+			children: [/* @__PURE__ */ Y(Re, {
+				pulse: r?.[h.id],
+				className: "uic-agent-pulse-quiet"
+			}), /* @__PURE__ */ X("span", {
+				className: "flex items-center h-8",
+				children: [
+					/* @__PURE__ */ Y("span", {
+						className: "flex-1 min-w-0 truncate text-text-secondary",
+						children: h.name
+					}),
+					/* @__PURE__ */ Y(ni, {
+						always: re === h.id,
+						children: c?.(h)
+					}),
+					se(h),
+					ce !== "running" && /* @__PURE__ */ Y(qr, { mark: ce }),
+					/* @__PURE__ */ Y("span", {
+						className: Yr,
+						children: k(h)
+					})
+				]
+			})]
+		}), g.map((t) => {
+			let n = t.agents.find((e) => e.id === i) ?? t.agents.find((e) => e.waiting) ?? t.agents.find((e) => !Zr.has(e.state)) ?? t.agents[0], a = t.agents.map((e) => r?.[e.id]).find((e) => e?.kind === "stuck") ?? (n && r?.[n.id]), s = Qr(n, t.criterion, a?.kind === "stuck"), u = t.criterion?.title ?? n?.name ?? "", d = w === t.id && D(t), f = ei(t, n, s), m = k(n), g = t.agents.length > 1, _ = g ? null : n?.number, x = t.agents.some((e) => v.has(e.id));
+			return /* @__PURE__ */ X("div", {
+				...oe(t.id, t),
+				"aria-level": h ? 2 : 1,
+				...D(t) ? { "aria-expanded": d } : {},
+				"aria-label": [
+					_ != null && String(_),
+					u,
+					s && Kr[s],
+					f,
+					t.criterion && t.agents.map((e) => e.name).join(" and "),
+					R(n?.outputs),
+					m,
+					x && "open beside"
+				].filter(Boolean).join(", "),
+				title: [u, ...t.agents.map((e) => e.name)].filter((e, t, n) => n.indexOf(e) === t).join(" · "),
+				"data-state": s ?? "open",
+				...t.criterion ? { "data-criterion": t.criterion.id } : {},
+				onClick: (e) => ae(t, e.metaKey || e.ctrlKey),
+				children: [
+					/* @__PURE__ */ Y(Re, {
+						pulse: a,
+						className: "uic-agent-pulse-quiet"
+					}),
+					/* @__PURE__ */ X("span", {
+						className: e("flex", d ? "min-h-8 py-1.5 items-start" : f ? "h-7 items-start pt-1.5" : "h-8 items-center"),
+						children: [
+							/* @__PURE__ */ Y("span", {
+								className: "w-7 shrink-0 h-5 inline-flex items-center",
+								children: _ != null && /* @__PURE__ */ Y(z, {
+									value: _,
+									active: t.id === re
+								})
+							}),
+							/* @__PURE__ */ Y("span", {
+								className: "flex-1 min-w-0",
+								children: /* @__PURE__ */ Y("span", {
+									className: e("leading-5 text-text-primary", d ? "line-clamp-3" : "block truncate"),
+									children: u
+								})
+							}),
+							/* @__PURE__ */ Y(ni, {
+								always: t.id === re,
+								children: n ? c?.(n) : t.criterion && l?.(t.criterion)
+							}),
+							/* @__PURE__ */ X("span", {
+								className: e("items-center gap-1 h-5 pl-1.5 text-text-secondary", Jr),
+								children: [x && /* @__PURE__ */ Y("span", {
+									"aria-hidden": "true",
+									title: "Open beside",
+									children: /* @__PURE__ */ Y(p, { size: 13 })
+								}), D(t) && /* @__PURE__ */ Y("button", {
+									"data-ui-part": "",
+									type: "button",
+									tabIndex: -1,
+									"aria-label": `${d ? "Close" : "Open"} ${u}`,
+									onClick: (e) => {
+										ri(e), ee(d ? null : t.id);
+									},
+									className: "h-5 w-5 inline-flex items-center justify-center rounded border-none bg-transparent cursor-pointer text-inherit hover:text-text-primary",
+									children: /* @__PURE__ */ Y(y, {
+										size: 13,
+										dir: d ? "down" : "right"
+									})
+								})]
+							}),
+							n?.outputs?.length ? /* @__PURE__ */ Y("span", {
+								className: "h-5 pl-1.5 inline-flex items-center",
+								children: se(n)
+							}) : null,
+							/* @__PURE__ */ Y("span", {
+								className: "h-5 pl-1.5 inline-flex items-center",
+								children: /* @__PURE__ */ Y(qr, { mark: s })
+							}),
+							/* @__PURE__ */ Y("span", {
+								className: e(Yr, "leading-5"),
+								children: m
+							})
+						]
+					}),
+					f && !d && /* @__PURE__ */ Y("span", {
+						"data-testid": "agent-row-now",
+						className: "block truncate h-5 pl-7 pr-1 leading-4 text-xs text-text-secondary",
+						children: f
+					}),
+					d && /* @__PURE__ */ Y(ai, {
+						row: t,
+						now: b,
+						several: g,
+						selectedId: i,
+						onSelect: o,
+						timeOf: k
+					})
+				]
+			}, t.id);
+		})]
+	});
+}
+function ni({ always: t, children: n }) {
+	return n == null || n === !1 ? null : /* @__PURE__ */ Y("span", {
+		onClick: ri,
+		className: e("items-center h-5 pl-2 text-text-secondary [&_button]:h-6 [&_button]:w-6 [&_button]:min-h-0 [&_svg]:size-3.5", t ? "inline-flex" : Jr),
+		children: n
+	});
+}
+var ri = (e) => e.stopPropagation(), ii = {
+	done: "text-text-secondary",
+	current: "text-text-primary",
+	failed: "text-text-primary",
+	todo: "text-text-secondary opacity-85"
+};
+function ai({ row: t, now: n, several: r, selectedId: i, onSelect: a, timeOf: o }) {
+	let s = t.agents[0];
+	return /* @__PURE__ */ X("div", {
+		"data-testid": "agent-row-steps",
+		className: "pl-7 pb-2 text-xs",
+		children: [t.steps.length > 0 && /* @__PURE__ */ Y("ol", {
+			"aria-label": "Steps",
+			className: "m-0 p-0 list-none",
+			children: t.steps.map((t) => {
+				let r = t.startedAt ? Kt({
+					state: t.state === "current" ? "running" : "done",
+					startedAt: t.startedAt,
+					endedAt: t.endedAt ?? null
+				}, n) : null;
+				return /* @__PURE__ */ X("li", {
+					"data-state": t.state,
+					...t.state === "current" ? { "aria-current": "step" } : {},
+					className: e("flex items-center h-6", ii[t.state]),
+					children: [
+						/* @__PURE__ */ Y("span", {
+							className: "w-16 shrink-0",
+							children: t.label
+						}),
+						/* @__PURE__ */ Y("span", {
+							title: t.detail ?? void 0,
+							className: "flex-1 min-w-0 truncate",
+							children: t.state === "todo" ? null : t.detail
+						}),
+						/* @__PURE__ */ Y("span", {
+							className: "pl-1.5 inline-flex items-center",
+							children: /* @__PURE__ */ Y(qr, { mark: t.state === "done" ? "done" : t.state === "current" ? "running" : t.state === "failed" ? "failed" : null })
+						}),
+						/* @__PURE__ */ Y("span", {
+							className: Yr,
+							children: r == null ? null : Te(r)
+						})
+					]
+				}, t.id);
+			})
+		}), r ? /* @__PURE__ */ Y("div", {
+			role: "group",
+			"aria-label": "Agents",
+			className: "pt-1",
+			children: t.agents.map((e) => /* @__PURE__ */ X("button", {
+				"data-ui-part": "",
+				type: "button",
+				"aria-pressed": e.id === i,
+				onClick: (t) => {
+					ri(t), a?.(e, { toggle: t.metaKey || t.ctrlKey });
+				},
+				className: "flex items-center w-full h-6 p-0 border-none bg-transparent cursor-pointer text-left text-xs text-text-secondary hover:text-text-primary",
+				children: [
+					e.number != null && /* @__PURE__ */ Y("span", {
+						className: "w-7 shrink-0",
+						children: /* @__PURE__ */ Y(z, {
+							value: e.number,
+							active: e.id === i
+						})
+					}),
+					/* @__PURE__ */ Y("span", {
+						className: "flex-1 min-w-0 truncate",
+						children: [e.name, e.fact].filter(Boolean).join(" · ")
+					}),
+					/* @__PURE__ */ Y("span", {
+						className: "pl-1.5 inline-flex items-center",
+						children: /* @__PURE__ */ Y(qr, { mark: Qr(e, null, !1) })
+					}),
+					/* @__PURE__ */ Y("span", {
+						className: Yr,
+						children: o(e)
+					})
+				]
+			}, e.id))
+		}) : s && /* @__PURE__ */ Y("p", {
+			"data-testid": "agent-row-who",
+			className: "m-0 pt-1 truncate leading-5 text-[11px] text-text-secondary",
+			children: [s.name, s.model && fe(s.model).replace(/^claude-/, "")].filter(Boolean).join(" · ")
+		})]
+	});
+}
+//#endregion
+//#region src/components/compute/components/AgentRunTree.tsx
+var oi = {
+	queued: "queued",
+	running: "running",
+	waiting: "needs you",
+	done: "done",
+	failed: "failed",
+	stopped: "stopped"
+};
+function si({ state: t }) {
+	let n = {
+		running: /* @__PURE__ */ Y(k, {
+			size: "md",
+			pulse: !0,
+			color: "var(--color-primary)"
+		}),
+		waiting: /* @__PURE__ */ Y(k, {
+			size: "md",
+			color: "var(--color-warning)"
+		}),
+		queued: /* @__PURE__ */ Y("span", { className: "h-2 w-2 rounded-full border border-text-tertiary" }),
+		stopped: /* @__PURE__ */ Y("span", { className: "h-2 w-2 rounded-[1px] bg-text-tertiary" }),
+		done: /* @__PURE__ */ Y(w, { size: 14 }),
+		failed: /* @__PURE__ */ Y(v, { size: 14 })
+	};
+	return /* @__PURE__ */ Y("span", {
+		"aria-hidden": "true",
+		title: oi[t],
+		className: e("w-4 shrink-0 inline-flex items-center justify-center", t === "done" && "text-success", t === "failed" && "text-danger"),
+		children: n[t]
+	});
+}
+function ci(e, t) {
+	let [n, r] = J(() => Date.now());
+	return G(() => {
+		if (e !== void 0 || !t) return;
+		r(Date.now());
+		let n = setInterval(() => r(Date.now()), 1e3);
+		return () => clearInterval(n);
+	}, [e, t]), e ?? n;
+}
+function li(e) {
+	return e.criteria?.length ? /* @__PURE__ */ Y(ti, {
+		...e,
+		criteria: e.criteria
+	}) : /* @__PURE__ */ Y(ui, { ...e });
+}
+function ui({ nodes: t, pulse: n, selectedId: r = null, openIds: i, onSelect: a, density: o = "auto", now: s, rowActions: c, onOpenOutput: l, label: u = "Agents", className: d, "data-testid": f = "agent-run-tree" }) {
+	let [m, h] = J(() => /* @__PURE__ */ new Set()), [g, _] = J(null), v = q(null), y = K(() => Ee(t, m), [t, m]), b = K(() => new Set(i), [i]), x = ci(s, t.some((e) => Kt(e, 0) != null && !e.endedAt)), S = (e) => e != null && y.some((t) => t.node.id === e), C = S(g) ? g : S(r) ? r : y[0]?.node.id ?? null, w = (e) => {
+		let t = y[Math.max(0, Math.min(y.length - 1, e))];
+		t && (_(t.node.id), v.current?.querySelectorAll("[role=\"treeitem\"]")[y.indexOf(t)]?.focus());
+	}, ee = (e, t) => h((n) => {
+		let r = new Set(n);
+		return t ? r.add(e) : r.delete(e), r;
+	}), te = (e, t) => {
+		if (e.target !== e.currentTarget) return;
+		let n = y[t], r = m.has(n.node.id);
+		switch (e.key) {
+			case "ArrowDown":
+				w(t + 1);
+				break;
+			case "ArrowUp":
+				w(t - 1);
+				break;
+			case "Home":
+				w(0);
+				break;
+			case "End":
+				w(y.length - 1);
+				break;
+			case "ArrowRight":
+				n.hasChildren && r ? ee(n.node.id, !1) : n.hasChildren && w(t + 1);
+				break;
+			case "ArrowLeft":
+				if (n.hasChildren && !r) ee(n.node.id, !0);
+				else {
+					let e = y.findIndex((e) => e.node.id === n.node.parentId);
+					e >= 0 && w(e);
+				}
+				break;
+			case "Enter":
+			case " ":
+				a?.(n.node, { toggle: e.metaKey || e.ctrlKey });
+				break;
+			default: return;
+		}
+		e.preventDefault(), e.stopPropagation();
+	}, ne = o === "full" ? "flex" : o === "narrow" ? "hidden" : "hidden @[32rem]:flex", T = o === "narrow" ? "flex-1" : o === "full" ? "w-44" : "flex-1 @[32rem]:flex-none @[32rem]:w-44";
+	return /* @__PURE__ */ Y("div", {
+		ref: v,
+		role: "tree",
+		"aria-label": u,
+		"data-testid": f,
+		className: e("@container flex flex-col w-full min-w-0 text-sm", d),
+		children: y.map((i, s) => {
+			let { node: u, depth: d } = i, f = u.id === r, h = Kt(u, x), g = h == null ? null : Xe(h), v = u.tokens == null ? null : je(u.tokens), y = b.has(u.id);
+			return /* @__PURE__ */ X("div", {
+				role: "treeitem",
+				"aria-level": d + 1,
+				"aria-selected": f,
+				...i.hasChildren ? { "aria-expanded": !m.has(u.id) } : {},
+				"aria-label": [
+					u.number != null && String(u.number),
+					u.name,
+					!u.waiting && n?.[u.id]?.kind === "stuck" ? "stuck" : oi[u.state],
+					u.waiting?.text,
+					u.task,
+					R(u.outputs),
+					g,
+					v && `${v} tokens`,
+					y && "open beside"
+				].filter(Boolean).join(", "),
+				"data-state": u.state,
+				"data-open": y || void 0,
+				tabIndex: u.id === C ? 0 : -1,
+				onFocus: (e) => {
+					e.target === e.currentTarget && _(u.id);
+				},
+				onClick: (e) => a?.(u, { toggle: e.metaKey || e.ctrlKey }),
+				onKeyDown: (e) => te(e, s),
+				className: e("group relative flex items-center h-9 px-2 rounded-md cursor-pointer select-none outline-none", "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary", f ? "bg-primary-bg" : "hover:bg-surface-hover"),
+				children: [
+					/* @__PURE__ */ Y(Re, { pulse: n?.[u.id] }),
+					i.lines.map((t, n) => /* @__PURE__ */ Y("span", {
+						"aria-hidden": "true",
+						className: "w-6 h-full shrink-0 pl-2",
+						children: /* @__PURE__ */ Y("span", { className: e("block h-full", t && "border-l border-border-field") })
+					}, n)),
+					d > 0 && /* @__PURE__ */ X("span", {
+						"aria-hidden": "true",
+						className: "w-6 h-full shrink-0 pl-2 flex flex-col",
+						children: [/* @__PURE__ */ Y("span", { className: "h-1/2 border-l border-b border-border-field" }), /* @__PURE__ */ Y("span", { className: e("h-1/2", !i.last && "border-l border-border-field") })]
+					}),
+					/* @__PURE__ */ Y(si, { state: u.state }),
+					u.number != null && /* @__PURE__ */ Y("span", {
+						className: "pl-1.5 inline-flex",
+						children: /* @__PURE__ */ Y(z, {
+							value: u.number,
+							active: f
+						})
+					}),
+					/* @__PURE__ */ X("span", {
+						title: u.name,
+						className: e("pl-2 min-w-0 shrink truncate font-medium text-text-primary", T, d === 0 && o !== "narrow" && (o === "full" ? "w-50" : "@[32rem]:w-50")),
+						children: [u.name, m.has(u.id) && /* @__PURE__ */ X("span", {
+							className: "text-text-tertiary",
+							children: [" +", di(t, u.id)]
+						})]
+					}),
+					/* @__PURE__ */ Y("span", {
+						className: e("flex-1 min-w-0 pl-2", ne),
+						children: /* @__PURE__ */ Y("span", {
+							title: u.task ?? void 0,
+							className: "truncate text-text-secondary",
+							children: u.task
+						})
+					}),
+					c && /* @__PURE__ */ Y("span", {
+						onClick: (e) => e.stopPropagation(),
+						className: "shrink-0 hidden group-hover:inline-flex group-focus-within:inline-flex items-center gap-1 pl-2",
+						children: c(u)
+					}),
+					u.outputs?.length ? /* @__PURE__ */ Y("span", {
+						className: "shrink-0 pl-2 inline-flex",
+						children: /* @__PURE__ */ Y(Pe, {
+							outputs: u.outputs,
+							name: u.name,
+							onOpen: l && ((e) => l(u, e))
+						})
+					}) : null,
+					(u.waiting || n?.[u.id]?.kind === "stuck") && /* @__PURE__ */ Y("span", {
+						className: "shrink-0 pl-2 text-xs font-medium text-warning-fg",
+						children: u.waiting ? "needs you" : "stuck"
+					}),
+					y && /* @__PURE__ */ Y("span", {
+						"aria-hidden": "true",
+						title: "Open beside",
+						className: e("shrink-0 pl-2 inline-flex", f ? "text-text-primary" : "text-text-tertiary"),
+						children: /* @__PURE__ */ Y(p, { size: 14 })
+					}),
+					/* @__PURE__ */ Y("span", {
+						className: "w-18 shrink-0 text-right whitespace-nowrap tabular-nums text-text-secondary",
+						children: g
+					}),
+					/* @__PURE__ */ Y("span", {
+						className: e("w-18 shrink-0 justify-end whitespace-nowrap tabular-nums text-text-secondary", ne),
+						children: v
+					})
+				]
+			}, u.id);
+		})
+	});
+}
+function di(e, t) {
+	return Ee(e).reduce((e, { node: n, depth: r }) => n.id === t ? {
+		...e,
+		at: r
+	} : e.at != null && !e.over ? r > e.at ? {
+		...e,
+		count: e.count + 1
+	} : {
+		...e,
+		over: !0
+	} : e, {
+		at: null,
+		over: !1,
+		count: 0
+	}).count;
+}
+//#endregion
 //#region src/components/compute/components/ComputerWorkspace.tsx
-var Pn = {
+var fi = {
 	sm: "h-[min(24rem,70vh)]",
 	md: "h-[min(34rem,75vh)]",
 	lg: "h-[min(44rem,80vh)]"
 };
-function Fn({ computerId: t, onInstruct: n, size: r = "md", keymap: i, leader: a, idleWindowMs: o, chrome: s = "app", className: c }) {
-	return /* @__PURE__ */ q(An, {
+function pi({ computerId: t, onInstruct: n, size: r = "md", keymap: i, leader: a, idleWindowMs: o, chrome: s = "app", className: c }) {
+	return /* @__PURE__ */ Y(Br, {
 		open: !0,
 		onClose: () => {},
 		variant: "inline",
@@ -3051,100 +4622,100 @@ function Fn({ computerId: t, onInstruct: n, size: r = "md", keymap: i, leader: a
 		...i ? { keymap: i } : {},
 		...a === void 0 ? {} : { leader: a },
 		...o == null ? {} : { idleWindowMs: o },
-		className: e(Pn[r], c)
+		className: e(fi[r], c)
 	});
 }
 //#endregion
 //#region src/components/compute/components/MachinePresenceMenu.tsx
-var In = {
+var mi = {
 	connected: "success",
 	stale: "caution",
 	offline: "neutral"
-}, Ln = {
+}, hi = {
 	connected: "connected",
 	stale: "stale",
 	offline: "offline"
 };
-function Rn(e) {
+function gi(e) {
 	return !e || e.mode === "disabled" ? "— sync off" : e.mode === "offline" ? "○ offline — queuing" : e.mode === "pending" ? `◐ ${e.pendingOps ?? "?"} pending` : "● synced";
 }
-function zn(e, t = []) {
-	let n = e.modelProvider === "bedrock" ? oe(e.model, t) : e.model ?? "—";
+function _i(e, t = []) {
+	let n = e.modelProvider === "bedrock" ? fe(e.model, t) : e.model ?? "—";
 	return e.modelProvider ? `${e.modelProvider} · ${n}` : n;
 }
-function Bn(e) {
+function vi(e) {
 	return e.reduce((e, t) => e + t.sessions.length, 0);
 }
-function Vn({ session: e, models: t }) {
+function yi({ session: e, models: t }) {
 	let r = e.projectName ?? e.projectId ?? e.repo ?? "—", i = e.branch ? `${r} · ${e.branch}` : r, a = e.modelProvider != null && e.modelProvider !== "bedrock";
-	return /* @__PURE__ */ J("li", {
+	return /* @__PURE__ */ X("li", {
 		"data-testid": "machine-session-row",
 		className: "flex flex-col gap-1 rounded-md px-2 py-1.5 hover:bg-surface-hover",
 		children: [
-			/* @__PURE__ */ J("div", {
+			/* @__PURE__ */ X("div", {
 				className: "flex items-center gap-2 min-w-0",
 				children: [
-					/* @__PURE__ */ q("span", {
+					/* @__PURE__ */ Y("span", {
 						className: "text-xs font-medium text-text-primary truncate",
 						title: e.worktree ?? i,
 						children: i
 					}),
-					/* @__PURE__ */ q("span", { className: "flex-1" }),
-					/* @__PURE__ */ q(n, {
+					/* @__PURE__ */ Y("span", { className: "flex-1" }),
+					/* @__PURE__ */ Y(n, {
 						size: "xs",
 						mono: !0,
 						tone: a ? "accent" : "neutral",
 						className: "shrink-0",
-						children: zn(e, t)
+						children: _i(e, t)
 					})
 				]
 			}),
-			e.intent && /* @__PURE__ */ q("div", {
+			e.intent && /* @__PURE__ */ Y("div", {
 				className: "text-[11px] text-text-tertiary truncate",
 				title: e.intent,
 				children: e.intent
 			}),
-			/* @__PURE__ */ J("div", {
+			/* @__PURE__ */ X("div", {
 				className: "flex items-center gap-3 min-w-0",
-				children: [e.contextUsed != null && /* @__PURE__ */ q(C, {
+				children: [e.contextUsed != null && /* @__PURE__ */ Y(oe, {
 					label: "ctx",
 					value: e.contextUsed,
 					tone: "surface",
 					segments: 8,
 					className: "shrink-0"
-				}), /* @__PURE__ */ q("span", {
+				}), /* @__PURE__ */ Y("span", {
 					className: "text-[10px] font-mono text-text-tertiary truncate",
 					title: e.memory?.pullCursorAgeS == null ? void 0 : `read replica ${e.memory.pullCursorAgeS}s behind the mesh`,
-					children: Rn(e.memory)
+					children: gi(e.memory)
 				})]
 			})
 		]
 	});
 }
-function Hn({ nodes: t, models: r = [], onOpenLab: i, onManage: a, className: o, "data-testid": s = "machine-presence-menu" }) {
-	let c = G(null), [l, u] = K(!1);
+function bi({ nodes: t, models: r = [], onOpenLab: i, onManage: a, className: o, "data-testid": s = "machine-presence-menu" }) {
+	let c = q(null), [l, u] = J(!1);
 	if (t.length === 0) return null;
-	let d = Bn(t), f = t.some((e) => e.status === "connected") ? "connected" : t.some((e) => e.status === "stale") ? "stale" : "offline", p = t.length === 1 ? t[0].label : `${t.length} machines`, m = f === "connected" && d > 0;
-	return /* @__PURE__ */ J(wt, { children: [/* @__PURE__ */ q("button", {
+	let d = vi(t), f = t.some((e) => e.status === "connected") ? "connected" : t.some((e) => e.status === "stale") ? "stale" : "offline", p = t.length === 1 ? t[0].label : `${t.length} machines`, m = f === "connected" && d > 0;
+	return /* @__PURE__ */ X(Zt, { children: [/* @__PURE__ */ Y("button", {
 		"data-ui-part": "",
 		ref: c,
 		type: "button",
 		"aria-haspopup": "dialog",
 		"aria-expanded": l,
-		"aria-label": `Local machines: ${p}, ${d} active session${d === 1 ? "" : "s"}, ${Ln[f]}`,
-		title: `${p} — ${Ln[f]}`,
+		"aria-label": `Local machines: ${p}, ${d} active session${d === 1 ? "" : "s"}, ${hi[f]}`,
+		title: `${p} — ${hi[f]}`,
 		onClick: () => u((e) => !e),
 		"data-testid": s,
 		className: e("inline-flex items-center cursor-pointer rounded-md border border-border px-2 py-1", "bg-transparent hover:bg-surface-hover transition-colors duration-100", l && "bg-surface-hover", o),
-		children: /* @__PURE__ */ q(n, {
+		children: /* @__PURE__ */ Y(n, {
 			size: "xs",
 			mono: !0,
-			tone: In[f],
+			tone: mi[f],
 			dot: m ? "pulse" : "static",
 			className: "bg-transparent px-0",
 			children: d === 0 ? `⌂ ${p}` : `⌂ ${p} · ${d}`
 		})
-	}), /* @__PURE__ */ q(y, {
+	}), /* @__PURE__ */ Y(T, {
 		trigger: c,
 		open: l,
 		onClose: () => u(!1),
@@ -3152,41 +4723,41 @@ function Hn({ nodes: t, models: r = [], onOpenLab: i, onManage: a, className: o,
 		"aria-label": "Local machine sessions",
 		className: "w-[320px] p-2",
 		"data-testid": `${s}-panel`,
-		children: /* @__PURE__ */ J("div", {
+		children: /* @__PURE__ */ X("div", {
 			className: "flex flex-col gap-2",
-			children: [t.map((e) => /* @__PURE__ */ J("div", {
+			children: [t.map((e) => /* @__PURE__ */ X("div", {
 				className: "flex flex-col gap-1",
-				children: [/* @__PURE__ */ J("div", {
+				children: [/* @__PURE__ */ X("div", {
 					className: "flex items-center gap-2",
 					children: [
-						/* @__PURE__ */ q(v, { children: e.label }),
-						e.platform && /* @__PURE__ */ q("span", {
+						/* @__PURE__ */ Y(te, { children: e.label }),
+						e.platform && /* @__PURE__ */ Y("span", {
 							className: "text-[10px] font-mono text-text-tertiary",
 							children: e.platform
 						}),
-						/* @__PURE__ */ q("span", { className: "flex-1" }),
-						/* @__PURE__ */ q(n, {
+						/* @__PURE__ */ Y("span", { className: "flex-1" }),
+						/* @__PURE__ */ Y(n, {
 							size: "xs",
 							uppercase: !0,
-							tone: In[e.status],
+							tone: mi[e.status],
 							dot: "static",
-							children: Ln[e.status]
+							children: hi[e.status]
 						})
 					]
-				}), e.sessions.length > 0 ? /* @__PURE__ */ q("ul", {
+				}), e.sessions.length > 0 ? /* @__PURE__ */ Y("ul", {
 					className: "flex flex-col",
-					children: e.sessions.map((e) => /* @__PURE__ */ q(Vn, {
+					children: e.sessions.map((e) => /* @__PURE__ */ Y(yi, {
 						session: e,
 						models: r
 					}, e.id))
-				}) : /* @__PURE__ */ q(te, {
+				}) : /* @__PURE__ */ Y(E, {
 					"data-testid": "machine-no-sessions",
 					children: e.status === "offline" ? "machine offline" : "no active sessions"
 				})]
-			}, e.id)), (i || a) && /* @__PURE__ */ J("div", {
+			}, e.id)), (i || a) && /* @__PURE__ */ X("div", {
 				className: "flex items-center gap-2 border-t border-border pt-2",
 				children: [
-					i && /* @__PURE__ */ q("button", {
+					i && /* @__PURE__ */ Y("button", {
 						"data-ui-part": "",
 						type: "button",
 						onClick: () => {
@@ -3195,8 +4766,8 @@ function Hn({ nodes: t, models: r = [], onOpenLab: i, onManage: a, className: o,
 						className: "text-[11px] font-medium text-primary hover:underline cursor-pointer bg-transparent border-0 p-0",
 						children: "Open Computer Lab"
 					}),
-					/* @__PURE__ */ q("span", { className: "flex-1" }),
-					a && /* @__PURE__ */ q("button", {
+					/* @__PURE__ */ Y("span", { className: "flex-1" }),
+					a && /* @__PURE__ */ Y("button", {
 						"data-ui-part": "",
 						type: "button",
 						onClick: () => {
@@ -3212,24 +4783,24 @@ function Hn({ nodes: t, models: r = [], onOpenLab: i, onManage: a, className: o,
 }
 //#endregion
 //#region src/components/compute/components/CommandOutputPane.tsx
-function Un({ command: a, lines: o, running: s = !1, exitCode: c, onOpenShell: l, id: u, className: d, "data-testid": f = u ? `command-output-${u}` : "command-output" }) {
+function xi({ command: r, lines: o, running: s = !1, exitCode: c, onOpenShell: l, id: u, className: d, "data-testid": f = u ? `command-output-${u}` : "command-output" }) {
 	let p = null;
-	s ? p = /* @__PURE__ */ q(n, {
+	s ? p = /* @__PURE__ */ Y(n, {
 		tone: "info",
 		size: "sm",
 		"data-testid": `${f}-running`,
 		children: "running"
-	}) : c !== void 0 && (p = /* @__PURE__ */ J(n, {
+	}) : c !== void 0 && (p = /* @__PURE__ */ X(n, {
 		tone: c === 0 ? "success" : "danger",
 		size: "sm",
 		"data-testid": `${f}-exit`,
 		children: ["exit ", c]
 	}));
-	let m = /* @__PURE__ */ J(r, {
+	let m = /* @__PURE__ */ X(i, {
 		wrap: !1,
 		gap: "sm",
 		children: [
-			/* @__PURE__ */ J(i, {
+			/* @__PURE__ */ X(a, {
 				size: "xs",
 				tone: "tertiary",
 				children: [
@@ -3239,7 +4810,7 @@ function Un({ command: a, lines: o, running: s = !1, exitCode: c, onOpenShell: l
 				]
 			}),
 			p,
-			l && /* @__PURE__ */ q(t, {
+			l && /* @__PURE__ */ Y(t, {
 				size: "sm",
 				variant: "ghost",
 				onClick: l,
@@ -3248,9 +4819,9 @@ function Un({ command: a, lines: o, running: s = !1, exitCode: c, onOpenShell: l
 			})
 		]
 	});
-	return /* @__PURE__ */ q(ee, {
+	return /* @__PURE__ */ Y(se, {
 		lines: o,
-		title: `$ ${a}`,
+		title: `$ ${r}`,
 		headerSlot: m,
 		showLevel: !1,
 		showSource: !1,
@@ -3263,65 +4834,65 @@ function Un({ command: a, lines: o, running: s = !1, exitCode: c, onOpenShell: l
 }
 //#endregion
 //#region src/components/compute/components/ComputeDock.tsx
-var Wn = {
+var Si = {
 	docked: "▭",
 	grid: "▦",
 	stack: "▤",
 	floating: "▢"
 };
-function Gn(e) {
-	U(() => {
+function Ci(e) {
+	G(() => {
 		if (!e) return;
 		let t = (e) => {
 			let t = e.metaKey || e.ctrlKey;
 			if (t && (e.key === "'" || e.key === "\"")) {
-				e.preventDefault(), e.stopPropagation(), e.shiftKey ? ot() : z(tt().mode === "hidden");
+				e.preventDefault(), e.stopPropagation(), e.shiftKey ? Ut() : he(Vt().mode === "hidden");
 				return;
 			}
-			if (tt().mode !== "hidden") {
+			if (Vt().mode !== "hidden") {
 				if (e.altKey && !t && /^[1-9]$/.test(e.key)) {
-					e.preventDefault(), e.stopPropagation(), Be(Number(e.key) - 1);
+					e.preventDefault(), e.stopPropagation(), bt(Number(e.key) - 1);
 					return;
 				}
-				e.ctrlKey && e.key === "Tab" && (e.preventDefault(), e.stopPropagation(), qe(e.shiftKey ? -1 : 1));
+				e.ctrlKey && e.key === "Tab" && (e.preventDefault(), e.stopPropagation(), We(e.shiftKey ? -1 : 1));
 			}
 		};
 		return window.addEventListener("keydown", t, !0), () => window.removeEventListener("keydown", t, !0);
 	}, [e]);
 }
-function Kn({ status: e }) {
-	let t = ie[e];
-	return /* @__PURE__ */ q("span", {
+function wi({ status: e }) {
+	let t = de[e];
+	return /* @__PURE__ */ Y("span", {
 		"aria-hidden": "true",
 		title: t.help,
 		className: `w-1.5 h-1.5 rounded-full shrink-0 ${t.pulse ? "animate-pulse" : ""}`,
 		style: { background: t.color }
 	});
 }
-function qn({ shell: e, active: t, labelled: n }) {
-	return /* @__PURE__ */ J("div", {
+function Ti({ shell: e, active: t, labelled: n }) {
+	return /* @__PURE__ */ X("div", {
 		className: "flex flex-col min-h-0 h-full",
-		children: [n && /* @__PURE__ */ J("div", {
+		children: [n && /* @__PURE__ */ X("div", {
 			className: "flex items-center gap-1.5 px-2 py-1 border-b shrink-0 bg-code-surface border-code-border",
 			children: [
-				/* @__PURE__ */ q(Kn, { status: e.status }),
-				/* @__PURE__ */ q("span", {
+				/* @__PURE__ */ Y(wi, { status: e.status }),
+				/* @__PURE__ */ Y("span", {
 					className: "text-[10px] font-mono text-code-muted",
 					children: e.label
 				}),
-				/* @__PURE__ */ q("div", { className: "flex-1" }),
-				/* @__PURE__ */ q("button", {
+				/* @__PURE__ */ Y("div", { className: "flex-1" }),
+				/* @__PURE__ */ Y("button", {
 					"data-ui-part": "",
 					type: "button",
-					onClick: () => $e(e.id),
+					onClick: () => rt(e.id),
 					"aria-label": `Close ${e.label}`,
 					className: "text-[10px] bg-transparent border-none cursor-pointer px-1 leading-none text-code-muted hover:text-code-red",
 					children: "×"
 				})
 			]
-		}), /* @__PURE__ */ q("div", {
+		}), /* @__PURE__ */ Y("div", {
 			className: "flex-1 min-h-0",
-			children: e.kind === "output" && e.output ? /* @__PURE__ */ q(Un, {
+			children: e.kind === "output" && e.output ? /* @__PURE__ */ Y(xi, {
 				id: e.id,
 				command: e.output.command,
 				lines: e.output.lines,
@@ -3329,7 +4900,7 @@ function qn({ shell: e, active: t, labelled: n }) {
 				...e.output.exitCode === void 0 ? {} : { exitCode: e.output.exitCode },
 				...e.output.onOpenShell ? { onOpenShell: e.output.onOpenShell } : {},
 				className: "h-full"
-			}) : /* @__PURE__ */ q(Xe, {
+			}) : /* @__PURE__ */ Y(xt, {
 				sessionId: e.sessionId,
 				shellId: e.id,
 				label: e.label,
@@ -3337,47 +4908,47 @@ function qn({ shell: e, active: t, labelled: n }) {
 				chrome: !1,
 				fillHeight: !0,
 				autoConnect: t,
-				onStatus: (t, n) => ft(e.id, t, n)
+				onStatus: (t, n) => Le(e.id, t, n)
 			})
 		})]
 	});
 }
-function Jn({ hotkeys: e = !0, reconcile: t = !0, className: n = "" }) {
-	let r = Ct(Ue, tt, tt), i = at();
-	Gn(e);
-	let a = W(() => (i?.computers ?? []).map((e) => e.sessionId), [i?.computers]);
-	if (U(() => {
-		!t || a.length === 0 || B(a);
+function Ei({ hotkeys: e = !0, reconcile: t = !0, className: n = "" }) {
+	let r = Xt(ze, Vt, Vt), i = jt();
+	Ci(e);
+	let a = K(() => (i?.computers ?? []).map((e) => e.sessionId), [i?.computers]);
+	if (G(() => {
+		!t || a.length === 0 || be(a);
 	}, [t, a]), r.mode === "hidden" || r.shells.length === 0) return null;
-	let o = Ge(r.mode), s = /* @__PURE__ */ J("div", {
-		style: vn,
+	let o = Fe(r.mode), s = /* @__PURE__ */ X("div", {
+		style: hr,
 		className: "flex flex-col h-full min-h-0",
-		children: [/* @__PURE__ */ J("div", {
+		children: [/* @__PURE__ */ X("div", {
 			className: "flex items-center gap-1 px-1.5 py-1 border-b shrink-0 overflow-x-auto bg-terminal-bg border-code-border",
 			children: [
 				r.shells.map((e, t) => {
 					let n = e.id === r.activeId;
-					return /* @__PURE__ */ J("div", {
+					return /* @__PURE__ */ X("div", {
 						className: `group flex items-center gap-1.5 pl-2 pr-1 py-1 rounded shrink-0 ${n ? "bg-code-surface" : "bg-transparent hover:bg-code-surface/60"}`,
-						children: [/* @__PURE__ */ J("button", {
+						children: [/* @__PURE__ */ X("button", {
 							"data-ui-part": "",
 							type: "button",
-							onClick: () => Fe(e.id),
+							onClick: () => ye(e.id),
 							title: `${e.label} · ⌥${t + 1}`,
 							"aria-current": n ? "true" : void 0,
 							className: `flex items-center gap-1.5 text-[11px] font-mono cursor-pointer border-none bg-transparent p-0 ${n ? "text-code-text" : "text-code-muted hover:text-code-text"}`,
 							children: [
-								/* @__PURE__ */ q(Kn, { status: e.status }),
+								/* @__PURE__ */ Y(wi, { status: e.status }),
 								e.label,
-								e.unread && !n && /* @__PURE__ */ q("span", {
+								e.unread && !n && /* @__PURE__ */ Y("span", {
 									className: "w-1 h-1 rounded-full bg-code-blue",
 									title: "new output while you were away"
 								})
 							]
-						}), /* @__PURE__ */ q("button", {
+						}), /* @__PURE__ */ Y("button", {
 							"data-ui-part": "",
 							type: "button",
-							onClick: () => $e(e.id),
+							onClick: () => rt(e.id),
 							"aria-label": `Close ${e.label}`,
 							title: `Close ${e.label} — the shell is killed`,
 							className: "opacity-0 group-hover:opacity-100 focus:opacity-100 bg-transparent border-none cursor-pointer px-1 leading-none text-code-muted hover:text-code-red",
@@ -3385,43 +4956,43 @@ function Jn({ hotkeys: e = !0, reconcile: t = !0, className: n = "" }) {
 						})]
 					}, e.id);
 				}),
-				/* @__PURE__ */ q("div", { className: "flex-1" }),
-				r.shells.length >= 8 && /* @__PURE__ */ q("span", {
+				/* @__PURE__ */ Y("div", { className: "flex-1" }),
+				r.shells.length >= 8 && /* @__PURE__ */ Y("span", {
 					className: "text-[10px] mr-1 shrink-0 text-code-peach",
 					title: "AgentCore allows 10 shells per runtime",
 					children: "max shells"
 				}),
-				/* @__PURE__ */ q("div", {
+				/* @__PURE__ */ Y("div", {
 					className: "flex rounded border overflow-hidden mr-1 shrink-0 border-code-border",
-					children: Object.keys(Wn).map((e) => /* @__PURE__ */ q("button", {
+					children: Object.keys(Si).map((e) => /* @__PURE__ */ Y("button", {
 						"data-ui-part": "",
 						type: "button",
-						onClick: () => Ze(e),
+						onClick: () => Ne(e),
 						title: `${e} layout — ⌘⇧' cycles`,
 						"aria-pressed": r.mode === e,
 						className: `px-1.5 py-0.5 text-[10px] cursor-pointer border-none ${r.mode === e ? "bg-code-border text-code-text" : "bg-transparent text-code-muted hover:text-code-text"}`,
-						children: Wn[e]
+						children: Si[e]
 					}, e))
 				}),
-				/* @__PURE__ */ q("button", {
+				/* @__PURE__ */ Y("button", {
 					"data-ui-part": "",
 					type: "button",
-					onClick: () => z(!1),
+					onClick: () => he(!1),
 					title: "Hide — ⌘'. The shells keep running.",
 					className: "text-[11px] px-1.5 py-0.5 bg-transparent border-none cursor-pointer shrink-0 text-code-muted hover:text-code-text",
 					children: "▾"
 				})
 			]
-		}), /* @__PURE__ */ q("div", {
+		}), /* @__PURE__ */ Y("div", {
 			className: `flex-1 min-h-0 ${o ? `p-1.5 gap-1.5 overflow-auto ${r.mode === "grid" ? "grid grid-cols-1 md:grid-cols-2 auto-rows-fr" : "flex flex-col"}` : "relative"}`,
 			children: r.shells.map((e) => {
 				let t = e.id === r.activeId;
-				return /* @__PURE__ */ q("div", {
-					onMouseDown: () => Fe(e.id),
+				return /* @__PURE__ */ Y("div", {
+					onMouseDown: () => ye(e.id),
 					"aria-hidden": !o && !t,
 					className: o ? `min-h-[160px] rounded border overflow-hidden flex flex-col ${t ? "border-code-green/50" : "border-code-border"}` : "absolute inset-0",
 					style: o ? void 0 : { visibility: t ? "visible" : "hidden" },
-					children: /* @__PURE__ */ q(qn, {
+					children: /* @__PURE__ */ Y(Ti, {
 						shell: e,
 						active: o || t,
 						labelled: o
@@ -3430,9 +5001,9 @@ function Jn({ hotkeys: e = !0, reconcile: t = !0, className: n = "" }) {
 			})
 		})]
 	});
-	if (r.mode === "floating") return /* @__PURE__ */ q(T, {
+	if (r.mode === "floating") return /* @__PURE__ */ Y(ae, {
 		open: !0,
-		onClose: () => z(!1),
+		onClose: () => he(!1),
 		title: "Terminals",
 		defaultPosition: "bottom-right",
 		persistKey: "ui-components.computeDock.anchor.v1",
@@ -3444,20 +5015,50 @@ function Jn({ hotkeys: e = !0, reconcile: t = !0, className: n = "" }) {
 		children: s
 	});
 	let c = r.mode === "stack" ? "fixed top-0 right-0 bottom-0 w-[26rem] max-w-[92vw] border-l" : "fixed left-0 right-0 bottom-0 border-t";
-	return /* @__PURE__ */ q("div", {
+	return /* @__PURE__ */ Y("div", {
 		"data-testid": "compute-dock",
 		className: `${c} z-[120] flex flex-col bg-terminal-bg border-code-border ${n}`,
-		style: r.mode === "stack" ? vn : {
-			...vn,
+		style: r.mode === "stack" ? hr : {
+			...hr,
 			height: r.geometry.dockHeight
 		},
 		children: s
 	});
 }
 //#endregion
+//#region src/components/compute/components/AgentRunProgress.tsx
+function Di({ criteria: t, className: n, "data-testid": i = "agent-run-progress" }) {
+	let a = t.filter((e) => e.state === "met").length;
+	return /* @__PURE__ */ X("div", {
+		"data-testid": i,
+		className: e("flex items-center gap-4 h-7 w-full min-w-0 whitespace-nowrap text-xs", n),
+		children: [/* @__PURE__ */ X("span", {
+			className: "tabular-nums text-text-secondary",
+			children: [/* @__PURE__ */ X("span", {
+				className: "font-medium text-text-primary",
+				children: [
+					a,
+					" of ",
+					t.length
+				]
+			}), " criteria met"]
+		}), /* @__PURE__ */ Y("span", {
+			"aria-hidden": "true",
+			className: "flex-1 min-w-0",
+			children: /* @__PURE__ */ Y(r, {
+				value: a,
+				max: Math.max(1, t.length),
+				size: "sm",
+				color: "var(--color-text-tertiary)",
+				className: "[&_[role=progressbar]]:h-0.5"
+			})
+		})]
+	});
+}
+//#endregion
 //#region src/components/compute/lib/workspaceTree.ts
-var Yn = String.raw`find . -maxdepth 3 \( -name .git -o -name node_modules -o -name .venv -o -name __pycache__ -o -name dist \) -prune -printf "p %p\n" -o -printf "%y %p\n" 2>/dev/null | head -400`, Xn = "git log --oneline -3 2>/dev/null; git status --short 2>/dev/null | head -5", Zn = 400;
-function Qn(e) {
+var Oi = String.raw`find . -maxdepth 3 \( -name .git -o -name node_modules -o -name .venv -o -name __pycache__ -o -name dist \) -prune -printf "p %p\n" -o -printf "%y %p\n" 2>/dev/null | head -400`, ki = "git log --oneline -3 2>/dev/null; git status --short 2>/dev/null | head -5", Ai = 400;
+function ji(e) {
 	let t = [], n = /* @__PURE__ */ new Map(), r = (e) => {
 		if (!e) return null;
 		let i = n.get(e);
@@ -3490,26 +5091,26 @@ function Qn(e) {
 		};
 		n.set(o, l), (c ? c.children : t).push(l);
 	}
-	return $n(t), t;
+	return Mi(t), t;
 }
-function $n(e) {
+function Mi(e) {
 	e.sort((e, t) => e.kind === t.kind ? e.name.localeCompare(t.name) : e.kind === "dir" ? -1 : 1);
-	for (let t of e) $n(t.children);
+	for (let t of e) Mi(t.children);
 }
-function er(e) {
-	return e.children.reduce((e, t) => e + 1 + er(t), 0);
+function Ni(e) {
+	return e.children.reduce((e, t) => e + 1 + Ni(t), 0);
 }
-function tr(e, t, n = 0) {
+function Pi(e, t, n = 0) {
 	let r = [];
 	for (let i of e) r.push({
 		node: i,
 		depth: n
-	}), i.kind === "dir" && !i.pruned && t.has(i.path) && r.push(...tr(i.children, t, n + 1));
+	}), i.kind === "dir" && !i.pruned && t.has(i.path) && r.push(...Pi(i.children, t, n + 1));
 	return r;
 }
 //#endregion
 //#region src/components/compute/fixtures/mockShell.ts
-var nr = "mock-shell:", X = "/mnt/workspace", rr = "bedrock_agentcore", Z = {
+var Fi = "mock-shell:", Q = "/mnt/workspace", Ii = "bedrock_agentcore", $ = {
 	reset: "\x1B[0m",
 	bold: "\x1B[1m",
 	dim: "\x1B[2m",
@@ -3520,29 +5121,29 @@ var nr = "mock-shell:", X = "/mnt/workspace", rr = "bedrock_agentcore", Z = {
 	magenta: "\x1B[35m",
 	cyan: "\x1B[36m",
 	clear: "\x1B[2J\x1B[H"
-}, ir = {
-	[X]: [
+}, Li = {
+	[Q]: [
 		".git/",
 		"README.md",
 		"src/",
 		"tests/",
 		"logs/"
 	],
-	[`${X}/src`]: ["main.py"],
-	[`${X}/tests`]: ["test_main.py"],
-	[`${X}/logs`]: [
+	[`${Q}/src`]: ["main.py"],
+	[`${Q}/tests`]: ["test_main.py"],
+	[`${Q}/logs`]: [
 		"agent.log",
 		"tools.log",
 		"runtime.log"
 	],
-	[`${X}/.git`]: [
+	[`${Q}/.git`]: [
 		"HEAD",
 		"config",
 		"objects/",
 		"refs/"
 	]
-}, ar = {
-	[`${X}/README.md`]: [
+}, Ri = {
+	[`${Q}/README.md`]: [
 		"# workspace",
 		"",
 		"One agent computer: a Firecracker microVM with this directory",
@@ -3552,7 +5153,7 @@ var nr = "mock-shell:", X = "/mnt/workspace", rr = "bedrock_agentcore", Z = {
 		"Treat it as a cache, not a durable store — a runtime version update",
 		"wipes it."
 	].join("\n"),
-	[`${X}/src/main.py`]: [
+	[`${Q}/src/main.py`]: [
 		"\"\"\"Ingest entrypoint the agent has been editing.\"\"\"",
 		"",
 		"",
@@ -3560,14 +5161,14 @@ var nr = "mock-shell:", X = "/mnt/workspace", rr = "bedrock_agentcore", Z = {
 		"    body = event.get(\"body\") or {}",
 		"    return {\"statusCode\": 200, \"body\": body}"
 	].join("\n"),
-	[`${X}/tests/test_main.py`]: [
+	[`${Q}/tests/test_main.py`]: [
 		"from src.main import handler",
 		"",
 		"",
 		"def test_handler_echoes_body():",
 		"    assert handler({\"body\": {\"a\": 1}}, None)[\"body\"] == {\"a\": 1}"
 	].join("\n"),
-	[`${X}/logs/agent.log`]: [
+	[`${Q}/logs/agent.log`]: [
 		"08:08:12 INFO  session resumed · model haiku-4.5",
 		"08:08:14 INFO  read_file src/main.py",
 		"08:08:21 INFO  grep \"def handler\" · 1 file",
@@ -3576,30 +5177,30 @@ var nr = "mock-shell:", X = "/mnt/workspace", rr = "bedrock_agentcore", Z = {
 		"08:08:41 INFO  run_tests pytest -q · 4 passed in 0.62s",
 		"08:08:44 INFO  turn complete · waiting for the next instruction"
 	].join("\n"),
-	[`${X}/logs/tools.log`]: [
+	[`${Q}/logs/tools.log`]: [
 		"08:08:14 read_file   src/main.py            ok   3ms",
 		"08:08:21 grep        def handler            ok  11ms",
 		"08:08:33 edit_file   src/main.py            ok   5ms",
 		"08:08:41 run_tests   pytest -q              ok 620ms"
 	].join("\n"),
-	[`${X}/logs/runtime.log`]: [
+	[`${Q}/logs/runtime.log`]: [
 		"08:00:02 INFO  microVM up · /mnt/workspace mounted",
 		"08:00:03 INFO  shell slots 1/10",
 		"08:07:58 WARN  idle 7m · auto-stop in 13m"
 	].join("\n"),
-	[`${X}/.git/HEAD`]: "ref: refs/heads/main",
-	[`${X}/.git/config`]: [
+	[`${Q}/.git/HEAD`]: "ref: refs/heads/main",
+	[`${Q}/.git/config`]: [
 		"[core]",
 		"	repositoryformatversion = 0",
 		"[remote \"origin\"]",
 		"	url = git@github.com:acme/ingest.git"
 	].join("\n")
-}, or = [
+}, zi = [
 	["Read", "src/main.py"],
 	["Grep", "\"def handler\" (1 file)"],
 	["Edit", "src/main.py · +1 -1"],
 	["Bash", "pytest -q → 4 passed in 0.62s"]
-], sr = [
+], Bi = [
 	"This computer understands:",
 	"",
 	"  help                  this list",
@@ -3613,21 +5214,21 @@ var nr = "mock-shell:", X = "/mnt/workspace", rr = "bedrock_agentcore", Z = {
 	"  claude \"<prompt>\"     run an agent turn here",
 	"  clear                 clear the screen",
 	"  exit                  end the shell"
-], cr = /* @__PURE__ */ new Map();
-function lr(e, t) {
+], Vi = /* @__PURE__ */ new Map();
+function Hi(e, t) {
 	let n = t ?? `mock-${Math.random().toString(36).slice(2, 8)}`;
 	return {
-		url: `${nr}//${e}?shell=${encodeURIComponent(n)}`,
+		url: `${Fi}//${e}?shell=${encodeURIComponent(n)}`,
 		shellId: n
 	};
 }
-function ur(e) {
+function Ui(e) {
 	let t = [], n = /"([^"]*)"|'([^']*)'|(\S+)/g, r = n.exec(e);
 	for (; r;) t.push(r[1] ?? r[2] ?? r[3] ?? ""), r = n.exec(e);
 	return t;
 }
-function dr(e, t) {
-	let n = t === "~" ? X : t.startsWith("~/") ? `${X}/${t.slice(2)}` : t, r = n.startsWith("/") ? "" : e, i = [];
+function Wi(e, t) {
+	let n = t === "~" ? Q : t.startsWith("~/") ? `${Q}/${t.slice(2)}` : t, r = n.startsWith("/") ? "" : e, i = [];
 	for (let e of `${r}/${n}`.split("/")) if (e !== "" && e !== ".") {
 		if (e === "..") {
 			i.pop();
@@ -3637,10 +5238,10 @@ function dr(e, t) {
 	}
 	return `/${i.join("/")}`;
 }
-function fr(e) {
-	return e.endsWith("/") ? `${Z.bold}${Z.blue}${e.slice(0, -1)}${Z.reset}` : e;
+function Gi(e) {
+	return e.endsWith("/") ? `${$.bold}${$.blue}${e.slice(0, -1)}${$.reset}` : e;
 }
-var pr = class extends EventTarget {
+var Ki = class extends EventTarget {
 	static CONNECTING = 0;
 	static OPEN = 1;
 	static CLOSING = 2;
@@ -3670,21 +5271,21 @@ var pr = class extends EventTarget {
 	constructor(e) {
 		super(), this.url = e;
 		let t = e.indexOf("?");
-		this.shellId = new URLSearchParams(t < 0 ? "" : e.slice(t + 1)).get("shell") ?? "mock-shell", this.session = cr.get(this.shellId) ?? {
-			cwd: X,
+		this.shellId = new URLSearchParams(t < 0 ? "" : e.slice(t + 1)).get("shell") ?? "mock-shell", this.session = Vi.get(this.shellId) ?? {
+			cwd: Q,
 			attached: !1
-		}, cr.set(this.shellId, this.session), this.later(() => this.handshake(), 60);
+		}, Vi.set(this.shellId, this.session), this.later(() => this.handshake(), 60);
 	}
 	send(e) {
 		if (this.readyState !== this.OPEN) return;
-		let t = mr(e);
+		let t = qi(e);
 		if (!t || t.length === 0) return;
 		let n = t[0];
-		if (n === V.CLOSE) {
+		if (n === H.CLOSE) {
 			this.exit(0);
 			return;
 		}
-		n === V.STDIN && this.feed(this.decoder.decode(t.subarray(1)));
+		n === H.STDIN && this.feed(this.decoder.decode(t.subarray(1)));
 	}
 	close(e = 1e3, t = "") {
 		if (this.readyState !== this.CLOSED) {
@@ -3701,12 +5302,12 @@ var pr = class extends EventTarget {
 		}
 	}
 	handshake() {
-		this.readyState = this.OPEN, this.frame(V.STATUS, JSON.stringify({ metadata: {
+		this.readyState = this.OPEN, this.frame(H.STATUS, JSON.stringify({ metadata: {
 			shellId: this.shellId,
 			reconnected: this.session.attached
-		} })), this.write(this.session.attached ? `${Z.dim}reattached to ${this.shellId}${Z.reset}\r\n` : [
-			`${Z.green}${_r.title}${Z.reset} ${Z.dim}· ${_r.detail}${Z.reset}`,
-			`${Z.dim}Type ${Z.reset}help${Z.dim} for what this computer understands.${Z.reset}`,
+		} })), this.write(this.session.attached ? `${$.dim}reattached to ${this.shellId}${$.reset}\r\n` : [
+			`${$.green}${Xi.title}${$.reset} ${$.dim}· ${Xi.detail}${$.reset}`,
+			`${$.dim}Type ${$.reset}help${$.dim} for what this computer understands.${$.reset}`,
 			""
 		].join("\r\n")), this.session.attached = !0, this.prompt();
 		let e = new Event("open");
@@ -3720,13 +5321,13 @@ var pr = class extends EventTarget {
 		this.onmessage?.(i), this.dispatchEvent(i);
 	}
 	write(e) {
-		this.frame(V.STDOUT, e);
+		this.frame(H.STDOUT, e);
 	}
 	fail(e) {
-		this.frame(V.STDERR, `${Z.red}${e}${Z.reset}\r\n`);
+		this.frame(H.STDERR, `${$.red}${e}${$.reset}\r\n`);
 	}
 	prompt() {
-		this.write(`${Z.green}${rr}${Z.reset}:${Z.bold}${Z.blue}${this.session.cwd}${Z.reset}$ `);
+		this.write(`${$.green}${Ii}${$.reset}:${$.bold}${$.blue}${this.session.cwd}${$.reset}$ `);
 	}
 	later(e, t) {
 		let n = setTimeout(() => {
@@ -3738,10 +5339,10 @@ var pr = class extends EventTarget {
 		return new Promise((t) => this.later(t, e));
 	}
 	exit(e) {
-		this.frame(V.STATUS, JSON.stringify({ details: { causes: [{
+		this.frame(H.STATUS, JSON.stringify({ details: { causes: [{
 			reason: "ExitCode",
 			message: String(e)
-		}] } })), cr.delete(this.shellId), this.close(1e3, "shell exited");
+		}] } })), Vi.delete(this.shellId), this.close(1e3, "shell exited");
 	}
 	feed(e) {
 		for (let t = 0; t < e.length; t += 1) {
@@ -3767,7 +5368,7 @@ var pr = class extends EventTarget {
 					continue;
 				}
 				if (n === "\f") {
-					this.write(Z.clear), this.prompt(), this.write(this.line);
+					this.write($.clear), this.prompt(), this.write(this.line);
 					continue;
 				}
 				n < " " || (this.line += n, this.write(n));
@@ -3782,7 +5383,7 @@ var pr = class extends EventTarget {
 		}
 		this.busy = !0, this.cancelled = !1;
 		try {
-			await this.dispatch(ur(t));
+			await this.dispatch(Ui(t));
 		} finally {
 			this.busy = !1, this.readyState === this.OPEN && this.prompt();
 		}
@@ -3791,10 +5392,10 @@ var pr = class extends EventTarget {
 		let [t, ...n] = e;
 		switch (t) {
 			case "help":
-				this.write(`${sr.join("\r\n")}\r\n`);
+				this.write(`${Bi.join("\r\n")}\r\n`);
 				return;
 			case "clear":
-				this.write(Z.clear);
+				this.write($.clear);
 				return;
 			case "pwd":
 				this.write(`${this.session.cwd}\r\n`);
@@ -3822,13 +5423,13 @@ var pr = class extends EventTarget {
 			case "logout":
 				this.write("logout\r\n"), this.exit(0);
 				return;
-			default: this.fail(`bash: ${t}: command not found`), this.write(`${Z.dim}exit 127${Z.reset}\r\n`);
+			default: this.fail(`bash: ${t}: command not found`), this.write(`${$.dim}exit 127${$.reset}\r\n`);
 		}
 	}
 	list(e) {
-		let t = dr(this.session.cwd, e.find((e) => !e.startsWith("-")) ?? "."), n = ir[t];
+		let t = Wi(this.session.cwd, e.find((e) => !e.startsWith("-")) ?? "."), n = Li[t];
 		if (!n) {
-			if (ar[t] !== void 0) {
+			if (Ri[t] !== void 0) {
 				this.write(`${t}\r\n`);
 				return;
 			}
@@ -3836,11 +5437,11 @@ var pr = class extends EventTarget {
 			return;
 		}
 		let r = e.some((e) => e.startsWith("-") && e.includes("a")) ? n : n.filter((e) => !e.startsWith("."));
-		this.write(`${r.map(fr).join("  ")}\r\n`);
+		this.write(`${r.map(Gi).join("  ")}\r\n`);
 	}
 	chdir(e) {
-		let t = dr(this.session.cwd, e[0] ?? "~");
-		if (!ir[t]) {
+		let t = Wi(this.session.cwd, e[0] ?? "~");
+		if (!Li[t]) {
 			this.fail(`cd: ${e[0] ?? t}: No such file or directory`);
 			return;
 		}
@@ -3852,9 +5453,9 @@ var pr = class extends EventTarget {
 			return;
 		}
 		for (let t of e) {
-			let e = dr(this.session.cwd, t), n = ar[e];
+			let e = Wi(this.session.cwd, t), n = Ri[e];
 			if (n === void 0) {
-				this.fail(ir[e] ? `cat: ${t}: Is a directory` : `cat: ${t}: No such file or directory`);
+				this.fail(Li[e] ? `cat: ${t}: Is a directory` : `cat: ${t}: No such file or directory`);
 				continue;
 			}
 			this.write(`${n.replace(/\n/g, "\r\n")}\r\n`);
@@ -3879,9 +5480,9 @@ var pr = class extends EventTarget {
 			return;
 		}
 		for (let t of r) {
-			let r = dr(this.session.cwd, t), i = ar[r];
+			let r = Wi(this.session.cwd, t), i = Ri[r];
 			if (i === void 0) {
-				this.fail(`${e}: cannot open '${t}' for reading: ${ir[r] ? "Is a directory" : "No such file or directory"}`);
+				this.fail(`${e}: cannot open '${t}' for reading: ${Li[r] ? "Is a directory" : "No such file or directory"}`);
 				continue;
 			}
 			let a = i.split("\n"), o = e === "head" ? a.slice(0, n) : a.slice(Math.max(0, a.length - n));
@@ -3895,8 +5496,8 @@ var pr = class extends EventTarget {
 				"Your branch is up to date with 'origin/main'.",
 				"",
 				"Changes not staged for commit:",
-				`  ${Z.dim}(use "git add <file>..." to update what will be committed)${Z.reset}`,
-				`\t${Z.red}modified:   src/main.py${Z.reset}`,
+				`  ${$.dim}(use "git add <file>..." to update what will be committed)${$.reset}`,
+				`\t${$.red}modified:   src/main.py${$.reset}`,
 				"",
 				"no changes added to commit",
 				""
@@ -3905,9 +5506,9 @@ var pr = class extends EventTarget {
 		}
 		if (e[0] === "log") {
 			this.write([
-				`${Z.yellow}9f2c1ab${Z.reset} wire up the ingest handler`,
-				`${Z.yellow}3ad77e0${Z.reset} cover the empty-body case`,
-				`${Z.yellow}b41e902${Z.reset} scaffold the service`,
+				`${$.yellow}9f2c1ab${$.reset} wire up the ingest handler`,
+				`${$.yellow}3ad77e0${$.reset} cover the empty-body case`,
+				`${$.yellow}b41e902${$.reset} scaffold the service`,
 				""
 			].join("\r\n"));
 			return;
@@ -3920,64 +5521,64 @@ var pr = class extends EventTarget {
 			this.fail("claude: expected a prompt, e.g. claude \"fix the handler\"");
 			return;
 		}
-		this.write(`${Z.magenta}✻${Z.reset} ${Z.dim}${t}${Z.reset}\r\n`);
-		for (let [e, t] of or) {
+		this.write(`${$.magenta}✻${$.reset} ${$.dim}${t}${$.reset}\r\n`);
+		for (let [e, t] of zi) {
 			if (await this.wait(520), this.cancelled || this.readyState !== this.OPEN) return;
-			this.write(`  ${Z.cyan}⏺${Z.reset} ${Z.bold}${e}${Z.reset}(${t})\r\n`);
+			this.write(`  ${$.cyan}⏺${$.reset} ${$.bold}${e}${$.reset}(${t})\r\n`);
 		}
-		await this.wait(420), !(this.cancelled || this.readyState !== this.OPEN) && this.write(`${Z.green}✓${Z.reset} done · ${or.length + 1} turns · 6.4s · ${Z.yellow}$0.0184${Z.reset}\r\n`);
+		await this.wait(420), !(this.cancelled || this.readyState !== this.OPEN) && this.write(`${$.green}✓${$.reset} done · ${zi.length + 1} turns · 6.4s · ${$.yellow}$0.0184${$.reset}\r\n`);
 	}
 };
-function mr(e) {
+function qi(e) {
 	return ArrayBuffer.isView(e) ? new Uint8Array(e.buffer, e.byteOffset, e.byteLength) : e instanceof ArrayBuffer ? new Uint8Array(e) : null;
 }
-var hr = null, gr = {
+var Ji = null, Yi = {
 	title: "Simulated computer shell",
 	detail: "no computer attached"
-}, _r = gr;
-function vr(e = {}) {
+}, Xi = Yi;
+function Zi(e = {}) {
 	let t = e.scheme ?? "mock-shell:";
-	e.banner && (_r = {
-		...gr,
+	e.banner && (Xi = {
+		...Yi,
 		...e.banner
 	});
 	let n = globalThis.WebSocket;
 	if (typeof n != "function") return () => {};
-	if (hr) hr.count += 1;
+	if (Ji) Ji.count += 1;
 	else {
 		class e extends n {
 			constructor(e, n) {
 				let r = typeof e == "string" ? e : e.href;
-				if (r.startsWith(t)) return new pr(r);
+				if (r.startsWith(t)) return new Ki(r);
 				super(e, n);
 			}
 		}
-		globalThis.WebSocket = e, hr = {
+		globalThis.WebSocket = e, Ji = {
 			native: n,
 			count: 1
 		};
 	}
 	let r = !1;
 	return () => {
-		r || !hr || (r = !0, --hr.count, !(hr.count > 0) && (globalThis.WebSocket = hr.native, hr = null, _r = gr, cr.clear()));
+		r || !Ji || (r = !0, --Ji.count, !(Ji.count > 0) && (globalThis.WebSocket = Ji.native, Ji = null, Xi = Yi, Vi.clear()));
 	};
 }
 //#endregion
 //#region src/components/compute/fixtures/mockTail.ts
-var yr = "mock-tail:", br = (e) => ({
+var Qi = "mock-tail:", $i = (e) => ({
 	type: "assistant",
 	message: { content: [{
 		type: "text",
 		text: e
 	}] }
-}), Q = (e, t) => ({
+}), ea = (e, t) => ({
 	type: "assistant",
 	message: { content: [{
 		type: "tool_use",
 		name: e,
 		input: t
 	}] }
-}), xr = [
+}), ta = [
 	{
 		id: "nightly-dependency-audit",
 		label: "nightly-dependency-audit",
@@ -3999,27 +5600,27 @@ var yr = "mock-tail:", br = (e) => ({
 			},
 			{
 				afterMs: 900,
-				data: br("Reading the lockfile and resolving the dependency graph.")
+				data: $i("Reading the lockfile and resolving the dependency graph.")
 			},
 			{
 				afterMs: 1300,
-				data: Q("Bash", { command: "npm audit --json" })
+				data: ea("Bash", { command: "npm audit --json" })
 			},
 			{
 				afterMs: 2100,
-				data: br("3 advisories: 1 high, 2 moderate. Checking whether the high one is reachable.")
+				data: $i("3 advisories: 1 high, 2 moderate. Checking whether the high one is reachable.")
 			},
 			{
 				afterMs: 1700,
-				data: Q("Grep", { pattern: "serialize-javascript" })
+				data: ea("Grep", { pattern: "serialize-javascript" })
 			},
 			{
 				afterMs: 2400,
-				data: br("Reachable from the report renderer only. Bumping it and pinning the transitive.")
+				data: $i("Reachable from the report renderer only. Bumping it and pinning the transitive.")
 			},
 			{
 				afterMs: 1400,
-				data: Q("Edit", { file: "package.json" })
+				data: ea("Edit", { file: "package.json" })
 			},
 			{
 				afterMs: 2200,
@@ -4066,19 +5667,19 @@ var yr = "mock-tail:", br = (e) => ({
 			},
 			{
 				afterMs: 800,
-				data: br("Pulling the last 40 CI runs.")
+				data: $i("Pulling the last 40 CI runs.")
 			},
 			{
 				afterMs: 1500,
-				data: Q("Bash", { command: "gh run list --limit 40" })
+				data: ea("Bash", { command: "gh run list --limit 40" })
 			},
 			{
 				afterMs: 2300,
-				data: br("Two suites flap: session-epoch and the canary rollup. Both look time-dependent.")
+				data: $i("Two suites flap: session-epoch and the canary rollup. Both look time-dependent.")
 			},
 			{
 				afterMs: 1900,
-				data: Q("Read", { file: "src/lib/__tests__/session-epoch.test.ts" })
+				data: ea("Read", { file: "src/lib/__tests__/session-epoch.test.ts" })
 			},
 			{
 				afterMs: 2600,
@@ -4125,15 +5726,15 @@ var yr = "mock-tail:", br = (e) => ({
 			},
 			{
 				afterMs: 900,
-				data: br("Dumping the live schema.")
+				data: $i("Dumping the live schema.")
 			},
 			{
 				afterMs: 1600,
-				data: Q("Bash", { command: "psql -c \"\\d+ public.*\"" })
+				data: ea("Bash", { command: "psql -c \"\\d+ public.*\"" })
 			},
 			{
 				afterMs: 2400,
-				data: br("One table differs: environments has a column the checked-in DDL does not.")
+				data: $i("One table differs: environments has a column the checked-in DDL does not.")
 			},
 			{
 				afterMs: 2e3,
@@ -4151,11 +5752,11 @@ var yr = "mock-tail:", br = (e) => ({
 			}
 		]
 	}
-], Sr = (...e) => Q("TodoWrite", { todos: e.map(([e, t, n]) => ({
+], na = (...e) => ea("TodoWrite", { todos: e.map(([e, t, n]) => ({
 	content: e,
 	status: t,
 	...n ? { activeForm: n } : {}
-})) }), Cr = [
+})) }), ra = [
 	{
 		id: "lab-demo-delivery",
 		label: "lab-demo-delivery",
@@ -4177,7 +5778,7 @@ var yr = "mock-tail:", br = (e) => ({
 			},
 			{
 				afterMs: 700,
-				data: Sr([
+				data: na([
 					"Read the login route",
 					"in_progress",
 					"Reading the login route"
@@ -4185,11 +5786,11 @@ var yr = "mock-tail:", br = (e) => ({
 			},
 			{
 				afterMs: 900,
-				data: Q("Read", { file_path: "src/routes/login.ts" })
+				data: ea("Read", { file_path: "src/routes/login.ts" })
 			},
 			{
 				afterMs: 1100,
-				data: Sr(["Read the login route", "completed"], [
+				data: na(["Read the login route", "completed"], [
 					"Add a limiter middleware",
 					"in_progress",
 					"Adding the limiter middleware"
@@ -4197,15 +5798,15 @@ var yr = "mock-tail:", br = (e) => ({
 			},
 			{
 				afterMs: 1300,
-				data: Q("Edit", { file_path: "src/routes/login.ts" })
+				data: ea("Edit", { file_path: "src/routes/login.ts" })
 			},
 			{
 				afterMs: 1200,
-				data: Q("Bash", { command: "npm test -- login" })
+				data: ea("Bash", { command: "npm test -- login" })
 			},
 			{
 				afterMs: 1400,
-				data: Sr(["Read the login route", "completed"], ["Add a limiter middleware", "completed"], ["Write tests", "completed"], [
+				data: na(["Read the login route", "completed"], ["Add a limiter middleware", "completed"], ["Write tests", "completed"], [
 					"Open a pull request",
 					"in_progress",
 					"Opening the pull request"
@@ -4269,20 +5870,20 @@ var yr = "mock-tail:", br = (e) => ({
 		frames: []
 	}
 ];
-function wr(e, t) {
-	return `${yr}//${e}${t ? `?script=${encodeURIComponent(t)}` : ""}`;
+function ia(e, t) {
+	return `${Qi}//${e}${t ? `?script=${encodeURIComponent(t)}` : ""}`;
 }
-function Tr(e) {
+function aa(e) {
 	let t = /script=([^&]+)/.exec(e)?.[1];
 	if (t) {
-		let e = [...xr, ...Cr].find((e) => e.id === decodeURIComponent(t));
+		let e = [...ta, ...ra].find((e) => e.id === decodeURIComponent(t));
 		if (e) return e;
 	}
 	let n = e.slice(10).replace(/^\/+/, "").split("?")[0] ?? "", r = 0;
 	for (let e of n) r = r * 31 + e.charCodeAt(0) >>> 0;
-	return xr[r % xr.length];
+	return ta[r % ta.length];
 }
-var Er = class {
+var oa = class {
 	static CONNECTING = 0;
 	static OPEN = 1;
 	static CLOSED = 2;
@@ -4297,7 +5898,7 @@ var Er = class {
 	closed = !1;
 	constructor(e, t) {
 		this.url = e, this.withCredentials = !!t?.withCredentials;
-		let n = Tr(e), r = 0;
+		let n = aa(e), r = 0;
 		this.schedule(0, () => {
 			this.readyState = 1;
 			let e = new Event("open");
@@ -4334,17 +5935,17 @@ var Er = class {
 		for (let e of this.timers) clearTimeout(e);
 		this.timers = [];
 	}
-}, $ = null;
-function Dr(e = {}) {
+}, sa = null;
+function ca(e = {}) {
 	let t = e.scheme ?? "mock-tail:", n = globalThis.EventSource;
-	if ($) $.count += 1;
+	if (sa) sa.count += 1;
 	else {
-		$ = {
+		sa = {
 			native: n,
 			count: 1
 		};
 		let e = function(e, r) {
-			if (typeof e == "string" && e.startsWith(t)) return new Er(e, r);
+			if (typeof e == "string" && e.startsWith(t)) return new oa(e, r);
 			if (typeof n != "function") throw TypeError("EventSource is not available in this environment");
 			return new n(e, r);
 		};
@@ -4355,8 +5956,8 @@ function Dr(e = {}) {
 		}), globalThis.EventSource = e;
 	}
 	return () => {
-		$ && (--$.count, !($.count > 0) && ($.native ? globalThis.EventSource = $.native : delete globalThis.EventSource, $ = null));
+		sa && (--sa.count, !(sa.count > 0) && (sa.native ? globalThis.EventSource = sa.native : delete globalThis.EventSource, sa = null));
 	};
 }
 //#endregion
-export { Ke as AGENT_PANE_KIND, Ce as AGENT_STATUSES, he as ATTENTION_ORDER, Ie as AgentPane, k as COMPUTE_STATUS, bt as COMPUTE_STORAGE_KEYS, Un as CommandOutputPane, Jn as ComputeDock, lt as ComputeProvider, An as ComputerLab, Fn as ComputerWorkspace, se as DEFAULT_IDLE_WINDOW_MS, fn as DEFAULT_KEYMAP, Pe as DEFAULT_PANE_KINDS, dt as DETACH_BYTE, Le as DOCK_STORAGE_KEY, vt as FLEET_STORAGE_KEY, L as HEARTBEAT_MS, I as LAB_LAYOUT_STORAGE_KEY, et as LOGS_PANE_KIND, En as LabChooser, $t as LabFleetRail, on as LabHeader, Je as LabInstructContext, cn as LabPaneToolbar, Cn as LabRail, _t as LogsPane, R as MAX_FRAME_BYTES, Et as MAX_RATIO, nt as MAX_RETRIES, ut as MAX_SHELLS, Tt as MIN_RATIO, nr as MOCK_SHELL_SCHEME, Cr as MOCK_TAIL_DEMO_SCRIPTS, yr as MOCK_TAIL_SCHEME, xr as MOCK_TAIL_SCRIPTS, Hn as MachinePresenceMenu, ae as PaneStatusLine, Dn as PaneTreeView, xn as ProjectSummary, V as SHELL_CHANNEL, st as SHELL_PANE_KIND, ie as SHELL_STATUS, Xe as ShellTerminal, Re as TAIL_PANE_KIND, dn as TMUX_LEADER, De as TailPane, O as UNASSIGNED_PROJECT_ID, Zn as WORKSPACE_ENTRY_CAP, Yn as WORKSPACE_FIND_COMMAND, Xn as WORKSPACE_GIT_COMMAND, un as WorkspacePane, Bt as arrangePanes, Qn as buildWorkspaceTree, ge as byAttention, F as byteRate, fe as clearComputeStorage, de as clockTime, We as closeAdvice, jt as closePane, $e as closeShell, er as countDescendants, kt as countPanes, gt as createComputeClient, ht as currentRun, ot as cycleLayout, It as cyclePane, qe as cycleShell, qt as defaultKindFor, Oe as deliveryStep, Te as elapsed, Lt as enclosingSplit, He as encodeFrame, Me as encodeResize, pt as exhaustedAdvice, yt as exitCodeOf, A as expiryPressure, Ot as findLeaf, ke as fixtureComputers, je as fixtureMachines, we as fixtureModels, ce as fixtureRuntimeStatus, Ve as fixtureWorkspace, Fe as focusShell, me as formatRate, ne as formatTokens, Tn as fuzzyScore, M as gateStep, tt as getDock, gn as groupBindings, Qt as groupQuickLine, ye as hasAgent, vr as installMockShellSocket, Dr as installMockTailSource, pn as isLeaderKey, P as isLocalComputer, Kt as kindsFor, _n as labelFor, pe as latestPlan, Pt as layoutRects, Y as listLeaves, Dt as makeLeaf, hn as matchBinding, mn as matchLeaderBinding, xt as matchesQuery, Rn as memorySummary, lr as mockShellUrl, wr as mockTailUrl, Ft as neighborPane, Jt as nextKind, ct as openOutputTab, ze as openShell, ve as parsePlan, Se as pendingQuestion, zn as providerSummary, Yt as quotaUsage, Rt as ratioOf, B as reconcileDock, N as reduceTailFrame, ft as reportShellStatus, Gt as resolveKind, re as rollUpProjects, be as runInstructionAsTasks, Be as selectShellByIndex, z as setDockVisible, rt as setGeometry, Ze as setMode, Mt as setRatio, oe as shortModelName, Ge as showsAllPanes, At as splitPane, j as statusOf, Ye as stepLevel, le as stepSource, Ue as subscribeDock, ue as summarizeFleet, it as summarizeTool, Ne as toggleFloating, _e as toolStep, Nt as updateLeaf, Qe as useCompute, mt as useComputeFleet, at as useComputeOptional, D as useComputeProjects, Ee as useComputeTail, Ae as useComputeTask, xe as useLabInstruct, Wt as useLabLayout, E as useProjectRollups, tr as visibleRows };
+export { ht as AGENT_PANE_KIND, $e as AGENT_STATUSES, Be as ATTENTION_ORDER, nt as AgentPane, Di as AgentRunProgress, li as AgentRunTree, M as COMPUTE_STATUS, Me as COMPUTE_STORAGE_KEYS, xi as CommandOutputPane, Ei as ComputeDock, Ft as ComputeProvider, Br as ComputerLab, pi as ComputerWorkspace, pe as DEFAULT_IDLE_WINDOW_MS, lr as DEFAULT_KEYMAP, et as DEFAULT_PANE_KINDS, Lt as DETACH_BYTE, He as DOCK_STORAGE_KEY, qt as FLEET_STORAGE_KEY, ot as HEARTBEAT_MS, _e as LAB_LAYOUT_STORAGE_KEY, Et as LOGS_PANE_KIND, Ir as LabChooser, Vn as LabFleetRail, qn as LabHeader, Ae as LabInstructContext, Yn as LabPaneToolbar, Nr as LabRail, Ht as LogsPane, lt as MAX_FRAME_BYTES, $t as MAX_RATIO, Ot as MAX_RETRIES, Gt as MAX_SHELLS, Qt as MIN_RATIO, Fi as MOCK_SHELL_SCHEME, ra as MOCK_TAIL_DEMO_SCRIPTS, Qi as MOCK_TAIL_SCHEME, ta as MOCK_TAIL_SCRIPTS, bi as MachinePresenceMenu, wr as PREVIEW_PANE_KIND, N as PaneStatusLine, Lr as PaneTreeView, jr as ProjectSummary, H as SHELL_CHANNEL, Nt as SHELL_PANE_KIND, de as SHELL_STATUS, xt as ShellTerminal, it as TAIL_PANE_KIND, cr as TMUX_LEADER, gt as TailPane, ue as UNASSIGNED_PROJECT_ID, Ai as WORKSPACE_ENTRY_CAP, Oi as WORKSPACE_FIND_COMMAND, ki as WORKSPACE_GIT_COMMAND, sr as WorkspacePane, Kt as agentElapsedMs, Sn as agentOutputPane, ge as agentRunEventSource, Je as agentRunFrame, xn as agentRunPane, Ee as agentRunRows, tt as appendTailFrame, yn as arrangePanes, ji as buildWorkspaceTree, I as byAttention, Ue as byteRate, Ye as clearComputeStorage, ve as clockTime, pt as closeAdvice, an as closePane, rt as closeShell, Ni as countDescendants, nn as countPanes, De as createComputeClient, Bt as currentRun, Ut as cycleLayout, dn as cyclePane, We as cycleShell, Fn as defaultKindFor, at as deliveryStep, Ge as elapsed, fn as enclosingSplit, dt as encodeFrame, B as encodeResize, zt as exhaustedAdvice, Wt as exitCodeOf, P as expiryPressure, tn as findLeaf, Ct as fixtureComputers, mt as fixtureMachines, ft as fixtureModels, V as fixtureRuntimeStatus, U as fixtureWorkspace, ye as focusShell, Xe as formatAgentElapsed, je as formatAgentTokens, xe as formatRate, le as formatTokens, Fr as fuzzyScore, St as gateStep, Vt as getDock, pr as groupBindings, Bn as groupQuickLine, ct as hasAgent, Zi as installMockShellSocket, ca as installMockTailSource, ur as isLeaderKey, It as isLocalComputer, Pn as kindsFor, mr as labelFor, L as latestPlan, cn as layoutRects, Z as listLeaves, en as makeLeaf, fr as matchBinding, dr as matchLeaderBinding, Tt as matchesQuery, gi as memorySummary, Hi as mockShellUrl, ia as mockTailUrl, un as neighborPane, In as nextKind, Cn as openBeside, Ke as openOutputTab, Se as openShell, Rt as parsePlan, Ie as pendingQuestion, _i as providerSummary, Ln as quotaUsage, pn as ratioOf, be as reconcileDock, Dt as reduceTailFrame, Le as reportShellStatus, Nn as resolveKind, j as rollUpProjects, Qe as runInstructionAsTasks, bt as selectShellByIndex, he as setDockVisible, vt as setGeometry, Ne as setMode, on as setRatio, fe as shortModelName, Fe as showsAllPanes, rn as splitPane, F as statusOf, yt as stepLevel, me as stepSource, ze as subscribeDock, Mt as summarizeFleet, st as summarizeTool, we as toggleFloating, ut as toolStep, sn as updateLeaf, wt as useCompute, ke as useComputeFleet, jt as useComputeOptional, A as useComputeProjects, Pt as useComputeTail, kt as useComputeTask, Ze as useLabInstruct, Mn as useLabLayout, ce as useProjectRollups, Pi as visibleRows };

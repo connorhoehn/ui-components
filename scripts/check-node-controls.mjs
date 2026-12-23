@@ -88,6 +88,7 @@ const BASELINE = {
   // entry here was the agent pane's prompt box, deleted in 7395cd8: a textarea
   // that looked like a shell and was not one.)
   'compute/components/ComputerLab.tsx': 1,   // broadcast command line
+  'compute/components/TerminalPrompt.tsx': 1, // the prompt at the end of an agent's log
   'compute/components/LabChooser.tsx': 1,    // fuzzy-jump query
   'shared/ChatComposer.tsx': 2, // input or textarea depending on `multiline`
   'shared/CodeEditor.tsx': 1, // the editor surface itself

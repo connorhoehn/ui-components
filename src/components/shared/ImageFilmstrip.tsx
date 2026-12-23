@@ -71,6 +71,12 @@ export interface ImageFilmstripProps {
   navigation?: boolean;
   /** With `navigation`: show the position ("2 of 8") after the label. Default true. */
   showPosition?: boolean;
+  /**
+   * Fill the container's height, for a pane: the picture takes what the strip
+   * leaves, with no frame, no caption and no lightbox. `aspect` and `maxWidth`
+   * do not apply. Since 2.575.0.
+   */
+  fill?: boolean;
   className?: string;
   'data-testid'?: string;
 }
@@ -88,6 +94,7 @@ export function ImageFilmstrip({
   maxWidth,
   navigation = false,
   showPosition = true,
+  fill = false,
   className,
   'data-testid': testId = 'image-filmstrip',
 }: ImageFilmstripProps) {
@@ -120,15 +127,19 @@ export function ImageFilmstrip({
       data-testid={testId}
       data-max-width={maxWidth}
       onKeyDown={onKeyDown}
-      className={cn('min-w-0', maxWidth && cn('w-full', IMAGE_MAX_WIDTH[maxWidth]), className)}
+      className={cn('min-w-0', fill && 'h-full min-h-0', !fill && maxWidth && cn('w-full', IMAGE_MAX_WIDTH[maxWidth]), className)}
     >
       {caption != null && <Inline gap="xs" align="center"><Chip size="sm" tone="neutral">{caption}</Chip></Inline>}
-      <ImageCompare
+      {fill ? (
+        <span data-image-fit="contain" data-testid={`${testId}-current`} className="block min-h-0 flex-1">
+          <img src={current.src} alt={current.alt ?? current.label} referrerPolicy="no-referrer" draggable={false} className="block h-full w-full object-contain" />
+        </span>
+      ) : <ImageCompare
         images={[{ src: current.src, alt: current.alt, label: current.label, description: current.description }]}
         aspect={aspect}
         fit="contain"
         data-testid={`${testId}-current`}
-      />
+      />}
       {navigation && items.length > 1 && (
         <Inline gap="xs" align="center" justify="between" wrap={false} role="group" aria-label={`${label} navigation`} data-testid={`${testId}-nav`}>
           <IconButton size="sm" aria-label="Previous" icon={<ChevronIcon dir="left" />} disabled={index <= 0} onClick={() => step(-1)} data-testid={`${testId}-prev`} />
@@ -140,7 +151,7 @@ export function ImageFilmstrip({
         </Inline>
       )}
       {items.length > 1 && (
-        <Inline gap="xs" align="center" wrap role="group" aria-label={label} data-testid={`${testId}-thumbs`}>
+        <Inline gap="xs" align="center" wrap={!fill} {...(fill ? { className: 'shrink-0 overflow-x-auto p-0.5 -m-0.5' } : {})} role="group" aria-label={label} data-testid={`${testId}-thumbs`}>
           {thumbs.map((item) => {
             const on = item.id === current.id;
             return (
@@ -159,7 +170,7 @@ export function ImageFilmstrip({
                 )}
               >
                 <span data-ui-part="" data-image-fit="contain" className="block h-full w-full">
-                  <img data-ui-part="" src={item.src} alt="" loading="lazy" draggable={false} className="block h-full w-full object-contain" />
+                  <img data-ui-part="" src={item.src} {...(fill ? { referrerPolicy: 'no-referrer' as const } : {})} alt="" loading="lazy" draggable={false} className="block h-full w-full object-contain" />
                 </span>
               </button>
             );

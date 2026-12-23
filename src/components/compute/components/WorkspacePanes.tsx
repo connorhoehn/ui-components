@@ -15,7 +15,7 @@
 // Neither costs a shell slot, so a window can watch several boxes this way
 // while one terminal does the typing.
 
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { cn } from '../../../lib/cn';
 import Chip from '../../shared/Chip';
 import InlineAlert from '../../shared/InlineAlert';
@@ -28,10 +28,17 @@ import { SearchInput } from '../../shared/SearchInput';
 import { SearchIcon } from '../../ui/Icons';
 import { useCompute } from '../context/ComputeContext';
 import { useComputeTail } from '../hooks/useComputeTail';
+import { withOutputLines } from '../lib/outputLines';
 import type { PlanItem, TaskStep } from '../hooks/useComputeTask';
 import { runInstructionAsTasks, useLabInstruct } from '../context/LabInstructContext';
 import { isLocalComputer } from '../lib/fleetSummary';
-import type { PaneKindContext } from '../lib/paneKinds';
+import type { AgentLogDetail, PaneKindContext } from '../lib/paneKinds';
+import { agentElapsedMs, type PaneEventSource } from '../lib/agentRun';
+import type { PaneSubject } from '../lib/labView';
+import { AgentLogRow, type CallState } from './AgentLogRow';
+import { WaitingLine } from './AgentMarks';
+import { LogText } from './LogText';
+import { PROMPT_SIGN, TerminalPrompt } from './TerminalPrompt';
 import { statusOf } from '../lib/status';
 import type { Computer } from '../types';
 
@@ -54,7 +61,7 @@ export function elapsed(ms: number): string {
 
 /** Severity of a step, read the way a log reader expects it. */
 export function stepLevel(step: TaskStep): LogLevel {
-  if (step.kind === 'error') return 'error';
+  if (step.kind === 'error' || step.output === 'failed') return 'error';
   if (step.kind === 'job_end') return step.jobOk === false ? 'error' : 'info';
   if (step.kind === 'meta') return 'debug';
   if (step.kind === 'gate') return 'warn';
@@ -99,7 +106,7 @@ export function formatRate(bytesPerSecond: number): string {
 }
 
 /** A clock that ticks only while something is moving. */
-function useNow(active: boolean, intervalMs = 1_000): number {
+export function useNow(active: boolean, intervalMs = 1_000): number {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (!active) return;
@@ -115,14 +122,19 @@ function useNow(active: boolean, intervalMs = 1_000): number {
 export interface LogsPaneProps {
   computer: Computer;
   registerPane?: PaneKindContext['registerPane'];
+  /** The pane's own events, in place of the computer's `/tail`. */
+  events?: PaneEventSource | undefined;
+  /** `results` keeps what each tool call printed and whether it failed. Default `steps`. */
+  log?: AgentLogDetail | undefined;
   className?: string;
 }
 
 const ALL_SOURCES = '';
 
-export function LogsPane({ computer, registerPane, className }: LogsPaneProps) {
+export function LogsPane({ computer, registerPane, events, log = 'steps', className }: LogsPaneProps) {
   const { client } = useCompute();
-  const tail = useComputeTail({ client, boxId: computer.id });
+  const heard = useComputeTail({ client, boxId: computer.id, source: events, results: log === 'results' });
+  const tail = useMemo(() => ({ ...heard, steps: withOutputLines(heard.steps) }), [heard]);
   const [paused, setPaused] = useState(false);
   // Paused means the view holds still — not merely that it stops scrolling.
   // The steps keep arriving underneath and are counted, so resuming shows
@@ -257,6 +269,26 @@ export function LogsPane({ computer, registerPane, className }: LogsPaneProps) {
 export interface AgentPaneProps {
   computer: Computer;
   registerPane?: PaneKindContext['registerPane'];
+  /** The pane's own events, in place of the computer's `/tail`. */
+  events?: PaneEventSource | undefined;
+  /**
+   * `results`: one line per tool call, whole on a click, with what it printed under it
+   * (red when it failed), and the view stays put while someone reads further up.
+   * Default `steps`.
+   */
+  log?: AgentLogDetail | undefined;
+  /** The agent of a run this pane is about; its state and times win over the computer's. */
+  subject?: PaneSubject | undefined;
+  /** Sent with a reply, so a host knows which pane it came from. */
+  paneId?: string | undefined;
+  /** Paths, results, measures and flags each in their own colour. */
+  colored?: boolean | undefined;
+  /** Without the bar under the log. */
+  bare?: boolean | undefined;
+  /** False says what is asked with no field to answer in. Default true. */
+  reply?: boolean | undefined;
+  /** A prompt after the last line, to type to the agent. Default false. */
+  prompt?: boolean | undefined;
   className?: string;
 }
 
@@ -300,6 +332,8 @@ export function pendingQuestion(steps: readonly TaskStep[]): string | null {
     const step = steps[i]!;
     if (step.kind === 'result' && step.summary) return step.summary;
     if (step.kind === 'text' && step.text) return step.text;
+    // The owner's own words after it are the answer.
+    if (step.kind === 'said') return null;
     // A new prompt is a run boundary: what came before it was answered.
     if (step.kind === 'meta' && !step.text.startsWith('model: ')) return null;
   }
@@ -359,6 +393,9 @@ function PlanChecklist({ plan }: { plan: readonly PlanItem[] }) {
 interface QuestionReplyProps {
   computer: Computer;
   question: string;
+  paneId?: string | undefined;
+  /** An agent of a run is answered through the host's route, whatever it runs on. */
+  viaHost?: boolean;
 }
 
 /**
@@ -368,13 +405,13 @@ interface QuestionReplyProps {
  * `onInstruct` when it gave one, the resumed agent task otherwise — so it
  * is exactly what a Nudge aimed at this box would do.
  */
-function QuestionReply({ computer, question }: QuestionReplyProps) {
+function QuestionReply({ computer, question, paneId, viaHost = false }: QuestionReplyProps) {
   const { client, notify } = useCompute();
   const labRoute = useLabInstruct();
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
-  const laptop = isLocalComputer(computer);
+  const laptop = isLocalComputer(computer) && !(viaHost && labRoute);
 
   const send = async (event?: FormEvent) => {
     event?.preventDefault();
@@ -384,7 +421,7 @@ function QuestionReply({ computer, question }: QuestionReplyProps) {
     setProblem(null);
     try {
       const outcome = labRoute
-        ? await labRoute(reply, [computer])
+        ? await (viaHost && paneId ? labRoute(reply, [computer], paneId) : labRoute(reply, [computer]))
         : await runInstructionAsTasks(client, reply, [computer]);
       const delivered = outcome?.delivered ?? 1;
       if (delivered > 0) {
@@ -474,19 +511,38 @@ function DeliveryRow({ step }: { step: TaskStep }) {
   );
 }
 
-export function AgentPane({ computer, registerPane, className }: AgentPaneProps) {
+/** Its own component, so a second passing draws the clock and not the whole log. */
+function RunClock({ running, subject, started, lastAt }: { running: boolean; subject: PaneSubject | undefined; started: number; lastAt: number }) {
+  const now = useNow(running || subject?.state === 'waiting');
+  const own = subject?.state
+    ? agentElapsedMs({ state: subject.state, startedAt: subject.startedAt ?? null, endedAt: subject.endedAt ?? null }, now)
+    : null;
+  return (
+    <span className="tabular-nums" title="Since this run's first step">
+      {running ? '⟳ ' : ''}{elapsed(own ?? (running ? now : lastAt) - started)}
+    </span>
+  );
+}
+
+export function AgentPane({ computer, registerPane, events, log = 'steps', subject, paneId, colored = false, bare = false, reply = true, prompt = false, className }: AgentPaneProps) {
   const { client } = useCompute();
-  const tail = useComputeTail({ client, boxId: computer.id });
+  const results = log === 'results';
+  const tail = useComputeTail({
+    client, boxId: computer.id, source: events, results, ...(results ? { maxSteps: 600 } : {}),
+  });
   const listRef = useRef<HTMLOListElement>(null);
   const status = statusOf(computer);
-  const running = tail.running || status === 'running';
-  const now = useNow(running);
+  // A run's own record of its agent beats what its stream last implied.
+  const running = subject?.state ? subject.state === 'running' : tail.running || status === 'running';
+  const pinnedRef = useRef(true);
+  const toPrompt = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     if (!registerPane) return;
-    registerPane({ focus: () => listRef.current?.focus() });
+    registerPane({ focus: () => (toPrompt.current ?? (() => listRef.current?.focus()))(), ...(prompt ? { prompt: () => toPrompt.current?.() } : {}) });
     return () => registerPane(null);
-  }, [registerPane]);
+  }, [registerPane, prompt]);
+  const onPromptReady = useCallback((focus: (() => void) | null | undefined) => { toPrompt.current = focus ?? null; }, []);
 
   const run = currentRun(tail.steps);
   const plan = latestPlan(run);
@@ -495,15 +551,28 @@ export function AgentPane({ computer, registerPane, className }: AgentPaneProps)
   const rows = run.filter((s) => !s.plan);
   useEffect(() => {
     const node = listRef.current;
-    if (node) node.scrollTop = node.scrollHeight;
-  }, [rows.length]);
+    if (node && (!results || pinnedRef.current)) node.scrollTop = node.scrollHeight;
+  }, [rows.length, results, results ? tail.steps : null]);
 
   const toolSteps = rows.filter((s) => s.kind === 'tool');
   const lastToolIndex = running ? rows.map((s) => s.kind).lastIndexOf('tool') : -1;
-  const started = run[0]?.at ?? null;
+  // Where the stream carries results, a call is open until its own arrives, so
+  // two at once both show it; without them the last call stands for the one running.
+  const paired = results && rows.some((s) => s.outcome);
+  const callState = (step: TaskStep, i: number): CallState => {
+    if (step.outcome) return step.outcome.ok ? 'done' : 'failed';
+    if (running && (paired || i === lastToolIndex)) return 'running';
+    return paired ? 'unknown' : 'done';
+  };
+  const open = paired ? toolSteps.filter((s) => !s.outcome).length * (running ? 1 : 0) : lastToolIndex >= 0 ? 1 : 0;
+  // The pane keeps the latest steps only; a long run's own count is the true one.
+  const calls = Math.max(toolSteps.length, subject?.toolCalls ?? 0);
+  const time = (value: string | null | undefined) => { const at = Date.parse(value ?? ''); return Number.isFinite(at) ? at : null; };
+  const started = time(subject?.startedAt) ?? run[0]?.at ?? null;
+  const lastAt = run.reduce((at, s) => Math.max(at, s.outcome?.at ?? s.at), 0);
   const failed = run.some((s) => s.kind === 'error');
   const held = run.some((s) => s.kind === 'gate');
-  const question = status === 'waiting' ? (pendingQuestion(tail.steps) ?? computer.currentTask ?? null) : null;
+  const question = status === 'waiting' ? (subject?.waiting?.text ?? pendingQuestion(tail.steps) ?? computer.currentTask ?? null) : null;
 
   return (
     <div data-testid="agent-pane" className={cn('flex flex-col h-full min-h-0 bg-code-bg font-mono text-[12px]', className)}>
@@ -516,17 +585,45 @@ export function AgentPane({ computer, registerPane, className }: AgentPaneProps)
       <ol
         ref={listRef}
         tabIndex={0}
+        {...(results ? {
+          onScroll: (e) => {
+            const el = e.currentTarget;
+            pinnedRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 32;
+          },
+        } : {})}
         aria-label={`Agent steps on ${computer.label}`}
-        className="flex-1 min-h-0 overflow-y-auto m-0 px-3 py-2 list-none flex flex-col gap-1 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset"
+        className={cn(
+          'relative min-h-0 overflow-y-auto m-0 px-3 py-2 list-none flex flex-col gap-1 outline-none focus-visible:ring-1 focus-visible:ring-code-blue focus-visible:ring-inset',
+          // The prompt comes right after the last line, and stays in view under a long log.
+          prompt ? 'flex-initial pb-1' : 'flex-1',
+        )}
       >
         {rows.length === 0 && (
           <li className="text-code-muted">
-            {tail.error ?? (status === 'provisioning'
+            {tail.error ?? (subject ? (subject.state === 'queued' ? 'Not started yet.' : 'Nothing recorded yet.') : status === 'provisioning'
               ? 'Starting the computer — the agent’s steps appear once it is up.'
               : computer.currentTask ? 'Waiting for the agent’s first step…' : 'No agent run on this computer yet.')}
           </li>
         )}
         {rows.map((step, i) => {
+          if (results && step.kind === 'tool') {
+            const state = callState(step, i);
+            return (
+              <li key={step.callId ?? `${step.at}-${i}`} data-step-kind="tool" data-call-state={state} className="min-w-0">
+                <AgentLogRow step={step} state={state} time={clockTime} colored={colored} />
+              </li>
+            );
+          }
+          if (step.kind === 'said') {
+            return (
+              <li key={`${step.at}-${i}`} data-step-kind="said" className="flex gap-2 min-w-0 -mx-3 px-3 py-0.5 bg-code-raised/40 text-code-text">
+                <span className="shrink-0 text-code-muted tabular-nums">{clockTime(step.at)}</span>
+                <span aria-hidden="true" className="shrink-0 w-3">{PROMPT_SIGN}</span>
+                <span className="sr-only">You: </span>
+                <span className="min-w-0 break-words whitespace-pre-wrap">{step.text}</span>
+              </li>
+            );
+          }
           const inFlight = i === lastToolIndex;
           return (
             <li key={`${step.at}-${i}`} data-step-kind={step.kind} className="flex gap-2 min-w-0">
@@ -548,9 +645,9 @@ export function AgentPane({ computer, registerPane, className }: AgentPaneProps)
                 : step.kind === 'delivery' && step.delivery ? <DeliveryRow step={step} />
                   : (
                     <>
-                      {step.tool && <span className="shrink-0 text-code-text">{step.tool}</span>}
-                      <span className={cn('min-w-0 break-words', step.kind === 'error' ? 'text-code-red' : 'text-code-subtle')}>
-                        {step.text}
+                      {step.tool && <span className={cn('shrink-0', colored ? 'text-code-mauve' : 'text-code-text')}>{step.tool}</span>}
+                      <span className={cn('min-w-0 break-words', step.kind === 'error' ? 'text-code-red' : colored && !step.tool ? 'text-code-text' : 'text-code-subtle')}>
+                        {colored && step.kind !== 'error' ? <LogText text={step.text} /> : step.text}
                       </span>
                     </>
                   )}
@@ -558,21 +655,23 @@ export function AgentPane({ computer, registerPane, className }: AgentPaneProps)
           );
         })}
       </ol>
-      {question && <QuestionReply computer={computer} question={question} />}
-      <div className="shrink-0 flex items-center gap-2 px-3 py-1 border-t border-code-border text-[11px] text-code-muted">
+      {prompt && <TerminalPrompt computer={computer} paneId={paneId} onReady={onPromptReady} />}
+      {/* An approval, and what is asked where nothing is typed, are the lab's line under any kind of pane. */}
+      {question && reply && subject?.waiting?.kind !== 'approval'
+        && <QuestionReply computer={computer} question={question} paneId={paneId} viaHost={!!subject} />}
+      {question && !reply && !subject?.waiting && <WaitingLine waiting={{ kind: 'question', text: question }} name={computer.label} />}
+      {!bare && <div className="shrink-0 flex items-center gap-2 px-3 py-1 border-t border-code-border text-[11px] text-code-muted">
         <span data-testid="agent-pane-tally" className="tabular-nums">
-          {toolSteps.length - (lastToolIndex >= 0 ? 1 : 0)} done
-          {lastToolIndex >= 0 && ' · 1 running'}
+          {calls - open} done
+          {open > 0 && ` · ${open} running`}
           {held && ' · held at a gate'}
           {failed && ' · failed'}
         </span>
         <span className="flex-1" />
         {started != null && (
-          <span className="tabular-nums" title="Since this run's first step">
-            {running ? '⟳ ' : ''}{elapsed((running ? now : run[run.length - 1]!.at) - started)}
-          </span>
+          <RunClock running={running} subject={subject} started={started} lastAt={lastAt} />
         )}
-      </div>
+      </div>}
     </div>
   );
 }

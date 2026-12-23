@@ -34,6 +34,12 @@ export interface MarkdownViewProps {
    * Default `0`.
    */
   headingOffset?: number;
+  /**
+   * False draws no image, only its alt text: fetching one tells its host who
+   * reads, which text by an agent or a stranger must not decide. Default true.
+   * Since 2.575.0.
+   */
+  images?: boolean;
   className?: string;
   'data-testid'?: string;
 }
@@ -204,10 +210,13 @@ function CodeBlockFromPre({ children, className }: { children?: ReactNode; class
   return <CodeBlock code={code} language={language} className="mb-3" copyButton />;
 }
 
-export function MarkdownView({ markdown, scale = 'md', headingOffset = 0, className, 'data-testid': testId = 'markdown-view' }: MarkdownViewProps) {
+export function MarkdownView({ markdown, scale = 'md', headingOffset = 0, images = true, className, 'data-testid': testId = 'markdown-view' }: MarkdownViewProps) {
   const offset = Number.isFinite(headingOffset) ? Math.max(0, Math.min(5, Math.trunc(headingOffset))) : 0;
   const known = SCALES[scale] ? scale : 'md';
-  const components = useMemo(() => (offset ? buildComponents(known, offset) : COMPONENTS[known]), [known, offset]);
+  const components = useMemo(() => {
+    const all = offset ? buildComponents(known, offset) : COMPONENTS[known];
+    return images ? all : { ...all, img: ({ alt }: { alt?: string | undefined }) => <span data-ui-part="" className="text-text-tertiary">{alt ? `[image: ${alt}]` : '[image]'}</span> };
+  }, [known, offset, images]);
   return (
     <div className={cn('min-w-0', className)} data-scale={scale} data-heading-offset={offset || undefined} data-testid={testId}>
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>

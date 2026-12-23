@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./styles/composerSurface.css";
 @import "./styles/ambientSurface.css";
+@import "./styles/terminalTone.css";
+@import "./styles/voiceOverlay.css";
 /* Class names quoted in Markdown must not reach the built stylesheet: an edited README would change dist/. */
 @source not "../**/*.md";
 /* Nor may the last build's: a class removed from src would stay for one more build, and CI's fresh build would differ. */
@@ -2095,6 +2097,18 @@
    beat them and stop it fading out. */
 .uic-particles-ground[data-tone="graphite"] > .uic-particles-field > * {
   opacity: 0.55;
+}
+
+/* In a lab dressed as the host, a pane's text is the host's ink. On a light
+   page the night sky under it made that ink unreadable, so there the ground is
+   the pane's own and the stars are drawn as faint ink. */
+[data-lab-chrome="app"] .uic-rising-particles {
+  background: none;
+  filter: invert(1) opacity(0.28);
+}
+[data-theme="dark"] [data-lab-chrome="app"] .uic-rising-particles {
+  background: radial-gradient(ellipse at bottom, rgb(17, 29, 43) 0%, rgb(9, 10, 15) 100%);
+  filter: none;
 }
 
 .uic-particles-in {

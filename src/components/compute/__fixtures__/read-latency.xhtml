@@ -1,0 +1,44 @@
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <title>Read latency</title>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+      body { margin: 0; padding: 20px 24px; font: 14px/1.45 system-ui, sans-serif; color: #22272e; background: #fff; }
+      h1 { margin: 0; font-size: 16px; }
+      p { margin: 2px 0 16px; color: #59636e; }
+      .row { display: grid; grid-template-columns: 3em 1fr 5em; align-items: center; column-gap: 12px; padding: 7px 0; }
+      .row b { font-weight: 600; }
+      .bar { height: 9px; border-radius: 2px; background: #c3c8cf; }
+      .bar + .bar { margin-top: 3px; background: #3f6f9f; }
+      .ms { text-align: right; font-variant-numeric: tabular-nums; color: #59636e; }
+      .ms span { display: block; line-height: 13px; font-size: 12px; }
+      .ms span + span { color: #22272e; font-weight: 600; }
+      footer { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e3e6ea; color: #59636e; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <h1>Read latency, orders table</h1>
+    <p>2,000 requests a second for 60 s. Grey is before, blue is with 64 KB blocks.</p>
+    <main id="rows"></main>
+    <footer id="foot"></footer>
+    <script>
+      const rows = [['p50', 3.1, 2.6], ['p90', 7.4, 5.2], ['p95', 9.8, 6.9], ['p99', 18.4, 10.7]];
+      const main = document.getElementById('rows');
+      for (const [name, before, after] of rows) {
+        const row = main.appendChild(document.createElement('div'));
+        row.className = 'row';
+        row.appendChild(document.createElement('b')).textContent = name;
+        const bars = row.appendChild(document.createElement('div'));
+        const ms = row.appendChild(document.createElement('div'));
+        ms.className = 'ms';
+        for (const n of [before, after]) {
+          const bar = bars.appendChild(document.createElement('div'));
+          bar.className = 'bar';
+          bar.style.width = (n / 18.4 * 100) + '%';
+          ms.appendChild(document.createElement('span')).textContent = n.toFixed(1) + ' ms';
+        }
+      }
+      document.getElementById('foot').textContent = 'Goal: p99 under 12 ms. Measured 10.7 ms.';
+    </script>
+  </body>
+</html>

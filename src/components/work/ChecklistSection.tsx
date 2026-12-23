@@ -9,7 +9,7 @@
 // while its write is in flight; a `readOnlyReason` holds the whole list and
 // explains why. The section hint carries the honest tally ("1 of 3").
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { DetailSection } from '../shared/DetailSection';
 import { Checkbox } from '../forms/Checkbox';
@@ -20,7 +20,15 @@ import { Button } from '../ui/Button';
 import { Spinner } from '../shared/Spinner';
 import VisuallyHidden from '../shared/VisuallyHidden';
 
-export interface ChecklistItem { id: string; text: string; done: boolean; pending?: boolean }
+export interface ChecklistItem {
+  id: string; text: string; done: boolean; pending?: boolean;
+  /** A quiet second line: its state, how it is checked. */
+  note?: ReactNode;
+  /** Between the box and the text: a number, a button. */
+  lead?: ReactNode;
+  /** The row somebody asked for, on a quiet ground. */
+  marked?: boolean;
+}
 
 export interface ChecklistSectionProps {
   title?: string;
@@ -64,6 +72,11 @@ interface RowProps {
   onMove?: ChecklistSectionProps['onMove'];
 }
 
+function ItemText({ note, children }: { note: ReactNode; children: ReactNode }) {
+  if (note == null) return children;
+  return <span className="min-w-0 flex-1">{children}<span className="block text-xs leading-4 text-text-tertiary">{note}</span></span>;
+}
+
 function Row({ item, index, count, locked, large, strikeDone, reasonId, onToggle, onEdit, onRemove, onMove }: RowProps) {
   const textId = useId();
   const [editing, setEditing] = useState(false);
@@ -87,7 +100,12 @@ function Row({ item, index, count, locked, large, strikeDone, reasonId, onToggle
 
   return (
     <li
-      className={cn('group flex items-center rounded-md', large ? 'min-h-[26px] gap-3' : 'min-h-7 gap-2.5 py-0.5')}
+      className={cn(
+        'group flex items-center rounded-md', large ? 'min-h-[26px] gap-3' : 'min-h-7 gap-2.5 py-0.5',
+        // The ground reaches past the text, which stays in line with the rows around it.
+        item.marked && 'bg-text-primary/6 -mx-2 px-2 py-1',
+      )}
+      data-marked={item.marked || undefined}
       aria-busy={item.pending || undefined}
       data-testid={`checklist-item-${item.id}`}
     >
@@ -99,6 +117,7 @@ function Row({ item, index, count, locked, large, strikeDone, reasonId, onToggle
         aria-label={editing ? item.text : undefined}
         aria-describedby={reasonId}
       />
+      {item.lead != null && <span className="shrink-0 inline-flex items-center">{item.lead}</span>}
       {editing ? (
         <Input
           ref={inputRef}
@@ -114,16 +133,18 @@ function Row({ item, index, count, locked, large, strikeDone, reasonId, onToggle
           className="flex-1"
         />
       ) : (
-        <span
-          id={textId}
-          className={cn(
-            'min-w-0 flex-1',
-            large ? 'text-sm leading-5' : 'text-[13px]',
-            item.done && strikeDone ? 'text-text-tertiary line-through' : 'text-text-primary',
-          )}
-        >
-          {item.text}
-        </span>
+        <ItemText note={item.note}>
+          <span
+            id={textId}
+            className={cn(
+              item.note != null ? 'block' : 'min-w-0 flex-1',
+              large ? 'text-sm leading-5' : 'text-[13px]',
+              item.done && strikeDone ? 'text-text-tertiary line-through' : 'text-text-primary',
+            )}
+          >
+            {item.text}
+          </span>
+        </ItemText>
       )}
       {item.pending && <Spinner size="sm" aria-label="Saving" />}
       {showActions && (

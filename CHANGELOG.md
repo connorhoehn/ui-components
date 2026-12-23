@@ -1,3 +1,55 @@
+## 2.575.0
+
+A coordinator to type to, and a look at what its agents make.
+
+- **A pane with a prompt**: `LabPaneSpec.prompt` (an option of `agentRunPane`) ends the agent's log with a prompt, as in a shell. Enter hands the line to the lab's `onInstruct` with that pane; what is not taken stays, with the reason under it. Up and Down bring back earlier lines, Escape lets go of the keyboard. `/` goes there, and the toolbar has no field. An `AgentRunEvent` of kind `said` is the owner's own line in the log; `TaskStepKind` has `said` too.
+- **`LabView.arrangement: 'lead'`**: the first pane large and always in view, the others beside it. A pane with `beside` shares the row of the one it belongs to, twice as high.
+- **What an agent made**: `AgentRunNode.outputs` (pages, images, reports) are marks on its row in `AgentRunTree` and in its compact pane header: a globe, a picture, a document, with a count from two on and one quiet pulse for a new one. `onOpenOutput` on both makes them buttons.
+- **Preview panes**: `agentOutputPane(node, kind)` and `openBeside(view, pane)` show one next to its agent. A page runs in a sandboxed frame that allows scripts and nothing else, never the origin, and changes without a blank when its `version` does. Images show the newest, with the earlier ones in a strip. A report is drawn by `MarkdownView` from the text `load` returns. One header row with expand, reload, a browser tab (only where `openUrl` is given; read its note first) and close.
+- **`VoiceOverlay` `card`**: a `VoiceConfirmCard` or `VoiceChoiceCard` in the words' place while the bubbles rest.
+- **`VoicePending.command`**: the exact command on a confirmation card, whole, in the code face.
+- **`ImageFilmstrip` `fill`**: fills a pane, with no frame and no lightbox. **`MarkdownView` `images={false}`**: alt text in place of images, for text by an agent or a stranger.
+- **`GlobeIcon`**, **`RefreshIcon`**.
+- Fixed: Escape inside a pane's prompt or an overlay card no longer closes the lab.
+
+Everything new is a prop with the old behaviour as its default.
+
+## 2.574.0
+
+The pieces for a page of agents that is spoken to.
+
+- **A pane says what it belongs to**: `LabPaneSpec.context` (`['orders-store', 'coordinator']`; also an option of `agentRunPane`). With `paneHeader="compact"` it follows the state on the same row, after small dots. Where there is no room the last part is cut and then goes first, then the one before it, then the state's word; number, name, time and close stay. The time counts while the agent runs and stands still once it ended. Close is always there; the other actions come on hover beside the time without moving it. A pane or row that pulses `stuck` with nothing to answer says "Stuck".
+- **Shell colours by token**: `--color-terminal-ansi-red`, `-green`, `-blue` and so on set xterm's colours; without them nothing changes.
+- **`VoiceOverlay`** (`/voice`): the words of somebody who speaks, over the foot of the page. A scrim in the page's own ground colour rises from the bottom, low in the middle and higher at the side walls, and soft grey bubbles go slowly up through it. The words show in the middle as they are heard, as a line of a shell; the answer takes their place; then all of it fades. It takes no room and no pointer, exists only while it shows, and stands still under reduced motion.
+- **`ComputerLab` `paneHeader="compact"`**: a pane's header is one 28px row with its number, name and state. The actions show on hover and focus, and stay on a touch screen. The kind menu is in the ⋯ menu, the log loses its own bars, and the model is a faint mark over the log's corner (`LabPaneSpec.overlay`) that hides while the newest line is under it.
+- **`ComputerLab` `terminalTone="graphite"`**: soft grey panes in the light and the dark theme, shells included, with tools, paths, passes, failures, measures, flags and times each in their own muted colour.
+- **`ComputerLab` `instructionBar={false}`**: no bar. `/` or a button in the toolbar opens a one-line field there, and Escape closes it.
+- **`ComputerLab` `onDecide`**: Approve and Reject beside the command an agent waits with (`PaneSubject.waiting`). The command is shown whole.
+- **Pulses**: `panePulse` on the lab and `pulse` on `AgentRunTree` flash an agent's ground once for a message or for activity after a quiet spell, and once when it starts to wait, with a thin amber edge that stays until it no longer does. At most one flash a second; a ring under reduced motion.
+- **`AgentRunTree` `criteria`**: two levels, the coordinator and a row per acceptance criterion with the agent on it folded in. A finished row is one line; a working one says what happens now (`AgentRunNode.fact`), a waiting one what it waits for. The selected row is open and lists its steps (`AgentCriterion.steps`) with what each did and its time; Left, Right and a chevron open and close it. All grey, but for amber "needs you" and red for what has ended failed. `rowActions` stay on the selected row, and `criterionActions` are for a criterion nobody has. `AgentRunNode` also has `number`, `criterionId`, `step` and `waiting`.
+- **`ComputerLab` `paneActions`**: the host's own icon button in a compact pane header, left of the time.
+- **`ChecklistSection` items** take a `note` under the text, a `lead` before it, and `marked` for the row somebody asked for.
+- **`BookOpenIcon`**.
+- **`AgentRunProgress`** (`/compute`): "2 of 5 criteria met" and a thin grey bar, in one line.
+- **`ComputerLab` with `view`**: a pane's log is drawn again only when something in it changed, and the running clock no longer draws the whole log each second.
+
+Everything new is a prop with the old behaviour as its default.
+
+## 2.573.0
+
+The pieces for a page that shows a crew of agents at work, and a wave that follows a voice.
+
+- **`VoiceWave`** (`/voice`): soft dots along a moving wave that fade along its length, from a 20px glyph to a wide strip. `state` is `rest`, `listening`, `thinking`, `speaking` or `off`; `level` (0 to 1, a value or a function read per frame) moves it. Canvas in the theme's colours; all waves share one frame loop, nothing is drawn while hidden, and it is still under reduced motion.
+- **`VoiceHoldButton`** (`/voice`): hold to talk, by pointer or by Space and Enter, with the wave in it. `simulate` plays a made-up voice for stories.
+- **`AgentRunTree`** (`/compute`): an agent run as a tree with lines: state, name, task, elapsed (ticking from `startedAt`) and tokens. Selected and open rows, `narrow`, tree keys. A number nobody knows is left out.
+- **`ComputerLab` `view` and `onViewChange`**: the host holds which panes are open, their kinds, the focus and the arrangement. A pane has its own id, name and events, so several agents of one computer each have one (`agentRunPane`, `agentRunEventSource`). Panes stay mounted while others open and close. `emptyPanes` is what shows when none is open.
+- **`ComputerLab` `agentLog="results"`**: the Agent, Logs and Activity panes keep what each tool call printed, a failure in the error colour. In the Agent pane a finished call shows as finished and a long command is cut at the end and opens whole.
+- **`ComputerLab` instruction line**: `instructionAccessory` beside Send, `instructionText` with `onInstructionTextChange`, and `instructionTarget` for someone with no pane. An outcome with `announced` shows no notice of the lab's. `showUnknownFacts={false}` leaves out a cost nobody knows, `showPaneMode={false}` the word "watching".
+- **Activity pane in the light theme**: in the workspace appearance its ground was dark under dark text; it is now the theme's.
+- **`ComputerLab` with `view`**: five or six panes in the grid share the height, so all are seen whole; the field scrolls from the seventh on, or in a window too low for three rows. Hidden text in a log no longer makes the field around it scroll.
+
+Everything new is a prop with the old behaviour as its default.
+
 ## 2.572.1
 
 - **`StreamingChatPanel`** (`/agents`): what the agent says is drawn as Markdown, while it arrives too. Before, a list or bold text showed its marks. A person's prompt is still shown as they typed it.

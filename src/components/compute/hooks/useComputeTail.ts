@@ -10,6 +10,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { ComputeClient, StreamEvent } from '../lib/computeClient';
+import type { PaneEventSource } from '../lib/agentRun';
 import type { ComputeRunResult } from '../types';
 import { deliveryStep, gateStep, toolStep, type TaskStep } from './useComputeTask';
 
@@ -20,6 +21,10 @@ export interface UseComputeTailOptions {
   /** Retained steps. Older ones drop — this is a live view, not a log store. */
   maxSteps?: number;
   enabled?: boolean;
+  /** Read these events in place of the box's `/tail`. Followed anew when its `id` changes. */
+  source?: PaneEventSource | null | undefined;
+  /** Keep what each tool call printed and whether it failed, on the call's own step (`outcome`). Default false. */
+  results?: boolean;
 }
 
 export interface UseComputeTailResult {
@@ -145,9 +150,98 @@ export function reduceTailFrame(event: StreamEvent): { steps: Omit<TaskStep, 'at
     };
   }
 
+  // The owner's words to an agent. They start nothing by themselves.
+  if (type === 'agent_said') {
+    const text = String(event['text'] ?? '').trim();
+    return { steps: text ? [{ kind: 'said', text }] : [] };
+  }
+
+  // An agent of a run changed state. Only an ending with words is a row.
+  if (type === 'agent_state') {
+    const state = String(event['state'] ?? '');
+    if (state === 'failed') return { steps: [{ kind: 'error', text: 'failed' }], running: false };
+    if (state === 'stopped') return { steps: [{ kind: 'meta', text: 'stopped' }], running: false };
+    return { steps: [], running: state === 'running' };
+  }
+
   // Anything else — a frame type this version does not know — is ignored,
   // never rendered as a guess and never an error.
   return { steps: [] };
+}
+
+/** Longest command or output a pane keeps; more is a file, not a log line. */
+const KEEP_CHARS = 20_000;
+const keep = (text: string) => (text.length > KEEP_CHARS ? `${text.slice(0, KEEP_CHARS)}\n…` : text);
+
+/** Words of a `tool_result`: a string, or a list of text blocks. */
+function resultText(content: unknown): string {
+  if (typeof content === 'string') return content;
+  if (!Array.isArray(content)) return '';
+  return (content as Record<string, unknown>[])
+    .map((part) => (typeof part?.['text'] === 'string' ? part['text'] : ''))
+    .filter(Boolean)
+    .join('\n');
+}
+
+const blocksOf = (event: StreamEvent) => {
+  const content = (event['message'] as { content?: unknown })?.content;
+  return Array.isArray(content) ? (content as Record<string, unknown>[]) : [];
+};
+
+/** The call's whole target, where `summarizeTool` keeps one short line of it. */
+function wholeInput(input: Record<string, unknown>): string {
+  for (const key of ['file_path', 'path', 'notebook_path', 'command', 'pattern', 'url', 'query', 'prompt', 'description']) {
+    const value = input[key];
+    if (typeof value === 'string' && value.trim()) return keep(value.trim());
+  }
+  return '';
+}
+
+/**
+ * Add one frame to the steps, keeping tool results: a call carries its whole
+ * input, and the result that answers it lands on the call itself. Everything
+ * else is `reduceTailFrame`.
+ */
+export function appendTailFrame(steps: readonly TaskStep[], event: StreamEvent, at: number): TaskStep[] {
+  if (event['type'] === 'user') {
+    let next: TaskStep[] | null = null;
+    for (const block of blocksOf(event)) {
+      if (block['type'] !== 'tool_result') continue;
+      const id = block['tool_use_id'];
+      const name = block['tool_name'];
+      const list: TaskStep[] = next ?? [...steps];
+      const open = (step: TaskStep) => step.kind === 'tool' && !step.outcome;
+      let index = typeof id === 'string' ? list.findIndex((s) => open(s) && s.callId === id) : -1;
+      if (index < 0 && typeof id !== 'string') {
+        index = list.findIndex((s) => open(s) && (typeof name !== 'string' || s.tool === name));
+      }
+      if (index < 0) continue;
+      list[index] = {
+        ...list[index]!,
+        outcome: { ok: block['is_error'] !== true, text: keep(resultText(block['content']).trim()), at },
+      };
+      next = list;
+    }
+    return next ?? [...steps];
+  }
+  const added = reduceTailFrame(event).steps.map((step) => ({ ...step, at }) as TaskStep);
+  if (event['type'] === 'assistant') {
+    const calls = blocksOf(event).filter((b) => b['type'] === 'tool_use');
+    let n = 0;
+    for (const step of added) {
+      if (step.kind !== 'tool') continue;
+      const call = calls[n++];
+      const full = wholeInput((call?.['input'] ?? {}) as Record<string, unknown>);
+      if (full) step.full = full;
+      if (typeof call?.['id'] === 'string') step.callId = call['id'];
+    }
+  }
+  // A tally the stream did not give is left out, not written as zero.
+  for (const step of added) {
+    if (step.kind !== 'result' || !step.result || typeof event['total_cost_usd'] === 'number') continue;
+    step.text = `${step.result.turns} turns · ${(step.result.durationMs / 1000).toFixed(0)}s`;
+  }
+  return [...steps, ...added];
 }
 
 export function useComputeTail({
@@ -155,6 +249,8 @@ export function useComputeTail({
   boxId,
   maxSteps = 300,
   enabled = true,
+  source,
+  results = false,
 }: UseComputeTailOptions): UseComputeTailResult {
   const [steps, setSteps] = useState<TaskStep[]>([]);
   const [connected, setConnected] = useState(false);
@@ -163,9 +259,12 @@ export function useComputeTail({
   const [error, setError] = useState<string | null>(null);
   const maxRef = useRef(maxSteps);
   maxRef.current = maxSteps;
+  const sourceRef = useRef(source);
+  sourceRef.current = source;
+  const sourceId = source?.id ?? null;
 
   useEffect(() => {
-    if (!enabled || !boxId) {
+    if (!enabled || (!boxId && sourceId == null)) {
       setConnected(false);
       return;
     }
@@ -177,50 +276,68 @@ export function useComputeTail({
     setError(null);
     setRunning(false);
 
-    const target = client.tail(boxId);
+    const trim = (list: TaskStep[]) => (list.length > maxRef.current ? list.slice(list.length - maxRef.current) : list);
+    const timeOf = (frame: StreamEvent) => {
+      // The frame's own `ts` when it carries one: a replayed buffer arrives
+      // all at once, and stamping it with arrival time would give a whole run
+      // one timestamp. Live frames without `ts` keep arrival.
+      const stamped = Date.parse(String(frame['ts'] ?? ''));
+      return Number.isFinite(stamped) ? stamped : Date.now();
+    };
+    const take = (frames: readonly StreamEvent[]) => {
+      const timed = frames.map((frame) => ({ frame, at: timeOf(frame), reduced: reduceTailFrame(frame) }));
+      if (results) setSteps((prev) => trim(timed.reduce<TaskStep[]>((list, f) => appendTailFrame(list, f.frame, f.at), prev)));
+      else if (timed.some((f) => f.reduced.steps.length > 0)) {
+        setSteps((prev) => trim([...prev, ...timed.flatMap((f) => f.reduced.steps.map((s) => ({ ...s, at: f.at })))]));
+      }
+      for (const { reduced } of timed) {
+        if (reduced.running !== undefined) setRunning(reduced.running);
+        if (reduced.result) setResult(reduced.result);
+        if (reduced.error) setError(reduced.error);
+      }
+    };
+
+    const own = sourceRef.current;
+    if (own) {
+      let live = true;
+      const leave = own.subscribe({
+        connected: (up) => { if (live) setConnected(up); },
+        frames: (frames) => { if (live) take(frames); },
+        error: (message) => { if (live) setError(message); },
+      });
+      return () => { live = false; leave(); setConnected(false); };
+    }
+
+    const target = client.tail(boxId!);
     if (typeof EventSource !== 'function') {
       setError('live tail unavailable in this environment');
       return;
     }
 
-    const source = new EventSource(target.url, { withCredentials: target.withCredentials });
+    const stream = new EventSource(target.url, { withCredentials: target.withCredentials });
 
-    source.onopen = () => setConnected(true);
+    stream.onopen = () => setConnected(true);
 
-    source.onmessage = (message) => {
+    stream.onmessage = (message) => {
       let frame: StreamEvent;
       try {
         frame = JSON.parse(message.data as string) as StreamEvent;
       } catch {
         return; // a keepalive or a partial frame
       }
-      const reduced = reduceTailFrame(frame);
-      if (reduced.steps.length > 0) {
-        setSteps((prev) => {
-          // The frame's own `ts` when it carries one: a replayed buffer
-          // arrives all at once, and stamping it with arrival time would give
-          // a whole run one timestamp. Live frames without `ts` keep arrival.
-          const stamped = Date.parse(String(frame['ts'] ?? ''));
-          const at = Number.isFinite(stamped) ? stamped : Date.now();
-          const next = [...prev, ...reduced.steps.map((s) => ({ ...s, at }))];
-          return next.length > maxRef.current ? next.slice(next.length - maxRef.current) : next;
-        });
-      }
-      if (reduced.running !== undefined) setRunning(reduced.running);
-      if (reduced.result) setResult(reduced.result);
-      if (reduced.error) setError(reduced.error);
+      take([frame]);
     };
 
     // EventSource retries on its own, so a transient drop is not worth
     // surfacing. A permanent 404 (the box is gone) would otherwise retry
     // forever in silence, so the disconnected state is at least visible.
-    source.onerror = () => setConnected(false);
+    stream.onerror = () => setConnected(false);
 
     return () => {
-      source.close();
+      stream.close();
       setConnected(false);
     };
-  }, [client, boxId, enabled]);
+  }, [client, boxId, enabled, sourceId, results]);
 
   return { steps, connected, running, result, error };
 }

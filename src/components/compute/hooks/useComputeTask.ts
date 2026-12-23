@@ -21,7 +21,7 @@ import type { ComputeRunResult } from '../types';
 // `gate` / `delivery` are also tail-only: a governed dispatch refused at a
 // budget gate (`gate_refused`, the 409 body verbatim) and a run's change
 // captured for review (`delivery`). See `gateStep` / `deliveryStep`.
-export type TaskStepKind = 'text' | 'tool' | 'result' | 'error' | 'meta' | 'job' | 'job_end' | 'gate' | 'delivery';
+export type TaskStepKind = 'text' | 'tool' | 'result' | 'error' | 'meta' | 'job' | 'job_end' | 'gate' | 'delivery' | 'said';
 
 /** One item of an agent's plan — the `TodoWrite` tool's own input shape. */
 export interface PlanItem {
@@ -53,6 +53,14 @@ export interface RunDelivery {
   captureId?: string;
 }
 
+/** How a tool call ended. */
+export interface ToolOutcome {
+  ok: boolean;
+  /** What it printed. */
+  text: string;
+  at: number;
+}
+
 export interface TaskStep {
   kind: TaskStepKind;
   text: string;
@@ -72,6 +80,14 @@ export interface TaskStep {
   gate?: GateRefusal;
   /** `delivery` only. */
   delivery?: RunDelivery;
+  /** `tool` only, where results are kept: the call's id, when the stream gave one. */
+  callId?: string;
+  /** `tool` only, where results are kept: the whole command, `text` being its short form. */
+  full?: string;
+  /** `text` only, in a flat listing: this is what a call printed, and whether it failed. */
+  output?: 'ok' | 'failed';
+  /** `tool` only, where results are kept: how the call ended. Absent while it runs. */
+  outcome?: ToolOutcome;
   at: number;
 }
 
