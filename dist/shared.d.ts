@@ -61,6 +61,7 @@ export declare interface AccessNoticeProps {
 
 export declare type AccessNoticeTone = 'warning' | 'info' | 'danger';
 
+/** A callback that returns a promise holds its control until it settles; one rejected with an Error has its message shown there. */
 declare type Act = void | Promise<unknown>;
 
 /**
@@ -582,7 +583,7 @@ export declare function applyModelChannel(el: ModelViewerElementLike | null | un
  * AppShell wraps its children in a ToastProvider by default.
  * Pass `toastRegion={null}` to opt out (e.g. parent already has one).
  */
-export declare function AppShell({ sidebar, header, subheader, children, toastRegion, loading, apiDegraded, commandPalette, className, sidebarWidth, headerHeight, subheaderHeight, subheaderInset, contentPadding, sidebarClassName, sidebarLabel, sidebarTestId, subheaderTestId, sidebarFullHeight, layout, sidebarFold, rightPane, rightPaneWidth, rightPaneResizable, rightPaneMinWidth, rightPaneMaxWidth, onRightPaneWidthChange, rightPaneLabel, rightPaneTestId, }: AppShellProps): JSX.Element;
+export declare function AppShell({ sidebar, header, subheader, children, toastRegion, loading, apiDegraded, commandPalette, className, sidebarWidth, headerHeight: headerRowHeight, subheaderHeight, subheaderInset, contentPadding, sidebarClassName, sidebarLabel, sidebarTestId, subheaderTestId, sidebarFullHeight, layout, sidebarFold, rightPane, rightPaneWidth, rightPaneResizable, rightPaneMinWidth, rightPaneMaxWidth, onRightPaneWidthChange, rightPaneLabel, rightPaneTestId, }: AppShellProps): JSX.Element;
 
 export declare interface AppShellProps {
     /** Slot: full-height left sidebar (CollapsibleSidebar etc.) */
@@ -592,9 +593,11 @@ export declare interface AppShellProps {
      * flex row of `headerHeight`, padded, bordered, sticky — so its height is
      * pinned rather than derived from the tallest control in it. Every offset
      * below (the sidebar's top, the body's minimum height) reads that one
-     * number, so a taller control can never move the anchors.
+     * number, so a taller control can never move the anchors. Left out or
+     * `null` (since 2.576.0): no header row, and the page starts at the
+     * window's top (a full-window tool that draws one row of its own).
      */
-    header: ReactNode;
+    header?: ReactNode;
     /**
      * Slot: a second row of chrome under the header — a section band. Sticky
      * with the header, full window width, and the sidebar hangs beneath both.
@@ -1365,7 +1368,7 @@ export declare interface CanvasPaneInset {
 
 export declare const CanvasPaneInsetContext: Context<CanvasPaneInset>;
 
-export declare function CanvasPaneLayout({ children, pane, collapsed: collapsedProp, onCollapsedChange, expandKey, paneLabel, width: fixedWidth, className, 'data-testid': testId, ...geometryOptions }: CanvasPaneLayoutProps): JSX.Element;
+export declare function CanvasPaneLayout({ children, pane, collapsed: collapsedProp, onCollapsedChange, expandKey, paneLabel, foldable, width: fixedWidth, className, 'data-testid': testId, ...geometryOptions }: CanvasPaneLayoutProps): JSX.Element;
 
 export declare interface CanvasPaneLayoutProps extends CanvasPaneGeometryOptions {
     /** The canvas. It gets the remaining width and never less than zero. */
@@ -1379,6 +1382,11 @@ export declare interface CanvasPaneLayoutProps extends CanvasPaneGeometryOptions
     expandKey?: unknown;
     /** What the pane holds, for the fold/unfold buttons: "Hide details" / "Show details". Default "details". */
     paneLabel?: string;
+    /**
+     * False when the pane has a close of its own: the layout then draws no fold
+     * control, and the pane's edge is one line. Default true.
+     */
+    foldable?: boolean;
     /** Fixed width for tests/stories (jsdom never measures). */
     width?: number;
     className?: string;
@@ -2079,6 +2087,68 @@ export declare interface ChecklistSectionProps {
     className?: string;
     'data-testid'?: string;
 }
+
+export declare interface Checkpoint {
+    id: string;
+    title: string;
+    visitor: Visitor;
+    /** When they came: "14:02". Missing when they did not. */
+    time?: string;
+    /** Said in place of the count for a visit that was not: "Skipped". */
+    missed?: string;
+    points: readonly VisitPoint[];
+    answers: readonly CheckpointAnswer[];
+    /** How it was rated, at the end of the row. */
+    rating?: ReactNode;
+}
+
+export declare interface CheckpointAnswer {
+    id: string;
+    /** The time as it is shown: "14:32". */
+    time: string;
+    text: string;
+    /** Goes to the moment. */
+    onOpen?: () => void;
+}
+
+export declare function CheckpointList({ checkpoints, answeredBy, 'aria-label': label, className, 'data-testid': testId }: CheckpointListProps): JSX.Element;
+
+export declare interface CheckpointListProps {
+    checkpoints: readonly Checkpoint[];
+    /** Whose words the answers are: "What Sam answered". */
+    answeredBy?: string;
+    /** Default "Checkpoints". */
+    'aria-label'?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
+export declare interface CheckResult {
+    id: string;
+    state: CheckState;
+    /** Short enough for one line: "Peak traffic, 3,200/s". */
+    name: ReactNode;
+    /** What was measured, at the end of the line: "3,200 / 1,000". */
+    value?: ReactNode;
+    /** A small mark after the name, such as a lock with its tooltip. */
+    mark?: ReactNode;
+    /** Why, in a few words, on a line of its own. Seldom: the value says most of it. */
+    note?: ReactNode;
+}
+
+export declare function CheckResults({ checks, label, allPassed, className, 'data-testid': testId }: CheckResultsProps): JSX.Element;
+
+export declare interface CheckResultsProps {
+    checks: readonly CheckResult[];
+    /** What the checks are of, for a screen reader: "The evening peak". */
+    label: string;
+    /** Said in place of the counts once every check has passed: "All passed in 1 min 12 s". */
+    allPassed?: ReactNode;
+    className?: string;
+    'data-testid'?: string;
+}
+
+export declare type CheckState = 'passed' | 'failed' | 'running' | 'waiting';
 
 /** A chevron. `dir` is where it points. */
 export declare function ChevronIcon({ size, dir, ...rest }: GlyphProps & {
@@ -4292,7 +4362,7 @@ export declare interface DrawerProps {
  */
 export declare function drawnParticles(count: number, density: number | undefined, width: number, height: number): number;
 
-export declare function DropdownMenu({ trigger, triggerLabel, triggerTitle, triggerClassName, triggerVariant, buttonVariant, buttonSize, triggerTabIndex, disabled, triggerTestId, triggerAttributes, align, zIndex, sections, className, 'data-testid': testId, }: DropdownMenuProps): JSX.Element;
+export declare function DropdownMenu({ trigger, triggerLabel, triggerTitle, triggerClassName, triggerVariant, buttonVariant, buttonSize, triggerTabIndex, disabled, triggerTestId, triggerAttributes, align, zIndex, sections, onOpenChange, className, 'data-testid': testId, }: DropdownMenuProps): JSX.Element;
 
 /** An item's in-place question (`DropdownMenuItem.confirm`). */
 export declare interface DropdownMenuConfirm {
@@ -4409,6 +4479,8 @@ export declare interface DropdownMenuProps {
      */
     zIndex?: number;
     sections: DropdownMenuSection[];
+    /** The menu opened or closed, for a host with something else over the same place. Since 2.576.0. */
+    onOpenChange?: (open: boolean) => void;
     /** Optional className for the dropdown panel. */
     className?: string;
     /** Optional testid for the panel. Default 'dropdown-menu'. */
@@ -4473,7 +4545,7 @@ export declare const EMBEDDED_TOOL_LEAVE = "embedded-tool:leave";
 /** What a tool may do unless the host says otherwise; spread it to add to it. */
 export declare const EMBEDDED_TOOL_SANDBOX: readonly ["allow-scripts", "allow-forms", "allow-same-origin"];
 
-export declare function EmbeddedToolFrame({ title, src, status, message, onRetry, onStart, actions, openHref, sandbox, allow, className, 'data-testid': testId, }: EmbeddedToolFrameProps): JSX.Element;
+export declare function EmbeddedToolFrame({ title, src, status, message, onRetry, onStart, actions, openHref, titleRow, sandbox, allow, className, 'data-testid': testId, }: EmbeddedToolFrameProps): JSX.Element;
 
 export declare interface EmbeddedToolFrameProps {
     /** The tool's name: the title, and what the frame is called to a screen reader. */
@@ -4491,6 +4563,11 @@ export declare interface EmbeddedToolFrameProps {
     actions?: ReactNode;
     /** Where "Open in its own tab" goes. Default: `src`. `false` leaves the link out. */
     openHref?: string | false;
+    /**
+     * `false` where the page already names the tool (a tab, a header) and the tool needs the height. The row is then
+     * out of sight and takes no room; it shows itself over the tool while the keyboard is on it (EMBEDDED_TOOL_LEAVE).
+     */
+    titleRow?: boolean;
     /** Sandbox tokens. Default `EMBEDDED_TOOL_SANDBOX`. */
     sandbox?: readonly string[];
     /** Browser features the tool may use: `['clipboard-write', 'fullscreen']`. Default none. */
@@ -5241,15 +5318,38 @@ export declare interface FloatingCardProps {
     'data-testid'?: string;
 }
 
-export declare function FloatingPanel({ open, onClose, title, children, defaultPosition, persistKey, snapEnabled, snapThreshold, snapAnchors, onSnap, baseZIndex, widthClassName, heightClassName, tone, zIndexClassName, className, 'data-testid': testId, headerActions, closeLabel, closeIcon, minimized, onMinimizedChange, minimizedLabel, minimizedContent, }: FloatingPanelProps): ReactPortal | null;
+export declare function FloatingPanel({ open, onClose, title, children, defaultPosition, persistKey, snapEnabled, snapThreshold, snapAnchors, onSnap, baseZIndex, widthClassName, heightClassName, tone, zIndexClassName, className, 'data-testid': testId, headerActions, closeLabel, closeIcon, minimized, onMinimizedChange, minimizedLabel, minimizedContent, bare, topInset, within, pressable, onDragStart, }: FloatingPanelProps): ReactPortal | null;
 
 /** Named viewport docking positions a panel can snap to. */
 export declare type FloatingPanelAnchor = 'top-left' | 'top-right' | 'left-center' | 'right-center' | 'bottom-left' | 'bottom-right';
 
 export declare interface FloatingPanelProps {
     open: boolean;
-    onClose: () => void;
+    /** Called by the × of the header; a `bare` panel has none. */
+    onClose?: () => void;
     title: string;
+    /**
+     * The content on its own over the page: no header, no surface, no border, no
+     * snapping. The whole of it is the handle (drag it, or move it with the arrow
+     * keys), and `minimized` hides it without a pill, still mounted, so media in
+     * it keeps playing: the host shows the way back. Since 2.576.0.
+     */
+    bare?: boolean;
+    /** What the page keeps for itself at its top, in px: no panel stands or is dragged over it. Since 2.576.0. */
+    topInset?: number;
+    /**
+     * The part of the page the panel lives in: its anchors are that element's corners, and it is never dragged out of it (over a
+     * footer, a pane beside it). Followed as it changes size, and looked up again when the function is another one, so keep it
+     * stable. Default: the window. Since 2.576.0.
+     */
+    within?: () => Element | null;
+    /**
+     * With `bare`: the content is a control of its own (one round button). A press that does not move is the control's, and one that does
+     * drags; the control takes the focus, and the arrow keys on it move the panel. Since 2.576.0.
+     */
+    pressable?: boolean;
+    /** Fires as a drag begins, so the host can close what hangs from the panel. Since 2.576.0. */
+    onDragStart?: () => void;
     children: ReactNode;
     /** Viewport-relative initial anchor when no persisted position exists.
      *  Accepts any of the six named anchors or an explicit point. */
@@ -8834,6 +8934,41 @@ export declare interface ParticlesBackgroundProps {
 /** Two upright bars in a ring: "pause" (the counterpart of PlayCircleIcon). Since 2.451.3. */
 export declare function PauseCircleIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
+export declare function PeopleGrid({ people, size, 'aria-label': ariaLabel, className, 'data-testid': testId }: PeopleGridProps): JSX.Element;
+
+export declare interface PeopleGridPerson {
+    id: string;
+    name: string;
+    /** What they are: "Product manager". */
+    role?: ReactNode;
+    /** One short line about them. */
+    line?: ReactNode;
+    /** The picture. Absent: `mark`, else the initials. */
+    src?: string;
+    /** Drawn in place of the picture (an `AssistantMark`). */
+    mark?: ReactNode;
+    /** Heard now: a ring round the picture, for as long as they introduce themselves. Since 2.576.0. */
+    speaking?: boolean;
+    /** One thing to do with them, under their name: "Ask Arun". Since 2.576.0. */
+    action?: {
+        label: string;
+        onPress: () => void;
+        disabled?: boolean;
+        title?: string;
+    };
+    /** How they are now, in the action's place: "In the room". Since 2.576.0. */
+    state?: string;
+}
+
+export declare interface PeopleGridProps {
+    people: readonly PeopleGridPerson[];
+    /** A picture's diameter in px. Default 64. */
+    size?: number;
+    'aria-label'?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
 /** Two people: "shared with me", a group. Since 2.385.0. */
 export declare function PeopleIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
@@ -9040,6 +9175,8 @@ export declare function PlusCircleIcon({ size, ...rest }: GlyphProps): JSX.Eleme
 
 /** A plus: "make a new one". */
 export declare function PlusIcon({ size, ...rest }: GlyphProps): JSX.Element;
+
+declare type Point = readonly [number, number];
 
 /** A box with an arrow leaving its corner: "open this in its own view". */
 export declare function PopOutIcon({ size, ...rest }: GlyphProps): JSX.Element;
@@ -9588,6 +9725,8 @@ export declare interface RailNavListItem {
     current?: boolean;
     /** Muted number at the item's right edge. Absent draws none; 0 shows "0". */
     count?: number;
+    /** A mark at the item's right edge, before the count (a `Chip` "New"). Since 2.576.0. */
+    badge?: ReactNode;
     /** A glyph before the label. */
     icon?: ReactNode;
     disabled?: boolean;
@@ -9690,6 +9829,26 @@ export declare function registerLeafKind<K extends keyof PageSpecLeafKinds>(kind
  */
 export declare function RelaunchIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
+export declare function ReleaseControl({ state, version, problem, onRelease, label, runningLabel, disabledReason, className, 'data-testid': testId }: ReleaseControlProps): JSX.Element;
+
+export declare interface ReleaseControlProps {
+    /** `none`: nothing is out yet. `running`: a version is being checked. `out`: the last one runs. `refused`: it did not start. */
+    state: 'none' | 'running' | 'out' | 'refused';
+    /** The last version, in a few words: "Version 1, 14:32". */
+    version?: string;
+    /** Why it did not start, in one line. */
+    problem?: string;
+    onRelease: () => void;
+    /** Default "Release". */
+    label?: string;
+    /** What is being checked: said while it runs. Default "Checking". */
+    runningLabel?: string;
+    /** Why it cannot be pressed now, as its tooltip. */
+    disabledReason?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
 declare interface RemoteCursor {
     clientId: string;
     position: Record<string, unknown>;
@@ -9721,7 +9880,7 @@ export declare function RepeatIcon({ size, ...rest }: GlyphProps): JSX.Element;
 export declare function ReplyIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
 /** Top-left corner a panel of `width`×`height` occupies at `anchor`. */
-export declare function resolveAnchorPosition(anchor: FloatingPanelAnchor, width: number, height: number): {
+export declare function resolveAnchorPosition(anchor: FloatingPanelAnchor, width: number, height: number, top?: number): {
     x: number;
     y: number;
 };
@@ -10173,6 +10332,81 @@ export declare interface RunProgressPanelProps {
 
 export declare type RunProgressState = 'queued' | 'running' | 'done' | 'failed' | 'cancelled';
 
+export declare function RunSheet({ rows, state, elapsedMs, totalMs, pace, onLetIn, onLater, laterTitle, onSkip, onSteer, steerMax, onThank, onHoldAll, onReleaseAll, 'aria-label': label, className, 'data-testid': testId, }: RunSheetProps): JSX.Element;
+
+export declare interface RunSheetProps extends ScenarioClockProps {
+    rows: readonly RunSheetRow[];
+    onLetIn?: (visitId: string) => Act;
+    onLater?: (visitId: string) => Act;
+    /** What Later does, as its tooltip. */
+    laterTitle?: string;
+    onSkip?: (visitId: string, reason: string) => Act;
+    onSteer?: (visitId: string, words: string) => Act;
+    steerMax?: number;
+    onThank?: (visitId: string) => Act;
+    onHoldAll?: () => Act;
+    onReleaseAll?: () => Act;
+    /** Accessible name. Default "Run sheet". */
+    'aria-label'?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
+export declare interface RunSheetRow {
+    id: string;
+    title: string;
+    /** On the round's clock, in milliseconds. */
+    atMs?: number;
+    state: RunSheetRowState;
+    /** Everybody the row is about when it is no visit: the team, on the row that introduces them. */
+    people?: readonly Visitor[];
+    /** One word or two on how it stands. A visit has its own. */
+    word?: string;
+    /** Figures in place of a person: "Caught 142". */
+    figures?: readonly {
+        label: string;
+        value: string | number;
+        tone?: 'danger';
+    }[];
+    /** Why it failed, in one line. */
+    problem?: string;
+    visit?: RunSheetVisit;
+    /** The row's one button. */
+    action?: {
+        label: string;
+        onPress: () => Act;
+        disabled?: boolean;
+    };
+}
+
+export declare type RunSheetRowState = 'next' | 'now' | 'done' | 'running' | 'failed' | 'skipped';
+
+export declare interface RunSheetVisit {
+    id: string;
+    visitor: Visitor;
+    status: VisitStatus;
+    /** Why they come, in one line. */
+    reason?: string;
+    /** What it waits for before it is due: "After a release". */
+    waitsFor?: string;
+    points: readonly VisitPoint[];
+    /** The round counts on it: the reason for a skip says that it stays on the record. */
+    required?: boolean;
+    /** They were thanked: they say goodbye and go, and there is nothing left to steer. */
+    leaving?: boolean;
+}
+
+declare interface ScenarioClockProps {
+    /** `held`: everything is on hold and the clock stands still. `ended`: nothing more can be sent. Default `running`. */
+    state?: 'running' | 'held' | 'ended';
+    /** Time on the scenario's clock as these props were made; the panel counts on from it while `running`. */
+    elapsedMs: number;
+    /** How long the scenario is meant to take. */
+    totalMs: number;
+    /** Scenario time per real time, for a rehearsal at double speed. Default 1. */
+    pace?: number;
+}
+
 export declare interface ScenarioControlEvent {
     id: string;
     status: ScenarioEventStatus;
@@ -10206,18 +10440,10 @@ export declare interface ScenarioControlFact {
 
 export declare function ScenarioControls({ events, facts, state, elapsedMs, totalMs, pace, visibleEvents, onFire, onHold, onRelease, onSkip, onHoldAll, onReleaseAll, onSayFact, onDeflect, 'aria-label': label, className, 'data-testid': testId, }: ScenarioControlsProps): JSX.Element;
 
-export declare interface ScenarioControlsProps {
+export declare interface ScenarioControlsProps extends ScenarioClockProps {
     /** Every event, in any order: due first, then by time, then those that wait for something. */
     events: readonly ScenarioControlEvent[];
     facts?: readonly ScenarioControlFact[];
-    /** `held`: everything is on hold and the clock stands still. `ended`: nothing more can be sent. Default `running`. */
-    state?: 'running' | 'held' | 'ended';
-    /** Time on the scenario's clock as these props were made; the panel counts on from it while `running`. */
-    elapsedMs: number;
-    /** How long the scenario is meant to take. */
-    totalMs: number;
-    /** Scenario time per real time, for a rehearsal at double speed. Default 1. */
-    pace?: number;
     /** How many coming events show before "Show more". Default 4. */
     visibleEvents?: number;
     onFire?: (eventId: string) => Act;
@@ -12566,6 +12792,27 @@ export declare interface SwitchProps {
 
 export declare type SwitchSize = 'sm' | 'md';
 
+/** Every part's strokes, drawn in this order. Told apart by outline first: they are read small, and from across a room. */
+export declare const SYSTEM_PART_STROKES: Readonly<Record<SystemPart, readonly SystemPartStroke[]>>;
+
+export declare type SystemPart = 'web' | 'mobile' | 'external' | 'cdn' | 'load-balancer' | 'rate-limiter' | 'server' | 'auth' | 'queue' | 'worker' | 'cache' | 'object-storage' | 'database' | 'replica' | 'search';
+
+/** The line is as heavy as the plain set's at any size up to 24 px, and no heavier above it. */
+export declare function SystemPartIcon({ part, tinted, size, ...rest }: SystemPartIconProps): JSX.Element;
+
+export declare interface SystemPartIconProps extends GlyphProps {
+    part: SystemPart;
+    /** A light wash of the icon's own colour inside the part's body, for an icon large enough to have an inside. */
+    tinted?: boolean;
+}
+
+/** One line through its points, on the 24 by 24 grid. A closed one ends where it began. */
+export declare interface SystemPartStroke {
+    points: readonly Point[];
+    /** The part's own body: closed, and drawn with a soft tint inside it where the host tints. */
+    body?: boolean;
+}
+
 /** Short alias — `<T>` reads better inline in dense JSX than `<Text>`. */
 export declare const T: typeof Text_2;
 
@@ -14057,6 +14304,62 @@ export declare function visibleHeaderPeople(groups: readonly HeaderPeopleGroup[]
 
 /** The tabs to list: every plain tab, and a record tab while its record is named. */
 export declare function visiblePaneTabs(tabs: readonly PaneTabSpec[], state: PaneState): TabItem[];
+
+/** Somebody simulated. */
+export declare interface Visitor {
+    id: string;
+    name: string;
+    role?: string;
+    pictureUrl?: string;
+}
+
+export declare function VisitorCard({ visitor, reason, onLetIn, onLater, laterTitle, points, onSteer, steerMax, onThank, elsewhere, persistKey, topInset, defaultPosition, className, 'data-testid': testId, }: VisitorCardProps): JSX.Element;
+
+export declare interface VisitorCardProps extends Pick<VisitorDeskProps, 'points' | 'onSteer' | 'steerMax' | 'onThank'>, Pick<FloatingPanelProps, 'persistKey' | 'topInset' | 'defaultPosition'> {
+    /** Who it is about, and whether they wait or are in. Null: nobody, and no card. */
+    visitor: (Visitor & {
+        state: 'waiting' | 'in';
+    }) | null;
+    /** Why they want to join, in one line. */
+    reason?: string;
+    onLetIn?: () => Act;
+    /** They ask again after a while. */
+    onLater?: () => Act;
+    /** What Later does, as its tooltip: "Asks again in 2 minutes". */
+    laterTitle?: string;
+    /** What the card has is on the page in front already (the run sheet's own row): it is not drawn, and somebody waiting is still said. */
+    elsewhere?: boolean;
+    className?: string;
+    'data-testid'?: string;
+}
+
+export declare function VisitorDesk({ visitor, points, onSteer, steerMax, onThank, className, 'data-testid': testId }: VisitorDeskProps): JSX.Element;
+
+export declare interface VisitorDeskProps {
+    visitor: Visitor;
+    /** What they have to raise. None: somebody who was only asked a question. */
+    points?: readonly VisitPoint[];
+    /** The words to the visitor; without it nobody here can steer. */
+    onSteer?: (words: string) => Act;
+    /** The longest steer. Default 200. */
+    steerMax?: number;
+    /** They finish and leave. */
+    onThank?: () => Act;
+    className?: string;
+    'data-testid'?: string;
+}
+
+/** Something a visitor has to say or ask before they go. */
+export declare interface VisitPoint {
+    id: string;
+    /** A few words: it gets one line. */
+    text: string;
+    /** The whole of it, for whoever points at the line. Default `text`. */
+    detail?: string;
+    made: boolean;
+}
+
+export declare type VisitStatus = 'pending' | 'waiting' | 'in' | 'left' | 'skipped';
 
 /**
  * The canonical visually-hidden clip. Not `display: none` and not

@@ -8,6 +8,7 @@ import { NodeView } from '@tiptap/pm/view';
 import { Plugin as Plugin_2 } from '@tiptap/pm/state';
 import { PluginKey } from '@tiptap/pm/state';
 import { ReactElement } from 'react';
+import { ReactNode } from 'react';
 import { RefObject } from 'react';
 import type * as Y from 'yjs';
 
@@ -609,6 +610,9 @@ export declare interface DiagramCanvasSize {
     height: number;
 }
 
+/** The look a person's new shapes start with. See `drawingStyle`. */
+export declare type DiagramDrawingStyle = 'sketch' | 'clean';
+
 /** Options for `fitOnOpen`. */
 export declare interface DiagramFitOptions {
     /** Fit these elements only. */
@@ -666,6 +670,15 @@ export declare const diagramMacroPluginKey: PluginKey<any>;
  * supplies the final break, exactly as `macroTextFromData` returns it).
  */
 export declare function diagramMacroText(id: string): string;
+
+/** Shapes to put on the board: `place` on the canvas. A new `key` places again. */
+export declare interface DiagramPlaceRequest {
+    key: string | number;
+    /** Excalidraw elements, whole, in scene units. Together they are placed as one. */
+    elements: ReadonlyArray<Readonly<Record<string, unknown>>>;
+    /** Room to leave round them, in scene units. Default 24. */
+    clear?: number;
+}
 
 /**
  * What a reader can do with a person on the presence bar. Absent, the bar
@@ -756,6 +769,12 @@ export declare interface DiagramTrafficNode {
     state: DiagramTrafficState;
     /** One short line drawn under the part: "3,100 of 1,000/s". */
     text: string;
+    /**
+     * The elements the part is drawn with. Given, the state of a part that is
+     * an icon with a name (lines and text, and no shape with a line anyone
+     * sees) is shown on the icon's own lines; otherwise on the part's edge.
+     */
+    elementIds?: readonly string[];
 }
 
 /** How a part is coping: within its limit, near it, past it, or not serving. */
@@ -1827,6 +1846,7 @@ export declare function sceneBounds(elements: ReadonlyArray<{
     width: number;
     height: number;
     isDeleted?: boolean;
+    points?: ReadonlyArray<readonly [number, number]>;
 }>): DiagramSceneRect | null;
 
 /**
@@ -1987,6 +2007,48 @@ export declare interface SharedDiagramProps {
      * removes the button (the "?" key still opens the help dialog).
      */
     helpButton?: 'corner' | 'start' | 'hidden';
+    /**
+     * What a person's new shapes start with. `'sketch'` (the default) is
+     * Excalidraw's own: wobbling lines and a handwritten font. `'clean'` is
+     * straight thin lines, rounded corners, a small solid arrowhead and a plain
+     * sans font.
+     *
+     * Only a start: read once, when the canvas mounts. It changes no element
+     * already on the board, and the style panel still offers everything, so
+     * what a person picks there is what they get from then on.
+     */
+    drawingStyle?: DiagramDrawingStyle;
+    /**
+     * The host's own small toolbar, floating in the canvas's bottom-right
+     * corner in the look of the editor's own. It stays clear of the zoom
+     * buttons and, on a narrow canvas, of the editor's bottom bar. Give the
+     * help button another place than that corner (`helpButton`).
+     * `--diagram-toolbar-end` is how far it stays from the right edge, for a
+     * page with something of its own in that corner; 1rem by default.
+     */
+    toolbar?: ReactNode;
+    /**
+     * What sits in the top-right corner: who is on the board, and the button for
+     * the editor's shape library. `false` for a page that shows who is there
+     * itself and has its own shapes to offer; the canvas has the corner.
+     * Default true.
+     */
+    topRight?: boolean;
+    /**
+     * Put shapes on the board, as if this person had drawn them: near the middle
+     * of what they see, clear of what is there, in the frame that spot is in, selected, and
+     * undone like any edit. Each new `key` does it once; the elements keep the
+     * ids and the places beside each other they come with. Not on a board that is not `editable`.
+     */
+    place?: DiagramPlaceRequest | null;
+    /**
+     * When the canvas gets smaller (a pane opens beside it) and a drawing that
+     * was all in view no longer is, bring it back into view, once; when it is
+     * large again, the view from before comes back, unless the person has moved
+     * it since. Never while they draw, drag or type on it, nor while it follows
+     * someone.
+     */
+    keepInView?: boolean;
     /** Receives Excalidraw's imperative API once the editor has mounted. */
     onExcalidrawAPI?: (api: unknown) => void;
     /** Social actions for the people on the presence bar. See DiagramPresenceActions. */
@@ -1994,7 +2056,9 @@ export declare interface SharedDiagramProps {
     /**
      * Simulated traffic drawn over the board: dots moving along the arrows, and
      * each part's state, load and one line of text. The caller works out the
-     * numbers; this only draws them.
+     * numbers; this only draws them. The state moves: a part that is well pulses
+     * once, when it starts and when it recovers; one near its limit pulses
+     * slowly, one past it faster, and one that is down flashes and then stays red.
      *
      * It is a picture over the canvas, never part of the drawing: no element is
      * added, no pointer event is taken, and it follows this canvas's camera on

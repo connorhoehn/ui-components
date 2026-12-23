@@ -1,4 +1,4 @@
-## Unreleased (2.576.0)
+## 2.576.0
 
 A room where people work: the call floats, the assistant is one round, and people of a simulated team come in and go.
 

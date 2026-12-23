@@ -86,6 +86,7 @@ export declare interface AccessNoticeProps {
 
 export declare type AccessNoticeTone = 'warning' | 'info' | 'danger';
 
+/** A callback that returns a promise holds its control until it settles; one rejected with an Error has its message shown there. */
 declare type Act = void | Promise<unknown>;
 
 export declare interface ActionNodeData {
@@ -1650,7 +1651,7 @@ export declare interface Approver {
  * AppShell wraps its children in a ToastProvider by default.
  * Pass `toastRegion={null}` to opt out (e.g. parent already has one).
  */
-export declare function AppShell({ sidebar, header, subheader, children, toastRegion, loading, apiDegraded, commandPalette, className, sidebarWidth, headerHeight, subheaderHeight, subheaderInset, contentPadding, sidebarClassName, sidebarLabel, sidebarTestId, subheaderTestId, sidebarFullHeight, layout, sidebarFold, rightPane, rightPaneWidth, rightPaneResizable, rightPaneMinWidth, rightPaneMaxWidth, onRightPaneWidthChange, rightPaneLabel, rightPaneTestId, }: AppShellProps): JSX.Element;
+export declare function AppShell({ sidebar, header, subheader, children, toastRegion, loading, apiDegraded, commandPalette, className, sidebarWidth, headerHeight: headerRowHeight, subheaderHeight, subheaderInset, contentPadding, sidebarClassName, sidebarLabel, sidebarTestId, subheaderTestId, sidebarFullHeight, layout, sidebarFold, rightPane, rightPaneWidth, rightPaneResizable, rightPaneMinWidth, rightPaneMaxWidth, onRightPaneWidthChange, rightPaneLabel, rightPaneTestId, }: AppShellProps): JSX.Element;
 
 export declare interface AppShellProps {
     /** Slot: full-height left sidebar (CollapsibleSidebar etc.) */
@@ -1660,9 +1661,11 @@ export declare interface AppShellProps {
      * flex row of `headerHeight`, padded, bordered, sticky — so its height is
      * pinned rather than derived from the tallest control in it. Every offset
      * below (the sidebar's top, the body's minimum height) reads that one
-     * number, so a taller control can never move the anchors.
+     * number, so a taller control can never move the anchors. Left out or
+     * `null` (since 2.576.0): no header row, and the page starts at the
+     * window's top (a full-window tool that draws one row of its own).
      */
-    header: ReactNode;
+    header?: ReactNode;
     /**
      * Slot: a second row of chrome under the header — a section band. Sticky
      * with the header, full window width, and the sidebar hangs beneath both.
@@ -1930,8 +1933,8 @@ export declare function AssistantMark({ icon, size, label, className }: Assistan
 export declare interface AssistantMarkProps {
     /** The glyph inside the square. Default: the bot glyph. */
     icon?: ReactNode;
-    /** Edge length in px. Default 20, the chat row's avatar size. */
-    size?: 16 | 20 | 24 | 32;
+    /** Edge length in px. Default 20, the chat row's avatar size. 40 and 64 (since 2.576.0) stand on their own and among people's pictures. */
+    size?: 16 | 20 | 24 | 32 | 40 | 64;
     /** Spoken name; omit when the author's name is printed beside the mark. */
     label?: string;
     className?: string;
@@ -3151,7 +3154,7 @@ export declare interface CallControlsProps {
     className?: string;
 }
 
-export declare function CallDock({ title, participantCount, elapsedMs, phase, callingTo, documents, participants, localParticipantId, activeSpeakerId, followingUserId, mic, camera, screenShare, onOpenPeople, onOpenDocuments, peopleOpen, documentsOpen, onOpenSettings, extras, onPopOut, onLeave, canEndForEveryone, onEndForEveryone, onTileClick, onTitleClick, onDocumentClick, endedSummary, error, onDismiss, compact, tileSize, layout, metaAside, fit, className, 'data-testid': testId, }: CallDockProps): JSX.Element;
+export declare function CallDock({ title, participantCount, elapsedMs, phase, callingTo, documents, participants, localParticipantId, activeSpeakerId, followingUserId, mic, camera, screenShare, onOpenPeople, onOpenDocuments, peopleOpen, documentsOpen, onOpenSettings, extras, onPopOut, onLeave, canEndForEveryone, onEndForEveryone, onTileClick, onTitleClick, onDocumentClick, endedSummary, error, onDismiss, compact, tileSize, layout, metaAside, fit, shownIds, className, 'data-testid': testId, }: CallDockProps): JSX.Element;
 
 /** JSON written under {@link CALL_DOCK_DRAG_TYPE}. */
 export declare interface CallDockDragPayload {
@@ -3161,8 +3164,8 @@ export declare interface CallDockDragPayload {
     fromDockId: string | null;
 }
 
-/** How `CallDock layout="grid"` sizes its tiles: by width (fluid columns) or to fit the block's width and height. */
-export declare type CallDockFit = 'width' | 'contain';
+/** How `CallDock layout="grid"` sizes its tiles: by width (fluid columns), to fit the block's width and height, or a few of them one under the other on nothing (`column`). */
+export declare type CallDockFit = 'width' | 'contain' | 'column';
 
 export declare interface CallDockParticipant extends HangoutLayoutParticipant {
     userId: string;
@@ -3293,13 +3296,18 @@ export declare interface CallDockProps {
      * every earlier release. `contain`: the tiles fit the block's measured
      * width AND height — the column count that gives the largest 16:9 tile
      * with every tile visible and nothing scrolling (`gridFit`), the grid
-     * centred in what is left (`data-fit="contain"`). The dock then grows to
+     * centred in what is left (`data-fit="contain"`). `column` (since 2.576.0):
+     * the tiles of `shownIds` one under the other at the block's width, on no
+     * surface, for a group that floats over a page (`FloatingPanel bare`), and a
+     * `+N` for the rest: `data-fit="column"`. A `contain` dock grows to
      * fill a flex column (`min-h-0 flex-1`), so give the host a height
      * (`<CallBlock placement="pane" fit="contain" className="h-full min-h-0">`).
      * It re-fits on resize and when someone joins or leaves without remounting
      * a tile; before the first measurement it draws the `width` layout.
      */
     fit?: CallDockFit;
+    /** `fit="column"` only: the user ids shown, by place (`seatCall`). Default: the first four who are not the viewer. */
+    shownIds?: readonly string[];
     className?: string;
     'data-testid'?: string;
 }
@@ -3311,6 +3319,46 @@ export declare interface CallDockTarget {
 }
 
 export declare type CallDockTileSize = 'sm' | 'md' | 'lg';
+
+export declare interface CallFace {
+    id: string;
+    name: string;
+    /** A muted video element of the person's camera; absent while the camera is off. */
+    video?: ReactNode;
+    /** The picture without a camera. Absent: the initials. */
+    pictureUrl?: string;
+    speaking?: boolean;
+    /** What they are here: in the tooltip, and beside the name while they arrive. Since 2.576.0. */
+    role?: string;
+    /**
+     * They are played, and come and go: a small mark on the picture, "Simulated" in the name, and for a few seconds after one of them comes
+     * in their name and role under the picture. Since 2.576.0.
+     */
+    simulated?: boolean;
+    /** A blue ring and what it means ("Talking to Milo"), over the speaking ring. */
+    highlight?: {
+        label: string;
+    };
+}
+
+export declare function CallFaces({ people, rest, size, onOpen, openLabel, arrivals, className, 'data-testid': testId, }: CallFacesProps): JSX.Element | null;
+
+export declare interface CallFacesProps {
+    /** The people shown, by place. */
+    people: readonly CallFace[];
+    /** The names of the others in the call: a `+N` after them. */
+    rest?: readonly string[];
+    /** A picture's diameter in px. Default 28. */
+    size?: number;
+    /** Brings the call's tiles; the group is one button then. */
+    onOpen?: () => void;
+    /** The button's name and tooltip. Default "Show the call". */
+    openLabel?: string;
+    /** False while something else says who has just come in (their first words, in a bubble under the same face). Default true. Since 2.576.0. */
+    arrivals?: boolean;
+    className?: string;
+    'data-testid'?: string;
+}
 
 export declare function CallingStatusPill({ show, label }: CallingStatusPillProps): JSX.Element | null;
 
@@ -3807,7 +3855,7 @@ export declare interface CallTileParticipant extends HangoutLayoutParticipant {
     tileKey?: string;
 }
 
-export declare function CallTileRow({ participants, localParticipant, activeSpeakerId, tileWidth, controls, title, onParticipantClick, variant, highlightedId, overflow, maxVisible, tileHeight, tileTestIdPrefix, maxColumns, fitBox, wrap, className, style, 'data-testid': testId, }: CallTileRowProps): JSX.Element;
+export declare function CallTileRow({ participants, localParticipant, activeSpeakerId, tileWidth, controls, title, onParticipantClick, variant, highlightedId, overflow, maxVisible, tileHeight, tileTestIdPrefix, maxColumns, fitBox, wrap, shownIds, className, style, 'data-testid': testId, }: CallTileRowProps): JSX.Element;
 
 export declare interface CallTileRowProps {
     participants: CallTileParticipant[];
@@ -3858,8 +3906,15 @@ export declare interface CallTileRowProps {
      * 5–9 → 3, 10+ → 4). The viewer's tile is first, inline, as "You" — never
      * a PiP — and nobody is collapsed into `+N`. `tileWidth`, `tileHeight`,
      * `overflow` and `maxVisible` are ignored.
+     *
+     * `column` (since 2.576.0): a few tiles one under the other on nothing, to
+     * stand over a page (`CallDock fit="column"`): the people of `shownIds` in
+     * that order, then a `+N` for the rest. Everybody's media stays mounted and
+     * plays, and no tile is moved in the page when the order changes.
      */
-    variant?: 'floating' | 'bar' | 'dock' | 'grid' | 'gallery';
+    variant?: 'floating' | 'bar' | 'dock' | 'grid' | 'gallery' | 'column';
+    /** `column` only: who is shown, by place (`seatCall`). Absent: everybody but the viewer. */
+    shownIds?: readonly string[];
     /** `grid` only (2.432.0): never more columns than this — a narrow pane keeps two tiles to a row. */
     maxColumns?: number;
     /**
@@ -4093,7 +4148,7 @@ export declare interface CanvasPaneInset {
 
 export declare const CanvasPaneInsetContext: Context<CanvasPaneInset>;
 
-export declare function CanvasPaneLayout({ children, pane, collapsed: collapsedProp, onCollapsedChange, expandKey, paneLabel, width: fixedWidth, className, 'data-testid': testId, ...geometryOptions }: CanvasPaneLayoutProps): JSX.Element;
+export declare function CanvasPaneLayout({ children, pane, collapsed: collapsedProp, onCollapsedChange, expandKey, paneLabel, foldable, width: fixedWidth, className, 'data-testid': testId, ...geometryOptions }: CanvasPaneLayoutProps): JSX.Element;
 
 export declare interface CanvasPaneLayoutProps extends CanvasPaneGeometryOptions {
     /** The canvas. It gets the remaining width and never less than zero. */
@@ -4107,6 +4162,11 @@ export declare interface CanvasPaneLayoutProps extends CanvasPaneGeometryOptions
     expandKey?: unknown;
     /** What the pane holds, for the fold/unfold buttons: "Hide details" / "Show details". Default "details". */
     paneLabel?: string;
+    /**
+     * False when the pane has a close of its own: the layout then draws no fold
+     * control, and the pane's edge is one line. Default true.
+     */
+    foldable?: boolean;
     /** Fixed width for tests/stories (jsdom never measures). */
     width?: number;
     className?: string;
@@ -5922,6 +5982,68 @@ export declare interface ChecklistSectionProps {
     className?: string;
     'data-testid'?: string;
 }
+
+export declare interface Checkpoint {
+    id: string;
+    title: string;
+    visitor: Visitor;
+    /** When they came: "14:02". Missing when they did not. */
+    time?: string;
+    /** Said in place of the count for a visit that was not: "Skipped". */
+    missed?: string;
+    points: readonly VisitPoint[];
+    answers: readonly CheckpointAnswer[];
+    /** How it was rated, at the end of the row. */
+    rating?: ReactNode;
+}
+
+export declare interface CheckpointAnswer {
+    id: string;
+    /** The time as it is shown: "14:32". */
+    time: string;
+    text: string;
+    /** Goes to the moment. */
+    onOpen?: () => void;
+}
+
+export declare function CheckpointList({ checkpoints, answeredBy, 'aria-label': label, className, 'data-testid': testId }: CheckpointListProps): JSX.Element;
+
+export declare interface CheckpointListProps {
+    checkpoints: readonly Checkpoint[];
+    /** Whose words the answers are: "What Sam answered". */
+    answeredBy?: string;
+    /** Default "Checkpoints". */
+    'aria-label'?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
+export declare interface CheckResult {
+    id: string;
+    state: CheckState;
+    /** Short enough for one line: "Peak traffic, 3,200/s". */
+    name: ReactNode;
+    /** What was measured, at the end of the line: "3,200 / 1,000". */
+    value?: ReactNode;
+    /** A small mark after the name, such as a lock with its tooltip. */
+    mark?: ReactNode;
+    /** Why, in a few words, on a line of its own. Seldom: the value says most of it. */
+    note?: ReactNode;
+}
+
+export declare function CheckResults({ checks, label, allPassed, className, 'data-testid': testId }: CheckResultsProps): JSX.Element;
+
+export declare interface CheckResultsProps {
+    checks: readonly CheckResult[];
+    /** What the checks are of, for a screen reader: "The evening peak". */
+    label: string;
+    /** Said in place of the counts once every check has passed: "All passed in 1 min 12 s". */
+    allPassed?: ReactNode;
+    className?: string;
+    'data-testid'?: string;
+}
+
+export declare type CheckState = 'passed' | 'failed' | 'running' | 'waiting';
 
 /** A chevron. `dir` is where it points. */
 export declare function ChevronIcon({ size, dir, ...rest }: GlyphProps & {
@@ -10888,7 +11010,7 @@ export declare interface DrawerProps {
  */
 export declare function drawnParticles(count: number, density: number | undefined, width: number, height: number): number;
 
-export declare function DropdownMenu({ trigger, triggerLabel, triggerTitle, triggerClassName, triggerVariant, buttonVariant, buttonSize, triggerTabIndex, disabled, triggerTestId, triggerAttributes, align, zIndex, sections, className, 'data-testid': testId, }: DropdownMenuProps): JSX.Element;
+export declare function DropdownMenu({ trigger, triggerLabel, triggerTitle, triggerClassName, triggerVariant, buttonVariant, buttonSize, triggerTabIndex, disabled, triggerTestId, triggerAttributes, align, zIndex, sections, onOpenChange, className, 'data-testid': testId, }: DropdownMenuProps): JSX.Element;
 
 /** An item's in-place question (`DropdownMenuItem.confirm`). */
 export declare interface DropdownMenuConfirm {
@@ -11005,6 +11127,8 @@ export declare interface DropdownMenuProps {
      */
     zIndex?: number;
     sections: DropdownMenuSection[];
+    /** The menu opened or closed, for a host with something else over the same place. Since 2.576.0. */
+    onOpenChange?: (open: boolean) => void;
     /** Optional className for the dropdown panel. */
     className?: string;
     /** Optional testid for the panel. Default 'dropdown-menu'. */
@@ -11162,7 +11286,7 @@ export declare interface EmbeddedCallPanelProps {
     'data-testid'?: string;
 }
 
-export declare function EmbeddedToolFrame({ title, src, status, message, onRetry, onStart, actions, openHref, sandbox, allow, className, 'data-testid': testId, }: EmbeddedToolFrameProps): JSX.Element;
+export declare function EmbeddedToolFrame({ title, src, status, message, onRetry, onStart, actions, openHref, titleRow, sandbox, allow, className, 'data-testid': testId, }: EmbeddedToolFrameProps): JSX.Element;
 
 export declare interface EmbeddedToolFrameProps {
     /** The tool's name: the title, and what the frame is called to a screen reader. */
@@ -11180,6 +11304,11 @@ export declare interface EmbeddedToolFrameProps {
     actions?: ReactNode;
     /** Where "Open in its own tab" goes. Default: `src`. `false` leaves the link out. */
     openHref?: string | false;
+    /**
+     * `false` where the page already names the tool (a tab, a header) and the tool needs the height. The row is then
+     * out of sight and takes no room; it shows itself over the tool while the keyboard is on it (EMBEDDED_TOOL_LEAVE).
+     */
+    titleRow?: boolean;
     /** Sandbox tokens. Default `EMBEDDED_TOOL_SANDBOX`. */
     sandbox?: readonly string[];
     /** Browser features the tool may use: `['clipboard-write', 'fullscreen']`. Default none. */
@@ -12272,6 +12401,42 @@ export declare function fitTransform(bounds: FitBounds, size: {
 
 export declare const FLOATING_PANEL_ANCHORS: readonly FloatingPanelAnchor[];
 
+export declare function FloatingAssistant({ assistantName, options, speaking, floor, selfId, hold, refusal, within, persistKey, onOpenChange, zIndexClassName, 'data-testid': testId, }: FloatingAssistantProps): JSX.Element;
+
+export declare interface FloatingAssistantOption {
+    id: string;
+    label: string;
+    onSelect: () => void;
+    disabled?: boolean;
+    testId?: string;
+}
+
+export declare interface FloatingAssistantProps {
+    /** The assistant's name: the button's own, and in every sentence. */
+    assistantName: string;
+    /** What may be asked of it by hand. Choosing one closes the popover. */
+    options: readonly FloatingAssistantOption[];
+    /** The assistant is heard now. */
+    speaking?: boolean;
+    /** Who has its ear now; null or omitted: nobody. */
+    floor?: AssistantBarFloor | null;
+    /** This viewer's id, so their own floor reads "You are talking to …". */
+    selfId?: string | null;
+    /** The hold button's handlers, as `AssistantBar` takes them; null or omitted: this viewer may not hold. Space is left to the page. */
+    hold?: AssistantBarHold | null;
+    /** A refused press, in words (the app clears it). */
+    refusal?: string | null;
+    /** The part of the page it stays in, at its bottom right corner until it is moved. Default: the window. */
+    within?: () => Element | null;
+    /** Where its place is kept (localStorage). */
+    persistKey?: string;
+    /** The popover opened or closed. */
+    onOpenChange?: (open: boolean) => void;
+    zIndexClassName?: string;
+    /** Root test id; parts get `-button`, `-options`, `-hold`, `-floor`. */
+    'data-testid'?: string;
+}
+
 /** A small card pinned to a corner of the viewport — a table of contents, a mini-map. */
 export declare function FloatingCard({ children, corner, width, maxHeight, className, 'data-testid': testId, }: FloatingCardProps): JSX.Element;
 
@@ -12287,15 +12452,38 @@ export declare interface FloatingCardProps {
     'data-testid'?: string;
 }
 
-export declare function FloatingPanel({ open, onClose, title, children, defaultPosition, persistKey, snapEnabled, snapThreshold, snapAnchors, onSnap, baseZIndex, widthClassName, heightClassName, tone, zIndexClassName, className, 'data-testid': testId, headerActions, closeLabel, closeIcon, minimized, onMinimizedChange, minimizedLabel, minimizedContent, }: FloatingPanelProps): ReactPortal | null;
+export declare function FloatingPanel({ open, onClose, title, children, defaultPosition, persistKey, snapEnabled, snapThreshold, snapAnchors, onSnap, baseZIndex, widthClassName, heightClassName, tone, zIndexClassName, className, 'data-testid': testId, headerActions, closeLabel, closeIcon, minimized, onMinimizedChange, minimizedLabel, minimizedContent, bare, topInset, within, pressable, onDragStart, }: FloatingPanelProps): ReactPortal | null;
 
 /** Named viewport docking positions a panel can snap to. */
 export declare type FloatingPanelAnchor = 'top-left' | 'top-right' | 'left-center' | 'right-center' | 'bottom-left' | 'bottom-right';
 
 export declare interface FloatingPanelProps {
     open: boolean;
-    onClose: () => void;
+    /** Called by the × of the header; a `bare` panel has none. */
+    onClose?: () => void;
     title: string;
+    /**
+     * The content on its own over the page: no header, no surface, no border, no
+     * snapping. The whole of it is the handle (drag it, or move it with the arrow
+     * keys), and `minimized` hides it without a pill, still mounted, so media in
+     * it keeps playing: the host shows the way back. Since 2.576.0.
+     */
+    bare?: boolean;
+    /** What the page keeps for itself at its top, in px: no panel stands or is dragged over it. Since 2.576.0. */
+    topInset?: number;
+    /**
+     * The part of the page the panel lives in: its anchors are that element's corners, and it is never dragged out of it (over a
+     * footer, a pane beside it). Followed as it changes size, and looked up again when the function is another one, so keep it
+     * stable. Default: the window. Since 2.576.0.
+     */
+    within?: () => Element | null;
+    /**
+     * With `bare`: the content is a control of its own (one round button). A press that does not move is the control's, and one that does
+     * drags; the control takes the focus, and the arrow keys on it move the panel. Since 2.576.0.
+     */
+    pressable?: boolean;
+    /** Fires as a drag begins, so the host can close what hangs from the panel. Since 2.576.0. */
+    onDragStart?: () => void;
     children: ReactNode;
     /** Viewport-relative initial anchor when no persisted position exists.
      *  Accepts any of the six named anchors or an explicit point. */
@@ -13760,6 +13948,8 @@ export declare interface HangoutLayoutParticipant {
     roleLine?: string;
     /** The voice is made by software: the tile says "Generated voice" where a person has their microphone state. */
     generatedVoice?: boolean;
+    /** A simulated person, who comes and goes as the round needs them: marked "Simulated" in place of "Generated voice". Since 2.576.0. */
+    simulated?: boolean;
     /**
      * Speaking now, as the host knows it. For a voice the call's own detection
      * cannot hear (a clip the page plays); `activeSpeakerId` still covers
@@ -14312,7 +14502,7 @@ export declare const HUDDLE_BAR_PRIORITY: {
     readonly meeting: 30;
 };
 
-export declare function HuddleBar({ name, showContext, phase, statusLabel, startedAt, participantCount, ringingCount, mic, camera, shareSlot, onToggleChat, chatOpen, chatUnread, onToggleMedia, mediaOpen, mediaToggleLabel, onStart, startLabel, callNoun: callNounProp, startDisabledReason: startDisabledReasonProp, callsOff, liveParticipants, onJoin, joinLabel, joinDisabledReason: joinDisabledReasonProp, chatLabel, chatDisabledReason, onLeave, leaveLabel, meetingItems, shareMenu, sharePriority, actions, moreLabel, extras, compact, className, 'data-testid': testId, }: HuddleBarProps): JSX.Element;
+export declare function HuddleBar({ name, showContext, selfView, phase, statusLabel, startedAt, participantCount, ringingCount, mic, camera, shareSlot, onToggleChat, chatOpen, chatUnread, onToggleMedia, mediaOpen, mediaToggleLabel, onStart, startLabel, callNoun: callNounProp, startDisabledReason: startDisabledReasonProp, callsOff, liveParticipants, onJoin, joinLabel, joinDisabledReason: joinDisabledReasonProp, chatLabel, chatDisabledReason, onLeave, leaveLabel, meetingItems, shareMenu, sharePriority, actions, moreLabel, extras, compact, className, 'data-testid': testId, }: HuddleBarProps): JSX.Element;
 
 /**
  * One of the host's controls on the bar (since 2.543.0). While there is room
@@ -14371,6 +14561,12 @@ export declare interface HuddleBarProps {
     name: string;
     /** Hide the visible context/status cluster while keeping the group name accessible. */
     showContext?: boolean;
+    /**
+     * The viewer's own picture (a muted video), shown over the camera control
+     * while it is pointed at or focused, for a page that leaves the viewer out of
+     * the call's tiles. Since 2.576.0.
+     */
+    selfView?: ReactNode;
     /**
      * Default `live`. `idle` is the pre-call bar: `name` is the page's context,
      * the bar draws `onStart` and the chat button (and no timer, counts, media
@@ -19448,7 +19644,7 @@ export declare function participantAccessInfo(access: ParticipantAccess | null |
  * convention (Meet/Teams/Zoom), reflowing tiles on speaker change is jarring;
  * a green border is the agreed-on cue.
  */
-export declare function ParticipantTile({ id, displayName, avatarUrl, portraitUrl, roleLine, generatedVoice, isSpeaking, isMuted, handRaised, highlight, access, isLocal, isSpotlight, videoElement, onClick, fillParent, className, style, }: ParticipantTileProps): JSX.Element;
+export declare function ParticipantTile({ id, displayName, avatarUrl, portraitUrl, roleLine, generatedVoice, simulated, isSpeaking, isMuted, handRaised, highlight, access, isLocal, isSpotlight, videoElement, onClick, fillParent, className, style, }: ParticipantTileProps): JSX.Element;
 
 export declare interface ParticipantTileProps {
     /** Unique identifier for keying / pin actions. */
@@ -19463,6 +19659,8 @@ export declare interface ParticipantTileProps {
     roleLine?: string;
     /** The voice is made by software: a "Generated voice" mark in the name badge. */
     generatedVoice?: boolean;
+    /** A simulated person: "Simulated" in the tile's corner, in place of the voice's mark. Since 2.576.0. */
+    simulated?: boolean;
     /** Whether to render with a speaking-indicator green border + corner dot. */
     isSpeaking?: boolean;
     /** Whether to overlay a muted-mic glyph in the badge. */
@@ -19633,6 +19831,41 @@ export declare interface PeopleGraphProps {
     onMessagePerson?: (id: string) => void;
     /** Pixel height of the graph area. */
     graphHeight?: number;
+    className?: string;
+    'data-testid'?: string;
+}
+
+export declare function PeopleGrid({ people, size, 'aria-label': ariaLabel, className, 'data-testid': testId }: PeopleGridProps): JSX.Element;
+
+export declare interface PeopleGridPerson {
+    id: string;
+    name: string;
+    /** What they are: "Product manager". */
+    role?: ReactNode;
+    /** One short line about them. */
+    line?: ReactNode;
+    /** The picture. Absent: `mark`, else the initials. */
+    src?: string;
+    /** Drawn in place of the picture (an `AssistantMark`). */
+    mark?: ReactNode;
+    /** Heard now: a ring round the picture, for as long as they introduce themselves. Since 2.576.0. */
+    speaking?: boolean;
+    /** One thing to do with them, under their name: "Ask Arun". Since 2.576.0. */
+    action?: {
+        label: string;
+        onPress: () => void;
+        disabled?: boolean;
+        title?: string;
+    };
+    /** How they are now, in the action's place: "In the room". Since 2.576.0. */
+    state?: string;
+}
+
+export declare interface PeopleGridProps {
+    people: readonly PeopleGridPerson[];
+    /** A picture's diameter in px. Default 64. */
+    size?: number;
+    'aria-label'?: string;
     className?: string;
     'data-testid'?: string;
 }
@@ -20620,6 +20853,8 @@ export declare function PlusCircleIcon({ size, ...rest }: GlyphProps): JSX.Eleme
 
 /** A plus: "make a new one". */
 export declare function PlusIcon({ size, ...rest }: GlyphProps): JSX.Element;
+
+declare type Point = readonly [number, number];
 
 export declare interface PolicyNodeData {
     type: 'policy';
@@ -21851,6 +22086,8 @@ export declare interface RailNavListItem {
     current?: boolean;
     /** Muted number at the item's right edge. Absent draws none; 0 shows "0". */
     count?: number;
+    /** A mark at the item's right edge, before the count (a `Chip` "New"). Since 2.576.0. */
+    badge?: ReactNode;
     /** A glyph before the label. */
     icon?: ReactNode;
     disabled?: boolean;
@@ -23072,6 +23309,26 @@ export declare const RELATIONSHIP_STYLES: Record<string, {
  */
 export declare function RelaunchIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
+export declare function ReleaseControl({ state, version, problem, onRelease, label, runningLabel, disabledReason, className, 'data-testid': testId }: ReleaseControlProps): JSX.Element;
+
+export declare interface ReleaseControlProps {
+    /** `none`: nothing is out yet. `running`: a version is being checked. `out`: the last one runs. `refused`: it did not start. */
+    state: 'none' | 'running' | 'out' | 'refused';
+    /** The last version, in a few words: "Version 1, 14:32". */
+    version?: string;
+    /** Why it did not start, in one line. */
+    problem?: string;
+    onRelease: () => void;
+    /** Default "Release". */
+    label?: string;
+    /** What is being checked: said while it runs. Default "Checking". */
+    runningLabel?: string;
+    /** Why it cannot be pressed now, as its tooltip. */
+    disabledReason?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
 declare interface RemoteCursor {
     clientId: string;
     position: Record<string, unknown>;
@@ -23138,7 +23395,7 @@ export declare function resetPromptContextStores(): void;
 export declare type ResizeFit = 'cover' | 'contain' | 'fill' | 'inside' | 'outside';
 
 /** Top-left corner a panel of `width`×`height` occupies at `anchor`. */
-export declare function resolveAnchorPosition(anchor: FloatingPanelAnchor, width: number, height: number): {
+export declare function resolveAnchorPosition(anchor: FloatingPanelAnchor, width: number, height: number, top?: number): {
     x: number;
     y: number;
 };
@@ -24430,6 +24687,70 @@ export declare interface RunProgressPanelProps {
 
 export declare type RunProgressState = 'queued' | 'running' | 'done' | 'failed' | 'cancelled';
 
+export declare function RunSheet({ rows, state, elapsedMs, totalMs, pace, onLetIn, onLater, laterTitle, onSkip, onSteer, steerMax, onThank, onHoldAll, onReleaseAll, 'aria-label': label, className, 'data-testid': testId, }: RunSheetProps): JSX.Element;
+
+export declare interface RunSheetProps extends ScenarioClockProps {
+    rows: readonly RunSheetRow[];
+    onLetIn?: (visitId: string) => Act;
+    onLater?: (visitId: string) => Act;
+    /** What Later does, as its tooltip. */
+    laterTitle?: string;
+    onSkip?: (visitId: string, reason: string) => Act;
+    onSteer?: (visitId: string, words: string) => Act;
+    steerMax?: number;
+    onThank?: (visitId: string) => Act;
+    onHoldAll?: () => Act;
+    onReleaseAll?: () => Act;
+    /** Accessible name. Default "Run sheet". */
+    'aria-label'?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
+export declare interface RunSheetRow {
+    id: string;
+    title: string;
+    /** On the round's clock, in milliseconds. */
+    atMs?: number;
+    state: RunSheetRowState;
+    /** Everybody the row is about when it is no visit: the team, on the row that introduces them. */
+    people?: readonly Visitor[];
+    /** One word or two on how it stands. A visit has its own. */
+    word?: string;
+    /** Figures in place of a person: "Caught 142". */
+    figures?: readonly {
+        label: string;
+        value: string | number;
+        tone?: 'danger';
+    }[];
+    /** Why it failed, in one line. */
+    problem?: string;
+    visit?: RunSheetVisit;
+    /** The row's one button. */
+    action?: {
+        label: string;
+        onPress: () => Act;
+        disabled?: boolean;
+    };
+}
+
+export declare type RunSheetRowState = 'next' | 'now' | 'done' | 'running' | 'failed' | 'skipped';
+
+export declare interface RunSheetVisit {
+    id: string;
+    visitor: Visitor;
+    status: VisitStatus;
+    /** Why they come, in one line. */
+    reason?: string;
+    /** What it waits for before it is due: "After a release". */
+    waitsFor?: string;
+    points: readonly VisitPoint[];
+    /** The round counts on it: the reason for a skip says that it stays on the record. */
+    required?: boolean;
+    /** They were thanked: they say goodbye and go, and there is nothing left to steer. */
+    leaving?: boolean;
+}
+
 /**
  * The status vocabulary every UI comparison site keys off. Canonical — it
  * matches distributed-core's `RunStatus` and the backend's shared
@@ -24520,6 +24841,17 @@ export declare interface ScatterNodeData {
     maxConcurrency?: number;
 }
 
+declare interface ScenarioClockProps {
+    /** `held`: everything is on hold and the clock stands still. `ended`: nothing more can be sent. Default `running`. */
+    state?: 'running' | 'held' | 'ended';
+    /** Time on the scenario's clock as these props were made; the panel counts on from it while `running`. */
+    elapsedMs: number;
+    /** How long the scenario is meant to take. */
+    totalMs: number;
+    /** Scenario time per real time, for a rehearsal at double speed. Default 1. */
+    pace?: number;
+}
+
 export declare interface ScenarioControlEvent {
     id: string;
     status: ScenarioEventStatus;
@@ -24553,18 +24885,10 @@ export declare interface ScenarioControlFact {
 
 export declare function ScenarioControls({ events, facts, state, elapsedMs, totalMs, pace, visibleEvents, onFire, onHold, onRelease, onSkip, onHoldAll, onReleaseAll, onSayFact, onDeflect, 'aria-label': label, className, 'data-testid': testId, }: ScenarioControlsProps): JSX.Element;
 
-export declare interface ScenarioControlsProps {
+export declare interface ScenarioControlsProps extends ScenarioClockProps {
     /** Every event, in any order: due first, then by time, then those that wait for something. */
     events: readonly ScenarioControlEvent[];
     facts?: readonly ScenarioControlFact[];
-    /** `held`: everything is on hold and the clock stands still. `ended`: nothing more can be sent. Default `running`. */
-    state?: 'running' | 'held' | 'ended';
-    /** Time on the scenario's clock as these props were made; the panel counts on from it while `running`. */
-    elapsedMs: number;
-    /** How long the scenario is meant to take. */
-    totalMs: number;
-    /** Scenario time per real time, for a rehearsal at double speed. Default 1. */
-    pace?: number;
     /** How many coming events show before "Show more". Default 4. */
     visibleEvents?: number;
     onFire?: (eventId: string) => Act;
@@ -26535,6 +26859,40 @@ export declare function SpecLeaf({ leaf }: {
     leaf: LeafSpec;
 }): ReactNode;
 
+export declare function SpeechBubble({ name, role, text, file, anchor, side, whole, onOpen, openLabel, onClose, onHold, className, 'data-testid': testId }: SpeechBubbleProps): ReactPortal;
+
+export declare interface SpeechBubbleProps {
+    /** Who says it. */
+    name: string;
+    /** What they are, after the name: "Tester". Since 2.576.0. */
+    role?: string;
+    /** The words. */
+    text: string;
+    /** Something they sent with it. */
+    file?: {
+        title: string;
+        onOpen: () => void;
+        testId?: string;
+    };
+    /**
+     * The picture it belongs to, asked for again as the page moves (a dragged
+     * group, a resize). Null: the bubble stands in the page's top right corner.
+     */
+    anchor: () => Element | null;
+    /** `below` (default) the picture, `above` it (below where there is no room), or `beside` it, on the side with the room. */
+    side?: 'below' | 'above' | 'beside';
+    /** Every word, on as many lines as it takes: for a question somebody has to answer. Default: four lines. */
+    whole?: boolean;
+    /** A press on the words: the whole conversation. */
+    onOpen?: () => void;
+    openLabel?: string;
+    onClose: () => void;
+    /** The pointer came onto the bubble, or left it. */
+    onHold?: (held: boolean) => void;
+    className?: string;
+    'data-testid'?: string;
+}
+
 export declare function Spinner({ size, color, className, style, decorative, 'aria-label': ariaLabel, 'data-testid': testId, }: SpinnerProps): JSX.Element;
 
 export declare interface SpinnerProps {
@@ -28031,6 +28389,27 @@ export declare interface SyncStats {
     errors: number;
     /** Sync duration in ms. */
     durationMs: number;
+}
+
+/** Every part's strokes, drawn in this order. Told apart by outline first: they are read small, and from across a room. */
+export declare const SYSTEM_PART_STROKES: Readonly<Record<SystemPart, readonly SystemPartStroke[]>>;
+
+export declare type SystemPart = 'web' | 'mobile' | 'external' | 'cdn' | 'load-balancer' | 'rate-limiter' | 'server' | 'auth' | 'queue' | 'worker' | 'cache' | 'object-storage' | 'database' | 'replica' | 'search';
+
+/** The line is as heavy as the plain set's at any size up to 24 px, and no heavier above it. */
+export declare function SystemPartIcon({ part, tinted, size, ...rest }: SystemPartIconProps): JSX.Element;
+
+export declare interface SystemPartIconProps extends GlyphProps {
+    part: SystemPart;
+    /** A light wash of the icon's own colour inside the part's body, for an icon large enough to have an inside. */
+    tinted?: boolean;
+}
+
+/** One line through its points, on the 24 by 24 grid. A closed one ends where it began. */
+export declare interface SystemPartStroke {
+    points: readonly Point[];
+    /** The part's own body: closed, and drawn with a soft tint inside it where the host tints. */
+    body?: boolean;
 }
 
 /** Short alias — `<T>` reads better inline in dense JSX than `<Text>`. */
@@ -31949,6 +32328,62 @@ declare interface UseActivityBusReturn {
 
   /** The tabs to list: every plain tab, and a record tab while its record is named. */
   export declare function visiblePaneTabs(tabs: readonly PaneTabSpec[], state: PaneState): TabItem[];
+
+  /** Somebody simulated. */
+  export declare interface Visitor {
+      id: string;
+      name: string;
+      role?: string;
+      pictureUrl?: string;
+  }
+
+  export declare function VisitorCard({ visitor, reason, onLetIn, onLater, laterTitle, points, onSteer, steerMax, onThank, elsewhere, persistKey, topInset, defaultPosition, className, 'data-testid': testId, }: VisitorCardProps): JSX.Element;
+
+  export declare interface VisitorCardProps extends Pick<VisitorDeskProps, 'points' | 'onSteer' | 'steerMax' | 'onThank'>, Pick<FloatingPanelProps, 'persistKey' | 'topInset' | 'defaultPosition'> {
+      /** Who it is about, and whether they wait or are in. Null: nobody, and no card. */
+      visitor: (Visitor & {
+          state: 'waiting' | 'in';
+      }) | null;
+      /** Why they want to join, in one line. */
+      reason?: string;
+      onLetIn?: () => Act;
+      /** They ask again after a while. */
+      onLater?: () => Act;
+      /** What Later does, as its tooltip: "Asks again in 2 minutes". */
+      laterTitle?: string;
+      /** What the card has is on the page in front already (the run sheet's own row): it is not drawn, and somebody waiting is still said. */
+      elsewhere?: boolean;
+      className?: string;
+      'data-testid'?: string;
+  }
+
+  export declare function VisitorDesk({ visitor, points, onSteer, steerMax, onThank, className, 'data-testid': testId }: VisitorDeskProps): JSX.Element;
+
+  export declare interface VisitorDeskProps {
+      visitor: Visitor;
+      /** What they have to raise. None: somebody who was only asked a question. */
+      points?: readonly VisitPoint[];
+      /** The words to the visitor; without it nobody here can steer. */
+      onSteer?: (words: string) => Act;
+      /** The longest steer. Default 200. */
+      steerMax?: number;
+      /** They finish and leave. */
+      onThank?: () => Act;
+      className?: string;
+      'data-testid'?: string;
+  }
+
+  /** Something a visitor has to say or ask before they go. */
+  export declare interface VisitPoint {
+      id: string;
+      /** A few words: it gets one line. */
+      text: string;
+      /** The whole of it, for whoever points at the line. Default `text`. */
+      detail?: string;
+      made: boolean;
+  }
+
+  export declare type VisitStatus = 'pending' | 'waiting' | 'in' | 'left' | 'skipped';
 
   /**
    * The canonical visually-hidden clip. Not `display: none` and not

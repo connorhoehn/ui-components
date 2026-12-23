@@ -3,6 +3,7 @@ import { CSSProperties } from 'react';
 import { JSX } from 'react';
 import { MutableRefObject } from 'react';
 import { ReactNode } from 'react';
+import { ReactPortal } from 'react';
 import { Ref } from 'react';
 import { RefObject } from 'react';
 import { SVGProps } from 'react';
@@ -424,7 +425,7 @@ export declare interface CallControlsProps {
     className?: string;
 }
 
-export declare function CallDock({ title, participantCount, elapsedMs, phase, callingTo, documents, participants, localParticipantId, activeSpeakerId, followingUserId, mic, camera, screenShare, onOpenPeople, onOpenDocuments, peopleOpen, documentsOpen, onOpenSettings, extras, onPopOut, onLeave, canEndForEveryone, onEndForEveryone, onTileClick, onTitleClick, onDocumentClick, endedSummary, error, onDismiss, compact, tileSize, layout, metaAside, fit, className, 'data-testid': testId, }: CallDockProps): JSX.Element;
+export declare function CallDock({ title, participantCount, elapsedMs, phase, callingTo, documents, participants, localParticipantId, activeSpeakerId, followingUserId, mic, camera, screenShare, onOpenPeople, onOpenDocuments, peopleOpen, documentsOpen, onOpenSettings, extras, onPopOut, onLeave, canEndForEveryone, onEndForEveryone, onTileClick, onTitleClick, onDocumentClick, endedSummary, error, onDismiss, compact, tileSize, layout, metaAside, fit, shownIds, className, 'data-testid': testId, }: CallDockProps): JSX.Element;
 
 /** JSON written under {@link CALL_DOCK_DRAG_TYPE}. */
 export declare interface CallDockDragPayload {
@@ -434,8 +435,8 @@ export declare interface CallDockDragPayload {
     fromDockId: string | null;
 }
 
-/** How `CallDock layout="grid"` sizes its tiles: by width (fluid columns) or to fit the block's width and height. */
-export declare type CallDockFit = 'width' | 'contain';
+/** How `CallDock layout="grid"` sizes its tiles: by width (fluid columns), to fit the block's width and height, or a few of them one under the other on nothing (`column`). */
+export declare type CallDockFit = 'width' | 'contain' | 'column';
 
 export declare interface CallDockParticipant extends HangoutLayoutParticipant {
     userId: string;
@@ -566,13 +567,18 @@ export declare interface CallDockProps {
      * every earlier release. `contain`: the tiles fit the block's measured
      * width AND height — the column count that gives the largest 16:9 tile
      * with every tile visible and nothing scrolling (`gridFit`), the grid
-     * centred in what is left (`data-fit="contain"`). The dock then grows to
+     * centred in what is left (`data-fit="contain"`). `column` (since 2.576.0):
+     * the tiles of `shownIds` one under the other at the block's width, on no
+     * surface, for a group that floats over a page (`FloatingPanel bare`), and a
+     * `+N` for the rest: `data-fit="column"`. A `contain` dock grows to
      * fill a flex column (`min-h-0 flex-1`), so give the host a height
      * (`<CallBlock placement="pane" fit="contain" className="h-full min-h-0">`).
      * It re-fits on resize and when someone joins or leaves without remounting
      * a tile; before the first measurement it draws the `width` layout.
      */
     fit?: CallDockFit;
+    /** `fit="column"` only: the user ids shown, by place (`seatCall`). Default: the first four who are not the viewer. */
+    shownIds?: readonly string[];
     className?: string;
     'data-testid'?: string;
 }
@@ -584,6 +590,46 @@ export declare interface CallDockTarget {
 }
 
 export declare type CallDockTileSize = 'sm' | 'md' | 'lg';
+
+export declare interface CallFace {
+    id: string;
+    name: string;
+    /** A muted video element of the person's camera; absent while the camera is off. */
+    video?: ReactNode;
+    /** The picture without a camera. Absent: the initials. */
+    pictureUrl?: string;
+    speaking?: boolean;
+    /** What they are here: in the tooltip, and beside the name while they arrive. Since 2.576.0. */
+    role?: string;
+    /**
+     * They are played, and come and go: a small mark on the picture, "Simulated" in the name, and for a few seconds after one of them comes
+     * in their name and role under the picture. Since 2.576.0.
+     */
+    simulated?: boolean;
+    /** A blue ring and what it means ("Talking to Milo"), over the speaking ring. */
+    highlight?: {
+        label: string;
+    };
+}
+
+export declare function CallFaces({ people, rest, size, onOpen, openLabel, arrivals, className, 'data-testid': testId, }: CallFacesProps): JSX.Element | null;
+
+export declare interface CallFacesProps {
+    /** The people shown, by place. */
+    people: readonly CallFace[];
+    /** The names of the others in the call: a `+N` after them. */
+    rest?: readonly string[];
+    /** A picture's diameter in px. Default 28. */
+    size?: number;
+    /** Brings the call's tiles; the group is one button then. */
+    onOpen?: () => void;
+    /** The button's name and tooltip. Default "Show the call". */
+    openLabel?: string;
+    /** False while something else says who has just come in (their first words, in a bubble under the same face). Default true. Since 2.576.0. */
+    arrivals?: boolean;
+    className?: string;
+    'data-testid'?: string;
+}
 
 export declare function CallingStatusPill({ show, label }: CallingStatusPillProps): JSX.Element | null;
 
@@ -1011,7 +1057,7 @@ export declare interface CallTileParticipant extends HangoutLayoutParticipant {
     tileKey?: string;
 }
 
-export declare function CallTileRow({ participants, localParticipant, activeSpeakerId, tileWidth, controls, title, onParticipantClick, variant, highlightedId, overflow, maxVisible, tileHeight, tileTestIdPrefix, maxColumns, fitBox, wrap, className, style, 'data-testid': testId, }: CallTileRowProps): JSX.Element;
+export declare function CallTileRow({ participants, localParticipant, activeSpeakerId, tileWidth, controls, title, onParticipantClick, variant, highlightedId, overflow, maxVisible, tileHeight, tileTestIdPrefix, maxColumns, fitBox, wrap, shownIds, className, style, 'data-testid': testId, }: CallTileRowProps): JSX.Element;
 
 export declare interface CallTileRowProps {
     participants: CallTileParticipant[];
@@ -1062,8 +1108,15 @@ export declare interface CallTileRowProps {
      * 5–9 → 3, 10+ → 4). The viewer's tile is first, inline, as "You" — never
      * a PiP — and nobody is collapsed into `+N`. `tileWidth`, `tileHeight`,
      * `overflow` and `maxVisible` are ignored.
+     *
+     * `column` (since 2.576.0): a few tiles one under the other on nothing, to
+     * stand over a page (`CallDock fit="column"`): the people of `shownIds` in
+     * that order, then a `+N` for the rest. Everybody's media stays mounted and
+     * plays, and no tile is moved in the page when the order changes.
      */
-    variant?: 'floating' | 'bar' | 'dock' | 'grid' | 'gallery';
+    variant?: 'floating' | 'bar' | 'dock' | 'grid' | 'gallery' | 'column';
+    /** `column` only: who is shown, by place (`seatCall`). Absent: everybody but the viewer. */
+    shownIds?: readonly string[];
     /** `grid` only (2.432.0): never more columns than this — a narrow pane keeps two tiles to a row. */
     maxColumns?: number;
     /**
@@ -1679,6 +1732,42 @@ export declare function ExpandIcon({ size, ...rest }: IconProps): JSX.Element;
  */
 export declare function fitByPriority(items: readonly PriorityFitItem[], available: number, gap: number, moreWidth: number): string[];
 
+export declare function FloatingAssistant({ assistantName, options, speaking, floor, selfId, hold, refusal, within, persistKey, onOpenChange, zIndexClassName, 'data-testid': testId, }: FloatingAssistantProps): JSX.Element;
+
+export declare interface FloatingAssistantOption {
+    id: string;
+    label: string;
+    onSelect: () => void;
+    disabled?: boolean;
+    testId?: string;
+}
+
+export declare interface FloatingAssistantProps {
+    /** The assistant's name: the button's own, and in every sentence. */
+    assistantName: string;
+    /** What may be asked of it by hand. Choosing one closes the popover. */
+    options: readonly FloatingAssistantOption[];
+    /** The assistant is heard now. */
+    speaking?: boolean;
+    /** Who has its ear now; null or omitted: nobody. */
+    floor?: AssistantBarFloor | null;
+    /** This viewer's id, so their own floor reads "You are talking to …". */
+    selfId?: string | null;
+    /** The hold button's handlers, as `AssistantBar` takes them; null or omitted: this viewer may not hold. Space is left to the page. */
+    hold?: AssistantBarHold | null;
+    /** A refused press, in words (the app clears it). */
+    refusal?: string | null;
+    /** The part of the page it stays in, at its bottom right corner until it is moved. Default: the window. */
+    within?: () => Element | null;
+    /** Where its place is kept (localStorage). */
+    persistKey?: string;
+    /** The popover opened or closed. */
+    onOpenChange?: (open: boolean) => void;
+    zIndexClassName?: string;
+    /** Root test id; parts get `-button`, `-options`, `-hold`, `-floor`. */
+    'data-testid'?: string;
+}
+
 export declare function formatAudioTime(seconds: number): string;
 
 /** "09:41", or "1:02:03" past an hour. */
@@ -1842,6 +1931,8 @@ export declare interface HangoutLayoutParticipant {
     roleLine?: string;
     /** The voice is made by software: the tile says "Generated voice" where a person has their microphone state. */
     generatedVoice?: boolean;
+    /** A simulated person, who comes and goes as the round needs them: marked "Simulated" in place of "Generated voice". Since 2.576.0. */
+    simulated?: boolean;
     /**
      * Speaking now, as the host knows it. For a voice the call's own detection
      * cannot hear (a clip the page plays); `activeSpeakerId` still covers
@@ -2138,7 +2229,7 @@ export declare const HUDDLE_BAR_PRIORITY: {
     readonly meeting: 30;
 };
 
-export declare function HuddleBar({ name, showContext, phase, statusLabel, startedAt, participantCount, ringingCount, mic, camera, shareSlot, onToggleChat, chatOpen, chatUnread, onToggleMedia, mediaOpen, mediaToggleLabel, onStart, startLabel, callNoun: callNounProp, startDisabledReason: startDisabledReasonProp, callsOff, liveParticipants, onJoin, joinLabel, joinDisabledReason: joinDisabledReasonProp, chatLabel, chatDisabledReason, onLeave, leaveLabel, meetingItems, shareMenu, sharePriority, actions, moreLabel, extras, compact, className, 'data-testid': testId, }: HuddleBarProps): JSX.Element;
+export declare function HuddleBar({ name, showContext, selfView, phase, statusLabel, startedAt, participantCount, ringingCount, mic, camera, shareSlot, onToggleChat, chatOpen, chatUnread, onToggleMedia, mediaOpen, mediaToggleLabel, onStart, startLabel, callNoun: callNounProp, startDisabledReason: startDisabledReasonProp, callsOff, liveParticipants, onJoin, joinLabel, joinDisabledReason: joinDisabledReasonProp, chatLabel, chatDisabledReason, onLeave, leaveLabel, meetingItems, shareMenu, sharePriority, actions, moreLabel, extras, compact, className, 'data-testid': testId, }: HuddleBarProps): JSX.Element;
 
 /**
  * One of the host's controls on the bar (since 2.543.0). While there is room
@@ -2197,6 +2288,12 @@ export declare interface HuddleBarProps {
     name: string;
     /** Hide the visible context/status cluster while keeping the group name accessible. */
     showContext?: boolean;
+    /**
+     * The viewer's own picture (a muted video), shown over the camera control
+     * while it is pointed at or focused, for a page that leaves the viewer out of
+     * the call's tiles. Since 2.576.0.
+     */
+    selfView?: ReactNode;
     /**
      * Default `live`. `idle` is the pre-call bar: `name` is the page's context,
      * the bar draws `onStart` and the chat button (and no timer, counts, media
@@ -2834,7 +2931,7 @@ export declare function participantAccessInfo(access: ParticipantAccess | null |
  * convention (Meet/Teams/Zoom), reflowing tiles on speaker change is jarring;
  * a green border is the agreed-on cue.
  */
-export declare function ParticipantTile({ id, displayName, avatarUrl, portraitUrl, roleLine, generatedVoice, isSpeaking, isMuted, handRaised, highlight, access, isLocal, isSpotlight, videoElement, onClick, fillParent, className, style, }: ParticipantTileProps): JSX.Element;
+export declare function ParticipantTile({ id, displayName, avatarUrl, portraitUrl, roleLine, generatedVoice, simulated, isSpeaking, isMuted, handRaised, highlight, access, isLocal, isSpotlight, videoElement, onClick, fillParent, className, style, }: ParticipantTileProps): JSX.Element;
 
 export declare interface ParticipantTileProps {
     /** Unique identifier for keying / pin actions. */
@@ -2849,6 +2946,8 @@ export declare interface ParticipantTileProps {
     roleLine?: string;
     /** The voice is made by software: a "Generated voice" mark in the name badge. */
     generatedVoice?: boolean;
+    /** A simulated person: "Simulated" in the tile's corner, in place of the voice's mark. Since 2.576.0. */
+    simulated?: boolean;
     /** Whether to render with a speaking-indicator green border + corner dot. */
     isSpeaking?: boolean;
     /** Whether to overlay a muted-mic glyph in the badge. */
@@ -3405,6 +3504,40 @@ export declare function SparklesIcon({ size, ...rest }: IconProps): JSX.Element;
 
 /** A speaker with sound waves: output volume / "Test sound". */
 export declare function SpeakerIcon({ size, ...rest }: IconProps): JSX.Element;
+
+export declare function SpeechBubble({ name, role, text, file, anchor, side, whole, onOpen, openLabel, onClose, onHold, className, 'data-testid': testId }: SpeechBubbleProps): ReactPortal;
+
+export declare interface SpeechBubbleProps {
+    /** Who says it. */
+    name: string;
+    /** What they are, after the name: "Tester". Since 2.576.0. */
+    role?: string;
+    /** The words. */
+    text: string;
+    /** Something they sent with it. */
+    file?: {
+        title: string;
+        onOpen: () => void;
+        testId?: string;
+    };
+    /**
+     * The picture it belongs to, asked for again as the page moves (a dragged
+     * group, a resize). Null: the bubble stands in the page's top right corner.
+     */
+    anchor: () => Element | null;
+    /** `below` (default) the picture, `above` it (below where there is no room), or `beside` it, on the side with the room. */
+    side?: 'below' | 'above' | 'beside';
+    /** Every word, on as many lines as it takes: for a question somebody has to answer. Default: four lines. */
+    whole?: boolean;
+    /** A press on the words: the whole conversation. */
+    onOpen?: () => void;
+    openLabel?: string;
+    onClose: () => void;
+    /** The pointer came onto the bubble, or left it. */
+    onHold?: (held: boolean) => void;
+    className?: string;
+    'data-testid'?: string;
+}
 
 /**
  * RM sprite labels carry their emoji ("🕶️ Sunglasses"). Split it off so the

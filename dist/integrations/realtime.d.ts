@@ -501,8 +501,8 @@ export declare interface CallBlockDocument {
     href?: string;
 }
 
-/** `CallDock layout="grid"`'s `fit`: fluid columns by width, or tiles fitted to the block's width and height. */
-export declare type CallBlockFit = 'width' | 'contain';
+/** `CallDock layout="grid"`'s `fit`: fluid columns by width, tiles fitted to the block's width and height, or a few of them one under the other on nothing. */
+export declare type CallBlockFit = 'width' | 'contain' | 'column';
 
 export declare type CallBlockHost<M extends CallBlockModules> = ReturnType<typeof createCallBlockHost<M>>;
 
@@ -629,8 +629,8 @@ export declare function callCounts(call: {
     ringing: number;
 };
 
-/** How `CallDock layout="grid"` sizes its tiles: by width (fluid columns) or to fit the block's width and height. */
-declare type CallDockFit = 'width' | 'contain';
+/** How `CallDock layout="grid"` sizes its tiles: by width (fluid columns), to fit the block's width and height, or a few of them one under the other on nothing (`column`). */
+declare type CallDockFit = 'width' | 'contain' | 'column';
 
 declare interface CallDockParticipant extends HangoutLayoutParticipant {
     userId: string;
@@ -761,13 +761,18 @@ declare interface CallDockProps {
      * every earlier release. `contain`: the tiles fit the block's measured
      * width AND height — the column count that gives the largest 16:9 tile
      * with every tile visible and nothing scrolling (`gridFit`), the grid
-     * centred in what is left (`data-fit="contain"`). The dock then grows to
+     * centred in what is left (`data-fit="contain"`). `column` (since 2.576.0):
+     * the tiles of `shownIds` one under the other at the block's width, on no
+     * surface, for a group that floats over a page (`FloatingPanel bare`), and a
+     * `+N` for the rest: `data-fit="column"`. A `contain` dock grows to
      * fill a flex column (`min-h-0 flex-1`), so give the host a height
      * (`<CallBlock placement="pane" fit="contain" className="h-full min-h-0">`).
      * It re-fits on resize and when someone joins or leaves without remounting
      * a tile; before the first measurement it draws the `width` layout.
      */
     fit?: CallDockFit;
+    /** `fit="column"` only: the user ids shown, by place (`seatCall`). Default: the first four who are not the viewer. */
+    shownIds?: readonly string[];
     className?: string;
     'data-testid'?: string;
 }
@@ -776,6 +781,44 @@ declare type CallDockTileSize = 'sm' | 'md' | 'lg';
 
 /** A call is drawn from the caller's first ring until the ended notice clears; an incoming ring is the toast's. */
 export declare function callDrawn(phase: CallPhase | string, hasLobby: boolean): boolean;
+
+declare interface CallFace {
+    id: string;
+    name: string;
+    /** A muted video element of the person's camera; absent while the camera is off. */
+    video?: ReactNode;
+    /** The picture without a camera. Absent: the initials. */
+    pictureUrl?: string;
+    speaking?: boolean;
+    /** What they are here: in the tooltip, and beside the name while they arrive. Since 2.576.0. */
+    role?: string;
+    /**
+     * They are played, and come and go: a small mark on the picture, "Simulated" in the name, and for a few seconds after one of them comes
+     * in their name and role under the picture. Since 2.576.0.
+     */
+    simulated?: boolean;
+    /** A blue ring and what it means ("Talking to Milo"), over the speaking ring. */
+    highlight?: {
+        label: string;
+    };
+}
+
+declare interface CallFacesProps {
+    /** The people shown, by place. */
+    people: readonly CallFace[];
+    /** The names of the others in the call: a `+N` after them. */
+    rest?: readonly string[];
+    /** A picture's diameter in px. Default 28. */
+    size?: number;
+    /** Brings the call's tiles; the group is one button then. */
+    onOpen?: () => void;
+    /** The button's name and tooltip. Default "Show the call". */
+    openLabel?: string;
+    /** False while something else says who has just come in (their first words, in a bubble under the same face). Default true. Since 2.576.0. */
+    arrivals?: boolean;
+    className?: string;
+    'data-testid'?: string;
+}
 
 export declare interface CallHostEvent {
     callId: string;
@@ -1008,6 +1051,8 @@ export declare interface CallVoice {
     portraitUrl?: string;
     /** Who they are here, under the name: "Program lead". */
     roleLine?: string;
+    /** They are played, and come and go as the round needs them: "Simulated" on the tile, on the face and in their name. Since 2.576.0. */
+    simulated?: boolean;
     /** Heard now: the tile gets the speaker's ring. */
     isSpeaking?: boolean;
 }
@@ -1105,6 +1150,8 @@ export declare interface CanvasDocumentPaneProps {
     notices?: ReactNode;
     /** Rendered inside the image provider after the canvas — a context panel, say. */
     children?: ReactNode;
+    /** The document without paper: one white surface, a centred column, one slim toolbar row. See `CanvasDocumentView`'s `pageless`. */
+    pageless?: boolean;
     /** Pass-through to the view; overrides the pane's defaults. */
     viewProps?: Partial<Omit<CanvasDocumentViewProps, 'isCanvas' | 'body' | 'ydoc' | 'provider' | 'user' | 'editable' | 'extensions' | 'renderFrame'>>;
     onEditorReady?: (editor: unknown) => void;
@@ -1276,8 +1323,8 @@ declare interface CanvasDocumentViewProps {
      * pass `false`.
      */
     showRuler?: boolean;
-    /** Forwarded to the toolbar: `compact` for a document shown inside something else. */
-    toolbarDensity?: 'full' | 'compact';
+    /** Forwarded to the toolbar: `compact` for a document shown inside something else, `slim` for one 40px row (what `pageless` takes by itself). */
+    toolbarDensity?: 'full' | 'slim' | 'compact';
     /**
      * The word-count / zoom bar along the bottom. Off for an embedded pane, and
      * off on a page whose zoom lives in the toolbar's ⋯ overflow instead — with
@@ -1400,6 +1447,18 @@ declare interface CanvasDocumentViewProps {
      * document they had before any of this existed.
      */
     paginate?: boolean;
+    /**
+     * The document without paper (since 2.576.0): one white surface to every edge, no sheet, shadow, page breaks or ruler, for a
+     * view that gives its whole room to the writing. The text is one centred column that takes the room there is up to 60rem
+     * (`--doc-column` to change it), all but small margins in a narrower view; tables and pictures may fill it. The empty space
+     * beside and below the text belongs to the document: a click there puts the caret at the nearest place, and the page scrolls
+     * past its last line. Headings, tables and spacing are set for writing (styles.css, "Pageless").
+     *
+     * It decides the page's own settings itself: `paginate`, `showRuler`, `pageMargin` and the zoom do nothing here. The toolbar
+     * is the `slim` one unless `toolbarDensity` says otherwise. The data is the same: a document written pageless opens on pages
+     * and the other way round.
+     */
+    pageless?: boolean;
     /**
      * Flips `gutterVisible`. Its absence means no toggle is offered at all,
      * which is the right default for a read-only embed with no place to store
@@ -2323,6 +2382,10 @@ export declare interface ConversationCallDockProps {
     layout?: CallDockProps['layout'];
     /** `layout="grid"`: fluid columns by width (default) or tiles fitted to the block's width and height (`CallDock` `fit`). */
     fit?: CallDockProps['fit'];
+    /** `fit="column"`: who is shown, by place. Since 2.576.0. */
+    shownIds?: CallDockProps['shownIds'];
+    /** Told who is in the call beside the viewer and who of them speaks, whenever that changes. Keep its reference stable. Since 2.576.0. */
+    onHeard?: (people: readonly string[], speaking: readonly string[]) => void;
     className?: string;
     /** The dock's test id; the notice is `<id>-notice`, the settings dialog `<id>-settings`. Default `conversation-call-dock`. */
     'data-testid'?: string;
@@ -2512,6 +2575,8 @@ declare interface ConversationSurfaceProps {
 export declare function createCallBlockHost<M extends CallBlockModules>(rm: M): {
     CallHostProvider: ({ scopeKey, videoUrl, children, ...rest }: CallHostProviderProps) => JSX.Element;
     CallMediaOutlet: ({ id, onOpenPeople, onOpenDocument, overlay, header, extras, notice, recordingConsent, dockTestId, highlightFor, voices }: CallMediaOutletProps) => JSX.Element | null;
+    CallFaces: ({ voices, highlightFor, ...faces }: Omit<CallFacesProps, "people" | "rest"> & Pick<CallMediaOutletProps, "voices" | "highlightFor">) => JSX.Element | null;
+    useCallSelfView: () => ReactNode;
     CallBlock: ({ placement, compact, documents, fit, className }: CallBlockProps) => JSX.Element;
     PreJoinDialog: ({ kind, title, selfName, selfAvatarUrl, initial, onJoin, onCancel, callNoun: callNounProp }: {
         kind: PreJoinKind;
@@ -2745,8 +2810,13 @@ declare interface DocumentToolbarProps {
      * chat's side pane, a card. Undo/redo, the inline marks, lists and link;
      * no typefaces, colours, alignment, tables or images. Those still exist
      * (the full page has them), they are just not what a reading pane is for.
+     *
+     * `slim` (since 2.576.0) is the full bar on one 40px row, for a page that gives its height to the writing: the small control
+     * size, pickers with no box around them, and the hairline under the row is part of the 40px. Everything sits on the row while
+     * it fits, and what does not is behind ⋯. The font and size pickers show what the text at the caret is really set in
+     * ("Arial", "12") instead of "Default" and "Size".
      */
-    density?: 'full' | 'compact';
+    density?: 'full' | 'slim' | 'compact';
     /**
      * How much of the bar fits on ONE row. `auto` (the default) measures the
      * bar's own box and picks `wide` / `medium` / `narrow` — see
@@ -2967,6 +3037,8 @@ declare interface HangoutLayoutParticipant {
     roleLine?: string;
     /** The voice is made by software: the tile says "Generated voice" where a person has their microphone state. */
     generatedVoice?: boolean;
+    /** A simulated person, who comes and goes as the round needs them: marked "Simulated" in place of "Generated voice". Since 2.576.0. */
+    simulated?: boolean;
     /**
      * Speaking now, as the host knows it. For a voice the call's own detection
      * cannot hear (a clip the page plays); `activeSpeakerId` still covers
@@ -4750,7 +4822,7 @@ declare interface TileHighlight {
     label: string;
 }
 
-declare function TiptapEditor({ fragment, ydoc, provider, user, editable, placeholder: placeholderText, sectionId, onUpdateCursorInfo, extensions: extraExtensions, chrome, hideToolbar, onEditorReady, }: TiptapEditorProps): JSX.Element;
+declare function TiptapEditor({ fragment, ydoc, provider, user, editable, placeholder: placeholderText, sectionId, onUpdateCursorInfo, extensions: extraExtensions, chrome, pageless, hideToolbar, onEditorReady, }: TiptapEditorProps): JSX.Element;
 
 declare interface TiptapEditorProps {
     fragment: XmlFragment;
@@ -4789,6 +4861,8 @@ declare interface TiptapEditorProps {
      * can sit directly on a document page the caller owns.
      */
     chrome?: 'card' | 'none';
+    /** The editor is the whole surface, margins included (`canvas/pagelessEditing.ts`). Read once, when the editor is made. */
+    pageless?: boolean;
     /** Suppresses the built-in toolbar, for a page that renders its own. */
     hideToolbar?: boolean;
     /**

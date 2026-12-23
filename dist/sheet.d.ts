@@ -70,7 +70,7 @@ export declare type SheetFilterOp = 'is' | 'is-not' | 'contains' | 'gt' | 'lt' |
  * Give it a container with a height. `SharedSheet` in
  * `/integrations/realtime-modules` fills these props from a shared document.
  */
-export declare function SheetGrid({ snapshot, rowIds, view, onViewChange, onOps, evaluate, peers, onActiveCellChange, changedCells, onUndo, onRedo, onApplyForEveryone, readOnly, 'aria-label': label, className, 'data-testid': testId, }: SheetGridProps): JSX.Element;
+export declare function SheetGrid({ snapshot, rowIds, view, onViewChange, onOps, evaluate, peers, onActiveCellChange, changedCells, onUndo, onRedo, onApplyForEveryone, frozenColumns, readOnly, 'aria-label': label, className, 'data-testid': testId, }: SheetGridProps): JSX.Element;
 
 export declare interface SheetGridProps {
     /** The sheet as it is now. A new object whenever anything in it changed. */
@@ -103,6 +103,13 @@ export declare interface SheetGridProps {
     onApplyForEveryone?: () => void;
     /** Nothing can be changed. Sorting, filtering and finding stay, since they are the reader's own view. */
     readOnly?: boolean;
+    /**
+     * How many columns stay while the rest scrolls sideways (1 to 3, default 1),
+     * or how to tell from the columns: an id alone does not say which row it is,
+     * so a sheet that starts with one keeps the name beside it too. Fewer stay
+     * where they would take more than 40% of the grid (a phone). Since 2.576.0.
+     */
+    frozenColumns?: number | ((columns: readonly SheetColumn[]) => number);
     /** Names the sheet. */
     'aria-label': string;
     /** The grid fills its container's height; give the container (or this) one. */

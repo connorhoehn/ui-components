@@ -172,7 +172,7 @@ export declare interface CanvasDocumentFrame {
     surface: ReactNode;
 }
 
-export declare function CanvasDocumentView({ isCanvas, body, ydoc, provider, user, editable, extensions, onConvert, convertSlot, unsupported, schemaProbe, header, belowRuler, toolbarActions, gutterItems, gutterLead, onFocusGutterItem, onHoverGutterItem, gutterVisible, showRuler: requestedRuler, toolbarDensity, showStatusBar, zoomMode, initialZoom, toolbarStyle, pageMargin, onDocumentStats, fitHeight, showOutline: requestedOutline, paginate: requestedPagination, readingPresentation, readingNavigation, onToggleGutter, renderFrame, onInsertImage, onEditorReady, 'data-testid': testId, }: CanvasDocumentViewProps): JSX.Element;
+export declare function CanvasDocumentView({ isCanvas, body, ydoc, provider, user, editable, extensions, onConvert, convertSlot, unsupported, schemaProbe, header, belowRuler, toolbarActions, gutterItems, gutterLead, onFocusGutterItem, onHoverGutterItem, gutterVisible, showRuler: requestedRuler, pageless, toolbarDensity, showStatusBar, zoomMode, initialZoom, toolbarStyle, pageMargin, onDocumentStats, fitHeight, showOutline: requestedOutline, paginate: requestedPagination, readingPresentation, readingNavigation, onToggleGutter, renderFrame, onInsertImage, onEditorReady, 'data-testid': testId, }: CanvasDocumentViewProps): JSX.Element;
 
 export declare interface CanvasDocumentViewProps {
     /** True when the document is already a canvas (`meta.schemaVersion >= 2`). */
@@ -318,8 +318,8 @@ export declare interface CanvasDocumentViewProps {
      * pass `false`.
      */
     showRuler?: boolean;
-    /** Forwarded to the toolbar: `compact` for a document shown inside something else. */
-    toolbarDensity?: 'full' | 'compact';
+    /** Forwarded to the toolbar: `compact` for a document shown inside something else, `slim` for one 40px row (what `pageless` takes by itself). */
+    toolbarDensity?: 'full' | 'slim' | 'compact';
     /**
      * The word-count / zoom bar along the bottom. Off for an embedded pane, and
      * off on a page whose zoom lives in the toolbar's ⋯ overflow instead — with
@@ -442,6 +442,18 @@ export declare interface CanvasDocumentViewProps {
      * document they had before any of this existed.
      */
     paginate?: boolean;
+    /**
+     * The document without paper (since 2.576.0): one white surface to every edge, no sheet, shadow, page breaks or ruler, for a
+     * view that gives its whole room to the writing. The text is one centred column that takes the room there is up to 60rem
+     * (`--doc-column` to change it), all but small margins in a narrower view; tables and pictures may fill it. The empty space
+     * beside and below the text belongs to the document: a click there puts the caret at the nearest place, and the page scrolls
+     * past its last line. Headings, tables and spacing are set for writing (styles.css, "Pageless").
+     *
+     * It decides the page's own settings itself: `paginate`, `showRuler`, `pageMargin` and the zoom do nothing here. The toolbar
+     * is the `slim` one unless `toolbarDensity` says otherwise. The data is the same: a document written pageless opens on pages
+     * and the other way round.
+     */
+    pageless?: boolean;
     /**
      * Flips `gutterVisible`. Its absence means no toggle is offered at all,
      * which is the right default for a read-only embed with no place to store
@@ -2101,8 +2113,13 @@ export declare interface DocumentToolbarProps {
      * chat's side pane, a card. Undo/redo, the inline marks, lists and link;
      * no typefaces, colours, alignment, tables or images. Those still exist
      * (the full page has them), they are just not what a reading pane is for.
+     *
+     * `slim` (since 2.576.0) is the full bar on one 40px row, for a page that gives its height to the writing: the small control
+     * size, pickers with no box around them, and the hairline under the row is part of the 40px. Everything sits on the row while
+     * it fits, and what does not is behind ⋯. The font and size pickers show what the text at the caret is really set in
+     * ("Arial", "12") instead of "Default" and "Size".
      */
-    density?: 'full' | 'compact';
+    density?: 'full' | 'slim' | 'compact';
     /**
      * How much of the bar fits on ONE row. `auto` (the default) measures the
      * bar's own box and picks `wide` / `medium` / `narrow` — see
@@ -5176,7 +5193,7 @@ declare interface TextWalkable {
 /** Theme ids a `{ ref }` may carry: the same shape as slide ids. */
 export declare const THEME_REF_PATTERN: RegExp;
 
-export declare function TiptapEditor({ fragment, ydoc, provider, user, editable, placeholder: placeholderText, sectionId, onUpdateCursorInfo, extensions: extraExtensions, chrome, hideToolbar, onEditorReady, }: TiptapEditorProps): JSX.Element;
+export declare function TiptapEditor({ fragment, ydoc, provider, user, editable, placeholder: placeholderText, sectionId, onUpdateCursorInfo, extensions: extraExtensions, chrome, pageless, hideToolbar, onEditorReady, }: TiptapEditorProps): JSX.Element;
 
 declare interface TiptapEditorProps {
     fragment: XmlFragment;
@@ -5215,6 +5232,8 @@ declare interface TiptapEditorProps {
      * can sit directly on a document page the caller owns.
      */
     chrome?: 'card' | 'none';
+    /** The editor is the whole surface, margins included (`canvas/pagelessEditing.ts`). Read once, when the editor is made. */
+    pageless?: boolean;
     /** Suppresses the built-in toolbar, for a page that renders its own. */
     hideToolbar?: boolean;
     /**
