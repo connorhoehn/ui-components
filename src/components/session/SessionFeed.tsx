@@ -3,9 +3,6 @@
 // was and how it went. A command stands in monospace with the start of what it
 // printed; a question has its answer under it, with the face of whoever gave it.
 //
-// A question nobody has answered can carry an `offer`: words that are ready,
-// and one button that has them said.
-//
 // The host decides what is one line. Three times the same thing is one item with
 // `times: 3`, and an item that is still going keeps its id as it changes, so the
 // row stays where it is and only its end is written.
@@ -22,8 +19,6 @@ import { Avatar } from '../shared/Avatar';
 import { CheckMark } from '../shared/CheckMark';
 import { T } from '../shared/Text';
 import VisuallyHidden from '../shared/VisuallyHidden';
-import { Refused, type Act } from './scenarioParts';
-import { usePendingKeys } from './usePendingKeys';
 
 export interface SessionFeedPerson {
   name: string;
@@ -52,8 +47,6 @@ export interface SessionFeedItem {
   quiet?: boolean;
   /** What somebody answered, on a line of its own. */
   reply?: { from: SessionFeedPerson; text: string };
-  /** An answer that is ready and that nobody has given. */
-  offer?: { from: SessionFeedPerson; text: string; label?: string; onTake: () => Act; testId?: string };
 }
 
 export interface SessionFeedProps {
@@ -76,21 +69,12 @@ export function SessionFeed({ items, 'aria-label': label, empty = 'Nothing yet.'
   const [all, setAll] = useState(false);
   // What was there when the feed opened does not arrive; what comes later does.
   const [there] = useState(() => new Set(items.map(({ id }) => id)));
-  const { pending, refused, run } = usePendingKeys();
   const shown = all ? items : items.slice(0, visible);
   return (
     <div className={cn('min-w-0', className)}>
       <ol role="log" aria-label={label} className="m-0 list-none p-0" data-testid={testId}>
         {shown.map((item) => (
-          <FeedRow
-            key={item.id}
-            item={item}
-            arrives={!there.has(item.id)}
-            busy={pending.has(item.id)}
-            refusal={refused?.key === item.id ? refused.sentence : undefined}
-            onTake={() => item.offer && run(item.id, item.offer.onTake)}
-            testId={testId}
-          />
+          <FeedRow key={item.id} item={item} arrives={!there.has(item.id)} testId={testId} />
         ))}
         {items.length === 0 && <li className="px-3 py-2"><T size="sm" tone="secondary">{empty}</T></li>}
       </ol>
@@ -103,11 +87,11 @@ export function SessionFeed({ items, 'aria-label': label, empty = 'Nothing yet.'
   );
 }
 
-function FeedRow({ item, arrives, busy, refusal, onTake, testId }: { item: SessionFeedItem; arrives: boolean; busy: boolean; refusal?: string; onTake: () => void; testId: string }) {
-  const { atMs, icon, what, code, mark, state, detail, times = 1, quiet, reply, offer } = item;
+function FeedRow({ item, arrives, testId }: { item: SessionFeedItem; arrives: boolean; testId: string }) {
+  const { atMs, icon, what, code, mark, state, detail, times = 1, quiet, reply } = item;
   return (
     <li
-      className={cn('grid grid-cols-[2rem_1rem_minmax(0,1fr)_1rem] gap-x-2 px-3 py-1.5', arrives && 'transcript-line-enter', offer && 'bg-primary-bg')}
+      className={cn('grid grid-cols-[2rem_1rem_minmax(0,1fr)_1rem] gap-x-2 px-3 py-1.5', arrives && 'transcript-line-enter')}
       data-testid={`${testId}-item`}
       data-item={item.id}
       data-state={state}
@@ -136,16 +120,6 @@ function FeedRow({ item, arrives, busy, refusal, onTake, testId }: { item: Sessi
           <T size="sm" tone="secondary" clamp={3} className="min-w-0 leading-5"><span className="font-medium text-text-primary">{reply.from.name}</span>{` ${reply.text}`}</T>
         </div>
       )}
-      {offer && (
-        <div className="col-span-2 col-start-3 mt-1 flex min-w-0 items-start gap-2" data-testid={`${testId}-offer`}>
-          <Avatar name={offer.from.name} src={offer.from.portrait} size={20} showTitle={false} />
-          <T size="sm" clamp={3} className="min-w-0 flex-1 leading-5"><span className="font-medium">{offer.from.name}</span>{` ${offer.text}`}</T>
-          <Button size="sm" variant="primary" className="shrink-0" disabled={busy} onClick={onTake} aria-label={`${offer.label ?? 'Say it'}: ${offer.text}`} data-testid={offer.testId ?? `${testId}-take`}>
-            {offer.label ?? 'Say it'}
-          </Button>
-        </div>
-      )}
-      <Refused sentence={refusal} className="col-span-2 col-start-3 mt-1" />
     </li>
   );
 }

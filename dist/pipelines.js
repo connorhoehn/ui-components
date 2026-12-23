@@ -30,7 +30,7 @@ import { t as Fe } from "./Switch-DPa1l17s.js";
 import { t as Ie } from "./TagEditor-XwuN89pL.js";
 import { t as Le } from "./Textarea-6NQcyoDM.js";
 import { t as F } from "./NumberInput-BPsqjYDZ.js";
-import { t as Re } from "./PageHeader-B_NQeYVk.js";
+import { t as Re } from "./PageHeader-CFR1U-DR.js";
 import { t as ze } from "./Checkbox-qDm0neAX.js";
 import { n as Be } from "./FileKindMark-D-1dHXih.js";
 import { t as Ve } from "./activationKey-CjbL3LUv.js";

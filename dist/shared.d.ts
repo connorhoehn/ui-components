@@ -10445,75 +10445,36 @@ declare interface ScenarioClockProps {
     pace?: number;
 }
 
-export declare interface ScenarioControlEvent {
-    id: string;
-    status: ScenarioEventStatus;
-    /** What happens: the line that is spoken, the file that arrives. */
-    what: string;
-    /** Who says or sends it. Leave out for something nobody in the scene does. */
-    who?: string;
-    /** When it is expected, in milliseconds on the scenario's clock. Leave out while it waits for something. */
-    atMs?: number;
-    /** What it waits for when it has no time: "Once the team list is opened". */
-    waitsFor?: string;
-    /** Only the facilitator sets it off, so it reads "Your cue" when it is due. */
-    cue?: boolean;
-    /** The scenario counts on it: the reason field says that skipping it stays on the record. */
-    required?: boolean;
-}
+export declare function ScenarioDesk({ feed, hands, emptyWords, ask, checks, end, state, elapsedMs, totalMs, pace, onLetIn, onNotNow, onAnyoneElse, onAsked, onHoldAll, onReleaseAll, 'aria-label': label, className, 'data-testid': testId, feedTestId, }: ScenarioDeskProps): JSX.Element;
 
-export declare interface ScenarioControlFact {
-    id: string;
-    /** Who knows it. Facts are grouped by holder, in the order the holders first appear. */
-    holder: {
+export declare interface ScenarioDeskProps extends ScenarioClockProps, Pick<TeamQueueProps, 'onLetIn' | 'onNotNow' | 'onAnyoneElse'> {
+    /** What the person has done, the newest first. */
+    feed: readonly SessionFeedItem[];
+    /** Who of the team wants to speak, the next one first. */
+    hands: readonly TeamQueueHand[];
+    /** Said while nobody of the team wants to speak. Default "Nobody is waiting". */
+    emptyWords?: string;
+    /** What the facilitator asks next themselves, and the round's minute for it. */
+    ask?: {
         id: string;
-        name: string;
-        role?: string; /** The address of their picture. */
-        portrait?: string;
+        text: string;
+        minute: number;
     };
-    text: string;
-    /** What someone would ask about to hear it: "team size", "budget". Searched, and shown above the text. */
-    topics?: readonly string[];
-    said?: boolean;
-}
-
-export declare function ScenarioControls({ events, facts, state, elapsedMs, totalMs, pace, visibleEvents, onFire, onHold, onRelease, onSkip, onHoldAll, onReleaseAll, onSayFact, onDeflect, 'aria-label': label, className, 'data-testid': testId, }: ScenarioControlsProps): JSX.Element;
-
-export declare interface ScenarioControlsProps extends ScenarioClockProps {
-    /** Every event, in any order: due first, then by time, then those that wait for something. */
-    events: readonly ScenarioControlEvent[];
-    facts?: readonly ScenarioControlFact[];
-    /** How many coming events show before "Show more". Default 4. */
-    visibleEvents?: number;
-    onFire?: (eventId: string) => Act;
-    onHold?: (eventId: string) => Act;
-    onRelease?: (eventId: string) => Act;
-    onSkip?: (eventId: string, reason: string) => Act;
+    /** They asked it. */
+    onAsked?: (id: string) => Act;
+    /** What the person should be seen to do. Leave out for a round that has no such list. */
+    checks?: readonly CheckResult[];
     onHoldAll?: () => Act;
     onReleaseAll?: () => Act;
-    onSayFact?: (factId: string) => Act;
-    /** The person was asked for something that is no fact here, and says so. A "Doesn't know" beside each holder's name. */
-    onDeflect?: (holderId: string) => Act;
-    /** Accessible name of the panel. Default "Scenario controls". */
+    /** At the end of the clock's row: ending the round. */
+    end?: ReactNode;
+    /** Accessible name. Default "The round". */
     'aria-label'?: string;
     className?: string;
     'data-testid'?: string;
-}
-
-export declare function ScenarioDesk({ events, facts, feed, checks, end, state, elapsedMs, totalMs, pace, onFire, onHold, onRelease, onSkip, onHoldAll, onReleaseAll, onSayFact, onDeflect, 'aria-label': label, className, 'data-testid': testId, feedTestId, }: ScenarioDeskProps): JSX.Element;
-
-export declare interface ScenarioDeskProps extends Omit<ScenarioControlsProps, 'visibleEvents'> {
-    /** What the person has done, the newest first. */
-    feed: readonly SessionFeedItem[];
-    /** What they should be seen to do. Leave out for a round that has no such list. */
-    checks?: readonly CheckResult[];
-    /** At the end of the clock's row: ending the round. */
-    end?: ReactNode;
     /** `data-testid` of the feed. Default `<data-testid>-feed`. */
     feedTestId?: string;
 }
-
-export declare type ScenarioEventStatus = 'pending' | 'due' | 'held' | 'fired' | 'skipped';
 
 export declare function ScopeHeader(props: ScopeHeaderProps): JSX.Element;
 
@@ -11266,14 +11227,6 @@ export declare interface SessionFeedItem {
     reply?: {
         from: SessionFeedPerson;
         text: string;
-    };
-    /** An answer that is ready and that nobody has given. */
-    offer?: {
-        from: SessionFeedPerson;
-        text: string;
-        label?: string;
-        onTake: () => Act;
-        testId?: string;
     };
 }
 
@@ -13213,6 +13166,34 @@ export declare interface TaskStripProps {
     'data-testid'?: string;
 }
 
+export declare function TeamQueue({ hands, onLetIn, onNotNow, onAnyoneElse, empty, className, 'data-testid': testId }: TeamQueueProps): JSX.Element;
+
+export declare interface TeamQueueHand {
+    id: string;
+    name: string;
+    role?: string;
+    /** The address of their picture. */
+    portrait?: string;
+    /** What they will say. Three lines are shown. */
+    words: ReactNode;
+    /** Why they want to say it, in one line: "Planned for minute 12". */
+    why: string;
+}
+
+export declare interface TeamQueueProps {
+    /** The first one has the card. */
+    hands: readonly TeamQueueHand[];
+    /** Has the words said. A promise that is rejected with an Error has its message shown on the card. */
+    onLetIn?: (id: string) => Act;
+    onNotNow?: (id: string) => Act;
+    /** Asks whether somebody has something to add. */
+    onAnyoneElse?: () => Act;
+    /** Said in place of the card while nobody wants to speak. Default "Nobody is waiting". */
+    empty?: string;
+    className?: string;
+    'data-testid'?: string;
+}
+
 export declare function TechnicalDetails({ text, label, hideLabel, defaultOpen, className, testId, }: TechnicalDetailsProps): JSX.Element | null;
 
 export declare interface TechnicalDetailsProps {
@@ -14423,20 +14404,24 @@ export declare interface Visitor {
     pictureUrl?: string;
 }
 
-export declare function VisitorCard({ visitor, reason, onLetIn, onLater, laterTitle, points, onSteer, steerMax, onThank, elsewhere, persistKey, topInset, defaultPosition, className, 'data-testid': testId, }: VisitorCardProps): JSX.Element;
+export declare function VisitorCard({ visitor, reason, wants, onLetIn, onLater, laterTitle, laterLabel, points, onSteer, steerMax, onThank, elsewhere, persistKey, topInset, defaultPosition, className, 'data-testid': testId, }: VisitorCardProps): JSX.Element;
 
 export declare interface VisitorCardProps extends Pick<VisitorDeskProps, 'points' | 'onSteer' | 'steerMax' | 'onThank'>, Pick<FloatingPanelProps, 'persistKey' | 'topInset' | 'defaultPosition'> {
     /** Who it is about, and whether they wait or are in. Null: nobody, and no card. */
     visitor: (Visitor & {
         state: 'waiting' | 'in';
     }) | null;
-    /** Why they want to join, in one line. */
+    /** Why they want to join, or the words they want to say: three lines at most. */
     reason?: string;
+    /** What somebody waiting wants. Default "wants to join". */
+    wants?: string;
     onLetIn?: () => Act;
     /** They ask again after a while. */
     onLater?: () => Act;
     /** What Later does, as its tooltip: "Asks again in 2 minutes". */
     laterTitle?: string;
+    /** Default "Later". */
+    laterLabel?: string;
     /** What the card has is on the page in front already (the run sheet's own row): it is not drawn, and somebody waiting is still said. */
     elsewhere?: boolean;
     className?: string;

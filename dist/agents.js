@@ -6,7 +6,7 @@ import { t as p } from "./MarkdownView-CpZ2kT83.js";
 import { t as m } from "./Input-CGBClXJ7.js";
 import { t as h } from "./DropdownMenu-CpYIiVGN.js";
 import { t as g } from "./Spinner-Ty671vKo.js";
-import { n as _ } from "./Avatar-U_oPf63F.js";
+import { n as _ } from "./Avatar-D1UY_ikG.js";
 import { t as v } from "./Textarea-6NQcyoDM.js";
 import { c as y, i as b, s as x } from "./EstimateRow-DkxwJXLD.js";
 /* empty css               */

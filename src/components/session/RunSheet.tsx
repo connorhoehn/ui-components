@@ -2,9 +2,9 @@
 // opens to what the visitor has to raise, each with a mark once it was; while they are in, it also has the line to steer them and Thank them
 // (`VisitorDesk`). A row can carry figures in place of a person (a release: caught, missed, lost).
 //
-// Controlled, like `ScenarioControls`: nothing moves until new props say so, a callback that returns a promise holds its control until it
+// Controlled: nothing moves until new props say so, a callback that returns a promise holds its control until it
 // settles, and one rejected with an Error has its message shown on the row. A callback left out removes its control, so the same sheet is
-// what everybody else on the panel reads. For events without stages use `ScenarioControls`.
+// what everybody else on the panel reads. For a round without stages use `ScenarioDesk`.
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { cn } from '../../lib/cn';

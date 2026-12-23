@@ -278,14 +278,14 @@ export function AvatarGroup({
           src={person.src}
           imagePosition={person.imagePosition}
           size={size}
-          className="border-2 border-white"
+          className="border-2 border-surface"
           style={{ marginLeft: index > 0 ? overlap : 0 }}
         />
       ))}
       {overflow > 0 && (
         <div
           data-ui-text="avatar"
-          className="inline-flex items-center justify-center rounded-full flex-shrink-0 font-semibold select-none bg-surface-emphasis text-text-secondary border-2 border-white"
+          className="inline-flex items-center justify-center rounded-full flex-shrink-0 font-semibold select-none bg-surface-emphasis text-text-secondary border-2 border-surface"
           style={{
             width: size,
             height: size,

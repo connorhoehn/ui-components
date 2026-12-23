@@ -20,6 +20,13 @@ describe('VisitorCard', () => {
     expect(screen.getByTestId('visitor-card-said')).toHaveTextContent('Arun Pillai, Tester, wants to join.');
   });
 
+  it('can be about somebody who is there and wants to speak, with what they will say', () => {
+    render(<VisitorCard visitor={{ ...arun, state: 'waiting' }} wants="wants to speak" reason="It threw away a real email." onLetIn={() => undefined} onLater={() => undefined} laterLabel="Not now" />);
+    expect(screen.getByTestId('visitor-card-said')).toHaveTextContent('Arun Pillai, Tester, wants to speak. It threw away a real email.');
+    expect(screen.getByTestId('visitor-card')).toHaveTextContent('wants to speak · Tester');
+    expect(screen.getByRole('button', { name: 'Not now, Arun' })).toHaveTextContent('Not now');
+  });
+
   it('holds its buttons until the answer, and says why it was turned down', async () => {
     let refuse: (e: Error) => void = () => undefined;
     const onLetIn = vi.fn(() => new Promise<void>((_, no) => { refuse = no; }));

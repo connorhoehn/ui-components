@@ -1,3 +1,13 @@
+## 2.578.0
+
+The team's queue: in a scripted round, whoever wants to speak raises a hand, and the interviewer sees one at a time.
+
+- **`TeamQueue`**: the first hand on a card, with the face, the words they will say and why, **Let in** and **Not now**; the others as small faces; "Anyone else?" beside it. The card's place keeps its height. A hand that goes up is said once to a screen reader, and the keyboard stays at the card's place when a card leaves.
+- **`ScenarioDesk`** (changed): `hands`, `onLetIn`, `onNotNow`, `onAnyoneElse` and `emptyWords` are the queue, above the checks; `ask` and `onAsked` are the next question the facilitator asks themselves. It takes no `events`, `facts`, `onFire`, `onHold`, `onRelease`, `onSkip`, `onSayFact` or `onDeflect` any more. In one column the team comes first.
+- **`VisitorCard`** `wants` ("wants to speak") and `laterLabel` ("Not now"): the same hand as a floating card over another page. `reason` has up to three lines, and what they want stands before their role, which is what a narrow card cuts.
+- **Removed: `ScenarioControls`** with `ScenarioControlEvent`, `ScenarioControlFact` and `ScenarioEventStatus`, and **`SessionFeed`**'s `offer`. Nothing is chosen from a list of prepared answers any more.
+- `AvatarGroup`: the ring around each face has the surface's colour, also in the dark theme.
+
 ## 2.577.0
 
 Working with a computer in front of somebody: a coding agent beside an editor, a shell on any page, and what the person who watches sees.

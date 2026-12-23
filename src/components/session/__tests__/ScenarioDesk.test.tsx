@@ -1,76 +1,115 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { ScenarioDesk, type ScenarioDeskProps } from '../ScenarioDesk';
-import { matchingFacts } from '../ScenarioAnswers';
-import type { ScenarioControlFact } from '../ScenarioControls';
 import { SessionFeed, type SessionFeedItem } from '../SessionFeed';
 
 const MIN = 60_000;
-const marek = { id: 'marek', name: 'Marek Dunn', role: 'Wrote it' };
-const renata = { id: 'renata', name: 'Renata Costa', role: 'Does the bills' };
-const FACTS: ScenarioControlFact[] = [
-  { id: 'spaces', holder: marek, topics: ['two spaces', 'broken lines'], text: 'A line can have two spaces in a row.' },
-  { id: 'paid', holder: renata, topics: ['money', 'rejected'], text: 'We send the broken lines back, word for word.' },
-  { id: 'sample', holder: marek, topics: ['sample'], text: 'I made the sample by hand.' },
-  { id: 'friday', holder: marek, topics: ['splitter'], text: 'I wrote it on a Friday.', said: true },
-  { id: 'server', holder: renata, topics: ['server'], text: 'It runs at night.' },
-];
 const line = (id: string, over: Partial<SessionFeedItem> = {}): SessionFeedItem => ({ id, atMs: 4 * MIN, icon: null, what: `did ${id}`, ...over });
 
 function setup(props: Partial<ScenarioDeskProps> = {}) {
-  const calls = { onFire: vi.fn(), onHold: vi.fn(), onRelease: vi.fn(), onSkip: vi.fn(), onHoldAll: vi.fn(), onReleaseAll: vi.fn(), onSayFact: vi.fn(), onDeflect: vi.fn() };
-  render(<ScenarioDesk
-    events={[
-      { id: 'late', status: 'pending', what: 'Shows the bill', who: 'Renata Costa', atMs: 20 * MIN },
-      { id: 'soon', status: 'pending', what: 'Asks where it is slow', who: 'Marek Dunn', atMs: 10 * MIN },
-    ]}
-    facts={FACTS} feed={[line('b'), line('a')]} elapsedMs={8 * MIN} totalMs={40 * MIN} data-testid="desk" {...calls} {...props}
-  />);
-  return calls;
+  const calls = { onLetIn: vi.fn(), onNotNow: vi.fn(), onAnyoneElse: vi.fn(), onAsked: vi.fn(), onHoldAll: vi.fn(), onReleaseAll: vi.fn() };
+  const all: ScenarioDeskProps = {
+    feed: [line('b'), line('a')], elapsedMs: 8 * MIN, totalMs: 40 * MIN, 'data-testid': 'desk',
+    hands: [{ id: 'event:hi', name: 'Marek Dunn', words: 'So where is it slow?', why: 'Planned for minute 8' }],
+    ask: { id: 'assumed', text: 'What did you assume?', minute: 30 }, ...calls, ...props,
+  };
+  const view = render(<ScenarioDesk {...all} />);
+  return { ...calls, update: (next: Partial<ScenarioDeskProps>) => view.rerender(<ScenarioDesk {...all} {...next} />) };
 }
 
 describe('ScenarioDesk', () => {
-  it('shows the next event alone, with its acts in words, and the later ones behind a button', () => {
+  it('has the team’s queue, whose acts are the host’s', () => {
     const calls = setup();
-    const next = screen.getByRole('list', { name: 'Next' });
-    expect(within(next).getAllByRole('listitem')).toHaveLength(1);
-    expect(next).toHaveTextContent('in 2:00');
-    fireEvent.click(screen.getByTestId('desk-event-soon-fire'));
-    fireEvent.click(screen.getByTestId('desk-event-soon-hold'));
-    expect([calls.onFire.mock.calls, calls.onHold.mock.calls]).toEqual([[['soon']], [['soon']]]);
-    fireEvent.click(screen.getByRole('button', { name: '1 more' }));
-    expect(screen.getByTestId('desk-event-late')).toBeInTheDocument();
+    expect(screen.getByTestId('desk-team-card')).toHaveTextContent('So where is it slow?');
+    fireEvent.click(screen.getByTestId('desk-team-let-in'));
+    fireEvent.click(screen.getByTestId('desk-team-not-now'));
+    fireEvent.click(screen.getByTestId('desk-team-anyone'));
+    expect([calls.onLetIn.mock.calls, calls.onNotNow.mock.calls, calls.onAnyoneElse.mock.calls.length]).toEqual([[['event:hi']], [['event:hi']], 1]);
   });
 
-  it('keeps the prepared answers out of sight, and opens on a few of them without the words that lead to them', () => {
-    const calls = setup();
-    expect(screen.queryByTestId('desk-fact-spaces')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Answer for a teammate' }));
-    const answers = screen.getByTestId('desk-answers');
-    expect(within(answers).getAllByRole('listitem')).toHaveLength(4);
-    expect(answers).not.toHaveTextContent('two spaces, broken');
-    fireEvent.change(screen.getByRole('textbox', { name: 'Search the prepared answers' }), { target: { value: 'is the money right' } });
-    fireEvent.click(screen.getByTestId('desk-fact-paid-say'));
-    fireEvent.click(screen.getByRole('button', { name: 'Marek Dunn doesn’t know' }));
-    expect([calls.onSayFact.mock.calls, calls.onDeflect.mock.calls]).toEqual([[['paid']], [['marek']]]);
+  it('says what to say while nobody waits', () => {
+    const { update } = setup({ hands: [] });
+    expect(screen.getByTestId('desk-team-empty')).toHaveTextContent('Nobody is waiting');
+    update({ hands: [], emptyWords: 'Nobody has anything to add' });
+    expect(screen.getByTestId('desk-team-empty')).toHaveTextContent('Nobody has anything to add');
   });
 
-  it('has nothing to press for somebody who watches, and nothing to come once it is over', () => {
-    setup({ onFire: undefined, onHold: undefined, onSkip: undefined, onRelease: undefined, onHoldAll: undefined, onReleaseAll: undefined, onSayFact: undefined, onDeflect: undefined });
-    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['1 more']);
+  it('has the next thing to ask, with its minute until it has come, and the keyboard stays when it was asked', () => {
+    const { onAsked, update } = setup();
+    const ask = screen.getByTestId('desk-ask');
+    expect(ask).toHaveTextContent(/Minute 30.*What did you assume\?/);
+    expect(screen.queryByText('Time to ask: What did you assume?')).toBeNull();
+    update({ elapsedMs: 30 * MIN });
+    expect(ask).toHaveTextContent(/Now.*What did you assume\?/);
+    expect(screen.getByText('Time to ask: What did you assume?')).toBeInTheDocument();
+    const asked = screen.getByRole('button', { name: 'Mark as asked: What did you assume?' });
+    asked.focus();
+    fireEvent.click(asked);
+    expect(onAsked).toHaveBeenCalledWith('assumed');
+    update({ ask: undefined });
+    expect(screen.queryByTestId('desk-ask')).toBeNull();
+    expect(screen.getByRole('group', { name: 'Next' })).toHaveFocus();
+  });
+
+  it('has a whole minute for a question that comes some time after another', () => {
+    setup({ ask: { id: 'next', text: 'What would you check?', minute: 43.27 } });
+    expect(screen.getByTestId('desk-ask')).toHaveTextContent('Minute 44');
+  });
+
+  it('says under the question why it was turned down', async () => {
+    setup({ onAsked: () => Promise.reject(new Error('It has already happened.')) });
+    await act(async () => { fireEvent.click(screen.getByTestId('desk-asked')); });
+    expect(screen.getByTestId('desk-ask')).toHaveTextContent('It has already happened.');
+  });
+
+  it('has nothing to press for somebody who watches, and no queue once it is over', () => {
+    const { update } = setup({ onLetIn: undefined, onNotNow: undefined, onAnyoneElse: undefined, onAsked: undefined, onHoldAll: undefined, onReleaseAll: undefined });
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
+    expect(screen.getByTestId('desk-team-card')).toBeInTheDocument();
+    update({ state: 'ended' });
+    expect(screen.queryByTestId('desk-team')).toBeNull();
+    expect(screen.queryByTestId('desk-ask')).toBeNull();
+    expect(screen.getByRole('log', { name: 'What happened' })).toBeInTheDocument();
   });
 
   it('counts the checks as done, missed and still open', () => {
     setup({ state: 'ended', checks: [{ id: 'x', state: 'passed', name: 'Keeps a dump', value: '4:10' }, { id: 'y', state: 'failed', name: 'Measures first' }, { id: 'z', state: 'waiting', name: 'Tests pass' }] });
     expect(screen.getByTestId('desk-checks-summary')).toHaveTextContent('1 missed, 1 done, 1 still open');
-    expect(screen.queryByRole('list', { name: 'Next' })).toBeNull();
   });
 });
 
-describe('matchingFacts', () => {
-  it('puts the most words first, and leaves out what lacks one when something has them all', () => {
-    expect(matchingFacts(FACTS, 'broken lines').map((f) => f.id)).toEqual(['spaces', 'paid']);
-    expect(matchingFacts(FACTS, 'who gets the rejected lines?').map((f) => f.id)[0]).toBe('paid');
-    expect(matchingFacts(FACTS, 'zebra')).toEqual([]);
+describe('ScenarioDesk clock', () => {
+  beforeEach(() => { vi.useFakeTimers({ now: 1_000_000 }); });
+  afterEach(() => { vi.useRealTimers(); });
+  const clock = () => screen.getByTestId('desk-clock').textContent;
+
+  it('counts on from the host\'s value at the scenario\'s pace', () => {
+    const { update } = setup({ elapsedMs: 10 * MIN, pace: 2 });
+    expect(clock()).toBe('10:0030:00 left');
+    act(() => { vi.advanceTimersByTime(30_000); });
+    expect(clock()).toBe('11:0029:00 left');
+    update({ elapsedMs: 20 * MIN, pace: 1 });
+    expect(clock()).toBe('20:0020:00 left');
+  });
+
+  it('stands still on hold, and says how far over it is', () => {
+    const { onHoldAll, onReleaseAll, update } = setup({ elapsedMs: 10 * MIN, state: 'held' });
+    act(() => { vi.advanceTimersByTime(30_000); });
+    expect(clock()).toBe('10:0030:00 left');
+    fireEvent.click(screen.getByRole('button', { name: 'Release all' }));
+    update({ elapsedMs: 41 * MIN, state: 'running' });
+    expect(clock()).toBe('41:001:00 over');
+    fireEvent.click(screen.getByRole('button', { name: 'Hold all' }));
+    expect([onReleaseAll.mock.calls.length, onHoldAll.mock.calls.length]).toEqual([1, 1]);
+  });
+
+  it('holds its button until the host answers', async () => {
+    let answer: () => void = () => undefined;
+    setup({ onHoldAll: () => new Promise<void>((done) => { answer = done; }) });
+    const hold = screen.getByRole('button', { name: 'Hold all' });
+    fireEvent.click(hold);
+    expect(hold).toBeDisabled();
+    await act(async () => answer());
+    expect(hold).toBeEnabled();
   });
 });
 
@@ -78,22 +117,10 @@ describe('SessionFeed', () => {
   it('gives a line its end, its count and its answer', () => {
     render(<SessionFeed aria-label="Now" items={[
       line('test', { what: 'cargo test', code: true, state: 'failed', detail: 'running 4 tests', times: 3, mark: 'gdb' }),
-      line('ask', { what: 'Is it paid?', reply: { from: renata, text: 'Every line.' } }),
+      line('ask', { what: 'Is it paid?', reply: { from: { name: 'Renata Costa' }, text: 'Every line.' } }),
     ]} />);
     const [test, ask] = screen.getAllByTestId('session-feed-item');
     expect(test).toHaveTextContent(/cargo test.*gdb.*×3.*running 4 tests.*Failed/);
     expect(ask).toHaveTextContent('Renata Costa Every line.');
-  });
-
-  it('has an offered answer said once, and says why when it could not be', async () => {
-    let refuse = (_: Error) => {};
-    const onTake = vi.fn(() => new Promise<void>((_, reject) => { refuse = reject; }));
-    render(<SessionFeed aria-label="Now" items={[line('ask', { offer: { from: marek, text: 'By hand.', onTake } })]} />);
-    const say = screen.getByRole('button', { name: 'Say it: By hand.' });
-    fireEvent.click(say);
-    expect(say).toBeDisabled();
-    await act(async () => refuse(new Error('The round is on hold.')));
-    expect(screen.getByRole('alert')).toHaveTextContent('The round is on hold.');
-    expect(onTake).toHaveBeenCalledTimes(1);
   });
 });

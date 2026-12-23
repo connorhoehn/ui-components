@@ -76,6 +76,19 @@ describe('RunSheet', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Say why.');
   });
 
+  it('skips nothing without a reason, and Escape keeps the visit and gives the focus back to Skip', () => {
+    const { onSkip } = setup([testing()]);
+    fireEvent.click(screen.getByTestId('run-sheet-row-testing-toggle'));
+    fireEvent.click(screen.getByRole('button', { name: 'Skip Arun' }));
+    const reason = screen.getByRole('textbox', { name: 'Why skip: Arun Pillai' });
+    expect(reason).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Skip it' })).toBeDisabled();
+    fireEvent.submit(reason.closest('form')!);
+    fireEvent.keyDown(reason, { key: 'Escape' });
+    expect(onSkip).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Skip Arun' })).toHaveFocus();
+  });
+
   it('presses the row’s one button, and has none once the round is over', () => {
     const onPress = vi.fn();
     const meet: RunSheetRow = { id: 'meet', title: 'Meet the team', state: 'now', action: { label: 'Introduce the team', onPress } };

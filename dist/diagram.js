@@ -7,14 +7,14 @@ import { t as s } from "./Select-DGn3dXvf.js";
 import { t as c } from "./Textarea-6NQcyoDM.js";
 import { t as l } from "./Checkbox-qDm0neAX.js";
 import { t as u } from "./formatBytes-05ivRSJY.js";
-import { a as d, c as f, n as p, o as m, r as h, s as g, t as ee } from "./camera-DWdBstgZ.js";
+import { a as d, c as f, n as p, o as m, r as h, s as g, t as ee } from "./camera-hv1UeVcU.js";
 import { Suspense as _, createElement as v, lazy as y, useCallback as b, useEffect as te, useMemo as ne, useRef as re, useState as x } from "react";
 import { Fragment as ie, jsx as S, jsxs as C } from "react/jsx-runtime";
 import { Extension as w } from "@tiptap/core";
 import { NodeSelection as ae, Plugin as oe, PluginKey as se, TextSelection as ce } from "@tiptap/pm/state";
 import { createRoot as le } from "react-dom/client";
 //#region src/components/diagram/CollaborativeExcalidraw.tsx
-var ue = y(() => import("./ExcalidrawCanvas-CcDdMOj-.js"));
+var ue = y(() => import("./ExcalidrawCanvas-CLiyWCJc.js"));
 function de({ label: e }) {
 	return /* @__PURE__ */ S("div", {
 		"data-testid": "diagram-loading",

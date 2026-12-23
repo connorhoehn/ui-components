@@ -1,4 +1,4 @@
-// What the two pages that run a scenario share (`ScenarioControls`, `RunSheet`): its clock, why a press was turned down, and the reason
+// What the two pages that run a scenario share (`ScenarioDesk`, `RunSheet`): its clock, why a press was turned down, and the reason
 // for a skip, asked where the press was.
 
 import { useEffect, useId, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';

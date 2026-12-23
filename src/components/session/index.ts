@@ -1,17 +1,11 @@
-// A run or a rehearsal, live and afterwards: the facilitator's controls while
-// a scripted scenario plays, and the readable record of any session's log.
-export { ScenarioControls } from './ScenarioControls';
-export type {
-  ScenarioControlsProps,
-  ScenarioControlEvent,
-  ScenarioControlFact,
-  ScenarioEventStatus,
-} from './ScenarioControls';
-// The same round while somebody works in it: what they do as it happens, what has been seen of them, and what comes next.
+// A scripted round while somebody works in it: what they do as it happens, who of the team wants to speak, and what has been seen of them.
 export { ScenarioDesk } from './ScenarioDesk';
 export type { ScenarioDeskProps } from './ScenarioDesk';
+export { TeamQueue } from './TeamQueue';
+export type { TeamQueueProps, TeamQueueHand } from './TeamQueue';
 export { SessionFeed } from './SessionFeed';
 export type { SessionFeedProps, SessionFeedItem, SessionFeedPerson } from './SessionFeed';
+// The readable record of any session's log, afterwards.
 export { SessionTimeline } from './SessionTimeline';
 export type {
   SessionTimelineProps,
