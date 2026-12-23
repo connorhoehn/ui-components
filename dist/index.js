@@ -117,8 +117,8 @@ import { n as dm } from "./useComputeProjects-ZSazDRet.js";
 import { n as fm, t as pm } from "./QuoteBlock-BsQl79Me.js";
 import { t as mm } from "./formatBytes-05ivRSJY.js";
 import { t as hm } from "./ReactionsOverlay-p6VZEr4D.js";
-import { B as gm, C as _m, D as vm, E as ym, F as bm, I as xm, L as Sm, M as Cm, N as wm, O as Tm, P as Em, R as Dm, S as Om, T as km, V as Am, _ as jm, a as Mm, b as Nm, c as Pm, d as Fm, f as Im, g as Lm, h as Rm, i as zm, j as Bm, l as Vm, m as Hm, n as Um, o as Wm, p as Gm, r as Km, s as qm, t as Jm, u as Ym, v as Xm, w as Zm, x as Qm, y as $m, z as eh } from "./renderers-SXv7ecjR.js";
-import { $ as th, An as nh, C as rh, Cn as ih, Dn as ah, En as oh, G as sh, Gt as ch, K as lh, Ln as uh, Mn as dh, N as fh, Nn as ph, Pn as mh, Rn as hh, S as gh, Tn as _h, W as vh, Wn as yh, _n as bh, a as xh, b as Sh, bn as Ch, ct as wh, dn as Th, et as Eh, f as Dh, fn as Oh, gn as kh, i as Ah, it as jh, j as Mh, jn as Nh, kn as Ph, l as Fh, m as Ih, mn as Lh, n as Rh, p as zh, pn as Bh, r as Vh, rt as Hh, st as Uh, t as Wh, vn as Gh, wn as Kh, x as qh, xn as Jh, yn as Yh, zn as Xh } from "./ProposedEditStrip-pFe5XqUg.js";
+import { B as gm, C as _m, D as vm, E as ym, F as bm, I as xm, L as Sm, M as Cm, N as wm, O as Tm, P as Em, R as Dm, S as Om, T as km, V as Am, _ as jm, a as Mm, b as Nm, c as Pm, d as Fm, f as Im, g as Lm, h as Rm, i as zm, j as Bm, l as Vm, m as Hm, n as Um, o as Wm, p as Gm, r as Km, s as qm, t as Jm, u as Ym, v as Xm, w as Zm, x as Qm, y as $m, z as eh } from "./renderers-D4cKmxUO.js";
+import { $ as th, An as nh, C as rh, Cn as ih, Dn as ah, En as oh, G as sh, Gt as ch, K as lh, Ln as uh, Mn as dh, N as fh, Nn as ph, Pn as mh, Rn as hh, S as gh, Tn as _h, W as vh, Wn as yh, _n as bh, a as xh, b as Sh, bn as Ch, ct as wh, dn as Th, et as Eh, f as Dh, fn as Oh, gn as kh, i as Ah, it as jh, j as Mh, jn as Nh, kn as Ph, l as Fh, m as Ih, mn as Lh, n as Rh, p as zh, pn as Bh, r as Vh, rt as Hh, st as Uh, t as Wh, vn as Gh, wn as Kh, x as qh, xn as Jh, yn as Yh, zn as Xh } from "./ProposedEditStrip-C5Y6quCD.js";
 import { n as Zh, r as Qh, t as $h } from "./EventStreamContext-CLzG8O5_.js";
 import { B as eg, G as tg, I as ng, K as rg, L as ig, O as ag, a as og, b as sg, c as cg, d as lg, i as ug, l as dg, n as fg, o as pg, p as mg, r as hg, s as gg, t as _g, v as vg, z as yg } from "./JsonPathInput-R7uXjxH2.js";
 import { n as bg, t as xg } from "./ObservabilityContext-DpoDrm3T.js";
@@ -355,7 +355,7 @@ function PC() {
 }
 //#endregion
 //#region src/components/layout/AppLayout.tsx
-var FC = uC(() => import("./DocumentEditorPage-wgjpYMe-.js").then((e) => e.n));
+var FC = uC(() => import("./DocumentEditorPage-FoBqL0EY.js").then((e) => e.n));
 function IC({ notifications: e, onDismiss: t, onClick: n }) {
 	if (e.length === 0) return null;
 	let r = (e) => (e.type === "mention" || e.type === "assignment") && !!e.sectionId;

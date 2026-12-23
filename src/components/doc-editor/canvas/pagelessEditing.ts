@@ -7,7 +7,7 @@
 // wrapper, which is no place for a caret: the next letter typed was lost, and the caret came back in the first cell. So that
 // click is answered here, with the cell of the row it is level with.
 
-import { TextSelection } from '@tiptap/pm/state';
+import type { Selection } from '@tiptap/pm/state';
 import type { EditorProps, EditorView } from '@tiptap/pm/view';
 
 /** What the caret keeps under and over it while somebody types: two lines above, four below. */
@@ -39,7 +39,10 @@ function mousedown(view: EditorView, event: MouseEvent): boolean {
   if (!found) return false;
   event.preventDefault();
   view.focus();
-  view.dispatch(view.state.tr.setSelection(TextSelection.near(view.state.doc.resolve(found.pos))));
+  // `near` comes from the selection the editor holds: importing the class would load `@tiptap/pm`, an optional peer, with
+  // the package's main entry.
+  const selections = view.state.selection.constructor as typeof Selection;
+  view.dispatch(view.state.tr.setSelection(selections.near(view.state.doc.resolve(found.pos))));
   return true;
 }
 

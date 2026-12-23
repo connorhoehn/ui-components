@@ -30,7 +30,7 @@ import { t as ee } from "./ReactionsOverlay-p6VZEr4D.js";
 import { d as R, n as z, t as B, u as te } from "./ConversationSurface-DgbiDf6Q.js";
 import { A as ne, F as V, Y as re, _ as ie, i as ae, it as oe, j as se, k as ce, n as le, nt as ue, ot as de, s as fe, t as pe, x as H, y as me } from "./BreakoutRoomsPanel-BkX3svet.js";
 import { t as he } from "./useActiveSpeaker-BGKJU3Lb.js";
-import { c as ge, o as _e, s as ve } from "./useDocumentImageUpload-BmatdLL8.js";
+import { c as ge, o as _e, s as ve } from "./useDocumentImageUpload-DtJxzcS7.js";
 import { Component as ye, createContext as be, createElement as xe, useCallback as U, useContext as Se, useEffect as W, useId as Ce, useMemo as G, useRef as K, useState as q } from "react";
 import { Fragment as J, jsx as Y, jsxs as X } from "react/jsx-runtime";
 import * as we from "yjs";

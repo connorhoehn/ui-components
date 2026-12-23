@@ -32,7 +32,7 @@ import { n as I } from "./NumberInput-BPsqjYDZ.js";
 import { t as oe } from "./ThinkingDots-Ck8weegX.js";
 import { t as L } from "./PresenceAvatars-Bart4N1g.js";
 import { t as se } from "./useMeasuredWidth-BjgtXU_R.js";
-import { G as ce, U as le } from "./renderers-SXv7ecjR.js";
+import { G as ce, U as le } from "./renderers-D4cKmxUO.js";
 import { a as ue } from "./composerSendError-CxACdYzX.js";
 import { i as de, t as fe } from "./FloatingComposerDock-B-lhBOPM.js";
 import { Suspense as pe, forwardRef as me, lazy as he, useCallback as R, useEffect as z, useId as ge, useImperativeHandle as _e, useMemo as ve, useRef as B, useState as V } from "react";
@@ -2434,7 +2434,7 @@ function jr({ items: e, selectedId: t, readOnly: n = !1, onSelect: i, onMove: a,
 }
 //#endregion
 //#region src/components/doc-editor/presentation/Filmstrip.tsx
-var Mr = he(() => import("./SortableSlideList-BDtHWkNp.js"));
+var Mr = he(() => import("./SortableSlideList-Bp2sXhAl.js"));
 function Nr(e, t) {
 	if (e) return Array.from(e.querySelectorAll("[data-slide-id]")).find((e) => e.dataset.slideId === t);
 }

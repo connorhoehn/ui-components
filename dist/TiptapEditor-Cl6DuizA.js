@@ -10,9 +10,8 @@ import m from "@tiptap/extension-placeholder";
 import h from "@tiptap/extension-collaboration";
 import { absolutePositionToRelativePosition as g, relativePositionToAbsolutePosition as _, ySyncPluginKey as v } from "@tiptap/y-tiptap";
 import { Extension as y } from "@tiptap/core";
-import { TextSelection as b } from "@tiptap/pm/state";
 //#region src/components/doc-editor/EditorToolbar.tsx
-var x = [
+var b = [
 	{
 		label: "B",
 		action: (e) => {
@@ -105,10 +104,10 @@ var x = [
 		isActive: () => !1
 	}
 ];
-function S({ editor: t }) {
+function x({ editor: t }) {
 	return t ? /* @__PURE__ */ o("div", {
 		className: e("flex flex-wrap gap-1 px-2 py-1.5 border-b border-border bg-surface-panel rounded-t-lg"),
-		children: x.map((n) => {
+		children: b.map((n) => {
 			let r = n.isActive(t);
 			return /* @__PURE__ */ o("button", {
 				"data-ui-part": "",
@@ -123,29 +122,29 @@ function S({ editor: t }) {
 }
 //#endregion
 //#region src/components/doc-editor/canvasLineSpacing.ts
-var C = [
+var S = [
 	"1",
 	"1.5",
 	"2"
-], w = {
+], C = {
 	1: "Single",
 	"1.5": "1.5",
 	2: "Double"
 };
+function w(e) {
+	return typeof e == "string" && S.includes(e);
+}
 function T(e) {
-	return typeof e == "string" && C.includes(e);
+	return w(e) ? e : null;
 }
 function E(e) {
-	return T(e) ? e : null;
-}
-function D(e) {
-	let t = E(e);
+	let t = T(e);
 	return !t || t === "1" ? {} : {
 		"data-line-spacing": t,
 		style: `line-height: calc(var(--doc-line, 1.5em) * ${t})`
 	};
 }
-var O = y.create({
+var D = y.create({
 	name: "canvasLineSpacing",
 	addOptions() {
 		return { types: ["paragraph"] };
@@ -155,28 +154,28 @@ var O = y.create({
 			types: this.options.types,
 			attributes: { lineSpacing: {
 				default: null,
-				parseHTML: (e) => E(e.getAttribute("data-line-spacing")),
-				renderHTML: (e) => D(e.lineSpacing)
+				parseHTML: (e) => T(e.getAttribute("data-line-spacing")),
+				renderHTML: (e) => E(e.lineSpacing)
 			} }
 		}];
 	},
 	addCommands() {
 		return {
-			setLineSpacing: (e) => ({ commands: t }) => T(e) ? e === "1" ? t.unsetLineSpacing() : this.options.types.map((n) => t.updateAttributes(n, { lineSpacing: e })).some(Boolean) : !1,
+			setLineSpacing: (e) => ({ commands: t }) => w(e) ? e === "1" ? t.unsetLineSpacing() : this.options.types.map((n) => t.updateAttributes(n, { lineSpacing: e })).some(Boolean) : !1,
 			unsetLineSpacing: () => ({ commands: e }) => this.options.types.map((t) => e.resetAttributes(t, "lineSpacing")).some(Boolean)
 		};
 	}
-}), k = [
+}), O = [
 	"disc",
 	"circle",
 	"square"
-], A = [
+], k = [
 	"decimal",
 	"lower-alpha",
 	"upper-alpha",
 	"lower-roman",
 	"upper-roman"
-], j = ["tiered-bullets", "outline"], M = {
+], A = ["tiered-bullets", "outline"], j = {
 	disc: "● Filled circle",
 	circle: "○ Hollow circle",
 	square: "■ Square",
@@ -187,27 +186,27 @@ var O = y.create({
 	"upper-roman": "I. II. III.",
 	"tiered-bullets": "● ○ ■  Bullets by level",
 	outline: "1. a. i.  Outline by level"
-}, N = [
+}, M = [
+	...O,
 	...k,
-	...A,
-	...j
+	...A
 ];
+function N(e) {
+	return typeof e == "string" && M.includes(e) ? e : null;
+}
 function P(e) {
-	return typeof e == "string" && N.includes(e) ? e : null;
+	return O.includes(e) || e === "tiered-bullets" ? "bulletList" : "orderedList";
 }
-function F(e) {
-	return k.includes(e) || e === "tiered-bullets" ? "bulletList" : "orderedList";
-}
-var I = y.create({
+var F = y.create({
 	name: "canvasListStyle",
 	addGlobalAttributes() {
 		return [{
 			types: ["bulletList", "orderedList"],
 			attributes: { listStyle: {
 				default: null,
-				parseHTML: (e) => P(e.getAttribute("data-list-style")),
+				parseHTML: (e) => N(e.getAttribute("data-list-style")),
 				renderHTML: (e) => {
-					let t = P(e.listStyle);
+					let t = N(e.listStyle);
 					return t ? { "data-list-style": t } : {};
 				}
 			} }
@@ -215,18 +214,18 @@ var I = y.create({
 	},
 	addCommands() {
 		return { setListStyle: (e) => ({ chain: t, editor: n }) => {
-			if (!P(e)) return !1;
-			let r = F(e), i = t();
+			if (!N(e)) return !1;
+			let r = P(e), i = t();
 			return n.isActive(r) || (r === "bulletList" ? i.toggleBulletList() : i.toggleOrderedList()), i.updateAttributes(r, { listStyle: e }).run();
 		} };
 	}
-}), L = {
+}), I = {
 	top: 48,
 	bottom: 104,
 	left: 0,
 	right: 0
 };
-function R(e, { x: t, y: n }) {
+function L(e, { x: t, y: n }) {
 	for (let r of e.querySelectorAll(":scope > .tableWrapper > table, :scope > table")) {
 		let e = r.getBoundingClientRect();
 		if (n < e.top || n > e.bottom || t >= e.left && t <= e.right) continue;
@@ -240,22 +239,25 @@ function R(e, { x: t, y: n }) {
 	}
 	return null;
 }
-function z(e, t) {
+function R(e, t) {
 	if (t.button !== 0 || t.shiftKey || !e.editable) return !1;
-	let n = R(e.dom, {
+	let n = L(e.dom, {
 		x: t.clientX,
 		y: t.clientY
 	}), r = n && e.posAtCoords(n);
-	return r ? (t.preventDefault(), e.focus(), e.dispatch(e.state.tr.setSelection(b.near(e.state.doc.resolve(r.pos)))), !0) : !1;
+	if (!r) return !1;
+	t.preventDefault(), e.focus();
+	let i = e.state.selection.constructor;
+	return e.dispatch(e.state.tr.setSelection(i.near(e.state.doc.resolve(r.pos)))), !0;
 }
-var B = {
-	scrollThreshold: L,
-	scrollMargin: L,
-	handleDOMEvents: { mousedown: z }
+var z = {
+	scrollThreshold: I,
+	scrollMargin: I,
+	handleDOMEvents: { mousedown: R }
 };
 //#endregion
 //#region src/components/doc-editor/TiptapEditor.tsx
-function V(e, t, n) {
+function B(e, t, n) {
 	try {
 		if (t < 0 || t > e.state.doc.content.size) return null;
 		let r = e.coordsAtPos(t), i = (n || e.dom).getBoundingClientRect();
@@ -268,10 +270,10 @@ function V(e, t, n) {
 		return null;
 	}
 }
-function H({ cursors: e, editorView: t, containerEl: n }) {
+function V({ cursors: e, editorView: t, containerEl: n }) {
 	return t ? /* @__PURE__ */ o(a, { children: e.map((e) => {
 		if (e.head == null) return null;
-		let r = V(t, e.head, n);
+		let r = B(t, e.head, n);
 		if (!r) return null;
 		let i = e.name.split(" ").map((e) => e[0] ?? "").join("").toUpperCase().slice(0, 2) || e.name.slice(0, 2).toUpperCase(), a = [];
 		if (e.anchor != null && e.anchor !== e.head) {
@@ -279,15 +281,15 @@ function H({ cursors: e, editorView: t, containerEl: n }) {
 			try {
 				let s = t.dom, c = getComputedStyle(s), l = Number.parseFloat(c.paddingLeft) || 0, u = s.offsetWidth - (Number.parseFloat(c.paddingRight) || 0), d = r;
 				for (; d <= i;) {
-					let s = V(t, d, n);
+					let s = B(t, d, n);
 					if (!s) break;
 					let c = d, f = s.top;
 					for (let e = d + 1; e <= i; e++) {
-						let r = V(t, e, n);
+						let r = B(t, e, n);
 						if (!r || Math.abs(r.top - f) > 2) break;
 						c = e;
 					}
-					let p = V(t, c, n);
+					let p = B(t, c, n);
 					if (p) {
 						let t = d === r ? s.left : l, n = c === i ? p.left + 4 : u;
 						a.push(/* @__PURE__ */ o("div", {
@@ -345,7 +347,7 @@ function H({ cursors: e, editorView: t, containerEl: n }) {
 		}, e.clientId);
 	}) }) : null;
 }
-function U({ fragment: a, ydoc: y, provider: b, user: x, editable: C = !0, placeholder: w = "Start typing...", sectionId: T, onUpdateCursorInfo: E, extensions: D, chrome: k = "card", pageless: A = !1, hideToolbar: j = !1, onEditorReady: M }) {
+function H({ fragment: a, ydoc: y, provider: b, user: S, editable: C = !0, placeholder: w = "Start typing...", sectionId: T, onUpdateCursorInfo: E, extensions: O, chrome: k = "card", pageless: A = !1, hideToolbar: j = !1, onEditorReady: M }) {
 	let N = r(() => [
 		d.configure({
 			history: !1,
@@ -354,42 +356,42 @@ function U({ fragment: a, ydoc: y, provider: b, user: x, editable: C = !0, place
 		f,
 		p.configure({ nested: !0 }),
 		m.configure({ placeholder: w }),
-		O,
-		I,
+		D,
+		F,
 		h.configure({
 			document: y,
 			fragment: a
 		}),
-		...D ?? []
+		...O ?? []
 	], [
 		y,
 		a,
-		D
+		O
 	]), P = u({
 		extensions: N,
 		editable: C,
-		...A ? { editorProps: B } : {}
+		...A ? { editorProps: z } : {}
 	}, [N]);
 	n(() => {
 		!P || P.isDestroyed || P.isEditable !== C && P.setEditable(C);
 	}, [P, C]);
-	let [F, L] = i([]), [R, z] = i(null);
+	let [I, L] = i([]), [R, B] = i(null);
 	n(() => {
-		if (E) E(x.name, x.color);
+		if (E) E(S.name, S.color);
 		else if (b?.awareness) {
 			let e = b.awareness.getLocalState()?.user || {};
 			b.awareness.setLocalStateField("user", {
 				...e,
-				name: x.name,
-				color: x.color
+				name: S.name,
+				color: S.color
 			});
 		}
 	}, [
 		b,
-		x,
+		S,
 		E
 	]);
-	let V = t(() => {
+	let H = t(() => {
 		if (!b?.awareness || !P?.view) return;
 		let e = b.awareness.getStates(), t = b.awareness.clientID, n = [];
 		e.forEach((e, r) => {
@@ -436,21 +438,21 @@ function U({ fragment: a, ydoc: y, provider: b, user: x, editable: C = !0, place
 		T
 	]), n(() => {
 		if (!b?.awareness) return;
-		let e = () => V();
+		let e = () => H();
 		return b.awareness.on("change", e), () => {
 			b.awareness.off("change", e);
 		};
-	}, [b, V]);
+	}, [b, H]);
 	let U = k === "none";
 	return n(() => {
 		M?.(P);
 	}, [P]), /* @__PURE__ */ s("div", {
 		className: e(!U && C ? "border border-border rounded-lg overflow-hidden relative" : "relative"),
-		children: [C && !j && /* @__PURE__ */ o(S, { editor: P }), /* @__PURE__ */ s("div", {
-			ref: z,
+		children: [C && !j && /* @__PURE__ */ o(x, { editor: P }), /* @__PURE__ */ s("div", {
+			ref: B,
 			className: e("relative", U ? "leading-relaxed" : "px-4 py-3 text-sm leading-relaxed text-text-primary"),
-			children: [/* @__PURE__ */ o(l, { editor: P }), /* @__PURE__ */ o(H, {
-				cursors: F,
+			children: [/* @__PURE__ */ o(l, { editor: P }), /* @__PURE__ */ o(V, {
+				cursors: I,
 				editorView: P?.view,
 				containerEl: R
 			})]
@@ -458,4 +460,4 @@ function U({ fragment: a, ydoc: y, provider: b, user: x, editable: C = !0, place
 	});
 }
 //#endregion
-export { j as a, P as c, w as d, T as f, S as h, M as i, O as l, E as m, k as n, A as o, D as p, I as r, F as s, U as t, C as u };
+export { A as a, N as c, C as d, w as f, x as h, j as i, D as l, T as m, O as n, k as o, E as p, F as r, P as s, H as t, S as u };
