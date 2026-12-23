@@ -25,11 +25,13 @@ export type CodingAgentStepState = 'running' | 'done' | 'refused' | 'failed' | '
 // ── The calls ────────────────────────────────────────────────────────────────
 
 const ESCAPE_CUT = /(?<!\\)(?:\\\\)*\\(?:u[0-9a-fA-F]{0,3})?$/;
-const FIELD = /"((?:[^"\\]|\\.)*)"\s*:\s*(?:"((?:[^"\\]|\\.)*)(?:"|$)|(-?\d+(?:\.\d+)?|true|false|null)(?=\s*[,}]))/gs;
+const FILE_FIELDS = ['path', 'file_path', 'file'];
+const FIELD = /"((?:[^"\\]|\\.)*)"\s*:\s*(?:"((?:[^"\\]|\\.)*)("|$)|(-?\d+(?:\.\d+)?|true|false|null)(?=\s*[,}]))/gs;
 
 /**
  * A call's arguments while they are still arriving: `{"path":"src/App.tsx","content":"import {` gives both fields, the
- * second as far as it has come. Strings, numbers and booleans at the top level only.
+ * second as far as it has come. The name of a file is left out until all of it is here, or half a name would look like another
+ * file. Strings, numbers and booleans at the top level only.
  */
 export function partialToolArgs(args: string): Record<string, unknown> {
   try {
@@ -37,7 +39,8 @@ export function partialToolArgs(args: string): Record<string, unknown> {
     return whole !== null && typeof whole === 'object' && !Array.isArray(whole) ? (whole as Record<string, unknown>) : {};
   } catch { /* not all of it is here */ }
   const found: Record<string, unknown> = {};
-  for (const [, name, text, plain] of args.replace(ESCAPE_CUT, (cut) => cut.replace(/\\(?:u[0-9a-fA-F]{0,3})?$/, '')).matchAll(FIELD)) {
+  for (const [, name, text, end, plain] of args.replace(ESCAPE_CUT, (cut) => cut.replace(/\\(?:u[0-9a-fA-F]{0,3})?$/, '')).matchAll(FIELD)) {
+    if (end === '' && FILE_FIELDS.includes(name!)) continue;
     try { found[JSON.parse(`"${name}"`) as string] = plain === undefined ? JSON.parse(`"${text}"`) : JSON.parse(plain); } catch { /* half a character */ }
   }
   return found;
@@ -55,7 +58,7 @@ const resultText = ({ result }: AgUiToolCall): string | undefined => (typeof res
  */
 export function describeCodingStep(call: AgUiToolCall): CodingAgentStep | undefined {
   const args = partialToolArgs(call.args);
-  const file = textIn(args, 'path', 'file_path', 'file');
+  const file = textIn(args, ...FILE_FIELDS);
   switch (call.name) {
     case 'list_files': case 'Glob': case 'LS':
       return { kind: 'look', what: 'the list of files' };

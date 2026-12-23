@@ -13,7 +13,7 @@ describe('partialToolArgs', () => {
     const whole = JSON.stringify({ path: 'src/A "b".ts', content: 'one\n\ttwo \\ é "x"', timeoutSeconds: 30, all: true });
     for (let n = 0; n <= whole.length; n += 1) {
       const { path, content } = partialToolArgs(whole.slice(0, n)) as { path?: string; content?: string };
-      if (path !== undefined) expect('src/A "b".ts'.startsWith(path)).toBe(true);
+      if (path !== undefined) expect(path).toBe('src/A "b".ts');
       if (content !== undefined) expect('one\n\ttwo \\ é "x"'.startsWith(content)).toBe(true);
     }
     expect(partialToolArgs(whole)).toEqual(JSON.parse(whole));
