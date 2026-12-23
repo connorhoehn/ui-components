@@ -141,10 +141,19 @@ export function CodingAgentPanel({
   const flow = useRef<HTMLDivElement>(null);
   const following = useRef(true);
   const [away, setAway] = useState(false);
-  const toEnd = () => { const el = flow.current; if (el) el.scrollTop = el.scrollHeight; };
+  const box = useRef('');
+  const sizeOf = (el: HTMLElement) => `${el.clientWidth} ${el.clientHeight}`;
+  const toEnd = () => {
+    const el = flow.current;
+    if (!el) return;
+    box.current = sizeOf(el);
+    el.scrollTop = el.scrollHeight;
+  };
   const onScroll = () => {
     const el = flow.current;
     if (!el) return;
+    // A panel that got narrower has longer text and is no longer at its end, and nobody scrolled.
+    if (following.current && sizeOf(el) !== box.current) return toEnd();
     following.current = el.scrollHeight - el.scrollTop - el.clientHeight < FOLLOW_WITHIN;
     setAway(!following.current);
   };
