@@ -214,6 +214,25 @@ describe('ShellTerminal socket ownership', () => {
   });
 });
 
+describe('ShellTerminal without a ComputeProvider', () => {
+  it('connects to the address its host gives, and asks for a new one each time', async () => {
+    const ref = createRef<ShellTerminalHandle>();
+    let asked = 0;
+    render(<ShellTerminal ref={ref} sessionId="round" getUrl={async () => ({ url: `wss://shop.test/shell?ticket=${++asked}` })} fontSize={15} chrome={false} />);
+    act(() => ref.current!.connect());
+    await waitFor(() => expect(sockets.map((s) => s.url)).toEqual(['wss://shop.test/shell?ticket=1']));
+    act(() => ref.current!.connect());
+    await waitFor(() => expect(sockets.map((s) => s.url)).toEqual(['wss://shop.test/shell?ticket=1', 'wss://shop.test/shell?ticket=2']));
+    expect(sockets[0]!.closed).toBe(true);
+  });
+
+  it('says what is missing when it has neither', () => {
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    expect(() => render(<ShellTerminal sessionId="round" />)).toThrow('ShellTerminal needs a <ComputeProvider> above it, or `getUrl`');
+    quiet.mockRestore();
+  });
+});
+
 describe('ShellTerminal code surface marker (2.441.3)', () => {
   // The DOM audit exempts xterm's hidden input helper only inside this marker;
   // without it the helper textarea measures as a 16px monospace form control.

@@ -1,3 +1,7 @@
+## Unreleased
+
+- **`ShellTerminal` `getUrl`** (`/compute`): a terminal for any host whose socket speaks the shell protocol, without a `ComputeProvider`; asked for a new address at every connection. **`fontSize`**, 12 by default.
+
 ## 2.576.0
 
 A room where people work: the call floats, the assistant is one round, and people of a simulated team come in and go.

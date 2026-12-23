@@ -31,7 +31,7 @@ import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
 import { cn } from '../../../lib/cn';
 import RisingParticles from '../../shared/RisingParticles';
-import { useCompute } from '../context/ComputeContext';
+import { useComputeOptional } from '../context/ComputeContext';
 import { SHELL_STATUS, statusOf } from '../lib/status';
 import {
   DETACH_BYTE,
@@ -103,6 +103,13 @@ export interface ShellTerminalProps {
   chrome?: boolean;
   /** Fill the parent rather than using a fixed height. */
   fillHeight?: boolean;
+  /**
+   * Where to connect, asked anew for every connection. With it the terminal needs no `ComputeProvider`: any host whose socket speaks the
+   * shell protocol will do (`lib/shellProtocol.ts`), and `sessionId` is only this terminal's name.
+   */
+  getUrl?: () => Promise<{ url: string; shellId?: string }>;
+  /** Size of the type in px. 12 fits a grid of shells; a shell that is the page wants 14 or more. */
+  fontSize?: number;
   /** Connect on mount rather than waiting for a click. */
   autoConnect?: boolean;
   /** `sawOutput` is true when bytes arriving triggered the call. */
@@ -182,6 +189,8 @@ export const ShellTerminal = forwardRef<ShellTerminalHandle, ShellTerminalProps>
     height = 460,
     chrome = true,
     fillHeight = false,
+    getUrl,
+    fontSize = 12,
     autoConnect = false,
     onStatus,
     background,
@@ -189,7 +198,9 @@ export const ShellTerminal = forwardRef<ShellTerminalHandle, ShellTerminalProps>
   },
   ref,
 ) {
-  const { client, computers } = useCompute();
+  const compute = useComputeOptional();
+  if (!compute && !getUrl) throw new Error('ShellTerminal needs a <ComputeProvider> above it, or `getUrl`');
+  const client = compute?.client;
 
   const hostRef = useRef<HTMLDivElement>(null);
 
@@ -228,6 +239,8 @@ export const ShellTerminal = forwardRef<ShellTerminalHandle, ShellTerminalProps>
   onExitRef.current = onExit;
   const onStatusRef = useRef(onStatus);
   onStatusRef.current = onStatus;
+  const getUrlRef = useRef(getUrl);
+  getUrlRef.current = getUrl;
 
   const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const retriesRef = useRef(0);
@@ -255,7 +268,7 @@ export const ShellTerminal = forwardRef<ShellTerminalHandle, ShellTerminalProps>
 
     let url: string;
     try {
-      const minted = await client.getShellUrl(sessionId, shellIdRef.current);
+      const minted = await (getUrlRef.current?.() ?? client!.getShellUrl(sessionId, shellIdRef.current));
       url = minted.url;
       if (minted.shellId) shellIdRef.current = minted.shellId;
     } catch (err) {
@@ -381,7 +394,7 @@ export const ShellTerminal = forwardRef<ShellTerminalHandle, ShellTerminalProps>
     const term = new Terminal({
       convertEol: false,
       cursorBlink: true,
-      fontSize: 12,
+      fontSize,
       fontFamily: '"Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace',
       theme: themePalette(background, hostRef.current),
       scrollback: 5_000,
@@ -450,6 +463,12 @@ export const ShellTerminal = forwardRef<ShellTerminalHandle, ShellTerminalProps>
   }, []);
 
   useEffect(() => {
+    if (!termRef.current || termRef.current.options.fontSize === fontSize) return;
+    termRef.current.options.fontSize = fontSize;
+    fitRef.current?.fit();
+  }, [fontSize]);
+
+  useEffect(() => {
     // A pane the lab just opened should already be connecting. Guarded on
     // phase so a deliberate detach is not immediately undone.
     if (autoConnect && phase === 'idle') void connect();
@@ -488,8 +507,8 @@ export const ShellTerminal = forwardRef<ShellTerminalHandle, ShellTerminalProps>
   const live = phase === 'live';
   // The box this shell is attached to, as the registry has it. Absent (a lab
   // provider that lists no fleet), nothing is claimed — no backdrop.
-  const working = statusOf(computers.find((c) => c.sessionId === sessionId)) === 'running'
-    && !!computers.find((c) => c.sessionId === sessionId);
+  const computer = compute?.computers.find((c) => c.sessionId === sessionId);
+  const working = !!computer && statusOf(computer) === 'running';
   const meta = SHELL_STATUS[live ? 'ready' : phase === 'error' ? 'error' : phase === 'detached' || phase === 'closed' ? 'detached' : 'connecting'];
 
   return (
