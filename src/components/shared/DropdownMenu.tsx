@@ -155,7 +155,7 @@ export interface DropdownMenuProps {
    */
   zIndex?: number;
   sections: DropdownMenuSection[];
-  /** The menu opened or closed, for a host with something else over the same place. Since 2.573.0. */
+  /** The menu opened or closed, for a host with something else over the same place. Since 2.576.0. */
   onOpenChange?: (open: boolean) => void;
   /** Optional className for the dropdown panel. */
   className?: string;

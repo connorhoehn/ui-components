@@ -115,7 +115,7 @@ export interface CallTileRowProps {
    * a PiP — and nobody is collapsed into `+N`. `tileWidth`, `tileHeight`,
    * `overflow` and `maxVisible` are ignored.
    *
-   * `column` (since 2.573.0): a few tiles one under the other on nothing, to
+   * `column` (since 2.576.0): a few tiles one under the other on nothing, to
    * stand over a page (`CallDock fit="column"`): the people of `shownIds` in
    * that order, then a `+N` for the rest. Everybody's media stays mounted and
    * plays, and no tile is moved in the page when the order changes.

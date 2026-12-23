@@ -478,7 +478,7 @@ export interface CanvasDocumentViewProps {
    */
   paginate?: boolean;
   /**
-   * The document without paper (since NEXT): one white surface to every edge, no sheet, shadow, page breaks or ruler, for a
+   * The document without paper (since 2.576.0): one white surface to every edge, no sheet, shadow, page breaks or ruler, for a
    * view that gives its whole room to the writing. The text is one centred column that takes the room there is up to 60rem
    * (`--doc-column` to change it), all but small margins in a narrower view; tables and pictures may fill it. The empty space
    * beside and below the text belongs to the document: a click there puts the caret at the nearest place, and the page scrolls

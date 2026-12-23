@@ -148,7 +148,7 @@ describe('ranges and places', () => {
     expect(scrollToShow(geometry, scroll, { row: 2, col: 0 }).top).toBe(64);
   });
 
-  it('keeps the columns it is asked to keep, and only the first where they would take too much of the grid (2.573.0)', () => {
+  it('keeps the columns it is asked to keep, and only the first where they would take too much of the grid (2.576.0)', () => {
     const wide = geometryOf(TEAM_COLUMNS, { ownWidths: {}, touch: false, gridWidth: 1400, frozenColumns: 2 });
     expect(wide.frozenCount).toBe(2);
     expect(wide.frozen).toBe(wide.edges[2]);

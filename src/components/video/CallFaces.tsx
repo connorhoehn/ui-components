@@ -27,11 +27,11 @@ export interface CallFace {
   /** The picture without a camera. Absent: the initials. */
   pictureUrl?: string;
   speaking?: boolean;
-  /** What they are here: in the tooltip, and beside the name while they arrive. Since 2.573.0. */
+  /** What they are here: in the tooltip, and beside the name while they arrive. Since 2.576.0. */
   role?: string;
   /**
    * They are played, and come and go: a small mark on the picture, "Simulated" in the name, and for a few seconds after one of them comes
-   * in their name and role under the picture. Since 2.573.0.
+   * in their name and role under the picture. Since 2.576.0.
    */
   simulated?: boolean;
   /** A blue ring and what it means ("Talking to Milo"), over the speaking ring. */
@@ -49,7 +49,7 @@ export interface CallFacesProps {
   onOpen?: () => void;
   /** The button's name and tooltip. Default "Show the call". */
   openLabel?: string;
-  /** False while something else says who has just come in (their first words, in a bubble under the same face). Default true. Since 2.573.0. */
+  /** False while something else says who has just come in (their first words, in a bubble under the same face). Default true. Since 2.576.0. */
   arrivals?: boolean;
   className?: string;
   'data-testid'?: string;

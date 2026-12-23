@@ -11,7 +11,7 @@ import { cn } from '../../lib/cn';
 export interface AssistantMarkProps {
   /** The glyph inside the square. Default: the bot glyph. */
   icon?: ReactNode;
-  /** Edge length in px. Default 20, the chat row's avatar size. 40 and 64 (since 2.573.0) stand on their own and among people's pictures. */
+  /** Edge length in px. Default 20, the chat row's avatar size. 40 and 64 (since 2.576.0) stand on their own and among people's pictures. */
   size?: 16 | 20 | 24 | 32 | 40 | 64;
   /** Spoken name; omit when the author's name is printed beside the mark. */
   label?: string;

@@ -42,7 +42,7 @@ export interface RailNavListItem {
   current?: boolean;
   /** Muted number at the item's right edge. Absent draws none; 0 shows "0". */
   count?: number;
-  /** A mark at the item's right edge, before the count (a `Chip` "New"). Since 2.573.0. */
+  /** A mark at the item's right edge, before the count (a `Chip` "New"). Since 2.576.0. */
   badge?: ReactNode;
   /** A glyph before the label. */
   icon?: ReactNode;

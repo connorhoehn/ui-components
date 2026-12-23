@@ -18,7 +18,7 @@ export interface AppShellProps {
    * pinned rather than derived from the tallest control in it. Every offset
    * below (the sidebar's top, the body's minimum height) reads that one
    * number, so a taller control can never move the anchors. Left out or
-   * `null` (since 2.573.0): no header row, and the page starts at the
+   * `null` (since 2.576.0): no header row, and the page starts at the
    * window's top (a full-window tool that draws one row of its own).
    */
   header?: ReactNode;

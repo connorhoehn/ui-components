@@ -144,7 +144,7 @@ export interface HuddleBarProps {
   /**
    * The viewer's own picture (a muted video), shown over the camera control
    * while it is pointed at or focused, for a page that leaves the viewer out of
-   * the call's tiles. Since 2.573.0.
+   * the call's tiles. Since 2.576.0.
    */
   selfView?: ReactNode;
   /**

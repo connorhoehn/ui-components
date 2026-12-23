@@ -633,7 +633,7 @@ describe('FloatingPanel — header actions and minimise (2.541.0)', () => {
   });
 });
 
-describe('FloatingPanel bare (2.573.0)', () => {
+describe('FloatingPanel bare (2.576.0)', () => {
   it('is only its content under the page\'s top row, moves by itself, and hidden stays mounted without a pill', () => {
     const { rerender } = render(<FloatingPanel open bare topInset={44} defaultPosition="top-right" title="The call"><i data-testid="panel-child" /></FloatingPanel>);
     const panel = screen.getByRole('group', { name: /^The call/ });

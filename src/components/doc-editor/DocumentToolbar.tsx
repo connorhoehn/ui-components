@@ -93,7 +93,7 @@ export interface DocumentToolbarProps {
    * no typefaces, colours, alignment, tables or images. Those still exist
    * (the full page has them), they are just not what a reading pane is for.
    *
-   * `slim` (since NEXT) is the full bar on one 40px row, for a page that gives its height to the writing: the small control
+   * `slim` (since 2.576.0) is the full bar on one 40px row, for a page that gives its height to the writing: the small control
    * size, pickers with no box around them, and the hairline under the row is part of the 40px. Everything sits on the row while
    * it fits, and what does not is behind ⋯. The font and size pickers show what the text at the caret is really set in
    * ("Arial", "12") instead of "Default" and "Size".

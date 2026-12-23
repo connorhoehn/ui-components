@@ -61,23 +61,23 @@ export interface FloatingPanelProps {
    * The content on its own over the page: no header, no surface, no border, no
    * snapping. The whole of it is the handle (drag it, or move it with the arrow
    * keys), and `minimized` hides it without a pill, still mounted, so media in
-   * it keeps playing: the host shows the way back. Since 2.573.0.
+   * it keeps playing: the host shows the way back. Since 2.576.0.
    */
   bare?: boolean;
-  /** What the page keeps for itself at its top, in px: no panel stands or is dragged over it. Since 2.573.0. */
+  /** What the page keeps for itself at its top, in px: no panel stands or is dragged over it. Since 2.576.0. */
   topInset?: number;
   /**
    * The part of the page the panel lives in: its anchors are that element's corners, and it is never dragged out of it (over a
    * footer, a pane beside it). Followed as it changes size, and looked up again when the function is another one, so keep it
-   * stable. Default: the window. Since 2.573.0.
+   * stable. Default: the window. Since 2.576.0.
    */
   within?: () => Element | null;
   /**
    * With `bare`: the content is a control of its own (one round button). A press that does not move is the control's, and one that does
-   * drags; the control takes the focus, and the arrow keys on it move the panel. Since 2.573.0.
+   * drags; the control takes the focus, and the arrow keys on it move the panel. Since 2.576.0.
    */
   pressable?: boolean;
-  /** Fires as a drag begins, so the host can close what hangs from the panel. Since 2.573.0. */
+  /** Fires as a drag begins, so the host can close what hangs from the panel. Since 2.576.0. */
   onDragStart?: () => void;
   children: ReactNode;
   /** Viewport-relative initial anchor when no persisted position exists.

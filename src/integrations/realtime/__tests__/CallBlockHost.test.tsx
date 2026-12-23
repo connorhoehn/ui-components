@@ -464,7 +464,7 @@ describe('CallBlockHost meeting seams (2.477.0)', () => {
     expect(screen.getByTestId('call-block-pane').querySelector('[data-testid="shell-call-media"]')!.className).not.toContain('flex-1');
   });
 
-  it('CallBlock fit="column" shows four and +N, the faces the same four, and everybody stays mounted (2.573.0)', async () => {
+  it('CallBlock fit="column" shows four and +N, the faces the same four, and everybody stays mounted (2.576.0)', async () => {
     const heard = (speaks?: string) => ['leah', 'omar', 'priya', 'sam', 'tess', 'uma'].map((id) => ({ id, name: id.toUpperCase(), isSpeaking: id === speaks }));
     function GroupPage({ voices }: { voices: ReturnType<typeof heard> }) {
       gated.useCallBlock('orgiq:initiative:p-auth', { enabled: false, bind: { title: 'Huddle' } });

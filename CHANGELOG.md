@@ -1,3 +1,30 @@
+## Unreleased (2.576.0)
+
+A room where people work: the call floats, the assistant is one round, and people of a simulated team come in and go.
+
+Room:
+
+- **`FloatingAssistant`**: a call's assistant as one round, draggable button over the page, with a popover of requests and the hold-to-talk control, and a ring for its state.
+- **`CallFaces`** and **`useCallSelfView`**: the call as a few small faces in a title row, with a name and a role as somebody arrives (`arrivals`). Also in `createCallBlockHost`.
+- **`SpeechBubble`**: what somebody just said, beside their face; `side="above"`, `whole`, `role`, never nearer than 16 px to the window's edges.
+- **`CallTileRow` `variant="column"`**, **`CallDock`** and **`CallBlock`** `fit="column"` with `shownIds`: a few tiles over a page, the rest as a count.
+- **A simulated person** is marked "Simulated" in every tile. A small tile shows a portrait whole.
+- **`FloatingPanel`**: `bare`, `topInset`, `within` (stays in one part of the page and follows it), `pressable`, `onDragStart`.
+- **`HuddleBar` `selfView`**, **`PeopleGrid`** with a speaking ring, a state and an action per person, **`RailNavList`** item `badge`, **`AssistantMark`** sizes 40 and 64, **`AppShell`** without a header, **`SheetGrid`** and **`SharedSheet`** `frozenColumns`, **`DropdownMenu`** `onOpenChange`.
+
+Session:
+
+- **`RunSheet`**, **`VisitorCard`**, **`VisitorDesk`**, **`ReleaseControl`**, **`CheckpointList`**: running a session in which people wait to be let in, and work is released in versions.
+
+Document and frame:
+
+- **`CanvasDocumentView`** and **`CanvasDocumentPane`** `pageless`, `--doc-column`; **`TiptapEditor`** `pageless`; **`DocumentToolbar`** `density="slim"`; **`EmbeddedToolFrame`** `titleRow={false}`.
+
+Whiteboard:
+
+- **`CollaborativeExcalidraw`**: `drawingStyle`, `toolbar`, `--diagram-toolbar-end`, `place`, `keepInView`, `topRight={false}`, `followFit="contain"`; a double click writes a part's name; `traffic` runs on a part's own lines.
+- **`CheckResults`**: checks as a list of passed and failed, one line each. **`SystemPartIcon`**, **`SYSTEM_PART_STROKES`**. **`CanvasPaneLayout`** `foldable={false}`.
+
 ## 2.575.0
 
 A coordinator to type to, and a look at what its agents make.

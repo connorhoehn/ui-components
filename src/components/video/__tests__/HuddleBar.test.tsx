@@ -292,7 +292,7 @@ describe('HuddleBar callNoun', () => {
   });
 });
 
-it('the viewer\'s own picture is over the camera control for whoever points at it (2.573.0)', () => {
+it('the viewer\'s own picture is over the camera control for whoever points at it (2.576.0)', () => {
   render(<HuddleBar name="Design" mic={{ on: true, onToggle: () => {} }} camera={{ on: true, onToggle: () => {} }} selfView={<b>me</b>} />);
   const view = screen.getByTestId('huddle-bar-self-view');
   expect(view).toHaveTextContent('me');

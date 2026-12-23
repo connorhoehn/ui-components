@@ -984,7 +984,7 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
    * page that keeps the call in one line: the same few as its tiles show
    * (`seatCall`), then a `+N`, never the viewer. A second, muted view of the
    * call: the one sink stays with whoever claims it. Draws nothing while there
-   * is no call. Since 2.573.0.
+   * is no call. Since 2.576.0.
    */
   function CallFaces({ voices, highlightFor, ...faces }: Omit<CallFacesProps, 'people' | 'rest'> & Pick<CallMediaOutletProps, 'voices' | 'highlightFor'>) {
     const host = useContext(HostContext);
@@ -1009,7 +1009,7 @@ export function createCallBlockHost<M extends CallBlockModules>(rm: M) {
     return <Faces people={people} rest={others.filter((p) => !shown.includes(p.userId)).map((p) => p.displayName)} {...faces} />;
   }
 
-  /** The viewer's own camera, muted, or null while it is off (`HuddleBar` `selfView`). Since 2.573.0. */
+  /** The viewer's own camera, muted, or null while it is off (`HuddleBar` `selfView`). Since 2.576.0. */
   function useCallSelfView(): ReactNode {
     const call = useContext(HostContext)?.call as { call?: { participants: Array<{ isLocal: boolean; cameraOn?: boolean; stream?: MediaStream | null }> } | null } | undefined;
     const me = call?.call?.participants.find((p) => p.isLocal);

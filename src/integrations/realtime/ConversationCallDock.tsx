@@ -124,9 +124,9 @@ export interface ConversationCallDockProps {
   layout?: CallDockProps['layout'];
   /** `layout="grid"`: fluid columns by width (default) or tiles fitted to the block's width and height (`CallDock` `fit`). */
   fit?: CallDockProps['fit'];
-  /** `fit="column"`: who is shown, by place. Since 2.573.0. */
+  /** `fit="column"`: who is shown, by place. Since 2.576.0. */
   shownIds?: CallDockProps['shownIds'];
-  /** Told who is in the call beside the viewer and who of them speaks, whenever that changes. Keep its reference stable. Since 2.573.0. */
+  /** Told who is in the call beside the viewer and who of them speaks, whenever that changes. Keep its reference stable. Since 2.576.0. */
   onHeard?: (people: readonly string[], speaking: readonly string[]) => void;
   className?: string;
   /** The dock's test id; the notice is `<id>-notice`, the settings dialog `<id>-settings`. Default `conversation-call-dock`. */
@@ -140,7 +140,7 @@ export interface CallVoice {
   portraitUrl?: string;
   /** Who they are here, under the name: "Program lead". */
   roleLine?: string;
-  /** They are played, and come and go as the round needs them: "Simulated" on the tile, on the face and in their name. Since 2.573.0. */
+  /** They are played, and come and go as the round needs them: "Simulated" on the tile, on the face and in their name. Since 2.576.0. */
   simulated?: boolean;
   /** Heard now: the tile gets the speaker's ring. */
   isSpeaking?: boolean;

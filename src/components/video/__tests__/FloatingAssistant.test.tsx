@@ -7,7 +7,7 @@ const button = () => screen.getByRole('button', { name: 'Milo' });
 const panel = () => screen.getByTestId('floating-assistant').style;
 const hold = (over = {}) => ({ onStart: vi.fn(), onEnd: vi.fn(), onCancel: vi.fn(), ...over });
 
-describe('FloatingAssistant (2.573.0)', () => {
+describe('FloatingAssistant (2.576.0)', () => {
   beforeEach(() => window.localStorage.clear());
 
   it('is one button until it is pressed, then the options, and choosing one closes them', () => {

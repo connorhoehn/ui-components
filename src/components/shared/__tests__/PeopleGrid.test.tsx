@@ -27,12 +27,12 @@ describe('PeopleGrid', () => {
   });
 });
 
-it('RailNavList draws a badge at the end of an item (2.573.0)', () => {
+it('RailNavList draws a badge at the end of an item (2.576.0)', () => {
   render(<RailNavList items={[{ id: 'a', label: 'Team list', badge: <b>New</b>, onSelect: () => {} }]} />);
   expect(screen.getByRole('button', { name: /Team list/ })).toHaveTextContent('New');
 });
 
-it('AppShell without a header has no header row and no chrome height (2.573.0)', () => {
+it('AppShell without a header has no header row and no chrome height (2.576.0)', () => {
   const { container } = render(<AppShell layout="fill" toastRegion={null}>work</AppShell>);
   expect(screen.queryByTestId('app-shell-header')).toBeNull();
   expect(container.querySelector('[data-chrome-height]')).toHaveAttribute('data-chrome-height', '0');

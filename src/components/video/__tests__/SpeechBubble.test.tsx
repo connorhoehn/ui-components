@@ -5,7 +5,7 @@ import { NO_SLOTS, seatCall } from '../callSlots';
 
 const view = { width: 1440, height: 900 };
 
-describe('SpeechBubble (2.573.0)', () => {
+describe('SpeechBubble (2.576.0)', () => {
   it('stands under a face and inside the window, or beside a tile on the side with the room', () => {
     expect(speechBubblePlace({ left: 1380, top: 8, right: 1408, bottom: 36 }, 'below', 90, view)).toMatchObject({ left: 1104, top: 46 });
     expect(speechBubblePlace({ left: 1280, top: 52, right: 1424, bottom: 133 }, 'beside', 90, view)).toMatchObject({ left: 950, top: 52, tip: { right: -6 } });
@@ -46,7 +46,7 @@ describe('SpeechBubble (2.573.0)', () => {
   });
 });
 
-describe('seatCall (2.573.0)', () => {
+describe('seatCall (2.576.0)', () => {
   const people = ['a', 'b', 'c', 'd', 'e', 'f'];
   it('shows four, and a new speaker takes the place of whoever was quiet the longest', () => {
     let s = seatCall(NO_SLOTS, people, []);

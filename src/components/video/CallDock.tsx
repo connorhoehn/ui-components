@@ -190,7 +190,7 @@ export interface CallDockProps {
    * every earlier release. `contain`: the tiles fit the block's measured
    * width AND height — the column count that gives the largest 16:9 tile
    * with every tile visible and nothing scrolling (`gridFit`), the grid
-   * centred in what is left (`data-fit="contain"`). `column` (since 2.573.0):
+   * centred in what is left (`data-fit="contain"`). `column` (since 2.576.0):
    * the tiles of `shownIds` one under the other at the block's width, on no
    * surface, for a group that floats over a page (`FloatingPanel bare`), and a
    * `+N` for the rest: `data-fit="column"`. A `contain` dock grows to

@@ -26,11 +26,11 @@ export interface PeopleGridPerson {
   src?: string;
   /** Drawn in place of the picture (an `AssistantMark`). */
   mark?: ReactNode;
-  /** Heard now: a ring round the picture, for as long as they introduce themselves. Since 2.573.0. */
+  /** Heard now: a ring round the picture, for as long as they introduce themselves. Since 2.576.0. */
   speaking?: boolean;
-  /** One thing to do with them, under their name: "Ask Arun". Since 2.573.0. */
+  /** One thing to do with them, under their name: "Ask Arun". Since 2.576.0. */
   action?: { label: string; onPress: () => void; disabled?: boolean; title?: string };
-  /** How they are now, in the action's place: "In the room". Since 2.573.0. */
+  /** How they are now, in the action's place: "In the room". Since 2.576.0. */
   state?: string;
 }
 

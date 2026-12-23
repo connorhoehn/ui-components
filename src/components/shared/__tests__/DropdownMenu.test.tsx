@@ -161,7 +161,7 @@ describe('DropdownMenu', () => {
   });
 });
 
-describe('DropdownMenu onOpenChange (2.573.0)', () => {
+describe('DropdownMenu onOpenChange (2.576.0)', () => {
   it('says when it opened and when it closed, and nothing before', () => {
     const onOpenChange = vi.fn();
     render(<DropdownMenu trigger="Ask" sections={[{ items: [{ label: 'Ask Arun', onSelect: () => undefined }] }]} onOpenChange={onOpenChange} />);

@@ -20,7 +20,7 @@ import { T } from '../shared/Text';
 export interface SpeechBubbleProps {
   /** Who says it. */
   name: string;
-  /** What they are, after the name: "Tester". Since 2.573.0. */
+  /** What they are, after the name: "Tester". Since 2.576.0. */
   role?: string;
   /** The words. */
   text: string;

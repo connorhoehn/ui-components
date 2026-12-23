@@ -93,7 +93,7 @@ export interface SheetGridProps {
    * How many columns stay while the rest scrolls sideways (1 to 3, default 1),
    * or how to tell from the columns: an id alone does not say which row it is,
    * so a sheet that starts with one keeps the name beside it too. Fewer stay
-   * where they would take more than 40% of the grid (a phone). Since 2.573.0.
+   * where they would take more than 40% of the grid (a phone). Since 2.576.0.
    */
   frozenColumns?: number | ((columns: readonly SheetColumn[]) => number);
   /** Names the sheet. */

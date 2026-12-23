@@ -80,7 +80,7 @@ export class CallBlockClaims<T> {
   fit = (): CallBlockFit => this.top()?.fit ?? 'width';
   /** The holder's document chips (one stable array per claim). */
   documents = (): readonly CallBlockDocument[] => this.top()?.documents ?? NO_DOCUMENTS;
-  /** The few people shown where there is room for a few, and who of them the dock hears now: one answer for every drawing of the call. Since 2.573.0. */
+  /** The few people shown where there is room for a few, and who of them the dock hears now: one answer for every drawing of the call. Since 2.576.0. */
   seats = (): CallSlots => this.slots;
   hear = (people: readonly string[], speaking: readonly string[]): void => {
     const next = seatCall(this.slots, people, speaking);

@@ -20,7 +20,7 @@ export interface HangoutLayoutParticipant {
   roleLine?: string;
   /** The voice is made by software: the tile says "Generated voice" where a person has their microphone state. */
   generatedVoice?: boolean;
-  /** A simulated person, who comes and goes as the round needs them: marked "Simulated" in place of "Generated voice". Since 2.573.0. */
+  /** A simulated person, who comes and goes as the round needs them: marked "Simulated" in place of "Generated voice". Since 2.576.0. */
   simulated?: boolean;
   /**
    * Speaking now, as the host knows it. For a voice the call's own detection

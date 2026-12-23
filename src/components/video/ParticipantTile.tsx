@@ -18,7 +18,7 @@ export interface ParticipantTileProps {
   roleLine?: string;
   /** The voice is made by software: a "Generated voice" mark in the name badge. */
   generatedVoice?: boolean;
-  /** A simulated person: "Simulated" in the tile's corner, in place of the voice's mark. Since 2.573.0. */
+  /** A simulated person: "Simulated" in the tile's corner, in place of the voice's mark. Since 2.576.0. */
   simulated?: boolean;
   /** Whether to render with a speaking-indicator green border + corner dot. */
   isSpeaking?: boolean;
