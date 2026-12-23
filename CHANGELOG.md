@@ -1,3 +1,7 @@
+## 2.576.1
+
+- **The main entry loads `@tiptap/pm` only with the editor again.** 2.576.0's `pageless` editing imported it up front, so a page that never opens an editor needed the optional package. The click beside a table places the caret as before.
+
 ## 2.576.0
 
 A room where people work: the call floats, the assistant is one round, and people of a simulated team come in and go.

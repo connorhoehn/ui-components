@@ -9,7 +9,7 @@ import { t as y } from "./InlinePopover-DdtJXDV7.js";
 import { t as b } from "./EmptyState-_WDGFWXI.js";
 import { n as ne } from "./RovingToolbar-B_x_AoRy.js";
 import { t as re } from "./useMeasuredWidth-BjgtXU_R.js";
-import { a as x, c as ie, d as S, i as ae, n as oe, o as se, t as ce, u as le } from "./TiptapEditor-B3eouukH.js";
+import { a as x, c as ie, d as S, i as ae, n as oe, o as se, t as ce, u as le } from "./TiptapEditor-Cl6DuizA.js";
 import { createContext as ue, useCallback as C, useContext as w, useEffect as T, useId as de, useLayoutEffect as fe, useMemo as pe, useRef as E, useState as D } from "react";
 import { Fragment as O, jsx as k, jsxs as A } from "react/jsx-runtime";
 import { createPortal as me } from "react-dom";
