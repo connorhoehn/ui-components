@@ -679,7 +679,12 @@ function DockTileImpl({
         </div>
       )}
       {(!p.videoElement || p.cameraOff) && (p.portraitUrl ? (
-        <img src={p.portraitUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        // A square photo cut to a small wide tile is a pair of eyes behind a name: there the photo is the ground, and the whole face stands
+        // small on it, beside the "Simulated" mark and above the name. A tile of 12rem and more has room for the photo itself.
+        <>
+          <img src={p.portraitUrl} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover blur-md brightness-75 @[12rem]:scale-100 @[12rem]:blur-none @[12rem]:brightness-100" />
+          <img src={p.portraitUrl} alt="" className="absolute right-2 top-1.5 size-11 rounded-full object-cover @[12rem]:hidden" data-testid={`${testId}-face`} />
+        </>
       ) : (
         <div className="absolute inset-0 flex items-center justify-center">
           <Avatar
