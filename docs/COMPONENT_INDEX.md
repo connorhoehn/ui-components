@@ -5,7 +5,7 @@
 
 Every component-shaped (PascalCase, runtime) export of `@connorhoehn/ui-components`, grouped by job. Before writing any page or hand-rolling markup, find the component here. Import paths are the ones to use: each names a subpath where one exports the component, because a root import pulls the whole library into a consumer bundle. `AppShell` and `ThemeProvider` are on `/shared`; other layout components (`AppLayout`, `CollapsibleSidebar`) are root-only; there is no `/layout` subpath.
 
-1075 components across 24 entry points; 929 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
+1076 components across 24 entry points; 930 carry a one-line description from their source doc comment. Story ids are Storybook ids (`npm run storybook`, then `?path=/docs/<id>--docs`).
 
 Also read: [`docs/consumer-adoption.md`](consumer-adoption.md) (decision tree and refactors), [`patterns/`](../patterns/README.md), [`skills/ui-page-build/SKILL.md`](../skills/ui-page-build/SKILL.md) (building a page) and [`skills/ui-dom-audit/SKILL.md`](../skills/ui-dom-audit/SKILL.md) (auditing one).
 
@@ -47,6 +47,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | Empty / error / loading | `EmptyState` | `@connorhoehn/ui-components/shared` | `EmptyState`, `ErrorState` and `LoadingState` for whole-region states. | Don't write "No items" paragraphs or spinners by hand. |
 | Form controls | `Input` | `@connorhoehn/ui-components/shared` | Every control comes from `forms/`: `Input`, `Select`, `Textarea`, `NumberInput`, `RadioGroup`, `Checkbox`, `Slider`, `ColorInput`, `Switch`, wrapped in `FormField` for label/help/error. | Never a raw `<input>`/`<select>`. |
 | Chat | `ChatPanel` | `@connorhoehn/ui-components/social` | Message list + composer. With realtime-modules, use `WrappedChatPanel` from `/integrations/realtime-modules`. | Don't hand-roll a message list. |
+| A coding agent beside an editor | `CodingAgentPanel` | `@connorhoehn/ui-components/agents` | Use this when the agent works on files a person has open next to it: the request in a box with its files, the answer over the whole width, one quiet line per tool call (reads folded, a command as a small terminal), "3 files changed" that opens to the diffs, and an input with the open file, the mode and the model. `tone="dark"` beside a dark editor; `describeStep` says what your own tools do; `notice` holds what must be there first. Same conversation as `StreamingChatPanel`. | Not for an agent without files (use `StreamingChatPanel`). |
 | A conversation with an agent | `StreamingChatPanel` | `@connorhoehn/ui-components/agents` | Use this when a person asks an agent and watches it work: streamed text, tool calls with their results, refused and failed calls with the reason, a prompt box. `fill` for a pane; `describeToolCall` words the calls; `aboveComposer` holds what is still needed; without `onSend` it is for someone watching. Feed it from `useAgUiStream`, or `applyAgUiEvent` for a stream or recording of your own. | Not for people talking to each other (use `ChatPanel`). |
 | Who is here | `PresenceAvatars` | `@connorhoehn/ui-components/shared` | Stacked avatars for the people in a room or document. | Don't draw avatar circles by hand (single avatar: `Avatar`). |
 | A scripted scenario, run by a person | `ScenarioControls` | `@connorhoehn/ui-components/shared` | Use this when a facilitator runs planned events live: the next few in order with who, what and when, hold, fire and skip (with a reason, in place), hold all, the clock, and facts by the person who holds them, each with "Say it". Reads well at 360px beside a call. | Not for a checklist of steps with no clock (use `ProcedureSteps`). |
@@ -69,7 +70,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 - [Live sessions](#live-sessions) (7)
 - [Docs & editor](#docs--editor) (163)
 - [Diagram, graph & pipelines](#diagram-graph--pipelines) (142)
-- [Agents & compute](#agents--compute) (39)
+- [Agents & compute](#agents--compute) (40)
 - [Identity](#identity) (28)
 - [Observability](#observability) (12)
 - [Charts & data display](#charts--data-display) (10)
@@ -929,6 +930,7 @@ One component per common job. Reach for these first; the "don't use for" column 
 | `AgentsLayout` | `@connorhoehn/ui-components/agents` | — |  |  |
 | `AgentsProvider` | `@connorhoehn/ui-components/agents` | — |  |  |
 | `AgUiReasoningBlock` | `@connorhoehn/ui-components/agents` | — |  |  |
+| `CodingAgentPanel` | `@connorhoehn/ui-components/agents` | A coding agent beside an editor: a person's request in a box, the answer as text over the whole width, each tool call as one quiet line (a command as a small terminal), the files that were changed with their lines, an… | `agents-codingagentpanel` |  |
 | `CommandOutputPane` | `@connorhoehn/ui-components/compute` | A finished or running command's captured output. | `compute-commandoutputpane` |  |
 | `ComputeDock` | `@connorhoehn/ui-components/compute` | Shells that stay alive above the app while you work. | `compute-computedock` |  |
 | `ComputeProvider` | `@connorhoehn/ui-components/compute` | — |  |  |

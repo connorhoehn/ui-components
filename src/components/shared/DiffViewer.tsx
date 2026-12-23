@@ -221,7 +221,8 @@ function FileSection({ file, annotations, collapsed, onToggle, maxLines, bare, l
             <table data-ui-part="" data-ui-table-rows="code-diff" className="w-full border-collapse font-mono text-xs leading-[1.5]">
               <tbody>
                 {shown.map((l, i) => (
-                  l.kind === 'hunk' ? (
+                  // With no numbers to say, a hunk's row is only the gap before it.
+                  l.kind === 'hunk' && bare && i === 0 ? null : l.kind === 'hunk' ? (
                     <tr key={i} className={LINE_BG.hunk}>
                       <td colSpan={columns} className={cn('px-3 py-0.5 text-xs text-text-tertiary select-none', columns < 3 && 'h-2 p-0')}>{columns < 3 ? null : l.text}</td>
                     </tr>
