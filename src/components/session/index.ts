@@ -1,6 +1,6 @@
 // A scripted round while somebody works in it: what they do as it happens, who of the team wants to speak, and what has been seen of them.
 export { ScenarioDesk } from './ScenarioDesk';
-export type { ScenarioDeskProps } from './ScenarioDesk';
+export type { ScenarioDeskAsk, ScenarioDeskGroundwork, ScenarioDeskProps } from './ScenarioDesk';
 export { TeamQueue } from './TeamQueue';
 export type { TeamQueueProps, TeamQueueHand } from './TeamQueue';
 export { SessionFeed } from './SessionFeed';

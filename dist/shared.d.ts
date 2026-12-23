@@ -10445,7 +10445,30 @@ declare interface ScenarioClockProps {
     pace?: number;
 }
 
-export declare function ScenarioDesk({ feed, hands, emptyWords, ask, checks, end, state, elapsedMs, totalMs, pace, onLetIn, onNotNow, onAnyoneElse, onAsked, onHoldAll, onReleaseAll, 'aria-label': label, className, 'data-testid': testId, feedTestId, }: ScenarioDeskProps): JSX.Element;
+export declare function ScenarioDesk({ feed, hands, emptyWords, ask, checks, end, state, elapsedMs, totalMs, pace, onLetIn, onNotNow, onAnyoneElse, onAsked, onNotAsked, groundwork, onBringIn, onHoldAll, onReleaseAll, 'aria-label': label, className, 'data-testid': testId, feedTestId, }: ScenarioDeskProps): JSX.Element;
+
+export declare type ScenarioDeskAsk = {
+    id: string;
+    text: string;
+    /** It is not said but done: something changes where the round is worked on when they press "Do it now". */
+    change?: boolean;
+} & ({
+    minute: number;
+    about?: undefined;
+}
+/** What the person did that the question is about: "Edited src/sorter.cpp, 12:40". It is asked now. */
+| {
+    about: string;
+    minute?: undefined;
+});
+
+export declare interface ScenarioDeskGroundwork {
+    /** What the facilitator says to begin with. */
+    says: string;
+    steps: readonly CheckResult[];
+    /** The round's minute the team comes in at the latest. */
+    until: number;
+}
 
 export declare interface ScenarioDeskProps extends ScenarioClockProps, Pick<TeamQueueProps, 'onLetIn' | 'onNotNow' | 'onAnyoneElse'> {
     /** What the person has done, the newest first. */
@@ -10454,14 +10477,16 @@ export declare interface ScenarioDeskProps extends ScenarioClockProps, Pick<Team
     hands: readonly TeamQueueHand[];
     /** Said while nobody of the team wants to speak. Default "Nobody is waiting". */
     emptyWords?: string;
-    /** What the facilitator asks next themselves, and the round's minute for it. */
-    ask?: {
-        id: string;
-        text: string;
-        minute: number;
-    };
+    /** What the facilitator asks next themselves: a planned question with the round's minute for it, or one about something the person just did. */
+    ask?: ScenarioDeskAsk;
     /** They asked it. */
     onAsked?: (id: string) => Act;
+    /** They will not ask it, or do it. Only a question with `about` and a `change` have this. */
+    onNotAsked?: (id: string) => Act;
+    /** The quiet beginning, while it lasts: the team is not in yet, and their part of the page has this instead. */
+    groundwork?: ScenarioDeskGroundwork;
+    /** Ends the groundwork. */
+    onBringIn?: () => Act;
     /** What the person should be seen to do. Leave out for a round that has no such list. */
     checks?: readonly CheckResult[];
     onHoldAll?: () => Act;
