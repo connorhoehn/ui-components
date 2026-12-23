@@ -1,3 +1,8 @@
+## 2.579.0
+
+- **`ScenarioDesk`**: a round may begin quietly. With `groundwork` (what the facilitator says, the steps, and the minute it ends at the latest) its steps stand in the team's place, and `onBringIn` ends it.
+- **`ScenarioDesk`**: `ask` may be about something the person just did (`about` in place of `minute`). It says what that was, and `onNotAsked` leaves it. With `change` it is something to do. What to ask now stands above the team.
+
 ## 2.578.0
 
 The team's queue: in a scripted round, whoever wants to speak raises a hand, and the interviewer sees one at a time.

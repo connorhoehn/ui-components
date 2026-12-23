@@ -26,6 +26,17 @@ describe('ScenarioDesk', () => {
     expect([calls.onLetIn.mock.calls, calls.onNotNow.mock.calls, calls.onAnyoneElse.mock.calls.length]).toEqual([[['event:hi']], [['event:hi']], 1]);
   });
 
+  it('something to do is done and not asked', () => {
+    const onNotAsked = vi.fn();
+    const { onAsked } = setup({ ask: { id: 'deploy', text: 'A server is deployed', minute: 12, change: true }, onNotAsked });
+    fireEvent.click(screen.getByRole('button', { name: 'Leave out: A server is deployed' }));
+    expect(onNotAsked).toHaveBeenCalledWith('deploy');
+    expect(screen.getByTestId('desk-ask')).toHaveTextContent(/^To do/);
+    expect(screen.queryByText('Asked')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Do it now: A server is deployed' }));
+    expect(onAsked).toHaveBeenCalledWith('deploy');
+  });
+
   it('says what to say while nobody waits', () => {
     const { update } = setup({ hands: [] });
     expect(screen.getByTestId('desk-team-empty')).toHaveTextContent('Nobody is waiting');
@@ -53,6 +64,32 @@ describe('ScenarioDesk', () => {
   it('has a whole minute for a question that comes some time after another', () => {
     setup({ ask: { id: 'next', text: 'What would you check?', minute: 43.27 } });
     expect(screen.getByTestId('desk-ask')).toHaveTextContent('Minute 44');
+  });
+
+  it('has a question about what the person just did, with what it is about, and may leave it', () => {
+    const onNotAsked = vi.fn();
+    const { onAsked, update } = setup({ ask: { id: 'why-this', text: 'What else could you have changed?', about: 'Edited src/sorter.cpp, 7:40' }, onNotAsked });
+    expect(screen.getByTestId('desk-ask')).toHaveTextContent(/Now.*What else could you have changed\?Edited src\/sorter\.cpp, 7:40/);
+    expect(screen.getByText('Time to ask: What else could you have changed?')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Do not ask: What else could you have changed?' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mark as asked: What else could you have changed?' }));
+    expect([onNotAsked.mock.calls, onAsked.mock.calls]).toEqual([[['why-this']], [['why-this']]]);
+    update({ ask: { id: 'assumed', text: 'What did you assume?', minute: 30 }, onNotAsked });
+    expect(screen.queryByTestId('desk-not-asked')).toBeNull();
+  });
+
+  it('has the groundwork in the team’s place until the team is in', async () => {
+    const onBringIn = vi.fn(() => Promise.reject(new Error('The groundwork is over already.')));
+    const groundwork = { says: 'Take your time.', until: 10, steps: [{ id: 'crash', state: 'passed' as const, name: 'Make it crash' }, { id: 'plan', state: 'waiting' as const, name: 'Say your plan' }] };
+    const { update } = setup({ groundwork, onBringIn });
+    expect(screen.queryByTestId('desk-team')).toBeNull();
+    expect(screen.getByTestId('desk-groundwork')).toHaveTextContent(/Take your time\..*Make it crash.*Say your plan.*The team comes in at 10:00 at the latest/);
+    fireEvent.click(screen.getByRole('button', { name: 'Bring the team in' }));
+    expect(await screen.findByText('The groundwork is over already.')).toBeInTheDocument();
+    update({ groundwork, onBringIn: undefined });
+    expect(screen.queryByRole('button', { name: 'Bring the team in' })).toBeNull();
+    update({ groundwork: undefined });
+    expect(screen.getByTestId('desk-team')).toBeInTheDocument();
   });
 
   it('says under the question why it was turned down', async () => {

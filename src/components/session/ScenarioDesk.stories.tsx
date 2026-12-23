@@ -44,4 +44,14 @@ type Story = StoryObj<typeof meta>;
 
 export const SomebodyWantsToSpeak: Story = {};
 export const NobodyWaits: Story = { args: { hands: [], emptyWords: 'Nobody has anything to add', elapsedMs: 31 * MIN } };
+export const AskWhy: Story = { args: { hands: [], onNotAsked: later, ask: { id: 'why-this', text: 'What else could you have changed here, and why this?', about: 'Changed src/route.rs, 11:40' } } };
+export const Groundwork: Story = {
+  args: {
+    elapsedMs: 4 * MIN, onBringIn: later,
+    groundwork: {
+      says: 'Take your time. Read it, run it, and tell me what you see as you go.', until: 10,
+      steps: [{ id: 'crash', state: 'passed', name: 'Make it crash' }, { id: 'line', state: 'waiting', name: 'Find the line it stops at' }, { id: 'plan', state: 'waiting', name: 'Say what you think it is, and what you will try first' }],
+    },
+  },
+};
 export const Watching: Story = { args: { onLetIn: undefined, onNotNow: undefined, onAnyoneElse: undefined, onAsked: undefined, onHoldAll: undefined, onReleaseAll: undefined, end: undefined } };
