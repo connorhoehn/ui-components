@@ -450,6 +450,15 @@ export function CodeIcon({ size = 16, ...rest }: GlyphProps) {
   );
 }
 
+/** A prompt in a window: a command somebody ran. */
+export function TerminalIcon({ size = 16, ...rest }: GlyphProps) {
+  return (
+    <svg {...base(size, rest)}>
+      <path d="M3.5 4.5 7 8l-3.5 3.5M8.5 11.5h4" />
+    </svg>
+  );
+}
+
 /** A jigsaw piece: something that plugs in — a capability, an optional part. */
 export function PuzzleIcon({ size = 16, ...rest }: GlyphProps) {
   return (

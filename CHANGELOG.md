@@ -7,6 +7,10 @@
 - **`CodeBlock` `title`** and **`MarkdownView` `codeBlocks="titled"`**: a row with the language and a copy icon over the code. Python is coloured.
 - **`DiffViewer` `bare`** and **`lineNumbers`**: one file's lines without its header, for a host whose own row names it.
 - A menu opened inside a pane with `data-editor-tone` keeps that tone.
+- **`ScenarioDesk`**: what a facilitator looks at while somebody works in a scripted round. What they do as it happens, the checks as done, missed or still open, the next event alone, and the prepared answers behind one button. It takes `ScenarioControls`' props and acts.
+- `DropdownMenu`: an item's `icon` that is wider than a glyph, such as a face, keeps its distance from the label.
+- **`SessionFeed`**: the feed in it, on its own: the newest on top, one line each, with an answer under a question and an `offer` with "Say it" where nobody has answered.
+- **`CheckResults`** `words` (`CHECKS_SEEN`: done, missed, still open) and `wrap`. **`ScenarioControlFact`** `holder.portrait`. **`TerminalIcon`**.
 
 ## 2.576.0
 

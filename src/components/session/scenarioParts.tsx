@@ -1,7 +1,7 @@
 // What the two pages that run a scenario share (`ScenarioControls`, `RunSheet`): its clock, why a press was turned down, and the reason
 // for a skip, asked where the press was.
 
-import { useEffect, useId, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useId, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { formatClock } from '../../lib/formatClock';
 import { Input } from '../forms/Input';
@@ -40,13 +40,17 @@ export function useScenarioClock(elapsedMs: number, running: boolean, pace: numb
 }
 
 /** The clock, what is left, and the hold on everything. */
-export function ScenarioClockBar({ clock, totalMs, state, busy, refusal, onToggle, testId }: {
+export function ScenarioClockBar({ clock, totalMs, state, busy, refusal, onToggle, before, after, className, testId }: {
   clock: number;
   totalMs: number;
   state: 'running' | 'held' | 'ended';
   busy: boolean;
   refusal?: string;
   onToggle?: () => void;
+  /** Other acts on the whole round, on either side of Hold all. */
+  before?: ReactNode;
+  after?: ReactNode;
+  className?: string;
   testId: string;
 }) {
   const left = totalMs - clock;
@@ -54,7 +58,7 @@ export function ScenarioClockBar({ clock, totalMs, state, busy, refusal, onToggl
   const ended = state === 'ended';
   return (
     <>
-      <div className="flex shrink-0 items-center gap-2 border-b border-border px-3 py-2">
+      <div className={cn('flex shrink-0 items-center gap-2 border-b border-border px-3 py-2', className)}>
         <div role="timer" className="flex min-w-0 flex-1 items-baseline gap-2" data-testid={`${testId}-clock`}>
           <T size="sm" weight="semibold" tabular>{formatClock(clock)}</T>
           <T size="xs" tone={left < 0 && !ended ? 'warning' : 'secondary'} tabular truncate>
@@ -62,11 +66,13 @@ export function ScenarioClockBar({ clock, totalMs, state, busy, refusal, onToggl
           </T>
         </div>
         {held && <T size="xs" weight="medium" tone="warning">On hold</T>}
+        {before}
         {!ended && onToggle && (
           <Button size="sm" variant={held ? 'primary' : 'secondary'} disabled={busy} onClick={onToggle} data-testid={`${testId}-hold-all`}>
             {held ? 'Release all' : 'Hold all'}
           </Button>
         )}
+        {after}
       </div>
       <Refused sentence={refusal} className="px-3 pt-2" />
     </>
