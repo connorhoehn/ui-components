@@ -93,6 +93,9 @@
 
 .uic-voice-dialogue-rows[data-cut] { mask-image: linear-gradient(to bottom, transparent 0.25rem, #000 1.75rem); }
 .uic-voice-dialogue-rows, .uic-voice-dialogue-line { text-shadow: 0 0 3px var(--color-surface), 0 0 6px var(--color-surface), 0 0 12px var(--color-surface); }
+.uic-voice-dialogue-mark { text-shadow: none; }
+/* Over an ember the page is read again: it is not blurred. */
+.uic-voice-dialogue > [data-state='ember'] > .uic-voice-overlay-blur { opacity: 0; }
 /* The page under it stays in reach beside the words, and where there are none yet. */
 .uic-voice-dialogue-row:not([aria-hidden]) { pointer-events: auto; }
 .uic-voice-dialogue-rows:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 0.375rem; }
@@ -107,10 +110,11 @@
 .uic-voice-dialogue-row[data-depth='2'] { opacity: 0.84; }
 .uic-voice-dialogue-row[data-depth='3'] { opacity: 0.76; }
 /* Past the window at either end it gives its room up, as the one at the other end takes it. */
-.uic-voice-dialogue-row:is([data-depth='gone'], [data-depth='ahead']) { grid-template-rows: 0fr; opacity: 0; }
+.uic-voice-dialogue-row:is([data-depth='gone'], [data-depth='ahead']) { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 420ms cubic-bezier(0.22, 0.8, 0.3, 1), opacity 120ms ease-out; }
 /* Rolled back to, they are there to be read. */
 .uic-voice-dialogue-rows[data-rolled] .uic-voice-dialogue-row:is([data-depth='1'], [data-depth='2'], [data-depth='3']) { opacity: 0.92; }
-@keyframes uic-voice-row-in { from { grid-template-rows: 0fr; opacity: 0; } }
+/* Gone from sight before it is cut, and there only once it is whole: no half letters. */
+@keyframes uic-voice-row-in { from { grid-template-rows: 0fr; opacity: 0; } 30% { opacity: 0; } }
 .uic-voice-dialogue-ask { display: grid; flex: none; grid-template-rows: 1fr; animation: uic-voice-row-in 420ms cubic-bezier(0.22, 0.8, 0.3, 1); }
 
 /* The one line comes as the rows go. */
@@ -121,6 +125,6 @@
   .uic-voice-dialogue-ask .uic-voice-dialogue-card { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .uic-voice-dialogue-row, .uic-voice-dialogue-leaves > *, .uic-voice-dialogue-out > .uic-voice-dialogue-place { transition: none; }
+  .uic-voice-dialogue-row, .uic-voice-dialogue-row:is([data-depth='gone'], [data-depth='ahead']), .uic-voice-dialogue-leaves > *, .uic-voice-dialogue-out > .uic-voice-dialogue-place { transition: none; }
   .uic-voice-dialogue-shade, .uic-voice-dialogue-row[data-new], .uic-voice-dialogue-ask, .uic-voice-dialogue-line { animation: none; }
 }
