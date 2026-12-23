@@ -1204,6 +1204,8 @@ export declare interface AgUiMessage {
     role: AgUiRole;
     /** Who wrote it, when several people share one conversation. */
     name?: string;
+    /** The files a person sent with it, by their paths. */
+    context?: string[];
     content: string;
     isStreaming: boolean;
     toolCalls: AgUiToolCall[];
@@ -1355,6 +1357,8 @@ export declare interface AgUiTextMessageStartEvent extends AgUiEventBase {
     role: AgUiRole;
     /** Who wrote it, when several people share one conversation. */
     name?: string;
+    /** The files a person sent with it, by their paths. */
+    context?: string[];
 }
 
 export declare interface AgUiToolCall {
@@ -6031,7 +6035,7 @@ export declare interface CheckResult {
     note?: ReactNode;
 }
 
-export declare function CheckResults({ checks, label, allPassed, className, 'data-testid': testId }: CheckResultsProps): JSX.Element;
+export declare function CheckResults({ checks, label, allPassed, words, wrap, className, 'data-testid': testId }: CheckResultsProps): JSX.Element;
 
 export declare interface CheckResultsProps {
     checks: readonly CheckResult[];
@@ -6039,11 +6043,26 @@ export declare interface CheckResultsProps {
     label: string;
     /** Said in place of the counts once every check has passed: "All passed in 1 min 12 s". */
     allPassed?: ReactNode;
+    /** The words for things that are not run but seen or done, all four together: `CHECKS_SEEN` is "done", "missed" and "still open". */
+    words?: CheckWords;
+    /** A long name takes a second line. Default false: it is cut, and every row has one height. */
+    wrap?: boolean;
     className?: string;
     'data-testid'?: string;
 }
 
+/** For what a person does or does not do, which nobody runs. */
+export declare const CHECKS_SEEN: CheckWords;
+
 export declare type CheckState = 'passed' | 'failed' | 'running' | 'waiting';
+
+/** The counted words of the summary line, and `none` while nothing has been settled. */
+export declare interface CheckWords {
+    passed: string;
+    failed: string;
+    waiting: string;
+    none: string;
+}
 
 /** A chevron. `dir` is where it points. */
 export declare function ChevronIcon({ size, dir, ...rest }: GlyphProps & {
@@ -6284,13 +6303,13 @@ export declare const CODE_TONE_SOLID_BG: Record<Tone, string>;
 /** `TONE_TEXT` in the code family — labels and icons on an untinted surface. */
 export declare const CODE_TONE_TEXT: Record<Tone, string>;
 
-export declare function CodeBlock({ code, language, theme, copyButton, showLineNumbers, wrap, className, style, 'data-testid': testId, ariaLabel, }: CodeBlockProps): JSX.Element;
+export declare function CodeBlock({ code, language, theme, copyButton, showLineNumbers, wrap, title, className, style, 'data-testid': testId, ariaLabel, }: CodeBlockProps): JSX.Element;
 
 /**
  * `template` (since 2.561.0): a prompt or message template, plain text with
  * its `{{variables}}` picked out in the palette's variable colour.
  */
-export declare type CodeBlockLanguage = 'tsx' | 'ts' | 'jsx' | 'js' | 'json' | 'bash' | 'sh' | 'text' | 'template';
+export declare type CodeBlockLanguage = 'tsx' | 'ts' | 'jsx' | 'js' | 'json' | 'bash' | 'sh' | 'python' | 'text' | 'template';
 
 export declare interface CodeBlockProps {
     code: string;
@@ -6305,6 +6324,12 @@ export declare interface CodeBlockProps {
      * block comment, a multi-line string) is coloured per line.
      */
     wrap?: boolean;
+    /**
+     * A row over the code with this in it (its language, a file's name) and the
+     * copy control as an icon, so the code keeps the whole width. For a narrow
+     * pane: an assistant's answer beside an editor. Since NEXT.
+     */
+    title?: string;
     className?: string;
     style?: CSSProperties;
     'data-testid'?: string;
@@ -10252,7 +10277,7 @@ export declare interface DiffLine {
     newNo: number | null;
 }
 
-export declare function DiffViewer({ diff, annotations, defaultCollapsed, maxLinesPerFile, truncatedNote, className, 'data-testid': testId, }: DiffViewerProps): JSX.Element;
+export declare function DiffViewer({ diff, annotations, defaultCollapsed, maxLinesPerFile, truncatedNote, bare, lineNumbers, className, 'data-testid': testId, }: DiffViewerProps): JSX.Element;
 
 export declare interface DiffViewerProps {
     /** Unified diff — real `git diff` output. */
@@ -10264,6 +10289,17 @@ export declare interface DiffViewerProps {
     maxLinesPerFile?: number;
     /** Note rendered when the caller knows the diff itself was truncated upstream. */
     truncatedNote?: ReactNode;
+    /**
+     * Only the lines: no strip of files and no header per file, for a host whose
+     * own row already names the file and counts its lines. Since NEXT.
+     */
+    bare?: boolean;
+    /**
+     * `both` (default): the old and the new number of each line. `new`: one
+     * column, for a narrow pane. `none`: a piece of a file whose place in it is
+     * not known. Since NEXT.
+     */
+    lineNumbers?: 'both' | 'new' | 'none';
     className?: string;
     'data-testid'?: string;
 }
@@ -16778,7 +16814,7 @@ export declare interface MappingRule {
 
 export declare function mapStatusToDecision(status: string): ApprovalDecision | null;
 
-export declare function MarkdownView({ markdown, scale, headingOffset, images, className, 'data-testid': testId }: MarkdownViewProps): JSX.Element;
+export declare function MarkdownView({ markdown, scale, headingOffset, images, codeBlocks, className, 'data-testid': testId }: MarkdownViewProps): JSX.Element;
 
 export declare interface MarkdownViewProps {
     markdown: string;
@@ -16807,6 +16843,12 @@ export declare interface MarkdownViewProps {
      * Since 2.575.0.
      */
     images?: boolean;
+    /**
+     * `titled` puts a row with the language and a copy icon over each fenced
+     * block, on the page's own surface, for prose in a narrow pane. Default
+     * `inverse`: the block as it always was. Since NEXT.
+     */
+    codeBlocks?: 'inverse' | 'titled';
     className?: string;
     'data-testid'?: string;
 }
@@ -24875,7 +24917,8 @@ export declare interface ScenarioControlFact {
     holder: {
         id: string;
         name: string;
-        role?: string;
+        role?: string; /** The address of their picture. */
+        portrait?: string;
     };
     text: string;
     /** What someone would ask about to hear it: "team size", "budget". Searched, and shown above the text. */
@@ -24904,6 +24947,19 @@ export declare interface ScenarioControlsProps extends ScenarioClockProps {
     'aria-label'?: string;
     className?: string;
     'data-testid'?: string;
+}
+
+export declare function ScenarioDesk({ events, facts, feed, checks, end, state, elapsedMs, totalMs, pace, onFire, onHold, onRelease, onSkip, onHoldAll, onReleaseAll, onSayFact, onDeflect, 'aria-label': label, className, 'data-testid': testId, feedTestId, }: ScenarioDeskProps): JSX.Element;
+
+export declare interface ScenarioDeskProps extends Omit<ScenarioControlsProps, 'visibleEvents'> {
+    /** What the person has done, the newest first. */
+    feed: readonly SessionFeedItem[];
+    /** What they should be seen to do. Leave out for a round that has no such list. */
+    checks?: readonly CheckResult[];
+    /** At the end of the clock's row: ending the round. */
+    end?: ReactNode;
+    /** `data-testid` of the feed. Default `<data-testid>-feed`. */
+    feedTestId?: string;
 }
 
 export declare type ScenarioEventStatus = 'pending' | 'due' | 'held' | 'fired' | 'skipped';
@@ -25769,6 +25825,61 @@ declare type SelectVariant = 'default' | 'pill' | 'ghost';
 export declare function SendIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
 declare type SendMessage = (msg: Record<string, unknown>) => void;
+
+export declare function SessionFeed({ items, 'aria-label': label, empty, visible, className, 'data-testid': testId }: SessionFeedProps): JSX.Element;
+
+export declare interface SessionFeedItem {
+    id: string;
+    /** Milliseconds on the session's clock. */
+    atMs: number;
+    icon: ReactNode;
+    /** What was done, asked or typed. */
+    what: string;
+    /** `what` is something that was typed, such as a command. */
+    code?: boolean;
+    /** Where it was typed, when that is not the usual place: "gdb". */
+    mark?: string;
+    /** How it went. Leave out for what cannot go wrong, such as opening a file. */
+    state?: 'done' | 'failed' | 'running';
+    /** What came of it, after it on the same line: the first line a command printed. */
+    detail?: string;
+    /** How many times in a row. Shown from 2 on. */
+    times?: number;
+    /** Part of the setting, not something the person did: drawn quieter. */
+    quiet?: boolean;
+    /** What somebody answered, on a line of its own. */
+    reply?: {
+        from: SessionFeedPerson;
+        text: string;
+    };
+    /** An answer that is ready and that nobody has given. */
+    offer?: {
+        from: SessionFeedPerson;
+        text: string;
+        label?: string;
+        onTake: () => Act;
+        testId?: string;
+    };
+}
+
+export declare interface SessionFeedPerson {
+    name: string;
+    /** The address of their picture. */
+    portrait?: string;
+}
+
+export declare interface SessionFeedProps {
+    /** The newest first. */
+    items: readonly SessionFeedItem[];
+    /** Accessible name, such as "Now". */
+    'aria-label': string;
+    /** Said while there is nothing. Default "Nothing yet." */
+    empty?: string;
+    /** How many lines show before "Show earlier". Default 40. */
+    visible?: number;
+    className?: string;
+    'data-testid'?: string;
+}
 
 /** Server welcome message (type === 'session') */
 export declare interface SessionMessage extends GatewayMessage {
@@ -28942,6 +29053,9 @@ declare const TERMINAL_DECISIONS: {
     readonly done: "approved";
     readonly rejected: "rejected";
 };
+
+/** A prompt in a window: a command somebody ran. */
+export declare function TerminalIcon({ size, ...rest }: GlyphProps): JSX.Element;
 
 /** Alias kept for clarity in contexts where "terminal log" reads better. */
 export declare const TerminalLog: typeof LogStream;

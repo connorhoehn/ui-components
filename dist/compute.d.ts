@@ -2419,6 +2419,16 @@ export declare interface ShellTerminalProps {
     chrome?: boolean;
     /** Fill the parent rather than using a fixed height. */
     fillHeight?: boolean;
+    /**
+     * Where to connect, asked anew for every connection. With it the terminal needs no `ComputeProvider`: any host whose socket speaks the
+     * shell protocol will do (`lib/shellProtocol.ts`), and `sessionId` is only this terminal's name.
+     */
+    getUrl?: () => Promise<{
+        url: string;
+        shellId?: string;
+    }>;
+    /** Size of the type in px. 12 fits a grid of shells; a shell that is the page wants 14 or more. */
+    fontSize?: number;
     /** Connect on mount rather than waiting for a click. */
     autoConnect?: boolean;
     /** `sawOutput` is true when bytes arriving triggered the call. */

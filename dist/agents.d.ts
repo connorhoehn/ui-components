@@ -262,6 +262,8 @@ export declare interface AgUiMessage {
     role: AgUiRole;
     /** Who wrote it, when several people share one conversation. */
     name?: string;
+    /** The files a person sent with it, by their paths. */
+    context?: string[];
     content: string;
     isStreaming: boolean;
     toolCalls: AgUiToolCall[];
@@ -416,6 +418,8 @@ declare interface AgUiTextMessageStartEvent extends AgUiEventBase {
     role: AgUiRole;
     /** Who wrote it, when several people share one conversation. */
     name?: string;
+    /** The files a person sent with it, by their paths. */
+    context?: string[];
 }
 
 export declare interface AgUiToolCall {
@@ -469,6 +473,117 @@ declare interface AgUiToolCallStartEvent extends AgUiEventBase {
 
 export declare function applyAgUiEvent(conversation: AgUiConversation, event: AgUiEvent): AgUiConversation;
 
+export declare interface ChangedFile extends LineCounts {
+    file: string;
+    /** It was not there before, as far as the calls tell. */
+    created: boolean;
+    /** One file of `git diff`, for `DiffViewer`. */
+    diff: string;
+    /** The whole file was seen before it was changed, so the line numbers in `diff` are the file's own. */
+    placed: boolean;
+}
+
+/**
+ * Every file the steps changed, in the order they were first changed. What a file held is known from the agent having read
+ * it whole, or written it. Where it is not, the change is the pieces the agent put in, without their line numbers. What
+ * somebody else wrote in between, which shows when the agent reads the file again, is not counted as the agent's.
+ */
+export declare function changedFilesOf(steps: readonly ShownStep[]): ChangedFile[];
+
+/**
+ * A coding agent beside an editor: a person's request in a box, the answer as text over the whole width, each tool call as
+ * one quiet line (a command as a small terminal), the files that were changed with their lines, and an input that says what
+ * goes with a request, what the agent may do and which model it is.
+ */
+export declare function CodingAgentPanel({ messages, isStreaming, error, onSend, onCancel, describeStep, onOpenFile, context, onRemoveContext, model, mode, notice, title, agentName, placeholder, onNewChat, onClose, tone, className, 'data-testid': testId, }: CodingAgentPanelProps): JSX.Element;
+
+export declare interface CodingAgentPanelProps {
+    /** The conversation: `useAgUiStream`, or `applyAgUiEvent` for a stream of your own. */
+    messages: AgUiMessage[];
+    isStreaming: boolean;
+    error?: string | null;
+    /** Ask for something. Leave out for somebody who only watches: there is then no input. */
+    onSend?: (content: string) => void;
+    /** Stop the turn that is going on. */
+    onCancel?: () => void;
+    /**
+     * What a tool call does. Undefined for a call falls back to `describeCodingStep`, which knows the usual names, and then to
+     * the tool's own name.
+     */
+    describeStep?: (call: AgUiToolCall) => CodingAgentStep | undefined;
+    /** A file's name was pressed. Without it the names are only names. */
+    onOpenFile?: (file: string) => void;
+    /** Files that go with the next request, by their paths: the one open now. The host sends them along. */
+    context?: readonly string[];
+    /** Leave one of them out. Without it they cannot be. */
+    onRemoveContext?: (file: string) => void;
+    /** The model's name, as whoever runs it says. Without it there is no model control. */
+    model?: string;
+    /** What the agent may do. Default "Agent", which reads, edits and runs. */
+    mode?: {
+        name: string;
+        description?: string;
+    };
+    /** Over the input: what is still needed first, a notice. */
+    notice?: ReactNode;
+    /** Default "Chat". */
+    title?: string;
+    /** Default "Agent". */
+    agentName?: string;
+    placeholder?: string;
+    /** Begins a new conversation. Without it there is no such button. */
+    onNewChat?: () => void;
+    onClose?: () => void;
+    /** `page` (default) follows the page's theme. `dark` is dark on any page, beside an editor that is. */
+    tone?: 'page' | 'dark';
+    className?: string;
+    'data-testid'?: string;
+}
+
+/** What one tool call did, for `CodingAgentPanel`. */
+export declare type CodingAgentStep = 
+/** `text`: the whole file, when the result held all of it. With it a later edit can be placed on its real lines. */
+    {
+    kind: 'read';
+    file: string;
+    text?: string;
+}
+/** Looked at something that is not one file: `what` is "the list of files". */
+| {
+    kind: 'look';
+    what: string;
+}
+/** The whole file, new or written over. `created` when it was not there before, if that is known. */
+| {
+    kind: 'write';
+    file: string;
+    text: string;
+    created?: boolean;
+}
+/** One piece of a file put in place of another. An empty `old` adds the piece. */
+| {
+    kind: 'edit';
+    file: string;
+    old: string;
+    text: string;
+}
+/** Something that was run. `exitCode` when it ended with one. */
+| {
+    kind: 'run';
+    command: string;
+    output?: string;
+    exitCode?: number;
+}
+/** Any other thing, in words: while it runs, when it is done, and when it could not be done. */
+| {
+    kind: 'other';
+    doing: string;
+    did: string;
+    couldNot: string;
+};
+
+export declare type CodingAgentStepState = 'running' | 'done' | 'refused' | 'failed' | 'stopped';
+
 export declare function ConversationHistory({ sessions, activeThreadId, onResume, onDelete, emptyMessage, className, }: ConversationHistoryProps): JSX.Element;
 
 export declare interface ConversationHistoryProps {
@@ -480,6 +595,12 @@ export declare interface ConversationHistoryProps {
     emptyMessage?: string;
     className?: string;
 }
+
+/**
+ * The tools most coding agents have, by their usual names (`read_file` or `Read`, `edit_file` or `Edit`, `run_command` or
+ * `Bash`…). Undefined for any other: the host says what its own tools do.
+ */
+export declare function describeCodingStep(call: AgUiToolCall): CodingAgentStep | undefined;
 
 export declare const EMPTY_AG_UI_CONVERSATION: AgUiConversation;
 
@@ -504,6 +625,11 @@ declare interface JsonPatchOp {
     from?: string;
 }
 
+declare interface LineCounts {
+    added: number;
+    removed: number;
+}
+
 export declare interface MemoryEntry {
     id: string;
     scope: 'session' | 'long-term';
@@ -522,6 +648,13 @@ declare interface MemoryInspectorProps {
     className?: string;
     onDelete?: (id: string) => void;
 }
+
+/**
+ * A call's arguments while they are still arriving: `{"path":"src/App.tsx","content":"import {` gives both fields, the
+ * second as far as it has come. The name of a file is left out until all of it is here, or half a name would look like another
+ * file. Strings, numbers and booleans at the top level only.
+ */
+export declare function partialToolArgs(args: string): Record<string, unknown>;
 
 export declare interface PolicyDecision {
     id: string;
@@ -544,6 +677,15 @@ declare interface PolicyDecisionLogProps {
 
 /** The calls still running, in every message. */
 export declare function runningToolCallsOf({ messages }: AgUiConversation): AgUiToolCall[];
+
+/** What the panel shows of one call: what it did, and how that went. */
+declare interface ShownStep {
+    id: string;
+    step: CodingAgentStep;
+    state: CodingAgentStepState;
+    /** Why it was refused, failed or ended early. */
+    reason?: string;
+}
 
 export declare type SpanKind = 'agent' | 'tool' | 'llm' | 'retrieval' | 'guardrail' | 'internal';
 

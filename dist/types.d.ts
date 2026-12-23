@@ -186,6 +186,8 @@ export declare interface AgUiMessage {
     role: AgUiRole;
     /** Who wrote it, when several people share one conversation. */
     name?: string;
+    /** The files a person sent with it, by their paths. */
+    context?: string[];
     content: string;
     isStreaming: boolean;
     toolCalls: AgUiToolCall[];
@@ -337,6 +339,8 @@ export declare interface AgUiTextMessageStartEvent extends AgUiEventBase {
     role: AgUiRole;
     /** Who wrote it, when several people share one conversation. */
     name?: string;
+    /** The files a person sent with it, by their paths. */
+    context?: string[];
 }
 
 export declare interface AgUiToolCall {
